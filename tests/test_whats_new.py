@@ -25,5 +25,14 @@ class WhatsNew(unittest.TestCase):
             self.assertIn("(NEW.md)", (root / "encyclopedia/README.md").read_text())
 
 
+    def test_refusal_edited_builds_come_after_the_days_other_additions(self):
+        added = [("2026-02-01", "Abliterated / uncensored builds", "f/a.md", {"name": "Aaa uncensored", "does": "x"}),
+                 ("2026-02-01", "Speech to text", "f/s.md", {"name": "Zed ASR", "does": "y"})]
+        page = build_pages.whats_new(added)
+        self.assertLess(page.index("Zed ASR"), page.index("Aaa uncensored"))
+        self.assertLess(page.index("not as a recommendation ([what these are](f/a.md))"), page.index("Aaa uncensored"))
+        self.assertEqual(page.count("## 2026-02-01"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

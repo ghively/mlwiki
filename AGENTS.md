@@ -6,7 +6,8 @@ This file is the operating manual for anyone, human or agent, who works in this 
 ## What this repo is
 
 **The Small Specialist Model Encyclopedia**: every kind of small AI model and classic ML method
-that runs locally. A scheduled GitHub Actions agent extends it every day.
+that runs locally. A GitHub Actions agent extends it. **Its daily schedule is paused**: it runs only when a
+maintainer starts it by hand.
 
 ### Scope rules (apply to every entry)
 
@@ -38,7 +39,7 @@ tools/build_pages.py        merges research/raw -> encyclopedia/ + data/catalog.
 encyclopedia/               GENERATED pages: never edit by hand
 data/catalog.json           GENERATED merged catalog (the agent also reads it)
 agent/daily.py              the daily research agent
-agent/buildout.py           detailed entry guides, caught up daily by CI
+agent/buildout.py           detailed entry guides, caught up by CI runs started by hand
 agent/judge.py              decision model that fact-checks the guides
 agent/safety.py             sanitising, and the release gate for build-outs
 agent/signals.py            popularity figures from GitHub and Hugging Face
@@ -56,7 +57,7 @@ research/buildout/          published part of the guides
 research/held/              the writer's full output (not committed)
 agent/state.json            agent state: budget start date, share-of-budget ledger, pending batch (committed)
 agent/requirements.txt      anthropic, fastembed, numpy
-.github/workflows/daily-research.yml   runs the agent daily, rebuilds, commits
+.github/workflows/daily-research.yml   runs the agent, rebuilds, commits
 ```
 
 **To change content, edit `research/raw/*.json` and then run `python3 tools/build_pages.py`**
@@ -77,7 +78,8 @@ from the repo root. Commit the source and the generated output together.
 
 Publishing, validation and the job split are described in [docs/architecture.md](docs/architecture.md); threats in [SECURITY.md](SECURITY.md).
 
-It runs each day at 08:17 UTC through `daily-research.yml`. Each run does four steps:
+It runs through `daily-research.yml` (built for 08:17 UTC each day; the schedule line to put back is in the workflow).
+Each run does four steps:
 
 1. **collect**: if `state.json.pending` holds a batch that has ended, it reads the results,
    applies them, and books the real cost from the reported token usage including web searches.

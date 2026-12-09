@@ -120,7 +120,7 @@ What follows from this:
 
 ## What was published
 
-Only **links to discussions that name the project**: 14,829 links across 4,911 entries as of 7 December (the count grows with each build-out). In the first check of copied material, none of the 15 sampled entries with links had a seriously wrong one.
+Only **links to discussions that name the project**: 14,825 links across 4,910 entries as of 9 December (the count grows with each build-out; four links to comments written before the model existed were removed). In the first check of copied material, none of the 15 sampled entries with links had a seriously wrong one.
 
 [`agent/safety.py`](../agent/safety.py) holds the release gate, and [`tools/validate.py`](../tools/validate.py) rejects a pull request that goes around it. The writer's full output is kept out of the repository.
 

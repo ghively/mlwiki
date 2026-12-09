@@ -25,9 +25,9 @@ flowchart LR
 
 The search floor uses the index built without embeddings, so it runs quickly. The full comparison with embeddings is in [lookup/RESULTS.md](../lookup/RESULTS.md).
 
-## Every day (`.github/workflows/daily-research.yml`)
+## Research runs (`.github/workflows/daily-research.yml`)
 
-The daily schedule is paused for now; the workflow can still be started by hand.
+The daily schedule is paused: the workflow runs only when started by hand.
 
 This is the delivery side: an agent writes content, and content reaches `main` only through `tools/validate.py`.
 

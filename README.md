@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/ghively/mlwiki/actions/workflows/ci.yml/badge.svg)](https://github.com/ghively/mlwiki/actions/workflows/ci.yml)
 
-**The Small Specialist Model Encyclopedia.** This is where I look up, keep up with and store what I know about small models and classic machine-learning methods that run on ordinary hardware. An agent researches and adds new ones, and I or my own agents can ask it for the right one for a job. (Its daily run is paused for now.)
+**The Small Specialist Model Encyclopedia.** This is where I look up, keep up with and store what I know about small models and classic machine-learning methods that run on ordinary hardware. An agent on GitHub Actions researches and adds new ones, and I or my own agents can ask it for the right one for a job.
+
+**The research agent's daily schedule is paused.** It runs only when started by hand, so the catalog is not growing every day at the moment.
 
 <!-- counts -->
 **20 families · 641 categories · 9,676 entries** · 6,437 entries (66%) link to a community discussion
@@ -16,7 +18,7 @@
 
 An agentic data pipeline that researches, fact-checks and publishes a catalog, and serves it to other agents over MCP.
 
-- **Scheduled research agent** on GitHub Actions that sends its model work through the Anthropic [Message Batches API](https://docs.anthropic.com/en/docs/build-with-claude/batch-processing) at half price, within a fixed budget that the daily run spreads over the days left ([agent/daily.py](agent/daily.py)).
+- **Research agent** on GitHub Actions that sends its model work through the Anthropic [Message Batches API](https://docs.anthropic.com/en/docs/build-with-claude/batch-processing) at half price, within a fixed budget that each run spreads over the days left ([agent/daily.py](agent/daily.py)).
 - **Least-privilege workflow.** The job that holds the API key and reads untrusted text cannot write to the repo; the job that writes never sees the key and copies back only plain data files ([daily-research.yml](.github/workflows/daily-research.yml)).
 - **Prompt-injection defences with tests.** Outside text is fenced as data, model output is stripped of links and markup, and summaries must cite a link the agent supplied ([agent/safety.py](agent/safety.py), [tests/test_pipeline_injection.py](tests/test_pipeline_injection.py)).
 - **Separate judge and a release gate.** A non-generative decision model scores each statement against its source; a sampled spot check decides whether the written guides ship ([docs/fact-checking.md](docs/fact-checking.md)).
@@ -64,28 +66,28 @@ Entries are grouped into families, then categories. Each category page says wher
 - roughly how much memory it needs (an estimate, not a measurement) and what hardware it runs on
 - its licence
 - for many entries: how it works, when to use it and when not to, quoted from the project's own page with a link
-- what people say about it, with links to the discussions. A note without a link is labelled as unverified
+- what people say about it, with links to the discussions. A note without a link is labelled as unverified, and an entry with no discussion to show says so in the same words every time
 
 ## 3. How it stays up to date
 
-Once a day a GitHub Actions job runs the agent. It is a loop: today it picks up the answers to yesterday's questions, then asks new ones.
+A GitHub Actions job runs the agent (built to run once a day; see the pause note at the top). It is a loop: each run picks up the answers to the previous run's questions, then asks new ones.
 
 ```mermaid
 flowchart LR
-  A[1. Collect<br/>yesterday's answers] --> B[2. Look<br/>for new models] --> C[3. Gather<br/>what people say] --> D[4. Ask Claude<br/>in one batch]
+  A[1. Collect<br/>the last run's answers] --> B[2. Look<br/>for new models] --> C[3. Gather<br/>what people say] --> D[4. Ask Claude<br/>in one batch]
   A --> E{5. Check the<br/>new content}
   E -- passes --> F[merge it]
   E -- fails --> G[wait for a person]
-  D -. next day .-> A
+  D -. next run .-> A
 ```
 
 ## 4. A closer look at each step
 
-**1. Collect.** The requests sent yesterday are finished by now. Their answers are written into the research files, and their share of the budget is recorded.
+**1. Collect.** The requests sent by the previous run are finished by now. Their answers are written into the research files, and their share of the budget is recorded.
 
 **2. Look.** The agent asks Hugging Face for models that appeared in the last week and that people are actually liking. Anything already listed or too big is dropped. A small embedding model, running free on the GitHub runner, suggests which category each one belongs in.
 
-**3. Gather.** For entries that have no feedback yet, it pulls comments from Hacker News and GitHub issues. This costs nothing.
+**3. Gather.** For entries that have no feedback yet, it pulls comments from Hacker News and GitHub issues, dropping comments written well before a model existed. This costs nothing.
 
 **4. Ask.** Only now does a paid model get involved. A small, cheap model decides whether each new find is worth listing and drafts it. A stronger one summarizes the comments. It does not buy web searches (they are off unless `WEB_SEARCH=1`). A separate tool run by hand, [`agent/localsearch.py`](agent/localsearch.py), searches a self-hosted search engine for free; what it finds is held until a spot check passes. Everything goes in one [batch](https://docs.anthropic.com/en/docs/build-with-claude/batch-processing), which costs half as much because the answers can wait.
 
@@ -174,7 +176,7 @@ Pull requests from people run the gates below. The agent's publish job runs the 
 | Content | New text and links are safe, and nothing disappears |
 | Dependencies | No known vulnerabilities in the agent's pinned packages |
 
-The agent's daily work arrives as a pull request that merges itself only when the content gate passes. Diagrams and details: [docs/ci.md](docs/ci.md).
+When the agent runs, its work arrives as a pull request that merges itself only when the content gate passes. Diagrams and details: [docs/ci.md](docs/ci.md).
 
 ## 10. Running it yourself
 

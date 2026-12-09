@@ -266,6 +266,9 @@ def update_readme(families, categories, total, with_threads):
 
 
 NEW_DAYS = 30   # how many dates of additions the "What's new" page keeps
+# Builds with their refusals edited out are listed, as the category's scope note says, so the catalog is complete about
+# what exists, not as a recommendation. On "What's new" they come after the other additions of the day, under that note.
+LISTED_APART = re.compile(r"abliterat|uncensored", re.I)
 
 
 def whats_new(added):
@@ -274,11 +277,21 @@ def whats_new(added):
     days = sorted({a[0] for a in added}, reverse=True)[:NEW_DAYS]
     if not days:
         page += ["Nothing added yet.", ""]
+    head = ["| Name | Category | Memory (est.) | What it does |", "|---|---|---|---|"]
+
+    def row(cat, path, e):
+        return f"| [{md(e.get('name'))}]({path.replace(' ', '%20')}#{anchor(e.get('name'))}) | {md(cat)} | {size_str(e)} | {md(e.get('does'))} |"
     for day in days:
         rows = sorted((a for a in added if a[0] == day), key=lambda a: (a[1].lower(), str(a[3].get("name")).lower()))
-        page += [f"## {md(day)}", "", "| Name | Category | Memory (est.) | What it does |", "|---|---|---|---|"]
-        page += [f"| [{md(e.get('name'))}]({path.replace(' ', '%20')}#{anchor(e.get('name'))}) | {md(cat)} | {size_str(e)} | {md(e.get('does'))} |"
-                 for _, cat, path, e in rows]
+        main = [a for a in rows if not LISTED_APART.search(a[1])]
+        apart = [a for a in rows if LISTED_APART.search(a[1])]
+        page.append(f"## {md(day)}")
+        if main:
+            page += ["", *head, *[row(cat, path, e) for _, cat, path, e in main]]
+        if apart:
+            note = apart[0][2].replace(" ", "%20")
+            page += ["", f"Builds with their refusal behaviour edited out, listed so the catalog is complete, not as a recommendation "
+                         f"([what these are]({note})):", "", *head, *[row(cat, path, e) for _, cat, path, e in apart]]
         page.append("")
     return "\n".join(page)
 

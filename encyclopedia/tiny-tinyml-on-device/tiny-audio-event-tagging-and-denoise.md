@@ -241,7 +241,7 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 - **Popularity:** 4,433 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Audio event classification model (yamnet.tflite, 4.1 MB, float32 PCM I/O with internal 8-bit weight quantization) trained on AudioSet to recognize 521 sound classes (speech, musical instruments, animals, alarms, environmental sounds) in the MediaPipe Audio Classifier (AudioClassifier) task.” [source](https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Intended applications: Real-time audio event tagging and acoustic scene recognition across the 521 AudioSet categories on mobile, web, desktop, and embedded devices.” [source](https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet)
-- **When not to use it, from the project's page** (picked by a model, not rewritten): “Limitations & considerations: Multi-label sound event classifier (not a speech-to-text ASR model or biometric speaker recognizer); expects 16 kHz mono audio normalized to [-1.0, 1.0].” [source](https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet)
+- **When not to use it, from the project's page** (picked by a model, not rewritten): “Limitations & considerations: Multi-label sound event classifier (not a speech-to-text ASR model or biometric speaker recognizer); expects 16 kHz mono audio normalized to \[-1.0, 1.0\].” [source](https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet)
 
 ## Where to watch
 

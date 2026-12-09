@@ -8,7 +8,7 @@ Turns a sentence, sometimes an implicit question like 'which item would you use 
 
 ## State of play
 
-The LISA recipe (a multimodal LLM emits a special [SEG] token whose embedding drives a SAM decoder) spawned GLaMM, Sa2VA and many follow-ups. The 7B+ LISA/GLaMM generation is hard to run on small cards and tricky to train. The newer line replaces the learned bridge with reinforcement-trained reasoning: Seg-Zero and VisionReasoner have a Qwen2.5-VL-7B output a box and points, then hand them to SAM 2. Sa2VA is the most practical because it ships 1B/4B/8B sizes and handles video too. Most of this is research code with custom loaders, so the realistic local setup is a small VLM for grounding plus a promptable segmenter chained together.
+The LISA recipe (a multimodal LLM emits a special \[SEG\] token whose embedding drives a SAM decoder) spawned GLaMM, Sa2VA and many follow-ups. The 7B+ LISA/GLaMM generation is hard to run on small cards and tricky to train. The newer line replaces the learned bridge with reinforcement-trained reasoning: Seg-Zero and VisionReasoner have a Qwen2.5-VL-7B output a box and points, then hand them to SAM 2. Sa2VA is the most practical because it ships 1B/4B/8B sizes and handles video too. Most of this is research code with custom loaders, so the realistic local setup is a small VLM for grounding plus a promptable segmenter chained together.
 
 ## What's still missing
 
@@ -102,7 +102,7 @@ No small (<=2B) open reasoning-segmentation model with easy quantised deployment
 
 **neural-model** · by dvlab / JIA-Lab (CUHK) · 7B / 13B + SAM ViT-H params · needs about 9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (code); weights inherit LLaMA/LLaVA terms · released 2023-08 · stale
 
-- **What it does:** The original reasoning-segmentation model: an LLM generates a [SEG] token that conditions SAM's decoder to produce a mask from complex or implicit text.
+- **What it does:** The original reasoning-segmentation model: an LLM generates a \[SEG\] token that conditions SAM's decoder to produce a mask from complex or implicit text.
 - **Good at:** Reasoning-style queries that need world knowledge.
 - **Weak at:** Heavy and old; reproducing training is a recurring pain; a single mask per query.
 - **What people say:** Issue threads show people running fine-tuning on two 24 GB RTX 4090s but struggling to reproduce the reported training results.

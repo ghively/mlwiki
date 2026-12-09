@@ -57,7 +57,7 @@ No generic tiny decoder: each new VAE (FLUX.2, Qwen 2.1, Krea 2, H3) needs its o
 - **Weak at:** Needs custom code, trust_remote_code.
 - **Research note (no link, unverified):** ~64 likes; fine-tunes for klein 4B appear.
 - **Links:** [Hugging Face](https://huggingface.co/fal/FLUX.2-Tiny-AutoEncoder)
-- **Family** (as declared on Hugging Face): fine-tuned from [FLUX.2 [dev] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf)
+- **Family** (as declared on Hugging Face): fine-tuned from [FLUX.2 \[dev\] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf)
 - **Popularity:** 64 Hugging Face likes · 206 recent downloads · licence on record: apache-2.0
 
 ### KVAE-2D 3.0

@@ -135,7 +135,7 @@ Almost none of the open code was tested with generators under 4B and a reward mo
 
 ## Where to watch
 
-- https://github.com/huggingface/search-and-learn
-- https://github.com/togethercomputer/MoA
-- https://github.com/yuchenlin/LLM-Blender
-- https://github.com/SkyworkAI/Skywork-Reward-V2
+- <https://github.com/huggingface/search-and-learn>
+- <https://github.com/togethercomputer/MoA>
+- <https://github.com/yuchenlin/LLM-Blender>
+- <https://github.com/SkyworkAI/Skywork-Reward-V2>

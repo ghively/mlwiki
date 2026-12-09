@@ -189,7 +189,7 @@ No small, permissively licensed long-term cross-camera ReID model with an up-to-
 
 **library** · by Roboflow · needs about 0.2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025 · active
 
-- **What it does:** Apache-licensed SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT and McByte with optional ReID (for example a FastReID MOT17 model) through trackers[reid].
+- **What it does:** Apache-licensed SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT and McByte with optional ReID (for example a FastReID MOT17 model) through trackers\[reid\].
 - **Good at:** Permissive licence for production use; clean API with supervision.
 - **Weak at:** Younger; McByte needs heavy extras.
 - **Research note (no link, unverified):** Roboflow positions it as the permissive alternative to AGPL tracker bundles.

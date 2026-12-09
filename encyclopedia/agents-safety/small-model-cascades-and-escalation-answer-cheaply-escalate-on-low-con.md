@@ -78,7 +78,7 @@ Almost no open cascade tooling is tested with models of 4B or less as the first 
 
 ## Where to watch
 
-- https://github.com/automix-llm/automix
-- https://github.com/eth-sri/cascade-routing
-- https://arxiv.org/abs/2604.19781
-- https://arxiv.org/abs/2602.22090
+- <https://github.com/automix-llm/automix>
+- <https://github.com/eth-sri/cascade-routing>
+- <https://arxiv.org/abs/2604.19781>
+- <https://arxiv.org/abs/2602.22090>

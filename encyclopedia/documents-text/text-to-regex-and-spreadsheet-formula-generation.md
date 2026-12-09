@@ -12,7 +12,7 @@ This is a thin niche. The classic non-neural answer is grex, which builds a rege
 
 ## What's still missing
 
-No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is described in a paper (https://arxiv.org/abs/2301.13779) but open weights were not found. No mature open text-to-regex model with a published, reproducible evaluation; best results come from general small coding LLMs plus a test-string loop.
+No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is described in a paper (`https://arxiv.org/abs/2301.13779`) but open weights were not found. No mature open text-to-regex model with a published, reproducible evaluation; best results come from general small coding LLMs plus a test-string loop.
 
 ## At a glance
 

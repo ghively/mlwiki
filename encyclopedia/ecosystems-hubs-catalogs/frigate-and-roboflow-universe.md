@@ -25,7 +25,7 @@ No fully open, community-trained detector with Frigate+-scale surveillance data 
 | [Frigate+ yolov9 (t, s, m, c and Edge TPU)](#frigate-yolov9-t-s-m-c-and-edge-tpu) | neural-model | ? | ? | cpu, nvidia, amd, npu | delivered by Frigate+ subscription; see FAQ for use terms | active |
 | [Open-data YOLOv9 for Frigate (frigate-detector-edgetpu-yolo9)](#open-data-yolov9-for-frigate-frigate-detector-edgetpu-yolo9) | neural-model | ? | ? | npu, cpu, nvidia, amd | MIT for the repo; trained from the GPL-licensed YOLOv9 codebase on open-licensed public surveillance datasets | active |
 | [RF-DETR (Nano, Small, Medium, Large; segmentation sizes)](#rf-detr-nano-small-medium-large-segmentation-sizes) | neural-model | 0.3 GB | ≤16 GB | nvidia, cpu, npu, apple | Apache-2.0 | active |
-| [RF-DETR Atto, Femto, Pico, XL and 2XL (rfdetr[plus])](#rf-detr-atto-femto-pico-xl-and-2xl-rfdetrplus) | neural-model | 50 MB | ≤16 GB | nvidia, cpu, npu | Roboflow Platform Model License 1.0: commercial use included on Roboflow, commercial self-hosting needs the Enterprise add-on | active |
+| [RF-DETR Atto, Femto, Pico, XL and 2XL (rfdetr\[plus\])](#rf-detr-atto-femto-pico-xl-and-2xl-rfdetrplus) | neural-model | 50 MB | ≤16 GB | nvidia, cpu, npu | Roboflow Platform Model License 1.0: commercial use included on Roboflow, commercial self-hosting needs the Enterprise add-on | active |
 | [Roboflow Inference](#roboflow-inference) | tool-app | ? | ? | cpu, nvidia, phone, npu | core Apache-2.0; enterprise folder source-available under a separate licence; models follow their own licences | active |
 | [Roboflow Trackers](#roboflow-trackers) | library | ? | ? | cpu | Apache-2.0 | active |
 | [Roboflow Universe](#roboflow-universe) | tool-app | ? | ? | browser, cpu, nvidia | service terms; datasets carry their own per-project licences; model weights follow each model's licence | active |
@@ -122,7 +122,7 @@ No fully open, community-trained detector with Frigate+-scale surveillance data 
 - **Popularity:** 10,223 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48644088) · [2](https://news.ycombinator.com/item?id=48643825) · [3](https://news.ycombinator.com/item?id=48643402)
 
-### RF-DETR Atto, Femto, Pico, XL and 2XL (rfdetr[plus])
+### RF-DETR Atto, Femto, Pico, XL and 2XL (rfdetr\[plus\])
 
 **neural-model** · by Roboflow · 7.4M to 8.4M (Atto to Pico), about 126M (XL, 2XL) params · needs about 50 MB of memory (estimate) · runs on nvidia, cpu, npu · licence: Roboflow Platform Model License 1.0: commercial use included on Roboflow, commercial self-hosting needs the Enterprise add-on · released 2026 · active
 

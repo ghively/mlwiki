@@ -74,7 +74,7 @@ Clear, permissively licensed training data and weights for top-tier Roformer mod
 - **Links:** [Repo](https://github.com/adefossez/demucs) · [Home](https://github.com/facebookresearch/demucs)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49486081) · [2](https://github.com/Anjok07/ultimatevocalremovergui/discussions/444)
 - **Popularity:** 3,634 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “The v4 version features [Hybrid Transformer Demucs][htdemucs], a hybrid spectrogram/waveform separation model using Transformers.” [source](https://github.com/adefossez/demucs)
+- **How it works, from the project's page** (picked by a model, not rewritten): “The v4 version features \[Hybrid Transformer Demucs\]\[htdemucs\], a hybrid spectrogram/waveform separation model using Transformers.” [source](https://github.com/adefossez/demucs)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=38840777) · [2](https://news.ycombinator.com/item?id=38555466)
 
 ### demucs.cpp and demucs-rs (native and browser ports)

@@ -46,7 +46,8 @@ def key(name):
 
 
 def md(s):
-    t = re.sub(r"<(?=[!/]?[A-Za-z])", "&lt;", str(s or ""))   # third-party text never becomes HTML
+    """Third-party text never becomes HTML or a link, and cannot break a table."""
+    t = re.sub(r"<(?=[!/]?[A-Za-z])", "&lt;", safety.unlink(s))
     return t.replace("|", "\\|").replace("\n", " ").strip()
 
 
@@ -369,7 +370,7 @@ def main():
                     added.append((str(e["added"]), cname, cfile.relative_to(ENC).as_posix(), e))
             p += ["", "## Entries", ""] + [entry_block(e, where) for e in ents]
             if c["watch"]:
-                p += ["## Where to watch", "", *[f"- {md(w)}" for w in c["watch"]], ""]
+                p += ["## Where to watch", "", *[f"- <{w}>" if safety.safe_url(w) else f"- {md(w)}" for w in c["watch"]], ""]
             cfile.write_text("\n".join(p))
             frows.append(f"| [{cname}]({cfile.name}) | {len(ents)} | {c['maturity'] or '?'} | {md(c['does'])} |")
         nf = sum(len(c["entries"]) for c in cats.values())

@@ -180,7 +180,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 
 **neural-model** · by Slawomir Dadas (sdadas) · 118M to 435M params · needs about 0.25 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 (original base and e5-small); Gemma terms (roberta-large-v2) · released 2023-10 · maintained
 
-- **What it does:** Polish retrieval encoders distilled from English teachers on millions of translated pairs and then fine-tuned contrastively; queries need a [query]: prefix.
+- **What it does:** Polish retrieval encoders distilled from English teachers on millions of translated pairs and then fine-tuned contrastively; queries need a \[query\]: prefix.
 - **Good at:** Polish retrieval at base size on CPU or a large size for GPUs.
 - **Weak at:** Missing the query prefix hurts results; the larger v2 inherits Gemma licence terms.
 - **Research note (no link, unverified):** The original mmlw-retrieval-roberta-large remains the most downloaded Polish retriever in this pass.

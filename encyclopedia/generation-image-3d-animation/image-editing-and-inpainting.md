@@ -23,8 +23,8 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 | [Boogu-Image-0.1-Edit (+Turbo)](#boogu-image-01-edit-turbo) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Bria FIBO 2.0 Edit](#bria-fibo-20-edit) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | CC BY-NC 4.0 (commercial needs Bria agreement) | active |
 | [FLUX 3 Image Klein (edit)](#flux-3-image-klein-edit) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX Kommunity License v1.0 | active |
-| [FLUX.1-Fill-dev (bf16)](#flux1-fill-dev-bf16) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 [dev] non-commercial | active |
-| [FLUX.1-Kontext-dev (bf16)](#flux1-kontext-dev-bf16) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 [dev] non-commercial | active |
+| [FLUX.1-Fill-dev (bf16)](#flux1-fill-dev-bf16) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 \[dev\] non-commercial | active |
+| [FLUX.1-Kontext-dev (bf16)](#flux1-kontext-dev-bf16) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 \[dev\] non-commercial | active |
 | [FLUX.2 klein 4B / 9B (edit)](#flux2-klein-4b--9b-edit) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (4B); FLUX Non-Commercial (9B) | active |
 | [Fooocus inpaint](#fooocus-inpaint) | tool-app | 6 GB | ≤16 GB | nvidia | GPL-3.0 | maintained |
 | [HiDream-E1.1 (Q8-class)](#hidream-e11-q8-class) | neural-model | 20 GB | 32 GB class | nvidia | MIT | active |
@@ -47,8 +47,8 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 | [Qwen-Image-Edit-2511 Lightning (4-step)](#qwen-image-edit-2511-lightning-4-step) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [SDXL / SD1.5 inpainting checkpoints (+ControlNet inpaint)](#sdxl--sd15-inpainting-checkpoints-controlnet-inpaint) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | CreativeML OpenRAIL(-M/++) | maintained |
 | [WindowSeat reflection removal](#windowseat-reflection-removal) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | active |
-| [FLUX.1 Fill dev](#flux1-fill-dev) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX.1 [dev] Non-Commercial License | superseded |
-| [FLUX.1 Kontext dev](#flux1-kontext-dev) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX.1 [dev] Non-Commercial License | superseded |
+| [FLUX.1 Fill dev](#flux1-fill-dev) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX.1 \[dev\] Non-Commercial License | superseded |
+| [FLUX.1 Kontext dev](#flux1-kontext-dev) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX.1 \[dev\] Non-Commercial License | superseded |
 | [Step1X-Edit](#step1x-edit) | neural-model | 14 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 
 ## Entries
@@ -111,7 +111,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 
 ### FLUX.1-Fill-dev (bf16)
 
-**neural-model** · by Black Forest Labs · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 [dev] non-commercial · released 2024-11 · active
+**neural-model** · by Black Forest Labs · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 \[dev\] non-commercial · released 2024-11 · active
 
 - **What it does:** Inpainting and outpainting model on the 12B FLUX transformer.
 - **Good at:** Clean mask inpainting and outpainting.
@@ -122,7 +122,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 
 ### FLUX.1-Kontext-dev (bf16)
 
-**neural-model** · by Black Forest Labs · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 [dev] non-commercial · released 2025-05 · active
+**neural-model** · by Black Forest Labs · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 \[dev\] non-commercial · released 2025-05 · active
 
 - **What it does:** In-context instruction image editing on the 12B FLUX transformer, bf16 ~24 GB.
 - **Good at:** Consistent character and object edits by text instruction.
@@ -144,7 +144,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **Family** (as declared on Hugging Face): others here built on it: [Pixel Art Sprite LoRA for FLUX.2-klein-4B (Limbicnation)](../generation-image-3d-animation/pixel-art-and-sprites.md#pixel-art-sprite-lora-for-flux2-klein-4b-limbicnation), [FLUX.2 klein 4B 2x2 Sprite Sheet LoRA](../generation-image-3d-animation/sprite-animation.md#flux2-klein-4b-2x2-sprite-sheet-lora)
 - **Discussion:** [1](https://t.me/s/rStableDiffusion/62961) · [2](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/135) · [3](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/discussions)
 - **Popularity:** 1,166 Hugging Face likes · 484,870 recent downloads · licence on record: apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 [klein] 4B is a 4 billion parameter rectified flow transformer capable of generating images from text descriptions and supports multi-reference editing capabilities.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
+- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 \[klein\] 4B is a 4 billion parameter rectified flow transformer capable of generating images from text descriptions and supports multi-reference editing capabilities.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “While the model can output text, text rendered may be inaccurate or subject to distortion.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47789034)
 
@@ -410,7 +410,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 
 ### FLUX.1 Fill dev
 
-**neural-model** · by Black Forest Labs · 12B params · needs about 10 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: FLUX.1 [dev] Non-Commercial License · released 2024-11 · superseded
+**neural-model** · by Black Forest Labs · 12B params · needs about 10 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: FLUX.1 \[dev\] Non-Commercial License · released 2024-11 · superseded
 
 - **What it does:** Mask-based inpainting and outpainting for FLUX.1; slight colour shifts and seam lines on complex textures.
 - **Good at:** Clean mask inpaint in the FLUX family.
@@ -422,7 +422,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 
 ### FLUX.1 Kontext dev
 
-**neural-model** · by Black Forest Labs · 12B params · needs about 10 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: FLUX.1 [dev] Non-Commercial License · released 2025-06 · superseded
+**neural-model** · by Black Forest Labs · 12B params · needs about 10 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: FLUX.1 \[dev\] Non-Commercial License · released 2025-06 · superseded
 
 - **What it does:** The first widely used open instruction editor, strong on character consistency and partial edits.
 - **Good at:** Character consistency, still a fallback if you cannot run Qwen Edit.

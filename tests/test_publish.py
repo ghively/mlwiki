@@ -84,6 +84,14 @@ class Publish(unittest.TestCase):
         self.assertIn("b9", self.on_main("agent/state.json"))
         self.assertNotIn("pr merge", self.log.read_text())
 
+    def test_state_that_fails_its_check_is_not_pushed(self):
+        self.write("agent/state.json", {"pending": {"id": "batch2"}, "ledger": [], "injected": "<script>"})
+        r = subprocess.run(["bash", "tools/publish.sh"], cwd=self.repo, env=self.env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 4, r.stdout + r.stderr)
+        self.assertIn("unknown field 'injected'", r.stdout)
+        self.assertNotIn("batch2", self.on_main("agent/state.json"))
+        self.assertFalse(self.log.exists())
+
     def test_held_run_saves_state_and_publishes_no_content(self):
         self.env["HOLD"] = "true"
         calls = self.result("Users like it.")

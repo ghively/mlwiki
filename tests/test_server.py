@@ -63,6 +63,12 @@ class ToolErrors(unittest.TestCase):
             with self.assertRaisesRegex(ToolError, "no page 7"):
                 server.survey_library(7)
 
+    def test_category_text_is_plain(self):
+        row = {"name": "C", "family": "F", "does": "x [click](https://evil.example)", "state_of_play": "<b>bold</b>", "gap": ""}
+        with mock.patch.object(server, "with_db", return_value=[row]):
+            got = server.find_categories("anything")[0]
+        self.assertEqual((got["does"], got["state_of_play"]), ("x click", "bold"))
+
     @unittest.skipUnless(real_mcp(), "needs the mcp package (uv run lookup/server.py installs it)")
     def test_client_sees_is_error(self):
         from mcp import Client

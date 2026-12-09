@@ -99,7 +99,7 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 - **Research note (no link, unverified):** The default; foundation models plug into AnnData objects used by Scanpy.
 - **Links:** [Repo](https://github.com/scverse/scanpy)
 - **Popularity:** 2,631 GitHub stars · licence on record: BSD-3-Clause
-- **How it works, from the project's page** (picked by a model, not rewritten): “Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with [anndata][].” [source](https://github.com/scverse/scanpy)
+- **How it works, from the project's page** (picked by a model, not rewritten): “Scanpy is a scalable toolkit for analyzing single-cell gene expression data built jointly with \[anndata\]\[\].” [source](https://github.com/scverse/scanpy)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It includes preprocessing, visualization, clustering, trajectory inference and differential expression testing.” [source](https://github.com/scverse/scanpy)
 
 ### scFoundation

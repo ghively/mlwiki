@@ -146,7 +146,7 @@ There are no open, multilingual grooming classifiers with released training data
 - **Links:** [Hugging Face](https://huggingface.co/sonyinteractive/grooming-risk-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [embeddinggemma and Qwen3-VL-Embedding (Frigate semantic search)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#embeddinggemma-and-qwen3-vl-embedding-frigate-semantic-search)
 - **Popularity:** 3 Hugging Face likes · 33 recent downloads · licence on record: apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “The model pairs a sentence encoder with a lightweight classification head, producing a single grooming-risk score in [0, 1] for each conversation, where higher values indicate greater risk.” [source](https://huggingface.co/sonyinteractive/grooming-risk-classifier)
+- **How it works, from the project's page** (picked by a model, not rewritten): “The model pairs a sentence encoder with a lightweight classification head, producing a single grooming-risk score in \[0, 1\] for each conversation, where higher values indicate greater risk.” [source](https://huggingface.co/sonyinteractive/grooming-risk-classifier)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Very short, single-message inputs are out of distribution and should not be expected to score reliably.” “The underlying sentence encoder is multilingual, but this classifier's grooming-risk performance has not been validated in other languages.” [source](https://huggingface.co/sonyinteractive/grooming-risk-classifier)
 
 ### TF-IDF plus linear classifiers and regex for contact-info detection

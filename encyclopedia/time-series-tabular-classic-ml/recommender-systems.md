@@ -60,7 +60,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Framework for comparing recommenders that use extra data such as item text, images or social links; ships classic models (MF, BPR, LightGCN), sequential models (SASRec, TIGER) and multimodal ones (VBPR) with split and metric tooling and ANN search.
 - **Good at:** Multimodal and cold-start recommenders with fair experiment code; light core dependencies.
 - **Weak at:** A research framework rather than a deployable engine, although a Flask serving extra exists.
-- **What people say:** The README says an ACM RecSys 2023 tutorial recommended it for evaluation and reproducibility. Most-commented GitHub issues (read this pass): "[Expand my own dataset?]" (17 comments); "Unable to Install Cornac on Mac" (15 comments); "Add Sequential Recommendation models" (14 comments).
+- **What people say:** The README says an ACM RecSys 2023 tutorial recommended it for evaluation and reproducibility. Most-commented GitHub issues (read this pass): "\[Expand my own dataset?\]" (17 comments); "Unable to Install Cornac on Mac" (15 comments); "Add Sequential Recommendation models" (14 comments).
 - **Links:** [Repo](https://github.com/PreferredAI/cornac)
 - **Discussion:** [1](https://github.com/PreferredAI/cornac/issues/235) · [2](https://github.com/PreferredAI/cornac/issues/611)
 - **Popularity:** 1,066 GitHub stars · licence on record: Apache-2.0
@@ -190,7 +190,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Self-hosted learning-to-rank service that reranks the results of your existing search or recommendation with a LambdaMART/XGBoost model fed by click and impression events, plus ALS similar-item lists.
 - **Good at:** Adding personalised reranking to an existing search stack without a data-science team.
 - **Weak at:** Only reranks candidates you already have; needs event logging and Redis outside the demo mode.
-- **What people say:** Most-commented GitHub issues (read this pass): "scala.MatchError: config.yml (of class java.lang.String)" (16 comments); "Facing Issue while running the metarank [DecodingFailure]" (7 comments); "java.util.NoSuchElementException: head of empty list" (7 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "scala.MatchError: config.yml (of class java.lang.String)" (16 comments); "Facing Issue while running the metarank \[DecodingFailure\]" (7 comments); "java.util.NoSuchElementException: head of empty list" (7 comments).
 - **Links:** [Repo](https://github.com/metarank/metarank)
 - **Discussion:** [1](https://github.com/metarank/metarank/issues/310) · [2](https://github.com/metarank/metarank/issues/644)
 - **Popularity:** 2,462 GitHub stars · licence on record: Apache-2.0
@@ -228,7 +228,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Unified PyTorch library with about 94 general, sequential, context-aware and knowledge-graph recommenders and formatted copies of dozens of benchmark datasets.
 - **Good at:** Reproducing and comparing many published models under one config system.
 - **Weak at:** Academic-use wording muddies commercial use; last tagged release was early 2025.
-- **What people say:** Most-commented GitHub issues (read this pass): "how to load from pth file which created earlier and get prediction in recb…" (59 comments); "RuntimeError: gather_out_cuda(): Expected dtype int64 for index" (25 comments); "[💡SUG] Top-N Evaluations on Labled data (label created by rating threshold)" (25 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "how to load from pth file which created earlier and get prediction in recb…" (59 comments); "RuntimeError: gather_out_cuda(): Expected dtype int64 for index" (25 comments); "\[💡SUG\] Top-N Evaluations on Labled data (label created by rating threshold)" (25 comments).
 - **Links:** [Repo](https://github.com/RUCAIBox/RecBole)
 - **Discussion:** [1](https://github.com/RUCAIBox/RecBole/issues/964) · [2](https://github.com/RUCAIBox/RecBole/issues/707)
 - **Popularity:** 4,630 GitHub stars · licence on record: MIT
@@ -255,7 +255,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Notebook-driven collection of best-practice recommender implementations (ALS, SAR, NCF, LightGCN, SASRec, xDeepFM, Wide and Deep, news recommenders, LightGBM and Vowpal Wabbit) with data splitting and evaluation utilities.
 - **Good at:** Seeing many algorithm families on one dataset with shared evaluation code.
 - **Weak at:** An examples repo, not a service; dependency stack is heavy and the algorithms are a snapshot of 2018-2022 practice.
-- **What people say:** The repo is large (about 22k stars) and the project says release 1.2.1 in 2025 fixed dependency bugs and improved security. Most-commented GitHub issues (read this pass): "[BUG] Spark smoke test error with Criteo" (27 comments); "[FEATURE] Create ADO pipeline for generating pypi package" (24 comments); "[ASK] In NCF Deep dive and ncf_movielens notebook, I used my own dataset i…" (19 comments).
+- **What people say:** The repo is large (about 22k stars) and the project says release 1.2.1 in 2025 fixed dependency bugs and improved security. Most-commented GitHub issues (read this pass): "\[BUG\] Spark smoke test error with Criteo" (27 comments); "\[FEATURE\] Create ADO pipeline for generating pypi package" (24 comments); "\[ASK\] In NCF Deep dive and ncf_movielens notebook, I used my own dataset i…" (19 comments).
 - **Links:** [Repo](https://github.com/recommenders-team/recommenders)
 - **Discussion:** [1](https://github.com/recommenders-team/recommenders/issues/1615) · [2](https://github.com/recommenders-team/recommenders/issues/1408)
 - **Popularity:** 22,026 GitHub stars · licence on record: MIT
@@ -304,7 +304,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Self-attentive sequential recommender that predicts the next item from a user's recent history; the PyTorch port is still updated.
 - **Good at:** Next-item recommendation from click or purchase sequences with tiny models.
 - **Weak at:** Original TensorFlow repo untouched since 2023; ID-based, so poor at brand-new items.
-- **What people say:** Cornac and Microsoft Recommenders both ship SASRec implementations, which shows it is a standard baseline. Most-commented GitHub issues (read this pass): "process ml-1m dataset" (12 comments); "some question of dataset" (11 comments); "Why put test[u][0] into the item_index list ??" (8 comments).
+- **What people say:** Cornac and Microsoft Recommenders both ship SASRec implementations, which shows it is a standard baseline. Most-commented GitHub issues (read this pass): "process ml-1m dataset" (12 comments); "some question of dataset" (11 comments); "Why put test\[u\]\[0\] into the item_index list ??" (8 comments).
 - **Links:** [Repo](https://github.com/pmixer/SASRec.pytorch)
 - **Discussion:** [1](https://github.com/pmixer/SASRec.pytorch/issues/3) · [2](https://github.com/pmixer/SASRec.pytorch/issues/46)
 - **Popularity:** 617 GitHub stars · licence on record: Apache-2.0

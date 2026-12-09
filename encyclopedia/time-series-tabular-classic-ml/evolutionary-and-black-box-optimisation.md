@@ -77,7 +77,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Bayesian optimisation in PyTorch (BoTorch) and an adaptive-experimentation platform (Ax) with multi-objective and constrained support.
 - **Good at:** Sample-efficient tuning of expensive evaluations.
 - **Weak at:** Heavier than Optuna for simple searches; Gaussian-process cost grows with trials.
-- **What people say:** Most-commented GitHub issues (read this pass): "Modifying Knowledge Gradient for time-dependent kernels" (37 comments); "Numerical issue with cholesky decomposition (even with normalization)" (36 comments); "[Feature Request] Implement most likely heteroskedastic GP and write a tut…" (35 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "Modifying Knowledge Gradient for time-dependent kernels" (37 comments); "Numerical issue with cholesky decomposition (even with normalization)" (36 comments); "\[Feature Request\] Implement most likely heteroskedastic GP and write a tut…" (35 comments).
 - **Links:** [Repo](https://github.com/meta-pytorch/botorch) · [Home](https://github.com/meta/Ax)
 - **Discussion:** [1](https://github.com/meta-pytorch/botorch/issues/578) · [2](https://github.com/meta-pytorch/botorch/issues/179)
 - **Popularity:** 3,664 GitHub stars · licence on record: MIT
@@ -91,7 +91,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Lightweight NumPy CMA-ES with CMA-ES-with-Margin for integer variables and other variants; used as Optuna's CMA sampler.
 - **Good at:** Small dependency footprint and clean ask-tell API.
 - **Weak at:** Fewer features than pycma.
-- **What people say:** Most-commented GitHub issues (read this pass): "why is the Optuna CMA-ES sampler better than my custom cmaes code?" (12 comments); "[Bug] Negative eigenvalue" (9 comments); "question about _xnes" (8 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "why is the Optuna CMA-ES sampler better than my custom cmaes code?" (12 comments); "\[Bug\] Negative eigenvalue" (9 comments); "question about _xnes" (8 comments).
 - **Links:** [Repo](https://github.com/CyberAgentAILab/cmaes)
 - **Discussion:** [1](https://github.com/CyberAgentAILab/cmaes/issues/163) · [2](https://github.com/CyberAgentAILab/cmaes/issues/36)
 - **Popularity:** 518 GitHub stars · licence on record: MIT
@@ -142,7 +142,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** JAX library of 30+ evolution strategies (CMA-ES, Sep-CMA-ES, xNES, OpenAI-ES, PGPE, ARS, DE, PSO) with a shared ask-eval-tell API that compiles onto CPU, GPU or TPU.
 - **Good at:** Fast vectorised ES on accelerators and for neuroevolution.
 - **Weak at:** Requires a working JAX install; version 0.3.x API is still evolving.
-- **What people say:** Most-commented GitHub issues (read this pass): "Strategy Save/Load Example" (8 comments); "A GNN-based Meta-Learning Method for Sparse Portfolio Optimization" (6 comments); "[Feature request] Integration with optax" (6 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "Strategy Save/Load Example" (8 comments); "A GNN-based Meta-Learning Method for Sparse Portfolio Optimization" (6 comments); "\[Feature request\] Integration with optax" (6 comments).
 - **Links:** [Repo](https://github.com/RobertTLange/evosax) · [Home](https://roberttlange.github.io/evosax)
 - **Discussion:** [1](https://github.com/RobertTLange/evosax/issues/28) · [2](https://github.com/RobertTLange/evosax/issues/37)
 - **Popularity:** 810 GitHub stars · licence on record: Apache-2.0
@@ -199,7 +199,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Open-source Python interface and service for black-box and hyperparameter optimisation with Gaussian-process bandit and evolutionary algorithms.
 - **Good at:** Study-based client-server tuning across many workers.
 - **Weak at:** More infrastructure than a local library.
-- **What people say:** Most-commented GitHub issues (read this pass): "Issue running notebook" (18 comments); "PyGlove interface errors with google-vizier 0.1.13" (11 comments); "pip install google-vizier[jax] failed" (9 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "Issue running notebook" (18 comments); "PyGlove interface errors with google-vizier 0.1.13" (11 comments); "pip install google-vizier\[jax\] failed" (9 comments).
 - **Links:** [Repo](https://github.com/google/vizier)
 - **Discussion:** [1](https://github.com/google/vizier/issues/162) · [2](https://github.com/google/vizier/issues/1044)
 - **Popularity:** 1,684 GitHub stars · licence on record: Apache-2.0
@@ -332,7 +332,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Open implementation of the AlphaEvolve idea: an LLM mutates programs while MAP-Elites and island populations select by your scoring function.
 - **Good at:** Optimising any code you can score automatically, with any OpenAI-compatible endpoint (including a local server) as the mutator.
 - **Weak at:** The Quick Start defaults to a hosted Gemini model and the README gives no guidance for small local models; results depend on the LLM.
-- **What people say:** Most-commented GitHub issues (read this pass): "Not respecting the EVOLVE-BLOCK-START / END markers" (22 comments); "[feature] Implement ideas from the Darwin-Godel Machine paper to evolve th…" (20 comments); "Seems a new circle packing result (2.635977) when reproducing your example…" (18 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "Not respecting the EVOLVE-BLOCK-START / END markers" (22 comments); "\[feature\] Implement ideas from the Darwin-Godel Machine paper to evolve th…" (20 comments); "Seems a new circle packing result (2.635977) when reproducing your example…" (18 comments).
 - **Links:** [Repo](https://github.com/algorithmicsuperintelligence/openevolve) · [Paper](https://huggingface.co/papers/2511.20987)
 - **Discussion:** [1](https://huggingface.co/papers/2511.20987) · [2](https://github.com/algorithmicsuperintelligence/openevolve/issues/106) · [3](https://github.com/algorithmicsuperintelligence/openevolve/issues/53)
 - **Popularity:** 7,924 GitHub stars · licence on record: Apache-2.0
@@ -425,7 +425,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Libraries for MAP-Elites and related quality-diversity methods that return a whole archive of high-performing but different solutions; QDax runs them in JAX on accelerators.
 - **Good at:** Producing varied solution repertoires for robots, games and design.
 - **Weak at:** Research-oriented APIs.
-- **What people say:** Most-commented GitHub issues (read this pass): "[BUG] std::__1::system_error: condition_variable wait failed: Invalid argu…" (10 comments); "[FEATURE REQUEST] Adjustments to use negative objectives (cost)?" (10 comments); "[BUG] GradientArboresenceEmitter bounds leads to internal indexing issue" (10 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "\[BUG\] std::__1::system_error: condition_variable wait failed: Invalid argu…" (10 comments); "\[FEATURE REQUEST\] Adjustments to use negative objectives (cost)?" (10 comments); "\[BUG\] GradientArboresenceEmitter bounds leads to internal indexing issue" (10 comments).
 - **Links:** [Repo](https://github.com/icaros-usc/pyribs) · [Home](https://github.com/adaptive-intelligent-robotics/QDax)
 - **Discussion:** [1](https://github.com/icaros-usc/pyribs/issues/175) · [2](https://github.com/icaros-usc/pyribs/issues/283)
 - **Popularity:** 272 GitHub stars · licence on record: MIT

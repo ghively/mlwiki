@@ -140,8 +140,8 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 ## Where to watch
 
-- https://arxiv.org/abs/2506.02153
-- https://research.nvidia.com/labs/lpr/slm-agents
-- https://github.com/huggingface/smolagents
-- https://github.com/HazyResearch/minions
-- https://neurips.cc/virtual/2026/173771
+- <https://arxiv.org/abs/2506.02153>
+- <https://research.nvidia.com/labs/lpr/slm-agents>
+- <https://github.com/huggingface/smolagents>
+- <https://github.com/HazyResearch/minions>
+- <https://neurips.cc/virtual/2026/173771>

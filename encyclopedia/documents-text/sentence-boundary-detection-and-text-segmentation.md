@@ -50,7 +50,7 @@ No small open model handles sentence splitting inside code, tables or heavily ma
 - **What it does:** Lightweight chunking library for RAG with token, sentence, semantic, late and neural chunkers, plus a pipeline API and self-hosted REST server.
 - **Good at:** Fast, small install (about 49 MB) and many chunking strategies behind one API; works with local sentence-transformers models.
 - **Weak at:** Speed and size figures are self-reported; the quality of semantic chunking depends on the embedding model you plug in.
-- **What people say:** Its maintainers use Chonkie to chunk large volumes of text for deep research agents that keep reports updated, and they found it slow at that scale. That led to a faster chunker, FastChunker, installable with pip install chonkie[fast].
+- **What people say:** Its maintainers use Chonkie to chunk large volumes of text for deep research agents that keep reports updated, and they found it slow at that scale. That led to a faster chunker, FastChunker, installable with pip install chonkie\[fast\].
 - **Links:** [Repo](https://github.com/chonkie-inc/chonkie)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46501666) · [2](https://news.ycombinator.com/item?id=46502188)
 - **Popularity:** 4,858 GitHub stars · licence on record: MIT

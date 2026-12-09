@@ -71,7 +71,7 @@ No independent, neutral benchmark across heuristic extractors and the new small-
 - **What it does:** Python article extractor derived from the original Goose.
 - **Good at:** Article text plus top image and metadata.
 - **Weak at:** Ranks low in recent extraction comparisons.
-- **What people say:** Users say goose3 works well for article extraction, and one found it succeeded more often than trafilatura and newspaper3k. Another uses it to scrape article information, and a feature request asks it to strip footnote markers such as [1] from Wikipedia articles.
+- **What people say:** Users say goose3 works well for article extraction, and one found it succeeded more often than trafilatura and newspaper3k. Another uses it to scrape article information, and a feature request asks it to strip footnote markers such as \[1\] from Wikipedia articles.
 - **Links:** [Repo](https://github.com/goose3/goose3)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=40029033) · [2](https://news.ycombinator.com/item?id=37871943) · [3](https://github.com/goose3/goose3/issues/105)
 - **Popularity:** 916 GitHub stars · licence on record: Apache-2.0

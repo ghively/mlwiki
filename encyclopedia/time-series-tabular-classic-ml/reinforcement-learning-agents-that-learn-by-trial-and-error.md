@@ -308,7 +308,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** MuJoCo is the standard open physics simulator for robot RL; Playground adds ready robot tasks and GPU-parallel training with real-robot deployment demos (SO-101 arm pick-and-place).
 - **Good at:** Fast, accurate contact physics and many ready control tasks.
 - **Weak at:** GPU-parallel training needs an NVIDIA card; the JAX/MJX benchmark environments are no longer on PyPI after 0.2.0 per the README.
-- **What people say:** Most-commented GitHub issues (read this pass): "use the python version of mujoco3.2.6 under win11, an OSError: [WinError 1…" (39 comments); "AMD GPU: GUI is rendered incorrectly all over the window" (38 comments); "MuJoCo Unity Plugin" (29 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "use the python version of mujoco3.2.6 under win11, an OSError: \[WinError 1…" (39 comments); "AMD GPU: GUI is rendered incorrectly all over the window" (38 comments); "MuJoCo Unity Plugin" (29 comments).
 - **Links:** [Repo](https://github.com/google-deepmind/mujoco) · [Home](https://github.com/google-deepmind/mujoco_playground)
 - **Discussion:** [1](https://github.com/google-deepmind/mujoco/issues/2275) · [2](https://github.com/google-deepmind/mujoco/issues/639)
 - **Popularity:** 18,676 GitHub stars · licence on record: Apache-2.0
@@ -335,7 +335,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** PettingZoo is the multi-agent environment API, Minigrid supplies simple grid-world tasks and Minari is a standard format for offline-RL datasets.
 - **Good at:** Multi-agent experiments, quick toy tasks and shareable offline datasets.
 - **Weak at:** Environment suites for research rather than applications.
-- **What people say:** Most-commented GitHub issues (read this pass): "[Proposal] A unified multi-agent environment API" (31 comments); "Error with Tiger-Deer Env: Selecting Invalid Agent." (20 comments); "Migration to pettingzoo.wrappers" (18 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "\[Proposal\] A unified multi-agent environment API" (31 comments); "Error with Tiger-Deer Env: Selecting Invalid Agent." (20 comments); "Migration to pettingzoo.wrappers" (18 comments).
 - **Links:** [Repo](https://github.com/Farama-Foundation/PettingZoo) · [Home](https://github.com/Farama-Foundation/Minari)
 - **Discussion:** [1](https://github.com/Farama-Foundation/PettingZoo/issues/803) · [2](https://github.com/Farama-Foundation/PettingZoo/issues/209)
 - **Popularity:** 3,561 GitHub stars · licence on record: MIT
@@ -387,7 +387,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Training framework around SB3 with tuned hyperparameters, Optuna tuning, video recording and a hub of pretrained agents.
 - **Good at:** Starting from known-good hyperparameters per environment.
 - **Weak at:** Tied to SB3 conventions.
-- **What people say:** Pretrained sb3 agents on the Hugging Face Hub (CartPole, LunarLander, Atari) are the most-visible artefacts, with only a few hundred downloads each. Most-commented GitHub issues (read this pass): "Cleanup code" (28 comments); "[Question] Inconsistent training of Panda manipulation tasks" (19 comments); "[question] Cannot enjoy the trained agents." (17 comments).
+- **What people say:** Pretrained sb3 agents on the Hugging Face Hub (CartPole, LunarLander, Atari) are the most-visible artefacts, with only a few hundred downloads each. Most-commented GitHub issues (read this pass): "Cleanup code" (28 comments); "\[Question\] Inconsistent training of Panda manipulation tasks" (19 comments); "\[question\] Cannot enjoy the trained agents." (17 comments).
 - **Links:** [Hugging Face](https://huggingface.co/sb3/ppo-CartPole-v1) · [Repo](https://github.com/DLR-RM/rl-baselines3-zoo)
 - **Discussion:** [1](https://github.com/DLR-RM/rl-baselines3-zoo/issues/5) · [2](https://github.com/DLR-RM/rl-baselines3-zoo/issues/322)
 - **Popularity:** 2,918 GitHub stars · 365 recent downloads · licence on record: MIT
@@ -414,7 +414,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Sample Factory is a high-throughput asynchronous PPO trainer for single machines; EnvPool is a C++ vectorised environment engine for Atari and MuJoCo.
 - **Good at:** Squeezing more experience per second from one desktop.
 - **Weak at:** Less beginner-friendly than SB3.
-- **What people say:** Most-commented GitHub issues (read this pass): "Cannot reproduce scores on dmlab-30" (28 comments); "Adding an aysnc Rainbow-style DQN to the algorithms default" (23 comments); "[question] OpenAI Gym Env?" (17 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "Cannot reproduce scores on dmlab-30" (28 comments); "Adding an aysnc Rainbow-style DQN to the algorithms default" (23 comments); "\[question\] OpenAI Gym Env?" (17 comments).
 - **Links:** [Repo](https://github.com/alex-petrenko/sample-factory) · [Home](https://github.com/sail-sg/envpool)
 - **Discussion:** [1](https://github.com/alex-petrenko/sample-factory/issues/109) · [2](https://github.com/alex-petrenko/sample-factory/issues/47)
 - **Popularity:** 1,032 GitHub stars · licence on record: MIT
@@ -494,7 +494,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Modular PyTorch RL primitives on TensorDict (collectors, replay buffers, losses) with PPO, SAC, DQN, TD3, IQL, CQL, Decision Transformer, Dreamer, TD-MPC2 and GRPO and wrappers for Gymnasium, Brax, PettingZoo and OpenSpiel.
 - **Good at:** Building custom RL pipelines in native PyTorch with swappable parts.
 - **Weak at:** Released as a PyTorch beta feature so breaking changes can occur; steeper than SB3.
-- **What people say:** Most-commented GitHub issues (read this pass): "[Feature Request] Examples Suggestion" (35 comments); "[BUG] Incorrect reset handling in collectors" (33 comments); "[BUG] Throughput vs Gym AsyncVectorEnv" (32 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "\[Feature Request\] Examples Suggestion" (35 comments); "\[BUG\] Incorrect reset handling in collectors" (33 comments); "\[BUG\] Throughput vs Gym AsyncVectorEnv" (32 comments).
 - **Links:** [Repo](https://github.com/pytorch/rl)
 - **Discussion:** [1](https://github.com/pytorch/rl/issues/861) · [2](https://github.com/pytorch/rl/issues/937)
 - **Popularity:** 3,645 GitHub stars · licence on record: MIT

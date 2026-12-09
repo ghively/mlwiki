@@ -54,5 +54,18 @@ class NewEntry(unittest.TestCase):
             self.assertIsNone(safety.clean_entry({**self.base, **patch}), patch)
 
 
+class Unlink(unittest.TestCase):
+    """Text shown on pages as it is: it keeps its words but can never become a link."""
+    def test_markdown_links_and_images(self):
+        self.assertEqual(safety.unlink("See [docs](javascript:x) ![p](http://a.example/p.png)now"), "See docs now")
+
+    def test_brackets_cannot_form_a_link(self):
+        self.assertEqual(safety.unlink("optional [words]"), "optional \\[words\\]")
+
+    def test_bare_addresses_become_code(self):
+        self.assertEqual(safety.unlink("paper (https://arxiv.org/abs/1). Or www.evil.example"),
+                         "paper (`https://arxiv.org/abs/1`). Or `www.evil.example`")
+
+
 if __name__ == "__main__":
     unittest.main()

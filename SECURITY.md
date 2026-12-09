@@ -11,7 +11,7 @@ An unattended agent reads text written by strangers and publishes to a public re
 | Threat | Controls |
 |---|---|
 | Prompt injection via model cards, comments or web pages | Third-party text is fenced and declared untrusted; the model has no shell, file or repository tools; replies must match a JSON schema |
-| Hostile output reaching pages | Sanitised in `agent/safety.py`, checked again by `tools/validate.py`, HTML escaped by the page builder |
+| Hostile output reaching pages | Sanitised in `agent/safety.py`, checked again by `tools/validate.py` (entry and category text, and the agent state before it is pushed), HTML escaped and links neutralised by the page builder |
 | Invented or malicious links | Only links that were supplied to the model, or returned by its search, and are plain http(s) |
 | A poisoned model card getting listed | Minimum popularity, model judgement, field checks, a cap on new entries per run |
 | Compromised dependency | Hash-pinned packages, SHA-pinned actions, Dependabot; that job cannot write, and the writing job takes only data files from it |

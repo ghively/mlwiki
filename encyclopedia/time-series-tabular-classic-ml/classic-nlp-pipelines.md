@@ -69,7 +69,7 @@ No small permissively licensed open replacement for the non-commercial fastText 
 - **What it does:** Java toolkit for tokenisation, sentence detection, POS, chunking, NER and language detection using maximum-entropy and perceptron models.
 - **Good at:** NLP inside Java services with a permissive licence.
 - **Weak at:** Models older and weaker than modern neural taggers.
-- **What people say:** Most-commented GitHub issues (read this pass): "[OPENNLP-758] Unsupervised WSD techniques" (25 comments); "[OPENNLP-757] Supervised WSD techniques" (21 comments); "[OPENNLP-801] WSD should not include pre-processing" (17 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "\[OPENNLP-758\] Unsupervised WSD techniques" (25 comments); "\[OPENNLP-757\] Supervised WSD techniques" (21 comments); "\[OPENNLP-801\] WSD should not include pre-processing" (17 comments).
 - **Links:** [Repo](https://github.com/apache/opennlp)
 - **Discussion:** [1](https://github.com/apache/opennlp/issues/1610) · [2](https://github.com/apache/opennlp/issues/1609)
 - **Popularity:** 1,606 GitHub stars · licence on record: Apache-2.0
@@ -486,7 +486,7 @@ No small permissively licensed open replacement for the non-commercial fastText 
 - **What it does:** Trainable C++ pipeline for tokenising, tagging, lemmatising and dependency parsing with Universal Dependencies models in many languages.
 - **Good at:** Light, fast multilingual UD parsing from a command line or binding.
 - **Weak at:** Pretrained models carry a non-commercial share-alike licence.
-- **What people say:** Most-commented GitHub issues (read this pass): "congratulations on udpipe-future" (30 comments); "[OS X] pip install, fatal error: 'atomic' file not found" (28 comments); "address sanitiser issues when using ufal::udpipe::model::load" (25 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "congratulations on udpipe-future" (30 comments); "\[OS X\] pip install, fatal error: 'atomic' file not found" (28 comments); "address sanitiser issues when using ufal::udpipe::model::load" (25 comments).
 - **Links:** [Repo](https://github.com/ufal/udpipe)
 - **Discussion:** [1](https://github.com/ufal/udpipe/issues/74) · [2](https://github.com/ufal/udpipe/issues/8)
 - **Popularity:** 426 GitHub stars · licence on record: MPL-2.0

@@ -51,7 +51,7 @@ No maintained open ATT&CK mapper that covers the full technique set; TRAM covers
 **library** · by community (fhightower; pedramamini) · regex rules params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: LGPL-3.0 (ioc-finder); GPL-2.0 (iocextract) · released 2018-01 · maintained
 
 - **What it does:** Rule-based extraction of indicators of compromise (IPs, domains, hashes, URLs, defanged forms) from text.
-- **Good at:** Reliable and deterministic for indicators; handles defanging such as hxxp and [.].
+- **Good at:** Reliable and deterministic for indicators; handles defanging such as hxxp and \[.\].
 - **Weak at:** Does not understand context or entity roles; no ATT&CK mapping.
 - **Links:** [Repo](https://github.com/fhightower/ioc-finder)
 - **Popularity:** 182 GitHub stars · licence on record: LGPL-3.0

@@ -74,7 +74,7 @@ No maintained, permissively licensed body-part detector exists that is free of t
 - **What it does:** EVA02-base classifier that scores four levels (neutral, low, medium, high) instead of a yes/no, trained on 100,000 synthetically labelled images including AI-generated content.
 - **Good at:** Graded output lets you set different cut-offs per audience; handles AI-generated images explicitly; MIT licence.
 - **Weak at:** Larger and slower than the tiny classifiers; labels are synthetic (model-generated) so the 'medium' and 'low' boundaries are fuzzy.
-- **What people say:** Adopted quickly (hundreds of thousands of downloads). A Hub discussion titled 'NSFW Levels Clarification [Potential Bug]' shows people asking what the middle levels actually mean.
+- **What people say:** Adopted quickly (hundreds of thousands of downloads). A Hub discussion titled 'NSFW Levels Clarification \[Potential Bug\]' shows people asking what the middle levels actually mean.
 - **Links:** [Hugging Face](https://huggingface.co/Freepik/nsfw_image_detector)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/eva02_base_patch14_448.mim_in22k_ft_in22k_in1k](https://huggingface.co/timm/eva02_base_patch14_448.mim_in22k_ft_in22k_in1k)
 - **Discussion:** [1](https://huggingface.co/Freepik/nsfw_image_detector/discussions/3)

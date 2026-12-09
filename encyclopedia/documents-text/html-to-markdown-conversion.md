@@ -107,7 +107,7 @@ No permissively licensed small model that is both fast and faithful on arbitrary
 - **What it does:** Python article extractor (fork of Goose) returning main text, title, date, images and metadata from a page.
 - **Good at:** Clean article text and metadata with few dependencies.
 - **Weak at:** No Markdown output of its own and less accurate on non-article pages than trafilatura.
-- **What people say:** Users say goose3 has worked well for article extraction, succeeding more often than trafilatura and newspaper3k for one commenter, and another uses it to scrape article information. A known gap is that footnote markers such as [1] are left in the text of Wikipedia articles.
+- **What people say:** Users say goose3 has worked well for article extraction, succeeding more often than trafilatura and newspaper3k for one commenter, and another uses it to scrape article information. A known gap is that footnote markers such as \[1\] are left in the text of Wikipedia articles.
 - **Links:** [Repo](https://github.com/goose3/goose3)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=40029033) · [2](https://news.ycombinator.com/item?id=37871943) · [3](https://github.com/goose3/goose3/issues/105)
 - **Popularity:** 916 GitHub stars · licence on record: Apache-2.0

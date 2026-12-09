@@ -110,7 +110,7 @@ There is no easy single-machine path for terabyte-scale fuzzy dedup: users hit m
 
 ## Where to watch
 
-- https://github.com/huggingface/datatrove
-- https://github.com/modelscope/data-juicer
-- https://github.com/NVIDIA-NeMo/Curator
-- https://github.com/ekzhu/datasketch
+- <https://github.com/huggingface/datatrove>
+- <https://github.com/modelscope/data-juicer>
+- <https://github.com/NVIDIA-NeMo/Curator>
+- <https://github.com/ekzhu/datasketch>

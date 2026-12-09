@@ -197,7 +197,7 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **Links:** [Repo](https://github.com/OHF-Voice/piper1-gpl) · [Home](https://rhasspy.github.io/piper-samples/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41762586)
 - **Popularity:** 6,500 GitHub stars · licence on record: GPL-3.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “A fast and local neural text-to-speech engine that embeds [espeak-ng][] for phonemization.” [source](https://github.com/OHF-Voice/piper1-gpl)
+- **How it works, from the project's page** (picked by a model, not rewritten): “A fast and local neural text-to-speech engine that embeds \[espeak-ng\]\[\] for phonemization.” [source](https://github.com/OHF-Voice/piper1-gpl)
 - **Discussions that name it:** [1](https://github.com/OHF-Voice/piper1-gpl/issues/7) · [2](https://github.com/OHF-Voice/piper1-gpl/issues/81) · [3](https://github.com/OHF-Voice/piper1-gpl/issues/16)
 
 ### QuickPiperAudiobook

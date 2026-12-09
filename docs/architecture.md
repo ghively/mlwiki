@@ -16,13 +16,15 @@ A run does four things: **collect** the previous batch, **sweep** for new models
 
 ## Publishing (`tools/publish.sh`)
 
-1. `agent/state.json` is pushed to `main` first, with rebase and retry, so a paid batch is never lost.
+1. `agent/state.json` is pushed to `main` first, with rebase and retry, so a paid batch is never lost. Before that push, `tools/validate.py --state-only` checks its shape: only the agent's own fields, with the right types, plain batch ids and no secrets. A state file that fails is not pushed, and the run fails.
 2. Content goes on a branch with a pull request.
 3. `tools/validate.py` decides: pass merges it, fail leaves it open and fails the run.
 
 ## What the gate checks
 
-Only changed content is judged: valid JSON; no entries removed; at most 60 new entries; plain text with no HTML, Markdown links or URLs; link fields that are plain http(s); nothing that looks like a secret, private address or home path; footprint within scope; no batch with more than 20% failed requests.
+Only changed content is judged: valid JSON; no entries removed; at most 60 new entries; plain text with no HTML, Markdown links or URLs, in entries and in category text (what it does, state of play, what's missing, uses, where to watch); link fields that are plain http(s); nothing that looks like a secret, private address or home path; footprint within scope; no batch with more than 20% failed requests; the agent state in the shape described above.
+
+The page builder also treats all of this text as untrusted when it renders it: HTML is escaped, and Markdown links, brackets and bare addresses are neutralised, so text can never become a link.
 
 ## Build-out (`.github/workflows/build-out.yml`)
 

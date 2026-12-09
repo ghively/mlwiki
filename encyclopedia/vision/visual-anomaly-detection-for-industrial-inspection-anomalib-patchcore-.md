@@ -28,7 +28,7 @@ Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly 
 | [PaDiM](#padim) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, npu | Apache-2.0 (via Anomalib) | maintained |
 | [PatchCore](#patchcore) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd | Apache-2.0 | maintained |
 | [SimpleNet](#simplenet) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
-| [WinCLIP](#winclip) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT (community re-implementation); Anomalib via [clip] extra | maintained |
+| [WinCLIP](#winclip) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT (community re-implementation); Anomalib via \[clip\] extra | maintained |
 | [DRAEM](#draem) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [Mahalanobis feature-distribution baseline](#mahalanobis-feature-distribution-baseline) | classical-method | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [Segment-Any-Anomaly](#segment-any-anomaly) | library | 6 GB | ≤16 GB | nvidia | MIT | stale |
@@ -155,7 +155,7 @@ Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly 
 
 ### WinCLIP
 
-**neural-model** · by AWS AI (paper); Anomalib and community ports · ViT-B CLIP (~150M) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT (community re-implementation); Anomalib via [clip] extra · released 2023-03 · maintained
+**neural-model** · by AWS AI (paper); Anomalib and community ports · ViT-B CLIP (~150M) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT (community re-implementation); Anomalib via \[clip\] extra · released 2023-03 · maintained
 
 - **What it does:** Zero-/few-shot anomaly classification and segmentation by comparing windowed CLIP image features with 'normal' and 'damaged' text prompts.
 - **Good at:** Works with zero training images; prompts can be edited per product.

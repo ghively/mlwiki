@@ -48,7 +48,7 @@ No small (under 3B) end-to-end model that does speaker-attributed transcription 
 
 **neural-model** · by IBM · 2.1B params · needs about 5 GB of memory (estimate) · runs on nvidia, cpu, apple · licence: Apache-2.0 · released 2026-04 · active
 
-- **What it does:** Speech LLM whose prompt selects plain ASR, speaker-attributed ASR (numbered [Speaker N] tags in arrival order) or word-level timestamps. Weights were updated in October 2026 for better keyword biasing and long-sample timestamps.
+- **What it does:** Speech LLM whose prompt selects plain ASR, speaker-attributed ASR (numbered \[Speaker N\] tags in arrival order) or word-level timestamps. Weights were updated in October 2026 for better keyword biasing and long-sample timestamps.
 - **Good at:** Small and Apache-2.0 with diarization-style output from a single model; no punctuation mode is traded for tags.
 - **Weak at:** The plus model gives no punctuation or capitalisation; speaker labels are by order of appearance, not identity; limited to the languages IBM lists.
 - **Research note (no link, unverified):** Part of IBM's Granite Speech line that is widely mirrored in GGUF; few practitioner reports on its speaker mode yet.

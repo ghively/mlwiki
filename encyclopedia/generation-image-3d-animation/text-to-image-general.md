@@ -26,10 +26,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 | [dflow 2B](#dflow-2b) | neural-model | 8 GB | ≤16 GB | nvidia, apple | MG-BY-NC-2.0 (non-commercial); ComfyUI nodes GPL-3.0 | active |
 | [ERNIE-Image / Turbo](#ernie-image--turbo) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [FLUX 3 Image Klein](#flux-3-image-klein) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX Kommunity License v1.0 (non-commercial; commercial output allowed under US$5M revenue) | active |
-| [FLUX.1 Krea [dev]](#flux1-krea-dev) | neural-model | 10 GB | ≤16 GB | nvidia, amd, apple | FLUX.1-dev Non-Commercial License (gated) | maintained |
-| [FLUX.1-dev (bf16 transformer)](#flux1-dev-bf16-transformer) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 [dev] non-commercial | active |
-| [FLUX.1-Krea-dev (bf16)](#flux1-krea-dev-bf16) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 [dev] non-commercial | active |
-| [FLUX.2 [dev] (Q4_K_M GGUF)](#flux2-dev-q4_k_m-gguf) | neural-model | 22 GB | 32 GB class | nvidia, apple | FLUX [dev] non-commercial | active |
+| [FLUX.1 Krea \[dev\]](#flux1-krea-dev) | neural-model | 10 GB | ≤16 GB | nvidia, amd, apple | FLUX.1-dev Non-Commercial License (gated) | maintained |
+| [FLUX.1-dev (bf16 transformer)](#flux1-dev-bf16-transformer) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 \[dev\] non-commercial | active |
+| [FLUX.1-Krea-dev (bf16)](#flux1-krea-dev-bf16) | neural-model | 24 GB | 32 GB class | nvidia, apple | FLUX.1 \[dev\] non-commercial | active |
+| [FLUX.2 \[dev\] (Q4_K_M GGUF)](#flux2-dev-q4_k_m-gguf) | neural-model | 22 GB | 32 GB class | nvidia, apple | FLUX \[dev\] non-commercial | active |
 | [FLUX.2 klein 4B](#flux2-klein-4b) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [FLUX.2 klein 9B](#flux2-klein-9b) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX Non-Commercial License | active |
 | [HiDream-I1 (Full / Dev / Fast)](#hidream-i1-full--dev--fast) | neural-model | 12 GB | ≤16 GB | nvidia, amd | MIT | maintained |
@@ -63,7 +63,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 | [SVDQuant / Nunchaku (4-bit FLUX and Qwen-Image builds)](#svdquant--nunchaku-4-bit-flux-and-qwen-image-builds) | library | 7 GB | ≤16 GB | nvidia | Weights follow the base model licence (FLUX.1-dev non-commercial); check repo for code licence | active |
 | [Z-Image (base)](#z-image-base) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Z-Image Turbo](#z-image-turbo) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
-| [FLUX.1 schnell / dev](#flux1-schnell--dev) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (schnell); FLUX.1 [dev] Non-Commercial License (dev) | superseded |
+| [FLUX.1 schnell / dev](#flux1-schnell--dev) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (schnell); FLUX.1 \[dev\] Non-Commercial License (dev) | superseded |
 | [Janus-Pro-7B](#janus-pro-7b) | neural-model | 14 GB | ≤16 GB | nvidia | MIT | stale |
 | [Kolors](#kolors) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | stale |
 | [Playground v2.5](#playground-v25) | neural-model | 6 GB | ≤16 GB | nvidia, amd, apple | Playground v2.5 Community License (non-OSI, see card) | superseded |
@@ -171,7 +171,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50125288) · [2](https://news.ycombinator.com/item?id=50124336) · [3](https://news.ycombinator.com/item?id=50120144) · [4](https://news.ycombinator.com/item?id=50105565) · [5](https://news.ycombinator.com/item?id=50124372)
 - **Popularity:** 1,177 Hugging Face likes · 119,244 recent downloads · licence on record: other
 
-### FLUX.1 Krea [dev]
+### FLUX.1 Krea \[dev\]
 
 **neural-model** · by Black Forest Labs with Krea · 11.9B (+T5-XXL, CLIP) params · needs about 10 GB of memory (estimate) · runs on nvidia, amd, apple · licence: FLUX.1-dev Non-Commercial License (gated) · released 2025-07 · maintained
 
@@ -186,18 +186,18 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 
 ### FLUX.1-dev (bf16 transformer)
 
-**neural-model** · by Black Forest Labs · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 [dev] non-commercial · released 2024-08 · active
+**neural-model** · by Black Forest Labs · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 \[dev\] non-commercial · released 2024-08 · active
 
 - **What it does:** 12B rectified-flow text-to-image transformer, full bf16 weights (23.8 GB GGUF F16 equivalent). Footprint is the diffusion transformer only; text encoder and VAE add several GB, so offload the encoder after prompt encoding on a 24 GB card.
 - **Good at:** Prompt adherence, anatomy and the largest LoRA/ControlNet ecosystem of any open image model.
 - **Weak at:** Non-commercial licence; Q8 (12.7 GB) is nearly as good if memory is tight.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-dev) · [Repo](https://huggingface.co/city96/FLUX.1-dev-gguf)
-- **Family** (as declared on Hugging Face): others here built on it: [Hyper-SD](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#hyper-sd), [InfiniteYou (FLUX)](../generation-image-3d-animation/identity-preserving-portraits.md#infiniteyou-flux), [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs), [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union), [FLUX.1 Turbo-Alpha](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-turbo-alpha), [FLUX.1 Krea [dev]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) and 4 more
+- **Family** (as declared on Hugging Face): others here built on it: [Hyper-SD](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#hyper-sd), [InfiniteYou (FLUX)](../generation-image-3d-animation/identity-preserving-portraits.md#infiniteyou-flux), [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs), [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union), [FLUX.1 Turbo-Alpha](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-turbo-alpha), [FLUX.1 Krea \[dev\]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) and 4 more
 - **Popularity:** 16,099 Hugging Face likes · 360,872 recent downloads · licence on record: other
 
 ### FLUX.1-Krea-dev (bf16)
 
-**neural-model** · by Black Forest Labs / Krea · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 [dev] non-commercial · released 2025-07 · active
+**neural-model** · by Black Forest Labs / Krea · 12B params · needs about 24 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX.1 \[dev\] non-commercial · released 2025-07 · active
 
 - **What it does:** Opinionated FLUX.1-dev variant tuned for a less glossy, more photographic look; same 12B size and bf16 footprint.
 - **Good at:** Photographic realism with less over-polished look.
@@ -206,9 +206,9 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **Family** (as declared on Hugging Face): fine-tuned from [FLUX.1-dev (bf16 transformer)](../generation-image-3d-animation/text-to-image-general.md#flux1-dev-bf16-transformer)
 - **Popularity:** 971 Hugging Face likes · 21,668 recent downloads · licence on record: other
 
-### FLUX.2 [dev] (Q4_K_M GGUF)
+### FLUX.2 \[dev\] (Q4_K_M GGUF)
 
-**neural-model** · by Black Forest Labs · 32B params · needs about 22 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX [dev] non-commercial · released 2025-11 · active
+**neural-model** · by Black Forest Labs · 32B params · needs about 22 GB of memory (estimate) · runs on nvidia, apple · licence: FLUX \[dev\] non-commercial · released 2025-11 · active
 
 - **What it does:** 32B transformer with a large Mistral text encoder; Unsloth Q4_K_M transformer is 20.0 GB (Q5_K_M 23.9 GB, Q6_K 27.4 GB, bf16 64 GB). Encoder must be quantised or offloaded.
 - **Good at:** Highest-fidelity open FLUX with built-in multi-reference editing.
@@ -230,7 +230,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **Family** (as declared on Hugging Face): others here built on it: [Pixel Art Sprite LoRA for FLUX.2-klein-4B (Limbicnation)](../generation-image-3d-animation/pixel-art-and-sprites.md#pixel-art-sprite-lora-for-flux2-klein-4b-limbicnation), [FLUX.2 klein 4B 2x2 Sprite Sheet LoRA](../generation-image-3d-animation/sprite-animation.md#flux2-klein-4b-2x2-sprite-sheet-lora)
 - **Discussion:** [1](https://hn.svelte.dev/item/46653721) · [2](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/discussions) · [3](https://t.me/s/rStableDiffusion/62961)
 - **Popularity:** 2,915 GitHub stars · 1,166 Hugging Face likes · 484,870 recent downloads · licence on record: apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 [klein] 4B is a 4 billion parameter rectified flow transformer capable of generating images from text descriptions and supports multi-reference editing capabilities.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
+- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 \[klein\] 4B is a 4 billion parameter rectified flow transformer capable of generating images from text descriptions and supports multi-reference editing capabilities.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Built for applications that require real-time image generation without sacrificing quality, and runs on consumer hardware, with as little as 13GB VRAM.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “While the model can output text, text rendered may be inaccurate or subject to distortion.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **Discussions that name it:** [1](https://github.com/black-forest-labs/flux2/issues/11) · [2](https://github.com/black-forest-labs/flux2/issues/7) · [3](https://github.com/black-forest-labs/flux2/issues/18) · [4](https://news.ycombinator.com/item?id=46689032)
@@ -637,7 +637,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 
 ### FLUX.1 schnell / dev
 
-**neural-model** · by Black Forest Labs · 12B params · needs about 8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 (schnell); FLUX.1 [dev] Non-Commercial License (dev) · released 2024-08 · superseded
+**neural-model** · by Black Forest Labs · 12B params · needs about 8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 (schnell); FLUX.1 \[dev\] Non-Commercial License (dev) · released 2024-08 · superseded
 
 - **What it does:** Previous-generation 12B flow transformer; schnell is the Apache 4-step version, dev the higher-quality non-commercial one with the biggest LoRA library.
 - **Good at:** Large community catalogue, GGUF everywhere, still a good fit for 12 GB cards.

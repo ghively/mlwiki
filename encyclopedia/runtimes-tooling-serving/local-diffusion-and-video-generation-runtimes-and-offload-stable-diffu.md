@@ -101,9 +101,9 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **Good at:** Top open image quality that fits 24 GB with offload.
 - **Weak at:** Slow; text encoder adds memory; non-commercial licence.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/FLUX.2-dev-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [FLUX.2 [dev] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf)
+- **Family** (as declared on Hugging Face): quantized from [FLUX.2 \[dev\] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf)
 - **Popularity:** 96 Hugging Face likes · 106,303 recent downloads · licence on record: other
-- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 [dev] is a 32 billion parameter rectified flow transformer capable of generating, editing and combining images based on text instructions.” [source](https://huggingface.co/unsloth/FLUX.2-dev-GGUF)
+- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 \[dev\] is a 32 billion parameter rectified flow transformer capable of generating, editing and combining images based on text instructions.” [source](https://huggingface.co/unsloth/FLUX.2-dev-GGUF)
 
 ### LTX-2.3 22B (UD-Q4_K_M GGUF)
 

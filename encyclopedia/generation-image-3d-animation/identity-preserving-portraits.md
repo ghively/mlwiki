@@ -21,7 +21,7 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 | [Arc2Face](#arc2face) | neural-model | ? | ? | nvidia | Code MIT; weights licence not stated; depends on InsightFace antelopev2 and an ArcFace model | maintained |
 | [ConsistentID](#consistentid) | neural-model | ? | ? | nvidia | MIT per the repo sidebar (README badge says Apache-2.0) | maintained |
 | [DreamO](#dreamo) | neural-model | 6.5 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
-| [FLUX.1 Kontext dev](#flux1-kontext-dev) | neural-model | ? | ? | nvidia | FLUX.1 [dev] Non-Commercial License (model page says outputs can be used commercially; check the licence) | maintained |
+| [FLUX.1 Kontext dev](#flux1-kontext-dev) | neural-model | ? | ? | nvidia | FLUX.1 \[dev\] Non-Commercial License (model page says outputs can be used commercially; check the licence) | maintained |
 | [FLUX.2 klein 4B](#flux2-klein-4b) | neural-model | 13 GB | ≤16 GB | nvidia | Apache-2.0 (the 9B variant is under a different licence) | active |
 | [OmniGen2](#omnigen2) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Per-identity LoRA training (ai-toolkit, kohya sd-scripts, OneTrainer)](#per-identity-lora-training-ai-toolkit-kohya-sd-scripts-onetrainer) | library | ? | ? | nvidia, amd, apple | ai-toolkit MIT; sd-scripts Apache-2.0; OneTrainer AGPL-3.0 | active |
@@ -78,7 +78,7 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 
 ### FLUX.1 Kontext dev
 
-**neural-model** · by Black Forest Labs · 12B params · memory need unknown · runs on nvidia · licence: FLUX.1 [dev] Non-Commercial License (model page says outputs can be used commercially; check the licence) · released 2025-06 · maintained
+**neural-model** · by Black Forest Labs · 12B params · memory need unknown · runs on nvidia · licence: FLUX.1 \[dev\] Non-Commercial License (model page says outputs can be used commercially; check the licence) · released 2025-06 · maintained
 
 - **What it does:** In-context image editing that keeps a character, style or object across successive edits without fine-tuning; GGUF and Nunchaku quantizations make 12B workable on consumer cards.
 - **Good at:** Strong at keeping a subject consistent through multi-step edits; huge community quantization ecosystem.
@@ -101,7 +101,7 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 - **Family** (as declared on Hugging Face): others here built on it: [Pixel Art Sprite LoRA for FLUX.2-klein-4B (Limbicnation)](../generation-image-3d-animation/pixel-art-and-sprites.md#pixel-art-sprite-lora-for-flux2-klein-4b-limbicnation), [FLUX.2 klein 4B 2x2 Sprite Sheet LoRA](../generation-image-3d-animation/sprite-animation.md#flux2-klein-4b-2x2-sprite-sheet-lora)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48350290) · [2](https://news.ycombinator.com/item?id=48350273) · [3](https://news.ycombinator.com/item?id=46689032) · [4](https://news.ycombinator.com/item?id=47789034) · [5](https://news.ycombinator.com/item?id=46654854)
 - **Popularity:** 1,166 Hugging Face likes · 484,870 recent downloads · licence on record: apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 [klein] 4B is a 4 billion parameter rectified flow transformer capable of generating images from text descriptions and supports multi-reference editing capabilities.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
+- **How it works, from the project's page** (picked by a model, not rewritten): “FLUX.2 \[klein\] 4B is a 4 billion parameter rectified flow transformer capable of generating images from text descriptions and supports multi-reference editing capabilities.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “While the model can output text, text rendered may be inaccurate or subject to distortion.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 
 ### OmniGen2

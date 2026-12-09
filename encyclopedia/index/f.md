@@ -271,7 +271,7 @@
 - [FLUX.1 Kontext dev](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux1-kontext-dev) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [FLUX.1 Kontext dev (bf16)](../vision/photo-and-footage-restoration-and-colourisation.md#flux1-kontext-dev-bf16) — Photo and footage restoration and colourisation
 - [FLUX.1 Kontext relighting LoRAs](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#flux1-kontext-relighting-loras) — Image relighting (IC-Light and relighting models)
-- [FLUX.1 Krea [dev]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) — Text-to-image (general)
+- [FLUX.1 Krea \[dev\]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) — Text-to-image (general)
 - [FLUX.1 schnell](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-schnell) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
 - [FLUX.1 schnell / dev](../generation-image-3d-animation/text-to-image-general.md#flux1-schnell--dev) — Text-to-image (general)
 - [FLUX.1 Turbo-Alpha](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-turbo-alpha) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
@@ -279,7 +279,7 @@
 - [FLUX.1-Fill-dev (bf16)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-fill-dev-bf16) — Image editing and inpainting
 - [FLUX.1-Kontext-dev (bf16)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-kontext-dev-bf16) — Image editing and inpainting
 - [FLUX.1-Krea-dev (bf16)](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev-bf16) — Text-to-image (general)
-- [FLUX.2 [dev] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf) — Text-to-image (general)
+- [FLUX.2 \[dev\] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf) — Text-to-image (general)
 - [FLUX.2 klein 4B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-4b) — Text-to-image (general)
 - [FLUX.2 klein 4B](../generation-image-3d-animation/identity-preserving-portraits.md#flux2-klein-4b) — Identity-preserving portraits
 - [FLUX.2 klein 4B](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux2-klein-4b) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)

@@ -64,7 +64,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** The reference Java full-text search library; most search servers build on it and its BM25 scoring is the common baseline.
 - **Good at:** Mature analysers, language support, filters, faceting and a huge ecosystem.
 - **Weak at:** JVM-only; embedding it takes real engineering; building currently needs a very recent JDK.
-- **What people say:** It is the foundation under OpenSearch, Pyserini/Anserini and others listed here. Most-commented GitHub issues (read this pass): "Change IndexSearcher multisegment searches to search each individual segme…" (319 comments); "Further steps towards flexible indexing [LUCENE-1458]" (256 comments); "Per thread DocumentsWriters that write their own private segments [LUCENE-…" (241 comments).
+- **What people say:** It is the foundation under OpenSearch, Pyserini/Anserini and others listed here. Most-commented GitHub issues (read this pass): "Change IndexSearcher multisegment searches to search each individual segme…" (319 comments); "Further steps towards flexible indexing \[LUCENE-1458\]" (256 comments); "Per thread DocumentsWriters that write their own private segments \[LUCENE-…" (241 comments).
 - **Links:** [Repo](https://github.com/apache/lucene)
 - **Discussion:** [1](https://github.com/apache/lucene/issues/2557) · [2](https://github.com/apache/lucene/issues/2532)
 - **Popularity:** 3,620 GitHub stars · licence on record: Apache-2.0
@@ -144,7 +144,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** The original Lucene-based search server; BM25 is its default scorer, with vector search and a very large ecosystem.
 - **Good at:** Mature tooling and documentation.
 - **Weak at:** Licence is not a permissive open-source one; heavy memory use for small jobs.
-- **What people say:** Most-commented GitHub issues (read this pass): "[CI] RepositoryS3MinioBasicCredentialsRestIT class failing" (343 comments); "[CI] RepositoryS3MinioBasicCredentialsRestIT class failing" (318 comments); "[CI] MinioSearchableSnapshotsIT class failing" (311 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "\[CI\] RepositoryS3MinioBasicCredentialsRestIT class failing" (343 comments); "\[CI\] RepositoryS3MinioBasicCredentialsRestIT class failing" (318 comments); "\[CI\] MinioSearchableSnapshotsIT class failing" (311 comments).
 - **Links:** [Repo](https://github.com/elastic/elasticsearch)
 - **Discussion:** [1](https://github.com/elastic/elasticsearch/issues/159128) · [2](https://github.com/elastic/elasticsearch/issues/160283)
 - **Popularity:** 78,940 GitHub stars
@@ -239,7 +239,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Distributed search and analytics server forked from Elasticsearch under a permissive licence, with BM25 as the lexical scorer and vector and hybrid search.
 - **Good at:** Full search server with a large plugin ecosystem and a permissive licence.
 - **Weak at:** Heavy for small sites (JVM, several GB); overkill for a single-user wiki.
-- **What people say:** Most-commented GitHub issues (read this pass): "[RFC] Replace Java Security Manager (JSM)" (109 comments); "[Demote] ZStd compression from GA / LTS to experimental and release a 2.9.…" (86 comments); "Add flattened field type" (83 comments).
+- **What people say:** Most-commented GitHub issues (read this pass): "\[RFC\] Replace Java Security Manager (JSM)" (109 comments); "\[Demote\] ZStd compression from GA / LTS to experimental and release a 2.9.…" (86 comments); "Add flattened field type" (83 comments).
 - **Links:** [Repo](https://github.com/opensearch-project/OpenSearch)
 - **Discussion:** [1](https://github.com/opensearch-project/OpenSearch/issues/1687) · [2](https://github.com/opensearch-project/OpenSearch/issues/9422)
 - **Popularity:** 14,106 GitHub stars · licence on record: Apache-2.0

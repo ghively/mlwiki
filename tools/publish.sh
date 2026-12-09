@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Publish one agent run. Runs in the job that may write to the repo, which installs no packages.
 #   1. agent/state.json (batch id, spend) goes straight to main: a paid batch must never be lost.
+#      Its shape is checked first (tools/validate.py --state-only); a state file that fails is not pushed.
 #   2. Content goes through a pull request. It merges itself only if tools/validate.py passes.
 # HOLD=true stops after step 1: the content stays in the run's artifact until someone has checked it.
 set -euo pipefail
@@ -24,6 +25,10 @@ ledger_base="$(git rev-parse HEAD)"   # the ledger as it was before this run's b
 state=(agent/state.json)
 if [ -f agent/buildout_state.json ]; then state+=(agent/buildout_state.json); fi
 if [ -n "$(git status --porcelain -- "${state[@]}")" ]; then
+  if ! python3 tools/validate.py --state-only; then
+    echo "::error::the agent state failed its check: nothing was pushed, and the run's artifact keeps it" >&2
+    exit 4
+  fi
   git add "${state[@]}"
   git commit -qm "Agent state $stamp"
   push_main

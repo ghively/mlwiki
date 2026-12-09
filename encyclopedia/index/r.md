@@ -207,7 +207,7 @@
 - [RF-DETR (Atto to Large)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#rf-detr-atto-to-large) — Tiny object detection (CPU/NPU)
 - [RF-DETR (Nano to 2XL, Seg and Keypoint)](../vision/object-detection.md#rf-detr-nano-to-2xl-seg-and-keypoint) — Object detection
 - [RF-DETR (Nano, Small, Medium, Large; segmentation sizes)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#rf-detr-nano-small-medium-large-segmentation-sizes) — Frigate+ and Roboflow Universe
-- [RF-DETR Atto, Femto, Pico, XL and 2XL (rfdetr[plus])](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#rf-detr-atto-femto-pico-xl-and-2xl-rfdetrplus) — Frigate+ and Roboflow Universe
+- [RF-DETR Atto, Femto, Pico, XL and 2XL (rfdetr\[plus\])](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#rf-detr-atto-femto-pico-xl-and-2xl-rfdetrplus) — Frigate+ and Roboflow Universe
 - [RF-DETR Keypoint (Preview)](../vision/keypoint-and-pose-estimation.md#rf-detr-keypoint-preview) — Keypoint and pose estimation
 - [RF-DETR Seg](../vision/semantic-and-panoptic-segmentation.md#rf-detr-seg) — Semantic and panoptic segmentation
 - [RF-DETR Segmentation (nano to xlarge)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#rf-detr-segmentation-nano-to-xlarge) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)

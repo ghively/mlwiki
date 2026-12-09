@@ -84,7 +84,8 @@ def related_models(name: str) -> dict:
 @server.tool()
 def find_categories(topic: str) -> list[dict]:
     """Which categories cover a topic, where each stands today and what is still missing."""
-    return with_db(lambda db: search.categories(db, topic))
+    return [{**c, **{k: safety.sanitize(c[k], 4000) for k in ("does", "state_of_play", "gap") if c.get(k)}}
+            for c in with_db(lambda db: search.categories(db, topic))]
 
 
 @server.tool()

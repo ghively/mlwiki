@@ -49,7 +49,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 
 **library** · by Open Home Foundation (OHF-Voice) · memory need unknown · runs on cpu, phone · licence: Apache-2.0 · released 2022-12 · active
 
-- **What it does:** Python parser and matcher for Home Assistant's sentence-template language: alternatives (a\|b), optional [words], permutations, slot lists and ranges, with area and entity-name slots filled from your home.
+- **What it does:** Python parser and matcher for Home Assistant's sentence-template language: alternatives (a\|b), optional \[words\], permutations, slot lists and ranges, with area and entity-name slots filled from your home.
 - **Good at:** Fast, deterministic, offline; tiny CPU cost; sentences can be sampled for testing; the core of Assist's default engine.
 - **Weak at:** Only understands phrasings someone wrote; behaves differently standalone vs inside Home Assistant unless you use recognize_best; multi-language coverage depends on community language leaders.
 - **What people say:** A user found standalone hassil gave different results from Home Assistant on the same test; the maintainer replied to use recognize_best in hassil 2.0 to get the same behaviour, and others also reported priority differences.
@@ -87,7 +87,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 
 **library** · by OpenVoiceOS · memory need unknown · runs on cpu · licence: Apache-2.0 · released 2021-04 · maintained
 
-- **What it does:** Dependency-light regex-based intent parser that reads the same intent files as Padatious (alternation, [optional], {entity} capture with type hints, fuzzy fallback) and acts as a drop-in replacement.
+- **What it does:** Dependency-light regex-based intent parser that reads the same intent files as Padatious (alternation, \[optional\], {entity} capture with type hints, fuzzy fallback) and acts as a drop-in replacement.
 - **Good at:** No neural net or heavy dependencies; deterministic; good on tiny hardware.
 - **Weak at:** Exact-ish matching; fuzzy fallback only; very small project.
 - **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used inside the OpenVoiceOS pipeline.

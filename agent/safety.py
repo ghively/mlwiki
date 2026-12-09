@@ -13,6 +13,9 @@ _URL = re.compile(r"(?:\b[a-z][a-z0-9+.-]*://|\bwww\.)\S+", re.I)
 _CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069]")
 _FENCE = re.compile(r"<\s*/?\s*untrusted[^>]*>", re.I)
 
+# Category text written by the same research jobs as entries, so it gets the same checks.
+CATEGORY_TEXT = ("name", "family", "does", "maturity", "state_of_play", "gap")
+CATEGORY_LISTS = ("uses", "watch")
 TEXT_FIELDS = ("name", "org", "params", "licence", "released", "does", "good_at", "weak_at", "people_say")
 LIMITS = {"name": 120, "org": 120, "params": 40, "licence": 80, "released": 20}
 MAX_TEXT = 900
@@ -44,6 +47,17 @@ def sanitize(text, limit=MAX_TEXT):
     t = _URL.sub("", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t if len(t) <= limit else t[:limit].rsplit(" ", 1)[0]
+
+
+def unlink(text):
+    """Text from outside that is shown as it is, but can never become a link: Markdown links and images lose their target,
+    brackets are escaped, and a bare address is shown as code, which GitHub does not turn into a link."""
+    t = _LINK.sub(r"\1", _IMAGE.sub("", str(text or ""))).replace("[", "\\[").replace("]", "\\]")
+
+    def code(m):
+        url = m[0].rstrip(").,;:!?'\"")
+        return (f"`{url}`" if "`" not in url else "") + m[0][len(url):]
+    return _URL.sub(code, t)
 
 
 def safe_url(url):

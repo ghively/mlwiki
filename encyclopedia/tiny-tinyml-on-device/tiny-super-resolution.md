@@ -225,7 +225,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** A lightweight super-resolution network that won an efficient-SR challenge in 2024 (a lighter SPAN-F variant placed in 2025), built on BasicSR.
 - **Good at:** Among the most efficient accurate SR networks and widely adopted in community models.
 - **Weak at:** Research code; checkpoints distributed via Google Drive.
-- **What people say:** A user of the BasicSR port praised its speed and low memory use, but flagged that the default img_range of 255 is wrong for BasicSR's [0,1] input normalisation.
+- **What people say:** A user of the BasicSR port praised its speed and low memory use, but flagged that the default img_range of 255 is wrong for BasicSR's \[0,1\] input normalisation.
 - **Links:** [Repo](https://github.com/hongyuanyu/SPAN) · [Paper](https://arxiv.org/abs/2311.12770)
 - **Discussion:** [1](https://github.com/hongyuanyu/SPAN/issues/6)
 - **Popularity:** 287 GitHub stars · licence on record: Apache-2.0

@@ -115,7 +115,7 @@ Most serving papers and docs target 7B+ bases on datacentre GPUs, and archived r
 
 ## Where to watch
 
-- https://docs.vllm.ai/en/latest/features/lora.html
-- https://docs.sglang.io/advanced_features/lora.html
-- https://github.com/huggingface/peft
-- https://github.com/sail-sg/lorahub
+- <https://docs.vllm.ai/en/latest/features/lora.html>
+- <https://docs.sglang.io/advanced_features/lora.html>
+- <https://github.com/huggingface/peft>
+- <https://github.com/sail-sg/lorahub>

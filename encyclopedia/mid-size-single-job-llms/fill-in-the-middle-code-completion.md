@@ -200,7 +200,7 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 
 **neural-model** · by ByteDance Seed · 8.2B params · needs about 6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-05 · maintained
 
-- **What it does:** 8B code base model with native fill-in-the-middle tokens (<[fim-prefix]>, <[fim-suffix]>, <[fim-middle]>). Also the starting point Zed used for Zeta 2 and 2.1.
+- **What it does:** 8B code base model with native fill-in-the-middle tokens (<\[fim-prefix\]>, <\[fim-suffix\]>, <\[fim-middle\]>). Also the starting point Zed used for Zeta 2 and 2.1.
 - **Good at:** Clean MIT licence and strong general code ability for its size; handy as a base for your own completion fine-tune.
 - **Weak at:** Little community tooling for it as a plain FIM server compared with Qwen2.5-Coder; most people meet it through Zeta.
 - **What people say:** Forum chatter is thin: HF threads mostly ask for training data and intermediate checkpoints. Its main real-world footprint is as the base model under Zed's Zeta 2/2.1.

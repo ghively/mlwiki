@@ -99,7 +99,7 @@ Nothing checks synthetic data quality or diversity well enough to replace readin
 
 ## Where to watch
 
-- https://github.com/argilla-io/distilabel
-- https://github.com/bespokelabsai/curator
-- https://github.com/NVIDIA-NeMo/DataDesigner
-- https://github.com/NVIDIA-NeMo/Curator
+- <https://github.com/argilla-io/distilabel>
+- <https://github.com/bespokelabsai/curator>
+- <https://github.com/NVIDIA-NeMo/DataDesigner>
+- <https://github.com/NVIDIA-NeMo/Curator>

@@ -278,7 +278,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **Links:** [Repo](https://github.com/sktime/sktime)
 - **Discussion:** [1](https://github.com/sktime/sktime/pull/6228)
 - **Popularity:** 10,115 GitHub stars · licence on record: BSD-3-Clause
-- **How it works, from the project's page** (picked by a model, not rewritten): “It provides a unified interface for multiple time series learning tasks.” “It comes with time series algorithms and [scikit-learn] compatible tools to build, tune, and validate time series models.” “Our objective is to enhance the interoperability and usability of the time series analysis ecosystem in its entirety. sktime provides a unified interface for distinct but related time series learning tasks.” [source](https://github.com/sktime/sktime)
+- **How it works, from the project's page** (picked by a model, not rewritten): “It provides a unified interface for multiple time series learning tasks.” “It comes with time series algorithms and \[scikit-learn\] compatible tools to build, tune, and validate time series models.” “Our objective is to enhance the interoperability and usability of the time series analysis ecosystem in its entirety. sktime provides a unified interface for distinct but related time series learning tasks.” [source](https://github.com/sktime/sktime)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=36435678) · [2](https://news.ycombinator.com/item?id=36436100) · [3](https://news.ycombinator.com/item?id=39344409)
 
 ### StatsForecast

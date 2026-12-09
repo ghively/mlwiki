@@ -58,7 +58,7 @@ No open-vocabulary recogniser for Cortex-M class parts with under 1 MB of RAM (S
 - **What it does:** A microcontroller reference build of the Moonshine voice toolkit: a roughly 90 KiB voice activity detector, a 1.3 MiB SpellingCNN speech-to-text model and a 1.8 MiB neural diphone text-to-speech voice, all on a Raspberry Pi RP2350 using TensorFlow Lite Micro in about 470 KB of RAM.
 - **Good at:** Fits real speech in/out into well under 1 MB of RAM; MIT licence; includes a training path for custom words.
 - **Weak at:** It is command and custom-word recognition, not open-vocabulary dictation (the page does not claim otherwise); only the RP2350 is documented.
-- **What people say:** The wider Moonshine tracker shows packaging, Android and WASM bugs rather than MCU complaints; no MCU-specific community reports were found.
+- **What people say:** The wider Moonshine tracker shows packaging, Android and WASM bugs rather than MCU complaints.
 - **Links:** [Repo](https://github.com/moonshine-ai/moonshine/tree/main/micro) · [Home](https://github.com/moonshine-ai/moonshine)
 - **Discussion:** [1](https://github.com/moonshine-ai/moonshine/issues)
 - **Popularity:** 11,660 GitHub stars
@@ -70,7 +70,7 @@ No open-vocabulary recogniser for Cortex-M class parts with under 1 MB of RAM (S
 - **What it does:** An inference engine plus a family of tiny int4/int8 Conformer-CTC English and Spanish recognisers with a small n-gram language model, designed to run on a stock ESP32-S3 (16 MB flash, 8 MB PSRAM) on a single core.
 - **Good at:** The cheapest hardware that can do open-vocabulary recognition at all (a roughly $5 ESP32-S3 dev board); version 2 streaming models run faster than real time; English and Spanish.
 - **Weak at:** Dual-core mode is disabled because it gave wrong results on the tested boards (suspected power supply); a one-shot transcribe call inside a live capture loop hangs, so streaming must be used; the transducer weights are not bundled and must be fetched from NVIDIA; model licence blocks commercial use without a written deal; copyleft code licence.
-- **What people say:** About 150 stars and two open issues when read; the maintainers openly document the dual-core failure and a dated status note instead of hiding it. No independent field reports found yet.
+- **What people say:** About 150 stars and two open issues when read; the maintainers openly document the dual-core failure and a dated status note instead of hiding it.
 - **Links:** [Repo](https://github.com/lokutor-ai/oido) · [Paper](https://arxiv.org/abs/2610.13447)
 - **Discussion:** [1](https://github.com/lokutor-ai/oido)
 - **Popularity:** 150 GitHub stars · licence on record: GPL-3.0

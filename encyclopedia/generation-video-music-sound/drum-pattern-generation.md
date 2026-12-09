@@ -37,7 +37,7 @@ No maintained, permissively licensed neural model is built specifically for drum
 - **What it does:** BPM-aware stochastic drum MIDI generator: probabilistic house, breaks and generic patterns with swing, ghost notes, golden-ratio microtiming and velocity curves, available as a pip package and CLI.
 - **Good at:** Instant, no model; tempo-aware; humanise mode; public domain.
 - **Weak at:** Only a few styles; the 'psychoacoustic' claims are the author's own and unproven.
-- **What people say:** Posted on Hacker News in 2025 with no discussion.
+- **What people say:** Posted on Hacker News in 2025.
 - **Links:** [Repo](https://github.com/james-see/beatstoch)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45549718)
 - **Popularity:** 3 GitHub stars
@@ -50,7 +50,7 @@ No maintained, permissively licensed neural model is built specifically for drum
 - **What it does:** Standalone HTML pattern engine with eight lanes, twelve styles, drop/fill/buildup/break variations, swing and seeded randomness for the Hapax sequencer.
 - **Good at:** Works offline in a browser; reproducible seeds; research-backed rule sets.
 - **Weak at:** Hardware-specific; rule-based, not learned.
-- **Research note (no link, unverified):** One star; no discussion.
+- **Research note (no link, unverified):** One star.
 - **Links:** [Repo](https://github.com/pokidokiman/drum-pattern-generator)
 - **Popularity:** 1 GitHub stars · licence on record: MIT
 
@@ -85,7 +85,7 @@ No maintained, permissively licensed neural model is built specifically for drum
 - **What it does:** Multi-instrument MIDI transformers whose token vocabularies include drum channels, so they can write or infill drum parts when prompted with a drum-heavy description or surrounding tracks.
 - **Good at:** Can generate a whole arrangement with drums in context.
 - **Weak at:** Not specialised or evaluated for drum feel; no controls like swing or groove templates.
-- **Research note (no link, unverified):** No drum-specific threads found; users ask for 'a DAW with autopilot', which these approximate.
+- **Research note (no link, unverified):** Users ask for 'a DAW with autopilot', which these approximate.
 - **Links:** [Hugging Face](https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.2-1B](https://huggingface.co/meta-llama/Llama-3.2-1B)
 - **Popularity:** 45 Hugging Face likes · 5,118 recent downloads · licence on record: llama3.2
@@ -94,7 +94,7 @@ No maintained, permissively licensed neural model is built specifically for drum
 
 **tool-app** · by Google Magenta · needs about 0.2 GB of memory (estimate) · runs on apple, cpu · licence: Apache-2.0 (repo LICENSE) · released 2019 · maintained
 
-- **What it does:** Set of five plugins in a Max for Live device built on Magenta models; Magenta's documentation lists drum tools (Drumify, Groove) among them, which this run did not re-read.
+- **What it does:** Set of five plugins in a Max for Live device built on Magenta models; Magenta's documentation lists drum tools (Drumify, Groove) among them, which were not re-read.
 - **Good at:** Works inside Ableton with no model setup.
 - **Weak at:** Requires Ableton Live with Max for Live; models date from 2018-2019.
 - **What people say:** Users recommend it inside Ableton Live and say it generates interesting melodic content at the click of a button. Complaints include a roughly 900 MB Max for Live device that struggled on a modest machine, and a request for Linux support.
@@ -121,7 +121,7 @@ No maintained, permissively licensed neural model is built specifically for drum
 - **What it does:** Variational version of the Monotonic Groove Transformer for generating drum grooves from rhythmic input (research code).
 - **Good at:** Research prototype for interactive groove generation.
 - **Weak at:** No licence; last pushed in 2023; setup is research-lab style.
-- **Research note (no link, unverified):** A few dozen GitHub stars; no forum discussion found.
+- **Research note (no link, unverified):** A few dozen GitHub stars.
 - **Links:** [Repo](https://github.com/behzadhaki/GrooveTransformer)
 - **Popularity:** 20 GitHub stars
 
@@ -132,7 +132,7 @@ No maintained, permissively licensed neural model is built specifically for drum
 - **What it does:** Few-shot prompting of a local Ollama LLM with 200+ example drum patterns across 15+ styles to write a pattern from a description, then convert it to MIDI.
 - **Good at:** Natural-language to drum MIDI with any local model; CLI and interactive mode.
 - **Weak at:** Quality depends on the general LLM; tiny community; last push 2025-09.
-- **Research note (no link, unverified):** Eight GitHub stars; no discussion.
+- **Research note (no link, unverified):** Eight GitHub stars.
 - **Links:** [Repo](https://github.com/scribbletune/pydrums)
 - **Popularity:** 8 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “PyDrums is a comprehensive Python toolkit that uses AI (via Ollama) to generate professional drum patterns from text descriptions and convert them to MIDI files.” [source](https://github.com/scribbletune/pydrums)
@@ -143,6 +143,6 @@ No maintained, permissively licensed neural model is built specifically for drum
 - magenta/magenta-js and the Groove MIDI Dataset
 - Music Technology Group, UPF (Behzad Haki)
 - Hugging Face search for 'drum' and 'groove'
-- r/edmproduction and r/WeAreTheMusicMakers (not reachable by this run)
+- r/edmproduction and r/WeAreTheMusicMakers (not reachable by)
 - Show HN beat-maker and sequencer posts
 - MIDI-GPT (Metacreation Lab) for drum infill

@@ -111,7 +111,7 @@ No open model combines real-time speed, full-body expressiveness and commercial-
 - **What it does:** Speech-to-video avatar generation from a reference frame and speech track that animates the whole figure, with a distilled Lite checkpoint in Diffusers.
 - **Good at:** MIT licence and small DiT, distilled for few-step generation.
 - **Weak at:** The Omni text encoder is large (about 17 GiB) so 16 GB needs offload or quantisation; new, with no community threads.
-- **Research note (no link, unverified):** Too new for community discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-S2V-1.0-Lite-distill-Diffusers)
 - **Popularity:** 2 Hugging Face likes · 386 recent downloads · licence on record: mit
 
@@ -188,7 +188,7 @@ No open model combines real-time speed, full-body expressiveness and commercial-
 - **What it does:** Audio-driven full-body avatar video generation on Wan2.1 with text-controlled gestures and backgrounds; a 1.3B variant is the low-VRAM option.
 - **Good at:** Prompt-controlled gesture, emotion and scene around a talking avatar; small 1.3B variant.
 - **Weak at:** Quality below the Wan2.2-S2V and LongCat families on long clips; moderate community.
-- **Research note (no link, unverified):** Few forum threads; present in several Comfy workflows as a lighter alternative.
+- **Research note (no link, unverified):** Present in several Comfy workflows as a lighter alternative.
 - **Links:** [Hugging Face](https://huggingface.co/OmniAvatar/OmniAvatar-1.3B)
 - **Popularity:** 21 Hugging Face likes · 404 recent downloads
 
@@ -226,7 +226,7 @@ No open model combines real-time speed, full-body expressiveness and commercial-
 - **What it does:** Speech-to-video model that animates a reference image into a full-body, multi-shot talking or singing clip with cinematic motion; GGUF Q4-class builds by QuantStack make 12-16 GB possible.
 - **Good at:** Whole-body expressive avatars and singing, Wan ecosystem tools and LoRAs, GGUF builds.
 - **Weak at:** Heavy and slow; long clips need chunking; it is a full-body generator, not a dedicated dubbing tool, so mouth tightness varies.
-- **Research note (no link, unverified):** Popular in the Wan community (GGUF 85k+ downloads); no specific thread read.
+- **Research note (no link, unverified):** Popular in the Wan community (GGUF 85k+ downloads).
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-S2V-14B) · [Repo](https://github.com/Wan-Video/Wan2.2) · [Home](https://huggingface.co/QuantStack/Wan2.2-S2V-14B-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [Wan 2.2 S2V 14B (GGUF Q4)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#wan-22-s2v-14b-gguf-q4)
 - **Popularity:** 19,133 GitHub stars · 511 Hugging Face likes · 54,626 recent downloads · licence on record: apache-2.0
@@ -264,7 +264,7 @@ No open model combines real-time speed, full-body expressiveness and commercial-
 - **What it does:** A 2D anime-character puppeteer that turns one character image plus facial/pose parameters (or a webcam) into real-time animation, the base of many VTuber setups.
 - **Good at:** Runs in real time on a laptop GPU, no 3D model needed.
 - **Weak at:** Single-image anime characters only; no audio-driven mode on its own; repo largely static.
-- **Research note (no link, unverified):** A staple for VTubers who want animation from a single drawing; I found no new threads.
+- **Research note (no link, unverified):** A staple for VTubers who want animation from a single drawing.
 - **Links:** [Hugging Face](https://huggingface.co/ksuriuri/talking-head-anime-3-models)
 - **Popularity:** 1 Hugging Face likes · licence on record: cc-by-4.0
 

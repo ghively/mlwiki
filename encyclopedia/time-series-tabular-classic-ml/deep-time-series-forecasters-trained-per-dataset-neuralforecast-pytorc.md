@@ -158,7 +158,7 @@ No single maintained benchmark settles which per-dataset architecture is best; r
 - **What it does:** An attention model for multi-horizon forecasting with static, known-future and past covariates and interpretable variable selection and attention.
 - **Good at:** Series with many covariates and a need to explain which inputs mattered.
 - **Weak at:** Heavier and slower to train than MLP-style models; sensitive to setup.
-- **Research note (no link, unverified):** Not sampled in this sweep; included in both major toolkits.
+- **Research note (no link, unverified):** Included in both major toolkits.
 - **Links:** [Repo](https://github.com/sktime/pytorch-forecasting)
 - **Popularity:** 5,016 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39787591) · [2](https://news.ycombinator.com/item?id=35563852)
@@ -197,7 +197,7 @@ No single maintained benchmark settles which per-dataset architecture is best; r
 - **What it does:** A ProbSparse-attention transformer that was the first widely used model for long-sequence forecasting.
 - **Good at:** Historic reference point and still included in toolkits.
 - **Weak at:** Outperformed by simpler and newer models in later benchmarks.
-- **Research note (no link, unverified):** Cited mainly as the model the DLinear paper challenged. (General view.)
+- **Research note (no link, unverified):** Cited mainly as the model the DLinear paper challenged. (General view.).
 - **Links:** [Repo](https://github.com/zhouhaoyi/Informer2020)
 - **Popularity:** 6,543 GitHub stars · licence on record: Apache-2.0
 

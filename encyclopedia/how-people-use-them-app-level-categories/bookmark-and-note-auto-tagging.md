@@ -12,13 +12,13 @@ Self-hosted bookmark managers moved to local-LLM tagging via Ollama or any OpenA
 
 ## What's still missing
 
-No open, tiny, controlled-vocabulary tagger exists that reliably respects a user's existing tag set; every app solves it with prompt engineering. I did not find a maintained open tag-generation model newer than 2023.
+No open, tiny, controlled-vocabulary tagger exists that reliably respects a user's existing tag set; every app solves it with prompt engineering. The research did not find a maintained open tag-generation model newer than 2023.
 
 ## At a glance
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [AI File Sorter](#ai-file-sorter) | tool-app | 3 GB | ≤16 GB | cpu, nvidia, amd, apple | open source (licence not read this pass) | active |
+| [AI File Sorter](#ai-file-sorter) | tool-app | 3 GB | ≤16 GB | cpu, nvidia, amd, apple | open source (licence not read) | active |
 | [all-MiniLM-L6-v2](#all-minilm-l6-v2) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, browser, phone | Apache-2.0 | maintained |
 | [bart-large-mnli and DeBERTa-v3 zero-shot classifiers](#bart-large-mnli-and-deberta-v3-zero-shot-classifiers) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [BERTopic](#bertopic) | library | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
@@ -33,16 +33,16 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 | [Obsidian Auto Classifier](#obsidian-auto-classifier) | tool-app | ? | ? | cpu | MIT | maintained |
 | [Obsidian Smart Connections](#obsidian-smart-connections) | tool-app | 0.2 GB | ≤16 GB | cpu | Smart Plugins License (source available, restricts general-purpose competing Obsidian offerings) | active |
 | [WD14 taggers (wd-swinv2, wd-eva02-large, wd-vit v3)](#wd14-taggers-wd-swinv2-wd-eva02-large-wd-vit-v3) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
-| [YAKE](#yake) | classical-method | <1 MB | ≤16 GB | cpu, mcu | not stated on the repo page I read (check LICENSE) | maintained |
+| [YAKE](#yake) | classical-method | <1 MB | ≤16 GB | cpu, mcu | not stated on the repo page read (check LICENSE) | maintained |
 | [KBIR keyphrase extraction (ml6team)](#kbir-keyphrase-extraction-ml6team) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [Phi-3 mini 4k (as Linkwarden model)](#phi-3-mini-4k-as-linkwarden-model) | neural-model | 2.3 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT (model card licence not re-read this pass) | superseded |
+| [Phi-3 mini 4k (as Linkwarden model)](#phi-3-mini-4k-as-linkwarden-model) | neural-model | 2.3 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT (model card licence not re-read) | superseded |
 | [t5-base-tag-generation](#t5-base-tag-generation) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 
 ## Entries
 
 ### AI File Sorter
 
-**tool-app** · by community (hyperfield) · n/a (local vision and text models or your API key) params · needs about 3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: open source (licence not read this pass) · released 2024 · active
+**tool-app** · by community (hyperfield) · n/a (local vision and text models or your API key) params · needs about 3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: open source (licence not read) · released 2024 · active
 
 - **What it does:** Desktop app for Windows, macOS and Linux that uses local models to categorise files into folders and suggest clearer names for images, documents and audio or video, with preview, dry-run and undo.
 - **Good at:** Safe review table and undo; works fully on-device.
@@ -78,7 +78,7 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** Natural-language-inference models used for zero-shot classification: you give candidate tag labels and get a score per label with no fine-tuning.
 - **Good at:** Assign items to a fixed tag list without training; far smaller than an LLM.
 - **Weak at:** One forward pass per candidate label, so large tag lists are slow; English-centric.
-- **Research note (no link, unverified):** Very widely downloaded on the Hub; no forum thread read this pass.
+- **Research note (no link, unverified):** Very widely downloaded on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/bart-large-mnli)
 - **Popularity:** 1,633 Hugging Face likes · 3,525,699 recent downloads · licence on record: mit
 
@@ -103,7 +103,7 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** NLI-trained zero-shot classifiers (xsmall, base, large; mDeBERTa for many languages; bge-m3-zeroshot for 8k context) that are the usual drop-in replacement for bart-large-mnli.
 - **Good at:** Smaller and better than bart-large-mnli by most accounts.
 - **Weak at:** One forward pass per label so slow with many labels.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/MoritzLaurer/deberta-v3-large-zeroshot-v2.0)
 - **Family** (as declared on Hugging Face): quantized from [microsoft/deberta-v3-large](https://huggingface.co/microsoft/deberta-v3-large)
 - **Popularity:** 146 Hugging Face likes · 235,617 recent downloads · licence on record: mit
@@ -240,7 +240,7 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 
 ### YAKE
 
-**classical-method** · by INESC TEC (LIAAD) · needs about <1 MB of memory (estimate) · runs on cpu, mcu · licence: not stated on the repo page I read (check LICENSE) · released 2018 · maintained
+**classical-method** · by INESC TEC (LIAAD) · needs about <1 MB of memory (estimate) · runs on cpu, mcu · licence: not stated on the repo page read (check LICENSE) · released 2018 · maintained
 
 - **What it does:** Unsupervised keyword extraction from statistical features of a single document, with no training data or dictionaries; ECIR 2018 best short paper.
 - **Good at:** Zero model, zero GPU, language-independent.
@@ -259,17 +259,19 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** Token-classification model fine-tuned on the Inspec dataset to pull keyphrases from English abstracts.
 - **Good at:** Small supervised extractor.
 - **Weak at:** Trained on scientific abstracts; last updated 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec)
 - **Popularity:** 134 Hugging Face likes · 83,699 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “KBIR or Keyphrase Boundary Infilling with Replacement is a pre-trained model which utilizes a multi-task learning setup for optimizing a combined loss of Masked Language Modeling (MLM), Keyphrase Boundary Infilling (KBI) and Keyphrase Replacement Classification (KRC).” [source](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec)
 
 ### Phi-3 mini 4k (as Linkwarden model)
 
-**neural-model** · by Microsoft · 3.8B params · needs about 2.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT (model card licence not re-read this pass) · released 2024-04 · superseded
+**neural-model** · by Microsoft · 3.8B params · needs about 2.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT (model card licence not re-read) · released 2024-04 · superseded
 
 - **What it does:** Lightweight model Linkwarden's docs suggest for its Ollama tagging worker.
 - **Good at:** Small and sufficient for tag lists.
 - **Weak at:** Older; superseded by Phi-4-mini, Qwen3 and Gemma 3/4 class models.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://docs.linkwarden.app/self-hosting/ai-worker)
 
 ### t5-base-tag-generation
@@ -279,6 +281,7 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** T5 fine-tune that generates comma-separated tags from article text; five million Hub downloads.
 - **Good at:** Tiny generator for article tags on CPU.
 - **Weak at:** English article text; no update since 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/fabiochiu/t5-base-tag-generation)
 - **Popularity:** 54 Hugging Face likes · 88,961 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model is t5-base fine-tuned on the 190k Medium Articles dataset for predicting article tags using the article textual content as input.” [source](https://huggingface.co/fabiochiu/t5-base-tag-generation)

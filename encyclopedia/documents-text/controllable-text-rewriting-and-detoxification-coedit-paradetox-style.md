@@ -53,6 +53,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
@@ -64,6 +65,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Very small Llama-architecture model fine-tuned on toxic-neutral pairs; runs in llama.cpp and rewrites toxic text into milder text.
 - **Good at:** Fits anywhere including phones and CPU-only servers.
 - **Weak at:** 1,024-token context; the card itself says it compares unfavourably with the BART-base baseline; misses sarcasm and slang.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Minibase/Detoxify-Language-Small)
 - **Popularity:** 2 Hugging Face likes · 240 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Minibase-Detoxify-Small is a compact language model fine-tuned specifically for text detoxification tasks.” [source](https://huggingface.co/Minibase/Detoxify-Language-Small)
@@ -76,6 +78,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
@@ -100,6 +103,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Baseline detoxification models from the CLEF 2024 TextDetox task, trained on the multilingual ParaDetox corpus covering nine languages.
 - **Good at:** The only open multilingual detox rewriters with a shared-task evaluation behind them.
 - **Weak at:** Baselines trained on the dev split only; the mT5-XL is stored in float32 so it needs about 8 GB in half precision; no limitations section.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/textdetox/mt5-xl-detox-baseline)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/mt5-xl](https://huggingface.co/google/mt5-xl)
 - **Popularity:** 2 Hugging Face likes · 26 recent downloads · licence on record: mit
@@ -112,6 +116,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Multilingual toxicity classifier used as the evaluation judge in the multilingual detox shared tasks.
 - **Good at:** Covers many languages with one checkpoint.
 - **Weak at:** Large for a classifier; OpenRAIL++ use restrictions apply.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/textdetox/xlmr-large-toxicity-classifier-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [FacebookAI/xlm-roberta-large](https://huggingface.co/FacebookAI/xlm-roberta-large)
 - **Popularity:** 15 Hugging Face likes · 7,288 recent downloads · licence on record: openrail++
@@ -123,6 +128,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** T5-base paraphraser, one of the most downloaded paraphrase models, with an ONNX port for browsers.
 - **Good at:** Quick local paraphrase with diverse outputs.
 - **Weak at:** Not meaning-controlled; no formal or tone control.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base)
 - **Family** (as declared on Hugging Face): fine-tuned from [google-t5/t5-base](https://huggingface.co/google-t5/t5-base)
 - **Popularity:** 197 Hugging Face likes · 11,236 recent downloads · licence on record: openrail
@@ -147,6 +153,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Flan-T5-small fine-tuned on the CoEdIT dataset, with base-size and candle-quantized versions, for the smallest possible edit model.
 - **Good at:** Runs almost anywhere including the browser and phones.
 - **Weak at:** Card is empty beyond hyperparameters; smaller models make weaker edits; dataset licence is unclear.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/jbochi/coedit-small)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/flan-t5-small](https://huggingface.co/google/flan-t5-small)
 - **Popularity:** 1 Hugging Face likes · 250 recent downloads · licence on record: apache-2.0
@@ -158,6 +165,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Grammatical error correction as sequence tagging: it predicts edit tags per token rather than rewriting the sentence, which the authors say is up to ten times faster than seq2seq. The repo also covers simplification by tagging.
 - **Good at:** Fast, predictable, surgical corrections that do not rewrite your sentence.
 - **Weak at:** Python 3.7-era AllenNLP stack; English; repo notes scores shift with newer transformers; ports exist (gotutiyan and proofbird on Hugging Face, including several languages).
+- **Research note (no link, unverified):** The repo has about 20 open issues and community re-ports on Hugging Face cover other languages.
 - **Links:** [Repo](https://github.com/grammarly/gector)
 - **Popularity:** 982 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35330092) · [2](https://github.com/grammarly/gector/issues/163) · [3](https://github.com/grammarly/gector/issues/11)
@@ -180,6 +188,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Community T5 models that take a sentence and return a corrected one. vennify/t5-base-grammar-correction is among the most downloaded grammar models on Hugging Face.
 - **Good at:** Easy drop-in grammar fixing with transformers or in-browser runtimes.
 - **Weak at:** Licence tags vary and several are non-commercial; short-sentence training; may over-rewrite.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/vennify/t5-base-grammar-correction)
 - **Popularity:** 187 Hugging Face likes · 331,981 recent downloads · licence on record: cc-by-nc-sa-4.0
 

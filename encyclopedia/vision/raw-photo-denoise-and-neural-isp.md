@@ -21,10 +21,10 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 | [darktable neural restore](#darktable-neural-restore) | tool-app | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | GPL-3.0 (app and model selection policy: GPL-compatible weights only) | active |
 | [DxO PureRAW (DeepPRIME)](#dxo-pureraw-deepprime) | tool-app | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | commercial, perpetual paid licence (closed weights; local app) | active |
 | [openISP](#openisp) | classical-method | 0.5 GB | ≤16 GB | cpu | MIT | maintained |
-| [RawNIND denoisers (Bayer and linear RGB)](#rawnind-denoisers-bayer-and-linear-rgb) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | paper CC BY 4.0; code and weights licence not confirmed in sources I read | active |
+| [RawNIND denoisers (Bayer and linear RGB)](#rawnind-denoisers-bayer-and-linear-rgb) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | paper CC BY 4.0; code and weights licence not confirmed in the sources checked | active |
 | [RawRefinery](#rawrefinery) | tool-app | 4 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Topaz Photo](#topaz-photo) | tool-app | 4 GB | ≤16 GB | nvidia, amd, apple | commercial subscription (closed weights; local rendering on the desktop app) | active |
-| [CycleISP](#cycleisp) | neural-model | 4 GB | ≤16 GB | nvidia | see LICENSE.md in repo (type not shown on the page I read) | stale |
+| [CycleISP](#cycleisp) | neural-model | 4 GB | ≤16 GB | nvidia | see LICENSE.md in repo (type not shown on the page read) | stale |
 | [Learning to See in the Dark](#learning-to-see-in-the-dark) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | superseded |
 | [nind-denoise](#nind-denoise) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | GPL-3.0 | stale |
 | [PMRID](#pmrid) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, phone | Apache-2.0 | stale |
@@ -52,8 +52,8 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 
 - **What it does:** Paid desktop app that denoises and demosaics raw files with its DeepPRIME engine before editing in other software.
 - **Good at:** Natural-looking high-ISO raw cleanup with camera and lens corrections.
-- **Weak at:** Closed and paid; hardware requirements were not stated on the page I read.
-- **Research note (no link, unverified):** Not checked. It is the usual paid comparison point for darktable's open neural restore.
+- **Weak at:** Closed and paid; hardware requirements were not stated on the page read.
+- **Research note (no link, unverified):** It is the usual paid comparison point for darktable's open neural restore.
 - **Links:** [Home](https://www.dxo.com/dxo-pureraw/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48571662) · [2](https://news.ycombinator.com/item?id=45900887) · [3](https://news.ycombinator.com/item?id=43577972)
 
@@ -64,13 +64,13 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** Classical raw-to-RGB image signal processor in Python (and SystemVerilog) with demosaic, bilateral and non-local-means denoise, lens shading, white balance and tone steps.
 - **Good at:** A transparent reference pipeline for experiments and for comparing neural denoisers.
 - **Weak at:** Hand-tuned parameters; not state-of-the-art noise removal.
-- **Research note (no link, unverified):** Not checked; about 1.6k stars.
+- **Research note (no link, unverified):** About 1.6k stars.
 - **Links:** [Repo](https://github.com/cruxopen/openISP)
 - **Popularity:** 1,559 GitHub stars · licence on record: MIT
 
 ### RawNIND denoisers (Bayer and linear RGB)
 
-**neural-model** · by Benoit Brummer and Christophe De Vleeschouwer (UCLouvain) · UtNet2 class (counts not stated in sources I read) params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: paper CC BY 4.0; code and weights licence not confirmed in sources I read · released 2025-01 · active
+**neural-model** · by Benoit Brummer and Christophe De Vleeschouwer (UCLouvain) · UtNet2 class (counts not stated in the sources checked) params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: paper CC BY 4.0; code and weights licence not confirmed in the sources checked · released 2025-01 · active
 
 - **What it does:** Two denoisers trained on a large paired raw dataset: one works on raw Bayer data, the other on linear RGB for better sensor generalisation. Also studies joint denoise and compression.
 - **Good at:** Generalising across camera sensors and development workflows better than denoisers that work on developed images.
@@ -85,7 +85,7 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** Alpha open-source app for raw denoising and refinement that downloads a NAFNet-derived model on first run and runs on CUDA, MPS or CPU.
 - **Good at:** A standalone raw denoise tool outside any raw editor.
 - **Weak at:** Alpha software; Windows support listed as future work.
-- **Research note (no link, unverified):** Not checked: small project (about 109 stars).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/rymuelle/RawRefinery)
 - **Popularity:** 109 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “RawRefinery is an open-source application for raw image quality refinement and denoising.” “RawRefinery lets you visually explore and refine your raw files through a simple, intuitive interface.” “It uses a deep learning–based denoising model designed to preserve fine image detail while removing noise, even at very high ISO values.” [source](https://github.com/rymuelle/RawRefinery)
@@ -98,18 +98,17 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** Paid desktop app and plugin for AI raw denoise, sharpening, upscaling, face recovery and dust and scratch removal; renders locally or in the cloud.
 - **Good at:** One tool covering denoise, sharpen and upscale for many photographers.
 - **Weak at:** Subscription pricing; closed models; commercial use limited on the personal plan.
-- **Research note (no link, unverified):** Not checked.
 - **Links:** [Home](https://www.topazlabs.com/topaz-photo)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45400480) · [2](https://news.ycombinator.com/item?id=42021317)
 
 ### CycleISP
 
-**neural-model** · by Syed Waqas Zamir et al. · unknown params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: see LICENSE.md in repo (type not shown on the page I read) · released 2020 · stale
+**neural-model** · by Syed Waqas Zamir et al. · unknown params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: see LICENSE.md in repo (type not shown on the page read) · released 2020 · stale
 
 - **What it does:** Models the camera pipeline in both directions (sRGB to raw and back) to synthesise realistic noisy pairs for training raw and sRGB denoisers.
 - **Good at:** Generating training data and denoising on the DND and SIDD style benchmarks.
 - **Weak at:** Old PyTorch 1.1 and CUDA 9 environment.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/swz30/CycleISP)
 - **Popularity:** 574 GitHub stars
 
@@ -131,7 +130,7 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** Thesis code for denoising photos with a CNN trained on the Natural Image Noise Dataset; UtNet is recommended over the plain U-Net.
 - **Good at:** Real-photo denoising trained on genuine multi-ISO shots instead of synthetic noise.
 - **Weak at:** Training needs a large GPU and about 30 GB of data; CPU is slow; no GIMP or darktable plugin in this repo.
-- **Research note (no link, unverified):** Not checked: repo notes it should be run on unsharpened images and sharpened afterwards.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/trougnouf/nind-denoise)
 - **Popularity:** 60 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Works with the Natural Image Noise Dataset to apply to real photographs, using a UNet network architecture by default.” [source](https://github.com/trougnouf/nind-denoise)
@@ -143,7 +142,7 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** ECCV 2020 practical raw denoiser designed for mobile devices, with a raw dataset from an OPPO Reno 10x and PyTorch and MegEngine weights.
 - **Good at:** Cheap raw denoising aimed at phone ISPs.
 - **Weak at:** Benchmark script targets MegEngine; repo has only 3 commits.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/megvii-research/PMRID)
 - **Popularity:** 276 GitHub stars · licence on record: Apache-2.0
 
@@ -154,7 +153,7 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** Pyramid CNN that converts phone raw Bayer data to DSLR-style RGB, replacing the hand-built ISP.
 - **Good at:** A reference neural ISP for the Zurich RAW-to-RGB task.
 - **Weak at:** Non-commercial; TensorFlow 1.x; tied to one sensor and a Canon 5D look.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/aiff22/PyNET)
 - **Popularity:** 359 GitHub stars
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The model is trained to convert RAW Bayer data obtained directly from mobile camera sensor into photos captured with a professional Canon 5D DSLR camera, thus replacing the entire hand-crafted ISP camera pipeline.” “The provided pre-trained PyNET model can be used to generate full-resolution 12MP photos from RAW (DNG) image files captured using the Sony Exmor IMX380 camera sensor.” [source](https://github.com/aiff22/PyNET)

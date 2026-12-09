@@ -51,7 +51,7 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 - **What it does:** Tuning-free 2-bit KV quantisation that quantises keys per channel and values per token, with a CUDA implementation and Llama 3 support added in 2025.
 - **Good at:** Large memory reduction for the cache with no fine-tuning; later work reuses its key and value asymmetry.
 - **Weak at:** Requires building a separate CUDA extension; research code for Llama, Mistral and Falcon families.
-- **Research note (no link, unverified):** No practitioner thread read; the community TurboQuant work independently finds that value compression is cheaper than key compression, the same asymmetry KIVI used.
+- **Research note (no link, unverified):** The community TurboQuant work independently finds that value compression is cheaper than key compression, the same asymmetry KIVI used.
 - **Links:** [Repo](https://github.com/jy-yuan/KIVI) · [Paper](https://arxiv.org/abs/2402.02750)
 - **Popularity:** 443 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “KIVI is a new plug-and-play 2bit KV cache quantization algorithm without any fine-tuning.” [source](https://github.com/jy-yuan/KIVI)
@@ -90,7 +90,6 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 - **What it does:** KV-cache management layer that stores and reuses cache across requests, sessions and engine instances, offloading to CPU memory, local disk or remote stores and supporting non-prefix reuse (CacheBlend).
 - **Good at:** Cuts repeated prefill work in multi-turn chat and RAG; cache survives an engine crash when run as a daemon.
 - **Weak at:** Aimed at vLLM-style serving rather than single-user local apps.
-- **Research note (no link, unverified):** No practitioner thread read.
 - **Links:** [Repo](https://github.com/LMCache/LMCache)
 - **Popularity:** 12,561 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “LMCache is a KV cache management layer for LLM inference.” “Engine-independent deployment: LMCache, as a standalone daemon process, manages KV cache independently from the inference engine process, so that KV cache will not be lost even if the inference engine crashes (i.e., no fate-sharing with engines).” “Persistent, tiered KV cache offloading and reuse: Move KV caches out of GPU memory into a tiered storage hierarchy spanning CPU memory, local storage, and remote backends, enabling reuse across requests, sessions, and engine instances to reduce repeated prefill computation and improve TTFT.” [source](https://github.com/LMCache/LMCache)
@@ -103,7 +102,6 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 - **What it does:** Dynamic sparse attention that speeds up the prefill of very long prompts; kernels were merged into SGLang and vLLM and it is integrated with Qwen2.5-1M.
 - **Good at:** Prefill latency on long prompts rather than memory; works with many decoder LLMs through sparse-head configs.
 - **Weak at:** Speed gains are for prefill not decoding; weaker on retrieval-type tasks; out-of-memory errors are possible and tensor-parallel vLLM needs manual patching.
-- **Research note (no link, unverified):** No practitioner thread read.
 - **Links:** [Repo](https://github.com/microsoft/MInference) · [Paper](https://arxiv.org/abs/2407.02490)
 - **Popularity:** 1,231 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/microsoft/MInference/issues/98) · [2](https://github.com/microsoft/MInference/issues/39) · [3](https://github.com/microsoft/MInference/issues/67) · [4](https://github.com/microsoft/MInference/issues/99)
@@ -128,7 +126,6 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 - **What it does:** Splits attention heads into retrieval heads that keep the full cache and streaming heads that keep only sinks and recent tokens, found by a light optimisation on synthetic data.
 - **Good at:** Cuts both decoding memory and latency for long contexts with little reported loss, in the authors' tests.
 - **Weak at:** Each new model needs its own head pattern; setup needs specific CUDA, flash-attn and block-sparse versions; demo targets an A100.
-- **Research note (no link, unverified):** No practitioner thread read.
 - **Links:** [Repo](https://github.com/mit-han-lab/duo-attention) · [Paper](https://arxiv.org/abs/2410.10819)
 - **Popularity:** 546 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41849778) · [2](https://github.com/mit-han-lab/duo-attention/issues/30) · [3](https://github.com/mit-han-lab/duo-attention/issues/12)
@@ -140,7 +137,7 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 - **What it does:** Evicts KV entries that accumulate little attention, keeping heavy hitters and recent tokens.
 - **Good at:** Early influential eviction policy; reused in kvpress-style comparisons.
 - **Weak at:** Repo last pushed August 2024 and has no licence.
-- **Research note (no link, unverified):** I read no practitioner thread.
+- **Research note (no link, unverified):** The research read no practitioner thread.
 - **Links:** [Repo](https://github.com/FMInference/H2O) · [Paper](https://arxiv.org/abs/2306.14048)
 - **Popularity:** 542 GitHub stars
 - **Discussions that name it:** [1](https://github.com/FMInference/H2O/issues/20) · [2](https://github.com/FMInference/H2O/issues/24)

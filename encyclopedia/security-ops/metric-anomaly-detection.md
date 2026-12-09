@@ -63,7 +63,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 
 **neural-model** · by Datadog · 4M, 22M, 313M, 1B and 2.5B family params · needs about 0.1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2026-06 · active
 
-- **What it does:** A family of open time-series forecasting transformers trained for observability metrics; for anomaly detection you compare actuals against its forecast band (my reading; it is not an anomaly detector by itself).
+- **What it does:** A family of open time-series forecasting transformers trained for observability metrics; for anomaly detection you compare actuals against its forecast band (an reading; it is not an anomaly detector by itself).
 - **Good at:** Built and benchmarked on observability-style data, with tiny sizes that run on CPU.
 - **Weak at:** No ready anomaly-detection head; users ask for a fine-tuning example.
 - **What people say:** A GitHub issue asking for a fine-tuning example collected several 'same here' comments; the 22M and 313M checkpoints already have hundreds of thousands of Hub downloads.
@@ -80,6 +80,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** A Rust time-series library with Python (pyaugurs) and JavaScript/WASM bindings covering ETS and Prophet forecasting, changepoint detection, outlier detection, MSTL decomposition, clustering and DTW.
 - **Good at:** Small and fast, runs in a browser via WASM.
 - **Weak at:** The README calls it early-stage and not an official Grafana project, with rough edges and API changes expected.
+- **Research note (no link, unverified):** The maintainers themselves warn about slower-than-usual maintenance.
 - **Links:** [Repo](https://github.com/grafana/augurs)
 - **Popularity:** 584 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository contains augurs, a time series toolkit built in Rust.” [source](https://github.com/grafana/augurs)
@@ -164,6 +165,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** The random cut forest streaming algorithm (library by AWS) and the OpenSearch plugin built on it, which scores numeric aggregates as they are ingested and fires alerts.
 - **Good at:** True streaming, handles seasonality-ish patterns, multi-feature detectors; library also supports density estimation and imputation.
 - **Weak at:** The plugin needs an OpenSearch cluster; the standalone library is Java-first.
+- **Research note (no link, unverified):** It is the standard answer when people ask for a built-in option on an OpenSearch stack.
 - **Links:** [Repo](https://github.com/aws/random-cut-forest-by-aws)
 - **Popularity:** 243 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/aws/random-cut-forest-by-aws/pull/401) · [2](https://github.com/aws/random-cut-forest-by-aws/pull/64) · [3](https://github.com/aws/random-cut-forest-by-aws/pull/56)
@@ -220,7 +222,6 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** A real-time metrics anomaly detection system with multi-algorithm ensembles and pattern recognition, reading from Graphite, InfluxDB, Prometheus or VictoriaMetrics, with no per-metric thresholds.
 - **Good at:** Long production history ('11 years' per its own repo description) and runs on a small VPS with no GPU.
 - **Weak at:** Heavy setup; documentation lives separately; Etsy's original repository was archived in 2016.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/earthgecko/skyline)
 - **Popularity:** 595 GitHub stars
 - **Discussions that name it:** [1](https://github.com/earthgecko/skyline/issues/651) · [2](https://github.com/earthgecko/skyline/issues/652) · [3](https://github.com/earthgecko/skyline/issues/25) · [4](https://github.com/earthgecko/skyline/issues/470) · [5](https://news.ycombinator.com/item?id=9935918)
@@ -244,6 +245,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** A pip-installable suite of about 40 detectors (statistical, neural and foundation-model-based such as Chronos, TimesFM, MOMENT) with 1,070 labelled series from 40 source datasets.
 - **Good at:** Quickly trying many detectors on your own series; a map of the whole field.
 - **Weak at:** A benchmark harness, not an alerting system.
+- **Research note (no link, unverified):** Its README lists the classic statistical detectors next to the foundation models, which shows how the field now mixes both.
 - **Links:** [Repo](https://github.com/TheDatumOrg/TSB-AD)
 - **Popularity:** 349 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/thedatumorg/TSB-AD/issues/19) · [2](https://github.com/thedatumorg/TSB-AD/pull/79) · [3](https://github.com/thedatumorg/TSB-AD/pull/71)
@@ -255,6 +257,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** A separate anomaly-detection service that reads VictoriaMetrics, VictoriaLogs or VictoriaTraces data and writes anomaly scores back, with univariate, multivariate and peer-group models.
 - **Good at:** Turnkey if you already run VictoriaMetrics.
 - **Weak at:** Not free: the docs say it needs an enterprise licence key (trial keys exist).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://docs.victoriametrics.com/anomaly-detection/)
 
 ### ADTK (Anomaly Detection Toolkit)
@@ -289,6 +292,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** A library that put forecasting and anomaly detection (including ensembles and post-processing) behind one interface, with a benchmark harness.
 - **Good at:** A well-designed API for combining detectors and thresholds.
 - **Weak at:** The GitHub repository is archived (read-only), so no fixes for new Python or NumPy versions.
+- **Research note (no link, unverified):** The repository is archived and the last push was in early 2026.
 - **Links:** [Repo](https://github.com/salesforce/Merlion)
 - **Popularity:** 4,487 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Merlion is a Python library for time series intelligence.” [source](https://github.com/salesforce/Merlion)
@@ -312,6 +316,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** The well-cited neural designs for KPI and multivariate anomaly detection: VAE for seasonal KPIs, stochastic RNN, transformer with adversarial training, and association discrepancy.
 - **Good at:** Reference implementations to learn from; most are included in TSB-AD.
 - **Weak at:** Per-dataset training, mostly untouched since 2023-2024, no packaged service.
+- **Research note (no link, unverified):** They appear as baselines in TSB-AD rather than as tools people run in production.
 - **Links:** [Repo](https://github.com/imperial-qore/TranAD)
 - **Popularity:** 711 GitHub stars · licence on record: BSD-3-Clause
 
@@ -335,6 +340,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** Older detectors: the seasonal hybrid ESD test in R and a Prometheus-scraping forecaster; both repositories are archived.
 - **Good at:** Historical interest only.
 - **Weak at:** Archived, GPL, last pushed 2019 and 2023.
+- **Research note (no link, unverified):** Both repos are archived.
 - **Links:** [Repo](https://github.com/twitter/AnomalyDetection)
 - **Popularity:** 3,604 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/twitter/AnomalyDetection/issues/2) · [2](https://github.com/twitter/AnomalyDetection/issues/15) · [3](https://github.com/twitter/AnomalyDetection/issues/23)

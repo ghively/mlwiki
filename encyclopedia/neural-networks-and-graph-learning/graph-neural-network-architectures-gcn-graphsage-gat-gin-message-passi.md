@@ -39,6 +39,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** ChebNet generalizes convolutional neural networks from regular grids to graphs using spectral graph theory, with fast localized convolutional filters. It is designed to work on any graph structure, such as social networks, brain connectomes or word embeddings.
 - **Good at:** It offers linear computational complexity and constant learning complexity like classical CNNs, while working on arbitrary graph structures. It learns local, stationary and compositional features on graphs.
 - **Weak at:** Spectral filters are tied to the graph Laplacian, so a model trained on one graph structure does not transfer well to different graphs. Spatial approaches like GraphSAGE or GAT are usually a better fit for inductive settings or when varying neighbor importance matters.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/1606.09375)
 
 ### Graph attention network (GAT)
@@ -58,6 +59,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** GATv2 is a graph attention network variant in which each node attends to its neighbors using dynamic attention, obtained by changing the order of operations in the original GAT scoring function. It is available in PyTorch Geometric, the Deep Graph Library and the TensorFlow GNN library.
 - **Good at:** It is strictly more expressive than GAT because its attention ranking can depend on the query node, so it can fit problems where GAT's static attention fails. It outperformed GAT across 11 OGB and other benchmarks at matching parametric cost.
 - **Weak at:** Like other attention-based message-passing GNNs, it must compute scores over every edge, so it costs more than a plain GCN on very large graphs. On simple graphs where plain GCN or GraphSAGE already works, the extra expressiveness may bring little gain.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/2105.14491)
 
 ### Graph convolutional network (GCN)
@@ -77,6 +79,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** GIN is a graph neural network architecture that updates each node by aggregating and transforming its neighbors' representation vectors. It is designed to be as discriminative as the Weisfeiler-Lehman graph isomorphism test.
 - **Good at:** It is provably the most expressive among message-passing GNNs, so it can tell apart simple graph structures that GCN and GraphSAGE cannot. It performed strongly on graph classification benchmarks.
 - **Weak at:** Its expressive power is capped by the Weisfeiler-Lehman test, so it cannot distinguish some non-isomorphic graphs. It has no built-in attention or edge-feature handling, so other architectures may suit tasks that need those.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/1810.00826)
 
 ### GraphSAGE
@@ -96,6 +99,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** A graph neural network architecture for heterogeneous graphs with multiple node and edge types. It uses node- and edge-type dependent parameters to compute attention over each edge, and keeps dedicated representations per type.
 - **Good at:** Models graphs with varied node and edge types, handles dynamic graphs through relative temporal encoding, and scales to very large graphs via its HGSampling mini-batch sampler.
 - **Weak at:** Adds type-specific parameters and attention, so it is heavier than simpler GNNs like GCN or GraphSAGE and is unnecessary on homogeneous graphs.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/2003.01332)
 
 ### Message passing neural network (MPNN)
@@ -105,6 +109,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** A common framework that unifies several existing graph neural network models for molecules. They learn a message passing step and an aggregation procedure to compute a function over an entire input graph, and the models are invariant to molecular symmetries.
 - **Good at:** Supervised prediction of molecular properties for chemistry, drug discovery and materials science. Variants within the framework reached state of the art results on an important molecular property prediction benchmark.
 - **Weak at:** It is a general framework rather than one fixed model, so results depend on the variant chosen and how it is tuned. Plain message passing can be costly on datasets with larger molecules, and other approaches may suit non-graph data better.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/1704.01212)
 
 ### Relational graph convolutional network (R-GCN)
@@ -114,6 +119,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** R-GCN is a graph convolutional network built for multi-relational data such as knowledge graphs. It is applied to link prediction (recovering missing subject-predicate-object triples) and entity classification (recovering missing entity attributes).
 - **Good at:** Handles highly multi-relational graphs and works well as a stand-alone model for entity classification. As an encoder it can improve factorization decoders such as DistMult for link prediction by accumulating evidence over multiple steps in the relational graph.
 - **Weak at:** Uses separate weights for each relation type, so parameters grow with the number of relations unless basis or block-diagonal regularization is used. For graphs with a single relation type, a plain GCN, GraphSAGE or GAT is simpler.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/1703.06103)
 
 ### Simplified graph convolution (SGC)
@@ -123,6 +129,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** SGC simplifies a Graph Convolutional Network by removing nonlinearities and collapsing the weight matrices between layers. The result is a fixed low-pass graph filter followed by a linear classifier.
 - **Good at:** It matches the accuracy of fuller GCNs on many downstream tasks while being simpler, more interpretable and able to scale to larger datasets. It is also much faster than FastGCN.
 - **Weak at:** Being a linear model with a fixed filter, it cannot learn adaptive neighbor weighting or complex nonlinear feature interactions, so attention-based or more expressive GNNs such as GAT or GIN may do better on harder graphs.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/1902.07153)
 
 ### Temporal graph network (TGN)
@@ -132,6 +139,7 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** A generic framework for deep learning on dynamic graphs represented as sequences of timed events. It combines memory modules with graph-based operators to learn from graphs whose features or connectivity change over time.
 - **Good at:** Handles evolving graphs in both transductive and inductive prediction tasks, and is described as computationally efficient. It is general enough that several earlier dynamic-graph models can be expressed as special cases of it.
 - **Weak at:** Built for event-stream dynamic graphs, so it adds needless complexity for static graphs, where GCN, GraphSAGE or GAT are simpler choices. Its per-node memory and event-ordered batching also make it more involved to train and tune.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/2006.10637)
 
 ## Where to watch

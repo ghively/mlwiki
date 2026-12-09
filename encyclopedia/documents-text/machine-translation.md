@@ -88,6 +88,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Multilingual instruct model for 23 languages, usable as a translator and summariser.
 - **Good at:** Multilingual writing and translation.
 - **Weak at:** Non-commercial licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/aya-expanse-32b-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Aya Expanse 32B (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#aya-expanse-32b-q4_k_m)
 - **Popularity:** 24 Hugging Face likes · 2,262 recent downloads · licence on record: cc-by-nc-4.0
@@ -99,7 +100,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Client-side translation engine built on a Marian fork compiled to WASM, powering Firefox's built-in page translation; translateLocally is a desktop and add-on frontend that imports Marian models.
 - **Good at:** Truly offline, small and fast; ships inside a mainstream browser; trained from open data.
 - **Weak at:** Limited language list compared with NLLB or LLM translators; needs SSE4.1 SIMD; the standalone bergamot-translator repo has had little recent activity.
-- **What people say:** Reviews of the Firefox feature praise on-device privacy; the Mozilla docs note the SSE4.1 requirement. I found no recent forum comparisons of its quality against LLM translators.
+- **What people say:** Reviews of the Firefox feature praise on-device privacy; the Mozilla docs note the SSE4.1 requirement.
 - **Links:** [Repo](https://github.com/mozilla/translations) · [Home](https://firefox-source-docs.mozilla.org/toolkit/components/translations/resources/03_bergamot.html)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=28915325)
 - **Popularity:** 385 GitHub stars · licence on record: MPL-2.0
@@ -124,7 +125,8 @@ No open small model matches frontier systems on long documents, rare languages a
 
 - **What it does:** An open European multilingual LLM covering all official EU languages plus Catalan, Galician, Chinese, Russian, Korean, Japanese, Arabic, Hindi and others, used for translation and chat.
 - **Good at:** Broad European language coverage under Apache-2.0; usable at Q4 on a 8 GB card.
-- **Weak at:** General chat model, not translation-specialised; older than Hy-MT and TranslateGemma. Card not read in this pass (fetch blocked), details from Hub metadata.
+- **Weak at:** General chat model, not translation-specialised; older than Hy-MT and TranslateGemma. Card not read (fetch blocked), details from Hub metadata.
+- **Research note (no link, unverified):** Hub shows about 500k downloads and 230 likes; widely used as a European-language baseline.
 - **Links:** [Hugging Face](https://huggingface.co/utter-project/EuroLLM-9B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [utter-project/EuroLLM-9B](https://huggingface.co/utter-project/EuroLLM-9B)
 - **Popularity:** 231 Hugging Face likes · 8,153 recent downloads · licence on record: apache-2.0
@@ -136,6 +138,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
@@ -147,7 +150,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Gemma 2 continually pretrained on parallel data for 28 languages and tuned with translation instructions; the card points to a newer MiLMMT-46 model.
 - **Good at:** Strong small multilingual LLM translator in its time.
 - **Weak at:** Only 28 languages; superseded by newer small translators.
-- **Research note (no link, unverified):** Mentioned mostly in papers; no practitioner threads found.
+- **Research note (no link, unverified):** Mentioned mostly in papers.
 - **Links:** [Hugging Face](https://huggingface.co/xiaomi-research/GemmaX2-28-2B-v0.1)
 - **Family** (as declared on Hugging Face): fine-tuned from [xiaomi-research/GemmaX2-28-2B-Pretrain](https://huggingface.co/xiaomi-research/GemmaX2-28-2B-Pretrain)
 - **Popularity:** 115 Hugging Face likes · 145 recent downloads · licence on record: gemma
@@ -187,7 +190,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Translation LLMs for 150 languages with glossary and format-constrained translation, long documents, controlled dubbing translation and image-to-text translation using an mmproj; the 2B Q4_K_M GGUF is 1.3 GB.
 - **Good at:** Language breadth, glossary control and OCR-free image translation under Apache-2.0.
 - **Weak at:** 2- and 3-bit quantisations lose noticeable quality; dubbing control needs separate Index-Homura checkpoints; new.
-- **Research note (no link, unverified):** Heavily downloaded within weeks of release; no independent discussion found yet.
+- **Research note (no link, unverified):** Heavily downloaded within weeks of release.
 - **Links:** [Hugging Face](https://huggingface.co/IndexTeam/Index-Translate-2B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [IndexTeam/Index-Translate-2B](https://huggingface.co/IndexTeam/Index-Translate-2B)
 - **Popularity:** 27 Hugging Face likes · 33,964 recent downloads · licence on record: apache-2.0
@@ -251,6 +254,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** T5-style translation model covering 400+ languages including rare ones.
 - **Good at:** Rare-language coverage.
 - **Weak at:** Older; bf16 is 21 GB, quantised GGUF exists (cstr) but smaller.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/madlad400-10b-mt)
 - **Popularity:** 138 Hugging Face likes · 5,640 recent downloads · licence on record: apache-2.0
 
@@ -261,7 +265,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** A 22-language translator fine-tuned from MiniCPM5-2B with GGUF builds (Q4_K_M 1.56 GB). Disable thinking or it may emit a think block first.
 - **Good at:** Tiny and permissive.
 - **Weak at:** Thinking-mode leakage unless disabled; evaluation lives in the author's repo, not the card.
-- **Research note (no link, unverified):** No independent threads; included for how quickly small translation fine-tunes now appear.
+- **Research note (no link, unverified):** Included for how quickly small translation fine-tunes now appear.
 - **Links:** [Hugging Face](https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Caldalis/MiniTranslator-2B](https://huggingface.co/Caldalis/MiniTranslator-2B)
 - **Popularity:** 52 Hugging Face likes · 3,435 recent downloads · licence on record: apache-2.0
@@ -301,7 +305,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Translation-specialised models for 53 languages with emphasis on Japanese, with BF16, FP8, 4-bit, GGUF and MLX builds; the 2B Q4_K_M GGUF is 1.8 GB.
 - **Good at:** Japanese-English quality at small sizes; many runtimes.
 - **Weak at:** Custom licence; 32K-token window; small sizes less proven.
-- **Research note (no link, unverified):** Downloads show quick uptake of the GGUF builds; I found no discussion threads.
+- **Research note (no link, unverified):** Downloads show quick uptake of the GGUF builds.
 - **Links:** [Hugging Face](https://huggingface.co/pfnet/plamo-3-translate-2b-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [pfnet/plamo-3-translate-2b](https://huggingface.co/pfnet/plamo-3-translate-2b)
 - **Popularity:** 35 Hugging Face likes · 97,429 recent downloads · licence on record: other
@@ -327,6 +331,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** NVIDIA's translation-tuned 4B LLM covering English plus 36 languages in both directions, sentence and document level; language pair is chosen with a tag in the system prompt. GGUF community builds exist.
 - **Good at:** Document-level translation from a 4B model; runs with Transformers or vLLM; quantized GGUFs fit about 3 GB.
 - **Weak at:** Quality varies by language pair (the card shows Arabic and Thai from English as weakest); grammar and meaning errors possible; NVIDIA licence terms.
+- **Research note (no link, unverified):** Hub shows about 8.7k downloads and 25 likes on v2, plus community GGUF builds with thousands of downloads. The card says results vary by domain and noise.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [nvidia/Mistral-NeMo-12B-Base](https://huggingface.co/nvidia/Mistral-NeMo-12B-Base)
 - **Popularity:** 25 Hugging Face likes · 2,675 recent downloads
@@ -364,7 +369,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** A 7B translation LLM family with GGUF community quantisations.
 - **Good at:** Large-model-like translation at 7B.
 - **Weak at:** Custom licence terms; heavier than 2B options.
-- **Research note (no link, unverified):** Liked on the Hub (hundreds of likes) but I found no forum discussion.
+- **Research note (no link, unverified):** Liked on the Hub (hundreds of likes).
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B)
 - **Popularity:** 302 Hugging Face likes · 709 recent downloads · licence on record: other
 
@@ -375,6 +380,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Unbabel's translation-focused Gemma 2 fine-tunes for 22 languages, successors to TowerInstruct, aimed at translation plus instruction following.
 - **Good at:** Translation tuned with post-editing in mind; 2B size runs on CPU.
 - **Weak at:** Non-commercial licence; 22 languages only.
+- **Research note (no link, unverified):** Hub shows 122k downloads on 9B, 39k on 2B.
 - **Links:** [Hugging Face](https://huggingface.co/Unbabel/Tower-Plus-9B) · [Paper](https://arxiv.org/abs/2506.17080)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-9b](https://huggingface.co/google/gemma-2-9b)
 - **Popularity:** 43 Hugging Face likes · 8,413 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -399,6 +405,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.
 - **Good at:** Highest-quality open translation that fits 24 GB; image text translation.
 - **Weak at:** Needs its specific prompt format; larger than Hy-MT2 7B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/translategemma-27b-it)
 - **Family** (as declared on Hugging Face): others here built on it: [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m)
 - **Popularity:** 415 Hugging Face likes · 4,724 recent downloads · licence on record: gemma
@@ -410,6 +417,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** On-device translation across 70 languages with a built-in hallucination and omission self-check that adds no weights; the mobile INT8 pack is about 187 MB.
 - **Good at:** Very small phone-ready translator with a self-check.
 - **Weak at:** Non-commercial licence; the card shows it behind NLLB-3.3B on some directions and behind Hy-MT2 7B; a 12-layer variant is still in training.
+- **Research note (no link, unverified):** Hub shows 0 downloads (published 2026-12-02). Watch only.
 - **Links:** [Hugging Face](https://huggingface.co/ELEJOAI/Wren-Translate-270M-6L)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/t5gemma-2-270m-270m](https://huggingface.co/google/t5gemma-2-270m-270m)
 - **Popularity:** 1 Hugging Face likes · 27 recent downloads · licence on record: other
@@ -447,6 +455,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** A 50-language multilingual seq2seq translation model; mostly superseded by NLLB and LLM translators but still downloaded in huge volume as a fine-tuning base.
 - **Good at:** Easy to fine-tune; small.
 - **Weak at:** Dated quality; language-pair coverage limited versus NLLB.
+- **Research note (no link, unverified):** Hub shows about 9.5M downloads and 412 likes.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/mbart-large-50-many-to-many-mmt) · [Paper](https://arxiv.org/abs/2008.00401)
 - **Popularity:** 412 Hugging Face likes · 280,449 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “The model can translate directly between any pair of 50 languages.” [source](https://huggingface.co/facebook/mbart-large-50-many-to-many-mmt)
@@ -459,7 +468,7 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** A translation-specialised Mistral-7B variant covering ten languages and several translation-related tasks (post-editing, named-entity recognition, grammar correction).
 - **Good at:** Multi-task translation workflows.
 - **Weak at:** Non-commercial licence; superseded by newer open translators.
-- **What people say:** Cited in licence guides as a non-commercial trap alongside NLLB; no recent threads.
+- **What people say:** Cited in licence guides as a non-commercial trap alongside NLLB.
 - **Links:** [Hugging Face](https://huggingface.co/Unbabel/TowerInstruct-7B-v0.2)
 - **Discussion:** [1](https://www.smartling.com/questions/open-source-translation-llms)
 - **Popularity:** 40 Hugging Face likes · 1,315 recent downloads · licence on record: cc-by-nc-4.0

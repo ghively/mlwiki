@@ -42,7 +42,7 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 - **What it does:** GGUF ingredient parser built on a Polish Bielik base; no model card.
 - **Good at:** Probably useful for Polish ingredient lines
 - **Weak at:** No documentation, licence or evaluation
-- **Research note (no link, unverified):** About 10 downloads; nothing to report.
+- **Research note (no link, unverified):** About 10 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Micflo/Bielik-1.5B-Ingredient-Parser-GGUF)
 - **Popularity:** 10 recent downloads
 
@@ -51,9 +51,9 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 **neural-model** · by ferozk0333 · 0.27B params · needs about 0.6 GB of memory (estimate) · runs on cpu, phone, browser · licence: Gemma terms · released 2026-10 · maintained
 
 - **What it does:** Fine-tune of Gemma 3 270M on the FoodExtract-1k dataset to list foods and drinks mentioned in free text.
-- **Good at:** Smallest LLM-style extractor I found
+- **Good at:** Smallest LLM-style extractor found
 - **Weak at:** Finds food mentions, not quantities and units; output formatting is loosely documented
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ferozk0333/Text-Extraction-NER-FoodExtract-Gemma-3-270M-Fine-Tuned-v1)
 - **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 270M and T5Gemma 2](../documents-text/summarization.md#gemma-3-270m-and-t5gemma-2)
 - **Popularity:** 1 Hugging Face likes · 419 recent downloads · licence on record: gemma
@@ -104,7 +104,7 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 - **What it does:** OpenAI-compatible gateway for Mealie that parses ingredients locally and proxies everything else upstream; resolves food names to your Mealie database with the model2vec potion-retrieval-32M embeddings.
 - **Good at:** Keeps ingredient parsing private and cheap without changing Mealie
 - **Weak at:** Only ingredient parsing is local; sequential processing; prompt-matching can miss changed Mealie prompts
-- **Research note (no link, unverified):** Three stars; no outside threads.
+- **Research note (no link, unverified):** Three stars.
 - **Links:** [Repo](https://github.com/abyrne55/mealie-local-ai)
 - **Popularity:** 3 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenAI-compatible API gateway for Mealie that intercepts ingredient parsing requests and processes them locally using a fine-tuned NuExtract-tiny-v1.5 model with GBNF grammar-enforced JSON output and embedding-based food matching.” [source](https://github.com/abyrne55/mealie-local-ai)
@@ -154,7 +154,7 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 - **What it does:** BERT NER model that tags food entities in text from the FoodBase corpus.
 - **Good at:** Finds food mentions in free text
 - **Weak at:** Does not give quantities or units
-- **Research note (no link, unverified):** 21 likes; no threads found.
+- **Research note (no link, unverified):** 21 likes.
 - **Links:** [Hugging Face](https://huggingface.co/Dizex/FoodBaseBERT-NER)
 - **Popularity:** 21 Hugging Face likes · 128 recent downloads · licence on record: mit
 
@@ -188,7 +188,7 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 - **What it does:** Token-classification models on NYT ingredient data built from MiniLM, GTE-small and GTE-base encoders, with CRF variants.
 - **Good at:** Drop-in transformer taggers for the NYT label scheme
 - **Weak at:** Low adoption (about 100 downloads each) and no recent updates
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/napsternxg/nyt-ingredient-tagger-gte-small)
 - **Family** (as declared on Hugging Face): fine-tuned from [gte-small and bge-small-en-v1.5 (baselines)](../retrieval-embeddings/command-line-embeddings.md#gte-small-and-bge-small-en-v15-baselines)
 - **Popularity:** 109 recent downloads · licence on record: mit
@@ -200,7 +200,7 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 - **What it does:** Multilingual token-classification model for recipe ingredient and instruction entities.
 - **Good at:** Multilingual NER baseline
 - **Weak at:** Not updated since 2022
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/edwardjross/xlm-roberta-base-finetuned-recipe-all)
 - **Popularity:** 14 Hugging Face likes · 507 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Predicts tag of each token in an ingredient string.” [source](https://huggingface.co/edwardjross/xlm-roberta-base-finetuned-recipe-all)
@@ -210,4 +210,4 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 - github.com/strangetom/ingredient-parser releases
 - github.com/mealie-recipes/mealie parser issues
 - github.com/TandoorRecipes/recipes
-- r/selfhosted and r/mealie (not searched this run)
+- r/selfhosted and r/mealie (not searched)

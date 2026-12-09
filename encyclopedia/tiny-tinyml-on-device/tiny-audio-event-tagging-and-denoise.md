@@ -45,6 +45,7 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 - **What it does:** A ViT-style audio tagger fine-tuned on AudioSet (527 labels) that treats spectrogram patches as image patches.
 - **Good at:** The common accuracy reference for general sound tagging with Transformers support and over a million downloads.
 - **Weak at:** Far heavier than YAMNet or EfficientAT; not for MCUs.
+- **Research note (no link, unverified):** Heavily used as a fine-tuning base for custom sound classes.
 - **Links:** [Hugging Face](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593) · [Paper](https://arxiv.org/abs/2104.01778)
 - **Family** (as declared on Hugging Face): others here built on it: [AI-Music-Detection AST classifiers](../speech-audio/audio-deepfake-and-ai-music-detection.md#ai-music-detection-ast-classifiers), [Community fine-tunes of AST and wav2vec2 for heart sounds](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#community-fine-tunes-of-ast-and-wav2vec2-for-heart-sounds)
 - **Popularity:** 384 Hugging Face likes · 1,576,518 recent downloads · licence on record: bsd-3-clause
@@ -69,6 +70,7 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 - **What it does:** A speech toolkit whose MossFormer2 models denoise and separate speech, including a 48 kHz speech-enhancement checkpoint.
 - **Good at:** Full-band enhancement and separation in one toolkit with an Apache licence.
 - **Weak at:** Heavier than RNNoise or GTCRN; best on GPU.
+- **Research note (no link, unverified):** About 30 Hub likes.
 - **Links:** [Hugging Face](https://huggingface.co/alibabasglab/MossFormer2_SE_48K)
 - **Popularity:** 30 Hugging Face likes · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It enhances speech audios by removing background noise.” [source](https://huggingface.co/alibabasglab/MossFormer2_SE_48K)
@@ -130,6 +132,7 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 - **What it does:** A contrastive audio-text model that does zero-shot sound tagging by comparing audio with any text label and supports audio-text retrieval.
 - **Good at:** Naming sounds you did not train for; the most downloaded audio-classification model on the Hub.
 - **Weak at:** Heavier than the tiny taggers; sensitive to prompt wording; weak on fine event timing.
+- **Research note (no link, unverified):** Millions of downloads suggest broad use in audio search and filtering pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/laion/clap-htsat-fused)
 - **Popularity:** 108 Hugging Face likes · 8,326,452 recent downloads · licence on record: apache-2.0
 

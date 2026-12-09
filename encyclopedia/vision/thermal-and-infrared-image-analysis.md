@@ -20,10 +20,10 @@ No maintained open general-purpose thermal foundation model or well-documented m
 |---|---|---|---|---|---|---|
 | [ThermalGen](#thermalgen) | neural-model | 4 GB | ≤16 GB | nvidia | MIT | active |
 | [Ultralytics YOLO (thermal fine-tuning)](#ultralytics-yolo-thermal-fine-tuning) | library | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone | AGPL-3.0 or paid Enterprise licence | active |
-| [BasicIRSTD](#basicirstd) | library | 2 GB | ≤16 GB | nvidia | not shown on the repo page I read | stale |
-| [CDDFuse](#cddfuse) | neural-model | 2 GB | ≤16 GB | nvidia | not shown on the repo page I read | stale |
+| [BasicIRSTD](#basicirstd) | library | 2 GB | ≤16 GB | nvidia | not shown on the repo page read | stale |
+| [CDDFuse](#cddfuse) | neural-model | 2 GB | ≤16 GB | nvidia | not shown on the repo page read | stale |
 | [Thermal Face](#thermal-face) | neural-model | 0.1 GB | ≤16 GB | cpu, npu, mcu | MIT | stale |
-| [Thermal object detection fine-tune (FODUU)](#thermal-object-detection-fine-tune-foduu) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | not stated on the card I read | stale |
+| [Thermal object detection fine-tune (FODUU)](#thermal-object-detection-fine-tune-foduu) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | not stated on the card read | stale |
 | [YOLOv8 human detection (thermal)](#yolov8-human-detection-thermal) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, phone | AGPL-3.0 | stale |
 
 ## Entries
@@ -46,32 +46,31 @@ No maintained open general-purpose thermal foundation model or well-documented m
 
 - **What it does:** The common route to a thermal detector: fine-tune a YOLO model on your own thermal dataset using the CLI or Python API.
 - **Good at:** Small models that run in real time on edge devices.
-- **Weak at:** No thermal-specific models or datasets on the page I read; copyleft licence.
-- **Research note (no link, unverified):** Not checked.
+- **Weak at:** No thermal-specific models or datasets on the page read; copyleft licence.
 - **Links:** [Repo](https://github.com/ultralytics/ultralytics)
 - **Popularity:** 63,976 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44462022) · [2](https://news.ycombinator.com/item?id=46752451)
 
 ### BasicIRSTD
 
-**library** · by Xinyi Ying et al. · toolbox: ACM, ALCNet, ISNet, RDIAN, DNA-Net, ISTDU-Net, UIU-Net params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: not shown on the repo page I read · released 2022 · stale
+**library** · by Xinyi Ying et al. · toolbox: ACM, ALCNet, ISNet, RDIAN, DNA-Net, ISTDU-Net, UIU-Net params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: not shown on the repo page read · released 2022 · stale
 
 - **What it does:** PyTorch toolbox and benchmark for infrared small target detection, covering several published networks.
 - **Good at:** Comparing methods on infrared small-target data.
 - **Weak at:** No updates dated after May 2024; ISNet needs DCNv2 compiled; pretrained models on Baidu Drive.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/XinyiYing/BasicIRSTD)
 - **Popularity:** 329 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “BasicIRSTD is a PyTorch-based open-source and easy-to-use toolbox for infrared small target detction (IRSTD).” [source](https://github.com/XinyiYing/BasicIRSTD)
 
 ### CDDFuse
 
-**neural-model** · by Zixiang Zhao et al. · unknown params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: not shown on the repo page I read · released 2023 · stale
+**neural-model** · by Zixiang Zhao et al. · unknown params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: not shown on the repo page read · released 2023 · stale
 
 - **What it does:** CVPR 2023 network that fuses infrared and visible images (and medical modalities) by separating shared and modality-specific features.
 - **Good at:** Producing a single image that keeps thermal targets and visible detail.
 - **Weak at:** Python 3.8.10 pin; training data downloaded separately; 45 open issues.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Zhaozixiang1228/MMIF-CDDFuse)
 - **Popularity:** 649 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “To tackle the challenge in modeling cross-modality features and decomposing desirable modality-specific and modality-shared features, we propose a novel Correlation-Driven feature Decomposition Fusion (CDDFuse) network.” [source](https://github.com/Zhaozixiang1228/MMIF-CDDFuse)
@@ -83,19 +82,19 @@ No maintained open general-purpose thermal foundation model or well-documented m
 - **What it does:** Face detector for thermal images, built for a contactless fever thermometer; runs on Raspberry Pi with a Coral USB Accelerator or via plain TFLite.
 - **Good at:** Fast face detection in thermal frames on tiny hardware.
 - **Weak at:** Thermal training data was small and less diverse than the visible-light data it was mixed with.
-- **Research note (no link, unverified):** Not checked; about 71 stars.
+- **Research note (no link, unverified):** About 71 stars.
 - **Links:** [Repo](https://github.com/maxbbraun/thermal-face)
 - **Popularity:** 71 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Thermal Face is a machine learning model for fast face detection in thermal images.” [source](https://github.com/maxbbraun/thermal-face)
 
 ### Thermal object detection fine-tune (FODUU)
 
-**neural-model** · by FODUU AI · YOLOv8s params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: not stated on the card I read · released 2023-08 · stale
+**neural-model** · by FODUU AI · YOLOv8s params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: not stated on the card read · released 2023-08 · stale
 
 - **What it does:** YOLOv8s model card for detecting objects in thermal images.
 - **Good at:** A starting point to try on thermal images.
 - **Weak at:** The card text is largely templated and unclear about classes and data.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/foduucom/thermal-image-object-detection)
 - **Popularity:** 26 Hugging Face likes · 259 recent downloads
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Complex Object Arrangements: The model's accuracy may decrease when detecting objects within cluttered or complex scenes.” [source](https://huggingface.co/foduucom/thermal-image-object-detection)
@@ -107,7 +106,7 @@ No maintained open general-purpose thermal foundation model or well-documented m
 - **What it does:** YOLOv8n fine-tuned on a Roboflow thermal person dataset that works on pseudo-colour and grayscale thermal images.
 - **Good at:** Quick person detection baseline in thermal frames.
 - **Weak at:** Humans only; AGPL licence restricts closed-source use; tiny training set.
-- **Research note (no link, unverified):** Not checked beyond download counts.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/pitangent-ds/YOLOv8-human-detection-thermal)
 - **Popularity:** 9 Hugging Face likes · 314 recent downloads · licence on record: agpl-3.0
 

@@ -37,7 +37,7 @@ Classical signal-processing trackers (YIN, pYIN, WORLD Harvest, Praat) are still
 - **What it does:** CREPE converted to the LiteRT (TensorFlow Lite successor) format for on-device pitch tracking on phones.
 - **Good at:** Mobile and embedded deployment without a Python runtime.
 - **Weak at:** Small download base; little documentation beyond the model card; inherits CREPE limits.
-- **Research note (no link, unverified):** No community discussion found; it appears as a conversion in the litert-community hub.
+- **Research note (no link, unverified):** It appears as a conversion in the litert-community hub.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/CREPE-pitch-LiteRT)
 - **Popularity:** 1 Hugging Face likes · 111 recent downloads · licence on record: mit
 

@@ -8,7 +8,7 @@ Platforms that wrap cameras and local detectors into one self-hosted NVR/automat
 
 ## State of play
 
-Scrypted is a very active home video integration platform and NVR with smart detections and HomeKit/Google/Alexa bridging (about 6k stars, thousands of commits). Its licence is linked from LICENSE.md in the repo and was not confirmed in this pass, so check before redistributing. It sits next to Frigate, Viseron and Double Take as a middle layer.
+Scrypted is a very active home video integration platform and NVR with smart detections and HomeKit/Google/Alexa bridging (about 6k stars, thousands of commits). Its licence is linked from LICENSE.md in the repo and was not confirmed, so check before redistributing. It sits next to Frigate, Viseron and Double Take as a middle layer.
 
 ## What's still missing
 

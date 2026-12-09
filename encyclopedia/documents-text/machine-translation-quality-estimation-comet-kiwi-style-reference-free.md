@@ -39,7 +39,7 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **What it does:** Takes SONAR sentence embeddings of the source and the translation and predicts a similarity score on the XSTS 1-5 scale. Text and speech embeddings are interchangeable, so it also scores speech translation.
 - **Good at:** The one open QE option that works for speech translation as well as text; fast once embeddings are computed.
 - **Weak at:** Needs the SONAR toolkit and its encoders; card does not list languages or size; non-commercial; embedding-based, so subtle fluency errors are easy to miss.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/blaser-2.0-qe)
 - **Popularity:** 11 Hugging Face likes · licence on record: cc-by-nc-4.0
 
@@ -77,7 +77,7 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **What it does:** A language-agnostic sentence encoder for 109 languages. Cosine similarity between source and translation embeddings is a cheap adequacy proxy used for filtering parallel data.
 - **Good at:** Fast, permissive, runs on CPU and in the browser; catches omissions, hallucinated content and wrong-language output.
 - **Weak at:** Not a trained quality metric: blind to fluency and fine grammatical errors, and max input is 256 tokens.
-- **Research note (no link, unverified):** No thread about this specific use was read; the model is widely downloaded as a general embedder.
+- **Research note (no link, unverified):** The model is widely downloaded as a general embedder.
 - **Links:** [Hugging Face](https://huggingface.co/sentence-transformers/LaBSE)
 - **Popularity:** 355 Hugging Face likes · 1,004,682 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It can be used to map 109 languages to a shared vector space.” [source](https://huggingface.co/sentence-transformers/LaBSE)
@@ -130,7 +130,6 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **What it does:** The 2020 reference-free COMET model, uploaded to Hugging Face in 2023. It is ungated and Apache-2.0, unlike the newer CometKiwi weights.
 - **Good at:** A permissively licensed reference-free scorer when the non-commercial terms of CometKiwi are a problem.
 - **Weak at:** Older training data and weaker than the 2022-23 models according to the COMET maintainers' own positioning; superseded.
-- **Research note (no link, unverified):** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/Unbabel/wmt20-comet-qe-da) · [Repo](https://github.com/Unbabel/COMET)
 - **Popularity:** 792 GitHub stars · 14 Hugging Face likes · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/Unbabel/COMET/issues/208) · [2](https://github.com/Unbabel/COMET/issues/27) · [3](https://github.com/Unbabel/COMET/issues/18)
@@ -142,7 +141,6 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **What it does:** Reference-free-only variants of the 2023 MetricX family. MetricX-24 Hybrid replaced them with a single model that handles both modes.
 - **Good at:** Still usable as a permissive QE scorer if you already depend on it.
 - **Weak at:** Superseded by MetricX-24; separate checkpoints for reference and QE use.
-- **Research note (no link, unverified):** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/google/metricx-23-qe-large-v2p0) · [Repo](https://github.com/google-research/metricx) · [Paper](https://aclanthology.org/2023.wmt-1.63/)
 - **Popularity:** 154 GitHub stars · 11 Hugging Face likes · 203 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/google-research/metricx/issues/6) · [2](https://github.com/google-research/metricx/issues/2) · [3](https://github.com/google-research/metricx/pull/18)
@@ -154,7 +152,6 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **What it does:** The older open-source QE framework in PyTorch, covering word-level and sentence-level estimation and training your own models. Version 2 moved to Lightning and added Hugging Face encoders.
 - **Good at:** Training a QE model on your own data with word-level labels.
 - **Weak at:** No commits since mid-2022; strong copyleft (AGPL) licence; superseded in practice by COMET-based Kiwi models.
-- **Research note (no link, unverified):** No threads found.
 - **Links:** [Repo](https://github.com/Unbabel/OpenKiwi)
 - **Popularity:** 236 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Framework for training QE models and using pre-trained models for evaluating MT.” [source](https://github.com/Unbabel/OpenKiwi)
@@ -167,7 +164,7 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **What it does:** Transformer QE framework from the 2020 WMT winner: MonoTransQuest and SiameseTransQuest for sentence-level scores, MicroTransQuest for word-level error tags. Pretrained models exist for about fifteen language pairs.
 - **Good at:** Permissive licence and word-level QE output in an open package.
 - **Weak at:** Last commit in 2023; per-language-pair models rather than one multilingual model; behind current COMET and MetricX models.
-- **Research note (no link, unverified):** No threads found; the repo has almost no open issues.
+- **Research note (no link, unverified):** The repo has almost no open issues.
 - **Links:** [Hugging Face](https://huggingface.co/TransQuest/monotransquest-da-multilingual) · [Repo](https://github.com/TharinduDR/TransQuest)
 - **Popularity:** 113 GitHub stars · 1 Hugging Face likes · 156 recent downloads · licence on record: apache-2.0
 

@@ -76,6 +76,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** OpenVINO packaging of a YOLO26/DETR detector for object counting inside Intel's DL Streamer pipelines.
 - **Good at:** Counting with Intel CPU/iGPU/NPU video pipelines.
 - **Weak at:** Closed-set COCO classes only.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/object-counting)
 - **Popularity:** 1 Hugging Face likes · 131 recent downloads · licence on record: mit
 
@@ -86,6 +87,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** Thresholding, morphology, distance-transform watershed or Hough circles to count uniform items such as colonies, grains or coins.
 - **Good at:** Controlled backgrounds, uniform objects, zero training data, runs anywhere.
 - **Weak at:** Falls apart with clutter, touching items or varied appearance.
+- **Research note (no link, unverified):** This is long-established classic practice for controlled backgrounds.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -107,6 +109,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** Crowd counting that classifies density bins with CLIP text prompts instead of regressing counts.
 - **Good at:** Dense crowd scenes.
 - **Weak at:** Repository is archived.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Hugging Face](https://huggingface.co/Yiming-M/CLIP-EBC) · [Repo](https://github.com/Yiming-M/CLIP-EBC)
 - **Popularity:** 100 GitHub stars · 1 recent downloads · licence on record: mit
 
@@ -117,6 +120,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** Dilated-convolution density-map regressor for congested scenes.
 - **Good at:** Tiny and trivial to run; a common teaching and baseline model.
 - **Weak at:** Blurry density maps, no exemplar prompts.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/leeyeehoo/CSRNet-pytorch)
 - **Popularity:** 736 GitHub stars
 
@@ -127,6 +131,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** Low-shot counter that first detects candidates then verifies them against the exemplars.
 - **Good at:** Reducing false counts of look-alike objects.
 - **Weak at:** Superseded by GeCo2 from the same group.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/jerpelhan/DAVE)
 - **Popularity:** 83 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Low-shot counters estimate the number of objects corresponding to a selected category, based on only few or no exemplars annotated in the image.” “We propose DAVE, a low-shot counter based on a detect-and-verify paradigm, that avoids the aforementioned issues by first generating a high-recall detection set and then verifying the detections to identify and remove the outliers.” [source](https://github.com/jerpelhan/DAVE)
@@ -138,6 +143,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** Crowd counting with optimal-transport loss on density maps.
 - **Good at:** A solid classic crowd-density baseline.
 - **Weak at:** Domain-specific; people only, no exemplars.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/cvlab-stonybrook/DM-Count)
 - **Popularity:** 248 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “In DM-Count, we use Optimal Transport (OT) to measure the similarity between the normalized predicted density map and the normalized ground truth density map.” [source](https://github.com/cvlab-stonybrook/DM-Count)
@@ -149,6 +155,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** The paper that introduced the few-shot class-agnostic counting task and its FSC-147 dataset; predicts a density map from a few exemplar boxes.
 - **Good at:** Historic baseline.
 - **Weak at:** Weaker than attention-based successors.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/cvlab-stonybrook/LearningToCountEverything)
 - **Popularity:** 449 GitHub stars · licence on record: MIT
 
@@ -159,6 +166,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **What it does:** Predicts a point per head directly, so it both counts and localises people in a crowd.
 - **Good at:** Counting plus localisation of individuals.
 - **Weak at:** Not maintained; licence unclear.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/TencentYoutuResearch/CrowdCounting-P2PNet)
 - **Popularity:** 565 GitHub stars
 

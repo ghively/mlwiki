@@ -12,7 +12,7 @@ Open detectors now come in three flavours: fine-tuned encoder classifiers (Deskl
 
 ## What's still missing
 
-No open, permissively licensed detector that holds up against paraphrasing and light human editing; the strongest open weights (EditLens, mesmer) are non-commercial. False positives on non-native English writers remain the key unsolved risk. Reddit threads could not be read in this run.
+No open, permissively licensed detector that holds up against paraphrasing and light human editing; the strongest open weights (EditLens, mesmer) are non-commercial. False positives on non-native English writers remain the key unsolved risk.
 
 ## At a glance
 
@@ -64,7 +64,7 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - **What it does:** Detector whose every decision is a sum of named features from sparse autoencoders on Gemma-2-2B, so it can show which properties and which text spans drove an AI verdict.
 - **Good at:** Explainability: hover to see the AI-sounding phrases.
 - **Weak at:** Needs Gemma-2-2B features at inference; trained on a COLING shared-task dataset.
-- **Research note (no link, unverified):** Has a public demo Space; very new.
+- **Research note (no link, unverified):** Has a public demo Space.
 - **Links:** [Hugging Face](https://huggingface.co/liamdugan/detector-scope) · [Repo](https://github.com/google-deepmind/detectorscope)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-2b](https://huggingface.co/google/gemma-2-2b)
 - **Popularity:** 505 GitHub stars · 5 Hugging Face likes · 2,930 recent downloads · licence on record: gemma
@@ -114,7 +114,7 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - **What it does:** LLM-based AI-text classifiers released with an MLX 8-bit build; the author describes them as Pangram-like and trained cheaply with Claude hill-climbing the training.
 - **Good at:** Larger decoder backbones may generalise better than small encoders.
 - **Weak at:** Non-commercial; author says it was published partly to check it had not trained on the benchmark, so independent validation is missing.
-- **What people say:** Introduced on Hacker News in 2026-11 as a cheap Pangram-like detector; no independent review read.
+- **What people say:** Introduced on Hacker News in 2026-11 as a cheap Pangram-like detector.
 - **Links:** [Hugging Face](https://huggingface.co/mesmertech/mesmer-ai-detector-4b)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-4B-Base](https://huggingface.co/Qwen/Qwen3.5-4B-Base)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50708142)
@@ -127,7 +127,7 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - **What it does:** Recent fine-tuned detectors: Sebastian Raschka's ModernBERT classifier trained on a 50k human-versus-AI set with 8,192-token context, and tropa-mini (DeBERTa-large class).
 - **Good at:** Long-context permissive options with example code; tropa-mini sees tens of thousands of downloads.
 - **Weak at:** Public training sets, so they inherit dataset artefacts; no robustness testing.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/rasbt/ai-text-detector-modernbert)
 - **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large)
 - **Popularity:** 1,742 recent downloads · licence on record: apache-2.0
@@ -152,7 +152,7 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - **What it does:** Rule lists of stock phrases (for example 120 patterns for AI prose) with agent-skill wrappers, plus dictionary-based analysers for ShareGPT-style datasets.
 - **Good at:** Instant, transparent checks; good for cleaning datasets or editing drafts.
 - **Weak at:** Easy to evade and prone to false flags on human writing that shares the phrases.
-- **What people say:** Posted on HN as a Show HN with 120 patterns; no deeper discussion read.
+- **What people say:** Posted on HN as a Show HN with 120 patterns.
 - **Links:** [Repo](https://github.com/FeedHive/ai-slop-detector) · [Home](https://github.com/SicariusSicariiStuff/SLOP_Detector)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50058453)
 - **Popularity:** 115 GitHub stars · licence on record: MIT
@@ -176,7 +176,7 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - **What it does:** Token classifier that underlines LLM fiction clichés (stock reaction beats, voice beats, stock faces) word by word, intended to sit behind a generator and trigger a regenerate.
 - **Good at:** Tiny and very fast at roughly thousands of sentences per second on a laptop CPU; catches patterns that word ban-lists miss.
 - **Weak at:** Roleplay and fiction style only, 128-token sentences, non-commercial licence.
-- **Research note (no link, unverified):** Author notes banning words does not work because models swap in synonyms, which is why a learned pattern detector was trained; very new.
+- **Research note (no link, unverified):** Author notes banning words does not work because models swap in synonyms, which is why a learned pattern detector was trained.
 - **Links:** [Hugging Face](https://huggingface.co/dempfi/redpen-slop-11m)
 - **Family** (as declared on Hugging Face): quantized from [google/bert_uncased_L-4_H-256_A-4](https://huggingface.co/google/bert_uncased_L-4_H-256_A-4)
 - **Popularity:** 13 Hugging Face likes · 736 recent downloads · licence on record: cc-by-nc-4.0
@@ -227,6 +227,7 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - **What it does:** RoBERTa-base trained on RAID data with focal loss and self hard-negative mining to keep false positives low; ONNX build available.
 - **Good at:** Small permissive detector designed against adversarial text.
 - **Weak at:** Single-author project; English.
+- **Research note (no link, unverified):** Several thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Oxidane/tmr-ai-text-detector)
 - **Family** (as declared on Hugging Face): fine-tuned from [RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#roberta-base-large)
 - **Popularity:** 11 Hugging Face likes · 4,374 recent downloads · licence on record: mit
@@ -239,7 +240,7 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - **What it does:** Outputs one 0 to 1 number trained to match the fraction of words an LLM changed: near 0 for untouched human text, around 0.3 for a human draft polished by a chatbot, 1 for text generated from scratch. ONNX graphs for CPU are included.
 - **Good at:** Graded rather than binary scoring, CPU-friendly small encoder, permissive licence.
 - **Weak at:** English only; very new; thresholds ship fixed; the card compares itself against commercial detectors using its own benchmark runs.
-- **Research note (no link, unverified):** Too new for practitioner threads; the card claims low false-positive rates on learner-English essays but those are the authors' numbers.
+- **Research note (no link, unverified):** The card claims low false-positive rates on learner-English essays but those are the authors' numbers.
 - **Links:** [Hugging Face](https://huggingface.co/VoightKampffLabs/voi-slop-detect-380M)
 - **Family** (as declared on Hugging Face): fine-tuned from [dmis-lab/UltraBERT-380M](https://huggingface.co/dmis-lab/UltraBERT-380M)
 - **Popularity:** 22 Hugging Face likes · 504 recent downloads · licence on record: apache-2.0
@@ -312,4 +313,4 @@ No open, permissively licensed detector that holds up against paraphrasing and l
 - RAID benchmark and GenAI detection shared tasks (for new entries, not scores)
 - github.com/sam-paech
 - Hacker News threads on detector false positives
-- r/LocalLLaMA slop discussions (not directly readable by this run)
+- r/LocalLLaMA slop discussions (not directly readable by)

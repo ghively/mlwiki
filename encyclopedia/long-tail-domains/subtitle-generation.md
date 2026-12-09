@@ -58,7 +58,7 @@ Whisper hallucination on silence and music is still handled with filters rather 
 - **What it does:** Checks whether existing subtitles match the audio, retimes drifting ones while keeping human text, and transcribes when none exist; writes sidecar files and refreshes Plex.
 - **Good at:** Audit-first approach that keeps human-written text
 - **Weak at:** English only for now; text subtitles only, no PGS/DVD OCR; one job at a time
-- **Research note (no link, unverified):** No outside threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/amanofvaly/crowbarr)
 - **Popularity:** 66 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Crowbarr monitors Sonarr and Radarr, or your custom media libraries to keep subtitles in sync with spoken dialogue.” “It waits for Bazarr to find human-authored subtitles, verifies their timing against the audio with Whisper, and retimes them when sync drifts.” [source](https://github.com/amanofvaly/crowbarr)
@@ -136,7 +136,7 @@ Whisper hallucination on silence and music is still handled with filters rather 
 - **What it does:** Predicts word or phrase timestamps for given text on up to five minutes of speech in 11 languages.
 - **Good at:** Retiming existing subtitle text to audio
 - **Weak at:** Limited to 11 languages and five-minute clips
-- **Research note (no link, unverified):** No practitioner threads found; model card claims it beats end-to-end aligners.
+- **Research note (no link, unverified):** Model card claims it beats end-to-end aligners.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B)
 - **Popularity:** 174 Hugging Face likes · 403,603 recent downloads · licence on record: apache-2.0
 
@@ -268,4 +268,4 @@ Whisper hallucination on silence and music is still handled with filters rather 
 - github.com/ggml-org/whisper.cpp
 - huggingface.co/Qwen and nvidia ASR models
 - github.com/morpheus65535/bazarr
-- r/selfhosted, r/jellyfin, r/PleX (not searched this run)
+- r/selfhosted, r/jellyfin, r/PleX (not searched)

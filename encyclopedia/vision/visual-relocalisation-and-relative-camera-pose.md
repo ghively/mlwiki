@@ -112,7 +112,8 @@ No permissively licensed, small, metric relative-pose model with MASt3R-level wi
 
 - **What it does:** Large-scale-trained feed-forward relative camera pose regression for relocalisation (paper arXiv 2412.08376).
 - **Good at:** Fast direct pose regression without matching or RANSAC.
-- **Weak at:** Details beyond the paper listing were not verified in this pass.
+- **Weak at:** Details beyond the paper listing were not verified.
+- **Research note (no link, unverified):** Appears in Hugging Face Papers results alongside MASt3R-era relocalisation work.
 - **Links:** [Repo](https://github.com/ffrivera0/reloc3r)
 - **Popularity:** 342 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Reloc3r is a simple yet effective camera pose estimation framework that combines a pre-trained two-view relative camera pose regression network with a multi-view motion averaging module.” [source](https://github.com/ffrivera0/reloc3r)

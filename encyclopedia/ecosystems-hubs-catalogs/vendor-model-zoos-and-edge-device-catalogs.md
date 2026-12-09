@@ -12,7 +12,7 @@ Qualcomm AI Hub Models is the largest living vendor catalog, with roughly 270 mo
 
 ## What's still missing
 
-NVIDIA NGC and Jetson model catalogs were not verified in this pass (search budget exhausted); Jetson-targeted small models still need a dedicated check.
+NVIDIA NGC and Jetson model catalogs were not verified (search budget exhausted); Jetson-targeted small models still need a dedicated check.
 
 ## At a glance
 

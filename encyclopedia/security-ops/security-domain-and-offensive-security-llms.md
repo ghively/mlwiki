@@ -57,7 +57,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Security-expert small language model family trained with the SecKnowledge 2.0 pipeline that adds task-grounded reasoning; the 20B build fine-tunes gpt-oss-20b for CTI Q and A, CVE to CWE and detection advice.
 - **Good at:** Strong open licence; community GGUF quants; aimed at SOC and vulnerability management.
 - **Weak at:** 20B only fits in 16 GB with aggressive quantization and a short 8192-token context; smaller family members are less documented.
-- **Research note (no link, unverified):** A few hundred downloads and a couple of likes; little discussion.
+- **Research note (no link, unverified):** A few hundred downloads and a couple of likes.
 - **Links:** [Hugging Face](https://huggingface.co/cyber-pal-security/CyberPal2.0-20B) · [Paper](https://arxiv.org/abs/2510.14113)
 - **Popularity:** 28 Hugging Face likes · 692 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The paper's stated goal is a domain-specialized backbone for "threat management and security operations" that is practical for enterprise/on-prem deployments.” [source](https://huggingface.co/cyber-pal-security/CyberPal2.0-20B)
@@ -69,6 +69,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** LoRA fine-tune of Qwen3-4B-Instruct-2507 aimed at CVE to CWE mapping and CTI multiple-choice questions.
 - **Good at:** Small enough for a laptop; targets two concrete CTI tasks.
 - **Weak at:** Hackathon project; its card compares itself with Foundation-Sec on its own evaluation and marks results unverified.
+- **Research note (no link, unverified):** About ten thousand downloads of its GGUF conversion, so people do run it.
 - **Links:** [Hugging Face](https://huggingface.co/athena129/CyberSecQwen-4B)
 - **Family** (as declared on Hugging Face): adapter on [Qwen3-4B-Instruct-2507](../documents-text/summarization.md#qwen3-4b-instruct-2507)
 - **Popularity:** 14 Hugging Face likes · 1,317 recent downloads · licence on record: apache-2.0
@@ -149,6 +150,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Vision-capable 27B merge fine-tuned on offensive-security and reasoning datasets; Q4_K_M GGUF is 17.4 GB, Q6_K 23.9 GB, plus a 0.9 GB mmproj.
 - **Good at:** Pentest and CTF-style reasoning with image input.
 - **Weak at:** Community merge, uncensored; unverified output quality, licence unclear.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [xtools-at/Qwensploit-V2-27B-CyberSecurity-Qwen3.8](https://huggingface.co/xtools-at/Qwensploit-V2-27B-CyberSecurity-Qwen3.8)
 - **Popularity:** 5 Hugging Face likes · 31,702 recent downloads · licence on record: other
@@ -160,6 +162,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Abliterated Qwen3.6-35B-A3B MoE tuned for pentesting, bug-bounty and tool calling; Q4_K_M GGUF is 21.7 GB.
 - **Good at:** Agentic security workflows with tool calling; fast decode since only ~3B active.
 - **Weak at:** Abliterated community model; safety removed, claims unverified.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated)
 - **Popularity:** 232 Hugging Face likes · 14,940 recent downloads · licence on record: apache-2.0
@@ -182,6 +185,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Qwen3-32B fine-tuned on a cybersecurity instruction dataset (English and Turkish); Q4_K_M GGUF is 19.8 GB, plus context.
 - **Good at:** General security Q&A, threat explanation, incident-response drafting.
 - **Weak at:** Community fine-tune; no verification layer, can state wrong CVE details. Q8 is 34.8 GB, out of band.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/Trendyol-Cybersecurity-LLM-Qwen3-32B-Q8_0-GGUF-i1-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Trendyol/Trendyol-Cybersecurity-LLM-Qwen3-32B-Q8_0-GGUF](https://huggingface.co/Trendyol/Trendyol-Cybersecurity-LLM-Qwen3-32B-Q8_0-GGUF)
 - **Popularity:** 3 Hugging Face likes · 2,666 recent downloads · licence on record: apache-2.0
@@ -217,6 +221,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Offensive-security coding model on DeepSeek-Coder-33B; Q4_K_M GGUF is 19.9 GB, Q5_K_M 23.5 GB.
 - **Good at:** Writing exploit and recon scripts, pentest tooling code.
 - **Weak at:** Old base, superseded by the Qwen-based WhiteRabbitNeo 2.5/V3 (7B, below band). Licence terms restrictive.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/manuelgutierrez/WhiteRabbitNeo-33B-v1.5-GGUF)
 - **Popularity:** 3 Hugging Face likes · 3,530 recent downloads
 

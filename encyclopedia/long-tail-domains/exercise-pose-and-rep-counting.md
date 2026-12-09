@@ -67,7 +67,7 @@ No maintained open learned rep counter or exercise form classifier that works ou
 - **What it does:** A video understanding toolbox including skeleton-based action recognition that classifies which exercise is being done from a pose sequence.
 - **Good at:** Deciding which exercise someone is doing when you cannot ask them; works from keypoints so it is light.
 - **Weak at:** Needs labelled pose sequences for your exercises; not a ready exercise classifier.
-- **What people say:** A request to add action recognition to YOLO pose discussed using ST-GCN for exactly this reason. No substantial direct community discussion found for MMAction2.
+- **What people say:** A request to add action recognition to YOLO pose discussed using ST-GCN for exactly this reason.
 - **Links:** [Repo](https://github.com/open-mmlab/mmaction2)
 - **Discussion:** [1](https://github.com/ultralytics/ultralytics/issues/6921)
 - **Popularity:** 5,213 GitHub stars · licence on record: Apache-2.0
@@ -221,7 +221,7 @@ No maintained open learned rep counter or exercise form classifier that works ou
 - **What it does:** An Android app in Kotlin that counts workout reps from MediaPipe pose landmarks, a typical example of the angle-threshold approach.
 - **Good at:** A readable reference implementation for building your own phone rep counter.
 - **Weak at:** Small, unmaintained since 2023 and limited to the exercises it hard-codes.
-- **Research note (no link, unverified):** Small community projects of this kind copy the same pattern (pose model plus joint-angle state machine), which is why the Atlas listing pairs MediaPipe with a rep detector. No substantial forum discussion found.
+- **Research note (no link, unverified):** Small community projects of this kind copy the same pattern (pose model plus joint-angle state machine), which is why the Atlas listing pairs MediaPipe with a rep detector.
 - **Links:** [Repo](https://github.com/giaongo/RepDetect)
 - **Popularity:** 33 GitHub stars · licence on record: Apache-2.0
 
@@ -232,7 +232,7 @@ No maintained open learned rep counter or exercise form classifier that works ou
 - **What it does:** Counts repetitions in any video, without knowing the activity, by building a self-similarity matrix of frame embeddings; Hugging Face hosts a converted checkpoint.
 - **Good at:** Counting reps of unusual exercises with no pose model or per-exercise thresholds.
 - **Weak at:** Research release as a Colab; reports of limited robustness on long or tricky clips are common in follow-up work.
-- **Research note (no link, unverified):** No substantial forum discussion found; it is cited as the reference learned counter and ported by hobbyists rather than productised.
+- **Research note (no link, unverified):** It is cited as the reference learned counter and ported by hobbyists rather than productised.
 - **Links:** [Hugging Face](https://huggingface.co/materight/repnet) · [Repo](https://github.com/materight/RepNet-pytorch) · [Paper](https://arxiv.org/abs/2006.15418) · [Home](https://sites.google.com/view/repnet)
 - **Popularity:** 42 GitHub stars
 

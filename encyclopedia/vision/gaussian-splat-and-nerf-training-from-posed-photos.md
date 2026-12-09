@@ -12,7 +12,7 @@ Gaussian splatting displaced NeRFs for practical capture. The original 3DGS code
 
 ## What's still missing
 
-Pose-free capture (no COLMAP) is mostly research code; no standard, permissively licensed phone-side trainer; Postshot and similar paid apps are widely used but were not reviewed in this pass.
+Pose-free capture (no COLMAP) is mostly research code; no standard, permissively licensed phone-side trainer; Postshot and similar paid apps are widely used but were not reviewed.
 
 ## At a glance
 

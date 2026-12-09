@@ -36,7 +36,7 @@ No fully open, community-curated JA4+ and DHCP fingerprint database under a perm
 - **What it does:** Network metadata capture that outputs JSON or PCAP with fingerprints for TLS, DTLS, SSH, HTTP, TCP and QUIC; ships as a standalone binary and as a Python package (pmercury).
 - **Good at:** Throughput (README says it scales to 40 Gbps on server hardware); fingerprints for many protocols; Joy points to it as the maintained successor.
 - **Weak at:** README calls it beta; macOS and Apple Silicon support is experimental and single-threaded.
-- **Research note (no link, unverified):** Referenced in the archived Joy repo as the place new fingerprinting work happens; I found no forum threads.
+- **Research note (no link, unverified):** Referenced in the archived Joy repo as the place new fingerprinting work happens.
 - **Links:** [Repo](https://github.com/cisco/mercury)
 - **Popularity:** 524 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “This package contains two programs for fingerprinting network traffic and capturing and analyzing packet metadata: mercury, a standalone application for Linux and macOS, and pmercury, a portable python application.” “Mercury reads network packets, identifies metadata of interest, and writes out the metadata in JSON format.” “Mercury can scale up to high data rates (40Gbps on server-class hardware); it uses zero-copy ring buffers to acquire packets, and packets are processed by independent worker threads.” [source](https://github.com/cisco/mercury)
@@ -49,7 +49,7 @@ No fully open, community-curated JA4+ and DHCP fingerprint database under a perm
 - **What it does:** Device profiling database and API (DHCP fingerprints plus other network and web signals) that returns device types; Akamai says it holds over 6 million fingerprints covering 110 thousand devices.
 - **Good at:** The largest shared DHCP and device fingerprint corpus; integrated by NAC products.
 - **Weak at:** Cloud API model, so a pure local install is unclear; the public GitHub organisation shows only an old JavaScript client.
-- **Research note (no link, unverified):** I found no forum threads; treat it as a lookup service rather than a model you run.
+- **Research note (no link, unverified):** Treat it as a lookup service rather than a model you run.
 - **Links:** [Repo](https://github.com/fingerbank) · [Home](https://fingerbank.org/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=36950708)
 

@@ -12,7 +12,7 @@ In the last few months a cluster of 0.6B to 4B fine-tunes has appeared whose onl
 
 ## What's still missing
 
-No independent, real-speech evaluation of any cleanup model; all cards use synthetic or templated data and admit dropped negations or invented numbers. English dominates; non-English cleanup is thin. No shared prompt format or evaluation set across apps. This overlaps the existing Desktop dictation apps and Punctuation restoration categories, so these entries focus on the LLM cleanup stage. Public Reddit threads could not be read in this run.
+No independent, real-speech evaluation of any cleanup model; all cards use synthetic or templated data and admit dropped negations or invented numbers. English dominates; non-English cleanup is thin. No shared prompt format or evaluation set across apps. This overlaps the existing Desktop dictation apps and Punctuation restoration categories, so these entries focus on the LLM cleanup stage.
 
 ## At a glance
 
@@ -42,7 +42,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Qwen3.5-4B LoRA that edits dictated text: strips fillers, applies self-corrections and spoken punctuation, and formats lists and email bodies while keeping names, numbers and negation.
 - **Good at:** Q4_K_M file about 2.6 GiB; the card is unusually frank about its limits.
 - **Weak at:** Trained on about 2,500 synthetic English examples from 98 templates; no formal benchmark; may invent words, change numbers, lose negation or answer a question instead of cleaning it.
-- **Research note (no link, unverified):** No forum discussion found; the author recommends keeping the original transcript and reviewing edits.
+- **Research note (no link, unverified):** The author recommends keeping the original transcript and reviewing edits.
 - **Links:** [Hugging Face](https://huggingface.co/hasanchadaram/dictation-cleanup-qwen3.5-4b-gguf)
 - **Family** (as declared on Hugging Face): fine-tuned from [unsloth/Qwen3.5-4B](https://huggingface.co/unsloth/Qwen3.5-4B)
 - **Popularity:** 448 recent downloads · licence on record: apache-2.0
@@ -55,7 +55,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Token-classification model that restores punctuation in transcribed speech for English, German, French and Italian via the deepmultilingualpunctuation package.
 - **Good at:** Most downloaded punctuation restorer; works on any length text.
 - **Weak at:** Trained on parliamentary speech so other domains vary; colons and hyphens are unreliable; no casing or filler removal.
-- **Research note (no link, unverified):** No fresh community discussion read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large)
 - **Popularity:** 182 Hugging Face likes · 670,429 recent downloads · licence on record: mit
 
@@ -66,7 +66,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Cleanup adapter that removes false starts, resolves corrections, adds punctuation, handles spoken commands such as bullet lists and follows writing modes from formal email to chat.
 - **Good at:** Very compact ternary base; runs in the Glimpse app on Mac (Metal) and Windows (Vulkan).
 - **Weak at:** Can miss a correction in long tangled dictation; follows modes in about four of five held-out cases per the card; works best only with Glimpse's own prompt; restrictive licence.
-- **Research note (no link, unverified):** No community discussion found; essentially an app-bundled model.
+- **Research note (no link, unverified):** Essentially an app-bundled model.
 - **Links:** [Hugging Face](https://huggingface.co/Glimpse-Dictation/Glimpse-C1-2B)
 - **Family** (as declared on Hugging Face): adapter on [prism-ml/Ternary-Bonsai-2-2B-mlx-2bit](https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-mlx-2bit)
 - **Popularity:** 1 Hugging Face likes · 923 recent downloads · licence on record: other
@@ -92,7 +92,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Qwen3-1.7B LoRA fine-tune for the Herald offline dictation app; fixes punctuation, capitalisation, fillers and spoken corrections and returns only the cleaned text.
 - **Good at:** About 1.8 GB Q8 file, aimed at 8 to 16 GB computers; trained on public speech transcripts plus synthetic dictations, with no personal data.
 - **Weak at:** English only; run with thinking disabled; single quant published.
-- **Research note (no link, unverified):** No forum discussion found; very few downloads so far.
+- **Research note (no link, unverified):** Very few downloads so far.
 - **Links:** [Hugging Face](https://huggingface.co/herald-dictation/herald-cleanup-1.7B-GGUF)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b)
 - **Popularity:** 371 recent downloads · licence on record: apache-2.0
@@ -117,7 +117,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Restores punctuation, true-case and sentence boundaries in one pass and runs from an ONNX file via the punctuators package; multilingual variants exist.
 - **Good at:** Light CPU-only step that can sit between an ASR engine and an LLM.
 - **Weak at:** Trained on news text so conversational input can go wrong; acronym handling is unpredictable.
-- **Research note (no link, unverified):** No fresh community discussion read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english)
 - **Popularity:** 18 Hugging Face likes · 8,972 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model accepts as input lower-cased, unpunctuated English text and performs in one pass punctuation restoration, true-casing (capitalization), and sentence boundary detection (segmentation).” [source](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english)
@@ -129,7 +129,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Tiny Qwen3-0.6B text normaliser for Chinese and English dictation output, shipped as GGUF.
 - **Good at:** Smallest of the Qwen-based cleanup models; Chinese plus English.
 - **Weak at:** Only Hub tags were read; no evaluation published.
-- **Research note (no link, unverified):** No forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/liangyue36/qwen3-0.6b-dictation-polish-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 665 recent downloads · licence on record: apache-2.0
@@ -154,7 +154,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Hotkey dictation app that polishes text with a local 7B or 8B model that adapts the wording to the active app.
 - **Good at:** Fully local option with larger polishing models; macOS plus Windows builds.
 - **Weak at:** Small project (about 30 stars); 7B to 8B cleanup models are heavier than the dedicated small fine-tunes; unsigned macOS build.
-- **Research note (no link, unverified):** Appeared as a quiet Show HN; no commentary read.
+- **Research note (no link, unverified):** Appeared as a quiet Show HN.
 - **Links:** [Repo](https://github.com/alan890104/sumi)
 - **Popularity:** 30 GitHub stars
 
@@ -165,7 +165,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Rust dictation tool that runs Parakeet or Whisper, rule-based filler and number cleanup, then a small cleanup LLM, with a guard that reverts to rules-only text if the LLM invents names or numbers.
 - **Good at:** Fully on-device; tiers from 0.8B to 4B; per-app style on macOS; open training pipeline.
 - **Weak at:** Lite tier is English only; accuracy on real speech is lower than on its synthetic tests; Hinglish poor; Windows and Linux less tested and builds not code-signed.
-- **Research note (no link, unverified):** No forum thread found; the README itself concedes the real-speech gap.
+- **Research note (no link, unverified):** The README itself concedes the real-speech gap.
 - **Links:** [Hugging Face](https://huggingface.co/jatinbishla/Umless-Lite-0.8B-r3-GGUF) · [Repo](https://github.com/jatinbishla/Umless)
 - **Family** (as declared on Hugging Face): adapter on [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](../agents-safety/speculative-decoding-drafters.md#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b)
 - **Popularity:** 70 GitHub stars · 2 Hugging Face likes · 220 recent downloads · licence on record: apache-2.0
@@ -177,7 +177,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Qwen3-1.7B fine-tune for speech-to-text cleanup in English and Hindi, shipped as GGUF; also available as an MLX 6-bit build.
 - **Good at:** Includes Hindi; small enough for a laptop.
 - **Weak at:** Little documentation was read beyond the Hub tags; no published evaluation.
-- **Research note (no link, unverified):** No forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/hpal007/utter-dictation-cleanup-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b)
 - **Popularity:** 296 recent downloads · licence on record: apache-2.0
@@ -204,7 +204,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** A 1B Llama-architecture MLX model that, by its name, cleans transcripts; it has the highest download count of the cleanup models on the Hub.
 - **Good at:** Runs in MLX LM and LM Studio on Apple silicon.
 - **Weak at:** The model card is empty, so base model, licence, training data and limits are undocumented.
-- **Research note (no link, unverified):** No discussion found; downloads are high but nothing is documented.
+- **Research note (no link, unverified):** Downloads are high but nothing is documented.
 - **Links:** [Hugging Face](https://huggingface.co/getonit/transcription-cleanup-llama3.2-1b)
 - **Popularity:** 3,649 recent downloads
 

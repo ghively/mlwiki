@@ -151,6 +151,7 @@ UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is
 - **What it does:** Outputs boxes and points from text prompts; 19.8 GB Q4_K_M.
 - **Good at:** Referring expressions, multi-object grounding, pointing.
 - **Weak at:** Coordinates must be rescaled to the image; heavy.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -201,6 +202,7 @@ UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is
 - **What it does:** Early referring-and-grounding multimodal model that accepts points, boxes and scribbles as input regions as well as outputting boxes.
 - **Good at:** Region-in, region-out conversations.
 - **Weak at:** Large, restrictive licensing, no longer competitive with small modern VLMs.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/apple/ml-ferret)
 - **Popularity:** 8,648 GitHub stars
 
@@ -222,6 +224,7 @@ UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is
 - **What it does:** One of the first MLLMs that writes box coordinates directly in its text output.
 - **Good at:** Historical baseline for referring boxes.
 - **Weak at:** Superseded; restrictive licence.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/shikras/shikra)
 - **Popularity:** 814 GitHub stars
 

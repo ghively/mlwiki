@@ -89,7 +89,7 @@ No standard benchmark or shared set of camera frames across seasons and infrared
 - **What it does:** HACS helper for Home Assistant 2026.10 or newer: pick a camera and region, teach one frame per state, and get a binary sensor (garage door, car, gate, mailbox flag). Also an experimental meter reader for mechanical wheels and pointer dials. Reads a frame every 5 minutes by default.
 - **Good at:** No cloud, no account, no GPU; stays unknown until both states are taught; meter readings are rejected when wheels disagree or a value goes down.
 - **Weak at:** Personal project, not official; needs light or infrared at night; meter suggestion of regions worked on about half of varied photos; no LCD meters.
-- **What people say:** Only a handful of stars and one open meter-sample issue; no forum discussion found.
+- **What people say:** Only a handful of stars and one open meter-sample issue.
 - **Links:** [Repo](https://github.com/RaHehl/local-vision)
 - **Discussion:** [1](https://github.com/RaHehl/local-vision/issues/8)
 - **Popularity:** 2 GitHub stars · licence on record: Apache-2.0
@@ -101,7 +101,7 @@ No standard benchmark or shared set of camera frames across seasons and infrared
 - **What it does:** HACS integration that classifies camera snapshots locally with a Google Teachable Machine model you train in the browser, producing status, confidence and per-class sensors with an optional crop.
 - **Good at:** Training with a point-and-click tool, then running without TensorFlow in Home Assistant.
 - **Weak at:** Tiny project; relies on exporting models from a Google-hosted trainer.
-- **Research note (no link, unverified):** No community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mauro-midolo/Snapshot-Classifier-home-assistant)
 - **Popularity:** 1 GitHub stars · licence on record: MIT
 

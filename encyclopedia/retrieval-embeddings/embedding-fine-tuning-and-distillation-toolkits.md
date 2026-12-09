@@ -100,7 +100,7 @@ No single toolkit gives an easy, well-supported path to fine-tune embedder, rera
 - **What it does:** Library on top of sentence-transformers for training and running ColBERT-style late-interaction models, with contrastive, cached and distillation training, PLAID, WARP and other retrieval backends, and a reranking function; published at CIKM 2025.
 - **Good at:** Adds a ColBERT projection to most pre-trained models, multi-GPU training with large effective batches, and indexless reranking.
 - **Weak at:** Late-interaction indexes are bigger than single-vector ones, and the page does not list which models were trained with it.
-- **Research note (no link, unverified):** Behind GTE-ModernColBERT and other small ColBERT releases in the catalog; few forum threads read.
+- **Research note (no link, unverified):** Behind GTE-ModernColBERT and other small ColBERT releases in the catalog.
 - **Links:** [Repo](https://github.com/lightonai/pylate)
 - **Popularity:** 918 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/lightonai/pylate/issues/142) · [2](https://github.com/lightonai/pylate/pull/223) · [3](https://news.ycombinator.com/item?id=44499863)
@@ -124,7 +124,7 @@ No single toolkit gives an easy, well-supported path to fine-tune embedder, rera
 - **What it does:** Unified toolkit to train dense retrievers, including multimodal and billion-parameter LLM retrievers, with LoRA, DeepSpeed, FlashAttention and vLLM encoding.
 - **Good at:** Fine-tuning LLM-backbone embedders with parameter-efficient methods and multilingual or multimodal data.
 - **Weak at:** Aimed at researchers; 16 GB is a floor for LoRA on mid-size backbones, not a guarantee.
-- **Research note (no link, unverified):** Linked from the LACONIC sparse retrieval work; no forum threads read.
+- **Research note (no link, unverified):** Linked from the LACONIC sparse retrieval work.
 - **Links:** [Repo](https://github.com/texttron/tevatron)
 - **Popularity:** 753 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/texttron/tevatron/issues/103) · [2](https://github.com/texttron/tevatron/issues/129)
@@ -136,7 +136,7 @@ No single toolkit gives an easy, well-supported path to fine-tune embedder, rera
 - **What it does:** Two-step pre-training for Model2Vec: featurise a dataset into mean token embeddings from a sentence transformer, then train a static model to reproduce them; it produced the potion models, and v2 produced potion-multilingual-128M.
 - **Good at:** Better static models than distillation alone and a path to train your own domain or language table.
 - **Weak at:** Small project (about a hundred stars) with assumptions about the tokenizer's padding id.
-- **Research note (no link, unverified):** Used by MinishLab for its public model releases; few independent reports.
+- **Research note (no link, unverified):** Used by MinishLab for its public model releases.
 - **Links:** [Repo](https://github.com/MinishLab/tokenlearn)
 - **Popularity:** 113 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/MinishLab/tokenlearn/issues/25)
@@ -148,7 +148,7 @@ No single toolkit gives an easy, well-supported path to fine-tune embedder, rera
 - **What it does:** PyTorch toolkit for contrastive pre-training and fine-tuning of embedding models, the code behind Nomic's embedding releases.
 - **Good at:** A transparent recipe for contrastive training from scratch.
 - **Weak at:** Last push in March 2025 and narrower docs than Sentence Transformers.
-- **Research note (no link, unverified):** Referenced for reproducing nomic-embed; little recent discussion.
+- **Research note (no link, unverified):** Referenced for reproducing nomic-embed.
 - **Links:** [Repo](https://github.com/nomic-ai/contrastors)
 - **Popularity:** 807 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/nomic-ai/contrastors/issues/79) · [2](https://github.com/nomic-ai/contrastors/issues/52) · [3](https://github.com/nomic-ai/contrastors/issues/47)

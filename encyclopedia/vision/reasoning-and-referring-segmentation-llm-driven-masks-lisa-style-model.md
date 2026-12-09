@@ -95,6 +95,7 @@ No small (<=2B) open reasoning-segmentation model with easy quantised deployment
 - **What it does:** Grounding large multimodal model that generates captions with per-phrase masks and does referring segmentation.
 - **Good at:** Pixel-grounded conversation and region captioning.
 - **Weak at:** Large; older LLaVA-style stack; little maintenance.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Hugging Face](https://huggingface.co/MBZUAI/GLaMM-FullScope) · [Repo](https://github.com/mbzuai-oryx/groundingLMM) · [Paper](https://arxiv.org/abs/2311.03356)
 - **Popularity:** 970 GitHub stars · 7 Hugging Face likes · 64 recent downloads · licence on record: apache-2.0
 

@@ -86,14 +86,14 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 - **What it does:** Classic non-neural audio fingerprint library behind AcoustID: turns audio into a compact fingerprint for identifying a recording or finding duplicate files.
 - **Good at:** Exact-recording identification and de-duplication of music libraries; runs anywhere; tagging tools like MusicBrainz Picard use it.
 - **Weak at:** Identifies the same recording, not 'sounds similar'; fragile to heavy pitch or tempo changes.
-- **Research note (no link, unverified):** Treated as the default fingerprinting tool for self-hosted libraries; I read the repo and licence file, not user threads.
+- **Research note (no link, unverified):** Treated as the default fingerprinting tool for self-hosted libraries; the research read the repo and licence file, not user threads.
 - **Links:** [Repo](https://github.com/acoustid/chromaprint) · [Home](https://acoustid.org/chromaprint)
 - **Popularity:** 1,439 GitHub stars
 - **Discussions that name it:** [1](https://github.com/acoustid/chromaprint/issues/38)
 
 ### CLaMP 3
 
-**neural-model** · by Shangda Wu et al. (sander-wood) · not stated in what I read params · memory need unknown · runs on nvidia, cpu · licence: MIT (code) · released 2025-02 · maintained
+**neural-model** · by Shangda Wu et al. (sander-wood) · not stated in the sources checked params · memory need unknown · runs on nvidia, cpu · licence: MIT (code) · released 2025-02 · maintained
 
 - **What it does:** Aligns sheet music, MIDI-like symbolic scores, audio and text in one space across many languages for music retrieval.
 - **Good at:** Cross-modal music retrieval including notation and unseen languages.
@@ -111,7 +111,7 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 - **What it does:** A new family of audio-text contrastive models trained from scratch on LAION-Audio-XL (366M audio-text pairs) with a variable-length audio tower so clips of any length need no cropping.
 - **Good at:** Five sizes, the tiny one is under 30M; GGUF and ONNX community conversions already exist.
 - **Weak at:** English text; just released (Dec 2026), few independent evaluations.
-- **Research note (no link, unverified):** Thousands of downloads in its first days; no threads yet.
+- **Research note (no link, unverified):** Thousands of downloads in its first days.
 - **Links:** [Hugging Face](https://huggingface.co/laion/clap2-large-audioxl-s1B) · [Repo](https://github.com/LAION-AI/clap2)
 - **Popularity:** 65 GitHub stars · 16 Hugging Face likes · 8,023 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “An audio tower and a text tower map audio clips and English text into a shared embedding space, so the models can be used for zero-shot audio classification, audio-text retrieval, and as general audio embeddings.” [source](https://huggingface.co/laion/clap2-large-audioxl-s1B)
@@ -179,7 +179,7 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 - **What it does:** Omni-modal embedding model that also embeds audio clips next to text and images; GGUF quants exist.
 - **Good at:** Text-to-audio retrieval with a single local model.
 - **Weak at:** General audio; not tuned for music similarity, and tooling for audio inputs in llama.cpp is young.
-- **Research note (no link, unverified):** Early; downloads in the hundreds to few thousand.
+- **Research note (no link, unverified):** Downloads in the hundreds to few thousand.
 - **Links:** [Hugging Face](https://huggingface.co/marksverdhei/LCO-Embedding-Omni-3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [LCO-Embedding-Omni (3B / 7B, 2605 update)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#lco-embedding-omni-3b--7b-2605-update)
 - **Popularity:** 5 Hugging Face likes · 946 recent downloads · licence on record: apache-2.0
@@ -216,7 +216,7 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 - **What it does:** A bidirectional music encoder; the FullSong variant handles whole songs of 30 to 360 seconds, released alongside the YuE2 music generator.
 - **Good at:** Full-song context for structure-aware embeddings.
 - **Weak at:** Non-commercial; pinned to specific torch/transformers versions.
-- **Research note (no link, unverified):** Over 10k downloads in a couple of months; few threads.
+- **Research note (no link, unverified):** Over 10k downloads in a couple of months.
 - **Links:** [Hugging Face](https://huggingface.co/m-a-p/MERT-v2-FullSong)
 - **Popularity:** 63 Hugging Face likes · 11,654 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -252,14 +252,14 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 - **What it does:** C library for content-based audio search using landmark fingerprints; includes a CLI, Python wrapper, REST API, an ESP32 and Teensy build and a roughly 75 KB WebAssembly build.
 - **Good at:** Live and offline audio identification on tiny hardware, in the browser, or in a Docker container.
 - **Weak at:** Landmark matching is robust to noise but not to heavy time-stretch; AGPL; the maintainer says issue responses can take months.
-- **Research note (no link, unverified):** Its README is candid that development comes in bursts; a JOSS paper documents it. No independent threads read.
+- **Research note (no link, unverified):** Its README is candid that development comes in bursts; a JOSS paper documents it.
 - **Links:** [Repo](https://github.com/JorenSix/Olaf)
 - **Popularity:** 428 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/JorenSix/Olaf/issues/50) · [2](https://github.com/JorenSix/Olaf/issues/34)
 
 ### OpenL3
 
-**neural-model** · by MARL (NYU) · ~4M audio branch (not stated in the repo summary I read) params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2019 · stale
+**neural-model** · by MARL (NYU) · ~4M audio branch (not stated in the repo summary read) params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2019 · stale
 
 - **What it does:** Self-supervised audio (and image) embeddings learned from audio-visual correspondence, available in music and environmental variants.
 - **Good at:** Simple, MIT-licensed general-purpose audio embedding with tunable output size.
@@ -297,4 +297,3 @@ No permissively licensed (Apache/MIT) music-specific encoder at MERT/MuQ quality
 - MTG (UPF) Essentia releases
 - ISMIR proceedings
 - NeptuneHub/AudioMuse-AI releases
-- r/selfhosted, r/musicservers, r/navidrome (Reddit not reachable from this session)

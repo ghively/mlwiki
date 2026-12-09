@@ -72,6 +72,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Voice-chat model handling speech understanding and spoken replies end to end.
 - **Good at:** Permissive licence for a speech-to-speech chat model.
 - **Weak at:** Young release, small community.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/FunAudioLLM/Fun-Audio-Chat-8B)
 - **Popularity:** 184 Hugging Face likes · 2,064 recent downloads · licence on record: apache-2.0
 
@@ -96,6 +97,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** End-to-end Chinese/English spoken chatbot: speech tokens in, speech tokens out, with emotion and speed control.
 - **Good at:** Low-latency spoken dialogue in Chinese and English.
 - **Weak at:** Two extra components (tokenizer, decoder) to host; heavy for 24 GB with long context.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/glm-4-voice-9b)
 - **Popularity:** 124 Hugging Face likes · 3,426 recent downloads
 
@@ -134,6 +136,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Open audio foundation model that takes speech/audio in and returns text or speech, covering ASR, audio QA, captioning and spoken conversation.
 - **Good at:** One model for recognition, audio understanding and spoken chat.
 - **Weak at:** Needs a CUDA-style stack; little quantised or Apple support.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct)
 - **Popularity:** 422 Hugging Face likes · 7,893 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Universal Capabilities: Handles diverse tasks like speech recognition (ASR), audio question answering (AQA), audio captioning (AAC), speech emotion recognition (SER), sound event/scene classification (SEC/ASC) and end-to-end speech conversation.” [source](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct)
@@ -186,7 +189,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** A Whisper encoder, a hybrid mixture-of-experts thinker that writes text, and a separate continuous-latent talker with an audio VAE that speaks it. It does transcription, audio understanding and speech with named voices and cloning in zh and en.
 - **Good at:** Compact MoE with speech out and cloning, Q4_K GGUF through audio.cpp with no Python runtime.
 - **Weak at:** Offline sessions only in audio.cpp (no streaming), and only Chinese and English.
-- **What people say:** No sizeable community discussion yet; it appears mainly in the audio.cpp release notes and model docs.
+- **What people say:** It appears mainly in the audio.cpp release notes and model docs.
 - **Links:** [Hugging Face](https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny) · [Repo](https://github.com/inclusionAI/Ming-3.0-audio-flash)
 - **Discussion:** [1](https://github.com/0xShug0/audio.cpp/issues/484)
 - **Popularity:** 91 GitHub stars · 65 Hugging Face likes · 3,178 recent downloads · licence on record: mit
@@ -311,6 +314,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Open end-to-end audio model for speech understanding and speech-to-speech conversation, with tool calling.
 - **Good at:** Strong open licence; speech and paralinguistic understanding.
 - **Weak at:** bf16 sits just above 16 GB; quantised paths are not mainstream.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/Step-Audio-2-mini)
 - **Popularity:** 274 Hugging Face likes · 2,872 recent downloads · licence on record: apache-2.0
 
@@ -320,7 +324,8 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 
 - **What it does:** Audio reasoning model built on a 32B-class LLM that reasons over speech, sound and music before answering.
 - **Good at:** Deliberate audio reasoning; open weights.
-- **Weak at:** bf16 is ~67 GB; 21 GB assumes 4-bit quantisation, which I did not find verified for this model.
+- **Weak at:** bf16 is ~67 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/Step-Audio-R1)
 - **Popularity:** 147 Hugging Face likes · 49 recent downloads · licence on record: apache-2.0
 
@@ -408,6 +413,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Speech-interaction model on Llama 3.1 8B that streams text and speech responses from speech input.
 - **Good at:** Early, simple low-latency speech-to-speech design.
 - **Weak at:** Older; licence terms need checking before reuse.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - **Popularity:** 420 Hugging Face likes · 101 recent downloads · licence on record: other
@@ -420,7 +426,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Low-latency speech-in speech-out models: the original on Llama 3.1 8B, and LLaMA-Omni2 on Qwen2.5 backbones from 0.5B to 7B including bilingual variants.
 - **Good at:** Offers genuinely small sizes (0.5B and 1.5B) for research and fine-tuning.
 - **Weak at:** Weights have almost no downloads, tooling is research-grade and licence statements on the model cards are blank.
-- **What people say:** Mentioned as related work in the Moshi launch thread; no practitioner reports found.
+- **What people say:** Mentioned as related work in the Moshi launch thread.
 - **Links:** [Hugging Face](https://huggingface.co/ICTNLP/LLaMA-Omni2-0.5B) · [Repo](https://github.com/ictnlp/LLaMA-Omni)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41581480)
 - **Popularity:** 3,145 GitHub stars · 8 Hugging Face likes · 37 recent downloads · licence on record: Apache-2.0
@@ -432,7 +438,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** A small speech-to-speech model that hears and talks while thinking, built on a Qwen2 0.5B backbone with Whisper-small input and SNAC output; a community GGUF conversion exists.
 - **Good at:** Smallest open end-to-end speech chat model, MIT licence, runs on modest GPUs.
 - **Weak at:** Quality and knowledge limited by the 0.5B backbone, no updates since late 2024.
-- **What people say:** Named on the Moshi launch thread as one of the early peers alongside LLaMA-Omni; little recent discussion.
+- **What people say:** Named on the Moshi launch thread as one of the early peers alongside LLaMA-Omni.
 - **Links:** [Hugging Face](https://huggingface.co/gpt-omni/mini-omni2) · [Repo](https://github.com/gpt-omni/mini-omni)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41581480)
 - **Popularity:** 3,586 GitHub stars · 292 Hugging Face likes · 132 recent downloads · licence on record: mit

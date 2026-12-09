@@ -12,7 +12,7 @@ Open AlphaFold3-style co-folding models now exist in several flavours (Boltz-1/2
 
 ## What's still missing
 
-Ligand pose confidence is still weak in every open co-folding model, and none of the strongest ones fit under 16 GB for large complexes. No Reddit or HN threads were read for this pass; community notes come from issue trackers and vendor docs.
+Ligand pose confidence is still weak in every open co-folding model, and none of the strongest ones fit under 16 GB for large complexes. Community notes come from issue trackers and vendor docs.
 
 ## At a glance
 

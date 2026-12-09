@@ -43,6 +43,7 @@ No small, permissively licensed multilingual G2P that is context-aware (numbers,
 - **What it does:** Plain-text pronunciation dictionaries: CMUdict for American English in ARPAbet and ipa-dict wordlists in IPA for many languages.
 - **Good at:** Zero-dependency, auditable, the base layer under g2p-en, Misaki, dizione and most English TTS front ends.
 - **Weak at:** Dictionary only; no context, no unseen words.
+- **Research note (no link, unverified):** Both repos are still receiving pushes in 2025 and 2026.
 - **Links:** [Repo](https://github.com/cmusphinx/cmudict)
 - **Popularity:** 837 GitHub stars
 - **Discussions that name it:** [1](https://github.com/cmusphinx/cmudict/issues/37) · [2](https://github.com/cmusphinx/cmudict/issues/55)
@@ -54,7 +55,7 @@ No small, permissively licensed multilingual G2P that is context-aware (numbers,
 - **What it does:** English text-to-phoneme front end that expands numbers, dates, money, units and abbreviations, picks the right homograph from context and guesses unknown words with a small model; needs only NumPy and about 5 MB of data.
 - **Good at:** Very light dependency footprint; covers text normalisation and G2P together; designed as the front end of a small TTS model.
 - **Weak at:** English only and brand new, so little real-world testing.
-- **Research note (no link, unverified):** Repository created in November 2026 with few stars; no outside reports yet.
+- **Research note (no link, unverified):** Repository created in November 2026 with few stars.
 - **Links:** [Repo](https://github.com/n4ze3m/dizione)
 - **Popularity:** 21 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=24983210)
@@ -93,6 +94,7 @@ No small, permissively licensed multilingual G2P that is context-aware (numbers,
 - **What it does:** Sub-one-million-parameter English G2P with US and GB variants; an ONNX port exists.
 - **Good at:** Absurdly small, so it fits browsers and microcontrollers.
 - **Weak at:** Word-level English only; quality ceiling is lower than larger models.
+- **Research note (no link, unverified):** About 16k downloads for the US model, so people do pick it up.
 - **Links:** [Hugging Face](https://huggingface.co/PeterReid/graphemes_to_phonemes_en_us)
 - **Popularity:** 16,007 recent downloads · licence on record: apache-2.0
 
@@ -103,6 +105,7 @@ No small, permissively licensed multilingual G2P that is context-aware (numbers,
 - **What it does:** Four-million-parameter BART-style English G2P model.
 - **Good at:** Tiny enough for on-device use.
 - **Weak at:** English only; word-level; little documentation.
+- **Research note (no link, unverified):** Small but steady adoption on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/cisco-ai/mini-bart-g2p)
 - **Popularity:** 12 Hugging Face likes · 367 recent downloads · licence on record: apache-2.0
 
@@ -152,7 +155,7 @@ No small, permissively licensed multilingual G2P that is context-aware (numbers,
 - **What it does:** Sentence-level English G2P that uses surrounding words (and a BERT-style encoder) to choose the right pronunciation for homographs.
 - **Good at:** Handles homographs like read, live and lead better than dictionary lookup.
 - **Weak at:** English only; heavier than dictionary front ends; modest adoption (under 1k downloads).
-- **Research note (no link, unverified):** Little community discussion; mostly cited in papers as the homograph-aware option.
+- **Research note (no link, unverified):** Mostly cited in papers as the homograph-aware option.
 - **Links:** [Hugging Face](https://huggingface.co/speechbrain/soundchoice-g2p) · [Repo](https://github.com/speechbrain/speechbrain)
 - **Popularity:** 11,964 GitHub stars · 34 Hugging Face likes · 829 recent downloads · licence on record: apache-2.0
 

@@ -12,7 +12,7 @@ The standard toolchain is Gymnasium for environments (the maintained successor t
 
 ## What's still missing
 
-No clear small open recipe for training robot policies on a 16 GB GPU with realistic rendering; Isaac Lab was not assessed because its simulator needs a workstation GPU. Outside-the-repo community threads were not reachable in this pass.
+No clear small open recipe for training robot policies on a 16 GB GPU with realistic rendering; Isaac Lab was not assessed because its simulator needs a workstation GPU.
 
 ## At a glance
 
@@ -81,7 +81,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Massively parallel rigid-body physics and RL training in JAX on accelerators.
 - **Good at:** Running thousands of environments in parallel on one GPU.
 - **Weak at:** Simpler physics than MuJoCo; slow release cadence (last tag March 2026).
-- **What people say:** Most-commented GitHub issues (read this pass): "Replacing gym's Mujoco envs with brax envs" (70 comments); "Impulse vs XPBD; and assorted thoughts" (34 comments); "Are Contact Forces supported?" (19 comments).
+- **What people say:** Most-commented GitHub issues: "Replacing gym's Mujoco envs with brax envs" (70 comments); "Impulse vs XPBD; and assorted thoughts" (34 comments); "Are Contact Forces supported?" (19 comments).
 - **Links:** [Repo](https://github.com/google/brax)
 - **Discussion:** [1](https://github.com/google/brax/issues/49) · [2](https://github.com/google/brax/issues/10)
 - **Popularity:** 3,271 GitHub stars · licence on record: Apache-2.0
@@ -94,7 +94,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Single-file implementations of PPO, DQN, C51, SAC, DDPG, TD3, PPG, RND and Qdagger, with JAX variants and Weights and Biases tracking.
 - **Good at:** Reading and hacking an algorithm end to end in one file.
 - **Weak at:** Copy-and-edit style rather than a library API; last tagged release 2022.
-- **What people say:** Most-commented GitHub issues (read this pass): "Reproduction of Muesli" (23 comments); "Why is there no design evaluation and save model module?" (22 comments); "ppo_continuous_action doesn't work on Pendulum-v1?" (22 comments).
+- **What people say:** Most-commented GitHub issues: "Reproduction of Muesli" (23 comments); "Why is there no design evaluation and save model module?" (22 comments); "ppo_continuous_action doesn't work on Pendulum-v1?" (22 comments).
 - **Links:** [Repo](https://github.com/vwxyzjn/cleanrl)
 - **Discussion:** [1](https://github.com/vwxyzjn/cleanrl/issues/350) · [2](https://github.com/vwxyzjn/cleanrl/issues/310)
 - **Popularity:** 10,751 GitHub stars
@@ -159,7 +159,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** MuJoCo-based control suite and tools for physics-based RL benchmarks (the DeepMind Control Suite).
 - **Good at:** Continuous-control benchmarks used by most model-based RL papers.
 - **Weak at:** Research suite; needs MuJoCo and rendering setup.
-- **What people say:** Most-commented GitHub issues (read this pass): "mujoco.FatalError: gladLoadGL error" (35 comments); "mujoco.FatalError: Offscreen framebuffer is not complete, error 0x8cdd" (34 comments); "Running dm_control via Conda on macOS" (23 comments).
+- **What people say:** Most-commented GitHub issues: "mujoco.FatalError: gladLoadGL error" (35 comments); "mujoco.FatalError: Offscreen framebuffer is not complete, error 0x8cdd" (34 comments); "Running dm_control via Conda on macOS" (23 comments).
 - **Links:** [Repo](https://github.com/google-deepmind/dm_control)
 - **Discussion:** [1](https://github.com/google-deepmind/dm_control/issues/283) · [2](https://github.com/google-deepmind/dm_control/issues/370)
 - **Popularity:** 4,736 GitHub stars · licence on record: Apache-2.0
@@ -185,7 +185,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** World-model RL agent that learns a latent model from experience and trains its policy on imagined rollouts with one fixed hyperparameter set across domains.
 - **Good at:** Sample-efficient learning across very different environments without retuning.
 - **Weak at:** Needs JAX with GPU setup; CUDA errors are often out-of-memory; no maintenance statement.
-- **What people say:** Most-commented GitHub issues (read this pass): "Training on Gym Pendulum" (13 comments); "Load trained weights into agent and get predicted actions" (12 comments); "Settings for Pong" (12 comments).
+- **What people say:** Most-commented GitHub issues: "Training on Gym Pendulum" (13 comments); "Load trained weights into agent and get predicted actions" (12 comments); "Settings for Pong" (12 comments).
 - **Links:** [Repo](https://github.com/danijar/dreamerv3)
 - **Discussion:** [1](https://github.com/danijar/dreamerv3/issues/17) · [2](https://github.com/danijar/dreamerv3/issues/2)
 - **Popularity:** 4,046 GitHub stars · licence on record: MIT
@@ -197,6 +197,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Python physics platform for robotics and embodied AI that simulates rigid bodies, soft bodies and fluids on GPU or CPU.
 - **Good at:** Fast generalist simulation with a Python-first API.
 - **Weak at:** Younger and less battle-tested than MuJoCo.
+- **Research note (no link, unverified):** It has over 30k GitHub stars.
 - **Links:** [Repo](https://github.com/Genesis-Embodied-AI/Genesis)
 - **Popularity:** 30,349 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/Genesis-Embodied-AI/genesis-world/pull/1213) · [2](https://github.com/Genesis-Embodied-AI/genesis-world/pull/2067) · [3](https://github.com/Genesis-Embodied-AI/genesis-world/pull/1375)
@@ -221,7 +222,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** JAX-native environments and end-to-end JIT-compiled RL implementations that run entire training on the accelerator.
 - **Good at:** Very fast experiments and hyperparameter sweeps on one GPU.
 - **Weak at:** PureJaxRL has not been updated since 2024; environments must be written in JAX.
-- **What people say:** Most-commented GitHub issues (read this pass): "Differentiate step function ?" (8 comments); "Gymnax 0.0.6 requires gym>=0.26, but Visualizer asserts gym==0.19.0" (6 comments).
+- **What people say:** Most-commented GitHub issues: "Differentiate step function ?" (8 comments); "Gymnax 0.0.6 requires gym>=0.26, but Visualizer asserts gym==0.19.0" (6 comments).
 - **Links:** [Repo](https://github.com/RobertTLange/gymnax) · [Home](https://github.com/luchris429/purejaxrl)
 - **Discussion:** [1](https://github.com/RobertTLange/gymnax/issues/26) · [2](https://github.com/RobertTLange/gymnax/issues/57)
 - **Popularity:** 945 GitHub stars · licence on record: Apache-2.0
@@ -245,7 +246,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Self-play-trained Go engine that estimates territory and score as well as win rate, supports many board sizes and rules and can imitate human play at a chosen rank.
 - **Good at:** Strong Go analysis on a single consumer GPU or even CPU with smaller nets.
 - **Weak at:** No built-in GUI; strongest nets want a decent GPU.
-- **What people say:** The README calls it one of the strongest open-source Go bots as of 2026 and lists community GUIs (KaTrain, Lizzie, Sabaki) built around it. Most-commented GitHub issues (read this pass): "Android binary" (79 comments); "Strong 10b KataGo net" (71 comments); "compiling on Windows" (51 comments).
+- **What people say:** The README calls it one of the strongest open-source Go bots as of 2026 and lists community GUIs (KaTrain, Lizzie, Sabaki) built around it. Most-commented GitHub issues: "Android binary" (79 comments); "Strong 10b KataGo net" (71 comments); "compiling on Windows" (51 comments).
 - **Links:** [Repo](https://github.com/lightvector/KataGo)
 - **Discussion:** [1](https://github.com/lightvector/KataGo/issues/321) · [2](https://github.com/lightvector/KataGo/issues/88)
 - **Popularity:** 5,326 GitHub stars
@@ -258,7 +259,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Neural-network chess engine trained by community self-play with backends for CUDA, Metal, ROCm, ONNX and CPU BLAS.
 - **Good at:** Positional, human-like chess analysis on a consumer GPU.
 - **Weak at:** Network files are downloaded separately; weaker on CPU alone.
-- **What people say:** Most-commented GitHub issues (read this pass): "Why is LC0 so slow on Apple MacBook Pro M1 MAX 32 GPU cores 64 GB RAM?" (40 comments); "With amd gpus v0.19.0-rc3 is crashing after some time" (37 comments); "Using MLH for an auxiliary utility" (34 comments).
+- **What people say:** Most-commented GitHub issues: "Why is LC0 so slow on Apple MacBook Pro M1 MAX 32 GPU cores 64 GB RAM?" (40 comments); "With amd gpus v0.19.0-rc3 is crashing after some time" (37 comments); "Using MLH for an auxiliary utility" (34 comments).
 - **Links:** [Repo](https://github.com/LeelaChessZero/lc0) · [Home](https://lczero.org)
 - **Discussion:** [1](https://github.com/LeelaChessZero/lc0/issues/1795) · [2](https://github.com/LeelaChessZero/lc0/issues/500)
 - **Popularity:** 3,305 GitHub stars · licence on record: GPL-3.0
@@ -308,7 +309,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** MuJoCo is the standard open physics simulator for robot RL; Playground adds ready robot tasks and GPU-parallel training with real-robot deployment demos (SO-101 arm pick-and-place).
 - **Good at:** Fast, accurate contact physics and many ready control tasks.
 - **Weak at:** GPU-parallel training needs an NVIDIA card; the JAX/MJX benchmark environments are no longer on PyPI after 0.2.0 per the README.
-- **What people say:** Most-commented GitHub issues (read this pass): "use the python version of mujoco3.2.6 under win11, an OSError: \[WinError 1…" (39 comments); "AMD GPU: GUI is rendered incorrectly all over the window" (38 comments); "MuJoCo Unity Plugin" (29 comments).
+- **What people say:** Most-commented GitHub issues: "use the python version of mujoco3.2.6 under win11, an OSError: \[WinError 1…" (39 comments); "AMD GPU: GUI is rendered incorrectly all over the window" (38 comments); "MuJoCo Unity Plugin" (29 comments).
 - **Links:** [Repo](https://github.com/google-deepmind/mujoco) · [Home](https://github.com/google-deepmind/mujoco_playground)
 - **Discussion:** [1](https://github.com/google-deepmind/mujoco/issues/2275) · [2](https://github.com/google-deepmind/mujoco/issues/639)
 - **Popularity:** 18,676 GitHub stars · licence on record: Apache-2.0
@@ -321,7 +322,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Collection of game environments (perfect and imperfect information, cooperative and zero-sum) and search/planning and RL algorithms such as CFR and REINFORCE, with C++ core and Python bindings.
 - **Good at:** Game-theoretic and multi-agent research on card and board games.
 - **Weak at:** Bazel build and a research focus.
-- **What people say:** Most-commented GitHub issues (read this pass): "Call for New Games" (81 comments); "Openspiel+Bazel+Tensorflow build failure" (78 comments); "CMake error" (52 comments).
+- **What people say:** Most-commented GitHub issues: "Call for New Games" (81 comments); "Openspiel+Bazel+Tensorflow build failure" (78 comments); "CMake error" (52 comments).
 - **Links:** [Repo](https://github.com/google-deepmind/open_spiel)
 - **Discussion:** [1](https://github.com/google-deepmind/open_spiel/issues/843) · [2](https://github.com/google-deepmind/open_spiel/issues/172)
 - **Popularity:** 5,635 GitHub stars · licence on record: Apache-2.0
@@ -335,7 +336,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** PettingZoo is the multi-agent environment API, Minigrid supplies simple grid-world tasks and Minari is a standard format for offline-RL datasets.
 - **Good at:** Multi-agent experiments, quick toy tasks and shareable offline datasets.
 - **Weak at:** Environment suites for research rather than applications.
-- **What people say:** Most-commented GitHub issues (read this pass): "\[Proposal\] A unified multi-agent environment API" (31 comments); "Error with Tiger-Deer Env: Selecting Invalid Agent." (20 comments); "Migration to pettingzoo.wrappers" (18 comments).
+- **What people say:** Most-commented GitHub issues: "\[Proposal\] A unified multi-agent environment API" (31 comments); "Error with Tiger-Deer Env: Selecting Invalid Agent." (20 comments); "Migration to pettingzoo.wrappers" (18 comments).
 - **Links:** [Repo](https://github.com/Farama-Foundation/PettingZoo) · [Home](https://github.com/Farama-Foundation/Minari)
 - **Discussion:** [1](https://github.com/Farama-Foundation/PettingZoo/issues/803) · [2](https://github.com/Farama-Foundation/PettingZoo/issues/209)
 - **Popularity:** 3,561 GitHub stars · licence on record: MIT
@@ -361,7 +362,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Fast RL library and environment suite that aims to train small policies on games in seconds to minutes on one machine, with its own tuning and simulation methods.
 - **Good at:** Throughput on a single workstation; active development (version 5 branch).
 - **Weak at:** The README asks users to join Discord before filing issues; the authors also sell environment-building services.
-- **What people say:** The README itself describes the library as able to train tiny super-human models in seconds, which is a project claim, not a verified one. Most-commented GitHub issues (read this pass): "world model prototyping" (11 comments); "pip install error" (6 comments); "Can't install with env with Linux Mint 22.1" (6 comments).
+- **What people say:** The README itself describes the library as able to train tiny super-human models in seconds, which is a project claim, not a verified one. Most-commented GitHub issues: "world model prototyping" (11 comments); "pip install error" (6 comments); "Can't install with env with Linux Mint 22.1" (6 comments).
 - **Links:** [Repo](https://github.com/PufferAI/PufferLib)
 - **Discussion:** [1](https://github.com/PufferAI/PufferLib/issues/409) · [2](https://github.com/PufferAI/PufferLib/issues/39)
 - **Popularity:** 7,035 GitHub stars · licence on record: MIT
@@ -387,7 +388,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Training framework around SB3 with tuned hyperparameters, Optuna tuning, video recording and a hub of pretrained agents.
 - **Good at:** Starting from known-good hyperparameters per environment.
 - **Weak at:** Tied to SB3 conventions.
-- **What people say:** Pretrained sb3 agents on the Hugging Face Hub (CartPole, LunarLander, Atari) are the most-visible artefacts, with only a few hundred downloads each. Most-commented GitHub issues (read this pass): "Cleanup code" (28 comments); "\[Question\] Inconsistent training of Panda manipulation tasks" (19 comments); "\[question\] Cannot enjoy the trained agents." (17 comments).
+- **What people say:** Pretrained sb3 agents on the Hugging Face Hub (CartPole, LunarLander, Atari) are the most-visible artefacts, with only a few hundred downloads each. Most-commented GitHub issues: "Cleanup code" (28 comments); "\[Question\] Inconsistent training of Panda manipulation tasks" (19 comments); "\[question\] Cannot enjoy the trained agents." (17 comments).
 - **Links:** [Hugging Face](https://huggingface.co/sb3/ppo-CartPole-v1) · [Repo](https://github.com/DLR-RM/rl-baselines3-zoo)
 - **Discussion:** [1](https://github.com/DLR-RM/rl-baselines3-zoo/issues/5) · [2](https://github.com/DLR-RM/rl-baselines3-zoo/issues/322)
 - **Popularity:** 2,918 GitHub stars · 365 recent downloads · licence on record: MIT
@@ -414,7 +415,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Sample Factory is a high-throughput asynchronous PPO trainer for single machines; EnvPool is a C++ vectorised environment engine for Atari and MuJoCo.
 - **Good at:** Squeezing more experience per second from one desktop.
 - **Weak at:** Less beginner-friendly than SB3.
-- **What people say:** Most-commented GitHub issues (read this pass): "Cannot reproduce scores on dmlab-30" (28 comments); "Adding an aysnc Rainbow-style DQN to the algorithms default" (23 comments); "\[question\] OpenAI Gym Env?" (17 comments).
+- **What people say:** Most-commented GitHub issues: "Cannot reproduce scores on dmlab-30" (28 comments); "Adding an aysnc Rainbow-style DQN to the algorithms default" (23 comments); "\[question\] OpenAI Gym Env?" (17 comments).
 - **Links:** [Repo](https://github.com/alex-petrenko/sample-factory) · [Home](https://github.com/sail-sg/envpool)
 - **Discussion:** [1](https://github.com/alex-petrenko/sample-factory/issues/109) · [2](https://github.com/alex-petrenko/sample-factory/issues/47)
 - **Popularity:** 1,032 GitHub stars · licence on record: MIT
@@ -454,7 +455,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Alpha-beta chess search with an efficiently updatable neural-network evaluation (NNUE) that runs on CPUs, trained on data from Leela games.
 - **Good at:** Top-strength chess on any CPU with a tiny memory footprint.
 - **Weak at:** GPL-3.0; distributions must carry the source or a pointer to it.
-- **What people say:** Most-commented GitHub issues (read this pass): "Stockfish hang in TCEC S16 Division P Game 51" (234 comments); "SF NNUE" (183 comments); "New discussion regarding testing bounds, testing book, etc." (178 comments).
+- **What people say:** Most-commented GitHub issues: "Stockfish hang in TCEC S16 Division P Game 51" (234 comments); "SF NNUE" (183 comments); "New discussion regarding testing bounds, testing book, etc." (178 comments).
 - **Links:** [Repo](https://github.com/official-stockfish/Stockfish)
 - **Discussion:** [1](https://github.com/official-stockfish/Stockfish/issues/2291) · [2](https://github.com/official-stockfish/Stockfish/issues/2728)
 - **Popularity:** 17,589 GitHub stars · licence on record: GPL-3.0
@@ -467,7 +468,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Scalable model-based RL for continuous control with one hyperparameter set across 104 tasks and over 300 released checkpoints.
 - **Good at:** Running released single-task agents on an 8 GB GPU and training new ones in a few hours.
 - **Weak at:** Multi-task offline training needs 128 GB of RAM and the 317M model needs a 24 GB GPU, so only the smaller checkpoints fit this catalog.
-- **What people say:** Most-commented GitHub issues (read this pass): "Log prob computation in TDMPC2" (34 comments); "Problem trying to run evaluate with downloaded checkpoint" (15 comments); "Error during training" (13 comments).
+- **What people say:** Most-commented GitHub issues: "Log prob computation in TDMPC2" (34 comments); "Problem trying to run evaluate with downloaded checkpoint" (15 comments); "Error during training" (13 comments).
 - **Links:** [Hugging Face](https://huggingface.co/nicklashansen/tdmpc2) · [Repo](https://github.com/nicklashansen/tdmpc2) · [Paper](https://huggingface.co/papers/2310.16828)
 - **Discussion:** [1](https://github.com/nicklashansen/tdmpc2/issues/44) · [2](https://github.com/nicklashansen/tdmpc2/issues/52)
 - **Popularity:** 1,011 GitHub stars · 16 Hugging Face likes · licence on record: mit
@@ -480,7 +481,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** PyTorch and Gymnasium RL library with value-based, policy-gradient, continuous-control, imitation and offline algorithms, vectorised environments and a high-level declarative API after a non-backward-compatible v2 rewrite.
 - **Good at:** Broad algorithm coverage including offline RL, with fast vectorised rollouts.
 - **Weak at:** v2 breaks older code; the PyPI release lags master per the README.
-- **What people say:** Most-commented GitHub issues (read this pass): "RNN support" (55 comments); "assignment with heterogeneous batches" (44 comments); "How to support multi-agent reinforcement learning" (34 comments).
+- **What people say:** Most-commented GitHub issues: "RNN support" (55 comments); "assignment with heterogeneous batches" (44 comments); "How to support multi-agent reinforcement learning" (34 comments).
 - **Links:** [Repo](https://github.com/thu-ml/tianshou)
 - **Discussion:** [1](https://github.com/thu-ml/tianshou/issues/19) · [2](https://github.com/thu-ml/tianshou/issues/163)
 - **Popularity:** 11,061 GitHub stars · licence on record: MIT
@@ -494,7 +495,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Modular PyTorch RL primitives on TensorDict (collectors, replay buffers, losses) with PPO, SAC, DQN, TD3, IQL, CQL, Decision Transformer, Dreamer, TD-MPC2 and GRPO and wrappers for Gymnasium, Brax, PettingZoo and OpenSpiel.
 - **Good at:** Building custom RL pipelines in native PyTorch with swappable parts.
 - **Weak at:** Released as a PyTorch beta feature so breaking changes can occur; steeper than SB3.
-- **What people say:** Most-commented GitHub issues (read this pass): "\[Feature Request\] Examples Suggestion" (35 comments); "\[BUG\] Incorrect reset handling in collectors" (33 comments); "\[BUG\] Throughput vs Gym AsyncVectorEnv" (32 comments).
+- **What people say:** Most-commented GitHub issues: "\[Feature Request\] Examples Suggestion" (35 comments); "\[BUG\] Incorrect reset handling in collectors" (33 comments); "\[BUG\] Throughput vs Gym AsyncVectorEnv" (32 comments).
 - **Links:** [Repo](https://github.com/pytorch/rl)
 - **Discussion:** [1](https://github.com/pytorch/rl/issues/861) · [2](https://github.com/pytorch/rl/issues/937)
 - **Popularity:** 3,645 GitHub stars · licence on record: MIT
@@ -506,7 +507,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Library that trains transformer language models with reinforcement learning (PPO, GRPO and related methods) plus supervised and preference training.
 - **Good at:** Reward-based post-training of small models on one consumer GPU with LoRA or quantised bases.
 - **Weak at:** Only sub-2B models with adapters fit comfortably in 16 GB; generation during training is memory-hungry.
-- **What people say:** Most-commented GitHub issues (read this pass): "DPO models generate multiple / corrupted responses" (58 comments); "Compute metrics for generation tasks in SFTTrainer" (51 comments); "example for "Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU"" (37 comments).
+- **What people say:** Most-commented GitHub issues: "DPO models generate multiple / corrupted responses" (58 comments); "Compute metrics for generation tasks in SFTTrainer" (51 comments); "example for "Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU"" (37 comments).
 - **Links:** [Repo](https://github.com/huggingface/trl)
 - **Discussion:** [1](https://github.com/huggingface/trl/issues/1025) · [2](https://github.com/huggingface/trl/issues/862)
 - **Popularity:** 19,893 GitHub stars · licence on record: Apache-2.0
@@ -519,7 +520,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** Toolkit to use Unity games and simulations as RL and imitation-learning environments, with a Python trainer package.
 - **Good at:** Training agents inside custom 3D game scenes.
 - **Weak at:** Requires the Unity editor and version-matched Python packages.
-- **What people say:** Most-commented GitHub issues (read this pass): "Editor crashes every time I try to play using an Internal brain type" (58 comments); "CoreBrainInternal.cs does not find namespace TensorFlow" (38 comments); "Tensorflow 1.8 & 1.9 suppport" (38 comments).
+- **What people say:** Most-commented GitHub issues: "Editor crashes every time I try to play using an Internal brain type" (58 comments); "CoreBrainInternal.cs does not find namespace TensorFlow" (38 comments); "Tensorflow 1.8 & 1.9 suppport" (38 comments).
 - **Links:** [Repo](https://github.com/Unity-Technologies/ml-agents)
 - **Discussion:** [1](https://github.com/Unity-Technologies/ml-agents/issues/918) · [2](https://github.com/Unity-Technologies/ml-agents/issues/552)
 - **Popularity:** 19,925 GitHub stars
@@ -532,7 +533,7 @@ No clear small open recipe for training robot policies on a 16 GB GPU with reali
 - **What it does:** C++ online-learning system with several contextual bandit algorithms and bindings for Python, Java, R, C# and WebAssembly; memory is bounded regardless of data size.
 - **Good at:** Exploration policies for recommendation and personalisation with tiny memory.
 - **Weak at:** Cryptic command-line style and feature hashing take learning.
-- **What people say:** Most-commented GitHub issues (read this pass): "VWRegressor provides very different performance for loss_function = 'quant…" (56 comments); "JNI Layer throws Exceptions when close method is called in parallel ON DIF…" (50 comments); "Test don't pass on Mac OS 10.10" (43 comments).
+- **What people say:** Most-commented GitHub issues: "VWRegressor provides very different performance for loss_function = 'quant…" (56 comments); "JNI Layer throws Exceptions when close method is called in parallel ON DIF…" (50 comments); "Test don't pass on Mac OS 10.10" (43 comments).
 - **Links:** [Repo](https://github.com/VowpalWabbit/vowpal_wabbit)
 - **Discussion:** [1](https://github.com/VowpalWabbit/vowpal_wabbit/issues/3488) · [2](https://github.com/VowpalWabbit/vowpal_wabbit/issues/1300)
 - **Popularity:** 8,750 GitHub stars

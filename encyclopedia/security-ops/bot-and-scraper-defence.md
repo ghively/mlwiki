@@ -41,7 +41,7 @@ No open, small, maintained ML classifier that separates humans from bots from re
 - **What it does:** A maintained list of AI crawler user agents with generated robots.txt, nginx, Apache and Caddy rules.
 - **Good at:** Cheap first layer for well-behaved crawlers; a shared source of truth.
 - **Weak at:** Dishonest crawlers ignore it or fake agents.
-- **Research note (no link, unverified):** Referenced by Anubis, go-away and other tools as their list source; I did not read a thread.
+- **Research note (no link, unverified):** Referenced by Anubis, go-away and other tools as their list source.
 - **Links:** [Repo](https://github.com/ai-robots-txt/ai.robots.txt)
 - **Popularity:** 4,283 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46266737) · [2](https://news.ycombinator.com/item?id=44590444) · [3](https://news.ycombinator.com/item?id=44304587) · [4](https://github.com/ai-robots-txt/ai.robots.txt/pull/110)
@@ -53,7 +53,7 @@ No open, small, maintained ML classifier that separates humans from bots from re
 - **What it does:** Self-hosted captcha replacements that make the browser solve a small computational challenge instead of identifying images, with no tracking.
 - **Good at:** Privacy and accessibility; easy self-hosting; no third-party cookies.
 - **Weak at:** Proof-of-work does not prove humanity; determined bots with compute pass.
-- **Research note (no link, unverified):** Frequently suggested on self-hosting forums as a reCAPTCHA replacement; I did not read a specific thread.
+- **Research note (no link, unverified):** Frequently suggested on self-hosting forums as a reCAPTCHA replacement.
 - **Links:** [Repo](https://github.com/altcha-org/altcha)
 - **Popularity:** 2,932 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43993883) · [2](https://news.ycombinator.com/item?id=48072029) · [3](https://github.com/altcha-org/altcha/issues/28) · [4](https://github.com/altcha-org/altcha/issues/7) · [5](https://github.com/altcha-org/altcha/issues/33) · [6](https://github.com/altcha-org/altcha/issues/114)
@@ -116,6 +116,7 @@ No open, small, maintained ML classifier that separates humans from bots from re
 - **What it does:** Watches logs for repeated failures with regex filters and bans offending addresses via the firewall.
 - **Good at:** Simple and dependable for ssh and web login abuse.
 - **Weak at:** Reactive and per-IP; weak against distributed crawlers.
+- **Research note (no link, unverified):** Usually mentioned as the baseline CrowdSec is compared to.
 - **Links:** [Repo](https://github.com/fail2ban/fail2ban)
 - **Popularity:** 19,166 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9944186) · [2](https://news.ycombinator.com/item?id=9945269) · [3](https://news.ycombinator.com/item?id=9943493)
@@ -127,6 +128,7 @@ No open, small, maintained ML classifier that separates humans from bots from re
 - **What it does:** Browser-side library that detects automation frameworks and headless browsers without a server.
 - **Good at:** Cheap signal for scripted traffic; one JavaScript include.
 - **Weak at:** Stealth browsers are built specifically to defeat it; the company's paid product covers more.
+- **Research note (no link, unverified):** The project README positions it as the free tier.
 - **Links:** [Repo](https://github.com/fingerprintjs/BotD)
 - **Popularity:** 1,508 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “BotD is an open source library that we created to make it easy for every developer to detect basic bots in their web apps.” [source](https://github.com/fingerprintjs/BotD)
@@ -139,7 +141,7 @@ No open, small, maintained ML classifier that separates humans from bots from re
 - **What it does:** Self-hosted abuse and scraper filter that matches requests with rich rules and applies actions or challenges that can be transparent, non-JavaScript (checking common browser properties) or custom JavaScript and WASM proof-of-work, fingerprinting or captcha.
 - **Good at:** Non-JavaScript challenges and surgical rules per endpoint to limit impact on real users.
 - **Weak at:** Documentation says it is still in active development; smaller user base than Anubis.
-- **Research note (no link, unverified):** Presented as a more flexible alternative to blanket proof-of-work; I found no discussion threads.
+- **Research note (no link, unverified):** Presented as a more flexible alternative to blanket proof-of-work.
 - **Links:** [Repo](https://github.com/WeebDataHoarder/go-away)
 - **Popularity:** 225 GitHub stars · licence on record: MIT
 

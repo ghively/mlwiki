@@ -80,6 +80,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** A two-class safe versus NSFW text classifier trained on about 190,000 labelled samples, written for filtering image-generation prompts.
 - **Good at:** Tiny and fast sexual-content and violence screening for short prompts.
 - **Weak at:** Short-text, binary, English; not designed for chat context or grooming.
+- **Research note (no link, unverified):** A modest community model with a few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/eliasalbouzidi/distilbert-nsfw-text-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [DistilBERT and DistilRoBERTa](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#distilbert-and-distilroberta)
 - **Popularity:** 25 Hugging Face likes · 3,821 recent downloads · licence on record: apache-2.0
@@ -158,7 +159,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** A multimodal guard model that moderates text and images in prompts and replies; needs quantisation to fit 16 GB.
 - **Good at:** Image and text moderation in one model.
 - **Weak at:** Heavy for a filter; gated licence.
-- **Research note (no link, unverified):** Heavily downloaded on the Hub; no substantive community thread read.
+- **Research note (no link, unverified):** Heavily downloaded on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
 - **Popularity:** 141 Hugging Face likes · 169,163 recent downloads · licence on record: other
 
@@ -169,6 +170,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** Multimodal safety classifier that labels prompts and replies against a hazard taxonomy.
 - **Good at:** Moderating text and images against a configurable policy.
 - **Weak at:** Policy is adult-oriented, not tuned for children; heavy next to 1-4B filters.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
 - **Popularity:** 141 Hugging Face likes · 169,163 recent downloads · licence on record: other
 
@@ -205,7 +207,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** A Llama-3.1-8B-based multilingual content-safety classifier covering nine languages with culturally adapted data.
 - **Good at:** Multilingual safety classification with a published taxonomy.
 - **Weak at:** Custom NVIDIA licence and Llama base; heavier than encoder classifiers.
-- **Research note (no link, unverified):** Used mainly in NVIDIA NeMo Guardrails stacks; no forum thread read.
+- **Research note (no link, unverified):** Used mainly in NVIDIA NeMo Guardrails stacks.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - **Popularity:** 27 Hugging Face likes · 9,188 recent downloads · licence on record: other
@@ -243,7 +245,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** A multilingual classifier that reads a chat in context and flags attempts to share or ask for personal information, including phonetic spellings and indirect references.
 - **Good at:** Catching kids sharing addresses and handles, and adults soliciting them, including bypass attempts.
 - **Weak at:** Large for an encoder; detects personal-information exchange, not toxicity or grooming as such.
-- **Research note (no link, unverified):** A newer release with a few hundred downloads; no substantive community discussion yet.
+- **Research note (no link, unverified):** A newer release with a few hundred downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/roblox-pii-classifier-v2)
 - **Family** (as declared on Hugging Face): quantized from [FacebookAI/xlm-roberta-large](https://huggingface.co/FacebookAI/xlm-roberta-large)
 - **Popularity:** 10 Hugging Face likes · 406 recent downloads · licence on record: apache-2.0
@@ -357,6 +359,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** RoBERTa classifiers aimed at implicit and adversarial hate (ToxiGen) and at adversarially collected hate speech (Dynabench round 4).
 - **Good at:** Subtle hate that keyword lists miss.
 - **Weak at:** 2022 data and no stated licence; no child-specific coverage.
+- **Research note (no link, unverified):** Dynabench's model has tens of thousands of monthly downloads, showing steady use as a hate-speech check.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/roberta-hate-speech-dynabench-r4-target)
 - **Popularity:** 102 Hugging Face likes · 49,969 recent downloads
 

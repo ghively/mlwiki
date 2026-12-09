@@ -126,6 +126,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Chat and general text generation by drafting 128-token blocks as noise and refining them in parallel, rather than one token at a time.
 - **Good at:** Math, code and instruction following at open-source diffusion-model level; decodes several tokens per forward pass.
 - **Weak at:** Not for commercial or production use; the authors describe it as a research artifact.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/flung-8b)
 
 ### LFM2.5-Encoder-350M-Diffusion
@@ -135,6 +136,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** A bidirectional encoder fine-tuned on 1.39M conversations as a masked-diffusion chat model that unmasks tokens by confidence instead of writing left to right; a CPU-only demo Space exists.
 - **Good at:** The smallest instruction-following diffusion model, runnable on a CPU.
 - **Weak at:** 350M is limited in reasoning; custom licence.
+- **Research note (no link, unverified):** Recently released with modest downloads.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Diffusion)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m)
 - **Popularity:** 30 Hugging Face likes · 1,214 recent downloads · licence on record: other
@@ -184,7 +186,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Diffusion MoE with an 'editing' enhancement (it can revise tokens it already wrote) offering speed and quality modes, 32K context; the larger flash model is out of scope.
 - **Good at:** More capable diffusion model than the 7B MoE, still lightweight in active parameters.
 - **Weak at:** Total parameters make it around 10 GB at 4-bit (estimate); thin runtime support; parameter count inferred from file size.
-- **What people say:** No practitioner threads read; the LLaDA2.X repo issues are about sampling, versions and tooling.
+- **What people say:** The LLaDA2.X repo issues are about sampling, versions and tooling.
 - **Links:** [Hugging Face](https://huggingface.co/inclusionAI/LLaDA2.1-mini) · [Repo](https://github.com/inclusionAI/LLaDA2.X)
 - **Discussion:** [1](https://github.com/inclusionAI/LLaDA2.X/issues/6)
 - **Popularity:** 535 GitHub stars · 128 Hugging Face likes · 15,318 recent downloads · licence on record: apache-2.0
@@ -236,6 +238,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Base 4B diffusion language model from a new lab, with a 31B-A3B preview sibling (MIT) announced in 2026-07.
 - **Good at:** Another from-scratch dLLM at a small size.
 - **Weak at:** Base only; no licence on the 4B card; unverified.
+- **Research note (no link, unverified):** 15 likes.
 - **Links:** [Hugging Face](https://huggingface.co/WhaletechAI/W1-4B-dLLM-Base)
 - **Popularity:** 15 Hugging Face likes
 
@@ -259,6 +262,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Lightweight code diffusion model with bidirectional context for completion and infilling.
 - **Good at:** Tiny code-diffusion experiments.
 - **Weak at:** Non-commercial, a v0 release.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Salesforce/CoDA-v0-Instruct) · [Paper](https://huggingface.co/papers/2510.03270)
 - **Popularity:** 60 Hugging Face likes · 306 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Welcome to CoDA, Salesforce AI Research's diffusion-based language model designed for powerful code generation and bidirectional context understanding, presented in the paper CoDA: Coding LM via Diffusion Adaptation.” “CoDA leverages discrete diffusion processes to enable understanding of both past and future tokens, making it uniquely suited for code completion and generation tasks where context flows in both directions.” [source](https://huggingface.co/Salesforce/CoDA-v0-Instruct)

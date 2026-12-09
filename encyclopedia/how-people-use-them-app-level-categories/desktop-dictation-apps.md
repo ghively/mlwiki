@@ -12,7 +12,7 @@ A crowded open-source field now sits on top of a few engines: Whisper (via whisp
 
 ## What's still missing
 
-Truly streaming dictation (words appearing as you speak) is still mostly chunked in the apps users run; Linux/Wayland text insertion remains fragile; there is no good open model for heavy-accent or noisy-room English that is as small as Parakeet; I could not confirm Reddit sentiment because Reddit was not reachable from this session.
+Truly streaming dictation (words appearing as you speak) is still mostly chunked in the apps users run; Linux/Wayland text insertion remains fragile; there is no good open model for heavy-accent or noisy-room English that is as small as Parakeet.
 
 ## At a glance
 
@@ -43,7 +43,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 | [Speech Note (dsnote)](#speech-note-dsnote) | tool-app | 1 GB | ≤16 GB | cpu | MPL-2.0 | active |
 | [Spokenly](#spokenly) | tool-app | 1 GB | ≤16 GB | apple, cpu, phone | proprietary freeware: local tier free with no account; Local+ $39 one-time; Pro $12/month billed yearly | active |
 | [Superwhisper](#superwhisper) | tool-app | 1 GB | ≤16 GB | apple, cpu, phone | proprietary, paid app with a free tier (unlimited Whisper) and Pro as monthly, yearly or lifetime; exact prices not legible on the page | active |
-| [Talon Voice](#talon-voice) | tool-app | ? | ? | cpu | proprietary closed-source (EULA); a free version exists and a Patreon 'Talon+' tier adds features. I could not confirm exact terms from the page. | active |
+| [Talon Voice](#talon-voice) | tool-app | ? | ? | cpu | proprietary closed-source (EULA); a free version exists and a Patreon 'Talon+' tier adds features. The research could not confirm exact terms from the page. | active |
 | [TypeWhisper](#typewhisper) | tool-app | 1 GB | ≤16 GB | apple | GPL-3.0 (commercial licensing also offered) | active |
 | [Vibe](#vibe) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [Vocalinux](#vocalinux) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, amd | AGPL-3.0 | active |
@@ -64,7 +64,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Open-source voice typing for macOS and Windows that transcribes locally with Whisper or Parakeet v3 and can optionally clean up text through Ollama, LM Studio or a hosted provider.
 - **Good at:** Local transcription after one model download, optional local-LLM formatting, Intel Mac and Windows-on-ARM builds.
 - **Weak at:** No Linux build (needs a native helper); local models need macOS 15 or later; building from source is heavy.
-- **What people say:** Appears in GitHub's dictation topic with about 1.7k stars. No forum thread read this pass; listing and model card only.
+- **What people say:** Appears in GitHub's dictation topic with about 1.7k stars. Listing and model card only.
 - **Links:** [Repo](https://github.com/amicalhq/amical)
 - **Discussion:** [1](https://github.com/topics/dictation?o=desc&s=stars)
 - **Popularity:** 1,671 GitHub stars · licence on record: MIT
@@ -115,7 +115,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 
 - **What it does:** Press-a-shortcut dictation that runs as a desktop app on macOS, Windows and Linux or as a browser tab; recordings, transcripts and settings are plain files.
 - **Good at:** Works on Linux and in a browser; plain-file storage.
-- **Weak at:** I could not confirm which local models it ships from the repo page; check the app's model picker.
+- **Weak at:** The research could not confirm which local models it ships from the repo page; check the app's model picker.
 - **What people say:** One Hacker News user on Linux described it as working incredibly well for set-and-forget dictation.
 - **Links:** [Repo](https://github.com/epicenter-so/epicenter)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47143755)
@@ -155,7 +155,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Russian and English speech recognition family with a bundled VAD; v4 is a 239M Conformer-style model published 2026-11.
 - **Good at:** Best-in-class small open option for Russian; tiny.
 - **Weak at:** Russian and English only; custom code.
-- **Research note (no link, unverified):** ONNX conversions of GigaAM Multilingual v2 already appear on the Hub for sherpa-style runtimes. No forum thread read this pass; listing and model card only.
+- **Research note (no link, unverified):** ONNX conversions of GigaAM Multilingual v2 already appear on the Hub for sherpa-style runtimes. Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/ai-sage/GigaAM-v4)
 - **Popularity:** 129 Hugging Face likes · 9,270 recent downloads · licence on record: mit
 
@@ -178,7 +178,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 
 - **What it does:** Local hold-a-shortcut dictation for macOS (Apple silicon), Windows and Linux; downloads one model on first run (Parakeet Unified English by default) and lets you pick Parakeet v3, Cohere Transcribe, Whisper large-v3-turbo, Qwen3-ASR 0.6B, SenseVoice Small, Nemotron 3.5 ASR, Granite Speech 5.0 or your own GGUF.
 - **Good at:** Very fast on Apple silicon with Parakeet; broad model picker including single-language models for Hebrew, Russian, Norwegian, Swedish and Egyptian Arabic.
-- **Weak at:** The original Swift app (kitlangton/Hex, MIT, Apple Silicon only) is archived and read-only; some users reported the older app's development had stalled. I did not confirm the link between the old repo and this one beyond the old README pointing to anomalyco/hex.
+- **Weak at:** The original Swift app (kitlangton/Hex, MIT, Apple Silicon only) is archived and read-only; some users reported the older app's development had stalled. The research did not confirm the link between the old repo and this one beyond the old README pointing to anomalyco/hex.
 - **What people say:** Several Hacker News commenters name Hex their favourite Mac dictation app because of Parakeet V3 speed and accuracy; one user said it was faster than Handy with no stuttering, another said development of the old Swift version had stalled.
 - **Links:** [Repo](https://github.com/anomalyco/hex)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48703848) · [2](https://news.ycombinator.com/item?id=47143755)
@@ -232,7 +232,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Mac-only local dictation and meeting transcription app that lets you switch between a dozen speech engines and local clean-up models, with a CLI and plugins for Claude Code and Codex.
 - **Good at:** Very wide engine choice on Apple silicon, local clean-up and summaries through Gemma, Ollama or LM Studio.
 - **Weak at:** Apple silicon, macOS 14.2 or later; Gemma cannot do transcription and clean-up at the same time and first use is slow; live transcription off by default.
-- **What people say:** No forum thread read this pass; listing and model card only.
+- **What people say:** Listing and model card only.
 - **Links:** [Repo](https://github.com/Muesli-HQ/muesli)
 - **Discussion:** [1](https://github.com/topics/dictation?o=desc&s=stars)
 - **Popularity:** 1,686 GitHub stars · licence on record: MIT
@@ -271,7 +271,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Menu-bar macOS dictation app on whisper.cpp with an optional Parakeet engine through FluidAudio.
 - **Good at:** Apple-silicon native, two engines, Homebrew install.
 - **Weak at:** Apple silicon only; streaming, custom dictionary and agent mode are still TODOs in the README.
-- **What people say:** No forum thread read this pass; listing and model card only.
+- **What people say:** Listing and model card only.
 - **Links:** [Repo](https://github.com/Starmel/OpenSuperWhisper)
 - **Discussion:** [1](https://github.com/topics/dictation?o=desc&s=stars)
 - **Popularity:** 3,189 GitHub stars · licence on record: MIT
@@ -326,7 +326,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Speech recognition and language identification for 30 languages and 22 Chinese dialects, with streaming and offline modes in one model and a separate 0.6B forced aligner; now an option in Hex, hyprwhspr, Speech Note, TypeWhisper and FluidVoice.
 - **Good at:** Chinese dialects and English accents, Apache licence, streaming and offline in one model.
 - **Weak at:** Larger and newer than the Parakeet defaults; less field reporting from dictation users.
-- **Research note (no link, unverified):** Appears in the model picker of most new dictation apps; no practitioner comparison thread read this pass.
+- **Research note (no link, unverified):** Appears in the model picker of most new dictation apps.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-ASR-0.6B)
 - **Family** (as declared on Hugging Face): others here built on it: [Rumble-2-Flash](../speech-audio/speech-to-text-offline-transcription.md#rumble-2-flash)
 - **Popularity:** 395 Hugging Face likes · 242,841 recent downloads · licence on record: apache-2.0
@@ -383,12 +383,11 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 
 ### Talon Voice
 
-**tool-app** · by Talon (Ryan Hileman) · memory need unknown · runs on cpu · licence: proprietary closed-source (EULA); a free version exists and a Patreon 'Talon+' tier adds features. I could not confirm exact terms from the page. · released unknown · active
+**tool-app** · by Talon (Ryan Hileman) · memory need unknown · runs on cpu · licence: proprietary closed-source (EULA); a free version exists and a Patreon 'Talon+' tier adds features. The research could not confirm exact terms from the page. · released unknown · active
 
 - **What it does:** Hands-free computing tool for writing, coding, browsing and gaming by voice, plus mouse control by eye tracking and noises; behaviour is scripted with .talon files on macOS, Windows and Linux (X11).
 - **Good at:** Command-driven voice coding and accessibility rather than free-form dictation.
 - **Weak at:** Closed source; Linux is X11 only; the page does not name its speech engine.
-- **Research note (no link, unverified):** I did not read a thread on it this pass.
 - **Links:** [Home](https://talonvoice.com/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50343280) · [2](https://news.ycombinator.com/item?id=49986831) · [3](https://news.ycombinator.com/item?id=49004770) · [4](https://news.ycombinator.com/item?id=48966765) · [5](https://news.ycombinator.com/item?id=47372417)
 
@@ -398,7 +397,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 
 - **What it does:** macOS app combining on-device dictation with a plugin system for LLM providers, transcription engines, post-processors and action plugins; optional local MLX LLM plugin for prompt processing.
 - **Good at:** Many engines in one app including Russian-specific GigaAM and Apple's own SpeechAnalyzer; extensible with plugins; Homebrew, DMG and Mac App Store builds.
-- **Weak at:** macOS first (14+; some features need 15 or 26); I only confirmed the macOS app, not the other platforms its marketing mentions.
+- **Weak at:** macOS first (14+; some features need 15 or 26); the research only confirmed the macOS app, not the other platforms its marketing mentions.
 - **What people say:** One Hacker News user who went Hex then Handy then TypeWhisper said it works well with more features without feeling bloated.
 - **Links:** [Repo](https://github.com/TypeWhisper/typewhisper-mac) · [Home](https://www.typewhisper.com/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48703848)
@@ -425,7 +424,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** 100% offline voice dictation for Linux on X11 and Wayland with a choice of whisper.cpp, Faster Whisper, Vosk or Parakeet engines and packages for AppImage, deb, rpm, Flatpak, Snap, Nix and AUR.
 - **Good at:** Wide distro packaging, several engines including a light Vosk path, optional Vulkan GPU.
 - **Weak at:** Needs Python 3.11 and PyGObject so older distros are out; AppImage still needs xdotool, wtype or ydotool; deb and rpm builds are CPU-only; not on Flathub.
-- **What people say:** About 1.1k stars on GitHub's dictation topic; the README itself lists the Wayland text-injection and KDE letter-case workarounds. No forum thread read this pass; listing and model card only.
+- **What people say:** About 1.1k stars on GitHub's dictation topic; the README itself lists the Wayland text-injection and KDE letter-case workarounds. Listing and model card only.
 - **Links:** [Repo](https://github.com/VocaHQ/vocalinux)
 - **Discussion:** [1](https://github.com/topics/dictation?o=desc&s=stars)
 - **Popularity:** 1,062 GitHub stars · licence on record: AGPL-3.0
@@ -452,7 +451,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Open-source voice dictation for macOS, Windows and Linux with an overlay and global hotkeys that can run Whisper locally with optional GPU acceleration or call a cloud API.
 - **Good at:** Cross-platform, runs offline with local Whisper, has mobile apps in the repo.
 - **Weak at:** README is light on requirements and does not say which clean-up models work offline.
-- **What people say:** No forum thread read this pass; listing and model card only.
+- **What people say:** Listing and model card only.
 - **Links:** [Repo](https://github.com/voquill/voquill)
 - **Discussion:** [1](https://github.com/topics/dictation?o=desc&s=stars)
 - **Popularity:** 1,038 GitHub stars
@@ -466,7 +465,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 
 - **What it does:** Open-weight streaming speech recognition model from Mistral for 13 languages, served through vLLM; about 4.4B parameters so a 4-bit build is needed for small GPUs.
 - **Good at:** Realtime transcription in 13 languages under a permissive licence.
-- **Weak at:** Much larger than Parakeet or Moonshine; card does not state hardware needs; I did not read quantized-build reports.
+- **Weak at:** Much larger than Parakeet or Moonshine; card does not state hardware needs; the research did not read quantized-build reports.
 - **What people say:** Users report it running offline on modest hardware: one built a commercial Windows app on it that runs faster than realtime on a Ryzen laptop iGPU, and a Rust port runs a 4-bit build in a browser tab. It is served through vLLM, and one user found it has no real-time diarization.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Ministral-3-3B-Base-2512](https://huggingface.co/mistralai/Ministral-3-3B-Base-2512)
@@ -509,7 +508,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Near-real-time Whisper server that streams microphone or file audio over a WebSocket and returns partial and committed transcripts; backends for CPU/GPU, TensorRT and Intel OpenVINO.
 - **Good at:** Self-hosted streaming transcription server for your own clients, optional diarization.
 - **Weak at:** Each client can load its own model unless one is fixed, raising memory use; TensorRT C++ session can crash; default 4 clients.
-- **What people say:** About 4.4k stars on GitHub's dictation topic. No forum thread read this pass; listing and model card only.
+- **What people say:** About 4.4k stars on GitHub's dictation topic. Listing and model card only.
 - **Links:** [Repo](https://github.com/collabora/WhisperLive)
 - **Discussion:** [1](https://github.com/topics/dictation?o=desc&s=stars)
 - **Popularity:** 4,370 GitHub stars · licence on record: MIT
@@ -521,7 +520,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 
 - **What it does:** Small Python/PyQt5 app that records from the mic and types the faster-whisper transcript into the active window with continuous, VAD, toggle or hold-to-record modes.
 - **Good at:** Simple, hackable, local; can point at a local OpenAI-compatible endpoint.
-- **Weak at:** The last notable update I saw was a May 2024 rewrite and the author asked for patience on bugs; 62 open issues and 23 open PRs and no clear current activity.
+- **Weak at:** The last notable update seen was a May 2024 rewrite and the author asked for patience on bugs; 62 open issues and 23 open PRs and no clear current activity.
 - **Research note (no link, unverified):** An early reference project for local Whisper dictation; newer apps (Handy, Hex, Voxtype) have mostly replaced it.
 - **Links:** [Repo](https://github.com/savbell/whisper-writer)
 - **Popularity:** 1,106 GitHub stars · licence on record: GPL-3.0

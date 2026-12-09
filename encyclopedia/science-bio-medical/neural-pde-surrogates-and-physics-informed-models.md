@@ -37,6 +37,7 @@ Few pretrained PDE surrogates under permissive licences that a non-specialist ca
 - **What it does:** Finite element, finite difference and spectral solvers that compute PDE solutions directly with known error control; they generate training data for neural surrogates and remain the reference.
 - **Good at:** Reliable, verifiable and often fast enough for single runs; no training data needed.
 - **Weak at:** Each new geometry or parameter needs a new solve, which is what surrogates try to avoid.
+- **Research note (no link, unverified):** neural-surrogate papers use classical solvers as ground truth.
 
 ### DeepXDE (PINNs and DeepONet)
 

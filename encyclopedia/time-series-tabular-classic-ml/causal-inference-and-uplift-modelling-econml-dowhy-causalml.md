@@ -134,6 +134,7 @@ No pretrained causal models; assumptions remain the real bottleneck. Hugging Fac
 - **What it does:** Causal discovery assuming non-Gaussian linear relationships (LiNGAM variants, including time-series and latent-confounder versions).
 - **Good at:** Identifies direction of cause when the noise is non-Gaussian; actively updated.
 - **Weak at:** Relies on assumptions that fail on many real tables.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cdt15/lingam) · [Home](https://pypi.org/project/lingam/)
 - **Popularity:** 514 GitHub stars · licence on record: MIT
 
@@ -168,6 +169,7 @@ No pretrained causal models; assumptions remain the real bottleneck. Hugging Fac
 - **What it does:** Bayesian-network based causal reasoning with the NOTEARS structure learner and what-if queries.
 - **Good at:** Readable Bayesian-network workflow with domain-expert edits.
 - **Weak at:** Archived on GitHub, so it receives no further changes.
+- **Research note (no link, unverified):** The repo is read-only now.
 - **Links:** [Repo](https://github.com/mckinsey/causalnex) · [Home](https://pypi.org/project/causalnex/)
 - **Popularity:** 2,492 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “CausalNex aims to become one of the leading libraries for causal reasoning and "what-if" analysis using Bayesian Networks.” [source](https://github.com/mckinsey/causalnex)
@@ -191,6 +193,7 @@ No pretrained causal models; assumptions remain the real bottleneck. Hugging Fac
 - **What it does:** Uplift models and uplift metrics in a scikit-learn style (class transformation, two-model approaches, Qini curves).
 - **Good at:** Small and simple for classic uplift approaches.
 - **Weak at:** Last release August 2022 and last push October 2023.
+- **Research note (no link, unverified):** CausalML is the more active option.
 - **Links:** [Repo](https://github.com/maks-sh/scikit-uplift) · [Home](https://pypi.org/project/scikit-uplift/)
 - **Popularity:** 821 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/maks-sh/scikit-uplift/issues/199)

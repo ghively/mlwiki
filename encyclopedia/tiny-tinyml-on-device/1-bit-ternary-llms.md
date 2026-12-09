@@ -111,7 +111,7 @@ No independent, widely accepted head-to-head of ternary models against good 2-4 
 - **What it does:** A low-bit quantisation method applied to small existing models, publishing 1.58, 1.88, 2.79 and 4-bit versions and GGUFs of Qwen3-0.6B, Qwen3-1.7B and MobileLLM-350M.
 - **Good at:** Mixed-precision ternary-class versions of tiny models you already know.
 - **Weak at:** Small adoption (a few thousand downloads); no external reviews.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/zhangsq-nju/Qwen3-0.6B-EdgeRazor-1.58bit)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 1 Hugging Face likes · 5,032 recent downloads · licence on record: apache-2.0
@@ -175,6 +175,7 @@ No independent, widely accepted head-to-head of ternary models against good 2-4 
 - **What it does:** A speech-recognition model quantised with BitNet I2_S, with a matching VibeASR.cpp engine for real-time multilingual CPU transcription.
 - **Good at:** CPU-only multilingual speech recognition.
 - **Weak at:** Brand new; not an LLM, listed here because it extends the 1-bit toolchain to speech.
+- **Research note (no link, unverified):** Heavily downloaded (about 100k) soon after release.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/VibeVoice-ASR-BitNet) · [Repo](https://github.com/microsoft/BitNet)
 - **Popularity:** 42,597 GitHub stars · 214 Hugging Face likes · 96,460 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “VibeVoice-ASR-BitNet is a compressed variant of VibeVoice-ASR optimized for real-time inference on edge CPUs — no GPU required.” [source](https://huggingface.co/microsoft/VibeVoice-ASR-BitNet)
@@ -186,7 +187,7 @@ No independent, widely accepted head-to-head of ternary models against good 2-4 
 - **What it does:** A Llama-3-8B fine-tuned to ternary weights with 100B tokens following Hugging Face's BitNet fine-tuning recipe; community GGUF and TQ1_0 versions exist.
 - **Good at:** An early demonstration that a pretrained Llama can be retrofitted to 1.58 bits.
 - **Weak at:** Noticeably weaker than the original; superseded by Bonsai and Falcon-E.
-- **Research note (no link, unverified):** Moderate interest (a couple hundred likes) as an experiment; no active thread read.
+- **Research note (no link, unverified):** Moderate interest (a couple hundred likes) as an experiment.
 - **Links:** [Hugging Face](https://huggingface.co/HF1BitLLM/Llama3-8B-1.58-100B-tokens)
 - **Family** (as declared on Hugging Face): quantized from [meta-llama/Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct)
 - **Popularity:** 236 Hugging Face likes · 656 recent downloads
@@ -211,7 +212,7 @@ No independent, widely accepted head-to-head of ternary models against good 2-4 
 - **What it does:** A research suite of ternary 'TriLM' models trained from scratch at six sizes, alongside FloatLM and quantised siblings, with llamafile and GGUF ports from Mozilla and the community.
 - **Good at:** Open ternary models down to 99M for studying scaling of ternary LMs.
 - **Weak at:** Research quality only; weak as assistants.
-- **Research note (no link, unverified):** Little active discussion; cited mostly in scaling-law papers.
+- **Research note (no link, unverified):** Cited mostly in scaling-law papers.
 - **Links:** [Hugging Face](https://huggingface.co/SpectraSuite/TriLM_99M_Unpacked)
 - **Popularity:** 2 Hugging Face likes · 767 recent downloads · licence on record: apache-2.0
 

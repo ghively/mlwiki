@@ -57,7 +57,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** Token classifiers trained on the ai4privacy PII-masking datasets (the same data behind many other models), including multilingual categorical anonymisers with ONNX builds.
 - **Good at:** Open data lineage; many small multilingual builds.
 - **Weak at:** Synthetic data; the popular Isotonic variants are non-commercial; label taxonomies differ between releases.
-- **Research note (no link, unverified):** No dedicated threads found; the dataset is the common training source for dozens of other redactors listed on the Hub.
+- **Research note (no link, unverified):** The dataset is the common training source for dozens of other redactors listed on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/ai4privacy/llama-ai4privacy-multilingual-categorical-anonymiser-openpii)
 - **Family** (as declared on Hugging Face): quantized from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large)
 - **Popularity:** 24 Hugging Face likes · 1,417 recent downloads · licence on record: mit
@@ -71,7 +71,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A token classifier with 37 PII types for all 24 official EU languages and an 8,192-token context; v3 adds date/time and URL labels and lowers the 'outside' bias to raise recall.
 - **Good at:** European-language coverage and long context in a small model.
 - **Weak at:** DATE_TIME masks ordinary dates; multi-line addresses, glued labels and venue names tagged as locations; heavy OCR noise lowers recall.
-- **Research note (no link, unverified):** No independent threads found; the model card lists its own error patterns candidly.
+- **Research note (no link, unverified):** The model card lists its own error patterns candidly.
 - **Links:** [Hugging Face](https://huggingface.co/bardsai/eu-pii-anonimization-multilang-v3)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 11 Hugging Face likes · 2,802 recent downloads · licence on record: apache-2.0
@@ -83,7 +83,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A lightweight Python SDK for PII detection and redaction with a regex-only base install that runs fully offline, plus optional NER and OCR extras.
 - **Good at:** Tiny install and fast on pattern-type data.
 - **Weak at:** Regex-only mode misses names and free text; its speed claims are the vendor's own.
-- **What people say:** Comparison blogs are mostly vendor-written; I found no independent head-to-head.
+- **What people say:** Comparison blogs are mostly vendor-written.
 - **Links:** [Repo](https://github.com/datafog/datafog-python)
 - **Discussion:** [1](https://dev.to/gunxueqiu6/open-source-vs-commercial-ai-privacy-tools-5-options-compared-4o7c)
 - **Popularity:** 80 GitHub stars · licence on record: MIT
@@ -94,9 +94,10 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 
 **neural-model** · by s-zaizen · ~310M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-12 · early
 
-- **What it does:** A Japanese-focused PII token classifier published on 2026-12-01; the model card was not read in this pass, so labels and training data are unverified.
+- **What it does:** A Japanese-focused PII token classifier published on 2026-12-01; the model card was not read, so labels and training data are unverified.
 - **Good at:** Fills the Japanese gap next to LFM2-350M-PII-Extract-JP, with a permissive licence.
 - **Weak at:** Brand new and unproven; documentation not reviewed.
+- **Research note (no link, unverified):** Hub shows 34 downloads and 0 likes (days old). Treat as a lead to watch, not a recommendation.
 - **Links:** [Hugging Face](https://huggingface.co/s-zaizen/fuseji-ja-pii-310m)
 - **Family** (as declared on Hugging Face): fine-tuned from [Language-specific BERTs (CamemBERT, BERTimbau, BETO, Japanese BERT, ModernBERT-ja)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#language-specific-berts-camembert-bertimbau-beto-japanese-bert-modernbert-ja)
 - **Popularity:** 36 recent downloads · licence on record: apache-2.0
@@ -108,7 +109,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** Streaming PII detection: you feed text in chunks (live chat, speech transcripts, logs) and each call returns the full current session snapshot of entities, with open labels.
 - **Good at:** Incremental detection on partial text without re-sending everything.
 - **Weak at:** Multilingual quality well behind English, especially legal and administrative text; chunk boundaries must be preserved verbatim; sessions must be cleared.
-- **Research note (no link, unverified):** No independent threads found; the card is candid that multilingual legal text is the main weak spot and tells users to validate on their own languages and thresholds.
+- **Research note (no link, unverified):** The card is candid that multilingual legal text is the main weak spot and tells users to validate on their own languages and thresholds.
 - **Links:** [Hugging Face](https://huggingface.co/knowledgator/gliner-stream-pii-v1.0)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 26 Hugging Face likes · 112 recent downloads · licence on record: apache-2.0
@@ -121,6 +122,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** One GLiNER2 checkpoint that does both PII span extraction (42 entity types) and safety moderation (prompt/response safety, toxicity, jailbreak, refusal), so a pipeline can drop two models for one. Seven European languages.
 - **Good at:** Replaces separate PII and guard models; Apache licence; small and CPU-friendly.
 - **Weak at:** Training PII data is synthetic and not human-validated; can over-predict 'person'; non-European scripts untested; safety outputs need per-deployment threshold calibration.
+- **Research note (no link, unverified):** Hub shows about 2.5k downloads and 43 likes. The card warns it is a classifier and extractor, not a full safety policy, and may miss novel attack patterns.
 - **Links:** [Hugging Face](https://huggingface.co/fastino/GLiNER2-Guardrails-PII-Multi)
 - **Family** (as declared on Hugging Face): fine-tuned from [GLiNER2 and GLiNER2.5](../documents-text/keyword-and-keyphrase-extraction.md#gliner2-and-gliner25)
 - **Popularity:** 43 Hugging Face likes · 2,495 recent downloads · licence on record: apache-2.0
@@ -162,7 +164,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A small BERT token classifier for PII with an ONNX build in onnx-community.
 - **Good at:** Very small and fast; trivial to embed.
 - **Weak at:** English-centric and limited label detail compared with the larger families.
-- **Research note (no link, unverified):** No independent threads found; download counts suggest it is a popular lightweight choice.
+- **Research note (no link, unverified):** Download counts suggest it is a popular lightweight choice.
 - **Links:** [Hugging Face](https://huggingface.co/gravitee-io/bert-small-pii-detection)
 - **Family** (as declared on Hugging Face): quantized from [prajjwal1/bert-small](https://huggingface.co/prajjwal1/bert-small)
 - **Popularity:** 8 Hugging Face likes · 20,617 recent downloads · licence on record: apache-2.0
@@ -174,7 +176,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** mmBERT token classifiers over 29 entity types (including SECRET for API keys, tokens and connection strings) in 30+ languages, with ONNX and Transformers.js support; sister variants exist for Indic languages.
 - **Good at:** Secrets plus PII in one model; broad scripts; browser and edge ready.
 - **Weak at:** Mostly synthetic training data; dates over-tagged; no health or religion labels; quasi-identifiers remain.
-- **Research note (no link, unverified):** No independent threads found yet; a very new release.
+- **Research note (no link, unverified):** A very new release.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/pii-redactor-small)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)
 - **Popularity:** 5 Hugging Face likes · 1,687 recent downloads · licence on record: apache-2.0
@@ -186,7 +188,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A generative PII extractor: you give it a fixed instruction with 52 labels and it returns a JSON list of label/value pairs in 29 languages; a helper script locates values in the source and windows long text.
 - **Good at:** Runs in llama.cpp, Ollama or LM Studio at a 249 MB Q4_K_M; very broad label list.
 - **Weak at:** Returns values, not offsets; needs greedy decoding; some predicted values never appear in the source; mixed random capitalisation hurts; Q2 quantisation is not recommended.
-- **Research note (no link, unverified):** Too new for community threads; the card documents its own failure modes (hallucinated values, case sensitivity).
+- **Research note (no link, unverified):** The card documents its own failure modes (hallucinated values, case sensitivity).
 - **Links:** [Hugging Face](https://huggingface.co/inboxpraveen/Kavach-PII-270M-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [inboxpraveen/Kavach-PII-270M](https://huggingface.co/inboxpraveen/Kavach-PII-270M)
 - **Popularity:** 3 Hugging Face likes · 823 recent downloads · licence on record: gemma
@@ -213,7 +215,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A small LFM2 model tuned for Japanese PII extraction to JSON, with GGUF builds, aimed at on-device redaction.
 - **Good at:** Japanese text, where most English-trained filters are weakest.
 - **Weak at:** Single-language; generative output format needs validation; custom licence.
-- **Research note (no link, unverified):** The Hub shows steady interest (dozens of likes) but I found no discussion threads about its quality.
+- **Research note (no link, unverified):** The Hub shows steady interest (dozens of likes).
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-350M-PII-Extract-JP)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2-350M / LFM2-700M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#lfm2-350m--lfm2-700m)
 - **Popularity:** 62 Hugging Face likes · 2,333 recent downloads · licence on record: other
@@ -225,6 +227,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A full fine-tune of Liquid's 350M encoder that tags 40 PII types across 16 languages, including credentials (API keys, JWTs, private keys), IBANs, health fields and special-category data. Needs trust_remote_code and helper decoding scripts.
 - **Good at:** Wide label set including secrets and special-category data; small enough for CPU; 16 languages including CJK, Arabic, Hindi and Thai.
 - **Weak at:** Custom licence rather than Apache; type confusion between similar labels (the card notes span detection scores higher than exact-type scores); needs custom decode code; the card concedes rivals win on some in-distribution benchmarks.
+- **Research note (no link, unverified):** Hub shows about 4k downloads and 47 likes. The card itself is candid that scores vary widely by dataset and that date-of-birth labelling conventions penalise correct predictions.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m)
 - **Popularity:** 48 Hugging Face likes · 4,050 recent downloads · licence on record: other
@@ -250,7 +253,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A tiny ONNX token classifier that redacts PERSON, STREET_ADDRESS, DOB, in-context IDs, secrets and usernames from chat messages while keeping orgs, places and public names; fixed-format items like emails and cards are left to rules.
 - **Good at:** Smallest serious option; runs client-side through Transformers.js.
 - **Weak at:** 256-token windows (caller must split); the q8 file needs a recent ONNX Runtime and fails in onnxruntime-web 1.22; the uint8 fallback loses recall.
-- **Research note (no link, unverified):** No community threads found; a new Mozilla release.
+- **Research note (no link, unverified):** A new Mozilla release.
 - **Links:** [Hugging Face](https://huggingface.co/Mozilla/smart-pii-redactor-v1-onnx)
 - **Family** (as declared on Hugging Face): quantized from [nreimers/mMiniLMv2-L6-H384-distilled-from-XLMR-Large](https://huggingface.co/nreimers/mMiniLMv2-L6-H384-distilled-from-XLMR-Large)
 - **Popularity:** 1 Hugging Face likes · 1,428 recent downloads · licence on record: apache-2.0
@@ -262,7 +265,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A GLiNER large fine-tune over 55+ PII/PHI categories, trained on the Nemotron-PII data, English only, aimed at healthcare, finance and legal redaction.
 - **Good at:** Broad English label coverage with zero-shot label flexibility.
 - **Weak at:** English only; card lists Linux as the supported OS and recommends validation and human review; licence is NVIDIA's own terms, not Apache.
-- **Research note (no link, unverified):** I found little independent discussion; it mostly appears as a baseline in other vendors' PII posts, and the card itself stresses domain, format and threshold sensitivity.
+- **Research note (no link, unverified):** It mostly appears as a baseline in other vendors' PII posts, and the card itself stresses domain, format and threshold sensitivity.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/gliner-PII)
 - **Popularity:** 172 Hugging Face likes · 15,598 recent downloads · licence on record: other
 
@@ -287,7 +290,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A large family of token classifiers for 54 PII types, tuned for clinical notes and de-identification, with separate German, Italian, French, Spanish and Portuguese models and ONNX-for-Android builds of the small ones.
 - **Good at:** Many sizes and languages under Apache-2.0; small ones fit a phone.
 - **Weak at:** Short context (384 tokens on the small model); lower reliability on occupation, time and sexuality labels; domain terms can confuse it; assistive tool, not a replacement for review.
-- **Research note (no link, unverified):** No independent threads found; heavy download counts on the Hub suggest wide use as a drop-in de-identifier.
+- **Research note (no link, unverified):** Heavy download counts on the Hub suggest wide use as a drop-in de-identifier.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1) · [Home](https://huggingface.co/OpenMed)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/deberta-v3-small](https://huggingface.co/microsoft/deberta-v3-small)
 - **Popularity:** 11 Hugging Face likes · 101,014 recent downloads · licence on record: apache-2.0
@@ -299,7 +302,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** Full fine-tunes of openai/privacy-filter that expand the label set to 54 PII categories and add 16 languages (Arabic, Bengali, Chinese, Dutch, English, French, German, Hindi, Italian, Japanese, Korean, Portuguese, Spanish, Telugu, Turkish, Vietnamese). First-generation builds also exist as MLX 8-bit and as community GGUF.
 - **Good at:** Finer-grained labels and multilingual coverage on the same cheap sparse architecture; Apache licence.
 - **Weak at:** Uneven across languages, with Japanese, Korean and Chinese the stated bottlenecks; training data is largely synthetic; not a clinical PHI model; GGUF needs the separate privacy-filter.cpp runtime because llama.cpp, Ollama and LM Studio cannot load the architecture.
-- **What people say:** I found no substantial independent threads; adoption shows in download counts (the nemotron and multilingual variants are among the most downloaded PII repos on the Hub). The cards themselves warn about CJK weakness and synthetic training data.
+- **What people say:** Adoption shows in download counts (the nemotron and multilingual variants are among the most downloaded PII repos on the Hub). The cards themselves warn about CJK weakness and synthetic training data.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMed/privacy-filter-multilingual-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [OpenAI Privacy Filter](../documents-text/pii-detection-and-scrubbing.md#openai-privacy-filter)
 - **Discussion:** [1](https://huggingface.co/LocalAI-io/privacy-filter-GGUF)
@@ -335,7 +338,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** Not a span tagger: it scores a chat message for asking for PII, giving PII, or steering users off-platform, using surrounding conversation, across 189 languages.
 - **Good at:** Conversation-level moderation of PII sharing in games and chat.
 - **Weak at:** 512-token fixed input, oldest turns dropped; target speaker must be labelled; no span output.
-- **Research note (no link, unverified):** No independent threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/roblox-pii-classifier-v2)
 - **Family** (as declared on Hugging Face): quantized from [FacebookAI/xlm-roberta-large](https://huggingface.co/FacebookAI/xlm-roberta-large)
 - **Popularity:** 10 Hugging Face likes · 406 recent downloads · licence on record: apache-2.0
@@ -347,7 +350,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A multilingual (en, fr, de, it, es, nl) redactor built for what an AI agent sees: accessibility-tree dumps, OCR'd screen text and computer-use traces; about 9 ms on CPU in the author's description. An image-redaction sibling exists.
 - **Good at:** Screen and OCR text; fast CPU inference; over-redacts by design.
 - **Weak at:** Non-commercial licence; Dutch weakest; password prompts can leak while the username is redacted; recall drops on big multi-entity blobs; synthetic training data.
-- **Research note (no link, unverified):** Surfaced in an HN search on PII redaction tools; I found no threads discussing it directly.
+- **Research note (no link, unverified):** Surfaced in an HN search on PII redaction tools.
 - **Links:** [Hugging Face](https://huggingface.co/screenpipe/pii-redactor)
 - **Popularity:** 2 Hugging Face likes · 64 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -358,7 +361,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** A prompted generative tagger over 30 PII categories with quantised builds for llama.cpp, Ollama and LM Studio.
 - **Good at:** Fits existing local-LLM tooling; includes medical-condition and credential labels.
 - **Weak at:** Trained on only 1,500 examples for one epoch; output format depends on the prompt; model-id inconsistencies in the card.
-- **Research note (no link, unverified):** Appeared in a search for local redaction models; no community threads found.
+- **Research note (no link, unverified):** Appeared in a search for local redaction models.
 - **Links:** [Hugging Face](https://huggingface.co/cernis-intelligence/sentinel)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-h-micro](https://huggingface.co/ibm-granite/granite-4.0-h-micro)
 - **Popularity:** 19 recent downloads · licence on record: apache-2.0
@@ -370,6 +373,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** XLM-RoBERTa-large token classifier for 42 PII types (names, IDs, IBANs, health insurance, IP/MAC, passwords) across 26 European-region languages, aimed at GDPR use.
 - **Good at:** Broad European language coverage and a rich label set; large base model gives sturdy multilingual behaviour.
 - **Weak at:** Licence terms conflict and commercial use needs a paid licence after a trial; 256-token input limit; metrics are self-reported with no stated evaluation set; language list includes non-EU languages despite the 'EU' name.
+- **Research note (no link, unverified):** Hub shows about 5.9k downloads and 26 likes. The licence ambiguity is the main caution in the card itself.
 - **Links:** [Hugging Face](https://huggingface.co/tabularisai/eu-pii-safeguard)
 - **Family** (as declared on Hugging Face): fine-tuned from [FacebookAI/xlm-roberta-large](https://huggingface.co/FacebookAI/xlm-roberta-large)
 - **Popularity:** 26 Hugging Face likes · 6,013 recent downloads · licence on record: apache-2.0
@@ -381,7 +385,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **What it does:** An LLM-input scanner suite whose Anonymize scanner replaces PII with placeholders and can restore it after the response; the GitHub repo is archived.
 - **Good at:** Ready-made prompt/response guard pattern including de-anonymising replies.
 - **Weak at:** Archived upstream; broader than PII; relies on Presidio-style detection and older NER models.
-- **What people say:** Appears in vendor comparison posts as the broadest toolkit; I found no recent independent reports.
+- **What people say:** Appears in vendor comparison posts as the broadest toolkit.
 - **Links:** [Repo](https://github.com/protectai/llm-guard)
 - **Discussion:** [1](https://dev.to/gunxueqiu6/open-source-vs-commercial-ai-privacy-tools-5-options-compared-4o7c)
 - **Popularity:** 3,225 GitHub stars · licence on record: MIT

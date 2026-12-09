@@ -38,7 +38,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 - **What it does:** Anything-to-audio multimodal diffusion transformer taking text, video or audio; the Turbo student needs only 4 sampling steps and no classifier-free guidance.
 - **Good at:** One model for text-to-audio, text-to-music and video-to-audio.
 - **Weak at:** Large; non-commercial.
-- **Research note (no link, unverified):** 138 likes on the base model; no forum threads read.
+- **Research note (no link, unverified):** 138 likes on the base model.
 - **Links:** [Hugging Face](https://huggingface.co/HKUSTAudio/AudioX-Turbo) · [Paper](https://arxiv.org/abs/2606.12555)
 - **Popularity:** 38 Hugging Face likes · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “AudioX-Turbo is a unified and efficient framework for anything-to-audio generation that integrates varied multimodal conditions (i.e., text, video, and audio signals).” [source](https://huggingface.co/HKUSTAudio/AudioX-Turbo)
@@ -50,7 +50,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 - **What it does:** Unified controllable V2A model that accepts text, a reference audio clip and video, and handles conflicts between those signals; accepted at ACM MM 2026.
 - **Good at:** Reference-audio control for matching a specific sound; audio.cpp port with F32/Q8.
 - **Weak at:** Non-commercial; large checkpoint.
-- **Research note (no link, unverified):** Only about 200 downloads; no threads found.
+- **Research note (no link, unverified):** Only about 200 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/YJX-Xiaomi/ControlFoley) · [Paper](https://arxiv.org/abs/2604.15086) · [Home](https://yjx-research.github.io/ControlFoley_web_page/)
 - **Popularity:** 20 Hugging Face likes · 209 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ControlFoley is a unified and controllable multimodal video-to-audio (V2A) generation framework that enables precise control over generated audio using video, text, and reference audio.” “Combines CLIP and CAV-MAE-ST representations to capture both vision-language and audio-visual correlations, improving robustness under modality conflict.” “Extracts global timbre representations while suppressing temporal cues, enabling precise acoustic style control without affecting synchronization.” [source](https://huggingface.co/YJX-Xiaomi/ControlFoley)
@@ -62,7 +62,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 - **What it does:** Video-to-soundtrack: jointly generates synchronised speech, sound effects and music from video and optional text.
 - **Good at:** Covers speech and music as well as effects.
 - **Weak at:** Borderline for 16 GB (the umT5-XXL text encoder alone is about 11 GB in bf16, so it needs offload); brand new.
-- **Research note (no link, unverified):** About 40 downloads; too new for community feedback.
+- **Research note (no link, unverified):** About 40 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/CocoBro/Foley-Omni) · [Repo](https://github.com/NJU-Speech/Foley-Omni) · [Paper](https://arxiv.org/abs/2606.03672)
 - **Popularity:** 29 GitHub stars · 3 Hugging Face likes · 41 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “The release focuses on Video-to-Soundtrack (V2ST) generation, where the model jointly generates synchronized speech, sound effects, and music from a video and optional text prompt.” [source](https://huggingface.co/CocoBro/Foley-Omni)
@@ -88,6 +88,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 - **What it does:** Text-video-to-audio foley; MLX 8-bit port exists.
 - **Good at:** Synced sound effects for video.
 - **Weak at:** Heavy encoders; footprint estimated.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanVideo-Foley)
 - **Popularity:** 182 Hugging Face likes · 1,342 recent downloads · licence on record: other
 
@@ -111,7 +112,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 - **What it does:** Successor to ThinkSound that splits reasoning into semantic, temporal, aesthetic and spatial chains-of-thought and trains each with reinforcement-learning rewards.
 - **Good at:** MIT licence; smaller checkpoint than ThinkSound; RL-tuned for several quality aspects.
 - **Weak at:** Research code lives on a ThinkSound branch with a conda build script.
-- **Research note (no link, unverified):** 84 likes on the repo; no forum threads found yet.
+- **Research note (no link, unverified):** 84 likes on the repo.
 - **Links:** [Hugging Face](https://huggingface.co/FunAudioLLM/PrismAudio) · [Repo](https://github.com/FunAudioLLM/ThinkSound)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/t5gemma-l-l-ul2-it](https://huggingface.co/google/t5gemma-l-l-ul2-it)
 - **Popularity:** 1,386 GitHub stars · 84 Hugging Face likes · licence on record: mit
@@ -137,7 +138,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 - **What it does:** Video-to-audio variants of Sony's sound-effects model: a 50-step base and a 4-step distilled version for 8-second clips with optional text prompts.
 - **Good at:** Small footprint; distilled version is very quick.
 - **Weak at:** Non-commercial weights; 8-second clips.
-- **Research note (no link, unverified):** Released with ComfyUI support; no forum reviews found.
+- **Research note (no link, unverified):** Released with ComfyUI support.
 - **Links:** [Hugging Face](https://huggingface.co/drbaph/Woosh) · [Repo](https://github.com/SonyResearch/Woosh) · [Paper](https://arxiv.org/abs/2604.01929)
 - **Popularity:** 422 GitHub stars · 40 Hugging Face likes · licence on record: cc-by-nc-4.0
 

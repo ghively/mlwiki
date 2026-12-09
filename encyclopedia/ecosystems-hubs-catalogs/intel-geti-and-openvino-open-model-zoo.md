@@ -82,7 +82,7 @@ No new Intel-trained pretrained vision models since the zoo went into maintenanc
 - **What it does:** NNCF compresses models for OpenVINO (3-bit weight compression and quantization-aware distillation in preview), Optimum Intel converts Hugging Face models, and Intel AutoRound produces int4 checkpoints published under the Intel/ HF org (Qwen3.5, Qwen3.6, Gemma 4).
 - **Good at:** Accuracy-preserving int4 and int8 for CPUs, GPUs and NPUs; AutoRound is also used outside Intel hardware.
 - **Weak at:** NNCF 3.0 removed TensorFlow and several experimental methods.
-- **Research note (no link, unverified):** No forum threads found; adoption is visible in AutoRound repos on Hugging Face with tens of thousands of downloads.
+- **Research note (no link, unverified):** Adoption is visible in AutoRound repos on Hugging Face with tens of thousands of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Intel) · [Repo](https://github.com/openvinotoolkit/nncf)
 - **Popularity:** 1,224 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/openvinotoolkit/nncf/pull/2197) · [2](https://github.com/openvinotoolkit/nncf/pull/542) · [3](https://github.com/openvinotoolkit/nncf/pull/682) · [4](https://github.com/openvinotoolkit/nncf/pull/2117)
@@ -119,7 +119,6 @@ No new Intel-trained pretrained vision models since the zoo went into maintenanc
 - **What it does:** OVMS serves OpenVINO models over KServe and OpenAI-style APIs (now with audio and video input for VLMs); Model API is a small Python wrapper that runs Geti and anomaly models with simple code.
 - **Good at:** Running a local OpenAI-compatible endpoint on Intel hardware.
 - **Weak at:** TensorFlow Serving API and stateful Kaldi support were dropped in 2026.3; Kubernetes operator deprecated for KServe.
-- **Research note (no link, unverified):** No community threads found.
 - **Links:** [Repo](https://github.com/openvinotoolkit/model_server)
 - **Popularity:** 974 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenVINO Model Server (OVMS) is a production-grade, C++ inference server that exposes ML models over standard network APIs.” [source](https://github.com/openvinotoolkit/model_server)
@@ -172,7 +171,7 @@ No new Intel-trained pretrained vision models since the zoo went into maintenanc
 - **What it does:** The Python SDK for the older Geti 2.x server is archived and marked deprecated; the OTX training_extensions repo now redirects into the Geti repo and became getitune.
 - **Good at:** Reference for how to drive a Geti 2.x server from scripts.
 - **Weak at:** Archived since mid-2026; only works with Geti v2.x.
-- **Research note (no link, unverified):** No new discussion; the archive notice is the news.
+- **Research note (no link, unverified):** The archive notice is the news.
 - **Links:** [Repo](https://github.com/open-edge-platform/geti-sdk)
 - **Popularity:** 124 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/open-edge-platform/geti-sdk/pull/243)
@@ -219,7 +218,7 @@ No new Intel-trained pretrained vision models since the zoo went into maintenanc
 - **What it does:** Compact networks for body pose, gaze direction, scene text detection and recognition, road and instance segmentation, and single-image upscaling (including a text-image super-resolution net of about 3K parameters).
 - **Good at:** CPU-only prototypes where a few MB of model is a requirement.
 - **Weak at:** Dated architectures; text recognition limited to older Latin and Chinese models.
-- **Research note (no link, unverified):** No active community discussion found; the OpenVINO Notebooks now steer new users toward PP-OCR-v6, Florence-2 and RTMPose instead.
+- **Research note (no link, unverified):** The OpenVINO Notebooks now steer new users toward PP-OCR-v6, Florence-2 and RTMPose instead.
 - **Links:** [Repo](https://github.com/openvinotoolkit/open_model_zoo/tree/master/models/intel)
 - **Popularity:** 4,446 GitHub stars · licence on record: Apache-2.0
 

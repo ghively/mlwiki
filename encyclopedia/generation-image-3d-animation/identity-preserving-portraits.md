@@ -59,7 +59,6 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 - **What it does:** Adds facial parsing and ID embeddings for fine-grained identity-preserving portrait generation, customization in seconds with no LoRA training, accepted to TPAMI in Dec 2025.
 - **Good at:** MIT-licensed option; supports gender, age changes and identity mixing; LoRA compatible.
 - **Weak at:** Licence labels conflict; extended SDXL model and data were still to-do.
-- **Research note (no link, unverified):** No community reports read.
 - **Links:** [Hugging Face](https://huggingface.co/JackAILab/ConsistentID) · [Repo](https://github.com/JackAILab/ConsistentID)
 - **Popularity:** 1,027 GitHub stars · 9 Hugging Face likes · 527 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://github.com/JackAILab/ConsistentID/issues/41) · [2](https://github.com/JackAILab/ConsistentID/issues/11) · [3](https://github.com/JackAILab/ConsistentID/issues/24)
@@ -124,7 +123,7 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 
 - **What it does:** The traditional route to identity: fine-tune a LoRA on 10-30 photos of a person for SDXL, FLUX or Z-Image, then prompt normally.
 - **Good at:** Highest likeness and works with any base model; no face-embedding licence problem.
-- **Weak at:** Needs a minute-to-hours training run and a photo set per person; VRAM depends on base model (my estimate for 12 GB with quantization).
+- **Weak at:** Needs a minute-to-hours training run and a photo set per person; VRAM depends on base model (an estimate for 12 GB with quantization).
 - **Research note (no link, unverified):** The tools are all actively updated in Nov-Dec 2026 and ai-toolkit alone has over 12,000 stars.
 - **Links:** [Repo](https://github.com/ostris/ai-toolkit)
 - **Popularity:** 12,762 GitHub stars · licence on record: MIT

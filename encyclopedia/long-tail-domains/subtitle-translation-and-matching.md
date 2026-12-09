@@ -63,6 +63,7 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** Token-efficient SRT translator that batches cues for any OpenAI-compatible chat endpoint, including llama.cpp or Ollama servers.
 - **Good at:** Careful token use and context batching
 - **Weak at:** Name implies OpenAI but it works with local servers too; no built-in model
+- **Research note (no link, unverified):** About 390 stars.
 - **Links:** [Repo](https://github.com/Cerlancism/chatgpt-subtitle-translator)
 - **Popularity:** 391 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Cerlancism/chatgpt-subtitle-translator/issues/16) · [2](https://github.com/Cerlancism/chatgpt-subtitle-translator/issues/15) · [3](https://github.com/Cerlancism/chatgpt-subtitle-translator/issues/21)
@@ -100,6 +101,7 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.
 - **Good at:** Long context, multilingual text, image input, strong instruction following.
 - **Weak at:** Needs 20+ GB with context; slower than MoE options.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
@@ -124,7 +126,7 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** Larger Hy-MT3 translation model with the same 102-language coverage; a 30B-A3B member also exists but is too large for 16 GB.
 - **Good at:** Higher translation quality than the 1.8B for subtitle batches
 - **Weak at:** Needs a 8 GB class GPU or patient CPU run
-- **Research note (no link, unverified):** Over 69,000 downloads in its first weeks; no deep practitioner threads read.
+- **Research note (no link, unverified):** Over 69,000 downloads in its first weeks.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hy-MT3-7B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Hy-MT3 7B](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#hy-mt3-7b)
 - **Popularity:** 45 Hugging Face likes · 81,603 recent downloads · licence on record: apache-2.0
@@ -173,7 +175,7 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** Offline subtitle translator with a web UI and CLI that runs 2026 local LLMs through Ollama.
 - **Good at:** Fully local with several model families
 - **Weak at:** Very small project
-- **Research note (no link, unverified):** Six stars; no discussion found.
+- **Research note (no link, unverified):** Six stars.
 - **Links:** [Repo](https://github.com/Jkaotlic/ollama-subtitle-translator)
 - **Popularity:** 6 GitHub stars · licence on record: MIT
 
@@ -245,6 +247,7 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** Translation-tuned Gemma model covering many languages; 16.5 GB Q4_K_M file.
 - **Good at:** Sentence-level translation across many language pairs, keeping line structure.
 - **Weak at:** Needs context for dialogue tone; larger than the 4B/12B siblings.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bullerwins/translategemma-27b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [TranslateGemma 27B-it (Q4_K_M / Q5_K_M)](../documents-text/machine-translation.md#translategemma-27b-it-q4_k_m--q5_k_m)
 - **Popularity:** 9 Hugging Face likes · 26,271 recent downloads · licence on record: gemma
@@ -280,6 +283,7 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** General multilingual instruction model, often used for translation prompts.
 - **Good at:** Multilingual rewriting and translation.
 - **Weak at:** Not translation-specific; superseded by Gemma 4.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-3-27b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B-it QAT (Q4_0)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-3-27b-it-qat-q4_0)
 - **Popularity:** 212 Hugging Face likes · 68,619 recent downloads · licence on record: gemma
@@ -313,4 +317,4 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - huggingface.co/tencent and google translation models
 - github.com/lingarr-translate/lingarr
 - github.com/morpheus65535/bazarr
-- r/selfhosted and r/DataHoarder (not searched this run)
+- r/selfhosted and r/DataHoarder (not searched)

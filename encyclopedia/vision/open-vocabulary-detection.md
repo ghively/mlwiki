@@ -141,7 +141,7 @@ No permissively licensed real-time open-vocabulary detector at nano size with ca
 - **What it does:** A 51M model that returns boxes, attributes and masks for described objects on phones and wearables.
 - **Good at:** Absolute size.
 - **Weak at:** New and untested independently.
-- **Research note (no link, unverified):** No independent reports yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Cactus-Compute/mirage) · [Home](https://cactuscompute.com/blog/mirage)
 - **Popularity:** 372 Hugging Face likes · 104,708 recent downloads · licence on record: apache-2.0
 
@@ -152,6 +152,7 @@ No permissively licensed real-time open-vocabulary detector at nano size with ca
 - **What it does:** Fully open reproduction and extension of Grounding DINO with open training data and transformers weights.
 - **Good at:** Open training recipe and checkpoints at several sizes.
 - **Weak at:** Smaller community than the original.
+- **Research note (no link, unverified):** Large has about 57K monthly downloads.
 - **Links:** [Hugging Face](https://huggingface.co/openmmlab-community/mm_grounding_dino_large_all) · [Repo](https://github.com/open-mmlab/mmdetection)
 - **Popularity:** 33,062 GitHub stars · 22 Hugging Face likes · 54,000 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “You can use the raw model for zero-shot object detection.” [source](https://huggingface.co/openmmlab-community/mm_grounding_dino_large_all)
@@ -292,7 +293,7 @@ No permissively licensed real-time open-vocabulary detector at nano size with ca
 - **What it does:** Early grounded multimodal model that returns captions with bounding boxes tied to phrases.
 - **Good at:** Phrase grounding in a single small model.
 - **Weak at:** Surpassed by Florence-2, Qwen3-VL and Moondream.
-- **Research note (no link, unverified):** About 4.7M Hub downloads; kept in tutorials. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 4.7M Hub downloads; kept in tutorials.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/kosmos-2-patch14-224)
 - **Popularity:** 183 Hugging Face likes · 7,863 recent downloads · licence on record: mit
 

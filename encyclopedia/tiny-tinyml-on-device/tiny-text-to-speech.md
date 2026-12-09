@@ -61,6 +61,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** Open zero-shot voice cloning TTS with multilingual support across 23 languages and an MLX 4-bit Turbo variant.
 - **Good at:** Cloning quality and MIT licence.
 - **Weak at:** Heavier than the tiny group; slow on CPU.
+- **Research note (no link, unverified):** Over 3M downloads; many fine-tunes (e.g. Farsi).
 - **Links:** [Hugging Face](https://huggingface.co/ResembleAI/chatterbox)
 - **Popularity:** 1,935 Hugging Face likes · 3,217,004 recent downloads · licence on record: mit
 
@@ -183,6 +184,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** Turns text into speech in 11 Indian languages plus English, with two voices (male Satvik and female Charvi), outputting 24 kHz mono audio. Runs fully on device.
 - **Good at:** Very small size, works on phones, laptops, small boards and in a web browser, covers many Indian languages in one model, free for commercial use.
 - **Weak at:** Flatter intonation and emotion than natural speech, some rare names and loanwords mispronounced, numbers and dates only as well as its text normaliser handles them, no published evaluation yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Oomni/mithi-tiny)
 - **Popularity:** 11 Hugging Face likes · 194 recent downloads · licence on record: apache-2.0
 
@@ -193,7 +195,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** TTS in the Moonshine voice toolkit covering 16 languages, plus a neural diphone voice of about 1.8 MiB flash and 340 KiB SRAM that runs on a Raspberry Pi RP2350 microcontroller.
 - **Good at:** The smallest neural-flavoured TTS with an MIT licence, on the same runtime as the recogniser.
 - **Weak at:** Diphone voice is intelligible rather than natural; a recent bug report says TTS.say() does not work.
-- **What people say:** Tracker shows a TTS.say() bug report next to the STT issues; no field reports on the MCU voice.
+- **What people say:** Tracker shows a TTS.say() bug report next to the STT issues.
 - **Links:** [Hugging Face](https://huggingface.co/moonshine-ai/moonshine-voice-assets) · [Repo](https://github.com/moonshine-ai/moonshine)
 - **Discussion:** [1](https://github.com/moonshine-ai/moonshine/issues)
 - **Popularity:** 11,660 GitHub stars · 2 Hugging Face likes · licence on record: other
@@ -218,6 +220,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** The open mini version of Fish Audio's expressive multilingual TTS with emotion tags and cloning.
 - **Good at:** Expressive, multilingual, with strong Chinese and English.
 - **Weak at:** Non-commercial share-alike licence; the larger S1 is not open.
+- **Research note (no link, unverified):** About 830 likes.
 - **Links:** [Hugging Face](https://huggingface.co/fishaudio/openaudio-s1-mini)
 - **Popularity:** 833 Hugging Face likes · 2,371 recent downloads · licence on record: cc-by-nc-sa-4.0
 
@@ -241,7 +244,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** Streaming flow-matching TTS built on Pocket TTS and the Mimi codec, shipped as 64-75 MB 8-bit GGUF files with runtimes for Python, browser and a standalone binary.
 - **Good at:** Smallest streaming codec-based TTS with a browser runtime; English model is permissively licensed.
 - **Weak at:** The better-covered 40M models are non-commercial; very new.
-- **Research note (no link, unverified):** Hub downloads for the English 31M card are already in the hundreds of thousands, but no practitioner thread was read.
+- **Research note (no link, unverified):** Hub downloads for the English 31M card are already in the hundreds of thousands.
 - **Links:** [Hugging Face](https://huggingface.co/gradium/phonon-31m-en) · [Repo](https://github.com/gradium-ai/xn-ptts)
 - **Popularity:** 557 GitHub stars · 190 Hugging Face likes · 406,825 recent downloads · licence on record: apache-2.0
 
@@ -290,6 +293,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** A pruned and re-trained OmniVoice derivative (28 layers cut to 24) for zero-shot voice cloning in seven languages, with int8/int4 weights and ExecuTorch programs for Apple GPUs, Android Vulkan and Qualcomm NPUs.
 - **Good at:** A phone-targeted cloning model with ready on-device export paths.
 - **Weak at:** Non-commercial licence; masked-diffusion decoding is heavier than the tiny models.
+- **Research note (no link, unverified):** Brand new; the card is vendor-written.
 - **Links:** [Hugging Face](https://huggingface.co/software-mansion/Reverb-TTS) · [Repo](https://github.com/software-mansion-labs/Reverb-TTS)
 - **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice)
 - **Popularity:** 112 GitHub stars · 130 Hugging Face likes · 14,547 recent downloads · licence on record: cc-by-nc-4.0
@@ -314,6 +318,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** An 80M-parameter English TTS aimed at very fast generation on consumer GPUs and CPUs.
 - **Good at:** Small and permissively licensed, with high speed claims from the author.
 - **Weak at:** English only; very small community; speed claims are the author's own.
+- **Research note (no link, unverified):** Over 300 likes but only a few hundred downloads when read.
 - **Links:** [Hugging Face](https://huggingface.co/ekwek/Soprano-80M)
 - **Popularity:** 302 Hugging Face likes · 144 recent downloads · licence on record: apache-2.0
 
@@ -337,6 +342,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** A Persian (Farsi) plus English code-switching TTS built on the tiny-voca architecture with three voices and a 34 MB ONNX; an Android offline TalkBack app uses it.
 - **Good at:** One of the few offline Persian voices that runs on a phone CPU.
 - **Weak at:** Small voice set; Persian phoneme frontend is a separate model.
+- **Research note (no link, unverified):** Shipped alongside an Android screen-reader app.
 - **Links:** [Hugging Face](https://huggingface.co/mehdi-hf/tiny-ava) · [Repo](https://github.com/mallahyari/tiny-ava)
 - **Popularity:** 183 GitHub stars · 33 Hugging Face likes · 699 recent downloads · licence on record: cc-by-4.0
 
@@ -359,6 +365,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** Text-to-speech for Modern Standard Arabic with English words mixed in, with two synthetic voices (male and female). Runs from PyTorch or as an ONNX graph with Python text front end.
 - **Good at:** Reading Arabic sentences with embedded English terms such as tech and work words, with the Arabic article attached to English words; small enough for CPU use.
 - **Weak at:** English is spoken with an Arabic accent; long all-English sentences are outside training; pauses run longer than in the recordings; the front end depends on a diacritizer that sometimes picks the wrong vowelling.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
 
 ### VelvetVoice
@@ -368,6 +375,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** Lightweight text-to-speech built on a one-step flow-matching architecture. Supports voice cloning, preset voices, text-prompted voices (emotion, pitch, timbre, speed), streaming, and neural text normalization that turns symbols and formatting into natural speech.
 - **Good at:** Very fast generation on both GPU and CPU, low memory use, voice cloning, and handling of messy text through built-in normalization.
 - **Weak at:** The card gives no detailed quality or language coverage beyond English, and no formal limitations are listed.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/YatharthS/VelvetVoice)
 - **Popularity:** 15 Hugging Face likes · 584 recent downloads · licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “VelvetVoice is a lightweight, high-speed Text-to-Speech model built on a 1-step flow-matching architecture.” [source](https://huggingface.co/YatharthS/VelvetVoice)
@@ -379,6 +387,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** A streaming TTS from Microsoft built for long-form speech with low first-audio latency.
 - **Good at:** Permissive MIT licence; real-time streaming from a roughly 0.5B model.
 - **Weak at:** English-leaning; fixed preset voices rather than cloning in the public release.
+- **Research note (no link, unverified):** About 81k downloads and 1,300 likes.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B)
 - **Popularity:** 1,318 Hugging Face likes · 81,923 recent downloads · licence on record: mit
@@ -417,6 +426,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** A small language-model TTS that writes audio tokens and runs under llama.cpp, with voice cloning.
 - **Good at:** Runs through llama.cpp GGUF on CPU.
 - **Weak at:** Share-alike licence; quality below Kokoro-class models; little activity.
+- **Research note (no link, unverified):** Very few downloads (about 1k).
 - **Links:** [Hugging Face](https://huggingface.co/OuteAI/OuteTTS-0.3-500M)
 - **Popularity:** 36 Hugging Face likes · 1,157 recent downloads · licence on record: cc-by-sa-4.0
 

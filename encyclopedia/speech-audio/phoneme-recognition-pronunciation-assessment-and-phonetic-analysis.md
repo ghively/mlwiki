@@ -40,6 +40,7 @@ No small, polished open model that scores learner pronunciation per phone out of
 - **What it does:** Whisper variant that transcribes verbatim (um, uh, repetitions) with tight word-level timestamps; v1 is superseded by CrisperWhisper 2.0, which the card says is more accurate and faster.
 - **Good at:** Keeps fillers and disfluencies that normal Whisper drops, making it useful for clinical and speech-research transcripts.
 - **Weak at:** Non-commercial or custom licence; 1.5B parameters; verbatim output is noisier for plain captions.
+- **Research note (no link, unverified):** v1 has about 430k downloads and 2.0 about 27k.
 - **Links:** [Hugging Face](https://huggingface.co/nyralabs/CrisperWhisper2.0_large)
 - **Popularity:** 134 Hugging Face likes · 27,261 recent downloads · licence on record: other
 
@@ -79,6 +80,7 @@ No small, polished open model that scores learner pronunciation per phone out of
 - **What it does:** Articulatory feature vectors for IPA segments and feature-weighted edit distance, used to compare phones and score pronunciation differences.
 - **Good at:** Gives a linguistically meaningful distance between phones; light dependency.
 - **Weak at:** No audio processing; needs phone transcriptions from another tool.
+- **Research note (no link, unverified):** Typical companion to Epitran and phone recognisers.
 - **Links:** [Repo](https://github.com/dmort27/panphon)
 - **Popularity:** 342 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “PanPhon is a database of segments in the International Phonetic Alphabet (IPA) and their equivalents in terms of (articulatory) phonological features, together with a Python library for working with it.” [source](https://github.com/dmort27/panphon)
@@ -117,6 +119,7 @@ No small, polished open model that scores learner pronunciation per phone out of
 - **What it does:** wav2vec2 models fine-tuned with CTC to output eSpeak-style phoneme sequences from audio in many languages without a language-specific lexicon.
 - **Good at:** Zero-shot cross-lingual phone output with a tiny pip-and-Transformers setup; very widely used.
 - **Weak at:** Outputs eSpeak symbols (needs mapping to IPA); error-prone on accents and noisy audio; not updated since 2022.
+- **Research note (no link, unverified):** The two checkpoints have about 750k and 620k downloads respectively, making them the default phoneme-recognition backbone.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft)
 - **Popularity:** 54 Hugging Face likes · 755,073 recent downloads · licence on record: apache-2.0
 
@@ -127,7 +130,7 @@ No small, polished open model that scores learner pronunciation per phone out of
 - **What it does:** Fine-tuned wav2vec2 phone recognisers: an English TIMIT model and a robust L2-English model aimed at non-native speakers.
 - **Good at:** Drop-in building blocks for pronunciation error detection in learner English.
 - **Weak at:** English-focused; TIMIT-style phone set; research-grade documentation.
-- **Research note (no link, unverified):** About 11k downloads for the TIMIT model; few discussions.
+- **Research note (no link, unverified):** About 11k downloads for the TIMIT model.
 - **Links:** [Hugging Face](https://huggingface.co/vitouphy/wav2vec2-xls-r-300m-timit-phoneme)
 - **Popularity:** 33 Hugging Face likes · 11,463 recent downloads · licence on record: apache-2.0
 

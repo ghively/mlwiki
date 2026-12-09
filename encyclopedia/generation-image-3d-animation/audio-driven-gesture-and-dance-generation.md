@@ -39,7 +39,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 - **What it does:** Music-to-dance generation built from atomic movements (ECCV 2026).
 - **Good at:** Composable atomic movement units.
 - **Weak at:** Very new; small audience.
-- **Research note (no link, unverified):** About 27 stars; too new for threads.
+- **Research note (no link, unverified):** About 27 stars.
 - **Links:** [Repo](https://github.com/oceanflowlab/AtomicDance) · [Home](https://cxhcmhhh.github.io/AtomicDanceProject/)
 - **Popularity:** 27 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/oceanflowlab/AtomicDance/issues/3) · [2](https://github.com/oceanflowlab/AtomicDance/issues/1)
@@ -90,7 +90,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 - **What it does:** Latent shortcut flow-matching for co-speech gesture generation (ICCV 2025), including a one-step MeanFlow mode for real-time use.
 - **Good at:** Fast inference with a single-step option.
 - **Weak at:** Small community (about 80 stars).
-- **Research note (no link, unverified):** No third-party threads read; the repo emphasises real-time applications.
+- **Research note (no link, unverified):** The repo emphasises real-time applications.
 - **Links:** [Repo](https://github.com/andypinxinliu/GestureLSM)
 - **Popularity:** 80 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/andypinxinliu/GestureLSM/issues/36) · [2](https://github.com/andypinxinliu/GestureLSM/issues/20) · [3](https://github.com/andypinxinliu/GestureLSM/issues/15) · [4](https://github.com/andypinxinliu/GestureLSM/issues/38) · [5](https://github.com/andypinxinliu/GestureLSM/issues/35)
@@ -102,6 +102,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 - **What it does:** A coarse-to-fine diffusion network for long dance sequences guided by characteristic dance primitives (CVPR 2024).
 - **Good at:** Long-form dances that stay coherent over minutes.
 - **Weak at:** No licence; heavy preprocessing.
+- **Research note (no link, unverified):** About 180 stars.
 - **Links:** [Repo](https://github.com/li-ronghui/LODGE)
 - **Popularity:** 178 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “TL;DR: We propose a two-stage diffusion model that can generate extremely long dance from given music in a parallel manner.” [source](https://github.com/li-ronghui/LODGE)
@@ -114,6 +115,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 - **What it does:** Real-time, semantically aligned co-speech gesture generation for humanoid robots (ECCV 2026).
 - **Good at:** Gestures mapped onto a humanoid robot's joints.
 - **Weak at:** Robot-specific; new.
+- **Research note (no link, unverified):** Under 30 stars.
 - **Links:** [Repo](https://github.com/GalaxyGeneralRobotics/RoboGesture)
 - **Popularity:** 29 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “RoboGesture brings speech and body language together for humanoid interaction.” [source](https://github.com/GalaxyGeneralRobotics/RoboGesture)
@@ -125,7 +127,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 - **What it does:** Streaming co-speech gesture generation with key-pose anchoring (ECCV 2026), producing gestures online rather than from complete audio.
 - **Good at:** Low-latency live gesture generation.
 - **Weak at:** Very new; unverified outside the paper.
-- **Research note (no link, unverified):** About 60 stars; no independent threads yet.
+- **Research note (no link, unverified):** About 60 stars.
 - **Links:** [Repo](https://github.com/Xiangyue-Zhang/StreamTalk) · [Home](https://xiangyuezhang.com/StreamTalk/)
 - **Popularity:** 58 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Xiangyue-Zhang/StreamTalk/issues/2)
@@ -137,7 +139,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 - **What it does:** Co-speech gesture video reenactment: retrieves matching motion graph nodes for an audio track and renders a talking video of the reference person (ICLR 2025 oral).
 - **Good at:** Produces finished video of a real person gesturing to new audio.
 - **Weak at:** Video reenactment, not skeletal motion; custom licence.
-- **Research note (no link, unverified):** Over 1,100 stars; popular as a demo but no issue thread was read.
+- **Research note (no link, unverified):** Over 1,100 stars; popular as a demo.
 - **Links:** [Repo](https://github.com/CyberAgentAILab/TANGO) · [Home](https://pantomatrix.github.io/TANGO/)
 - **Popularity:** 1,166 GitHub stars
 - **Discussions that name it:** [1](https://github.com/CyberAgentAILab/TANGO/issues/15) · [2](https://github.com/CyberAgentAILab/TANGO/issues/8)

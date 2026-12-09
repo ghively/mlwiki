@@ -12,7 +12,7 @@ The open-source postflop poker solvers (WASM Postflop, Desktop Postflop and the 
 
 ## What's still missing
 
-No actively developed open preflop-plus-postflop solver after postflop-solver's suspension; no open superhuman multiplayer poker model that fits in 16 GB. No Reddit threads were read in this pass.
+No actively developed open preflop-plus-postflop solver after postflop-solver's suspension; no open superhuman multiplayer poker model that fits in 16 GB.
 
 ## At a glance
 
@@ -75,7 +75,7 @@ No actively developed open preflop-plus-postflop solver after postflop-solver's 
 - **What it does:** A river-subgame solver for no-limit hold'em with CFR, CFR+, external-sampling MCCFR, fictitious play and DCFR, with a Python reference implementation and an optimised C++ solver, validated on Kuhn and Leduc poker.
 - **Good at:** Clear reference code for comparing CFR variants.
 - **Weak at:** River only; very new (2 commits when read).
-- **Research note (no link, unverified):** About 170 stars; no forum thread read.
+- **Research note (no link, unverified):** About 170 stars.
 - **Links:** [Repo](https://github.com/noambrown/poker_solver)
 - **Popularity:** 173 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository builds a no-limit Texas hold'em river subgame solver, starting with Kuhn and Leduc poker for validation.” [source](https://github.com/noambrown/poker_solver)

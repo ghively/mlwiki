@@ -12,7 +12,7 @@ C2PA is a metadata and signature standard, not a classifier, so the 'models' her
 
 ## What's still missing
 
-There is no open, small model that 'detects' provenance: this is signed metadata, so stripped files stay unverifiable. Open tooling for audio-specific manifests in real workflows and for validating against the official trust list offline is thin. I did not find Reddit or Hacker News threads in this pass because web search was unavailable, so community voice comes from issue trackers.
+There is no open, small model that 'detects' provenance: this is signed metadata, so stripped files stay unverifiable. Open tooling for audio-specific manifests in real workflows and for validating against the official trust list offline is thin. The research did not find Reddit or Hacker News threads because web search was unavailable, so community voice comes from issue trackers.
 
 ## At a glance
 
@@ -103,7 +103,7 @@ There is no open, small model that 'detects' provenance: this is signed metadata
 - **What it does:** An Android camera and share utility that signs photos and videos with an OpenPGP key and records a sensor-data snapshot; version 3.x claims C2PA conformance.
 - **Good at:** Capturing media on a phone with signed proof of when and where it was taken, aimed at journalists and human-rights work.
 - **Weak at:** Capture-side only; it does not judge whether other people's files are authentic; the trust value depends on the signing key and device integrity.
-- **What people say:** Seen as the practical open-source answer for capture provenance, with the GitHub repo being a mirror of the GitLab primary. I did not find independent user threads in this pass.
+- **What people say:** Seen as the practical open-source answer for capture provenance, with the GitHub repo being a mirror of the GitLab primary.
 - **Links:** [Repo](https://github.com/guardianproject/proofmode-android)
 - **Discussion:** [1](https://github.com/guardianproject/proofmode-android)
 - **Popularity:** 268 GitHub stars · licence on record: GPL-3.0

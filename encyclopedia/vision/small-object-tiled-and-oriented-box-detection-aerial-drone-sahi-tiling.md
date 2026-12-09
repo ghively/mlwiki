@@ -52,6 +52,7 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 - **What it does:** Fit a rotated rectangle around a segmentation mask or contour; a cheap way to get oriented boxes from any instance segmenter.
 - **Good at:** No oriented training data needed.
 - **Weak at:** Only as good as the mask; overlapping objects merge.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -87,7 +88,7 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 - **What it does:** Tile-and-merge helper in the supervision library that works with any detector's output.
 - **Good at:** Drop-in with supervision's annotators, trackers and zones.
 - **Weak at:** Same tiling cost trade-off as SAHI.
-- **Research note (no link, unverified):** Listed in the supervision library next to the zone and annotator tools; no separate thread read.
+- **Research note (no link, unverified):** Listed in the supervision library next to the zone and annotator tools.
 - **Links:** [Repo](https://github.com/roboflow/supervision)
 - **Popularity:** 51,787 GitHub stars · licence on record: MIT
 
@@ -110,6 +111,7 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 - **What it does:** Scripts to split huge DOTA images into overlapping patches and merge rotated detections back.
 - **Good at:** The standard way aerial datasets were tiled for training.
 - **Weak at:** Python 2-era code, no licence.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/CAPTAIN-WHU/DOTA_devkit)
 - **Popularity:** 678 GitHub stars
 
@@ -132,6 +134,7 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 - **What it does:** YOLO-family toolbox with the rotated RTMDet.
 - **Good at:** Real-time rotated detection recipes.
 - **Weak at:** GPL and abandoned since 2024.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/open-mmlab/mmyolo)
 - **Popularity:** 3,492 GitHub stars · licence on record: GPL-3.0
 
@@ -142,6 +145,7 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 - **What it does:** Oriented object detection library on MMDetection with Gliding Vertex, Oriented R-CNN.
 - **Good at:** Convenient before MMRotate existed.
 - **Weak at:** Superseded by MMRotate.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/jbwang1997/OBBDetection)
 - **Popularity:** 612 GitHub stars · licence on record: Apache-2.0
 
@@ -152,6 +156,7 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 - **What it does:** Rotation-equivariant detector for aerial objects (CVPR 2021).
 - **Good at:** Reference method for rotated detection.
 - **Weak at:** Old and unmaintained.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/csuhan/ReDet)
 - **Popularity:** 428 GitHub stars · licence on record: Apache-2.0
 

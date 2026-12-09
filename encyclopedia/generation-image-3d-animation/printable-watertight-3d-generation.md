@@ -94,7 +94,7 @@ No open model generates print-ready (manifold, enough wall thickness) meshes end
 - **What it does:** Small community tools: MeshPrep automatically fixes broken 3D models for printing and verifies the result; Kido-Mesh-Watertight is a Linux-native ComfyUI node that closes AI-3D triangle soups without a Windows-only dependency.
 - **Good at:** Fill the Windows-only gap for ComfyUI watertight remeshing.
 - **Weak at:** Single-developer projects with a handful of stars.
-- **Research note (no link, unverified):** No outside discussion found; they exist because the other ComfyUI watertight nodes are Windows or CUDA-binary only.
+- **Research note (no link, unverified):** They exist because the other ComfyUI watertight nodes are Windows or CUDA-binary only.
 - **Links:** [Repo](https://github.com/DragonAceNL/MeshPrep)
 - **Popularity:** 1 GitHub stars
 

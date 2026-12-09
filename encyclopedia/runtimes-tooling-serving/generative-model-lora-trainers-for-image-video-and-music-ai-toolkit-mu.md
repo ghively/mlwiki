@@ -67,6 +67,7 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **What it does:** Trainer for LoRAs on FLUX.1-dev with quantised base; commonly run on a single 24 GB GPU. Figure from general knowledge, not verified here.
 - **Good at:** Character and style LoRAs for FLUX on a consumer card.
 - **Weak at:** Nvidia only; 24 GB is near the floor.
+- **What people say:** No community discussion linked yet.
 
 ### DiffSynth-Studio
 
@@ -87,6 +88,7 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **What it does:** DeepSpeed-based trainer with pipeline parallelism so models too big for one GPU can be split across several; supports SDXL, Flux, LTX, HunyuanVideo, Wan 2.1/2.2, Cosmos, Qwen-Image, Z-Image and others.
 - **Good at:** Multi-GPU and mixed data plus pipeline parallel runs; a wan_14b_min_vram example turns on block swapping, 8-bit AdamW and unsloth activation checkpointing.
 - **Weak at:** Native Windows is poorly supported (WSL 2 recommended); text-encoder LoRA is not supported; RTX 4000-series needs NCCL P2P disabled.
+- **Research note (no link, unverified):** The README itself warns that native Windows training is difficult or impossible.
 - **Links:** [Repo](https://github.com/tdrussell/diffusion-pipe)
 - **Popularity:** 2,044 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/tdrussell/diffusion-pipe/issues/533) · [2](https://github.com/tdrussell/diffusion-pipe/issues/235) · [3](https://github.com/tdrussell/diffusion-pipe/issues/383) · [4](https://github.com/tdrussell/diffusion-pipe/issues/332) · [5](https://github.com/tdrussell/diffusion-pipe/issues/503)
@@ -122,6 +124,7 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **What it does:** LoRA trainer for Wan and HunyuanVideo with block swapping to fit 14B video models in about 24 GB. Figure from general knowledge, not verified here.
 - **Good at:** Video LoRA training on a 24 GB GPU.
 - **Weak at:** Slow; needs lots of system RAM.
+- **What people say:** No community discussion linked yet.
 
 ### OneTrainer
 
@@ -141,6 +144,7 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **What it does:** The long-running kohya trainer for LoRA, fine-tuning and textual inversion on SD 1.x/2.x, SDXL, SD3.5, FLUX.1, Lumina, HunyuanImage-2.1, Anima and MOSS-Image, plus LoRA merging and tagging utilities.
 - **Good at:** Detailed low-VRAM knobs; the changelog quotes about 6.5 GB to 19.9 GB for Anima LoRA depending on gradient-checkpointing skips.
 - **Weak at:** Large open-issue backlog; command-line heavy; no video models (those live in musubi-tuner).
+- **Research note (no link, unverified):** Many GUIs (kohya_ss and others) wrap it.
 - **Links:** [Repo](https://github.com/kohya-ss/sd-scripts)
 - **Popularity:** 7,283 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44753918) · [2](https://news.ycombinator.com/item?id=41339826)

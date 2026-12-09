@@ -51,7 +51,7 @@ Nothing new and useful is happening here for products; the open gap is a permiss
 - **What it does:** Latent diffusion model that generates synthetic 3D brain MRI volumes in T1, FLAIR, T2 or SWI by modality label for data augmentation; not a clinical device.
 - **Good at:** Privacy-friendly synthetic medical training data.
 - **Weak at:** Linux and Ampere+ NVIDIA only; v0.1; cross-modality synthesis not yet.
-- **Research note (no link, unverified):** Early release with ~37 likes; no discussion.
+- **Research note (no link, unverified):** Early release with ~37 likes.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NV-Generate-MR-Brain)
 - **Popularity:** 37 Hugging Face likes · 209 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model is specialized for brain MRI with support for multiple modalities: T1, Fluid Attenuated Inversion Recovery (FLAIR), T2, and Susceptibility Weighted Imaging (SWI).” [source](https://huggingface.co/nvidia/NV-Generate-MR-Brain)
@@ -161,7 +161,6 @@ Nothing new and useful is happening here for products; the open gap is a permiss
 - **What it does:** Scales StyleGAN to class-conditional ImageNet up to 1024 px.
 - **Good at:** MIT-licensed class-conditional GAN.
 - **Weak at:** Heavy training, aging.
-- **Research note (no link, unverified):** Little modern discussion.
 - **Links:** [Repo](https://github.com/autonomousvision/stylegan-xl)
 - **Popularity:** 993 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/autonomousvision/stylegan-xl/issues/23) · [2](https://github.com/autonomousvision/stylegan-xl/issues/55) · [3](https://github.com/autonomousvision/stylegan-xl/issues/19) · [4](https://github.com/autonomousvision/stylegan-xl/issues/66) · [5](https://github.com/autonomousvision/stylegan-xl/issues/20)

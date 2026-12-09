@@ -207,6 +207,7 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 - **What it does:** Game libraries with search and learning algorithms: OpenSpiel provides 70+ games and MCTS, CFR and RL; Pgx runs vectorised board-game simulators on GPUs in JAX.
 - **Good at:** Imperfect-information games such as poker via CFR solvers, and fast self-play loops.
 - **Weak at:** Research-oriented APIs.
+- **Research note (no link, unverified):** These are standard dependencies in game-AI papers.
 - **Links:** [Repo](https://github.com/google-deepmind/open_spiel)
 - **Popularity:** 5,635 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/google-deepmind/open_spiel/pull/376) · [2](https://github.com/google-deepmind/open_spiel/pull/746) · [3](https://github.com/google-deepmind/open_spiel/pull/689) · [4](https://github.com/google-deepmind/open_spiel/pull/969) · [5](https://github.com/google-deepmind/open_spiel/pull/894)
@@ -218,7 +219,7 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 - **What it does:** A fast reinforcement-learning library with its own training algorithm, vectorised C environments and tuning, described by its authors as able to train tiny superhuman models in seconds.
 - **Good at:** Throughput; games and environments from Ocean simulate at millions of steps per second.
 - **Weak at:** Smaller docs and community than Stable-Baselines3.
-- **What people say:** Hacker News shows a 4.0 release post with little discussion; the project asks for support on Discord before filing issues.
+- **What people say:** Hacker News shows a 4.0 release post; the project asks for support on Discord before filing issues.
 - **Links:** [Repo](https://github.com/PufferAI/PufferLib) · [Home](https://puffer.ai)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47672664)
 - **Popularity:** 7,035 GitHub stars · licence on record: MIT
@@ -243,7 +244,7 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 - **What it does:** Reference reinforcement-learning algorithm implementations (PPO, SAC, DQN and more): SB3 as a polished library, CleanRL as single-file readable scripts.
 - **Good at:** Reproducible baselines and the standard back-end for game-engine RL bridges.
 - **Weak at:** Not the fastest; Gymnasium version drift.
-- **Research note (no link, unverified):** No new threads read; Godot RL Agents and many tutorials use them as the training back-end.
+- **Research note (no link, unverified):** Godot RL Agents and many tutorials use them as the training back-end.
 - **Links:** [Repo](https://github.com/DLR-RM/stable-baselines3)
 - **Popularity:** 14,098 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Stable Baselines3 (SB3) is a set of reliable implementations of reinforcement learning algorithms in PyTorch.” [source](https://github.com/DLR-RM/stable-baselines3)
@@ -317,6 +318,7 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 - **What it does:** A multi-task transformer agent trained on Atari, BabyAI, Meta-World and MuJoCo tasks with one set of weights.
 - **Good at:** A reference for single-model multi-environment RL.
 - **Weak at:** Not updated since 2024; superseded by newer approaches.
+- **Research note (no link, unverified):** About 9.8K downloads and 99 likes on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/jat-project/jat) · [Paper](https://arxiv.org/abs/2402.09844)
 - **Popularity:** 99 Hugging Face likes · 217 recent downloads
 

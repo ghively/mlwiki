@@ -113,7 +113,7 @@ No small open model makes coloured, high-resolution voxel models from text, and 
 - **What it does:** A tiny text-to-3D diffusion model that outputs a 32x32x32 occupancy grid (Minecraft-style voxels), trained in under ten hours on a single A100.
 - **Good at:** Quick Minecraft-style props and as a small-model teaching example.
 - **Weak at:** 32^3 grid only, no colour; custom-code repo.
-- **Research note (no link, unverified):** Very few downloads (about 200); no threads.
+- **Research note (no link, unverified):** Very few downloads (about 200).
 - **Links:** [Hugging Face](https://huggingface.co/bench-labs/VoxelModel-v1)
 - **Popularity:** 23 Hugging Face likes · 130 recent downloads · licence on record: mit
 

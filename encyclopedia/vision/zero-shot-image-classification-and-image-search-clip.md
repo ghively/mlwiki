@@ -66,7 +66,7 @@ Open models that follow compositional or negated queries; a permissively license
 - **What it does:** CLIP trained on data filtered by a learned Data Filtering Network rather than raw web crawl.
 - **Good at:** Strong zero-shot accuracy at ViT-L size via open_clip.
 - **Weak at:** Research-only licence.
-- **Research note (no link, unverified):** About 1.1M Hub downloads; used in remote-sensing and search demos. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 1.1M Hub downloads; used in remote-sensing and search demos.
 - **Links:** [Hugging Face](https://huggingface.co/apple/DFN2B-CLIP-ViT-L-14) · [Paper](https://arxiv.org/abs/2309.17425)
 - **Popularity:** 17 Hugging Face likes · 280,706 recent downloads · licence on record: apple-amlr
 
@@ -156,7 +156,7 @@ Open models that follow compositional or negated queries; a permissively license
 - **What it does:** CLIP ViT-L/14 with text length extended past 77 tokens, plus a community fine-tune popular as a text encoder for image generators.
 - **Good at:** Long captions and prompts; used in diffusion workflows.
 - **Weak at:** Licence not stated; community fine-tune.
-- **Research note (no link, unverified):** About 1.4M Hub downloads, driven by image-generation workflows. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 1.4M Hub downloads, driven by image-generation workflows.
 - **Links:** [Hugging Face](https://huggingface.co/zer0int/LongCLIP-GmP-ViT-L-14) · [Paper](https://arxiv.org/abs/2403.15378)
 - **Family** (as declared on Hugging Face): fine-tuned from [BeichenZhang/LongCLIP-L](https://huggingface.co/BeichenZhang/LongCLIP-L)
 - **Popularity:** 80 Hugging Face likes · 1,182 recent downloads
@@ -168,7 +168,7 @@ Open models that follow compositional or negated queries; a permissively license
 - **What it does:** Fine-tuned CLIP-family models for product and fashion search.
 - **Good at:** E-commerce retrieval; FashionSigLIP has about 440K and FashionCLIP about 340K monthly downloads.
 - **Weak at:** Domain-specific.
-- **What people say:** A FashionCLIP and SigLIP classification demo was shown on HN; no independent head-to-head against generic CLIPs was found.
+- **What people say:** A FashionCLIP and SigLIP classification demo was shown on HN.
 - **Links:** [Hugging Face](https://huggingface.co/Marqo/marqo-fashionSigLIP)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41385671)
 - **Popularity:** 103 Hugging Face likes · 438,135 recent downloads · licence on record: apache-2.0
@@ -373,7 +373,7 @@ Open models that follow compositional or negated queries; a permissively license
 - **What it does:** Compact image-text embedders designed to pair with Unum's USearch index.
 - **Good at:** Small multilingual encoder with CPU-friendly ONNX.
 - **Weak at:** Little maintenance since 2024.
-- **Research note (no link, unverified):** No recent community thread found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unum-cloud/uform3-image-text-multilingual-base) · [Repo](https://github.com/unum-cloud/uform)
 - **Popularity:** 1,261 GitHub stars · 16 Hugging Face likes · 7,012 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The uform3-image-text-multilingual-base UForm model is a tiny vision and multilingual language encoder, covering 21 languages, mapping them into a shared vector space.” [source](https://huggingface.co/unum-cloud/uform3-image-text-multilingual-base)

@@ -8,7 +8,7 @@ Condenses very long text (chapters, books, reports) into a shorter summary that 
 
 ## State of play
 
-Two families exist. Older purpose-built long-input models (LED, LongT5, PEGASUS-X fine-tuned on BookSum, by pszemraj) summarise whole chapters with 16k-token windows and still get downloaded, but they are from 2022 and have version pin gotchas. Since 2025 most people use a small instruction-tuned LLM with a long context (Qwen3.5-4B, Qwen3-4B-Instruct-2507, Gemma 4 E4B, SmolLM3, Granite 4.0 hybrids, Falcon-H1) driven by a map-reduce style workflow. The BooookScore study found that hierarchical merging gives more coherent summaries while incremental updating keeps more detail, and that open models trailed closed ones on coherence at that time. Classic extractive methods (TextRank via sumy, summa, PyTextRank) remain useful as cheap pre-filters. Evaluating faithfulness and coherence on book-length text is still unsolved, and I found little recent forum discussion of local book summarisation.
+Two families exist. Older purpose-built long-input models (LED, LongT5, PEGASUS-X fine-tuned on BookSum, by pszemraj) summarise whole chapters with 16k-token windows and still get downloaded, but they are from 2022 and have version pin gotchas. Since 2025 most people use a small instruction-tuned LLM with a long context (Qwen3.5-4B, Qwen3-4B-Instruct-2507, Gemma 4 E4B, SmolLM3, Granite 4.0 hybrids, Falcon-H1) driven by a map-reduce style workflow. The BooookScore study found that hierarchical merging gives more coherent summaries while incremental updating keeps more detail, and that open models trailed closed ones on coherence at that time. Classic extractive methods (TextRank via sumy, summa, PyTextRank) remain useful as cheap pre-filters. Evaluating faithfulness and coherence on book-length text is still unsolved, and the research found little recent forum discussion of local book summarisation.
 
 ## What's still missing
 
@@ -59,7 +59,7 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Hybrid attention plus Mamba family with a 262,144-token context in its config, including tiny 90M and 0.5B variants.
 - **Good at:** Very small and long-context-friendly variants.
 - **Weak at:** Custom licence terms.
-- **Research note (no link, unverified):** No forum feedback read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [tiiuae/Falcon-H1-7B-Base](https://huggingface.co/tiiuae/Falcon-H1-7B-Base)
 - **Popularity:** 36 Hugging Face likes · 9,059 recent downloads · licence on record: other
@@ -71,6 +71,7 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** MoE multimodal instruction model; only ~4B parameters active per token, so fast for its size.
 - **Good at:** Speed on 32 GB machines, long documents, multilingual text.
 - **Weak at:** All 26B of weights must still fit in memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
@@ -82,6 +83,7 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.
 - **Good at:** Long context, multilingual text, image input, strong instruction following.
 - **Weak at:** Needs 20+ GB with context; slower than MoE options.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
@@ -106,7 +108,7 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Hybrid Mamba and transformer MoE model with a 131,072-token context in its config; its memory use grows slowly with context.
 - **Good at:** Long documents with a light KV cache; enterprise-friendly licence.
 - **Weak at:** Less community tooling than Qwen or Gemma.
-- **Research note (no link, unverified):** No forum feedback read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-h-tiny)
 - **Popularity:** 219 Hugging Face likes · 43,104 recent downloads · licence on record: apache-2.0
 
@@ -168,7 +170,7 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Recurrent (attention-free) language models whose memory does not grow with input length, so very long documents cost constant state; third-party GGUF builds exist.
 - **Good at:** Constant-memory long inputs on small machines.
 - **Weak at:** Smaller ecosystem and instruction polish than the transformer families.
-- **Research note (no link, unverified):** Downloads for the RWKV7-G1 repo are strong for a non-transformer; no forum thread read on summarisation.
+- **Research note (no link, unverified):** Downloads for the RWKV7-G1 repo are strong for a non-transformer.
 - **Links:** [Hugging Face](https://huggingface.co/BlinkDL/rwkv7-g1)
 - **Popularity:** 259 Hugging Face likes · 87,661 recent downloads · licence on record: apache-2.0
 
@@ -244,7 +246,7 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Largest LongT5 book-summary model; an 8-bit version is also published to cut memory.
 - **Good at:** Better writing than the base size when you have the memory.
 - **Weak at:** Slow; the same transformers-version caveats.
-- **Research note (no link, unverified):** No forum feedback read specifically.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/long-t5-tglobal-xl-16384-book-summary)
 - **Popularity:** 20 Hugging Face likes · 106 recent downloads · licence on record: apache-2.0
 

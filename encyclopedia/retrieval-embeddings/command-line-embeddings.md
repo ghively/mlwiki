@@ -12,7 +12,7 @@ There is essentially one dedicated open model family: CyCraft's CmdCaliper (smal
 
 ## What's still missing
 
-No open, ungated embedding model trained on Linux/macOS shell commands or PowerShell; no independent evaluation or user thread on CmdCaliper in production; the CLinker repo from CyCraft is gated with no documentation I could read.
+No open, ungated embedding model trained on Linux/macOS shell commands or PowerShell; no independent evaluation or user thread on CmdCaliper in production; the CLinker repo from CyCraft is gated with no documentation available.
 
 ## At a glance
 
@@ -123,7 +123,7 @@ No open, ungated embedding model trained on Linux/macOS shell commands or PowerS
 - **What it does:** A sentence-embedding model fine-tuned on LLM-generated pairs of equivalent command lines, so similar commands with different syntax embed close together.
 - **Good at:** Retrieving similar or known-malicious command lines; tiny and CPU-friendly; works in Sentence Transformers.
 - **Weak at:** Focused on Windows commands; gated download; last updated November 2024; authors only report their own evaluations.
-- **What people say:** No independent practitioner threads found. The authors and a CyCraft Black Hat 2023 talk say the same action can be written many ways so rules miss variants, and that embeddings alone do not explain why two commands match.
+- **What people say:** The authors and a CyCraft Black Hat 2023 talk say the same action can be written many ways so rules miss variants, and that embeddings alone do not explain why two commands match.
 - **Links:** [Hugging Face](https://huggingface.co/CyCraftAI/CmdCaliper-small) · [Repo](https://github.com/cycraft-corp/CmdCaliper) · [Paper](https://arxiv.org/abs/2411.01176)
 - **Discussion:** [1](https://i.blackhat.com/BH-US-23/Presentations/US-23-Huang-IRonMAN.pdf)
 - **Popularity:** 15 GitHub stars · 2 Hugging Face likes · 6 recent downloads

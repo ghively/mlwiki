@@ -58,6 +58,7 @@ English documentation and discussion are thin; there is no ModelScope-native har
 - **What it does:** Finite-state-transducer rules that turn spoken-form Chinese ('twenty three') into written numerals and dates, with an 891 KB ITN grammar; about 65 million downloads for fst_itn_zh and 45 million for wetext.
 - **Good at:** Deterministic, instant, and no GPU: the classic rule engine that sits after ASR.
 - **Weak at:** Rules do not generalise to odd phrasing; Chinese only.
+- **Research note (no link, unverified):** Download counts put these among the ten most downloaded models on ModelScope, which shows rule-based stages remain in production ASR chains.
 - **Links:** [Home](https://modelscope.cn/models/thuduj12/fst_itn_zh)
 
 ### CosyVoice2-0.5B
@@ -113,6 +114,7 @@ English documentation and discussion are thin; there is no ModelScope-native har
 - **What it does:** A tiny voice-activity detector for 16 kHz Chinese and English audio that finds speech segments; there are PyTorch and ONNX builds.
 - **Good at:** Near-zero cost segmentation in front of an ASR model; the PyTorch model has about 300 million downloads and the ONNX one 92 million on ModelScope.
 - **Weak at:** Voice detection only; tuned on Chinese-general audio.
+- **Research note (no link, unverified):** Its download count (the highest on the whole hub) shows it is embedded in many pipelines, mostly as a FunASR dependency.
 - **Links:** [Home](https://modelscope.cn/models/iic/speech_fsmn_vad_zh-cn-16k-common-pytorch)
 
 ### Fun-ASR-Nano and Fun-ASR-MLT-Nano
@@ -162,7 +164,7 @@ English documentation and discussion are thin; there is no ModelScope-native har
 - **What it does:** A 'Model-as-a-Service' package with pipeline(), Trainer and hub clients for model lookup, versioning and caching, with extras for cv, nlp, audio, multi-modal and science.
 - **Good at:** One-line inference for the older iic/ task models; official CPU and GPU Docker images.
 - **Weak at:** Supports old stacks (Python 3.7+, PyTorch 1.8+, TensorFlow 1.15), some CV models need mmcv-full, and audio models need libsndfile.
-- **Research note (no link, unverified):** No recent practitioner thread read; the repo's pushes are monthly.
+- **Research note (no link, unverified):** The repo's pushes are monthly.
 - **Links:** [Repo](https://github.com/modelscope/modelscope)
 - **Popularity:** 9,240 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ModelScope is built upon the notion of “Model-as-a-Service” (MaaS).” “The core ModelScope library open-sourced in this repository provides the interfaces and implementations that allow developers to perform model inference, training and evaluation.” [source](https://github.com/modelscope/modelscope)
@@ -175,6 +177,7 @@ English documentation and discussion are thin; there is no ModelScope-native har
 - **What it does:** A fine-tuning and alignment framework (PEFT, full-parameter, CPT, SFT, DPO, GRPO) covering 600+ LLMs and 300+ multimodal models including Qwen3.8, Gemma 4 and DeepSeek-V4.
 - **Good at:** One recipe format across a very wide model range; direct pull from ModelScope.
 - **Weak at:** Fine-tuning memory depends on the base model; documentation partly in Chinese.
+- **Research note (no link, unverified):** The repo pushed on the day of research.
 - **Links:** [Repo](https://github.com/modelscope/ms-swift)
 - **Popularity:** 16,217 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/modelscope/ms-swift/issues/4030) · [2](https://github.com/modelscope/ms-swift/issues/1613) · [3](https://github.com/modelscope/ms-swift/issues/3019)
@@ -251,6 +254,7 @@ English documentation and discussion are thin; there is no ModelScope-native har
 - **What it does:** Older DAMO vision models: a light face detector with landmarks and a universal portrait-matting network (about 19 million downloads each).
 - **Good at:** Cheap face boxes and cut-outs on CPU.
 - **Weak at:** Not updated since 2023; newer detectors and matting networks exist.
+- **Research note (no link, unverified):** Still in the top 20 by download count, which suggests legacy pipelines.
 - **Links:** [Home](https://modelscope.cn/models/iic/cv_ddsar_face-detection_iclr23-damofd)
 
 ## Where to watch

@@ -40,6 +40,7 @@ No open neural model reliably beats tuned classical metaheuristics for productio
 - **What it does:** A general adaptive large neighbourhood search framework in Python: you write the destroy and repair operators, it supplies the loop, acceptance and operator-selection logic.
 - **Good at:** Quick prototyping of custom heuristics for routing, flow-shop, cutting-stock and project scheduling, with example notebooks for each.
 - **Weak at:** You have to write the problem-specific operators; slower than compiled solvers.
+- **Research note (no link, unverified):** Documented in a JOSS paper and used as a teaching and prototyping tool.
 - **Links:** [Repo](https://github.com/N-Wouda/ALNS)
 - **Popularity:** 670 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/N-Wouda/ALNS/pull/153) · [2](https://github.com/N-Wouda/ALNS/pull/156) · [3](https://github.com/N-Wouda/ALNS/pull/76) · [4](https://github.com/N-Wouda/ALNS/pull/64) · [5](https://github.com/N-Wouda/ALNS/pull/82)
@@ -92,7 +93,7 @@ No open neural model reliably beats tuned classical metaheuristics for productio
 - **What it does:** A Java toolkit for rich vehicle routing problems using a single modular ruin-and-recreate metaheuristic: time windows, multiple depots, backhauls, pickups and deliveries, heterogeneous fleets, dial-a-ride.
 - **Good at:** Easy to embed in a JVM service; a long-standing, extensible code base (2.0 needs Java 21).
 - **Weak at:** One metaheuristic only, so less raw power than newer hybrid genetic search codes on hard instances.
-- **Research note (no link, unverified):** Not much recent community chatter was found; the repository shows a changelog and a migration guide for 1.x users and very few open issues.
+- **Research note (no link, unverified):** The repository shows a changelog and a migration guide for 1.x users and very few open issues.
 - **Links:** [Repo](https://github.com/jsprit/jsprit)
 - **Popularity:** 1,843 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=31106472) · [2](https://news.ycombinator.com/item?id=28587429) · [3](https://news.ycombinator.com/item?id=44418811)
@@ -142,7 +143,7 @@ No open neural model reliably beats tuned classical metaheuristics for productio
 - **What it does:** A PyTorch library and benchmark for training reinforcement-learning solvers for combinatorial problems such as TSP and capacitated VRP, with Attention Model and POMO-style policies.
 - **Good at:** Research and experimentation with neural construction and improvement heuristics, with a unified training framework.
 - **Weak at:** Neural solvers are generally trained per problem family and are not a drop-in replacement for tuned classical solvers on production instances; GPU is the intended training setup.
-- **Research note (no link, unverified):** Appears in the KDD 2025 literature as a benchmark; no practitioner threads were read.
+- **Research note (no link, unverified):** Appears in the KDD 2025 literature as a benchmark.
 - **Links:** [Repo](https://github.com/ai4co/rl4co)
 - **Popularity:** 928 GitHub stars · licence on record: MIT
 

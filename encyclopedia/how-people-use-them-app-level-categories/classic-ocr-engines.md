@@ -12,7 +12,7 @@ Tesseract with OCRmyPDF remains the default CPU baseline, but practitioners desc
 
 ## What's still missing
 
-No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo or scene-text mode; EasyOCR is stale; and there is no neutral CPU speed-and-quality comparison I could cite without benchmark numbers.
+No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo or scene-text mode; EasyOCR is stale; and there is no neutral CPU speed-and-quality comparison available without benchmark numbers.
 
 ## At a glance
 
@@ -22,7 +22,7 @@ No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo 
 | [Calamari](#calamari) | library | 0.5 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | maintained |
 | [docTR](#doctr) | library | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Falcon-OCR](#falcon-ocr) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
-| [Google ML Kit Text Recognition v2](#google-ml-kit-text-recognition-v2) | library | ? | ? | phone | proprietary Google SDK; terms not stated on the page I read | active |
+| [Google ML Kit Text Recognition v2](#google-ml-kit-text-recognition-v2) | library | ? | ? | phone | proprietary Google SDK; terms not stated on the page read | active |
 | [GOT-OCR 2.0](#got-ocr-20) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Kraken](#kraken) | library | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [manga-ocr](#manga-ocr) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
@@ -45,7 +45,7 @@ No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo 
 
 - **What it does:** On-device OCR in the Vision framework with accurate and fast recognition levels and language correction; powers Live Text and tools like TextSniper; OCRmyPDF has an AppleOCR plugin.
 - **Good at:** Described by Hacker News users as the best-quality OCR they had seen on Apple devices.
-- **Weak at:** Struggles with vertical Japanese and does not readily expose bounding rectangles; Apple platforms only. I read the Hacker News thread, not Apple's page body.
+- **Weak at:** Struggles with vertical Japanese and does not readily expose bounding rectangles; Apple platforms only. The research read the Hacker News thread, not Apple's page body.
 - **What people say:** Hacker News users praised Apple Live Text and said newer Apple OS releases handle photos automatically.
 - **Links:** [Home](https://developer.apple.com/documentation/vision/recognizing-text-in-images)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41203306) · [2](https://news.ycombinator.com/item?id=27876383)
@@ -82,19 +82,19 @@ No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo 
 
 - **What it does:** Very small vision-language OCR and document-understanding model that loads through Transformers with custom code.
 - **Good at:** Small enough for CPU or edge GPUs.
-- **Weak at:** New and thinly documented; I read only the Hub card.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Weak at:** New and thinly documented; the research read only the Hub card.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-OCR)
 - **Popularity:** 180 Hugging Face likes · 5,250 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Falcon OCR is a 270M parameter early-fusion vision-language model for document OCR.” “Falcon OCR takes a different approach: a single Transformer processes image patches and text tokens in a shared parameter space from the first layer, using a hybrid attention mask where image tokens attend bidirectionally and text tokens decode causally conditioned on the image.” [source](https://huggingface.co/tiiuae/Falcon-OCR)
 
 ### Google ML Kit Text Recognition v2
 
-**library** · by Google · memory need unknown · runs on phone · licence: proprietary Google SDK; terms not stated on the page I read · released 2021 · active
+**library** · by Google · memory need unknown · runs on phone · licence: proprietary Google SDK; terms not stated on the page read · released 2021 · active
 
 - **What it does:** On-device Android and iOS text recognition for Chinese, Devanagari, Japanese, Korean and Latin scripts in real time.
 - **Good at:** Real-time camera OCR on phones.
-- **Weak at:** Closed SDK; I could not confirm bundled versus downloaded model from the page.
+- **Weak at:** Closed SDK; the research could not confirm bundled versus downloaded model from the page.
 - **What people say:** A Hacker News commenter noted Firefox ScreenshotGo on Android used Google ML Kit.
 - **Links:** [Home](https://developers.google.com/ml-kit/vision/text-recognition/v2)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=27876383)
@@ -106,7 +106,7 @@ No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo 
 - **What it does:** Unified end-to-end OCR 2.0 model that reads documents, sheet music, formulas and charts into text or formatted output.
 - **Good at:** One small model for plain text, formulas and tables.
 - **Weak at:** Older; newer 0.2-3B document VLMs have overtaken it for layout work.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/GOT-OCR2_0)
 - **Popularity:** 1,563 Hugging Face likes · 115,318 recent downloads · licence on record: apache-2.0
 
@@ -236,7 +236,6 @@ No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo 
 - **What it does:** Built-in Windows 10 and later OCR API returning lines, words and positions using the OCR languages installed on the device.
 - **Good at:** No install, on-device.
 - **Weak at:** Only languages with an installed OCR pack; no layout or table understanding.
-- **Research note (no link, unverified):** Not covered in the threads I read.
 - **Links:** [Home](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40773688) · [2](https://news.ycombinator.com/item?id=40660605) · [3](https://news.ycombinator.com/item?id=40557755) · [4](https://news.ycombinator.com/item?id=23436306) · [5](https://news.ycombinator.com/item?id=10411664)
 

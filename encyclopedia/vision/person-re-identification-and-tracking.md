@@ -85,7 +85,7 @@ No small, permissively licensed long-term cross-camera ReID model with an up-to-
 - **What it does:** OpenVINO two-stage reference: person detection plus a 256-d appearance embedding for cross-camera matching by cosine similarity.
 - **Good at:** Ready CPU/GPU/NPU deployment.
 - **Weak at:** Retail-trained appearance; limited updates.
-- **Research note (no link, unverified):** Little forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/person-reidentification)
 - **Popularity:** 1 Hugging Face likes · 84 recent downloads · licence on record: mit
 

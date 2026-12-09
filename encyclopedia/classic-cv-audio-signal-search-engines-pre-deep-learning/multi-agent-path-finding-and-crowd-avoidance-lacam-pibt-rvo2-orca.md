@@ -12,7 +12,7 @@ For grid MAPF, the LaCAM family (LaCAM, LaCAM2, LaCAM3 from Keisuke Okumura, all
 
 ## What's still missing
 
-Most strong MAPF code is research-licensed (USC) or lives in research repos; few packaged, pip-installable open planners; lifelong MAPF tooling is thin. No Reddit threads were read in this pass.
+Most strong MAPF code is research-licensed (USC) or lives in research repos; few packaged, pip-installable open planners; lifelong MAPF tooling is thin.
 
 ## At a glance
 
@@ -117,6 +117,7 @@ Most strong MAPF code is research-licensed (USC) or lives in research repos; few
 - **What it does:** Grid environment for multi-agent pathfinding under partial observability, with PettingZoo, Gymnasium and other integrations and a separate benchmark repository.
 - **Good at:** Training and benchmarking learned MAPF agents.
 - **Weak at:** Small community.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/AIRI-Institute/pogema)
 - **Popularity:** 40 GitHub stars · licence on record: MIT
 
@@ -188,7 +189,7 @@ Most strong MAPF code is research-licensed (USC) or lives in research repos; few
 - **What it does:** Python bindings for RVO2 built with CMake and Cython.
 - **Good at:** Using ORCA from Python.
 - **Weak at:** README says it was tested only on Python 2.7, 3.4 and 3.6.
-- **Research note (no link, unverified):** 12 open issues; no forum thread read.
+- **Research note (no link, unverified):** 12 open issues.
 - **Links:** [Repo](https://github.com/sybrenstuvel/Python-RVO2)
 - **Popularity:** 242 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/sybrenstuvel/Python-RVO2/issues/8) · [2](https://github.com/sybrenstuvel/Python-RVO2/issues/22) · [3](https://github.com/sybrenstuvel/Python-RVO2/issues/6) · [4](https://github.com/sybrenstuvel/Python-RVO2/issues/1) · [5](https://github.com/sybrenstuvel/Python-RVO2/issues/29)

@@ -40,6 +40,7 @@ No permissively licensed model enforces game rules and long-term character memor
 - **What it does:** Tiny Gemma 3 fine-tunes distilled from a larger teacher to answer in NPC voice for game dialogue, small enough for phones and CPUs.
 - **Good at:** Fast in-engine inference at near-zero memory cost.
 - **Weak at:** Short context and shallow memory; Gemma licence restricts some uses.
+- **Research note (no link, unverified):** Low Hub traffic (tens to a few hundred downloads).
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/Distil-NPC-gemma-3-1b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 1B (instruction-tuned)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#gemma-3-1b-instruction-tuned)
 - **Popularity:** 5 Hugging Face likes · 33 recent downloads · licence on record: gemma
@@ -62,7 +63,6 @@ No permissively licensed model enforces game rules and long-term character memor
 - **What it does:** A Godot GDExtension adding GdLlama, GdEmbedding, GDLlava and an LlmDB node for local text generation, embeddings and vision with GGUF models.
 - **Good at:** Direct control of llama.cpp inside Godot scenes.
 - **Weak at:** Less maintained than NobodyWho and lacks tool-calling helpers.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/Adriankhl/godot-llm)
 - **Popularity:** 251 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=38528166) · [2](https://news.ycombinator.com/item?id=37854216) · [3](https://github.com/Adriankhl/godot-llm/issues/2) · [4](https://github.com/Adriankhl/godot-llm/issues/12) · [5](https://github.com/Adriankhl/godot-llm/issues/7) · [6](https://github.com/Adriankhl/godot-llm/issues/4)
@@ -74,7 +74,7 @@ No permissively licensed model enforces game rules and long-term character memor
 - **What it does:** A Unity package built on LlamaLib (llama.cpp) for creating characters that talk through local LLMs.
 - **Good at:** Plug-and-play characters inside Unity with the Asset Store listing.
 - **Weak at:** Unity only.
-- **Research note (no link, unverified):** No forum thread was read this session; the README lists games using it.
+- **Research note (no link, unverified):** The README lists games using it.
 - **Links:** [Repo](https://github.com/undreamai/LLMUnity)
 - **Popularity:** 1,743 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/undreamai/LLMUnity/issues/202) · [2](https://github.com/undreamai/LLMUnity/issues/286) · [3](https://github.com/undreamai/LLMUnity/issues/294)
@@ -100,7 +100,7 @@ No permissively licensed model enforces game rules and long-term character memor
 - **What it does:** A distilled, pruned 4B model optimised for roleplay, retrieval and function calling; the foundation of the on-device model in NVIDIA ACE for game characters.
 - **Good at:** Fast on RTX GPUs and designed for NPC use with function calling.
 - **Weak at:** Weaker than 2025-26 4B models; licence is not Apache/MIT.
-- **Research note (no link, unverified):** Over 240,000 downloads on the Hub, mostly via quantizations; no hands-on NPC discussion was read.
+- **Research note (no link, unverified):** Over 240,000 downloads on the Hub, mostly via quantizations.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct)
 - **Popularity:** 188 Hugging Face likes · 246,320 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This instruct model is optimized for roleplay, RAG QA, and function calling in English.” [source](https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct)
@@ -125,7 +125,7 @@ No permissively licensed model enforces game rules and long-term character memor
 - **What it does:** A Qwen3.5-4B fine-tune that, given a character and a list of allowed actions, replies in character and chooses a typed action in one pass. GGUF builds in bf16, Q8_0 and Q4_K_M are provided with a browser playground.
 - **Good at:** NPCs that act as well as talk: the maker reports the right action was chosen on nearly every turn in a ten-character test; it is small enough for a laptop GPU.
 - **Weak at:** Brand new; the evaluation is the author's own and covers short interactions.
-- **Research note (no link, unverified):** Quant makers such as Bartowski quickly published GGUFs and the repo already has thousands of downloads; no forum thread was found yet.
+- **Research note (no link, unverified):** Quant makers such as Bartowski quickly published GGUFs and the repo already has thousands of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/jmc0/Rein-NPC-4B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 4 Hugging Face likes · 1,887 recent downloads · licence on record: apache-2.0
@@ -149,6 +149,7 @@ No permissively licensed model enforces game rules and long-term character memor
 - **What it does:** A LoRA fine-tune of Qwen3-4B for game NPCs with RAG and MCP tool-use hooks, bilingual English and Chinese, aimed at Unity, Unreal and Cocos.
 - **Good at:** Chinese plus English NPC dialogue; tool-call style.
 - **Weak at:** Tiny user base; adapter must be merged onto a 4-bit Qwen3-4B.
+- **Research note (no link, unverified):** Only about 74 downloads on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/NewOrigin/GameSoul-AI-NPC-4B-v0.1)
 - **Family** (as declared on Hugging Face): adapter on [unsloth/qwen3-4b-unsloth-bnb-4bit](https://huggingface.co/unsloth/qwen3-4b-unsloth-bnb-4bit)
 - **Popularity:** 4 Hugging Face likes · 15 recent downloads · licence on record: apache-2.0

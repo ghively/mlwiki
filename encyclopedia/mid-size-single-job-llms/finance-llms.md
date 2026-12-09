@@ -43,6 +43,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **What it does:** Financial reasoning 32B (Chinese and English); Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Financial QA and reasoning with CoT.
 - **Weak at:** Chinese-financial emphasis; older.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/DianJin/DianJin-R1-32B)
 - **Popularity:** 7 Hugging Face likes · 52 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “We propose DianJin-R1, a novel framework that enhances financial reasoning in LLMs through reasoning-augmented supervision and reinforcement learning.” [source](https://huggingface.co/DianJin/DianJin-R1-32B)
@@ -130,7 +131,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **What it does:** Llama-3.1-8B fine-tuned on financial reasoning paths (FinQA-derived) from the Fino1 study of 16 LLMs on complex financial tasks.
 - **Good at:** Financial table and numeric reasoning research.
 - **Weak at:** Gated, 'must not be used for personalised investment advice or automated decisions without human oversight' per the card.
-- **Research note (no link, unverified):** No practitioner threads read; GGUFs exist from third parties but access is gated.
+- **Research note (no link, unverified):** GGUFs exist from third parties but access is gated.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/Fino1-8B-GGUF) · [Paper](https://arxiv.org/abs/2502.08127)
 - **Family** (as declared on Hugging Face): quantized from [TheFinAI/Fino1-8B](https://huggingface.co/TheFinAI/Fino1-8B)
 - **Popularity:** 472 recent downloads · licence on record: llama3.1
@@ -170,7 +171,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **What it does:** European finance-domain fine-tunes (English, French, German) of Qwen3-8B and Llama-3.1-8B from a cloud provider, built for question answering and financial analysis.
 - **Good at:** Finance Q&A and explanation in EU languages; permissive licence on the Qwen build.
 - **Weak at:** Gated download; no independent evaluation; plain Q&A tuning rather than reasoning traces.
-- **Research note (no link, unverified):** Modest likes (17 and 50) and a few thousand downloads; three Hub demo Spaces exist. No forum thread read.
+- **Research note (no link, unverified):** Modest likes (17 and 50) and a few thousand downloads; three Hub demo Spaces exist.
 - **Links:** [Hugging Face](https://huggingface.co/OVHaiLLM/Qwen-Open-Finance-R-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 18 Hugging Face likes · 89 recent downloads · licence on record: apache-2.0
@@ -194,6 +195,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **What it does:** Finance fine-tune of a 1.5B Qwen model, the smallest finance chat model with a permissive licence in the Hub top results.
 - **Good at:** Runs on a phone or Raspberry-class board; basic finance explanation.
 - **Weak at:** Little reasoning depth; narrow evidence of quality.
+- **Research note (no link, unverified):** Small following (25 likes, low downloads).
 - **Links:** [Hugging Face](https://huggingface.co/WiroAI/WiroAI-Finance-Qwen-1.5B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Math-1.5B](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B)
 - **Popularity:** 25 Hugging Face likes · 72 recent downloads · licence on record: apache-2.0
@@ -205,7 +207,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **What it does:** LLaMA-1-7B continued-pretrained with the 'reading comprehension' transformation of domain corpora, a method that restores prompting ability after domain pretraining; finance-chat adds instruction tuning.
 - **Good at:** Historically a clean demonstration that a 7B can compete with BloombergGPT-scale models on finance tasks.
 - **Weak at:** LLaMA-1 base, 2k-token context, no updates.
-- **Research note (no link, unverified):** Cited as a method paper (ICLR 2024); not discussed in current local-LLM threads.
+- **Research note (no link, unverified):** Cited as a method paper (ICLR 2024).
 - **Links:** [Hugging Face](https://huggingface.co/AdaptLLM/finance-LLM) · [Paper](https://huggingface.co/papers/2309.09530)
 - **Popularity:** 155 Hugging Face likes · 175 recent downloads
 

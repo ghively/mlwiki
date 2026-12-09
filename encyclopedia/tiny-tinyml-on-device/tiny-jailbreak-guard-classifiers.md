@@ -30,7 +30,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 | [Llama Guard 3 1B (and INT4)](#llama-guard-3-1b-and-int4) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | Llama 3.2 community licence (gated) | maintained |
 | [Llama Guard 4 12B](#llama-guard-4-12b) | neural-model | 7.5 GB | ≤16 GB | nvidia, apple, amd, cpu | Llama 4 Community Licence (custom; gated) | maintained |
 | [Llama Prompt Guard 2 (22M / 86M)](#llama-prompt-guard-2-22m--86m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, browser | Llama community licence (custom; gated, manual approval) | maintained |
-| [LlamaFirewall](#llamafirewall) | library | ? | ? | cpu, nvidia | see repository LICENSE (not confirmed this pass) | maintained |
+| [LlamaFirewall](#llamafirewall) | library | ? | ? | cpu, nvidia | see repository LICENSE (not confirmed) | maintained |
 | [NeMo Guardrails](#nemo-guardrails) | library | ? | ? | cpu, nvidia | Apache-2.0 | active |
 | [NemoGuard JailbreakDetect](#nemoguard-jailbreakdetect) | classical-method | 0.5 GB | ≤16 GB | cpu | NVIDIA Open Model License | maintained |
 | [PIGuard (formerly InjecGuard)](#piguard-formerly-injecguard) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
@@ -79,7 +79,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** A set of Model2Vec classifiers over public safety datasets: jailbreak-in-the-wild, toxicity (Jigsaw), politeness, prompt and response safety (NVIDIA Aegis, GuardSet) and multilingual moderation.
 - **Good at:** Microsecond CPU latency in a few MB; tuned for high precision so it rarely flags benign text.
 - **Weak at:** Misses a large share of attacks (card shows high precision but modest recall), so it is a pre-filter, not a defence; static embeddings do not understand context.
-- **Research note (no link, unverified):** No community threads found; downloads are in the tens, so it is very early adopter.
+- **Research note (no link, unverified):** Downloads are in the tens, so it is very early adopter.
 - **Links:** [Hugging Face](https://huggingface.co/enguard/tiny-guard-2m-en-prompt-jailbreak-binary-in-the-wild)
 - **Popularity:** 29 recent downloads · licence on record: mit
 
@@ -115,7 +115,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** Encoder classifiers for hate, abuse and profanity (HAP) in text, from IBM's Granite Guardian family (which also has 2B-8B generative guards).
 - **Good at:** Tiny, Apache-licensed toxicity filtering with enterprise backing.
 - **Weak at:** Narrow: HAP only, English-focused.
-- **What people say:** Moderate use in enterprise stacks; no threads read.
+- **What people say:** Moderate use in enterprise stacks.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-guardian-hap-38m)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42387991)
 - **Popularity:** 48 Hugging Face likes · 2,002 recent downloads · licence on record: apache-2.0
@@ -127,7 +127,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** A multilingual (30 synthetic languages, mmBERT-small backbone) classifier for direct prompt injection and for indirect injections inside emails, web pages and tool outputs, trained on permissively licensed data with an 8k context and ONNX int8 export.
 - **Good at:** Agent-oriented training on documents with planted injections; low false alarms on trigger-word-heavy benign text per its own card.
 - **Weak at:** New and self-evaluated; larger than the static-embedding options.
-- **Research note (no link, unverified):** No outside commentary found; downloads in the thousands.
+- **Research note (no link, unverified):** Downloads in the thousands.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/prompt-injection-guard-small)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small); others here built on it: [Galvanize 3](../agents-safety/prompt-injection-detection.md#galvanize-3)
 - **Popularity:** 5 Hugging Face likes · 8,371 recent downloads · licence on record: apache-2.0
@@ -150,6 +150,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** A multilingual content-safety classifier covering nine languages, trained on the CultureGuard dataset.
 - **Good at:** Multilingual moderation of prompts and responses.
 - **Weak at:** Custom licence; large.
+- **Research note (no link, unverified):** About 145K downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) · [Paper](https://arxiv.org/abs/2508.01710)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - **Popularity:** 27 Hugging Face likes · 9,188 recent downloads · licence on record: other
@@ -174,6 +175,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** Meta's multimodal safety classifier for prompts and responses; fits 16 GB with 4-bit quantisation.
 - **Good at:** Text and image safety classification.
 - **Weak at:** Gated custom licence; big for a guard.
+- **Research note (no link, unverified):** About 1.8M downloads, 141 likes.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-4-12B) · [Paper](https://arxiv.org/abs/2503.05731)
 - **Popularity:** 141 Hugging Face likes · 169,163 recent downloads · licence on record: other
 
@@ -191,11 +193,12 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 
 ### LlamaFirewall
 
-**library** · by Meta (PurpleLlama) · memory need unknown · runs on cpu, nvidia · licence: see repository LICENSE (not confirmed this pass) · released 2025 · maintained
+**library** · by Meta (PurpleLlama) · memory need unknown · runs on cpu, nvidia · licence: see repository LICENSE (not confirmed) · released 2025 · maintained
 
 - **What it does:** A scanner framework combining PromptGuard 2, an AlignmentCheck chain-of-thought audit, regex scanners and CodeShield static analysis of generated code.
 - **Good at:** Layered guard pipeline for agents.
 - **Weak at:** AlignmentCheck needs a hosted Together API key, so it is not fully local.
+- **Research note (no link, unverified):** Described in the repo.
 - **Links:** [Repo](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall)
 - **Popularity:** 4,500 GitHub stars
 
@@ -206,7 +209,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** An open-source toolkit that wraps rails (input, output, retrieval, dialogue) around an LLM and can call classifiers like NemoGuard.
 - **Good at:** A structured framework for chaining guard checks and policies.
 - **Weak at:** Heavy framework; rules are only as good as the classifiers plugged in.
-- **What people say:** Introduced to HN in 2023 and covered in Pinecone's 'missing manual' (title seen; thread not read in depth); little current community discussion found.
+- **What people say:** Introduced to HN in 2023 and covered in Pinecone's 'missing manual' (title seen; thread not read in depth).
 - **Links:** [Repo](https://github.com/NVIDIA/NeMo-Guardrails)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=35701260) · [2](https://news.ycombinator.com/item?id=37091674)
 - **Popularity:** 7,628 GitHub stars
@@ -218,7 +221,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** A random-forest classifier over Snowflake arctic-embed-m-long embeddings for detecting LLM jailbreaks, described in an NVIDIA paper and used by NeMo Guardrails.
 - **Good at:** A non-neural classifier head that is cheap and ready for commercial use under NVIDIA's open licence.
 - **Weak at:** Needs its specific embedding model alongside it; limited to jailbreak detection.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NemoGuard-JailbreakDetect) · [Paper](https://arxiv.org/abs/2412.01547)
 - **Popularity:** 29 Hugging Face likes · 304 recent downloads
 
@@ -255,6 +258,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** A ModernBERT-large-class classifier for combined prompt injection and jailbreak detection.
 - **Good at:** Covers both injection and jailbreak in one model.
 - **Weak at:** Custom gated licence and a heavier footprint.
+- **Research note (no link, unverified):** Moderate adoption.
 - **Links:** [Hugging Face](https://huggingface.co/rogue-security/prompt-injection-jailbreak-sentinel-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 53 Hugging Face likes · 7,410 recent downloads · licence on record: other
@@ -266,7 +270,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** A Gemma-2-based safety classifier for four harm types, with GGUF builds; a 4B image-safety sibling (ShieldGemma 2) followed.
 - **Good at:** Policy-conditioned moderation for small local deployments.
 - **Weak at:** Larger than the encoder classifiers; custom licence.
-- **What people say:** Briefly noted on release; little ongoing discussion.
+- **What people say:** Briefly noted on release.
 - **Links:** [Hugging Face](https://huggingface.co/google/shieldgemma-2b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41129685)
 - **Popularity:** 145 Hugging Face likes · 2,443 recent downloads · licence on record: gemma
@@ -300,7 +304,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **What it does:** A LoRA-merged mmBERT-32K jailbreak and prompt-injection detector (32k context) used by the vLLM Semantic Router project.
 - **Good at:** Very long input window for a classifier; multilingual backbone.
 - **Weak at:** Large for a 'tiny' pre-filter; thin documentation.
-- **Research note (no link, unverified):** No forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/vllm-sr/mmbert32k-jailbreak-detector-merged)
 - **Family** (as declared on Hugging Face): quantized from [vllm-sr/mmbert-32k-yarn](https://huggingface.co/vllm-sr/mmbert-32k-yarn)
 - **Popularity:** 2 Hugging Face likes · 2,612 recent downloads · licence on record: apache-2.0

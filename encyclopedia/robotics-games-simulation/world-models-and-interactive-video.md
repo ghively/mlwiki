@@ -44,6 +44,7 @@ Only a few interactive world models run at usable frame rates in 16 GB (Waypoint
 - **What it does:** A driving world model trained on comma5k, from the open-source driver-assist company, for simulating driving scenes.
 - **Good at:** MIT licence and open data from real driving.
 - **Weak at:** Driving only.
+- **Research note (no link, unverified):** About 5 Hub likes.
 - **Links:** [Hugging Face](https://huggingface.co/commaai/worldmodel-4B)
 - **Popularity:** 5 Hugging Face likes · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Predicts paired-camera latents and a driving plan from future anchors, frame history, and ego motion.” [source](https://huggingface.co/commaai/worldmodel-4B)
@@ -103,7 +104,7 @@ Only a few interactive world models run at usable frame rates in 16 GB (Waypoint
 - **What it does:** A from-scratch autoregressive world model trained on an 800-hour GTA V dataset that keeps recent frames whole and older frames as summary tokens; weights and a streaming server are included, no training code.
 - **Good at:** Small enough for consumer GPUs with a novel memory design.
 - **Weak at:** One game and no training code; very new.
-- **Research note (no link, unverified):** No forum thread found; the author describes testing ideas on consumer hardware.
+- **Research note (no link, unverified):** The author describes testing ideas on consumer hardware.
 - **Links:** [Hugging Face](https://huggingface.co/lucidml/gta)
 - **Popularity:** 24 Hugging Face likes · 420 recent downloads · licence on record: apache-2.0
 
@@ -127,6 +128,7 @@ Only a few interactive world models run at usable frame rates in 16 GB (Waypoint
 - **What it does:** Real-time interactive world model that generates controllable game video from an image and action inputs.
 - **Good at:** Keyboard and mouse controlled world generation, long-horizon coherence.
 - **Weak at:** Footprint estimated from file sizes (12.9 GB DiT + 11.4 GB umT5 + VAEs); NVIDIA GPU is the practical target, Apple support is community MLX ports.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Matrix-Game-3.0)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2 TI2V-5B](../generation-video-music-sound/text-to-video.md#wan22-ti2v-5b)
 - **Popularity:** 135 Hugging Face likes · 221 recent downloads · licence on record: apache-2.0
@@ -189,7 +191,7 @@ Only a few interactive world models run at usable frame rates in 16 GB (Waypoint
 - **What it does:** An image-to-world and text-to-world model with camera-keyboard control at 720p based on a 5B Wan-style transformer; MLX 4-bit builds for Apple Silicon exist.
 - **Good at:** Keyboard-controlled exploration from a single image.
 - **Weak at:** Not real-time on small GPUs; no long memory.
-- **Research note (no link, unverified):** A few hundred downloads for the MLX conversions suggest early Mac tinkering; no forum threads read.
+- **Research note (no link, unverified):** A few hundred downloads for the MLX conversions suggest early Mac tinkering.
 - **Links:** [Hugging Face](https://huggingface.co/stdstu123/Yume-5B-720P)
 - **Popularity:** 95 Hugging Face likes · 5,125 recent downloads · licence on record: apache-2.0
 
@@ -225,7 +227,7 @@ Only a few interactive world models run at usable frame rates in 16 GB (Waypoint
 - **What it does:** A world and human action model trained on Ninja Theory's game Bleeding Edge that predicts visuals and controller actions; weights for 200M and 1.6B are released with sample data.
 - **Good at:** Small weights from a named academic effort with a published paper.
 - **Weak at:** Research-only licence and tied to a single game.
-- **Research note (no link, unverified):** No forum thread was read; the Hub card is the reference.
+- **Research note (no link, unverified):** The Hub card is the reference.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/wham) · [Paper](https://www.nature.com/articles/s41586-025-08600-3)
 - **Popularity:** 272 Hugging Face likes · 1,036 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “WHAM consists of two components, an encoder-decoder VQ-GAN trained to encode game visuals to a discrete representation, and a transformer backbone trained to perform next-token prediction.” [source](https://huggingface.co/microsoft/wham)

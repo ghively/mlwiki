@@ -66,6 +66,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** Ambiq's AI SDK for its ultra-low-power Apollo MCUs; the README now points to a modular successor, neuralSPOT-X.
 - **Good at:** Reference firmware modules for always-on AI on Ambiq silicon.
 - **Weak at:** Ambiq only; migration to the new SDK in progress.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/AmbiqAI/neuralSPOT)
 - **Popularity:** 62 GitHub stars · licence on record: BSD-3-Clause
 
@@ -75,8 +76,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 
 - **What it does:** An open machine-learning compiler that generates optimised code for many targets, including microcontroller deployment paths.
 - **Good at:** Compiler-level optimisation and many backends.
-- **Weak at:** Steeper learning curve; I could not confirm the current status of the microcontroller-specific docs.
-- **Research note (no link, unverified):** No forum threads read this pass.
+- **Weak at:** Steeper learning curve; the research could not confirm the current status of the microcontroller-specific docs.
 - **Links:** [Repo](https://github.com/apache/tvm)
 - **Popularity:** 13,936 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44151956) · [2](https://news.ycombinator.com/item?id=44145235) · [3](https://news.ycombinator.com/item?id=42384523)
@@ -88,6 +88,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** Brevitas gives PyTorch both post-training quantisation and quantisation-aware training with low-bit weights; QKeras adds drop-in quantised Keras layers. Both feed FPGA and MCU flows such as FINN and hls4ml.
 - **Good at:** Low-bit (below 8) training for extremely small deployments.
 - **Weak at:** Research-oriented; output must be converted for a specific runtime.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Xilinx/brevitas) · [Home](https://github.com/google/qkeras)
 - **Popularity:** 1,605 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Brevitas is a PyTorch library for neural network quantization, with support for both *post-training quantization (PTQ)* and *quantization-aware training (QAT)*.” [source](https://github.com/Xilinx/brevitas)
@@ -150,7 +151,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** PyTorch's native edge stack: capture a model with torch.export, quantise and delegate to a backend, including Arm Ethos-U NPUs and Cortex-M targets, and run via a small C++ runtime.
 - **Good at:** PyTorch-native path to Ethos-U boards (Arm publishes int8 ExecuTorch models for the Alif E8); extremely active.
 - **Weak at:** Younger than TFLM; microcontroller footprint is larger than minimal interpreters.
-- **Research note (no link, unverified):** No forum threads read; Arm and Alif model uploads show real MCU-class use.
+- **Research note (no link, unverified):** Arm and Alif model uploads show real MCU-class use.
 - **Links:** [Repo](https://github.com/pytorch/executorch) · [Home](https://huggingface.co/Arm/qai-quicksrnetsmall-int8-ethos-u-executorch-alif-dk-e8)
 - **Popularity:** 5,209 GitHub stars · 90 recent downloads · licence on record: bsd-3-clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48655974) · [2](https://news.ycombinator.com/item?id=49248246)
@@ -162,6 +163,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** An MLIR-based compiler and runtime that lowers models to a unified IR from datacenter to mobile and embedded targets.
 - **Good at:** Modern compiler architecture and very active development.
 - **Weak at:** Embedded paths are less documented than TFLM.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/iree-org/iree) · [Home](https://iree.dev/)
 - **Popularity:** 4,041 GitHub stars · licence on record: Apache-2.0
 
@@ -172,6 +174,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** Google's on-device runtime (formerly TensorFlow Lite) whose converter and int8 quantisation specification are what TFLM and CMSIS-NN consume.
 - **Good at:** The common upstream format for MCU models; nightly wheel builds.
 - **Weak at:** Training-side tooling now lives in several different repos.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/google-ai-edge/LiteRT)
 - **Popularity:** 3,642 GitHub stars · licence on record: Apache-2.0
 
@@ -194,6 +197,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** Reference models and benchmarking code for keyword spotting, visual wake words, image classification and anomaly detection on microcontrollers, built on TFLM.
 - **Good at:** Lets you compare compilers and chips on equal footing; ships quantised reference models.
 - **Weak at:** Reference models are small and dated.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mlcommons/tiny)
 - **Popularity:** 493 GitHub stars · licence on record: Apache-2.0
 
@@ -237,7 +241,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** Converts and quantises models for STM32 (including the STM32N6 NPU), with a zoo covering HAR, audio events, hand posture, pose, detection, depth and speech enhancement, now browsed through the ST Edge AI Model Explorer.
 - **Good at:** The most complete vendor path with ready models for many tasks and YAML-driven train, quantise, benchmark, deploy services.
 - **Weak at:** ST-only; the old modelzoo repo is deprecated in favour of the Explorer.
-- **Research note (no link, unverified):** No forum threads read this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/STMicroelectronics/stm32ai-modelzoo-services) · [Home](https://edgeai.st.com/model-explorer/models)
 - **Popularity:** 174 GitHub stars
 
@@ -263,6 +267,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** TF MOT offers Keras quantisation and weight-pruning APIs; TinyNeuralNetwork is a PyTorch compression framework with pruning, quantisation and conversion used in Alibaba deployments.
 - **Good at:** Mainstream paths to int8 models for TFLite and MCU converters.
 - **Weak at:** Not MCU-specific; output formats vary.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/tensorflow/model-optimization) · [Home](https://github.com/alibaba/TinyNeuralNetwork)
 - **Popularity:** 1,587 GitHub stars · licence on record: Apache-2.0
 
@@ -273,6 +278,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** TI's open toolkit for training, quantising, compiling and benchmarking models for its edge AI parts, with a model zoo and a 2026 release tied to TIDL tools.
 - **Good at:** End-to-end open training to deployment for TI parts.
 - **Weak at:** TI hardware only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/TexasInstruments/edgeai-tensorlab)
 - **Popularity:** 98 GitHub stars
 
@@ -295,6 +301,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** Glow was PyTorch's ahead-of-time ML compiler (with bundles for Arm); tinymlgen simply exports a TFLite model as a C array for Arduino.
 - **Good at:** Historical reference points for AOT compilation and the simplest Arduino export.
 - **Weak at:** Both stale (Glow last commit May 2024, tinymlgen 2020).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/pytorch/glow) · [Home](https://github.com/eloquentarduino/tinymlgen)
 - **Popularity:** 3,317 GitHub stars · licence on record: Apache-2.0
 
@@ -318,7 +325,6 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** Algorithms designed to fit in a few kilobytes (a tree classifier, a prototype nearest-neighbour model, tiny gated RNN cells, DROCC one-class anomaly detection), SeeDot float-to-fixed quantisation, and application demos such as GesturePod gestures and a multi-scale RNN for radar data.
 - **Good at:** Models that run in KB of RAM on an Arduino-class board.
 - **Weak at:** Last commit in late 2022; research toolchain.
-- **Research note (no link, unverified):** No forum discussion read.
 - **Links:** [Repo](https://github.com/microsoft/EdgeML)
 - **Popularity:** 1,698 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=15477156)
@@ -330,6 +336,7 @@ No single open toolchain covers quantise, compile and verify across vendors with
 - **What it does:** A high-level inference library that deploys a Keras model to an MCU with one line of code, supporting Inception, ResNet and DenseNet-style structures and CMSIS-NN backends.
 - **Good at:** Simple Keras-to-C workflow.
 - **Weak at:** Last commit April 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/majianjia/nnom) · [Home](https://majianjia.github.io/nnom/)
 - **Popularity:** 1,169 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NNoM is a high-level inference Neural Network library specifically for microcontrollers.” [source](https://github.com/majianjia/nnom)

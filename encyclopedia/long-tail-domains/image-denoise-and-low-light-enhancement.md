@@ -64,7 +64,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** Python library for self-supervised and supervised denoising of microscopy and scientific images; Noise2Void trains on the noisy images alone with no clean targets.
 - **Good at:** Denoising when no clean ground truth exists, including 3D stacks; very small trainable models.
 - **Weak at:** Assumes noise is independent per pixel, so it fails on structured noise; models are trained per dataset, not general-purpose.
-- **Research note (no link, unverified):** Widely used in life-science imaging (Fiji, ZeroCostDL4Mic and BioImage Model Zoo integrations); the original n2v repo is stale (last push 2024-12) and CAREamics is the active successor. I did not find a forum thread to quote.
+- **Research note (no link, unverified):** Widely used in life-science imaging (Fiji, ZeroCostDL4Mic and BioImage Model Zoo integrations); the original n2v repo is stale (last push 2024-12) and CAREamics is the active successor.
 - **Links:** [Repo](https://github.com/CAREamics/careamics) · [Paper](https://arxiv.org/abs/1811.10980)
 - **Popularity:** 162 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/CAREamics/careamics/pull/396) · [2](https://github.com/CAREamics/careamics/pull/180) · [3](https://github.com/CAREamics/careamics/pull/1055) · [4](https://github.com/CAREamics/careamics/pull/240) · [5](https://github.com/CAREamics/careamics/pull/653)
@@ -76,7 +76,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** Histogram equalisation with a contrast limit, gamma curves and Retinex-style illumination correction to brighten dark images with no learned model.
 - **Good at:** Instant, tiny, predictable brightening and a sensible preprocessing step before detection or OCR.
 - **Weak at:** Raises noise and clips highlights; no understanding of the scene.
-- **Research note (no link, unverified):** No substantial fresh community discussion found; used as the baseline all learned enhancers are measured against.
+- **Research note (no link, unverified):** Used as the baseline all learned enhancers are measured against.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -87,7 +87,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** A very small low-light enhancement network using a channel prior and gamma correction; the LiteRT port is 0.1 MB in fp16 and the smallest model in its zoo.
 - **Good at:** Millisecond-class brightening on phone GPU or NPU and usable on a Raspberry Pi 5 CPU; browser WebGPU build exists.
 - **Weak at:** Quality is bounded by its tiny size; no built-in noise handling.
-- **Research note (no link, unverified):** Found mostly through the LiteRT port's measured on-device timings, which show it running comfortably on phones, a Pi 5 and WebGPU. No forum discussion found.
+- **Research note (no link, unverified):** Found mostly through the LiteRT port's measured on-device timings, which show it running comfortably on phones, a Pi 5 and WebGPU.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT) · [Repo](https://github.com/Shyandram/CPGA-Net-Pytorch)
 - **Popularity:** 14 GitHub stars · 151 recent downloads · licence on record: mit
 
@@ -98,7 +98,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** A CVPR 2025 network that fixes low light, noise and motion blur together, which matters because night photos are usually dark and blurred at once.
 - **Good at:** Joint enhance and deblur in one small model; a pull request added a CPU fallback.
 - **Weak at:** Handles the specific degradations it was trained on; fewer ports than NAFNet.
-- **What people say:** Open pull requests focus on CPU fallback and Hugging Face discoverability rather than bug reports. No substantial forum discussion found.
+- **What people say:** Open pull requests focus on CPU fallback and Hugging Face discoverability rather than bug reports.
 - **Links:** [Hugging Face](https://huggingface.co/Cidaut/DarkIR) · [Repo](https://github.com/cidautai/DarkIR)
 - **Discussion:** [1](https://github.com/cidautai/DarkIR/pull/6)
 - **Popularity:** 373 GitHub stars · 1 Hugging Face likes · licence on record: cc-by-4.0
@@ -164,7 +164,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** A very small blind denoiser whose activations are derived from a Gaussian scale mixture; the card claims it beats DnCNN at lower cost and lands close to DRUNet and Restormer.
 - **Good at:** Tiny footprint with permissive licence, for CPU and edge use.
 - **Weak at:** Brand new, single-author, and the quality claims are the author's own with no independent testing yet.
-- **Research note (no link, unverified):** Too new for substantial discussion; the Hub shows only a small number of downloads and likes so far.
+- **Research note (no link, unverified):** The Hub shows only a small number of downloads and likes so far.
 - **Links:** [Hugging Face](https://huggingface.co/IvmeLabs/Ivme-Denoise-v1)
 - **Popularity:** 8 Hugging Face likes · 137 recent downloads · licence on record: apache-2.0
 
@@ -198,7 +198,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** A non-local means denoiser in OpenCV for gray and colour images and image sequences, a permissively licensed classical option you can call in one line.
 - **Good at:** Dependency-free denoise inside any OpenCV pipeline; fine for light noise and for preprocessing before OCR or detection.
 - **Weak at:** Softens fine detail and needs a hand-tuned strength.
-- **Research note (no link, unverified):** No substantial fresh community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -273,7 +273,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** A PyTorch training and test collection for classic CNN denoisers; DnCNN and FFDNet are tiny and DRUNet is a stronger plug-and-play denoiser prior. Qualcomm AI Hub also publishes a phone-ready DnCNN under MIT.
 - **Good at:** Very small, well understood denoisers you can retrain on your own noise; DnCNN fits on microcontroller-class budgets only in pruned form but phones easily.
 - **Weak at:** Gaussian-noise trained models are weaker on real camera noise than the newer blind denoisers.
-- **Research note (no link, unverified):** Used mainly as a reference and as a baseline in newer papers, for example a 2026 three-million-parameter denoiser compares itself against DnCNN. No substantial fresh community discussion found.
+- **Research note (no link, unverified):** Used mainly as a reference and as a baseline in newer papers, for example a 2026 three-million-parameter denoiser compares itself against DnCNN.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/DnCNN) · [Repo](https://github.com/cszn/KAIR)
 - **Popularity:** 3,534 GitHub stars · 1 Hugging Face likes · licence on record: mit
 - **Discussions that name it:** [1](https://github.com/cszn/KAIR/issues/99) · [2](https://github.com/cszn/KAIR/issues/31) · [3](https://github.com/cszn/KAIR/issues/84) · [4](https://github.com/cszn/KAIR/issues/108) · [5](https://github.com/cszn/KAIR/issues/147)
@@ -285,7 +285,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** The pioneering raw-to-RGB network that turns extremely dark short-exposure raw frames into clean images, with the SID dataset that most later work uses.
 - **Good at:** Shows what learned raw processing can do in near darkness; very permissive.
 - **Weak at:** Tied to specific camera sensors and amplification ratios; later methods are much better and simpler to use.
-- **Research note (no link, unverified):** Still cited as the origin of learned raw low-light work and starred more than 5,000 times; no active community discussion found.
+- **Research note (no link, unverified):** Still cited as the origin of learned raw low-light work and starred more than 5,000 times.
 - **Links:** [Repo](https://github.com/cchen156/Learning-to-See-in-the-Dark)
 - **Popularity:** 5,568 GitHub stars · licence on record: MIT
 
@@ -319,7 +319,7 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** Swin-transformer restoration for denoising, JPEG artefact removal and super-resolution; widely used as a baseline and a building block.
 - **Good at:** Reliable gray and colour denoise and compression-artefact cleanup with a long track record.
 - **Weak at:** Surpassed by Restormer, NAFNet and SCUNet on real noise; last repo update May 2024.
-- **Research note (no link, unverified):** Mostly encountered as a baseline and as the SR option in upscaler apps; no substantial fresh community discussion found.
+- **Research note (no link, unverified):** Mostly encountered as a baseline and as the SR option in upscaler apps.
 - **Links:** [Repo](https://github.com/JingyunLiang/SwinIR)
 - **Popularity:** 5,643 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we propose a strong baseline model SwinIR for image restoration based on the Swin Transformer.” “SwinIR consists of three parts: shallow feature extraction, deep feature extraction and high-quality image reconstruction.” [source](https://github.com/JingyunLiang/SwinIR)

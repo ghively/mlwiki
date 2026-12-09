@@ -65,7 +65,7 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** Whisper transcription on the CTranslate2 engine with int8 and float16 modes for faster, lighter use than the reference Python code.
 - **Good at:** Common default for server-side and batch transcription in Python.
 - **Weak at:** CUDA-centred; Python dependency stack.
-- **Research note (no link, unverified):** Used by many subtitle tools alongside whisper.cpp (a batch subtitle GUI offers both); I read no thread.
+- **Research note (no link, unverified):** Used by many subtitle tools alongside whisper.cpp (a batch subtitle GUI offers both); the research read no thread.
 - **Links:** [Repo](https://github.com/SYSTRAN/faster-whisper)
 - **Popularity:** 27,195 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49358916) · [2](https://github.com/SYSTRAN/faster-whisper/issues/71) · [3](https://github.com/SYSTRAN/faster-whisper/issues/516)
@@ -77,7 +77,7 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** ONNX runtime wrapper for Kokoro text-to-speech.
 - **Good at:** Small, quick CPU TTS with a pip install.
 - **Weak at:** Single model; last push September 2026 per GitHub metadata.
-- **Research note (no link, unverified):** No practitioner thread read; Kokoro is also bundled in KoboldCpp, Lemonade, PocketPal and audio.cpp, indicating wide adoption.
+- **Research note (no link, unverified):** Kokoro is also bundled in KoboldCpp, Lemonade, PocketPal and audio.cpp, indicating wide adoption.
 - **Links:** [Repo](https://github.com/thewh1teagle/kokoro-onnx)
 - **Popularity:** 2,947 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44253430) · [2](https://github.com/thewh1teagle/kokoro-onnx/issues/34) · [3](https://github.com/thewh1teagle/kokoro-onnx/issues/80) · [4](https://github.com/thewh1teagle/kokoro-onnx/issues/11)
@@ -89,7 +89,6 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** Fast local neural text-to-speech with espeak-ng phonemisation, pip install, Python and C/C++ APIs.
 - **Good at:** Real-time voice on tiny hardware and in Home Assistant setups.
 - **Weak at:** The Open Home Foundation is publicly looking for maintainers; GPL licence matters for embedding.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/OHF-Voice/piper1-gpl)
 - **Popularity:** 6,500 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/OHF-Voice/piper1-gpl/issues/7) · [2](https://github.com/OHF-Voice/piper1-gpl/issues/81) · [3](https://github.com/OHF-Voice/piper1-gpl/issues/16)
@@ -101,6 +100,7 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** Takes audio plus a natural-language question and returns a structured decision rather than text. It offers three interfaces: choosing from candidate categories with probabilities, judging whether a proposition about the audio is true (0 to 1), and rating an ordered attribute such as quality on a level scale. It supports whole-file and streaming analysis in 160 ms steps.
 - **Good at:** Yes/no audio questions, picking the most prominent sound from a list, and rating ordered qualities such as speech quality, including frame-by-frame streaming decisions.
 - **Weak at:** It does not generate text responses. Streaming recomputes the causal prefix and does not promise real-time latency. Non-commercial licence limits use.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny)
 - **Popularity:** 15 Hugging Face likes · 833 recent downloads · licence on record: cc-by-nc-sa-4.0
 
@@ -123,7 +123,6 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** ONNX Runtime toolkit for streaming and offline ASR, TTS, VAD, speaker diarisation and identification, keyword spotting, speech enhancement and source separation with APIs in twelve languages.
 - **Good at:** Widest platform list: Android, iOS, HarmonyOS, Raspberry Pi, Jetson, RISC-V boards and NPUs from Rockchip, Qualcomm, Ascend and others.
 - **Weak at:** Platform coverage varies by feature; models are distributed separately; no microcontroller targets.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/k2-fsa/sherpa-onnx)
 - **Popularity:** 16,401 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50287289) · [2](https://news.ycombinator.com/item?id=47331039)
@@ -135,7 +134,7 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** C/C++ port of OpenAI's Whisper speech recognition with Metal, Core ML (Apple Neural Engine), CUDA, Vulkan, ROCm, OpenVINO and Ryzen AI NPU encoder offload, integer quantisation and WebAssembly, iOS and Android builds.
 - **Good at:** Runs from a Raspberry Pi to a browser; the tiny model needs roughly a few hundred MB and large about 4 GB.
 - **Weak at:** Inference only; the CLI expects 16-bit WAV so other formats need conversion.
-- **Research note (no link, unverified):** Widely embedded (Telegram bots, subtitle tools, KoboldCpp, Lemonade); I read no specific thread.
+- **Research note (no link, unverified):** Widely embedded (Telegram bots, subtitle tools, KoboldCpp, Lemonade); the research read no specific thread.
 - **Links:** [Repo](https://github.com/ggml-org/whisper.cpp)
 - **Popularity:** 55,809 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50570433) · [2](https://news.ycombinator.com/item?id=50373071) · [3](https://news.ycombinator.com/item?id=50071395)
@@ -147,7 +146,6 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** GGML text-to-speech for Parler TTS, Kokoro, Dia and Orpheus, with GGUF conversion and quantisation for the Parler models.
 - **Good at:** Early proof that TTS can run in ggml with Metal.
 - **Weak at:** Proof of concept supported only on macOS and Linux CPU, needs a patched ggml, last push October 2025; audio.cpp covers its models and many more.
-- **Research note (no link, unverified):** No practitioner thread read.
 - **Links:** [Repo](https://github.com/mmwillet/TTS.cpp)
 - **Popularity:** 252 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/mmwillet/TTS.cpp/pull/65) · [2](https://github.com/mmwillet/TTS.cpp/pull/117)

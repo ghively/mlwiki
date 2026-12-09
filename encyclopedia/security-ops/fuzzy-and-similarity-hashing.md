@@ -37,6 +37,7 @@ No standard fuzzy hash for semantic or function-level similarity; that is the te
 - **What it does:** Python library for MinHash, weighted MinHash, LSH, LSH Forest, HyperLogLog and HNSW, the standard toolbox for set-similarity near-duplicate search.
 - **Good at:** Near-duplicate detection over millions of documents or feature sets with tunable thresholds.
 - **Weak at:** Works on sets of features you must extract yourself; not a drop-in file hash.
+- **Research note (no link, unverified):** Very widely used for de-duplication.
 - **Links:** [Repo](https://github.com/ekzhu/datasketch)
 - **Popularity:** 2,988 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/ekzhu/datasketch/pull/286) · [2](https://github.com/ekzhu/datasketch/pull/232) · [3](https://github.com/ekzhu/datasketch/pull/53)

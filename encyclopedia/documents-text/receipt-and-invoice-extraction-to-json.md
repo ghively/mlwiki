@@ -193,6 +193,7 @@ Open models still struggle with variable-length lists of line items, multi-page 
 - **What it does:** General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.
 - **Good at:** Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.
 - **Weak at:** Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 23 Hugging Face likes · 65,107 recent downloads · licence on record: apache-2.0
@@ -230,7 +231,7 @@ Open models still struggle with variable-length lists of line items, multi-page 
 - **What it does:** Token-classification fine-tunes on CORD, FUNSD and invoice sets that label OCR words as vendor, date, total and so on.
 - **Good at:** Fast and small on OCR output.
 - **Weak at:** Non-commercial licence; needs OCR and annotated data; brittle on new layouts.
-- **Research note (no link, unverified):** No recent forum thread read; a Hub search shows many abandoned student fine-tunes.
+- **Research note (no link, unverified):** A Hub search shows many abandoned student fine-tunes.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/layoutlmv3-base)
 - **Popularity:** 518 Hugging Face likes · 610,464 recent downloads · licence on record: cc-by-nc-sa-4.0
 

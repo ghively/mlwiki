@@ -38,6 +38,7 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** Audio-language model answering questions about speech, sound and music, including long audio.
 - **Good at:** Long-audio understanding and reasoning across speech, sound and music.
 - **Weak at:** Non-commercial licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/audio-flamingo-3-hf)
 - **Popularity:** 200 Hugging Face likes · 37,857 recent downloads · licence on record: other
 
@@ -98,7 +99,7 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** General audio captioning and understanding models using the Dasheng audio encoder with a Qwen backbone, trained with caption data without task prompts. The 0.6B is pitched as on-device captioning; GGUF builds of both sizes exist and a MiDashengLM-Gen sibling generates audio.
 - **Good at:** Holistic audio description of speech, sound and music at a very small size; Apache licence; GGUF and fp32 builds.
 - **Weak at:** Captioning-first, so less suited to precise instruction following or reasoning; limited community testing.
-- **What people say:** Model-page threads are mostly housekeeping (library metadata, a broken prompt file link); no practitioner write-ups found beyond the vendor's own.
+- **What people say:** Model-page threads are mostly housekeeping (library metadata, a broken prompt file link).
 - **Links:** [Hugging Face](https://huggingface.co/mispeech/midashenglm-0.6b-fp32) · [Repo](https://github.com/xiaomi-research/dasheng-lm)
 - **Discussion:** [1](https://huggingface.co/mispeech/midashenglm-7b-0804-fp32/discussions/2)
 - **Popularity:** 452 GitHub stars · 5 Hugging Face likes · 2,357 recent downloads · licence on record: apache-2.0
@@ -125,7 +126,7 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** A family of small English audio-language models for captioning, question answering and sound, music and speech understanding on clips up to 30 seconds, with mobile ExecuTorch checkpoints and an Android app.
 - **Good at:** By far the smallest audio-QA models, genuinely phone sized, Interspeech 2026 paper with training and export code.
 - **Weak at:** English only, short clips, and no explicit licence from upstream.
-- **What people say:** No community discussion yet; audio.cpp's port notes that upstream has not published a licence file.
+- **What people say:** audio.cpp's port notes that upstream has not published a licence file.
 - **Links:** [Repo](https://github.com/SamsungLabs/samsone)
 - **Discussion:** [1](https://github.com/0xShug0/audio.cpp/issues/484)
 - **Popularity:** 47 GitHub stars

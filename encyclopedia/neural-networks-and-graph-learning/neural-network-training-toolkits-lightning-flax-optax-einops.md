@@ -59,6 +59,7 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** Flax is a neural network library and ecosystem for JAX. Its NNX API lets you define models as regular Python objects with reference sharing and mutability, and it includes layers, utilities and examples for research.
 - **Good at:** It offers flexibility: you fork an example and modify the training loop rather than add features to a framework. It ships common layers (Linear, Conv, norms, attention, LSTM/GRU cells, Dropout) plus utilities for checkpointing, metrics and replicated training, and it runs on CPUs, GPUs and TPUs through JAX.
 - **Weak at:** It requires JAX and a recent Python (3.12 or later), so it is not a drop-in choice for PyTorch-based workflows. It has two APIs, Linen and the newer NNX, so older tutorials and code may not match current guidance.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/google/flax) · [Home](https://flax.readthedocs.io)
 - **Popularity:** 7,373 GitHub stars · licence on record: Apache-2.0
 
@@ -124,6 +125,7 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** Composer is an open-source PyTorch training library from MosaicML built around a Trainer abstraction that simplifies distributed, multi-node training of neural networks such as LLMs, diffusion models, transformers and CNNs.
 - **Good at:** Scaling training from one GPU to large clusters with FSDP/DDP, elastic sharded checkpointing, data streaming, auto-resumption and automatic microbatch sizing to avoid CUDA OOM. It is also customizable through callbacks and a collection of algorithmic speedups, and integrates with cloud storage and experiment trackers.
 - **Weak at:** Aimed at users comfortable with PyTorch and works best on CUDA GPUs; it can run on CPU but without the full benefits. It is overkill for small single-machine experiments or classic non-neural ML, and is not suited to JAX/Flax workflows.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mosaicml/composer) · [Home](http://docs.mosaicml.com)
 - **Popularity:** 5,505 GitHub stars · licence on record: Apache-2.0
 

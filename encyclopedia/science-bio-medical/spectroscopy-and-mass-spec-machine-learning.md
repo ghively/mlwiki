@@ -12,7 +12,7 @@ Small-molecule mass spec has a strong open Python stack (matchms, Spec2Vec, MS2D
 
 ## What's still missing
 
-NMR and IR machine learning have few maintained open tools in this pass; no Reddit threads read.
+NMR and IR machine learning have few maintained open tools when checked.
 
 ## At a glance
 

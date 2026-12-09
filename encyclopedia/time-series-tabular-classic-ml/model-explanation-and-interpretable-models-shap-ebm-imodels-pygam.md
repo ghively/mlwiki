@@ -40,6 +40,7 @@ No standard way to agree on whose explanation to trust; few options for explaini
 - **What it does:** Black-box explanation algorithms (anchors, counterfactuals, integrated gradients, kernel SHAP) with a consistent API.
 - **Good at:** Anchors and counterfactual methods with a clean API.
 - **Weak at:** The licence changed to Business Source, which limits commercial production use without a Seldon agreement; last PyPI release April 2024.
+- **Research note (no link, unverified):** The licence change is the main thing practitioners should note.
 - **Links:** [Repo](https://github.com/SeldonIO/alibi) · [Home](https://pypi.org/project/alibi/)
 - **Popularity:** 2,647 GitHub stars
 

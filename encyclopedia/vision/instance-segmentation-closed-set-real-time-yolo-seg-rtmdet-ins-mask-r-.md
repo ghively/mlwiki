@@ -116,6 +116,7 @@ Permissively licensed real-time instance segmenters that match YOLO's tooling ar
 - **What it does:** Unified detection and segmentation DETR with strong accuracy.
 - **Good at:** Accuracy when you can afford the GPU.
 - **Weak at:** Not real-time on small cards, last update 2023.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/IDEA-Research/MaskDINO)
 - **Popularity:** 1,574 GitHub stars · licence on record: Apache-2.0
 
@@ -137,6 +138,7 @@ Permissively licensed real-time instance segmenters that match YOLO's tooling ar
 - **What it does:** Box-free and conditional-convolution instance segmentation methods.
 - **Good at:** Boundary quality and historical significance.
 - **Weak at:** Licence and maintenance.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/aim-uofa/AdelaiDet)
 - **Popularity:** 3,482 GitHub stars
 
@@ -147,6 +149,7 @@ Permissively licensed real-time instance segmenters that match YOLO's tooling ar
 - **What it does:** Fast query-based instance segmentation in Detectron2.
 - **Good at:** Speed-accuracy balance for its time; permissive.
 - **Weak at:** Last update 2023.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/hustvl/SparseInst)
 - **Popularity:** 622 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “SparseInst presents a new object representation method, *i.e.*, Instance Activation Maps (IAM), to adaptively highlight informative regions of objects for recognition.” “SparseInst is a conceptually novel, efficient, and fully convolutional framework for real-time instance segmentation.” “In contrast to region boxes or anchors (centers), SparseInst adopts a sparse set of instance activation maps as object representation, to highlight informative regions for each foreground objects.” [source](https://github.com/hustvl/SparseInst)
@@ -158,6 +161,7 @@ Permissively licensed real-time instance segmenters that match YOLO's tooling ar
 - **What it does:** First widely used real-time instance segmenter based on prototype masks.
 - **Good at:** MIT licence, simple to read and hack.
 - **Weak at:** Older accuracy and no active development.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/dbolya/yolact)
 - **Popularity:** 5,252 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A simple, fully convolutional model for real-time instance segmentation.” [source](https://github.com/dbolya/yolact)

@@ -12,7 +12,7 @@ DeepForest from the Weecology lab is the default: a torchvision detector of abou
 
 ## What's still missing
 
-There is no open, commercially licensed aerial mammal counter (HerdNet weights are non-commercial), no good open model for thermal-infrared wildlife, and no maintained one-click tool that does crown plus species classification. I could not read Reddit or Hacker News threads in this run, so practitioner voice here comes from GitHub discussions only. No open 3D tree model states a verified VRAM requirement, and none of the LiDAR tools was run on a 16 GB card in this pass.
+There is no open, commercially licensed aerial mammal counter (HerdNet weights are non-commercial), no good open model for thermal-infrared wildlife, and no maintained one-click tool that does crown plus species classification. The research could not read Reddit or Hacker News threads, so practitioner voice here comes from GitHub discussions only. No open 3D tree model states a verified VRAM requirement, and none of the LiDAR tools was run on a 16 GB card.
 
 ## At a glance
 
@@ -103,7 +103,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 - **What it does:** Detector for cattle and other livestock in aerial imagery released alongside the tree and bird models.
 - **Good at:** Simple herd counting from drone tiles.
 - **Weak at:** Narrow training imagery; weights licence unstated on the card.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/weecology/deepforest-livestock) · [Repo](https://github.com/weecology/DeepForest)
 - **Popularity:** 797 GitHub stars · 3 Hugging Face likes · 759 recent downloads · licence on record: MIT
 
@@ -177,6 +177,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 - **What it does:** Fast pipeable airborne-LiDAR toolkit in C++ with an R interface: ground classification, normalisation, canopy height models and classical tree segmentation, successor to lidR workflows.
 - **Good at:** Fast out-of-memory pipelines over large tiles; no GPU needed.
 - **Weak at:** GPL licence; classical algorithms, not deep-learning crown detection.
+- **Research note (no link, unverified):** Actively pushed (last commit Nov 2026) and positioned by its author as the faster successor to lidR.
 - **Links:** [Repo](https://github.com/r-lidar/lasR)
 - **Popularity:** 94 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The lasr library (pronounced "laser") is a C++ library for large scale airborne point cloud processing with C++, R and Python APIs.” “It can read and write .las, .laz, .copc.laz (local and remote storage) and .pcd files, compute metrics using an area-based approach, generate digital canopy models, segment individual trees, decimate point data, and process collections of files using multicore processing strategies.” [source](https://github.com/r-lidar/lasR)
@@ -226,7 +227,6 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 - **What it does:** Individual tree crown delineation in optical remote sensing images combining a neural network with classical post-processing; recent commits in 2026.
 - **Good at:** Open MIT implementation aimed at forestry practitioners.
 - **Weak at:** Only the repository description was read here; details unverified.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/AWF-GAUG/TreeCrownDelineation)
 - **Popularity:** 118 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This package performs automatic delineation of individual tree crowns in remote sensing imagery.” [source](https://github.com/AWF-GAUG/TreeCrownDelineation)
@@ -239,7 +239,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 - **What it does:** Segments individual trees in forest point clouds from ground-based laser scanning, with pretrained weights and a fully automatic pipeline.
 - **Good at:** Open weights, MIT, handles whole plots; authors report it beats the older SegmentAnyTree, ForAINet and TLS2Trees on their data.
 - **Weak at:** Needs an NVIDIA GPU with a matching spconv build; Colab demo currently broken by a CUDA 12.2 and spconv mismatch; the README says without fine-tuning it only matches the algorithm that made its labels.
-- **Research note (no link, unverified):** README warns of a broken Colab demo and spconv version fiddling; three open issues; no external threads read.
+- **Research note (no link, unverified):** README warns of a broken Colab demo and spconv version fiddling; three open issues.
 - **Links:** [Repo](https://github.com/ecker-lab/TreeLearn)
 - **Popularity:** 161 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this study, we propose TreeLearn, a deep learning-based approach for tree instance segmentation of forest point clouds.” “TreeLearn is trained on already segmented point clouds in a data-driven manner, making it less reliant on predefined features and algorithms.” [source](https://github.com/ecker-lab/TreeLearn)
@@ -252,7 +252,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 - **What it does:** The original global bird detector for DeepForest-pytorch; replaced by the Hub-hosted deepforest-bird model.
 - **Good at:** Historical reference.
 - **Weak at:** GPL licence; repository untouched since 2023.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/weecology/BirdDetector)
 - **Popularity:** 12 GitHub stars · licence on record: GPL-3.0
 
@@ -263,7 +263,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 - **What it does:** Estimates 10 m global canopy height from Sentinel-2 using GEDI lidar as training signal; the code behind a widely used global map.
 - **Good at:** Global 10 m coverage; open code.
 - **Weak at:** Sentinel-2 resolution; repository untouched since 2023.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/langnico/global-canopy-height-model)
 - **Popularity:** 195 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The model estimates canopy top height for every Sentinel-2 image pixel and was trained using sparse GEDI LIDAR data as a reference.” [source](https://github.com/langnico/global-canopy-height-model)

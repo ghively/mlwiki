@@ -84,7 +84,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Fortran wildfire spread model using Rothermel and CFFDRS surface spread with level-set front tracking; used for real-time forecasts, burn-probability Monte Carlo and ember spotting.
 - **Good at:** Operationally used in US fire forecasting (Pyrecast); runs from a laptop to a cluster.
 - **Weak at:** Not a standard open-source licence; Linux and Fortran toolchain; configuration via namelist files.
-- **What people say:** Issue tracker shows spotting-model bug fixes and a verification suite in the 1.1 line. No forum thread read.
+- **What people say:** Issue tracker shows spotting-model bug fixes and a verification suite in the 1.1 line.
 - **Links:** [Repo](https://github.com/lautenberger/elmfire)
 - **Discussion:** [1](https://github.com/lautenberger/elmfire/issues/125)
 - **Popularity:** 75 GitHub stars
@@ -97,7 +97,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Global atmospheric chemistry and transport model that simulates pollutants such as ozone, NO2 and aerosols; the Classic configuration runs on a single node or workstation.
 - **Good at:** The scientific reference for air-pollution modelling; coarse global runs are possible without a cluster.
 - **Weak at:** Needs meteorological input data in the tens to hundreds of GB and Fortran build skills; not an ML tool.
-- **Research note (no link, unverified):** Active (pushed Dec 2026). No forum thread read.
+- **Research note (no link, unverified):** Active (pushed Dec 2026).
 - **Links:** [Repo](https://github.com/geoschem/GCClassic)
 - **Popularity:** 30 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “GEOS-Chem is a global 3-D model of atmospheric chemistry driven by meteorological input from the Goddard Earth Observing System (GEOS) of the NASA Global Modeling and Assimilation Office.” [source](https://github.com/geoschem/GCClassic)
@@ -110,7 +110,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Linear regression head on the OceanSAR-1 vision backbone that estimates significant wave height from 256x256 VV Sentinel-1 Wave Mode SAR images.
 - **Good at:** Small enough for CPU and gives wave height from free Sentinel-1 satellite data.
 - **Weak at:** Satellite imagery only: no forecast, just current-state estimation; the card's usage snippet points at the base repo.
-- **Research note (no link, unverified):** Few downloads (about 29) and 2 likes. No forum thread read.
+- **Research note (no link, unverified):** Few downloads (about 29) and 2 likes.
 - **Links:** [Hugging Face](https://huggingface.co/galeio-research/OceanSAR-1-wave)
 - **Family** (as declared on Hugging Face): fine-tuned from [galeio-research/OceanSAR-1](https://huggingface.co/galeio-research/OceanSAR-1)
 - **Popularity:** 2 Hugging Face likes · 29 recent downloads · licence on record: apache-2.0
@@ -135,7 +135,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Fine-tune of Prithvi-EO-2.0 that segments burned area on 512x512 six-band HLS (Landsat/Sentinel-2 harmonised) chips; run with TerraTorch.
 - **Good at:** Post-fire burned-area mapping with a permissive licence.
 - **Weak at:** Fine-tuned on about 800 continental-US chips and evaluated on single timestamps; elsewhere expect retraining.
-- **Research note (no link, unverified):** Hub shows several thousand downloads and community re-uploads that reproduce the fine-tuning. No forum thread read.
+- **Research note (no link, unverified):** Hub shows several thousand downloads and community re-uploads that reproduce the fine-tuning.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-2.0-300M-BurnScars)
 - **Popularity:** 7 Hugging Face likes · 2,991 recent downloads · licence on record: apache-2.0
 
@@ -170,7 +170,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Global ocean emulator that reproduces sea-surface height, currents, temperature and salinity through depth, imitating a climate-model ocean component.
 - **Good at:** Orders-of-magnitude cheaper than running the ocean model; free-tier Colab GPU quickstart.
 - **Weak at:** An ocean-state emulator, not a wave forecaster; no released weights listed in the repo releases.
-- **Research note (no link, unverified):** Active (pushed Dec 2026) but small, ~30 stars. No forum thread read.
+- **Research note (no link, unverified):** Active (pushed Dec 2026) but small, ~30 stars.
 - **Links:** [Repo](https://github.com/m2lines/Samudra) · [Paper](https://arxiv.org/abs/2412.03795)
 - **Popularity:** 30 GitHub stars · licence on record: Apache-2.0
 
@@ -181,6 +181,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Simple regression formulae (using relative humidity and temperature) that convert raw low-cost PurpleAir PM2.5 readings to values closer to regulatory monitors.
 - **Good at:** Trivial to run on any device, widely used on public air-quality maps.
 - **Weak at:** Calibrated for US conditions and one sensor family; high-smoke episodes need the extended form.
+- **Research note (no link, unverified):** Described from the published method.
 
 ### wavespectra
 
@@ -217,7 +218,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Coupled weather-fire model: the WRF atmosphere model with a fire-spread module so fire and wind influence each other.
 - **Good at:** Research-grade fire-atmosphere coupling.
 - **Weak at:** A full atmospheric model; heavy build and compute for realistic domains.
-- **Research note (no link, unverified):** Pushed Nov 2026. No forum thread read.
+- **Research note (no link, unverified):** Pushed Nov 2026.
 - **Links:** [Repo](https://github.com/openwfm/WRF-SFIRE)
 - **Popularity:** 64 GitHub stars
 - **Discussions that name it:** [1](https://github.com/openwfm/WRF-SFIRE/issues/18) · [2](https://github.com/openwfm/WRF-SFIRE/issues/16) · [3](https://github.com/openwfm/WRF-SFIRE/issues/50) · [4](https://github.com/openwfm/WRF-SFIRE/issues/32) · [5](https://github.com/openwfm/WRF-SFIRE/issues/10)
@@ -229,7 +230,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** xarray-based library of climate indicators; among them are fire-weather (FWI) computations that work on gridded model output.
 - **Good at:** Fire-danger indicators on large gridded datasets, with units and metadata handling.
 - **Weak at:** A broad climate library rather than a fire tool; fire indices are a small corner.
-- **Research note (no link, unverified):** Pushed Dec 2026; ~400 stars. No forum thread read.
+- **Research note (no link, unverified):** Pushed Dec 2026; ~400 stars.
 - **Links:** [Repo](https://github.com/Ouranosinc/xclim)
 - **Popularity:** 412 GitHub stars · licence on record: Apache-2.0
 
@@ -240,7 +241,7 @@ No small open neural model for local air-quality forecasts or for wave forecasts
 - **What it does:** Older PyTorch/ONNX vision library from Pyronear with ResNet, MobileNet and RexNet classifiers for wildfire frames; run on a Raspberry Pi.
 - **Good at:** Tiny classifiers that run on very cheap hardware.
 - **Weak at:** Last push April 2024; replaced by the YOLO detectors in pyro-engine.
-- **Research note (no link, unverified):** Hub classifiers from 2022 show only dozens to a few hundred downloads. No forum thread read.
+- **Research note (no link, unverified):** Hub classifiers from 2022 show only dozens to a few hundred downloads.
 - **Links:** [Hugging Face](https://huggingface.co/pyronear/rexnet1_0x) · [Repo](https://github.com/pyronear/pyro-vision)
 - **Popularity:** 65 GitHub stars · 374 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/pyronear/pyro-vision/pull/121) · [2](https://github.com/pyronear/pyro-vision/pull/66) · [3](https://github.com/pyronear/pyro-vision/pull/86) · [4](https://github.com/pyronear/pyro-vision/pull/78)

@@ -40,7 +40,7 @@ A single open framework with fully local defaults and strong echo cancellation a
 
 - **What it does:** Open-source conversational voice agent framework aimed at telephony agents.
 - **Good at:** Phone-call agent building with swappable providers.
-- **Weak at:** Smaller community than Pipecat or LiveKit; I only read the repo summary.
+- **Weak at:** Smaller community than Pipecat or LiveKit; the research only read the repo summary.
 - **What people say:** An open-source orchestration framework for voice agents, aimed at telephony. One user built a dockerized stack from its examples with Whisper, Llama 3 and MeloTTS and reports that Whisper and MeloTTS work fine for their use. A GitHub issue shows its conversation config, with options for latency optimisation, hang-up after silence and interruption handling.
 - **Links:** [Repo](https://github.com/bolna-ai/bolna)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=40870160) · [2](https://github.com/bolna-ai/bolna/issues/225) · [3](https://news.ycombinator.com/item?id=41259336)
@@ -66,7 +66,8 @@ A single open framework with fully local defaults and strong echo cancellation a
 
 - **What it does:** Offline voice agent framework for robots with agents, skills, workflows, ROS2 integration and 16 languages, running on CPU, CUDA or Metal with no cloud.
 - **Good at:** Fully offline robot voice pipelines.
-- **Weak at:** Very new and tiny community; I only read the repo summary.
+- **Weak at:** Very new and tiny community; the research only read the repo summary.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/nrl-ai/edgevox)
 - **Popularity:** 19 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Offline voice agent framework for robots and desktop apps.” “Agents are the program model — write @tool and @skill functions in Python; compose them with Sequence, Fallback, Loop, Parallel, and Router workflows; delegate across agents with OpenAI-SDK-style handoffs.” [source](https://github.com/nrl-ai/edgevox)
@@ -198,6 +199,7 @@ A single open framework with fully local defaults and strong echo cancellation a
 - **What it does:** Library for voice-based LLM apps that connects to phone calls and meetings.
 - **Good at:** Was an early popular option for phone agents.
 - **Weak at:** No commits since late 2024 and the README asks for community maintainers.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/vocodedev/vocode-core)
 - **Popularity:** 3,811 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Vocode is an open source library that makes it easy to build voice-based LLM apps.” [source](https://github.com/vocodedev/vocode-core)

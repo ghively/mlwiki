@@ -92,7 +92,7 @@ No single open model does skew, dewarp and illumination correction jointly with 
 - **What it does:** SIGGRAPH Asia 2025 method that uses a generative approach to dewarping with a released implementation.
 - **Good at:** Recent research approach aimed at harder distortions.
 - **Weak at:** Small community (about 37 stars) and AGPL licence.
-- **Research note (no link, unverified):** No practitioner discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/hanquansanren/DvD)
 - **Popularity:** 37 GitHub stars · licence on record: AGPL-3.0
 
@@ -130,7 +130,7 @@ No single open model does skew, dewarp and illumination correction jointly with 
 - **What it does:** Classifies a whole document image into 0, 90, 180 or 270 degrees so it can be rotated upright before OCR. Used as the first step of PaddleOCR's doc_preprocessor pipeline.
 - **Good at:** Tiny and fast; drop-in for scans and ID photos with mixed orientation.
 - **Weak at:** Only four right-angle classes; does not estimate arbitrary skew. The card says a single model is limited and the pipeline handles harder cases.
-- **Research note (no link, unverified):** Widely downloaded because it is the default orientation stage in PaddleOCR 3.x; no complaints found in this sweep.
+- **Research note (no link, unverified):** Widely downloaded because it is the default orientation stage in PaddleOCR 3.x; no complaints found.
 - **Links:** [Hugging Face](https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_doc_ori) · [Repo](https://github.com/PaddlePaddle/PaddleOCR)
 - **Popularity:** 93,646 GitHub stars · 24 Hugging Face likes · 314,672 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Document Image Orientation Classification Module is primarily designed to distinguish the orientation of document images and correct them through post-processing.” “A document image classification model based on PP-LCNet_x1_0, with four categories: 0°, 90°, 180°, and 270°.” “The Document Image Preprocessing Pipeline integrates two key functions: document orientation classification and geometric distortion correction.” [source](https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_doc_ori)
@@ -142,7 +142,7 @@ No single open model does skew, dewarp and illumination correction jointly with 
 - **What it does:** Tells whether a cropped text line is upright or upside down (0 or 180 degrees) so recognition runs the right way round.
 - **Good at:** Fixing flipped lines after text detection; very cheap.
 - **Weak at:** Line-level only; does not handle vertical text beyond what it was trained for.
-- **Research note (no link, unverified):** Part of the standard PP-OCR pipeline; little separate discussion.
+- **Research note (no link, unverified):** Part of the standard PP-OCR pipeline.
 - **Links:** [Hugging Face](https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_textline_ori) · [Repo](https://github.com/PaddlePaddle/PaddleOCR)
 - **Popularity:** 93,646 GitHub stars · 8 Hugging Face likes · 101,766 recent downloads · licence on record: apache-2.0
 

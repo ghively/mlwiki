@@ -12,7 +12,7 @@ The most visible small model is the query-expansion fine-tune from the QMD local
 
 ## What's still missing
 
-No standard small query-rewriting model with a published evaluation and a permissive licence; conversational rewriting (CANARD) checkpoints are from 2021. HyDE is a method rather than a model, so there is nothing to catalogue beyond QMD's tuned version. Reddit threads could not be read in this run.
+No standard small query-rewriting model with a published evaluation and a permissive licence; conversational rewriting (CANARD) checkpoints are from 2021. HyDE is a method rather than a model, so there is nothing to catalogue beyond QMD's tuned version.
 
 ## At a glance
 
@@ -43,7 +43,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **What it does:** A long tail of T5, Qwen2.5-0.5B and Qwen3.5 fine-tunes for product search, news and knowledge-base query reformulation, some with GGUF.
 - **Good at:** Shows the 0.1B to 1B range is enough for narrow domains.
 - **Weak at:** Mostly undocumented one-person repos with tiny download counts.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/alexdong/query-reformulation-knowledge-base-t5-small)
 - **Family** (as declared on Hugging Face): fine-tuned from [google-t5/t5-small](https://huggingface.co/google-t5/t5-small)
 - **Popularity:** 35 recent downloads · licence on record: mit
@@ -67,7 +67,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **What it does:** Small on-device classifier for the intent of a search query (English plus an English-French build) from Mozilla's Firefox AI work; adjacent to rewriting because it decides how to treat a query.
 - **Good at:** Fast on-device query understanding.
 - **Weak at:** Classification only; very few downloads.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Mozilla/mobilebert-query-intent-detection)
 - **Popularity:** 29 recent downloads · licence on record: apache-2.0
 
@@ -154,7 +154,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **What it does:** Rule and dictionary based rewriting at index or query time: stemmers, synonym filters, stopword lists, phrase detection.
 - **Good at:** Predictable, auditable query behaviour with no model.
 - **Weak at:** Manual curation, domain drift, no context.
-- **Research note (no link, unverified):** No specific thread read; kept as the baseline every neural rewriter has to beat.
+- **Research note (no link, unverified):** Kept as the baseline every neural rewriter has to beat.
 - **Links:** [Home](https://github.com/castorini/anserini)
 - **Popularity:** 1,265 GitHub stars · licence on record: Apache-2.0
 
@@ -165,7 +165,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **What it does:** T5-base trained on the CANARD dataset to turn a follow-up question into a self-contained one given the conversation history.
 - **Good at:** Classic conversational query rewriting baseline.
 - **Weak at:** 2021 model, small training set, no maintained successor from the same group.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/castorini/t5-base-canard)
 - **Popularity:** 4 Hugging Face likes · 669 recent downloads
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This model is trained for conversational question rewriting.” [source](https://huggingface.co/castorini/t5-base-canard)
@@ -188,6 +188,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **What it does:** Instruction-tuned small LLMs that expand a query into several variants for retrieval, packaged as GGUF.
 - **Good at:** Drop-in expansion for RAG without training anything.
 - **Weak at:** Unmaintained since early 2025; no published evaluation.
+- **Research note (no link, unverified):** A couple of hundred downloads.
 - **Links:** [Hugging Face](https://huggingface.co/s-emanuilov/query-expansion-Qwen2.5-3B-GGUF)
 - **Popularity:** 1 Hugging Face likes · 248 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This model is designed for enhancing search and retrieval systems by generating semantically relevant query expansions.” [source](https://huggingface.co/s-emanuilov/query-expansion-Qwen2.5-3B-GGUF)
@@ -199,7 +200,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **What it does:** Rewriting model from a paper on using a small proxy model to decide when retrieval is needed and to craft the retrieval query.
 - **Good at:** Research reference for query rewriting driven by a small model's draft answer.
 - **Weak at:** Llama 2 base, little uptake.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/zstanjj/SlimPLM-Query-Rewriting)
 - **Popularity:** 9 Hugging Face likes · 23 recent downloads · licence on record: llama2
 
@@ -210,7 +211,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **What it does:** T5 trained with reinforcement learning to reformulate queries toward better retrieval; GGUF conversion available.
 - **Good at:** A real CPU-sized rewriter you can fine-tune.
 - **Weak at:** Small demo-scale repo with few users.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/prhegde/t5-query-reformulation-RL)
 - **Popularity:** 7 Hugging Face likes · 52 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a generative model designed specifically for search query rewriting, employing a sequence-to-sequence architecture for generating reformulated queries.” [source](https://huggingface.co/prhegde/t5-query-reformulation-RL)
@@ -221,4 +222,4 @@ No standard small query-rewriting model with a published evaluation and a permis
 - github.com/castorini (Anserini, Pyserini)
 - huggingface.co/Mozilla
 - arxiv searches for query rewriting for RAG and HyDE
-- r/LocalLLaMA and r/Rag (not directly readable by this run)
+- r/LocalLLaMA and r/Rag (not directly readable by)

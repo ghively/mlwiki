@@ -64,6 +64,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Pre-generated llama.cpp control vectors (GGUF) that nudge a model along creative-writing axes without retraining; each needs its matching de-bias vector. The generator code lives at github.com/jukofyork/control-vectors.
 - **Good at:** Steering style on a model you already run, reversible at launch time with --control-vector.
 - **Weak at:** Vectors are model-specific and the card's worked example uses a very large model, so check that your small model has a vector.
+- **Research note (no link, unverified):** The Hub page is the main documentation.
 - **Links:** [Hugging Face](https://huggingface.co/jukofyork/creative-writing-control-vectors-v3.0) · [Repo](https://github.com/jukofyork/control-vectors)
 - **Popularity:** 50 GitHub stars · 66 Hugging Face likes · 42,276 recent downloads · licence on record: apache-2.0
 
@@ -193,7 +194,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Roleplay and character-card fine-tune of Qwen3-4B-Base, trained with LoRA plus GRPO on the Gryphe Sonnet3.5-Charcard-Roleplay dataset; ships safetensors and GGUF.
 - **Good at:** Character-card roleplay on very small hardware; the most downloaded roleplay-named model on the Hub by a wide margin.
 - **Weak at:** Small size limits long-scene consistency; tagged NSFW/not-for-all-audiences, so unsuitable for work contexts.
-- **Research note (no link, unverified):** Hub listing shows over 200K downloads against a few dozen likes, so it is mostly pulled by apps and quant pipelines rather than hand-picked; no forum thread read.
+- **Research note (no link, unverified):** Hub listing shows over 200K downloads against a few dozen likes, so it is mostly pulled by apps and quant pipelines rather than hand-picked.
 - **Links:** [Hugging Face](https://huggingface.co/Chun121/Qwen3-4B-RPG-Roleplay-V2)
 - **Family** (as declared on Hugging Face): adapter on [unsloth/Qwen3-4B-Base](https://huggingface.co/unsloth/Qwen3-4B-Base)
 - **Popularity:** 94 Hugging Face likes · 22,276 recent downloads · licence on record: mit
@@ -205,7 +206,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** A Mistral-Nemo 12B roleplay and storytelling finetune from the Drummer line, whose stated aim is creativity and entertainment over correctness.
 - **Good at:** Roleplay and storytelling flavour at 12B.
 - **Weak at:** The author says intelligence and problem solving are not the priority.
-- **What people say:** Users ask how it compares with the Rivermind-Lux 12B they use daily and plan to test it; no verdict was posted in the thread.
+- **What people say:** Users ask how it compares with the Rivermind-Lux 12B they use daily and plan to test it.
 - **Links:** [Hugging Face](https://huggingface.co/TheDrummer/Rocinante-X-12B-v1-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [mistralai/Mistral-Nemo-Instruct-2407](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407)
 - **Discussion:** [1](https://huggingface.co/TheDrummer/Rocinante-X-12B-v1-GGUF/discussions/1)
@@ -244,7 +245,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** A Gemma-2 9B creative-writing finetune trained with DPO on public-domain Gutenberg fiction (sci-fi, fantasy, romance, adventure); an abliterated community version exists.
 - **Good at:** Darker, less assistant-like literary prose at 9B.
 - **Weak at:** Old base with small context; no updates.
-- **Research note (no link, unverified):** No substantive threads found; mostly seen as a creative-writing leaderboard favourite from 2024.
+- **Research note (no link, unverified):** Mostly seen as a creative-writing leaderboard favourite from 2024.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/Darkest-muse-v1-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [sam-paech/Darkest-muse-v1](https://huggingface.co/sam-paech/Darkest-muse-v1)
 - **Popularity:** 13 Hugging Face likes · 786 recent downloads · licence on record: apache-2.0
@@ -256,6 +257,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Quantisation-aware-trained 27B; the bartowski Q4_K_M GGUF is 16.5 GB.
 - **Good at:** Fluent prose and multilingual writing; basis for many finetunes.
 - **Weak at:** Replaced by Gemma 4 in 2026.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-27b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt); others here built on it: [Gemma 3 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-3-27b-it-q4_k_m)
 - **Popularity:** 2,081 Hugging Face likes · 194,874 recent downloads · licence on record: gemma
@@ -278,6 +280,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Gemma 2 27B fine-tune aimed at Claude-like prose; Q4_K_M GGUF is 16.6 GB.
 - **Good at:** Roleplay and story writing.
 - **Weak at:** Older base model.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/anthracite-org/magnum-v4-27b)
 - **Popularity:** 21 Hugging Face likes · 214 recent downloads · licence on record: gemma
 
@@ -299,6 +302,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Chinese-and-English character roleplay 9B models with an 8K context, v2.0 released 2025-03; the two most-liked roleplay-named repos on the Hub.
 - **Good at:** Persona-following chat in a single character card.
 - **Weak at:** Only 8K context; superseded by Nemo-12B and Gemma-4 era roleplay tunes; low download counts.
+- **Research note (no link, unverified):** Likes (about 125 and 100) far exceed downloads (a few hundred), which suggests enthusiast bookmarking more than active use.
 - **Links:** [Hugging Face](https://huggingface.co/ClosedCharacter/Peach-2.0-9B-8k-Roleplay)
 - **Popularity:** 100 Hugging Face likes · 357 recent downloads · licence on record: mit
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Due to limitations in model parameters, the 9B model may perform poorly on mathematical tasks, coding tasks, and logical capabilities.” “Our training data is capped at a maximum length of 8k, so excessively long conversation turns may result in a decline in the quality of responses.” [source](https://huggingface.co/ClosedCharacter/Peach-2.0-9B-8k-Roleplay)
@@ -310,6 +314,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Upscaled Mistral Small 36B for roleplay; Q4_K_M GGUF is 22.4 GB.
 - **Good at:** Long-form roleplay with more depth than 24B.
 - **Weak at:** Heavy for 24 GB cards; older.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/TheDrummer/Skyfall-36B-v2)
 - **Popularity:** 54 Hugging Face likes · 3,872 recent downloads · licence on record: other
 

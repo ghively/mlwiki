@@ -48,7 +48,7 @@ No open, real-audio scam-call classifier from a serious team. Phone-vendor scam 
 - **What it does:** Transformer distilled from a larger teacher on about 300K hours of Roblox voice chat. It scores up to 30 seconds of 16 kHz audio against abuse heads (discrimination, harassment, sexual content, illegal and regulated content, dating and romantic, profanity, privacy and personal-information requests, disruptive audio) and reports language.
 - **Good at:** Direct audio-in toxicity scoring across 30 languages without a transcription step; calibrated per language to a low false-positive operating point.
 - **Weak at:** Calibrated to Roblox's voice chat and policy; recall is much lower in some languages than others and the labels reflect one platform's rules.
-- **What people say:** Earlier-version discussions asked for the smaller distilled model, and the team's later releases answered that. No third-party deployment reports found.
+- **What people say:** Earlier-version discussions asked for the smaller distilled model, and the team's later releases answered that.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/voice-safety-classifier-v3) · [Repo](https://github.com/Roblox/voice-safety-classifier)
 - **Discussion:** [1](https://huggingface.co/Roblox/voice-safety-classifier/discussions/1)
 - **Popularity:** 105 GitHub stars · 7 Hugging Face likes · 159 recent downloads · licence on record: apache-2.0
@@ -61,6 +61,7 @@ No open, real-audio scam-call classifier from a serious team. Phone-vendor scam 
 - **What it does:** Android service that, after you answer a call from an unknown number, watches whether you open a banking, UPI or remote-access app, then shows a warning overlay, speaks a Hindi warning and texts a guardian contact, all on the device.
 - **Good at:** A privacy-friendly rule-based approach that targets the moment of money transfer rather than the audio.
 - **Weak at:** Does not listen to the call, is tuned to Indian scam patterns, and is a one-person project.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/OrangeAKA/saaya)
 - **Popularity:** 2 GitHub stars
 
@@ -71,6 +72,7 @@ No open, real-audio scam-call classifier from a serious team. Phone-vendor scam 
 - **What it does:** Graph-attention network over raw audio that tells bona fide speech from spoofed or synthetic speech, the standard baseline for call screening against cloned voices.
 - **Good at:** Very small and fast; easy to reproduce.
 - **Weak at:** Trained on ASVspoof-style data, so new voice generators and phone codecs hurt it; no commits since 2023.
+- **Research note (no link, unverified):** The Audio deepfake detection category covers this area in more depth.
 - **Links:** [Repo](https://github.com/clovaai/aasist)
 - **Popularity:** 318 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/clovaai/aasist/issues/7) · [2](https://github.com/clovaai/aasist/issues/11) · [3](https://github.com/clovaai/aasist/issues/5)
@@ -82,7 +84,7 @@ No open, real-audio scam-call classifier from a serious team. Phone-vendor scam 
 - **What it does:** Several text classifiers (BERT, LSTM, GRU, CNN) that label a caller-dialogue transcript as scam or legitimate.
 - **Good at:** A simple starting point for a transcript-based scam flag.
 - **Weak at:** The cards report flawless results on their own split and are otherwise blank, which suggests small easy data; do not trust on real calls without testing.
-- **Research note (no link, unverified):** Downloads are in single digits; no threads found.
+- **Research note (no link, unverified):** Downloads are in single digits.
 - **Links:** [Hugging Face](https://huggingface.co/BothBosu/bert-caller-dialogue-scam-classifier-v1.0)
 - **Family** (as declared on Hugging Face): fine-tuned from [BERT (base uncased/cased, large, multilingual)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#bert-base-uncasedcased-large-multilingual)
 - **Popularity:** 6 recent downloads · licence on record: apache-2.0

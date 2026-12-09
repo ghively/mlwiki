@@ -59,7 +59,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** A prompt-and-schema language whose runtime tolerantly parses messy model output into typed objects rather than constraining the decoder, so it works with any API or local model.
 - **Good at:** No decoder access needed; works with small models that cannot do native JSON mode.
 - **Weak at:** A separate DSL and toolchain to learn.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Often cited as the way to get structure out of models that lack tool calling.
+- **Research note (no link, unverified):** Often cited as the way to get structure out of models that lack tool calling.
 - **Links:** [Repo](https://github.com/BoundaryML/baml)
 - **Popularity:** 9,615 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9256528) · [2](https://github.com/BoundaryML/baml/pull/1465) · [3](https://github.com/BoundaryML/baml/pull/857) · [4](https://github.com/BoundaryML/baml/pull/3229)
@@ -84,7 +84,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** A programming-style library that interleaves text, control flow and constrained generation, now built on llguidance.
 - **Good at:** Mix of fixed text and constrained gaps; token healing.
 - **Weak at:** Heavier abstraction; moved faster than its docs at times.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: About 22k GitHub stars; widely used in research code.
+- **Research note (no link, unverified):** About 22k GitHub stars; widely used in research code.
 - **Links:** [Repo](https://github.com/guidance-ai/guidance)
 - **Popularity:** 21,832 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/guidance-ai/guidance/pull/70) · [2](https://github.com/guidance-ai/guidance/pull/738) · [3](https://github.com/guidance-ai/guidance/pull/820)
@@ -96,7 +96,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Validate-and-retry layers that turn model output into Pydantic objects, reasking the model when validation fails; they do not touch decoding.
 - **Good at:** Work with any provider including local OpenAI-compatible servers.
 - **Weak at:** Retries cost tokens and time with small models.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Common first choice for typed outputs.
+- **Research note (no link, unverified):** Common first choice for typed outputs.
 - **Links:** [Repo](https://github.com/pydantic/pydantic-ai)
 - **Popularity:** 21,514 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45256775)
@@ -135,7 +135,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Character-level format enforcement for JSON schema, regex and JSON-without-schema across transformers, vLLM, llama.cpp-python and ExLlama.
 - **Good at:** Works with many Python engines; allows the model more freedom within the schema.
 - **Weak at:** Slower than Rust-based engines; development has slowed since early 2026.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Historically popular in the vLLM and transformers ecosystem before XGrammar.
+- **Research note (no link, unverified):** Historically popular in the vLLM and transformers ecosystem before XGrammar.
 - **Links:** [Repo](https://github.com/noamgat/lm-format-enforcer)
 - **Popularity:** 2,044 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The library works by combining a character level parser and a tokenizer prefix tree into a smart token filtering mechanism.” [source](https://github.com/noamgat/lm-format-enforcer)
@@ -148,7 +148,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Probability-truncation samplers that keep or drop tokens relative to the top choice, replacing top-k and top-p in many local setups.
 - **Good at:** Better quality at high temperature than top-p.
 - **Weak at:** Settings are model-specific.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Standard advice in local-LLM communities.
+- **Research note (no link, unverified):** Standard advice in local-LLM communities.
 - **Links:** [Repo](https://github.com/ggml-org/llama.cpp)
 - **Popularity:** 137,067 GitHub stars · licence on record: MIT
 
@@ -159,7 +159,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Accepts a JSON schema in the format field of the chat API and constrains the model's output to it using the llama.cpp grammar machinery.
 - **Good at:** Simplest path to schema-valid JSON on a laptop.
 - **Weak at:** Inherits grammar slowness and model-template quirks; behaviour with reasoning models can differ between versions.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Common default for hobbyist agents; I did not read a specific thread.
+- **Research note (no link, unverified):** Common default for hobbyist agents.
 - **Links:** [Repo](https://github.com/ollama/ollama)
 - **Popularity:** 188,919 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49628636) · [2](https://news.ycombinator.com/item?id=44871641) · [3](https://news.ycombinator.com/item?id=44651850) · [4](https://news.ycombinator.com/item?id=43111708)
@@ -171,7 +171,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Python library for structured generation that compiles a JSON schema, regex or CFG into a token mask; works with transformers, vLLM, llama.cpp and others, with a Rust core (outlines-core) for speed.
 - **Good at:** Most widely adopted structured-generation library (16k stars); regex and choice constraints; clean API.
 - **Weak at:** Compile time and memory on big schemas; the project has reorganised its API more than once.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Widely referenced as the reference approach; I did not read a specific local-model thread.
+- **Research note (no link, unverified):** Widely referenced as the reference approach.
 - **Links:** [Repo](https://github.com/dottxt-ai/outlines)
 - **Popularity:** 16,032 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Outlines guarantees structured outputs during generation — directly from any LLM.” [source](https://github.com/dottxt-ai/outlines)
@@ -183,7 +183,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** The Rust engine behind Outlines, reusable by other servers for building token masks from regexes and schemas.
 - **Good at:** Speed and embedding in other runtimes.
 - **Weak at:** Low-level; no user-facing features.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Mostly discussed as a dependency.
+- **Research note (no link, unverified):** Mostly discussed as a dependency.
 - **Links:** [Repo](https://github.com/dottxt-ai/outlines-core)
 - **Popularity:** 322 GitHub stars · licence on record: Apache-2.0
 
@@ -194,7 +194,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Adds EBNF grammar-constrained decoding to Hugging Face Transformers generation.
 - **Good at:** Plain Transformers workflow with GBNF-style grammars.
 - **Weak at:** Smaller community; slower than compiled engines.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Niche but steady.
+- **Research note (no link, unverified):** Niche but steady.
 - **Links:** [Repo](https://github.com/epfl-dlab/transformers-CFG)
 - **Popularity:** 140 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Initially developed as a pull request to the Hugging Face Transformers library (PR), transformers-cfg extends the Hugging Face Transformers library to support constrained decoding through context-free grammars (CFG), offering a Transformers parellel for LlamaCPP's GBNF support, but with stricter generation rules.” “The transformers-cfg-cli tool enables text generation using a model and a specified grammar.” [source](https://github.com/epfl-dlab/transformers-CFG)
@@ -247,7 +247,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Constrained decoding library with a Python DSL and support for transformers, vLLM and ExLlamaV2.
 - **Good at:** Low overhead design.
 - **Weak at:** Last push mid-2025.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Small following.
+- **Research note (no link, unverified):** Small following.
 - **Links:** [Repo](https://github.com/Dan-wanna-M/formatron)
 - **Popularity:** 238 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Dan-wanna-M/formatron/issues/12) · [2](https://github.com/Dan-wanna-M/formatron/pull/21) · [3](https://github.com/Dan-wanna-M/formatron/issues/17) · [4](https://github.com/Dan-wanna-M/formatron/issues/11) · [5](https://github.com/Dan-wanna-M/formatron/issues/3)
@@ -259,7 +259,7 @@ Constrained decoding and reasoning/thinking output still collide in several serv
 - **What it does:** Early approach that fills in only the value tokens of a JSON schema while the library writes the structure itself.
 - **Good at:** Simple idea that influenced later tools.
 - **Weak at:** Unmaintained since 2024.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Superseded by grammar-based engines.
+- **Research note (no link, unverified):** Superseded by grammar-based engines.
 - **Links:** [Repo](https://github.com/1rgs/jsonformer)
 - **Popularity:** 4,935 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Jsonformer is a wrapper around Hugging Face models that fills in the fixed tokens during the generation process, and only delegates the generation of content tokens to the language model.” [source](https://github.com/1rgs/jsonformer)

@@ -46,6 +46,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Qwen2.5-32B-based medical reasoning LLM with patient-simulation RL training.
 - **Good at:** Medical reasoning and consultation-style dialogue; Q4_K_M 19.9 GB (bartowski).
 - **Weak at:** Large for 24 GB GPUs with long context; weaker outside medicine.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/baichuan-inc/Baichuan-M2-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-32B](https://huggingface.co/Qwen/Qwen2.5-32B)
 - **Popularity:** 128 Hugging Face likes · 3,864 recent downloads · licence on record: apache-2.0
@@ -68,6 +69,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** ModernBERT encoder continued-pretrained on biomedical and clinical text, with a long context window and fast inference; embedding and ONNX derivatives exist.
 - **Good at:** Long inputs (thousands of tokens) for full notes; faster than older BERT variants.
 - **Weak at:** Newer, fewer ready-made task heads; needs fine-tuning.
+- **Research note (no link, unverified):** Community embedding and GGUF conversions have appeared on the Hub, a sign of uptake.
 - **Links:** [Hugging Face](https://huggingface.co/thomas-sounack/BioClinical-ModernBERT-base)
 - **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large)
 - **Popularity:** 37 Hugging Face likes · 7,420 recent downloads · licence on record: mit
@@ -104,6 +106,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Zero-shot named-entity recognition: you give any entity label in plain text and it tags matching spans, tuned for biomedical text.
 - **Good at:** No fine-tuning for new labels; bi-encoder variants for many labels.
 - **Weak at:** Generally less accurate than a fine-tuned single-type model; handling of long text is limited.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Ihor/gliner-biomed-large-v1.0)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/deberta-v3-large](https://huggingface.co/microsoft/deberta-v3-large)
 - **Popularity:** 19 Hugging Face likes · 3,391 recent downloads · licence on record: apache-2.0
@@ -116,6 +119,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Qwen3-32B-based medical reasoning model with long chain of thought.
 - **Good at:** Medical QA with explicit reasoning traces; Q4_K_M 19.8 GB (mradermacher).
 - **Weak at:** Preview release; long thinking output inflates context memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intelligent-Internet/II-Medical-32B-Preview)
 - **Popularity:** 53 Hugging Face likes · 520 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Please note that It’s not suitable for medical use.” [source](https://huggingface.co/Intelligent-Internet/II-Medical-32B-Preview)
@@ -127,6 +131,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Medical-tuned Gemma 3 text model for clinical question answering, summarisation and reasoning.
 - **Good at:** Medical QA and clinical text reasoning; Q4_K_M GGUF is 16.5 GB (unsloth), Q5_K_M 19.3 GB.
 - **Weak at:** Not a clinical device; gated licence; hallucination risk on dosing and diagnosis.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/medgemma-27b-text-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt)
 - **Popularity:** 524 Hugging Face likes · 15,649 recent downloads · licence on record: other
@@ -149,6 +154,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Framework for detecting and masking personal data in text and images using regex rules, checksums, context words and pluggable NER models (spaCy or Hugging Face).
 - **Good at:** Mixes classical rules with ML; easy to add custom recognisers; runs locally with no network.
 - **Weak at:** Out of the box tuned for general PII, not clinical notes; accuracy depends on the NER model you plug in.
+- **Research note (no link, unverified):** Hub has many community Presidio-style token models.
 - **Links:** [Repo](https://github.com/microsoft/presidio)
 - **Popularity:** 12,168 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46231391) · [2](https://news.ycombinator.com/item?id=46623176)
@@ -171,6 +177,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Clinical PII de-identification models in English, French, German, Italian and Spanish across several backbones, including ONNX int8 and fp16 builds for Android and a 1.4B multilingual privacy filter.
 - **Good at:** Runs on a phone or in a browser (the int8 ONNX file is 181 MB); multilingual coverage; permissive licence.
 - **Weak at:** New and little independently tested; a de-identifier is not guaranteed to catch every identifier.
+- **Research note (no link, unverified):** Italian, French and German variants have tens of thousands of downloads each.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMed/OpenMed-PII-ClinicalE5-Base-109M-v1-onnx-android)
 - **Family** (as declared on Hugging Face): quantized from [OpenMed/OpenMed-PII-ClinicalE5-Base-109M-v1](https://huggingface.co/OpenMed/OpenMed-PII-ClinicalE5-Base-109M-v1)
 - **Popularity:** 18,531 recent downloads · licence on record: apache-2.0
@@ -208,6 +215,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Distributed NLP library on Spark with open models; its clinical NER and de-identification pipelines sit in the commercial Healthcare edition.
 - **Good at:** Scales over large note collections; many general pipelines open.
 - **Weak at:** JVM and Spark overhead; the clinical models are not open.
+- **Research note (no link, unverified):** The open/paid split is the point to know.
 - **Links:** [Repo](https://github.com/JohnSnowLabs/spark-nlp)
 - **Popularity:** 4,159 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35191688) · [2](https://github.com/JohnSnowLabs/spark-nlp/issues/5676) · [3](https://github.com/JohnSnowLabs/spark-nlp/issues/232)
@@ -232,6 +240,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** GPT-style language model pretrained on PubMed text for biomedical generation and relation extraction.
 - **Good at:** Small enough for CPU; an early open biomedical generator.
 - **Weak at:** Repo archived (2024-07); far behind modern small instruction models.
+- **Research note (no link, unverified):** The GitHub repo is archived.
 - **Links:** [Repo](https://github.com/microsoft/BioGPT)
 - **Popularity:** 4,474 GitHub stars · licence on record: MIT
 
@@ -242,6 +251,7 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Medical Concept Annotation Tool: extracts entities from clinical notes and links them to UMLS or SNOMED using unsupervised training on local text.
 - **Good at:** Trains on a hospital's own text; produces coded concepts.
 - **Weak at:** The GitHub repository is archived (last push 2025-07); look for the maintained successor before starting new work.
+- **Research note (no link, unverified):** The repo's archived status is the main fact to note.
 - **Links:** [Repo](https://github.com/CogStack/MedCAT)
 - **Popularity:** 531 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MedCAT can be used to extract information from Electronic Health Records (EHRs) and link it to biomedical ontologies like SNOMED-CT and UMLS.” [source](https://github.com/CogStack/MedCAT)

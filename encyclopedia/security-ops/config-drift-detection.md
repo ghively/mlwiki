@@ -81,7 +81,7 @@ No open learned model for configuration drift (for example ranking which changes
 - **What it does:** Read-only service that continuously runs terraform plan for Terraform and Terragrunt stacks and shows drift in a web UI and API.
 - **Good at:** Lightweight visibility layer alongside Atlantis or CI.
 - **Weak at:** Very small project.
-- **Research note (no link, unverified):** No threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/driftdhq/driftd)
 - **Popularity:** 6 GitHub stars · licence on record: MIT
 
@@ -92,7 +92,6 @@ No open learned model for configuration drift (for example ranking which changes
 - **What it does:** Rails web app that receives Terraform drift reports via an authenticated API and tracks history with notifications.
 - **Good at:** History and alerts on drift across projects.
 - **Weak at:** Needs you to send reports from CI; AGPL.
-- **Research note (no link, unverified):** No threads.
 - **Links:** [Repo](https://github.com/drifthoundhq/drifthound)
 - **Popularity:** 77 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “DriftHound is a Rails WebApp that receives Terraform drift reports via API and provides visibility into infrastructure drift across your projects.” [source](https://github.com/drifthoundhq/drifthound)
@@ -117,6 +116,7 @@ No open learned model for configuration drift (for example ranking which changes
 - **What it does:** GitOps toolkit that continually reconciles a cluster to Git and reverts drift.
 - **Good at:** Lightweight controllers; strong reconciliation model.
 - **Weak at:** Less UI than Argo CD.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/fluxcd/flux2)
 - **Popularity:** 8,572 GitHub stars · licence on record: Apache-2.0
 

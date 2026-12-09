@@ -44,7 +44,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** A 257M parameter chart-to-table model aimed at multiple languages, published this month.
 - **Good at:** Tiny footprint that should run on CPU.
 - **Weak at:** Brand new with almost no usage; behaviour on real charts unknown.
-- **Research note (no link, unverified):** No community feedback yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/northlight-ai/chart-to-table-multilingual-small)
 - **Family** (as declared on Hugging Face): quantized from [Granite-Docling-258M](../documents-text/document-ocr-and-parsing-small-vlms.md#granite-docling-258m)
 - **Popularity:** 27 recent downloads · licence on record: apache-2.0
@@ -57,7 +57,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Qwen3.5-based 4B VLM fine-tuned to turn charts into tables.
 - **Good at:** Open weights on a current small multimodal base.
 - **Weak at:** No downloads or discussion recorded yet; unverified quality.
-- **Research note (no link, unverified):** No community feedback found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/SamsungSAILMontreal/chart2table-qwen3.5-4b-v1)
 - **Family** (as declared on Hugging Face): adapter on [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** licence on record: apache-2.0
@@ -81,7 +81,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Chart-reasoning VLMs distributed as quantized GGUF for llama.cpp-style runtimes.
 - **Good at:** Runs locally in quantized form; useful for chart question answering and table-style prompts.
 - **Weak at:** Third-party GGUF repackaging; little documentation of chart-to-table fidelity.
-- **Research note (no link, unverified):** Quantized builds have a few hundred to a thousand downloads; no practitioner write-ups found.
+- **Research note (no link, unverified):** Quantized builds have a few hundred to a thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/prithivMLmods/ChartVerse-2B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [opendatalab/ChartVerse-2B](https://huggingface.co/opendatalab/ChartVerse-2B)
 - **Popularity:** 2 Hugging Face likes · 1,019 recent downloads · licence on record: apache-2.0
@@ -118,7 +118,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Fine-tune of granite-vision-3.3-2b that outputs machine-readable CSV from chart images. Trained on code-guided synthetic chart data (ChartGen method) to improve numeric fidelity and cut hallucination. A GGUF build is published.
 - **Good at:** CSV output that plugs into Docling's chart-extraction example; permissive licence; synthetic training aimed at faithful numbers.
 - **Weak at:** Marked as a preview; trained on synthetic charts so real-world scanned or photographed charts may differ; no independent evaluation found.
-- **Research note (no link, unverified):** The card positions it as the chart step of Docling-based pipelines. No forum threads comparing it with PP-Chart2Table were found.
+- **Research note (no link, unverified):** The card positions it as the chart step of Docling-based pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-vision-3.3-2b-chart2csv-preview) · [Repo](https://github.com/docling-project/docling/blob/main/docs/examples/chart_extraction.py) · [Paper](https://arxiv.org/abs/2507.19492)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-vision-3.3-2b](https://huggingface.co/ibm-granite/granite-vision-3.3-2b)
 - **Popularity:** 71,363 GitHub stars · 17 Hugging Face likes · 2,825 recent downloads · licence on record: apache-2.0
@@ -130,6 +130,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Large open VLM with strong document and chart handling.
 - **Good at:** Charts, OCR-heavy images, multi-page reasoning.
 - **Weak at:** Llama.cpp vision support lags; Q4_K_M 19.8 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/OpenGVLab_InternVL3_5-38B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [OpenGVLab/InternVL3_5-38B](https://huggingface.co/OpenGVLab/InternVL3_5-38B)
 - **Popularity:** 2,094 recent downloads
@@ -141,7 +142,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Chart-parsing model that turns a chart image into a pipe-separated data table. It ships as a module of PaddleOCR / PaddleX and as the chart step inside PP-StructureV3.
 - **Good at:** Chinese and English charts inside a full document-parsing pipeline; easy to call from PaddleOCR.
 - **Weak at:** The card itself says a single model's ability is limited and hard cases are left to the pipeline; supports Chinese and English only; claims come from the team's in-house benchmark.
-- **Research note (no link, unverified):** The model card is candid that it is one stage of a pipeline rather than a stand-alone solution. No independent forum comparison was found in this sweep.
+- **Research note (no link, unverified):** The model card is candid that it is one stage of a pipeline rather than a stand-alone solution.
 - **Links:** [Hugging Face](https://huggingface.co/PaddlePaddle/PP-Chart2Table) · [Repo](https://github.com/PaddlePaddle/PaddleOCR)
 - **Popularity:** 93,646 GitHub stars · 8 Hugging Face likes · 6,143 recent downloads · licence on record: apache-2.0
 
@@ -152,7 +153,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Vision-language model fine-tuned from PaddleOCR-VL that reads one chart image at a time and writes its data as a table, meant to be used from PyMuPDF to convert charts found on PDF pages.
 - **Good at:** Very small memory use (about 2 GB of GPU memory per the card); English and Korean; tied into the PyMuPDF PDF toolkit.
 - **Weak at:** CUDA GPU required, CPU inference is not supported; needs a very recent transformers release; version 0.1.0 so unproven.
-- **Research note (no link, unverified):** Brand new at the time of this sweep; no community feedback found.
+- **Research note (no link, unverified):** Brand new at the time of.
 - **Links:** [Hugging Face](https://huggingface.co/artifex-software/pymupdf-chart-to-table)
 - **Popularity:** 1 Hugging Face likes · 114 recent downloads · licence on record: apache-2.0
 
@@ -163,6 +164,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.
 - **Good at:** Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.
 - **Weak at:** Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 23 Hugging Face likes · 65,107 recent downloads · licence on record: apache-2.0
@@ -211,7 +213,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Efficient chart-understanding VLM using visual token merging and program-of-thoughts learning for numeric reasoning over charts.
 - **Good at:** Chart QA with computed answers at small size.
 - **Weak at:** Licence unclear on the Hub; older and not maintained as a table extractor.
-- **Research note (no link, unverified):** Appears mostly as a base for community fine-tunes; little current discussion.
+- **Research note (no link, unverified):** Appears mostly as a base for community fine-tunes.
 - **Links:** [Hugging Face](https://huggingface.co/mPLUG/TinyChart-3B-768)
 - **Popularity:** 7 Hugging Face likes · 261 recent downloads
 
@@ -222,7 +224,7 @@ No open model is trusted for faithful numeric extraction from dense, photographe
 - **What it does:** Chart-specific encoder-decoder pretrained on large chart corpora for chart-to-table, summarisation and QA.
 - **Good at:** Small chart-specialised model with variants for table extraction.
 - **Weak at:** Licence inconsistency between the Hub tag and the repo; low activity; trained mostly on clean synthetic or web charts.
-- **Research note (no link, unverified):** Appears in competition and research code; no recent practitioner threads found.
+- **Research note (no link, unverified):** Appears in competition and research code.
 - **Links:** [Hugging Face](https://huggingface.co/ahmed-masry/unichart-base-960) · [Repo](https://github.com/vis-nlp/UniChart)
 - **Popularity:** 90 GitHub stars · 3 Hugging Face likes · 319 recent downloads · licence on record: gpl-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “UniChart encodes the relevant text, data, and visual elements of charts and then uses a chart-grounded text decoder to generate the expected output in natural language.” [source](https://huggingface.co/ahmed-masry/unichart-base-960)

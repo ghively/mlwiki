@@ -54,6 +54,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Predicts many absorption, distribution, metabolism, excretion and toxicity endpoints for SMILES using Chemprop models trained on Therapeutics Data Commons data, with a CLI, Python API and local web server.
 - **Good at:** Pip install and run on CPU; batch predictions with a local web UI; v2 is faster after dropping RDKit fingerprints.
 - **Weak at:** Predictions are limited to the training chemistry and v2 retrained models do not exactly match v1.
+- **Research note (no link, unverified):** The README stresses that v2 results differ from v1.
 - **Links:** [Repo](https://github.com/swansonk14/admet_ai)
 - **Popularity:** 364 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/swansonk14/admet_ai/issues/19) · [2](https://github.com/swansonk14/admet_ai/issues/3) · [3](https://github.com/swansonk14/admet_ai/issues/22)
@@ -78,6 +79,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Predicts biomolecular complex structures and, for small molecules, a binding probability and an estimated affinity value.
 - **Good at:** Adds a learned affinity estimate to structure prediction; MIT licence permits commercial use.
 - **Weak at:** README gives no GPU memory figure; CPU path is described as much slower; large complexes may not fit in 16 GB.
+- **Research note (no link, unverified):** The README claims accuracy close to physics-based free-energy methods at far lower cost, which is the makers' claim.
 - **Links:** [Repo](https://github.com/jwohlwend/boltz)
 - **Popularity:** 4,357 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/jwohlwend/boltz/issues/4) · [2](https://github.com/jwohlwend/boltz/issues/433) · [3](https://github.com/jwohlwend/boltz/issues/570) · [4](https://github.com/jwohlwend/boltz/issues/334) · [5](https://github.com/jwohlwend/boltz/issues/17)
@@ -127,6 +129,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Toolchain for deep learning in drug discovery and materials with featurisers, models and dataset loaders across TensorFlow, PyTorch and JAX.
 - **Good at:** Broad range of models and datasets in one package.
 - **Weak at:** Heavy, backend-dependent installs; README lists Python 3.7 to 3.10 which looks dated.
+- **Research note (no link, unverified):** The ChemBERTa checkpoints it hosts attract hundreds of thousands to millions of downloads.
 - **Links:** [Repo](https://github.com/deepchem/deepchem)
 - **Popularity:** 7,179 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=36828714) · [2](https://news.ycombinator.com/item?id=32161212) · [3](https://news.ycombinator.com/item?id=18850528)
@@ -138,7 +141,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Turn each molecule into an ECFP/Morgan fingerprint or descriptor vector with RDKit and train a tree ensemble on it.
 - **Good at:** Fast, cheap, hard to beat on small datasets; trains in seconds on CPU; easy to explain.
 - **Weak at:** No transfer from big pre-training; weak on activity cliffs and unseen scaffolds.
-- **Research note (no link, unverified):** No single thread read; this is the baseline that papers on chemical language models are expected to compare against.
+- **Research note (no link, unverified):** This is the baseline that papers on chemical language models are expected to compare against.
 
 ### IBM biomed.omics MAMMAL (458M)
 
@@ -225,6 +228,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Cheminformatics toolkit that parses SMILES, generates fingerprints and descriptors, does substructure and similarity search and conformers.
 - **Good at:** The foundation under nearly every other tool here; fingerprints plus scikit-learn or XGBoost are the baseline to beat.
 - **Weak at:** Not a predictor by itself; learning curve for the API.
+- **Research note (no link, unverified):** The other libraries in this category (DeepChem, Chemprop, ADMET-AI) all list it as a dependency.
 - **Links:** [Repo](https://github.com/rdkit/rdkit)
 - **Popularity:** 3,719 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “The RDKit is a collection of cheminformatics and machine-learning software written in C++ and Python.” [source](https://github.com/rdkit/rdkit)
@@ -237,6 +241,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** RoBERTa trained on about 480M ZINC SMILES, used for molecular embeddings.
 - **Good at:** Larger pretraining set than ChemBERTa at similar size.
 - **Weak at:** Community model with no stated licence.
+- **Research note (no link, unverified):** Around 390K downloads.
 - **Links:** [Hugging Face](https://hf.co/entropy/roberta_zinc_480m)
 
 ### SMI-TED (materials.smi-ted)
@@ -246,6 +251,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Encoder-decoder SMILES foundation model from IBM's FM4M family for embeddings and property prediction.
 - **Good at:** Apache licence and demos for property prediction.
 - **Weak at:** Larger than other chemistry encoders without clear gains reported by independent users; custom code.
+- **Research note (no link, unverified):** Nearly 800K Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/ibm-research/materials.smi-ted) · [Paper](https://arxiv.org/abs/2407.20267)
 
 ### Therapeutics Data Commons (PyTDC)
@@ -255,6 +261,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Provides ready-to-load drug-discovery datasets (including ADMET sets) with scaffold splits.
 - **Good at:** Saves the effort of collecting and splitting public ADMET data.
 - **Weak at:** Still labelled beta; dataset licences vary.
+- **Research note (no link, unverified):** It is the data source ADMET-AI cites for training.
 - **Links:** [Repo](https://github.com/mims-harvard/TDC)
 - **Popularity:** 1,304 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/mims-harvard/TDC/issues/63) · [2](https://github.com/mims-harvard/TDC/issues/238) · [3](https://github.com/mims-harvard/TDC/issues/235)
@@ -266,6 +273,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** PyTorch library for ANI neural-network potentials on small organic molecules.
 - **Good at:** Mature, simple energy and force predictions.
 - **Weak at:** CUDA strongly recommended; untested on Apple MPS and AMD; narrower chemistry than newer potentials.
+- **Research note (no link, unverified):** README lists one open issue and a migration guide for breaking changes.
 - **Links:** [Repo](https://github.com/aiqm/torchani)
 - **Popularity:** 568 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=23746166) · [2](https://github.com/aiqm/torchani/pull/284)
@@ -277,6 +285,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** Gemma 2 27B fine-tuned on Therapeutics Data Commons tasks: toxicity, ADME, binding, clinical-trial outcomes from SMILES and sequences in text.
 - **Good at:** Single-model alternative to many property predictors; chat variant explains reasoning; Q4_K_M 16.6 GB (bartowski).
 - **Weak at:** Slow versus small dedicated GNNs; accuracy varies per task; gated licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/txgemma-27b-chat)
 - **Popularity:** 64 Hugging Face likes · 1,046 recent downloads · licence on record: other
 
@@ -346,6 +355,7 @@ No clean, permissively licensed, community-validated chemical language model tha
 - **What it does:** T5 models that translate between SMILES and plain-language captions in both directions.
 - **Good at:** Caption a molecule or generate one from a text description.
 - **Weak at:** Not a numeric property predictor; older.
+- **Research note (no link, unverified):** The base model has about 100K downloads.
 - **Links:** [Hugging Face](https://hf.co/laituan245/molt5-base) · [Paper](https://arxiv.org/abs/2204.11817)
 
 ## Where to watch

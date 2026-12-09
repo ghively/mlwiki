@@ -104,7 +104,7 @@ Nothing missing in the open infrastructure itself. The only ML-shaped gap is a s
 - **What it does:** Neural address parser for many countries (trained on 20 countries, zero-shot on more) with a CLI, a FastAPI service and retraining tools; a lighter and retrainable alternative to libpostal.
 - **Good at:** Retrainable on your own address data; small Model2Vec options; supports recent Python and PyTorch.
 - **Weak at:** Zero-shot quality varies a lot by country; evaluation data from 2020 can no longer be downloaded; memory needs not stated.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/GRAAL-Research/deepparse)
 - **Popularity:** 362 GitHub stars · licence on record: MIT
 
@@ -143,6 +143,7 @@ Nothing missing in the open infrastructure itself. The only ML-shaped gap is a s
 - **What it does:** Full-text geoparsing: finds place names in text and resolves them to GeoNames entries, with event geolocation.
 - **Good at:** Free, local alternative to commercial geoparsers; handles ambiguous toponyms by context.
 - **Weak at:** Tied to GeoNames coverage; setup needs a GeoNames index (Elasticsearch in older versions).
+- **Research note (no link, unverified):** About 95 stars, pushed Oct 2026.
 - **Links:** [Repo](https://github.com/ahalterman/mordecai3)
 - **Popularity:** 95 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “It uses spaCy to identify place names in text, retrieves candidate geolocations from the Geonames gazetteer running in a local Elasticsearch index, and ranks the candidate results using a neural model trained on around 6,000 gold standard training examples.” [source](https://github.com/ahalterman/mordecai3)
@@ -299,7 +300,7 @@ Nothing missing in the open infrastructure itself. The only ML-shaped gap is a s
 - **What it does:** Fast search-as-you-type geocoder over OpenStreetMap with typo tolerance, multilingual names, location bias and reverse geocoding; weekly prebuilt database dumps are published.
 - **Good at:** Forgiving, fast, autocomplete-friendly; world or country dumps skip the import.
 - **Weak at:** Planet database is about 95 GB growing about 10 percent a year; 64 GB RAM recommended for planet (less possible with a larger heap and enough free RAM to avoid swapping); the database dump must match the Photon version.
-- **What people say:** The longest GitHub thread is a closed feature request asking for more OSM address fields, such as state, in query results; no other thread read.
+- **What people say:** The longest GitHub thread is a closed feature request asking for more OSM address fields, such as state, in query results.
 - **Links:** [Repo](https://github.com/komoot/photon)
 - **Discussion:** [1](https://github.com/komoot/photon/issues/102)
 - **Popularity:** 3,231 GitHub stars · licence on record: Apache-2.0

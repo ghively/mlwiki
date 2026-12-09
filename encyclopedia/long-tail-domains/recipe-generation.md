@@ -36,7 +36,7 @@ No open small model that generates safe, grounded recipes with correct quantitie
 - **What it does:** Gemma 4 26B-A4B fine-tune built for cookbook processing: segmenting recipes, categorising them and compiling structured recipe cards for the Beebo library app.
 - **Good at:** Structured cookbook digitisation
 - **Weak at:** Barely fits 16 GB; narrow app-specific task; data source not stated
-- **Research note (no link, unverified):** Under 800 downloads; no threads.
+- **Research note (no link, unverified):** Under 800 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/hazejulianhaze/chef-gemma-v3.2-GGUF)
 - **Popularity:** 1 Hugging Face likes · 793 recent downloads · licence on record: apache-2.0
 
@@ -73,7 +73,7 @@ No open small model that generates safe, grounded recipes with correct quantitie
 - **What it does:** Qwen3-4B-Instruct-2507 fine-tuned on a recipe dataset for structured recipe output.
 - **Good at:** Small enough for a laptop or phone-class device
 - **Weak at:** Card does not explain task or evaluation
-- **Research note (no link, unverified):** Low adoption (hundreds of downloads); no threads.
+- **Research note (no link, unverified):** Low adoption (hundreds of downloads).
 - **Links:** [Hugging Face](https://huggingface.co/sanidhya1910/recipe-lens-4b) · [Home](https://huggingface.co/mradermacher/recipe-lens-4b-GGUF)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B-Instruct-2507](../documents-text/summarization.md#qwen3-4b-instruct-2507)
 - **Popularity:** 116 recent downloads · licence on record: apache-2.0
@@ -96,7 +96,6 @@ No open small model that generates safe, grounded recipes with correct quantitie
 - **What it does:** Companion code for 'Learning to Substitute Ingredients in Recipes': suggests replacements for an ingredient given the rest of the recipe.
 - **Good at:** Research baseline for substitution, a recipe task that needs structure
 - **Weak at:** Research code, last updated in 2023
-- **Research note (no link, unverified):** No community threads found.
 - **Links:** [Repo](https://github.com/facebookresearch/gismo)
 - **Popularity:** 27 GitHub stars
 - **Discussions that name it:** [1](https://github.com/facebookresearch/gismo/issues/2) · [2](https://github.com/facebookresearch/gismo/issues/3)
@@ -129,4 +128,4 @@ No open small model that generates safe, grounded recipes with correct quantitie
 - huggingface.co search for cooking, recipe and recipenlg
 - recipenlg.cs.put.poznan.pl dataset
 - github.com/mealie-recipes/mealie and Tandoor AI features
-- r/Cooking and r/LocalLLaMA (not searched this run)
+- r/Cooking and r/LocalLLaMA (not searched)

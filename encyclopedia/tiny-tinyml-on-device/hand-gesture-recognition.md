@@ -94,6 +94,7 @@ No open camera-based hand-gesture model for microcontrollers; embedded gesture p
 - **What it does:** MediaPipe's palm detector and 21-keypoint hand pose in ONNX form, runnable from plain OpenCV DNN with no MediaPipe or TensorFlow install.
 - **Good at:** Lightest dependency route to MediaPipe-quality hand keypoints on a Raspberry Pi.
 - **Weak at:** Only detection and pose, no built-in gesture classifier; the zoo does not state per-model licences on its front page.
+- **Research note (no link, unverified):** Suggested for 'no MediaPipe on this board' deployments.
 - **Links:** [Repo](https://github.com/opencv/opencv_zoo)
 - **Popularity:** 1,156 GitHub stars · licence on record: Apache-2.0
 
@@ -104,6 +105,7 @@ No open camera-based hand-gesture model for microcontrollers; embedded gesture p
 - **What it does:** Real-time 21-keypoint hand pose (RTMPose-m with an RTMDet-nano 320x320 hand detector) and 133-point whole-body models, deployable with MMDeploy to ONNX Runtime, TensorRT, OpenVINO, ncnn, CoreML and RKNN, and with rtmlib without PyTorch.
 - **Good at:** More accurate hand keypoints than MediaPipe on challenging poses with many export paths.
 - **Weak at:** Hand model is labelled alpha; heavier setup than MediaPipe; no gesture classifier.
+- **Research note (no link, unverified):** Used by robotics and motion-capture hobbyists as the open alternative to MediaPipe.
 - **Links:** [Repo](https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose)
 - **Popularity:** 8,106 GitHub stars · licence on record: Apache-2.0
 

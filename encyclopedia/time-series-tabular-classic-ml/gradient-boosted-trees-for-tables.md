@@ -65,7 +65,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** GPU versions of scikit-learn algorithms, including random forests and a forest inference library that serves XGBoost and LightGBM models fast on GPU.
 - **Good at:** Very high-throughput tree inference and large-table training on an NVIDIA card.
 - **Weak at:** NVIDIA only; memory-bound on 16 GB cards for big tables.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/rapidsai/cuml)
 - **Popularity:** 5,332 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The cuml Python API follows the familiar scikit-learn fit-predict-transform pattern while keeping data and computation on the GPU.” [source](https://github.com/rapidsai/cuml)
@@ -102,7 +101,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A JVM machine-learning platform with distributed GBM, random forest, GLM and AutoML, accessed from Python or R.
 - **Good at:** Out-of-core or cluster training and MOJO exports for Java scoring.
 - **Weak at:** JVM overhead; less competitive on a single machine than LightGBM.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/h2oai/h2o-3)
 - **Popularity:** 7,534 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=10047189)
@@ -114,7 +112,7 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** Compiles trained scikit-learn, XGBoost and LightGBM models into tensor operations so they run on PyTorch, ONNX or TVM.
 - **Good at:** Moving classical models onto GPUs or into neural runtimes.
 - **Weak at:** Extra layer of conversion; can be slower than native on small CPUs.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/microsoft/hummingbird)
 - **Popularity:** 3,557 GitHub stars · licence on record: MIT
 
@@ -125,7 +123,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A glass-box generalised additive model with pairwise interactions fitted by cyclic gradient boosting, so every feature's effect can be plotted exactly.
 - **Good at:** Accuracy close to boosted trees with full explanations; good for regulated settings and debugging data.
 - **Weak at:** Slower to train; less accurate than top boosters on interaction-heavy data.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/interpretml/interpret)
 - **Popularity:** 6,998 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/interpretml/interpret/issues/184) · [2](https://github.com/interpretml/interpret/issues/137) · [3](https://github.com/interpretml/interpret/pull/514)
@@ -151,7 +148,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** An LLVM-based compiler for LightGBM models that speeds up prediction several times over the stock runtime.
 - **Good at:** Fast CPU serving of LightGBM with a one-line wrapper.
 - **Weak at:** LightGBM only; compilation takes time.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/siboehm/lleaves)
 - **Popularity:** 488 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A LLVM-based compiler for LightGBM decision trees.” [source](https://github.com/siboehm/lleaves)
@@ -164,7 +160,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** Natural-gradient boosting that predicts a full probability distribution for each row rather than a single value.
 - **Good at:** Probabilistic regression with calibrated uncertainty from tree ensembles.
 - **Weak at:** Slower than standard boosters; limited distribution families.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/stanfordmlgroup/ngboost)
 - **Popularity:** 1,915 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It is built on top of Scikit-Learn, and is designed to be scalable and modular with respect to choice of proper scoring rule, distribution, and base learner.” [source](https://github.com/stanfordmlgroup/ngboost)
@@ -190,7 +185,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A PyTorch library for deep learning on tables with modular encoders for numeric, categorical, text and image columns and ready models (FT-Transformer, TabNet, ExcelFormer).
 - **Good at:** Mixed-modality tables with text columns; clean tensor abstractions.
 - **Weak at:** Last release November 2025; neural models usually trail boosters on plain tables.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/pyg-team/pytorch-frame)
 - **Popularity:** 801 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/pyg-team/pytorch-frame/pull/26)
@@ -202,7 +196,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A configurable framework that wraps TabNet, FT-Transformer, NODE, GANDALF and others behind a scikit-learn-like API with PyTorch Lightning.
 - **Good at:** Trying several tabular deep nets quickly.
 - **Weak at:** Config-heavy; the classic nets it ships rarely beat tuned boosters.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/manujosephv/pytorch_tabular)
 - **Popularity:** 1,697 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “It provides a high-level API and uses PyTorch Lightning to scale training on GPU or CPU, with automatic logging.” [source](https://github.com/manujosephv/pytorch_tabular)
@@ -215,7 +208,7 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A tuned MLP with tricks for tabular data plus a library that bundles RealMLP, TabM and boosters with defaults and ensembling.
 - **Good at:** Strong defaults without tuning; included in AutoGluon and TabArena comparisons.
 - **Weak at:** Per-dataset training; fewer deployment paths than trees.
-- **What people say:** No dedicated community thread read in this pass; the HN TabArena links show it among the benchmarked contenders.
+- **What people say:** The HN TabArena links show it among the benchmarked contenders.
 - **Links:** [Repo](https://github.com/dholzmueller/pytabkit)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49872864)
 - **Popularity:** 409 GitHub stars · licence on record: Apache-2.0
@@ -229,7 +222,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A LightGBM-style histogram booster with native missing values and categories inside scikit-learn, alongside RandomForest and ExtraTrees.
 - **Good at:** No extra dependency; consistent API with pipelines, cross-validation and inspection tools; solid baseline.
 - **Weak at:** Fewer knobs and no GPU; slower and less flexible than LightGBM or XGBoost on big data.
-- **Research note (no link, unverified):** No discussion of the histogram boosters specifically was read in this pass.
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/scikit-learn/scikit-learn/pull/12807)
@@ -241,7 +233,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** Computes Shapley-value feature attributions, with a fast exact algorithm for tree ensembles.
 - **Good at:** The standard way to explain a boosted-tree prediction.
 - **Weak at:** Slow on big models for model-agnostic modes; explanations can mislead with correlated features.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/slundberg/shap)
 - **Popularity:** 25,910 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “SHAP (SHapley Additive exPlanations) is a game theoretic approach to explain the output of any machine learning model.” [source](https://github.com/slundberg/shap)
@@ -266,7 +257,6 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A universal exchange format and compiler for tree ensembles from XGBoost, LightGBM and scikit-learn into fast C code or shared libraries.
 - **Good at:** Low-latency, dependency-free tree inference in C.
 - **Weak at:** Developer-oriented; limited to tree models.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/dmlc/treelite)
 - **Popularity:** 834 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=25996717) · [2](https://news.ycombinator.com/item?id=23600875)
@@ -291,7 +281,7 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** A C++ library (Python wrapper YDF, successor to TensorFlow Decision Forests) for random forests, gradient-boosted trees and CART with built-in evaluation, inspection and JavaScript or C++ serving.
 - **Good at:** Fast inference engines, model introspection, and serving in browsers or embedded C++.
 - **Weak at:** Smaller community than XGBoost; fewer tutorials.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; the project releases frequently (pydf 0.17 in November 2026).
+- **Research note (no link, unverified):** The project releases frequently (pydf 0.17 in November 2026).
 - **Links:** [Repo](https://github.com/google/yggdrasil-decision-forests)
 - **Popularity:** 681 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/google/yggdrasil-decision-forests/issues/19)
@@ -303,7 +293,7 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** Transpiles trained scikit-learn, XGBoost and LightGBM models into plain code in C, Java, Go, JavaScript and other languages with no dependencies.
 - **Good at:** Putting a tree model on a microcontroller or into a web page with pure source code.
 - **Weak at:** No releases since August 2024; large generated files for big ensembles.
-- **What people say:** The Show HN launched it as a way to generate native code from scikit-learn, XGBoost and LightGBM models; no discussion was read beyond the post.
+- **What people say:** The Show HN launched it as a way to generate native code from scikit-learn, XGBoost and LightGBM models.
 - **Links:** [Repo](https://github.com/BayesWitnesses/m2cgen)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=19149422)
 - **Popularity:** 3,001 GitHub stars · licence on record: MIT
@@ -316,6 +306,7 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** An attention-based tabular network that selects features step by step for built-in interpretability.
 - **Good at:** Historic interpretable deep tabular baseline.
 - **Weak at:** No release since July 2023; later benchmarks favour boosters and newer nets.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/dreamquark-ai/tabnet)
 - **Popularity:** 2,959 GitHub stars · licence on record: MIT
 

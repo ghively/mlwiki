@@ -135,6 +135,7 @@ For years madmom's RNN plus dynamic Bayesian network was the open default, and l
 - **What it does:** Dilated self-attention model that works on separated stems (demixed input) for beat and downbeat tracking, from ISMIR 2022.
 - **Good at:** A research reference for stem-aware beat tracking.
 - **Weak at:** Needs a separation step first; code not updated since 2024-04.
+- **Research note (no link, unverified):** It is cited as a baseline in newer beat-tracking papers.
 - **Links:** [Repo](https://github.com/zhaojw1998/Beat-Transformer)
 - **Popularity:** 130 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/zhaojw1998/Beat-Transformer/issues/11) · [2](https://github.com/zhaojw1998/Beat-Transformer/issues/19) · [3](https://github.com/zhaojw1998/Beat-Transformer/issues/13)

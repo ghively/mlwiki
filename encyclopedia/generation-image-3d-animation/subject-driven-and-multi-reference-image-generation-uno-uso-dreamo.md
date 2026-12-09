@@ -39,6 +39,7 @@ No fully open, small (under 8 GB) multi-reference model with strong identity fid
 - **What it does:** Unified identity, subject, style and try-on customization framework on FLUX.1-dev; footprint is the bf16 base estimate, not a measured figure.
 - **Good at:** Combining several reference conditions in one image.
 - **Weak at:** Inherits FLUX.1-dev licence limits and memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance/DreamO)
 - **Popularity:** 103 Hugging Face likes · licence on record: apache-2.0
 
@@ -79,7 +80,7 @@ No fully open, small (under 8 GB) multi-reference model with strong identity fid
 - **What it does:** A minimal framework that gives FLUX subject-driven and spatial control (edges, depth) using the model's own attention and a tiny set of extra parameters.
 - **Good at:** Lightweight approach that works for both subject and spatial conditions; repo still receiving commits in 2026.
 - **Weak at:** Quality on faces and fine detail is below newer editing models.
-- **Research note (no link, unverified):** Referenced as the ancestor of several later in-context customisation methods; no active user threads found in this sweep.
+- **Research note (no link, unverified):** Referenced as the ancestor of several later in-context customisation methods.
 - **Links:** [Repo](https://github.com/Yuanshi9815/OminiControl)
 - **Popularity:** 1,960 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “OminiControl is a minimal yet powerful universal control framework for Diffusion Transformer models like FLUX.” [source](https://github.com/Yuanshi9815/OminiControl)
@@ -143,7 +144,7 @@ No fully open, small (under 8 GB) multi-reference model with strong identity fid
 - **What it does:** Tuning-free ID customization with a contrastive alignment loss so identity is injected without wrecking the base model's style or prompt following.
 - **Good at:** Identity transfer that still follows the prompt, on both SDXL and FLUX.
 - **Weak at:** FLUX variant is heavy; InsightFace licence.
-- **Research note (no link, unverified):** Commonly used through ComfyUI node packs; fewer direct user threads found in this sweep.
+- **Research note (no link, unverified):** Commonly used through ComfyUI node packs; fewer direct user threads found.
 - **Links:** [Repo](https://github.com/ToTheBeginning/PuLID)
 - **Popularity:** 3,560 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/ToTheBeginning/PuLID/issues/65) · [2](https://news.ycombinator.com/item?id=42378337)

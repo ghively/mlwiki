@@ -38,7 +38,7 @@ No fully open all-taxa identifier ships a calibrated confidence with automatic r
 - **What it does:** CLIP trained on TreeOfLife-10M with full taxonomic name strings so it can name a photo at any rank from kingdom to species.
 - **Good at:** Zero-shot and few-shot species recognition across the tree of life; tiny; open_clip loading.
 - **Weak at:** Superseded by BioCLIP 2 and 2.5 for most uses; the training data cannot be fully redistributed.
-- **What people say:** The GitHub issue tracker held three open issues when read (access to the few-shot rare-species data, a training question and dependency pinning). No wider forum thread read.
+- **What people say:** The GitHub issue tracker held three open issues when read (access to the few-shot rare-species data, a training question and dependency pinning).
 - **Links:** [Hugging Face](https://hf.co/imageomics/bioclip) · [Repo](https://github.com/Imageomics/bioclip)
 - **Discussion:** [1](https://github.com/Imageomics/bioclip/issues/34) · [2](https://github.com/Imageomics/bioclip/issues/9)
 - **Popularity:** 287 GitHub stars
@@ -63,7 +63,8 @@ No fully open all-taxa identifier ships a calibrated confidence with automatic r
 
 - **What it does:** Community ONNX build of BioCLIP 2 that ships precomputed species embeddings so local apps can match photos without the PyTorch stack.
 - **Good at:** Easier deployment in non-Python apps.
-- **Weak at:** I only saw it in a Hub search listing, not its card; very new.
+- **Weak at:** The research only saw it in a Hub search listing, not its card; very new.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://hf.co/LocalNaturalist/bioclip2-onnx-fp32-with-inat-embeddings)
 - **Family** (as declared on Hugging Face): quantized from [BioCLIP 2](../long-tail-domains/pet-breed-and-animal-pose.md#bioclip-2)
 
@@ -74,6 +75,7 @@ No fully open all-taxa identifier ships a calibrated confidence with automatic r
 - **What it does:** Larger BioCLIP trained on an updated TreeOfLife-200M with 19M extra images; the makers report better species and broader biological-task results.
 - **Good at:** Newest open model for species and broader biology visual tasks.
 - **Weak at:** Roughly double the memory of BioCLIP 2; few community reports yet; the Hub dataset card is marked as still to be updated.
+- **Research note (no link, unverified):** About 20K downloads and community TFLite conversions already exist.
 - **Links:** [Hugging Face](https://hf.co/imageomics/bioclip-2.5-vith14)
 
 ### Pl@ntNet MobileNetV4 PlantCLEF 2024 models
@@ -82,7 +84,8 @@ No fully open all-taxa identifier ships a calibrated confidence with automatic r
 
 - **What it does:** Small plant classifiers trained for the PlantCLEF 2024 challenge.
 - **Good at:** Mobile-sized plant identification.
-- **Weak at:** Plants only; I did not read the card so licence and species count are unverified.
+- **Weak at:** Plants only; the research did not read the card so licence and species count are unverified.
+- **Research note (no link, unverified):** A few hundred downloads.
 - **Links:** [Hugging Face](https://hf.co/PlantNet/mobilenetv4-conv-s-plantclef2024)
 - **Family** (as declared on Hugging Face): quantized from [PlantNet/vit_base_patch14_reg4_dinov2_lvd142m.pc24_all](https://huggingface.co/PlantNet/vit_base_patch14_reg4_dinov2_lvd142m.pc24_all)
 
@@ -117,7 +120,7 @@ No fully open all-taxa identifier ships a calibrated confidence with automatic r
 - **What it does:** Rescues Google's older AIY Vision Kit insect, plant and bird models and adds a new fungi model, all compiled to int8 TFLite and Edge TPU for ESP32 and Coral boards.
 - **Good at:** Runs on a few megabytes; Edge TPU and Ethos-U builds provided.
 - **Weak at:** The AIY models are trained on 2017 data and the repo states results are rough; a fungus guess is wrong often enough that it warns never to use it for edibility.
-- **Research note (no link, unverified):** No third-party thread read. The author is explicit that the comparisons are not like-for-like and calibration images matter.
+- **Research note (no link, unverified):** The author is explicit that the comparisons are not like-for-like and calibration images matter.
 - **Links:** [Hugging Face](https://hf.co/mlgraham/species-classifier-fungi) · [Repo](https://github.com/mlgraham/species-classifiers)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/mobilenetv2_100.ra_in1k](https://huggingface.co/timm/mobilenetv2_100.ra_in1k)
 - **Popularity:** licence on record: Apache-2.0
@@ -143,6 +146,7 @@ No fully open all-taxa identifier ships a calibrated confidence with automatic r
 - **What it does:** CLIP fine-tuned on the BioTrove biodiversity image set for zero-shot species classification.
 - **Good at:** Alternative open all-taxa embedder with a different training set.
 - **Weak at:** Little uptake; low downloads.
+- **Research note (no link, unverified):** About 1.5K downloads.
 - **Links:** [Hugging Face](https://hf.co/BGLab/BioTrove-CLIP) · [Paper](https://arxiv.org/abs/2406.17720)
 - **Family** (as declared on Hugging Face): fine-tuned from [openai/clip-vit-base-patch16](https://huggingface.co/openai/clip-vit-base-patch16)
 

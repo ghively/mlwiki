@@ -43,7 +43,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Image classifier fine-tuned from Apple's MobileViT-XX-Small to label a print frame as failed or fine.
 - **Good at:** Tiny enough for a phone, a browser or an MCU-class board
 - **Weak at:** No model card detail on training data or error cases; classification only, no localisation
-- **Research note (no link, unverified):** About 67 downloads; no discussion found.
+- **Research note (no link, unverified):** About 67 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Masamsa/3d-print-failure-mobilevit-xxs)
 - **Family** (as declared on Hugging Face): quantized from [apple/mobilevit-xx-small](https://huggingface.co/apple/mobilevit-xx-small)
 - **Popularity:** 68 recent downloads · licence on record: apache-2.0
@@ -55,7 +55,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Docker-deployed alternative to Obico-style failure detection; the repo carries a models list and docs site.
 - **Good at:** Permissive MIT licence and a Docker-compose install
 - **Weak at:** README gives no model, hardware or printer details, so fit has to be checked on the docs site
-- **Research note (no link, unverified):** Only 20 stars and no outside discussion found.
+- **Research note (no link, unverified):** Only 20 stars.
 - **Links:** [Repo](https://github.com/willuhmjs/forgetti)
 - **Popularity:** 20 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/willuhmjs/forgetti/issues/1) · [2](https://github.com/willuhmjs/forgetti/issues/12)
@@ -67,7 +67,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Compares each camera frame to the previous one, to an empty-bed reference, or to a G-code layer render; large unexplained changes or no change for too long raise an alert. Used as a cheap second opinion beside neural detectors, for example in the Print-monitor repo and an MQTT stall watchdog.
 - **Good at:** Needs no training data, runs on a microcontroller-class camera board, catches a part knocked off the bed or a stalled print
 - **Weak at:** Cannot tell spaghetti from normal infill motion without a model; sensitive to lighting changes
-- **Research note (no link, unverified):** Appears as the non-AI layer in several small repos; no standalone threads found.
+- **Research note (no link, unverified):** Appears as the non-AI layer in several small repos.
 - **Links:** [Repo](https://github.com/Jusatoker/print-monitor)
 - **Popularity:** 2 GitHub stars
 
@@ -91,7 +91,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Home Assistant integration for Elegoo FDM printers that uses a local Obico ML server on camera snapshots. It reports results and does not directly control the printer.
 - **Good at:** Fills the Elegoo (Centauri) gap with a local-only option
 - **Weak at:** Depends on an Obico server; entity names depend on how you name the printer
-- **Research note (no link, unverified):** Small project (19 stars); no outside threads found.
+- **Research note (no link, unverified):** Small project (19 stars).
 - **Links:** [Repo](https://github.com/hepter/ha-elegoo-spaghetti-detection)
 - **Popularity:** 19 GitHub stars · licence on record: GPL-3.0
 
@@ -102,7 +102,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Local TensorFlow Lite detector for Klipper hosts using Moonraker and Crowsnest cameras; looks for spaghetti, blobs, cracks and warping.
 - **Good at:** Covers more failure types than most small tools; integrates with Mobileraker notifications
 - **Weak at:** No metrics or dataset description; you must tune your own trigger threshold; no licence file; checking during bed leveling hogs the CPU
-- **Research note (no link, unverified):** No outside discussion found; the README admits you need to find your own threshold by testing.
+- **Research note (no link, unverified):** The README admits you need to find your own threshold by testing.
 - **Links:** [Repo](https://github.com/CookiezRGood/klipper-print-failure-detection)
 - **Popularity:** 38 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “This plugin uses an optimized TensorFlow Lite model to detect print failures in real time.” “AI Failure Detection: Uses a .tflite YOLO-based model to identify failures such as spaghetti, blobs, cracks, and warping.” [source](https://github.com/CookiezRGood/klipper-print-failure-detection)
@@ -127,7 +127,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Runs the Obico model in a small container and publishes failure alerts to MQTT with Home Assistant auto-discovery for Bambu printers, with no cloud and no Obico account.
 - **Good at:** Cloud-free Bambu path that avoids the full Obico stack
 - **Weak at:** One-star project; inherits the Obico model's blind spots
-- **Research note (no link, unverified):** No outside discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Fexiven/obico-bambu)
 - **Popularity:** 1 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Connects to your printer's camera, runs the Obico ML model on every frame, and serves an MJPEG stream with a live overlay showing print telemetry and detection bounding boxes.” [source](https://github.com/Fexiven/obico-bambu)
@@ -163,7 +163,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Docker monitor for the Elegoo Centauri Carbon that combines YOLOv8 detection of spaghetti, warping, stringing and layer shifts with SSIM comparison of the live camera against a layer render from the G-code, plus a Telegram bot for control.
 - **Good at:** Mixes a neural detector with a classical structural-similarity check against the expected layer
 - **Weak at:** Tied to one printer model; no licence; tiny community
-- **Research note (no link, unverified):** Two stars; no outside feedback found.
+- **Research note (no link, unverified):** Two stars.
 - **Links:** [Repo](https://github.com/Jusatoker/print-monitor)
 - **Popularity:** 2 GitHub stars
 
@@ -187,7 +187,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Python watcher for any Moonraker printer with a web dashboard, Discord alerts and Tailscale remote access. Offers a bundled local model (spaghetti only) or an LLM decision model through OpenRouter or self-hosted Ollama.
 - **Good at:** Lightweight and Pi-friendly; the optional LLM mode catches layer shifts, warping and stringing too
 - **Weak at:** The recommended LLM mode can go through a cloud API; the fully local model catches only spaghetti; author says it is early-stage
-- **Research note (no link, unverified):** The README warns not to trust it with a long print yet. No outside threads found.
+- **Research note (no link, unverified):** The README warns not to trust it with a long print yet.
 - **Links:** [Repo](https://github.com/DarkEden-coding/Scythe-Spaghetti-detection)
 - **Popularity:** 9 GitHub stars
 - **Discussions that name it:** [1](https://github.com/DarkEden-coding/Scythe-Spaghetti-detection/issues/7)
@@ -199,7 +199,7 @@ No shared public benchmark or common test frames; no open small model that relia
 - **What it does:** Earlier Docker-based monitor from the PrintGuard author, combining Home Assistant, OctoPrint and on-device machine learning with secure remote access.
 - **Good at:** Historical reference for the PrintGuard design
 - **Weak at:** Last pushed in September 2024; PrintGuard replaced it
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/oliverbravery/3D-Print-Sentinel)
 - **Popularity:** 73 GitHub stars · licence on record: MIT
 
@@ -209,8 +209,8 @@ No shared public benchmark or common test frames; no open small model that relia
 
 - **What it does:** Hugging Face YOLOv5-small object detector for 3D-print failure types.
 - **Good at:** Small and easy to drop into a custom pipeline
-- **Weak at:** Not updated since 2023; classes and data are undocumented in the card summary I could read
-- **Research note (no link, unverified):** Seven likes; no threads found.
+- **Weak at:** Not updated since 2023; classes and data are undocumented in the card summary available
+- **Research note (no link, unverified):** Seven likes.
 - **Links:** [Hugging Face](https://huggingface.co/Javiai/3dprintfails-yolo5vs)
 - **Popularity:** 7 Hugging Face likes · 23 recent downloads · licence on record: apache-2.0
 
@@ -219,5 +219,5 @@ No shared public benchmark or common test frames; no open small model that relia
 - github.com/oliverbravery/PrintGuard (releases and issues)
 - github.com/TheSpaghettiDetective/obico-server
 - Home Assistant community forum 3D printer threads
-- r/3Dprinting and r/klippers (not searched this run)
-- r/BambuLab and r/ElegooCentauri (not searched this run)
+- r/3Dprinting and r/klippers (not searched)
+- r/BambuLab and r/ElegooCentauri (not searched)

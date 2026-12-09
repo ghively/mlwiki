@@ -12,7 +12,7 @@ The maths is decades old and the core filters (KF, EKF, UKF, particle, smoothers
 
 ## What's still missing
 
-No maintained, permissively licensed neural-Kalman hybrid with a model card; KalmanNet-style code has no stated licence. Few outside-the-repo community threads were located in this pass.
+No maintained, permissively licensed neural-Kalman hybrid with a model card; KalmanNet-style code has no stated licence. Few outside-the-repo community threads were located when checked.
 
 ## At a glance
 
@@ -62,7 +62,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Rust Kalman filter and Rauch-Tung-Striebel smoother on nalgebra with compile-time dimension checking and no_std support.
 - **Good at:** Type-safe, allocation-free filtering in Rust firmware or services.
 - **Weak at:** Linear filter only; small community.
-- **What people say:** Most-commented GitHub issues (read this pass): "Covariance Matrix Symmetry assertion." (5 comments); "Question on how to implement simple kalman filter" (5 comments).
+- **What people say:** Most-commented GitHub issues: "Covariance Matrix Symmetry assertion." (5 comments); "Question on how to implement simple kalman filter" (5 comments).
 - **Links:** [Repo](https://github.com/strawlab/adskalman-rs)
 - **Discussion:** [1](https://github.com/strawlab/adskalman-rs/issues/18) · [2](https://github.com/strawlab/adskalman-rs/issues/20)
 - **Popularity:** 91 GitHub stars · licence on record: Apache-2.0
@@ -88,7 +88,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** ArduPilot's navigation EKF family (EKF2/EKF3 lanes) that fuses IMU, GPS, compass, barometer and other sensors for copters, planes, rovers and subs.
 - **Good at:** Large user base on cheap flight controllers; multiple parallel lanes for redundancy.
 - **Weak at:** GPL-3.0 means copyleft if you fold it into your own firmware; tightly bound to the ArduPilot code base.
-- **What people say:** Most-commented GitHub issues (read this pass): "Support for native FrSky telemetry" (334 comments); "Cube/Here GPS heading off by 90deg sometimes" (104 comments); "Copter: handle boat take-off and landings" (103 comments).
+- **What people say:** Most-commented GitHub issues: "Support for native FrSky telemetry" (334 comments); "Cube/Here GPS heading off by 90deg sometimes" (104 comments); "Copter: handle boat take-off and landings" (103 comments).
 - **Links:** [Repo](https://github.com/ArduPilot/ardupilot)
 - **Discussion:** [1](https://github.com/ArduPilot/ardupilot/issues/1587) · [2](https://github.com/ArduPilot/ardupilot/issues/6633)
 - **Popularity:** 16,475 GitHub stars · licence on record: GPL-3.0
@@ -115,7 +115,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Large-scale nonlinear least-squares library used for bundle adjustment, calibration and batch state estimation (the smoothing counterpart to filtering).
 - **Good at:** Robust batch estimation with automatic differentiation and sparse solvers.
 - **Weak at:** Batch rather than recursive; you must build the estimation problem yourself.
-- **What people say:** Most-commented GitHub issues (read this pass): "Local Parameterization treatment of Jacobians is inefficient" (34 comments); "Improve the polynomial solvers" (29 comments); "Performance decreasing in CERES Solver v2.2.0" (27 comments).
+- **What people say:** Most-commented GitHub issues: "Local Parameterization treatment of Jacobians is inefficient" (34 comments); "Improve the polynomial solvers" (29 comments); "Performance decreasing in CERES Solver v2.2.0" (27 comments).
 - **Links:** [Repo](https://github.com/ceres-solver/ceres-solver) · [Home](https://ceres-solver.github.io/ceres-solver/)
 - **Discussion:** [1](https://github.com/ceres-solver/ceres-solver/issues/615) · [2](https://github.com/ceres-solver/ceres-solver/issues/168)
 - **Popularity:** 4,618 GitHub stars
@@ -220,7 +220,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Loosely coupled GNSS/INS extended Kalman filter in C++ with an open dataset and documentation.
 - **Good at:** A readable, complete GNSS plus inertial navigation example.
 - **Weak at:** GPL-3.0; tied to specific data formats.
-- **What people say:** Few threads; users ask about dataset hardware and how to diagnose yaw drift.
+- **What people say:** Users ask about dataset hardware and how to diagnose yaw drift.
 - **Links:** [Repo](https://github.com/i2Nav-WHU/KF-GINS)
 - **Discussion:** [1](https://github.com/i2Nav-WHU/KF-GINS/issues/2) · [2](https://github.com/i2Nav-WHU/KF-GINS/issues/18)
 - **Popularity:** 1,234 GitHub stars · licence on record: GPL-3.0
@@ -247,7 +247,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Python multi-object tracker that attaches to any detector and uses Kalman-style motion filters to keep identities across frames.
 - **Good at:** Quickly adding tracking to YOLO-style detectors with minimal code.
 - **Weak at:** Last release April 2025; not a full tracking-benchmark stack.
-- **What people say:** Most-commented GitHub issues (read this pass): "Embeddings in TrackedObject" (19 comments); "How to evalaute norfair on my own dataset ?" (18 comments); "Darknet integration" (16 comments).
+- **What people say:** Most-commented GitHub issues: "Embeddings in TrackedObject" (19 comments); "How to evalaute norfair on my own dataset ?" (18 comments); "Darknet integration" (16 comments).
 - **Links:** [Repo](https://github.com/tryolabs/norfair) · [Home](https://tryolabs.github.io/norfair/)
 - **Discussion:** [1](https://github.com/tryolabs/norfair/issues/36) · [2](https://github.com/tryolabs/norfair/issues/42)
 - **Popularity:** 2,710 GitHub stars · licence on record: BSD-3-Clause
@@ -276,7 +276,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Small built-in linear Kalman filter class in OpenCV, often used to smooth tracked points or box centres.
 - **Good at:** Zero extra dependencies when you are already using OpenCV for tracking.
 - **Weak at:** Linear only (EKF requires your own code); few diagnostics.
-- **What people say:** Most-commented GitHub issues (read this pass): "Plan-V4D: A task graph engine with support for 2D/3D graphics as well as G…" (113 comments); "Issues with recognition whilst using IP Stream only" (99 comments); "VideoCapture::set (CAP_PROP_POS_FRAMES, frameNumber) not exact in opencv 3…" (87 comments).
+- **What people say:** Most-commented GitHub issues: "Plan-V4D: A task graph engine with support for 2D/3D graphics as well as G…" (113 comments); "Issues with recognition whilst using IP Stream only" (99 comments); "VideoCapture::set (CAP_PROP_POS_FRAMES, frameNumber) not exact in opencv 3…" (87 comments).
 - **Links:** [Repo](https://github.com/opencv/opencv) · [Home](https://opencv.org)
 - **Discussion:** [1](https://github.com/opencv/opencv/issues/22923) · [2](https://github.com/opencv/opencv/issues/8188)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
@@ -288,7 +288,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Research platform for visual-inertial navigation built on a multi-state constraint Kalman filter (MSCKF) with calibration and simulation tools.
 - **Good at:** Filter-based visual-inertial odometry with online calibration.
 - **Weak at:** GPL-3.0; last tagged release in 2023.
-- **What people say:** Most-commented GitHub issues (read this pass): "Discrete Orientation Error State Derivation" (25 comments); "Camera frame moves crazy in RVIZ with D435i" (23 comments); "Gazebo simulation: Assertion `!found_neg' failed." (21 comments).
+- **What people say:** Most-commented GitHub issues: "Discrete Orientation Error State Derivation" (25 comments); "Camera frame moves crazy in RVIZ with D435i" (23 comments); "Gazebo simulation: Assertion `!found_neg' failed." (21 comments).
 - **Links:** [Repo](https://github.com/rpng/open_vins) · [Home](https://docs.openvins.com)
 - **Discussion:** [1](https://github.com/rpng/open_vins/issues/112) · [2](https://github.com/rpng/open_vins/issues/64)
 - **Popularity:** 3,209 GitHub stars · licence on record: GPL-3.0
@@ -301,7 +301,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Python sequential Monte Carlo library: bootstrap and guided particle filters, particle smoothers and PMCMC for nonlinear or non-Gaussian state-space models.
 - **Good at:** Particle filtering where the Kalman family fails (multimodal, nonlinear).
 - **Weak at:** Research-oriented; no ready tracker or sensor stack.
-- **What people say:** Most-commented GitHub issues (read this pass): "Is there a fast way to define a vector of parameters?" (17 comments); "multiSMC functions not ok" (16 comments); "Customizing MH Kernel for SMC in Binary Parameter Spaces" (9 comments).
+- **What people say:** Most-commented GitHub issues: "Is there a fast way to define a vector of parameters?" (17 comments); "multiSMC functions not ok" (16 comments); "Customizing MH Kernel for SMC in Binary Parameter Spaces" (9 comments).
 - **Links:** [Repo](https://github.com/nchopin/particles)
 - **Discussion:** [1](https://github.com/nchopin/particles/issues/83) · [2](https://github.com/nchopin/particles/issues/27)
 - **Popularity:** 517 GitHub stars · licence on record: MIT
@@ -314,7 +314,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** The extended Kalman filter inside the PX4 autopilot: IMU-driven prediction fused with GNSS, barometer, rangefinder, magnetometer, airspeed and optical flow to estimate attitude, velocity, position, sensor biases, wind and terrain height.
 - **Good at:** Flight-proven multi-sensor fusion on a microcontroller, with many tunable delay and gating parameters.
 - **Weak at:** Not a general library; tuning means learning PX4's parameter set and replay does not work with multiple instances.
-- **What people say:** The official tuning guide spends most of its effort on sensor delays, GNSS quality gates and barometer compensation, which is where users hit trouble. Most-commented GitHub issues (read this pass): "\[FeatureRequest\] Support VISLAM with PX4 Stack on Snapdragon Platform" (158 comments); "\[v1.14 Release Candidate\] - Flight testing & Flight Issues (logs)" (148 comments); "LPE: LocalPos-Z not accurate with latest changes" (87 comments).
+- **What people say:** The official tuning guide spends most of its effort on sensor delays, GNSS quality gates and barometer compensation, which is where users hit trouble. Most-commented GitHub issues: "\[FeatureRequest\] Support VISLAM with PX4 Stack on Snapdragon Platform" (158 comments); "\[v1.14 Release Candidate\] - Flight testing & Flight Issues (logs)" (148 comments); "LPE: LocalPos-Z not accurate with latest changes" (87 comments).
 - **Links:** [Repo](https://github.com/PX4/PX4-Autopilot) · [Home](https://docs.px4.io/main/en/advanced_config/tuning_the_ecl_ekf.html)
 - **Discussion:** [1](https://github.com/PX4/PX4-Autopilot/issues/6562) · [2](https://github.com/PX4/PX4-Autopilot/issues/21358)
 - **Popularity:** 13,129 GitHub stars · licence on record: BSD-3-Clause
@@ -366,7 +366,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Kalman filters vectorised over many independent series at once (not CPU SIMD), with smooth and predict calls.
 - **Good at:** Running the same filter over thousands of series in one NumPy call; the author's own benchmark claims big speed-ups over pykalman and FilterPy when vectorised.
 - **Weak at:** Linear models only; the speed-up shrinks to a small factor for a single series.
-- **What people say:** A pykalman issue about the project looking abandoned pointed users to simdkalman as the alternative. Most-commented GitHub issues (read this pass): "porting from pykalman to simdkalman" (12 comments); "Coupled observations example" (5 comments); "Parameter estimation" (5 comments).
+- **What people say:** A pykalman issue about the project looking abandoned pointed users to simdkalman as the alternative. Most-commented GitHub issues: "porting from pykalman to simdkalman" (12 comments); "Coupled observations example" (5 comments); "Parameter estimation" (5 comments).
 - **Links:** [Repo](https://github.com/oseiskar/simdkalman)
 - **Discussion:** [1](https://github.com/pykalman/pykalman/issues?q=is%3Aissue+sort%3Acomments-desc) · [2](https://github.com/oseiskar/simdkalman/issues/12) · [3](https://github.com/oseiskar/simdkalman/issues/4)
 - **Popularity:** 190 GitHub stars · licence on record: MIT
@@ -379,7 +379,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Mature Python implementation of a Kalman-filter engine under ARIMA, structural time-series and dynamic factor models, with missing-data handling and maximum-likelihood fitting.
 - **Good at:** Econometric and forecasting state-space models with diagnostics, handling gaps in the data.
 - **Weak at:** Not meant for real-time tracking or custom nonlinear dynamics; CPU only.
-- **What people say:** The comparison guide of the newer dynaris library describes statsmodels as mature, well tested and strong on econometrics, though that guide is written by a competitor. Most-commented GitHub issues (read this pass): "New version of the Univariate KDE estimator" (102 comments); "Repeated Measures ANOVA" (79 comments); "REL: release 0.8 - changes 0.8rc1" (78 comments).
+- **What people say:** The comparison guide of the newer dynaris library describes statsmodels as mature, well tested and strong on econometrics, though that guide is written by a competitor. Most-commented GitHub issues: "New version of the Univariate KDE estimator" (102 comments); "Repeated Measures ANOVA" (79 comments); "REL: release 0.8 - changes 0.8rc1" (78 comments).
 - **Links:** [Repo](https://github.com/statsmodels/statsmodels) · [Home](http://www.statsmodels.org/devel/)
 - **Discussion:** [1](https://dynaris.readthedocs.io/en/latest/comparison.html) · [2](https://github.com/statsmodels/statsmodels/issues/1871) · [3](https://github.com/statsmodels/statsmodels/issues/749)
 - **Popularity:** 11,783 GitHub stars · licence on record: BSD-3-Clause
@@ -392,7 +392,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Python framework for building and testing target tracking and state estimation: filters (Kalman family, particle), data association, multi-target trackers, sensor models and simulators.
 - **Good at:** Multi-target tracking and sensor-fusion experiments with a modular component design and many worked tutorials.
 - **Weak at:** A framework rather than a drop-in filter: heavier to learn than FilterPy; not tuned for embedded or real-time use.
-- **What people say:** The repo shows steady development (a GM-PHD filter pull request from 2019 and a 2026 pull request on multi-target tracking error measures still being discussed), and releases continue. Most-commented GitHub issues (read this pass): "StateVector indexing leads to unnecessarily complicated code" (19 comments); "Implementing multiple models (GPB, IMM)" (14 comments); "Unscented Kalman Filter transform : Cannot cast ufunc 'add' output from dt…" (12 comments).
+- **What people say:** The repo shows steady development (a GM-PHD filter pull request from 2019 and a 2026 pull request on multi-target tracking error measures still being discussed), and releases continue. Most-commented GitHub issues: "StateVector indexing leads to unnecessarily complicated code" (19 comments); "Implementing multiple models (GPB, IMM)" (14 comments); "Unscented Kalman Filter transform : Cannot cast ufunc 'add' output from dt…" (12 comments).
 - **Links:** [Repo](https://github.com/dstl/Stone-Soup) · [Home](https://stonesoup.rtfd.io)
 - **Discussion:** [1](https://github.com/dstl/Stone-Soup/issues/186) · [2](https://github.com/dstl/Stone-Soup/issues/129)
 - **Popularity:** 691 GitHub stars · licence on record: MIT
@@ -405,7 +405,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Header-only C/C++ extended Kalman filter with static (no malloc) memory, single or double precision, plus a Python class for prototyping.
 - **Good at:** Running sensor fusion on Arduino Uno, Teensy and STM32-class parts.
 - **Weak at:** Plain EKF only; you write the Jacobians yourself.
-- **What people say:** The author reports running the sensor-fusion example on an Arduino Uno and a Teensy 3.2. Most-commented GitHub issues (read this pass): "Examples ekf.step(z) call does return an failure value (=1) - Why?" (6 comments); "TinyEKF For GPS filtering?" (6 comments).
+- **What people say:** The author reports running the sensor-fusion example on an Arduino Uno and a Teensy 3.2. Most-commented GitHub issues: "Examples ekf.step(z) call does return an failure value (=1) - Why?" (6 comments); "TinyEKF For GPS filtering?" (6 comments).
 - **Links:** [Repo](https://github.com/simondlevy/TinyEKF)
 - **Discussion:** [1](https://github.com/simondlevy/TinyEKF/issues/11) · [2](https://github.com/simondlevy/TinyEKF/issues/23)
 - **Popularity:** 1,225 GitHub stars
@@ -418,6 +418,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Tracker that also associates low-confidence detections to existing Kalman-predicted tracks instead of throwing them away, which recovers occluded objects.
 - **Good at:** Strong, simple motion-only tracker that slots behind any detector.
 - **Weak at:** Reference code is tied to an old YOLOX setup; last push mid 2024.
+- **Research note (no link, unverified):** Widely re-implemented in BoxMOT, Roboflow trackers and Ultralytics instead of used from the original repo.
 - **Links:** [Repo](https://github.com/ifzhang/ByteTrack)
 - **Popularity:** 6,850 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=37314744) · [2](https://github.com/FoundationVision/ByteTrack/issues/99) · [3](https://github.com/FoundationVision/ByteTrack/issues/174) · [4](https://github.com/FoundationVision/ByteTrack/issues/5)
@@ -444,7 +445,7 @@ No maintained, permissively licensed neural-Kalman hybrid with a model card; Kal
 - **What it does:** Recurrent network that learns the Kalman gain while keeping the Kalman filter structure, for systems with partly unknown dynamics or noise.
 - **Good at:** Cases where the process or noise model is wrong or partly unknown but sample trajectories exist.
 - **Weak at:** Research code with no stated licence, simulations only (Lorenz, linear), last commit in 2024.
-- **What people say:** The repo shows 28 open issues and a single dated update note from February 2023. Most-commented GitHub issues (read this pass): "SectionIV.B "here F takes the controllable canonical form." "H to take the…" (7 comments); "Why" (7 comments).
+- **What people say:** The repo shows 28 open issues and a single dated update note from February 2023. Most-commented GitHub issues: "SectionIV.B "here F takes the controllable canonical form." "H to take the…" (7 comments); "Why" (7 comments).
 - **Links:** [Repo](https://github.com/KalmanNet/KalmanNet_TSP) · [Paper](https://arxiv.org/abs/2107.10043)
 - **Discussion:** [1](https://github.com/KalmanNet/KalmanNet_TSP/issues/30) · [2](https://github.com/KalmanNet/KalmanNet_TSP/issues/17)
 - **Popularity:** 470 GitHub stars

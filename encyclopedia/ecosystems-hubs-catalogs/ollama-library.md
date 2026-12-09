@@ -98,6 +98,7 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **What it does:** Decision models built on LFM2.5-VL-3B (d1, 3.7 GB) and a 600M multimodal audio-capable variant (d1-omni) that return calibrated probabilities for typed questions.
 - **Good at:** Small multimodal decisions on-device.
 - **Weak at:** LFM Open License has usage conditions; not a chat model.
+- **Research note (no link, unverified):** About 104 thousand and 89 thousand Ollama pulls.
 - **Links:** [Home](https://ollama.com/library/d1)
 
 ### d3 (vLLM Semantic Router decision models)
@@ -107,6 +108,7 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **What it does:** Decision models that take text, JSON state or a still image plus typed questions and return scores for choices, yes/no and rating scales, used to route support tickets and triage documents; d3:2b needs about 3.6 GB and the 4B default about 5.6 GB on Apple silicon.
 - **Good at:** Tiny-to-mid sizes that sit in front of an agent as a router or judge.
 - **Weak at:** Quality figures are the publisher's own index and are not repeated here; larger sizes (27B at 28.6 GB) exceed 16 GB.
+- **Research note (no link, unverified):** Ollama shows about 156 thousand pulls and a d3-ultra repo (26B) is on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/vllm-sr/d3-ultra) · [Home](https://ollama.com/library/d3)
 - **Popularity:** 73 Hugging Face likes · 2,691 recent downloads · licence on record: apache-2.0
 
@@ -375,6 +377,7 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **What it does:** Converts raw HTML to Markdown (352 MB for 0.5B); the Hub now carries ReaderLM-v2.
 - **Good at:** Clean article text from messy HTML in a small model.
 - **Weak at:** Non-commercial licence on the 0.5B weights; ReaderLM-v2 replaced it.
+- **Research note (no link, unverified):** About 997 thousand Ollama pulls.
 - **Links:** [Hugging Face](https://huggingface.co/jinaai/reader-lm-0.5b) · [Home](https://ollama.com/library/reader-lm)
 - **Popularity:** 150 Hugging Face likes · 124 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Jina Reader-LM is a series of models that convert HTML content to Markdown content, which is useful for content conversion tasks.” [source](https://huggingface.co/jinaai/reader-lm-0.5b)
@@ -387,6 +390,7 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **What it does:** Tiny general text models (271 MB, 726 MB, 1.8 GB on Ollama) that run in a browser tab; superseded by SmolLM3.
 - **Good at:** Smallest usable chat models; WebLLM and Transformers.js demos use the 135M and 360M sizes.
 - **Weak at:** Limited reasoning and factual accuracy.
+- **Research note (no link, unverified):** About 4.3 million Ollama pulls and 800 thousand Hub downloads for the 135M instruct.
 - **Links:** [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) · [Home](https://ollama.com/library/smollm2)
 - **Family** (as declared on Hugging Face): quantized from [HuggingFaceTB/SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M); others here built on it: [SmolVLM-256M](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#smolvlm-256m), [Turnsense](../speech-audio/end-of-turn-turn-taking-detection.md#turnsense)
 - **Popularity:** 472 Hugging Face likes · 821,453 recent downloads · licence on record: apache-2.0

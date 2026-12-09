@@ -12,7 +12,7 @@ Rule tables are the standard method, and liblouis is the one engine nearly every
 
 ## What's still missing
 
-No learned model beats the rule tables for forward translation, and the learned back-translators are synthetic-data prototypes. I did not open a source for BrailleBlaster or Duxbury, so their status is unchecked. Nemeth and other math codes have no neural option.
+No learned model beats the rule tables for forward translation, and the learned back-translators are synthetic-data prototypes. The research did not open a source for BrailleBlaster or Duxbury, so their status is unchecked. Nemeth and other math codes have no neural option.
 
 ## At a glance
 
@@ -47,7 +47,7 @@ No learned model beats the rule tables for forward translation, and the learned 
 - **What it does:** ByT5-small fine-tune that translates Grade 2 (contracted) English Unicode braille into English text. Trained on a small set of synthetic sentences made with liblouis from public-domain books.
 - **Good at:** A tiny learned back-translator that handles contractions in context.
 - **Weak at:** English UEB Grade 2 only, no Nemeth math; long inputs truncate; number indicators sometimes decode to wrong digits; needs bf16 or fp32 because fp16 overflows.
-- **Research note (no link, unverified):** No outside discussion found; the model card lists its own limitations frankly.
+- **Research note (no link, unverified):** The model card lists its own limitations frankly.
 - **Links:** [Hugging Face](https://huggingface.co/prasanthmj/braille-byt5-v3)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/byt5-small](https://huggingface.co/google/byt5-small)
 - **Popularity:** 24 recent downloads · licence on record: mit
@@ -98,7 +98,7 @@ No learned model beats the rule tables for forward translation, and the learned 
 - **What it does:** Full fine-tune of Qwen3-8B that translates Chinese braille into written Chinese. Community GGUF quantisations exist, which is what makes it fit in about 6 GB.
 - **Good at:** Chinese braille to text, a case rule tables handle poorly.
 - **Weak at:** The card calls it a research prototype, not a deployable assistive tool: trained on synthetic braille, it drops quality on human-written or OCR-recovered braille and can fall into repetition loops.
-- **Research note (no link, unverified):** Quantised GGUF builds have the most downloads among braille models on the Hub; I found no forum threads.
+- **Research note (no link, unverified):** Quantised GGUF builds have the most downloads among braille models on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B) · [Repo](https://github.com/AlanYWu/VisionBraille)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 24 recent downloads · licence on record: cc-by-nc-sa-4.0

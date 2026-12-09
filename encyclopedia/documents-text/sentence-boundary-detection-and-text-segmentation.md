@@ -123,6 +123,7 @@ No small open model handles sentence splitting inside code, tables or heavily ma
 - **What it does:** Tokenizer and sentence/paragraph segmenter (segtok v2) aimed at English, Spanish and German, with a streaming API.
 - **Good at:** Clean, deterministic splitting of well-formed European-language prose; paragraph structure.
 - **Weak at:** Other language families; no recent activity visible.
+- **Research note (no link, unverified):** Used mainly as a lightweight alternative inside scientific text pipelines.
 - **Links:** [Repo](https://github.com/fnl/syntok)
 - **Popularity:** 212 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/fnl/syntok/pull/18) · [2](https://github.com/fnl/syntok/issues/28) · [3](https://github.com/fnl/syntok/issues/9) · [4](https://github.com/fnl/syntok/issues/15)
@@ -134,7 +135,7 @@ No small open model handles sentence splitting inside code, tables or heavily ma
 - **What it does:** Earlier multilingual boundary-detection models from the same group, kept in wtpsplit for reproducibility. SaT is the recommended replacement.
 - **Good at:** Reproducing older results; very small bert-mini sized variants.
 - **Weak at:** The README itself steers people to SaT.
-- **Research note (no link, unverified):** Mostly encountered as the predecessor in wtpsplit; no separate discussion found.
+- **Research note (no link, unverified):** Mostly encountered as the predecessor in wtpsplit.
 - **Links:** [Repo](https://github.com/segment-any-text/wtpsplit)
 - **Popularity:** 1,386 GitHub stars · licence on record: MIT
 

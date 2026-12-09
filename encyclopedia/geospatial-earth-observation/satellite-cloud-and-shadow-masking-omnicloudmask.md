@@ -149,6 +149,7 @@ There is no open, validated cloud mask for thin cirrus over snow, ice and bright
 - **What it does:** A cloud-mask model for very-high-resolution commercial imagery of the kind NASA uses for ice and vegetation mapping.
 - **Good at:** VHR cloud masks where Sentinel-2 oriented tools do not fit.
 - **Weak at:** Sparse documentation; one-off release.
+- **Research note (no link, unverified):** Zero downloads recorded.
 - **Links:** [Hugging Face](https://huggingface.co/nasa-cisto-data-science-group/vhr-cloudmask)
 - **Popularity:** licence on record: apache-2.0
 

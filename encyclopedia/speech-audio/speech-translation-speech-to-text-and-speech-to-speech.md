@@ -41,6 +41,7 @@ No open simultaneous speech-to-speech translator that covers non-European source
 - **What it does:** Faster, smaller Canary models for English, German, Spanish and French speech recognition and translation between them.
 - **Good at:** The 180M model is a 0.74 GB file that handles ASR plus translation for four languages on a laptop.
 - **Weak at:** Only four languages; superseded in coverage by Canary-1B-v2.
+- **Research note (no link, unverified):** The 180M GGUF port has tens of thousands of downloads, showing hobbyist demand for a tiny translation-capable ASR.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/canary-180m-flash)
 - **Popularity:** 120 Hugging Face likes · 5,762 recent downloads · licence on record: cc-by-4.0
 
@@ -51,7 +52,7 @@ No open simultaneous speech-to-speech translator that covers non-European source
 - **What it does:** Transcribes 25 European languages and translates English to 24 languages and 24 languages to English in one FastConformer-Transformer model.
 - **Good at:** Open commercial-friendly licence, one model for ASR and translation, punctuation and timestamps; GGUF and ONNX ports exist for non-NeMo runtimes.
 - **Weak at:** European languages only; translation is text output, not speech; the NeMo toolkit is heavy to install unless you use a port.
-- **Research note (no link, unverified):** Heavily downloaded (over 230k on the main repo, plus a GGUF port with over 680k), which points to wide use through third-party runtimes. No forum thread read in this pass.
+- **Research note (no link, unverified):** Heavily downloaded (over 230k on the main repo, plus a GGUF port with over 680k), which points to wide use through third-party runtimes.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/canary-1b-v2) · [Repo](https://github.com/NVIDIA-NeMo/Speech)
 - **Family** (as declared on Hugging Face): others here built on it: [NVIDIA NeMo Forced Aligner (NFA)](../speech-audio/forced-alignment.md#nvidia-nemo-forced-aligner-nfa), [Whisper-class ASR with built-in punctuation](../documents-text/punctuation-restoration.md#whisper-class-asr-with-built-in-punctuation)
 - **Popularity:** 18,809 GitHub stars · 445 Hugging Face likes · 234,174 recent downloads · licence on record: cc-by-4.0
@@ -93,6 +94,7 @@ No open simultaneous speech-to-speech translator that covers non-European source
 - **What it does:** Open Whisper-style speech models trained only on public data that do multilingual ASR, speech translation and language identification, in sizes from 102M to 1B.
 - **Good at:** Fully reproducible training data and recipes; small sizes available; CTC variant is faster.
 - **Weak at:** Translation quality is below the proprietary-data models; ESPnet install is heavy.
+- **Research note (no link, unverified):** The OWSM-CTC 1B is the most downloaded of the family (about 13k).
 - **Links:** [Hugging Face](https://huggingface.co/espnet/owsm_ctc_v4_1B) · [Repo](https://github.com/espnet/espnet)
 - **Popularity:** 10,029 GitHub stars · 16 Hugging Face likes · 13,152 recent downloads · licence on record: cc-by-4.0
 

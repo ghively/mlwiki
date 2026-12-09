@@ -81,6 +81,7 @@ Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly 
 - **What it does:** Few-shot, training-free patch matching with DINOv2 features and a memory bank, effective with only a handful of normal images.
 - **Good at:** Few-shot inspection with no training loop.
 - **Weak at:** Not yet widely deployed; mostly research.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/open-edge-platform/anomalib)
 - **Popularity:** 6,449 GitHub stars · licence on record: Apache-2.0
 
@@ -115,6 +116,7 @@ Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly 
 - **What it does:** Normalizing-flow, student-teacher and reverse-distillation detectors all available through one Anomalib config.
 - **Good at:** Mid-range accuracy and speed options once PatchCore is too slow or large.
 - **Weak at:** Each one needs hyperparameter tuning per dataset.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/open-edge-platform/anomalib)
 - **Popularity:** 6,449 GitHub stars · licence on record: Apache-2.0
 
@@ -172,6 +174,7 @@ Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly 
 - **What it does:** Reconstruction plus discriminative network trained on synthetically generated anomalies.
 - **Good at:** Uses simulated defects so it can learn what a defect looks like.
 - **Weak at:** Needs texture sources for the synthetic anomalies; tuning heavy.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/VitjanZ/DRAEM)
 - **Popularity:** 301 GitHub stars · licence on record: MIT
 
@@ -182,6 +185,7 @@ Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly 
 - **What it does:** Fit one multivariate Gaussian to pretrained CNN features of normal images and score by Mahalanobis distance.
 - **Good at:** A statistical baseline you can implement in a few lines with scikit-learn or numpy.
 - **Weak at:** Coarse localisation; assumes aligned images.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/byungjae89/MahalanobisAD-pytorch)
 - **Popularity:** 139 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This paper presents an anomaly detection approach that consists of fitting a multivariate Gaussian to normal data in the pre-trained deep feature representations, using Mahalanobis distance as anomaly score.” [source](https://github.com/byungjae89/MahalanobisAD-pytorch)
@@ -193,6 +197,7 @@ Benchmarks use the non-commercial MVTec/VisA images, so open weights are mostly 
 - **What it does:** Training-free pipeline: Grounding DINO proposes anomaly boxes from text, SAM refines masks, with hybrid prompt regularisation.
 - **Good at:** No training and an explainable text prompt.
 - **Weak at:** Heavy for an inspection line; hand-tuned prompts.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/caoyunkang/Segment-Any-Anomaly)
 - **Popularity:** 837 GitHub stars · licence on record: MIT
 

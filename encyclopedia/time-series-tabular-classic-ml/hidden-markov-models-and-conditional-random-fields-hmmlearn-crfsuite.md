@@ -144,7 +144,7 @@ No actively maintained GPU-ready HMM library with the stability of hmmlearn exis
 - **What it does:** A classic C++ CRF toolkit that was the default for NER, chunking and Japanese segmentation before neural taggers.
 - **Good at:** Template-based feature definitions and quick training.
 - **Weak at:** Old codebase; most users moved to CRFsuite or neural layers.
-- **Research note (no link, unverified):** Still seen in older NLP pipelines. (General view.)
+- **Research note (no link, unverified):** Still seen in older NLP pipelines. (General view.).
 - **Links:** [Repo](https://github.com/taku910/crfpp)
 - **Popularity:** 512 GitHub stars
 - **Discussions that name it:** [1](https://github.com/taku910/crfpp/pull/24) · [2](https://github.com/taku910/crfpp/issues/33) · [3](https://github.com/taku910/crfpp/issues/44) · [4](https://news.ycombinator.com/item?id=22202640)
@@ -156,7 +156,7 @@ No actively maintained GPU-ready HMM library with the stability of hmmlearn exis
 - **What it does:** A fast C implementation of linear-chain conditional random fields with L-BFGS, SGD, averaged perceptron and other trainers.
 - **Good at:** Fast, well-understood sequence labelling on hand-built features.
 - **Weak at:** Linear-chain only; last push in 2024.
-- **Research note (no link, unverified):** Not sampled in this sweep; it is the engine behind the Python wrappers.
+- **Research note (no link, unverified):** It is the engine behind the Python wrappers.
 - **Links:** [Repo](https://github.com/chokkan/crfsuite)
 - **Popularity:** 675 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=8407994) · [2](https://news.ycombinator.com/item?id=43160842) · [3](https://news.ycombinator.com/item?id=17085361) · [4](https://news.ycombinator.com/item?id=10350511) · [5](https://github.com/chokkan/crfsuite/issues/98) · [6](https://github.com/chokkan/crfsuite/issues/92)
@@ -168,7 +168,6 @@ No actively maintained GPU-ready HMM library with the stability of hmmlearn exis
 - **What it does:** A neural sequence-labelling toolkit (char LSTM/CNN, word LSTM/CNN plus CRF) driven by a config file.
 - **Good at:** Reproducing BiLSTM-CRF NER and tagging systems.
 - **Weak at:** Not updated since 2022; superseded by transformer taggers.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/jiesutd/NCRFpp)
 - **Popularity:** 1,898 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NCRF++ supports different structure combinations of on three levels: character sequence representation, word sequence representation and inference layer.” [source](https://github.com/jiesutd/NCRFpp)
@@ -181,7 +180,7 @@ No actively maintained GPU-ready HMM library with the stability of hmmlearn exis
 - **What it does:** A linear-chain CRF layer for PyTorch used on top of BiLSTM or transformer encoders for sequence labelling.
 - **Good at:** Adding structured decoding to a neural tagger in a few lines.
 - **Weak at:** No pushes since mid-2024.
-- **Research note (no link, unverified):** Widely copied into NER tutorials. (General view.)
+- **Research note (no link, unverified):** Widely copied into NER tutorials. (General view.).
 - **Links:** [Repo](https://github.com/kmkurn/pytorch-crf)
 - **Popularity:** 978 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/kmkurn/pytorch-crf/pull/16) · [2](https://github.com/kmkurn/pytorch-crf/pull/54) · [3](https://github.com/kmkurn/pytorch-crf/issues/50)
@@ -193,7 +192,6 @@ No actively maintained GPU-ready HMM library with the stability of hmmlearn exis
 - **What it does:** Differentiable structured prediction (linear-chain CRF, HMM, trees, semi-Markov models) in PyTorch.
 - **Good at:** Batched CRF and HMM inference inside neural models.
 - **Weak at:** Research code, last pushed in 2022.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/harvardnlp/pytorch-struct)
 - **Popularity:** 1,132 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A library of tested, GPU implementations of core structured prediction algorithms for deep learning applications.” [source](https://github.com/harvardnlp/pytorch-struct)
@@ -206,7 +204,6 @@ No actively maintained GPU-ready HMM library with the stability of hmmlearn exis
 - **What it does:** A sequence classification toolkit with structured perceptron and HMM taggers using a scikit-learn-like interface.
 - **Good at:** Small structured-perceptron baselines.
 - **Weak at:** No pushes since 2023.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/larsmans/seqlearn)
 - **Popularity:** 708 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/larsmans/seqlearn/pull/6) · [2](https://github.com/larsmans/seqlearn/pull/1) · [3](https://github.com/larsmans/seqlearn/pull/11) · [4](https://github.com/larsmans/seqlearn/pull/13)
@@ -218,7 +215,6 @@ No actively maintained GPU-ready HMM library with the stability of hmmlearn exis
 - **What it does:** Python package for HMMs, switching linear dynamical systems and recurrent variants used in neuroscience.
 - **Good at:** Rich switching-state models for neural and behavioural time series.
 - **Weak at:** Last push May 2025; Dynamax is the JAX successor path.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/lindermanlab/ssm)
 - **Popularity:** 731 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/lindermanlab/ssm/issues/26) · [2](https://github.com/lindermanlab/ssm/issues/82)

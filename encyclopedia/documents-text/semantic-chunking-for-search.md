@@ -45,7 +45,7 @@ No agreed benchmark for chunking quality and no small multilingual neural chunke
 - **What it does:** MiniLM-based token classifier that scores each token for 'a new chunk starts here', slid over documents in 255-token windows with a prob_threshold dial; English and Chinese; 3.5 (Jan 2026) is the newer release.
 - **Good at:** A very small chunker for messy text with a tunable granularity, labelled by an LLM during training.
 - **Weak at:** Short windows, experimental max-chunk-size mode, small community, no inference provider.
-- **Research note (no link, unverified):** No community threads found; the card positions it as an alternative to the Kamradt embedding-similarity chunker.
+- **Research note (no link, unverified):** The card positions it as an alternative to the Kamradt embedding-similarity chunker.
 - **Links:** [Hugging Face](https://huggingface.co/tim1900/bert-chunker-3)
 - **Popularity:** 6 Hugging Face likes · 2,098 recent downloads · licence on record: mit
 
@@ -122,6 +122,7 @@ No agreed benchmark for chunking quality and no small multilingual neural chunke
 - **What it does:** Embedding-similarity chunker in LlamaIndex that breaks between sentence groups whose similarity drops below a percentile threshold.
 - **Good at:** A drop-in semantic chunker in the LlamaIndex stack.
 - **Weak at:** Same embedding cost and unproven-gain caveats as the other embedding-breakpoint methods.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/run-llama/llama_index)
 - **Popularity:** 53,122 GitHub stars · licence on record: MIT
 
@@ -171,7 +172,7 @@ No agreed benchmark for chunking quality and no small multilingual neural chunke
 - **What it does:** Non-neural chunker that recursively splits on a hierarchy (newlines, whitespace, sentence ends, clause marks, word joiners) and merges back up to a token limit, with any tokenizer and optional overlap and offsets; also a Rust port.
 - **Good at:** Fast, dependency-light, token-exact chunks that respect natural boundaries; already used inside Docling.
 - **Weak at:** Boundaries are punctuation-based, not meaning-based.
-- **Research note (no link, unverified):** Its README says Docling and other tools use it and that it is downloaded millions of times a month; no forum thread read.
+- **Research note (no link, unverified):** Its README says Docling and other tools use it and that it is downloaded millions of times a month.
 - **Links:** [Repo](https://github.com/isaacus-dev/semchunk)
 - **Popularity:** 671 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/isaacus-dev/semchunk/issues/1) · [2](https://github.com/isaacus-dev/semchunk/issues/17) · [3](https://github.com/isaacus-dev/semchunk/issues/6)
@@ -195,7 +196,7 @@ No agreed benchmark for chunking quality and no small multilingual neural chunke
 - **What it does:** Rust crate with Python bindings that splits text and Markdown or code into chunks by characters or tokens along semantic boundaries (sentences, paragraphs, headings).
 - **Good at:** Very fast structural chunking with token-aware sizes.
 - **Weak at:** Boundary detection is rule-based, not meaning-based.
-- **Research note (no link, unverified):** Actively maintained and used under other chunkers; no forum thread read.
+- **Research note (no link, unverified):** Actively maintained and used under other chunkers.
 - **Links:** [Repo](https://github.com/benbrandt/text-splitter)
 - **Popularity:** 646 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This crate provides methods for splitting longer pieces of text into smaller chunks, aiming to maximize a desired chunk size, but still splitting at semantically sensible boundaries whenever possible.” [source](https://github.com/benbrandt/text-splitter)
@@ -208,6 +209,7 @@ No agreed benchmark for chunking quality and no small multilingual neural chunke
 - **What it does:** Document ETL library that partitions files into typed elements and offers title-aware and size-limited chunking over them.
 - **Good at:** Mixed-format ingestion (PDF, HTML, Office, email) with element-aware chunks.
 - **Weak at:** Heavy optional dependencies; commercial platform alongside the open source.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Unstructured-IO/unstructured)
 - **Popularity:** 15,812 GitHub stars · licence on record: Apache-2.0
 
@@ -243,7 +245,6 @@ No agreed benchmark for chunking quality and no small multilingual neural chunke
 - **What it does:** Rule-based sentence boundary disambiguation that works out of the box across several languages.
 - **Good at:** Fast, no-model sentence splitting that handles abbreviations and edge cases.
 - **Weak at:** No updates since Aug 2024; rule coverage uneven by language.
-- **Research note (no link, unverified):** No recent discussion found.
 - **Links:** [Repo](https://github.com/nipunsadvilkar/pySBD)
 - **Popularity:** 943 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/nipunsadvilkar/pySBD/pull/70) · [2](https://github.com/nipunsadvilkar/pySBD/issues/39) · [3](https://github.com/nipunsadvilkar/pySBD/issues/76)

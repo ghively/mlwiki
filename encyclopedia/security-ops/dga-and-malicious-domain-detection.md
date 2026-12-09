@@ -42,6 +42,7 @@ No maintained, evaluated, small pretrained DGA model trained on recent families;
 - **What it does:** Python re-implementations of the DGAs of real malware families (banjori, bazarbackdoor and many more) with example domains and links to the research.
 - **Good at:** Ground truth for building or testing a detector; still updated this week.
 - **Weak at:** Generates domains, it does not detect them; GPL-2.0.
+- **Research note (no link, unverified):** It is the standard source for labelled DGA samples among hobbyist detector repos.
 - **Links:** [Repo](https://github.com/baderj/domain_generation_algorithms)
 - **Popularity:** 692 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://github.com/baderj/domain_generation_algorithms/pull/6) · [2](https://github.com/baderj/domain_generation_algorithms/issues/15) · [3](https://github.com/baderj/domain_generation_algorithms/issues/11) · [4](https://github.com/baderj/domain_generation_algorithms/issues/9)
@@ -53,6 +54,7 @@ No maintained, evaluated, small pretrained DGA model trained on recent families;
 - **What it does:** Maintained lists of known malicious, tracking and phishing domains that DNS filters such as Pi-hole and AdGuard Home load; the practical way most people block bad domains.
 - **Good at:** Zero model risk, updated daily, huge adoption.
 - **Weak at:** Only knows what is already listed; no help against freshly generated DGA names.
+- **Research note (no link, unverified):** The repos have tens of thousands of stars between them.
 - **Links:** [Repo](https://github.com/hagezi/dns-blocklists)
 - **Popularity:** 29,394 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/hagezi/dns-blocklists/issues/657) · [2](https://github.com/hagezi/dns-blocklists/issues/7323)
@@ -64,6 +66,7 @@ No maintained, evaluated, small pretrained DGA model trained on recent families;
 - **What it does:** Classifies a domain as DGA or normal with a temporal convolutional network (keras-tcn); pip install dgad, a Docker image, a CLI client for single domains or CSV/JSONL files, and a server mode.
 - **Good at:** The most packaged open DGA detector: versioned releases (4.1.1 in the README), CLI and server.
 - **Weak at:** TensorFlow stack is heavy for a tiny task; primary hosting is GitLab with a GitHub push mirror, last mirrored push in 2024.
+- **Research note (no link, unverified):** Issues and contributions go to the GitLab project, not GitHub.
 - **Links:** [Repo](https://github.com/COSSAS/dgad) · [Home](https://cossas-project.org/portfolio/dgad/)
 - **Popularity:** 45 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/COSSAS/dgad/pull/2)
@@ -132,6 +135,7 @@ No maintained, evaluated, small pretrained DGA model trained on recent families;
 - **What it does:** PyTorch implementations of several deep-learning DGA classifiers.
 - **Good at:** PyTorch alternative to the Keras models.
 - **Weak at:** Single-author repo from 2020; GPL-3.0.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bfilar/dgaNN)
 - **Popularity:** 4 GitHub stars · licence on record: GPL-3.0
 
@@ -142,6 +146,7 @@ No maintained, evaluated, small pretrained DGA model trained on recent families;
 - **What it does:** Reference LSTM and baseline classifiers that label domains as DGA or benign, released with an Endgame paper.
 - **Good at:** Good teaching code for character-level DGA detection.
 - **Weak at:** Last pushed in 2018, trained on 2016-era families.
+- **Research note (no link, unverified):** The repository is untouched since 2018.
 - **Links:** [Repo](https://github.com/endgameinc/dga_predict)
 - **Popularity:** 271 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://github.com/endgameinc/dga_predict/issues/4) · [2](https://github.com/endgameinc/dga_predict/issues/3) · [3](https://github.com/endgameinc/dga_predict/issues/1)
@@ -165,6 +170,7 @@ No maintained, evaluated, small pretrained DGA model trained on recent families;
 - **What it does:** DGA detection with classical ML and deep learning, a typical hobby/research baseline under an MIT licence.
 - **Good at:** Permissive licence for experiments.
 - **Weak at:** Last pushed in 2019.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/hmaccelerate/DGA_Detection)
 - **Popularity:** 54 GitHub stars · licence on record: MIT
 
@@ -187,6 +193,7 @@ No maintained, evaluated, small pretrained DGA model trained on recent families;
 - **What it does:** Labelled DNS exfiltration datasets and algorithms for detecting DNS tunnelling.
 - **Good at:** Open labelled tunnelling data.
 - **Weak at:** Last pushed in 2022.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/netrack/learn)
 - **Popularity:** 29 GitHub stars · licence on record: Apache-2.0
 

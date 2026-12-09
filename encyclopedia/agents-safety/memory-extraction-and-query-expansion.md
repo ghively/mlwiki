@@ -54,6 +54,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Acts as a Deep Research agent that answers questions over multiple turns by issuing search queries, reading documents and reasoning over results until it gives a short answer or long-form report.
 - **Good at:** Multi-turn research over search and web tools, trained in simulated local search environments for reproducible searching, including general web, science and finance domains.
 - **Weak at:** Not meant for open-ended coding or answering from its own knowledge alone; outputs need checking for citation accuracy and unsupported claims.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/DR-Tulu2-4B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 38 Hugging Face likes · 1,455 recent downloads · licence on record: apache-2.0
@@ -92,7 +93,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** hs-decide-1-flash is a 0.8B Qwen3.5-based model that answers small memory decisions (is this new, does it matter, is the evidence enough) as typed probabilities in one forward pass; it runs at recall pruning, deduplication, consolidation and reflection steps inside the Hindsight memory system.
 - **Good at:** Replaces many small LLM calls with one cheap one; serve on vLLM, MLX or Transformers.
 - **Weak at:** Off by default in open-source Hindsight 1.2; on the cheapest LLMs its own cost can raise the total; reflect quality dips for some LLMs.
-- **What people say:** Hindsight itself is one of the most-starred agent-memory projects (about 64k stars); the decision-model release was announced on Hacker News with little discussion.
+- **What people say:** Hindsight itself is one of the most-starred agent-memory projects (about 64k stars); the decision-model release was announced on Hacker News.
 - **Links:** [Hugging Face](https://huggingface.co/hindsight-ai/hs-decide-1-flash) · [Repo](https://github.com/hindsightai/hindsight) · [Home](https://hindsight.ai/oss/blog/2026/11/03/hindsight-models)
 - **Family** (as declared on Hugging Face): fine-tuned from [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](../agents-safety/speculative-decoding-drafters.md#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50354353)
@@ -142,7 +143,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Toolkit that helps agents learn from interactions over time, with memory extraction and prompt-refinement helpers for LangGraph-style agents.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** Examples use hosted Anthropic and OpenAI models; local use is not documented on the page. Version is 0.0.x.
-- **Research note (no link, unverified):** No practitioner reports gathered for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/langchain-ai/langmem) · [Home](https://pypi.org/project/langmem/)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “InMemoryStore keeps memories in process memory—they'll be lost on restart.” [source](https://github.com/langchain-ai/langmem)
 
@@ -153,7 +154,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Platform for stateful agents with memory that persists and improves over time (the MemGPT lineage); run as a self-hosted server.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** The page does not say whether local OpenAI-compatible endpoints are supported; it depends on an LLM to decide what to store.
-- **Research note (no link, unverified):** No practitioner reports gathered for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/letta-ai/letta) · [Home](https://pypi.org/project/letta/)
 
 ### LFM2-350M-Extract and LFM2-1.2B-Extract
@@ -202,7 +203,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Memory operating system for LLM agents with hybrid retrieval and cross-task skill reuse; self-hosted through a docker environment file that sets LLM, embedder, vector and graph databases.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** Local model endpoints are not mentioned on the page; needs an LLM and several backing services.
-- **Research note (no link, unverified):** No practitioner reports gathered for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/MemTensor/MemOS) · [Home](https://pypi.org/project/MemoryOS/)
 - **How it works, from the project's page** (picked by a model, not rewritten): “MemOS is a Memory Operating System for LLMs and AI agents that unifies store / retrieve / manage for long-term memory, enabling context-aware and personalized interactions with KB, multi-modal, tool memory, and enterprise-grade optimizations built in.” “Unified Memory API: A single API to add, retrieve, edit, and delete memory—structured as a graph, inspectable and editable by design, not a black-box embedding store.” “One core powers self-evolving memory across L1 traces, L2 policies, L3 world models, and crystallized Skills, with local-first storage and feedback-driven retrieval.” [source](https://github.com/MemTensor/MemOS)
 
@@ -213,7 +214,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Models with a native memory block that stores conversation in a small latent state rather than text. Nano is a fine-tune of Qwen3.6-35B-A3B; the Q8 GGUF is 37 GB. Memory features need custom code (the Strata fork), not stock llama.cpp. Listed for completeness: at about 20 GB it does not fit the 16 GB budget.
 - **Good at:** Concept of memory that persists without the transcript.
 - **Weak at:** Too large for the 16 GB limit; custom runtime; textual memory systems still lead on long histories according to the card.
-- **Research note (no link, unverified):** High like counts (200+ for Nano) but only a few thousand downloads and no local-use reports found.
+- **Research note (no link, unverified):** High like counts (200+ for Nano) but only a few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/MemTensor/MemT-1.0-Nano)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
 - **Popularity:** 206 Hugging Face likes · 7,436 recent downloads · licence on record: apache-2.0
@@ -238,7 +239,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Context database that unifies agent memory, knowledge retrieval and skills; its setup wizard supports local Ollama among other providers.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** The AGPL-3.0 server licence constrains network-service redistribution; arbitrary OpenAI-compatible endpoints are not stated.
-- **Research note (no link, unverified):** No practitioner reports gathered for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/volcengine/OpenViking) · [Home](https://pypi.org/project/openviking/)
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenViking is an open-source context database for AI agents — one filesystem for everything an agent knows: knowledge, memory, and skills.” “OpenViking organizes context as a virtual filesystem under viking:// instead.” [source](https://github.com/volcengine/OpenViking)
 
@@ -263,7 +264,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Re-trainings of the qmd recipe on other bases and languages, aimed at the languages the default model handles badly.
 - **Good at:** Fills the CJK and Russian gap that qmd issues complain about.
 - **Weak at:** Single-author projects with no evaluation beyond the authors' own tests.
-- **What people say:** Evidence of demand for non-English expansion, matching open qmd issues; no independent reviews.
+- **What people say:** Evidence of demand for non-English expansion, matching open qmd issues.
 - **Links:** [Hugging Face](https://huggingface.co/adsholoko/qmd-query-expansion-ja)
 - **Family** (as declared on Hugging Face): quantized from [tobil/qmd-query-expansion-1.7B](https://huggingface.co/tobil/qmd-query-expansion-1.7B)
 - **Discussion:** [1](https://github.com/tobi/qmd/issues/909)
@@ -289,7 +290,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** A LoRA fine-tune of Qwen3.5-4B that extracts atomic facts as strict JSON with evidence ids and audits candidate facts against source passages (pass / revise / drop / hold). Pairs with ZeroMem, a local SQLite-FTS5 memory engine. Q4_K_M is 2.7 GB.
 - **Good at:** A two-step extract-then-audit design aimed at the junk-memory problem; runs in Ollama or llama.cpp.
 - **Weak at:** Narrow, author-run tests; no released training data or scripts; Q4 weaker than Q8 on rejecting bad candidates.
-- **Research note (no link, unverified):** Very new; only the author's benchmark exists.
+- **Research note (no link, unverified):** Only the author's benchmark exists.
 - **Links:** [Hugging Face](https://huggingface.co/IMLIULIAN/qwen3.5-4b-memory-v2)
 - **Family** (as declared on Hugging Face): adapter on [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 1 Hugging Face likes · 2,428 recent downloads · licence on record: apache-2.0
@@ -313,7 +314,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Conversational query rewriters trained with reinforcement learning so a follow-up question ('and what about the second one?') becomes a standalone search query.
 - **Good at:** Resolving references in multi-turn chats before retrieval.
 - **Weak at:** Research checkpoints on two datasets; not packaged for general use.
-- **Research note (no link, unverified):** Seen in papers; no practitioner threads found.
+- **Research note (no link, unverified):** Seen in papers.
 - **Links:** [Hugging Face](https://huggingface.co/BeastyZ/Qwen2.5-3B-ConvSearch-R1-QReCC)
 - **Popularity:** 108 recent downloads · licence on record: apache-2.0
 
@@ -335,7 +336,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Qwen2.5 fine-tunes that rewrite a query into several search-engine style variants.
 - **Good at:** Simple output; GGUF ready.
 - **Weak at:** Superseded by newer 1.7B expanders; no updates since early 2025.
-- **Research note (no link, unverified):** Low usage; no community threads found.
+- **Research note (no link, unverified):** Low usage.
 - **Links:** [Hugging Face](https://huggingface.co/s-emanuilov/query-expansion-Qwen2.5-3B-GGUF)
 - **Popularity:** 1 Hugging Face likes · 248 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This model is designed for enhancing search and retrieval systems by generating semantically relevant query expansions.” [source](https://huggingface.co/s-emanuilov/query-expansion-Qwen2.5-3B-GGUF)

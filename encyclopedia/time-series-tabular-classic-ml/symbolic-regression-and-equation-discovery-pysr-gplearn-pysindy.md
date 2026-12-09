@@ -105,6 +105,7 @@ Pretrained transformers cover only small, clean inputs; there is no widely adopt
 - **What it does:** The Julia engine under PySR: distributed, high-performance evolutionary symbolic regression.
 - **Good at:** Direct use from Julia and the fastest path for large searches on many cores.
 - **Weak at:** Julia only; PySR is easier for Python users.
+- **Research note (no link, unverified):** PySR's issue tracker carries most of the discussion.
 - **Links:** [Repo](https://github.com/astroautomata/SymbolicRegression.jl)
 - **Popularity:** 823 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42756759) · [2](https://news.ycombinator.com/item?id=42755419) · [3](https://news.ycombinator.com/item?id=31339637)
@@ -127,6 +128,7 @@ Pretrained transformers cover only small, clean inputs; there is no widely adopt
 - **What it does:** A transformer that predicts the whole formula including constants, then refines the constants with a numeric optimiser.
 - **Good at:** A baseline for pretrained SR models with accessible training code.
 - **Weak at:** The GitHub repo is archived and has had no push since 2022.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/facebookresearch/symbolicregression) · [Paper](https://arxiv.org/abs/2204.10532)
 - **Popularity:** 132 GitHub stars · licence on record: Apache-2.0
 
@@ -148,6 +150,7 @@ Pretrained transformers cover only small, clean inputs; there is no widely adopt
 - **What it does:** Networks whose edges are learnable one-dimensional functions, which can be pruned and read off as symbolic formulas.
 - **Good at:** Small interpretable models and a route to symbolic formulas for science problems.
 - **Weak at:** Slow training and a small-scale design; the repo has had no push since January 2025.
+- **Research note (no link, unverified):** The repo's star count shows broad interest.
 - **Links:** [Repo](https://github.com/KindXiaoming/pykan) · [Paper](https://arxiv.org/abs/2404.19756) · [Home](https://pypi.org/project/pykan/)
 - **Popularity:** 16,341 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41163270) · [2](https://news.ycombinator.com/item?id=40220925) · [3](https://github.com/KindXiaoming/pykan/issues/199) · [4](https://github.com/KindXiaoming/pykan/issues/141)
@@ -159,6 +162,7 @@ Pretrained transformers cover only small, clean inputs; there is no widely adopt
 - **What it does:** Adds Monte Carlo tree search on top of a pretrained transformer so formula generation looks ahead using fit quality and complexity.
 - **Good at:** Improves on plain transformer decoding when you can afford the extra search.
 - **Weak at:** Research code; needs the pretrained models from the README.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/deep-symbolic-mathematics/TPSR) · [Paper](https://arxiv.org/abs/2303.06833)
 - **Popularity:** 84 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we introduce TPSR, a novel transformer-based planning framework for symbolic regression by leveraging priors of large-scale pretrained models and incorporating lookahead planning.” “TPSR incorporates Monte Carlo Tree Search (MCTS) into the transformer decoding process of symbolic regression models.” “Unlike conventional decoding strategies, TPSR enables the integration of non-differentiable feedback, such as fitting accuracy and complexity, as external sources of knowledge into the transformer-based equation generation process.” [source](https://github.com/deep-symbolic-mathematics/TPSR)

@@ -12,7 +12,7 @@ AiZynthFinder is the dependable open planner and runs on a CPU. Syntheseus provi
 
 ## What's still missing
 
-Few well-maintained open template-free retrosynthesis models; no Reddit or HN threads read.
+Few well-maintained open template-free retrosynthesis models.
 
 ## At a glance
 

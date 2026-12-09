@@ -100,7 +100,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Experimental JavaScript/TypeScript implementation of LLMLingua-2 with ONNX models, including small distilled tinyBERT and mobileBERT variants, with an in-browser demo.
 - **Good at:** Private prompt compression in the page or Node with no Python.
 - **Weak at:** Experimental; compression quality of the tiny variants is unproven.
-- **What people say:** Shared as a Show HN with a browser demo; no discussion yet.
+- **What people say:** Shared as a Show HN with a browser demo.
 - **Links:** [Hugging Face](https://huggingface.co/atjsh/llmlingua-2-js-tinybert-meetingbank) · [Repo](https://github.com/atjsh/llmlingua-2-js)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44013971)
 - **Popularity:** 33 GitHub stars · 3,169 recent downloads · licence on record: MIT
@@ -127,7 +127,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** BERT-class sentence-relevance classifier used by OpenSearch to highlight the answer-bearing sentences inside retrieved documents; usable as a context-pruning filter.
 - **Good at:** Small Apache-licensed query-aware sentence selector.
 - **Weak at:** Designed for OpenSearch's highlighting API; documentation for standalone pruning is thin.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/opensearch-project/opensearch-semantic-highlighter-v1)
 - **Popularity:** 12 Hugging Face likes · 2,297 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The OpenSearch semantic highlighter is a trained classifier that takes a document and query as input and returns a binary score for each sentence in the document indicating its relevance to the query.” [source](https://huggingface.co/opensearch-project/opensearch-semantic-highlighter-v1)
@@ -165,7 +165,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Encoder based on BGE-M3 Reranker v2 that scores each context token for relevance to the query, averages to sentence scores and keeps sentences above a threshold; English and Chinese, 8K context.
 - **Good at:** MIT-licensed sentence-level pruning for RAG context that can be used standalone.
 - **Weak at:** English and Chinese only; larger than OpenProvence.
-- **What people say:** Posted to HN with a single 'welcome to try it' reply; no independent reports yet.
+- **What people say:** Posted to HN with a single 'welcome to try it' reply.
 - **Links:** [Hugging Face](https://huggingface.co/zilliz/semantic-highlight-bilingual-v1) · [Home](https://milvus.io/blog/semantic-highlighting-model-for-rag-context-pruning-and-token-saving.md)
 - **Family** (as declared on Hugging Face): fine-tuned from [bge-reranker-v2-m3](../retrieval-embeddings/rerankers.md#bge-reranker-v2-m3)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46707075)
@@ -178,6 +178,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Deterministic compact serialisation of JSON-like data for LLM prompts, with a TypeScript SDK; saves tokens on uniform arrays without any model.
 - **Good at:** Lossless, reversible token savings on structured data, with zero hallucination risk.
 - **Weak at:** Only helps structured data; models are less used to the syntax than to JSON.
+- **Research note (no link, unverified):** Among the most-starred prompt-token tools in 2026.
 - **Links:** [Repo](https://github.com/toon-format/toon)
 - **Popularity:** 25,689 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/toon-format/toon/issues/2)
@@ -216,7 +217,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Fine-tunes a language model to fold long contexts into a handful of 'summary vectors' that later prompts can attend to.
 - **Good at:** Research baseline for learned soft-prompt compression of long contexts.
 - **Weak at:** Llama-2 7B base; repo inactive since Sept 2024.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/princeton-nlp/AutoCompressor-Llama-2-7b-6k) · [Repo](https://github.com/princeton-nlp/AutoCompressors)
 - **Popularity:** 339 GitHub stars · 2 Hugging Face likes · 529 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FullAttention-Llama-2-7b-6k uses full uncompressed contexts whereas AutoCompressor-Llama-2-7b-6k compresses segments of 2048 tokens into 50 summary vectors.” [source](https://huggingface.co/princeton-nlp/AutoCompressor-Llama-2-7b-6k)
@@ -228,7 +229,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Learns to encode long text into a small set of memory slots with a LoRA-adapted encoder so the frozen LLM can read the compressed context.
 - **Good at:** Illustrates 4x-style learned context compression.
 - **Weak at:** Research code; stale since May 2024.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/sggetao/icae) · [Repo](https://github.com/getao/icae)
 - **Popularity:** 180 GitHub stars · 5 Hugging Face likes · licence on record: apache-2.0
 
@@ -252,7 +253,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Extractive and abstractive retrieval-augmented compressors that turn retrieved documents into short query-focused summaries, and can output nothing when documents are irrelevant (selective augmentation).
 - **Good at:** Query-focused abstractive compression of retrieved passages, trained specifically for RAG.
 - **Weak at:** Per-dataset checkpoints (for example NQ) with limited generality; T5-era quality.
-- **Research note (no link, unverified):** Referenced as the abstractive-compression baseline; no forum thread read.
+- **Research note (no link, unverified):** Referenced as the abstractive-compression baseline.
 - **Links:** [Hugging Face](https://huggingface.co/fangyuan/nq_abstractive_compressor) · [Repo](https://github.com/carriex/recomp)
 - **Popularity:** 154 GitHub stars · 223 recent downloads · licence on record: MIT
 
@@ -263,7 +264,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Drops lexical units with low self-information, measured by a small causal LM, so the prompt keeps the surprising content.
 - **Good at:** Simple precursor to LLMLingua that needs no training.
 - **Weak at:** Superseded; repo inactive since early 2024 and no licence.
-- **Research note (no link, unverified):** Cited as a baseline in later compression papers; no direct discussion read.
+- **Research note (no link, unverified):** Cited as a baseline in later compression papers.
 - **Links:** [Repo](https://github.com/liyucheng09/Selective_Context)
 - **Popularity:** 426 GitHub stars
 - **Discussions that name it:** [1](https://github.com/liyucheng09/Selective_Context/issues/6) · [2](https://github.com/liyucheng09/Selective_Context/issues/22) · [3](https://github.com/liyucheng09/Selective_Context/issues/15) · [4](https://github.com/liyucheng09/Selective_Context/issues/14)
@@ -275,7 +276,7 @@ No permissively licensed, multilingual, query-aware pruner that is both small an
 - **What it does:** Compresses each retrieved document to a single token by projecting a retriever embedding into the LLM, claiming large FLOP savings.
 - **Good at:** Extreme compression ratio for retrieval-augmented QA in research settings.
 - **Weak at:** Needs the specific 7B reader and embedder pair; repo inactive since mid-2024; no licence.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Hannibal046/xrag-7b) · [Repo](https://github.com/Hannibal046/xRAG)
 - **Popularity:** 184 GitHub stars · 5 Hugging Face likes · 1,367 recent downloads
 

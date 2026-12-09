@@ -141,7 +141,7 @@ Pose methods are research-licensed more often than not; there is little permissi
 - **What it does:** Fast novel-object pose estimation that matches templates and then solves pose from a single correspondence, much faster than MegaPose.
 - **Good at:** Speed while keeping RGB-only novel-object ability, MIT licence.
 - **Weak at:** Last updated 2025-01.
-- **Research note (no link, unverified):** Mentioned as the faster MegaPose alternative; no large threads read.
+- **Research note (no link, unverified):** Mentioned as the faster MegaPose alternative.
 - **Links:** [Repo](https://github.com/nv-nguyen/gigapose) · [Paper](https://arxiv.org/abs/2311.14155)
 - **Popularity:** 300 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “TL;DR: GigaPose is a "hybrid" template-patch correspondence approach to estimate 6D pose of novel objects in RGB images: GigaPose first uses templates, rendered images of the CAD models, to recover the out-of-plane rotation (2DoF) and then uses patch correspondences to estimate the remaining 4DoF.” [source](https://github.com/nv-nguyen/gigapose)

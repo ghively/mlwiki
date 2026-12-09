@@ -37,7 +37,7 @@ No maintained open model with a clean permissive licence that detects signatures
 - **What it does:** Tiny image classifier that decides whether a cropped checkbox is ticked.
 - **Good at:** Cheap second stage after any checkbox localiser.
 - **Weak at:** Single-purpose, small dataset, few downloads.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/wendys-llc/checkbox-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/efficientnet-b0](https://huggingface.co/google/efficientnet-b0)
 - **Popularity:** 1 Hugging Face likes · 41 recent downloads · licence on record: apache-2.0
@@ -62,7 +62,7 @@ No maintained open model with a clean permissive licence that detects signatures
 - **What it does:** The Docling figure classifier includes signature, QR code and bar code among its 26 classes, so it can flag signature crops after figure detection.
 - **Good at:** Free if you already use Docling.
 - **Weak at:** Classifies crops rather than locating marks on full pages.
-- **Research note (no link, unverified):** No dedicated discussion of the signature class found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/docling-project/DocumentFigureClassifier-v2.5)
 - **Family** (as declared on Hugging Face): quantized from [google/efficientnet-b0](https://huggingface.co/google/efficientnet-b0)
 - **Popularity:** 5 Hugging Face likes · 99,242 recent downloads · licence on record: mit
@@ -87,7 +87,7 @@ No maintained open model with a clean permissive licence that detects signatures
 - **What it does:** Object detector for stamps on documents published by a telecoms company.
 - **Good at:** Open weights for a stamp class, which is rare.
 - **Weak at:** Very low usage; training data not described in detail.
-- **Research note (no link, unverified):** No community feedback found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Ooredoo-Group/ooredoo-stamp-detection)
 - **Popularity:** 4 Hugging Face likes · 138 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A fine-tuned YOLOS model for detecting stamps in documents.” “This model is based on hustvl/yolos-small and fine-tuned for single-class stamp detection in documents.” [source](https://huggingface.co/Ooredoo-Group/ooredoo-stamp-detection)

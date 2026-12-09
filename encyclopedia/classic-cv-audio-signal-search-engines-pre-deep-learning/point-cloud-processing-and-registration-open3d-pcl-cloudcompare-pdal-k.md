@@ -86,6 +86,7 @@ Learned registration models are not widely packaged for easy install; most usefu
 - **What it does:** Iterative Closest Point refines an alignment from a rough start; FPFH features with RANSAC give a rough global alignment first. Still the baseline most pipelines use.
 - **Good at:** Fine alignment of overlapping scans.
 - **Weak at:** ICP needs a good starting pose and fails with little overlap; FPFH+RANSAC is slow on big clouds.
+- **What people say:** No community discussion linked yet.
 
 ### KISS-ICP
 
@@ -227,7 +228,7 @@ Learned registration models are not widely packaged for easy install; most usefu
 - **What it does:** A PyTorch model (CVPR 2022 oral) that matches superpoints using pairwise distances and triplet angles for learned point cloud registration. Pretrained weights for 3DMatch, KITTI and ModelNet40.
 - **Good at:** Learned registration with low overlap between scans, per the paper.
 - **Weak at:** Old CUDA/PyTorch stack (PyTorch 1.7, CUDA 11) is awkward to install; many open issues (50).
-- **Research note (no link, unverified):** Repo page shows about 1,000 stars and 50 open issues; no forum thread read.
+- **Research note (no link, unverified):** Repo page shows about 1,000 stars and 50 open issues.
 - **Links:** [Repo](https://github.com/qinzheng93/GeoTransformer)
 - **Popularity:** 991 GitHub stars · licence on record: MIT
 

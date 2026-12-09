@@ -65,7 +65,7 @@ No open model trained on real Braille photographs; no open photo-to-text model f
 - **What it does:** Two small ONNX/PyTorch models: a detector that finds raised dots on the camera-facing side and a classifier that turns six-dot cells into characters, with a brailleocr package and a browser editor that runs the ONNX files.
 - **Good at:** Photos of embossed pages with a classic detect-then-classify pipeline; runs on CPU and in a browser; ships its own training sets of phone photos.
 - **Weak at:** Six-dot cells only; some test sets were used in training, so the repo itself says those scores are not valid test results; no language-model correction of output.
-- **What people say:** No practitioner threads found; the maintainers are candid in the repo that the released models overlap their test data.
+- **What people say:** The maintainers are candid in the repo that the released models overlap their test data.
 - **Links:** [Repo](https://github.com/brailletools/dataset)
 - **Discussion:** [1](https://github.com/brailletools/dataset)
 - **Popularity:** 1 GitHub stars
@@ -103,7 +103,7 @@ No open model trained on real Braille photographs; no open photo-to-text model f
 - **What it does:** Full fine-tune of Qwen3-8B that translates Chinese Braille characters (the national general Braille scheme) into written Chinese, trained with a four-stage curriculum and released with sentence and passage corpora. It is text to text, not photo OCR.
 - **Good at:** Chinese Braille to Chinese translation where tone marks matter; many GGUF quants published by a third party, so it fits a 16 GB machine.
 - **Weak at:** Does not read images; Chinese Braille only; non-commercial licence.
-- **Research note (no link, unverified):** Third-party GGUF quants have more downloads than the original repo, which suggests people are running it locally; I found no forum discussion.
+- **Research note (no link, unverified):** Third-party GGUF quants have more downloads than the original repo, which suggests people are running it locally.
 - **Links:** [Hugging Face](https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B) · [Repo](https://github.com/AlanYWu/VisionBraille) · [Home](https://visionbraille.org)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 24 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -116,7 +116,7 @@ No open model trained on real Braille photographs; no open photo-to-text model f
 - **What it does:** Lightweight single-stage YOLO detector for Braille symbols, trained on the Angelina book dataset plus pseudo-labelled natural-scene Braille. Has a Hugging Face Space demo.
 - **Good at:** Small, fast Braille cell detection that can run on modest hardware; a good starting point to fine-tune.
 - **Weak at:** Detection only, so you still need your own cell-to-text step; last updated in 2025 and aimed at a research demo.
-- **Research note (no link, unverified):** No community discussion found beyond the demo Space and repo; treat as research-grade.
+- **Research note (no link, unverified):** Treat as research-grade.
 - **Links:** [Repo](https://github.com/snoop2head/DotNeuralNet) · [Home](https://huggingface.co/spaces/snoop2head/braille-detection)
 - **Popularity:** 31 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/snoop2head/DotNeuralNet/issues/1) · [2](https://github.com/snoop2head/DotNeuralNet/issues/4) · [3](https://github.com/snoop2head/DotNeuralNet/pull/2)
@@ -128,7 +128,7 @@ No open model trained on real Braille photographs; no open photo-to-text model f
 - **What it does:** Python and OpenCV optical Braille recognition using classic image processing to find dots, with an optional ML step. One of many small non-neural dot-grid readers on GitHub.
 - **Good at:** Clean, flat, well-lit scans where dots form a regular grid; no GPU and no model download.
 - **Weak at:** Curved pages, shadows, embossed-on-paper photos and varied dot spacing break grid assumptions.
-- **Research note (no link, unverified):** Seen only in repository listings; no forum feedback found.
+- **Research note (no link, unverified):** Seen only in repository listings.
 - **Links:** [Repo](https://github.com/antony-jr/OpticalBrailleRecognition)
 - **Popularity:** 6 GitHub stars · licence on record: BSD-3-Clause
 
@@ -139,7 +139,7 @@ No open model trained on real Braille photographs; no open photo-to-text model f
 - **What it does:** Single YOLOv8 medium checkpoint (52 MB) that detects and classifies Braille letters in images; four public Spaces use it as their backend.
 - **Good at:** Quick drop-in detector for a demo or baseline.
 - **Weak at:** Old 2023 checkpoint with no card text; Latin-alphabet Braille only as far as the repo shows; no page-level reading order.
-- **What people say:** Little discussion found; it mostly appears as the engine of small demo Spaces.
+- **What people say:** It mostly appears as the engine of small demo Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/snoop2head/yolov8m-braille)
 - **Discussion:** [1](https://huggingface.co/snoop2head/yolov8m-braille)
 - **Popularity:** 1 Hugging Face likes · licence on record: mit

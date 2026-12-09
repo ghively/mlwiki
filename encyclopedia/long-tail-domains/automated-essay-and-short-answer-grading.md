@@ -8,11 +8,11 @@ Scores student writing or short answers against a rubric using trained scoring m
 
 ## State of play
 
-Two approaches coexist. Trained scorers (fine-tuned DeBERTa, RoBERTa or small LLMs) turn an essay into a score or several rubric scores, usually trained on one competition or exam dataset such as the Kaggle Automated Essay Scoring 2.0 data, so they generalise poorly to new prompts. Open judge models (the Prometheus family) take a rubric and a reference and return a 1 to 5 score with written feedback, and the 7B version fits in a consumer GPU. The older feature-based EASE engine from edX is archived. Model cards stress validating on your own essays, and none of the open models I found are certified for high-stakes marking.
+Two approaches coexist. Trained scorers (fine-tuned DeBERTa, RoBERTa or small LLMs) turn an essay into a score or several rubric scores, usually trained on one competition or exam dataset such as the Kaggle Automated Essay Scoring 2.0 data, so they generalise poorly to new prompts. Open judge models (the Prometheus family) take a rubric and a reference and return a 1 to 5 score with written feedback, and the 7B version fits in a consumer GPU. The older feature-based EASE engine from edX is archived. Model cards stress validating on your own essays, and none of the open models found are certified for high-stakes marking.
 
 ## What's still missing
 
-No open, bias-audited scorer exists that generalises across prompts and grade levels; short-answer grading has almost no maintained open models (one LoRA on Gemma was all I found). Most models are single-dataset fine-tunes.
+No open, bias-audited scorer exists that generalises across prompts and grade levels; short-answer grading has almost no maintained open models (one LoRA on Gemma was all that was found). Most models are single-dataset fine-tunes.
 
 ## At a glance
 
@@ -36,7 +36,7 @@ No open, bias-audited scorer exists that generalises across prompts and grade le
 - **What it does:** General language-understanding encoder commonly used as the starting point for essay or answer scoring fine-tunes.
 - **Good at:** Strong small encoder you can fine-tune on a few thousand scored essays on one GPU.
 - **Weak at:** You must bring labelled data; zero-shot it scores nothing.
-- **Research note (no link, unverified):** I did not open Kaggle write-ups; Hub essay-scoring repos mostly use DistilBERT, RoBERTa or small LLM bases instead.
+- **Research note (no link, unverified):** Hub essay-scoring repos mostly use DistilBERT, RoBERTa or small LLM bases instead.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/deberta-v3-base)
 - **Family** (as declared on Hugging Face): others here built on it: [FinerWeb quality classifier (line level)](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#finerweb-quality-classifier-line-level), [agentlans deberta-v3-base-readability-v2](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#agentlans-deberta-v3-base-readability-v2), [NLI cross-encoders (DeBERTa-v3, BART-MNLI, finecat-nli)](../agents-safety/hallucination-and-grounding-checks.md#nli-cross-encoders-deberta-v3-bart-mnli-finecat-nli), [PIGuard (formerly InjecGuard)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#piguard-formerly-injecguard), [ProtectAI deberta-v3-base-prompt-injection-v2](../agents-safety/prompt-injection-detection.md#protectai-deberta-v3-base-prompt-injection-v2)
 - **Popularity:** 462 Hugging Face likes · 1,901,466 recent downloads · licence on record: mit
@@ -49,7 +49,7 @@ No open, bias-audited scorer exists that generalises across prompts and grade le
 - **What it does:** Text classifier that scores English IELTS essays on Task Achievement, Coherence and Cohesion, Vocabulary, Grammar and Overall, trained on about 18,000 essays with official scores.
 - **Good at:** Quick multi-dimension band estimates on a CPU.
 - **Weak at:** Specific to IELTS-style essays; the author says it could only replace human raters to some degree; output scaling in the sample code is simplistic.
-- **Research note (no link, unverified):** The most-liked essay scoring model I found on the Hub; no forum threads found.
+- **Research note (no link, unverified):** The most-liked essay scoring model found on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/KevSun/IELTS_essay_scoring) · [Paper](https://arxiv.org/abs/2406.01198)
 - **Popularity:** 22 Hugging Face likes · 42 recent downloads · licence on record: mit
 
@@ -86,6 +86,7 @@ No open, bias-audited scorer exists that generalises across prompts and grade le
 - **What it does:** Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.
 - **Good at:** Step-by-step explanations, rubric-style judging, reasoning.
 - **Weak at:** Slow on Apple Silicon versus MoE; thinking mode costs tokens.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
@@ -109,7 +110,7 @@ No open, bias-audited scorer exists that generalises across prompts and grade le
 - **What it does:** SmolLM2-360M-Instruct fine-tuned as a classifier that scores English essays on a 0 to 5 scale mapped to 1 to 6, trained on the Kaggle Automated Essay Scoring 2.0 data.
 - **Good at:** Very small and cheap to run locally.
 - **Weak at:** Optimised for the Kaggle dataset, may not generalise; not for creative writing, plagiarism or non-English text; author tells users to validate first.
-- **Research note (no link, unverified):** No outside discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/jatinmehra/Smollm2-360M-Essay-Scoring)
 - **Family** (as declared on Hugging Face): fine-tuned from [SmolLM2 135M / 360M / 1.7B Instruct (as distillation bases)](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#smollm2-135m--360m--17b-instruct-as-distillation-bases)
 - **Popularity:** 2 Hugging Face likes · 56 recent downloads · licence on record: mit

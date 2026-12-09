@@ -22,7 +22,7 @@ No open pretrained remaining-useful-life model or maintained foundation model fo
 | [Deep RUL regressors on C-MAPSS (LSTM, CNN, transformer baselines)](#deep-rul-regressors-on-c-mapss-lstm-cnn-transformer-baselines) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | varies by research repo | active |
 | [Gradient boosting and anomaly detection on engineered features](#gradient-boosting-and-anomaly-detection-on-engineered-features) | classical-method | 0.5 GB | ≤16 GB | cpu, mcu | n/a (methods; XGBoost and LightGBM are Apache-2.0, scikit-learn is BSD-3-Clause) | active |
 | [lifelines](#lifelines) | library | 0.2 GB | ≤16 GB | cpu | MIT | maintained |
-| [NanoEdge AI Studio](#nanoedge-ai-studio) | tool-app | 0.5 GB | ≤16 GB | cpu, mcu | proprietary freeware (free to use per my recollection; terms not verified in this sweep) | maintained |
+| [NanoEdge AI Studio](#nanoedge-ai-studio) | tool-app | 0.5 GB | ≤16 GB | cpu, mcu | proprietary freeware (free to use per my recollection; terms not verified) | maintained |
 | [ProgPy (NASA Prognostics Python Packages)](#progpy-nasa-prognostics-python-packages) | library | 1 GB | ≤16 GB | cpu | NASA Open Source Agreement (NOSA) | active |
 | [scikit-survival](#scikit-survival) | library | 0.5 GB | ≤16 GB | cpu | GPL-3.0 | active |
 | [Scrutiny](#scrutiny) | tool-app | 0.5 GB | ≤16 GB | cpu | MIT | active |
@@ -40,6 +40,7 @@ No open pretrained remaining-useful-life model or maintained foundation model fo
 - **What it does:** Ceph Manager module that runs bundled pre-trained models on six or more days of each disk's SMART data and labels the disk Good, Warning, Bad or Unknown with a predicted life expectancy; the Red Hat models were trained on the Backblaze SMART dataset.
 - **Good at:** Fully local, built-in failure prediction for storage clusters; runs daily with no external service.
 - **Weak at:** Tied to a Ceph cluster; bundled models cover a fixed list of HDD vendors and have not been retrained in years (recent commits only touch type checking); Ceph docs describe its accuracy as modest.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ceph/ceph/tree/main/src/pybind/mgr/diskprediction_local) · [Home](https://docs.ceph.com/en/latest/mgr/diskprediction/)
 
 ### Deep RUL regressors on C-MAPSS (LSTM, CNN, transformer baselines)
@@ -78,7 +79,7 @@ No open pretrained remaining-useful-life model or maintained foundation model fo
 
 ### NanoEdge AI Studio
 
-**tool-app** · by STMicroelectronics · tiny (kilobytes) params · needs about 0.5 GB of memory (estimate) · runs on cpu, mcu · licence: proprietary freeware (free to use per my recollection; terms not verified in this sweep) · released 2019 · maintained
+**tool-app** · by STMicroelectronics · tiny (kilobytes) params · needs about 0.5 GB of memory (estimate) · runs on cpu, mcu · licence: proprietary freeware (free to use per my recollection; terms not verified) · released 2019 · maintained
 
 - **What it does:** A desktop tool that searches for and exports a tiny anomaly-detection or classification library for microcontrollers from sensor samples, widely used for vibration-based predictive maintenance demos.
 - **Good at:** Getting a working on-device anomaly detector from a few minutes of sensor data without ML expertise.
@@ -156,6 +157,7 @@ No open pretrained remaining-useful-life model or maintained foundation model fo
 - **What it does:** Python package that wraps the same public ProphetStor and Red Hat pre-trained disk-failure models as standalone classes, taking a drive's SMART data and returning health and time-to-failure estimates outside Ceph.
 - **Good at:** The only packaged, ready-to-use open SMART failure model usable without Ceph.
 - **Weak at:** No commits since January 2022; pinned to old scikit-learn; installed from GitHub; models are the same aging ones shipped in Ceph.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/aicoe-aiops/disk-health-predictor)
 - **How it works, from the project's page** (picked by a model, not rewritten): “A python package that provides ready-to-use machine learning models to predict time-to-failure of a hard disk drive.” “Disk Health Predictor is Python module that packages several pre-trained disk failure prediction models into readily usable Python classes.” “These models take a hard disk drive's SMART data as input, and estimate the disk's health and its time-to-failure based on that.” [source](https://github.com/aicoe-aiops/disk-health-predictor)
 
@@ -166,7 +168,6 @@ No open pretrained remaining-useful-life model or maintained foundation model fo
 - **What it does:** A reliability-engineering toolkit with Weibull and other life-distribution fitting for censored failure data, accelerated life testing and repairable-system models.
 - **Good at:** Classic Weibull-style analysis that maintenance engineers know.
 - **Weak at:** Last push March 2025.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/MatthewReid854/reliability)
 - **Popularity:** 441 GitHub stars · licence on record: LGPL-3.0
 - **Discussions that name it:** [1](https://github.com/MatthewReid854/reliability/issues/37) · [2](https://github.com/MatthewReid854/reliability/issues/8) · [3](https://github.com/MatthewReid854/reliability/pull/19) · [4](https://github.com/MatthewReid854/reliability/issues/21)

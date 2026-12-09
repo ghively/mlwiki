@@ -69,6 +69,7 @@ Kalibr has no ROS 2 port in its repo, and no single open tool covers camera, IMU
 - **What it does:** Visual-inertial odometry library that also ships camera, camera-IMU and motion-capture calibration tools, built around a double-sphere camera model and B-spline trajectories.
 - **Good at:** Calibrating wide-angle cameras together with an IMU and consuming Kalibr datasets.
 - **Weak at:** GitHub copy is a mirror; issues go to GitLab.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/VladyslavUsenko/basalt)
 - **Popularity:** 1,045 GitHub stars · licence on record: BSD-3-Clause
 
@@ -183,6 +184,7 @@ Kalibr has no ROS 2 port in its repo, and no single open tool covers camera, IMU
 - **What it does:** Estimates a camera's focal length, principal point and lens distortion from several views of a flat checkerboard, then refines everything by minimising reprojection error. It is the method behind most calibrate-camera buttons and OpenCV's calibrateCamera.
 - **Good at:** Cheap, repeatable single-camera calibration with a printed board.
 - **Weak at:** Needs varied board poses to be accurate; weak on very wide fisheye lenses unless a fisheye model is used.
+- **Research note (no link, unverified):** It is the baseline that the newer tools above are compared against in their own documentation.
 
 ### CamOdoCal
 

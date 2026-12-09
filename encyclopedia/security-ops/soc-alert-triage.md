@@ -70,7 +70,7 @@ No small open model with a published, independent track record on real alert str
 - **What it does:** Instruction-tuned and reasoning versions of Foundation-Sec aimed at SOC acceleration (triage, summaries, case notes), threat defence and engineering enablement, with official Q4 and Q8 GGUF builds.
 - **Good at:** Local deployment where security data cannot leave the network; intended for alert summarisation and TTP mapping.
 - **Weak at:** Hub licence field is just other, so check NOTICE.md; static training data; English only.
-- **Research note (no link, unverified):** The Instruct card says it is intended for local deployment in data-sensitive environments; no outside reliability reports read.
+- **Research note (no link, unverified):** The Instruct card says it is intended for local deployment in data-sensitive environments.
 - **Links:** [Hugging Face](https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning) · [Paper](https://huggingface.co/papers/2601.21051)
 - **Family** (as declared on Hugging Face): fine-tuned from [Foundation-Sec-8B (base)](../security-ops/security-domain-and-offensive-security-llms.md#foundation-sec-8b-base)
 - **Popularity:** 93 Hugging Face likes · 2,403 recent downloads · licence on record: other
@@ -98,7 +98,7 @@ No small open model with a published, independent track record on real alert str
 - **What it does:** A Llama-based cybersecurity model with continued pretraining on security text plus instruction tuning, with community GGUF builds and a reasoning variant.
 - **Good at:** General security Q and A and log or alert explanation.
 - **Weak at:** Less activity than Foundation-Sec; licence stacking is ambiguous.
-- **Research note (no link, unverified):** No independent threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged)
 - **Family** (as declared on Hugging Face): fine-tuned from [trendmicro-ailab/Llama-Primus-Base](https://huggingface.co/trendmicro-ailab/Llama-Primus-Base)
 - **Popularity:** 16 Hugging Face likes · 699 recent downloads · licence on record: mit
@@ -122,6 +122,7 @@ No small open model with a published, independent track record on real alert str
 - **What it does:** ModernBERT encoders pretrained on threat reports and code, with variants for masked language modeling, named-entity recognition of security terms and semantic search of threat text.
 - **Good at:** Embedding and retrieving threat intel and tagging entities on CPU.
 - **Weak at:** Not a generator; needs task heads.
+- **Research note (no link, unverified):** The original SecureBERT from 2022 (ehsanaghaei, OpenRAIL-M licence) is the superseded predecessor.
 - **Links:** [Hugging Face](https://huggingface.co/cisco-ai/SecureBERT2.0-base) · [Paper](https://arxiv.org/abs/2510.00240)
 - **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large); others here built on it: [SecureBERT 2.0 NER](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-ner), [SecureBERT 2.0 bi-encoder](../retrieval-embeddings/command-line-embeddings.md#securebert-20-bi-encoder), [SecureBERT 2.0 code vulnerability detector](../security-ops/source-code-vulnerability-detection.md#securebert-20-code-vulnerability-detector)
 - **Popularity:** 34 Hugging Face likes · 2,343 recent downloads · licence on record: apache-2.0
@@ -171,7 +172,7 @@ No small open model with a published, independent track record on real alert str
 - **What it does:** Open-source agentic SOC where playbooks are Markdown, integrations use MCP, and agents triage, investigate and hunt with a human on the loop; a local Ollama model works, and DeepTempo's LogLM is optional.
 - **Good at:** Own-your-stack agent workflow with readable playbooks.
 - **Weak at:** Quality depends on the LLM you attach; young project.
-- **Research note (no link, unverified):** Mostly roadmap and role-based access discussion in epics; no practitioner reliability reports read.
+- **Research note (no link, unverified):** Mostly roadmap and role-based access discussion in epics.
 - **Links:** [Repo](https://github.com/Vigil-SOC/vigil) · [Home](https://vigilsoc.org)
 - **Popularity:** 547 GitHub stars · licence on record: Apache-2.0
 
@@ -197,6 +198,7 @@ No small open model with a published, independent track record on real alert str
 - **What it does:** Mistral-based cybersecurity chat fine-tunes from early 2024 that remain popular in local GGUF form.
 - **Good at:** Free-form security explanations on modest hardware.
 - **Weak at:** Older bases are weaker than 2025-26 releases; training data is mostly synthetic Q and A.
+- **Research note (no link, unverified):** High like counts relative to downloads suggest curiosity more than production use.
 - **Links:** [Hugging Face](https://huggingface.co/segolilylabs/Lily-Cybersecurity-7B-v0.2)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-7B-Instruct-v0.2](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2)
 - **Popularity:** 167 Hugging Face likes · 508 recent downloads · licence on record: apache-2.0

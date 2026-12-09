@@ -183,7 +183,7 @@ No open pose model with COCO-17 skeleton, no multi-person landmark task, and no 
 - **What it does:** Tap or scribble on an object and get its cut-out mask; the image is encoded once and each stroke only runs a small decoder, SAM-style but tiny.
 - **Good at:** Photo-editing cut-outs in a browser or phone app at interactive speed.
 - **Weak at:** 768x768 working resolution; masks are coarser than SAM-class models; one object per stroke set.
-- **Research note (no link, unverified):** No sizeable forum thread yet; the bundle only reached the community hub in November 2026. Devs comparing with MobileSAM, EdgeTAM and FastSAM on Snapdragon will treat it as the smallest official option.
+- **Research note (no link, unverified):** The bundle only reached the community hub in November 2026. Devs comparing with MobileSAM, EdgeTAM and FastSAM on Snapdragon will treat it as the smallest official option.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch) · [Home](https://developers.google.com/edge/mediapipe/solutions/vision/interactive_segmenter)
 - **Popularity:** 3,089 recent downloads · licence on record: apache-2.0
 
@@ -221,7 +221,7 @@ No open pose model with COCO-17 skeleton, no multi-person landmark task, and no 
 - **What it does:** Three small text tools: a MobileBERT sentiment classifier, a text embedder (100-dim Universal Sentence Encoder or the new EmbeddingGemma-300M bundle) and a detector for over 110 languages.
 - **Good at:** Offline sentiment, language routing and semantic similarity inside apps with a few MB of model.
 - **Weak at:** The sentiment model is English movie-review trained; USE vectors are short and old compared with modern embedders.
-- **Research note (no link, unverified):** No forum threads found for these three tasks. The EmbeddingGemma bundle, under Gemma Terms rather than Apache-2.0, is where Google's text-embedding path now points.
+- **Research note (no link, unverified):** The EmbeddingGemma bundle, under Gemma Terms rather than Apache-2.0, is where Google's text-embedding path now points.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/MediaPipe-LanguageDetector) · [Home](https://developers.google.com/edge/mediapipe/solutions/guide)
 - **Popularity:** 1,910 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Not appropriate for human life-critical decisions, including financial, contractual, legal, or medical decisions.” [source](https://huggingface.co/litert-community/MediaPipe-LanguageDetector)
@@ -233,7 +233,7 @@ No open pose model with COCO-17 skeleton, no multi-person landmark task, and no 
 - **What it does:** Two tiny mixed int4 and int8 Gemma models of about 118 MB each: one fixes spelling, grammar and style; the other writes a one or two sentence TLDR or 3 to 5 key points.
 - **Good at:** Peak RAM around 200 to 350 MB, so they fit any phone and run offline.
 - **Weak at:** No web build yet; English-centric small models; summaries and corrections are shallow compared with 1B-plus models.
-- **Research note (no link, unverified):** Too new for forum discussion. The licence mismatch between Google's page and the Hugging Face cards is worth watching before shipping.
+- **Research note (no link, unverified):** The licence mismatch between Google's page and the Hugging Face cards is worth watching before shipping.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/MediaPipe-TextProofreader-200M) · [Home](https://developers.google.com/edge/mediapipe/solutions/text/text_proofreader)
 - **Popularity:** 995 recent downloads · licence on record: gemma
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Intended applications: On-device grammar, spelling, and style proofreading while preserving the user's original meaning and tone without sending private text to the cloud.” [source](https://huggingface.co/litert-community/MediaPipe-TextProofreader-200M)

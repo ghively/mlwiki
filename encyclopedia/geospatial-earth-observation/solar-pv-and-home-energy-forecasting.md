@@ -61,7 +61,7 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **What it does:** Pre-trained probabilistic time-series forecaster that works zero-shot on load and generation series with quantile outputs, much faster than the original Chronos.
 - **Good at:** Probabilistic forecasts on CPU; small checkpoint (191 MB for the small model).
 - **Weak at:** Univariate focus; no weather covariates by default.
-- **Research note (no link, unverified):** No forum thread read for this entry; Hub download counts (millions) show it is a default baseline.
+- **Research note (no link, unverified):** Hub download counts (millions) show it is a default baseline.
 - **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-bolt-small) · [Repo](https://github.com/amazon-science/chronos-forecasting)
 - **Family** (as declared on Hugging Face): superseded by [Chronos-2](../ecosystems-hubs-catalogs/hugging-face-hub.md#chronos-2)
 - **Popularity:** 6,392 GitHub stars · 27 Hugging Face likes · 1,278,811 recent downloads · licence on record: apache-2.0
@@ -128,7 +128,7 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **What it does:** Very small decoder-only time-series model with quantile output.
 - **Good at:** Tiny footprint; decent zero-shot behaviour on varied series.
 - **Weak at:** Non-commercial licence rules out product use.
-- **Research note (no link, unverified):** Over 170k downloads on the Hub; I did not read user threads.
+- **Research note (no link, unverified):** Over 170k downloads on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/Salesforce/moirai-2.0-R-small)
 - **Popularity:** 53 Hugging Face likes · 171,377 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -203,7 +203,6 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **What it does:** National-scale solar generation forecasting (starting with the UK); the open-data project rebuilds the pipeline on public NWP such as Met Office UK and GFS plus PVlive generation data.
 - **Good at:** Research-grade open pipeline from the group behind the UK national forecast.
 - **Weak at:** Aimed at national grids rather than a single roof; open-data variant is volunteer-run and UK-first.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/openclimatefix/open-data-pvnet)
 - **Popularity:** 57 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/openclimatefix/open-data-pvnet/pull/125) · [2](https://github.com/openclimatefix/open-data-pvnet/issues/2)
@@ -240,7 +239,7 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **What it does:** Generative time-series foundation model that samples many probable futures rather than one curve.
 - **Good at:** Gives forecast distributions useful for battery or tariff planning.
 - **Weak at:** Sampling costs more compute; not tuned for PV.
-- **Research note (no link, unverified):** About 56k downloads on the Hub; no field report read.
+- **Research note (no link, unverified):** About 56k downloads on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/thuml/sundial-base-128m)
 - **Popularity:** 82 Hugging Face likes · 56,489 recent downloads · licence on record: apache-2.0
 
@@ -278,7 +277,7 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **What it does:** Decoder-only time-series foundation model trained heavily on observability metrics.
 - **Good at:** Open weights, Apache-2.0, handles many short noisy series.
 - **Weak at:** Trained for infrastructure metrics rather than energy; needs a trial against a persistence baseline.
-- **Research note (no link, unverified):** About 44k downloads on the Hub; no energy-specific thread read.
+- **Research note (no link, unverified):** About 44k downloads on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/Datadog/Toto-Open-Base-1.0)
 - **Popularity:** 142 Hugging Face likes · 43,013 recent downloads · licence on record: apache-2.0
 
@@ -289,7 +288,7 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **What it does:** Probabilistic short-term solar forecasting from ground-based sky camera video; research code from the group that released a large sky-image and PV dataset.
 - **Good at:** Intra-hour cloud-driven ramps that satellite or NWP products miss.
 - **Weak at:** Needs a sky camera; research-only; last update May 2024.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/yuhao-nie/SkyGPT)
 - **Popularity:** 78 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Here, we introduce *SkyGPT*, a physics-constrained stochastic video prediction model, to generate plausible future sky videos with diverse cloud motion patterns based on past sky image sequences.” [source](https://github.com/yuhao-nie/SkyGPT)
@@ -301,7 +300,7 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **What it does:** Open tool for obtaining a pre-trained deep learning model for solar forecasting that you fine-tune on a new site.
 - **Good at:** Transfer-learning approach for sites with little history.
 - **Weak at:** Only the repository description was read; last pushed March 2025.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Joris-Dprtr/SolNet)
 - **Popularity:** 21 GitHub stars · licence on record: MIT
 

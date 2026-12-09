@@ -36,8 +36,8 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 
 - **What it does:** Python package and runtime centred on its own compact task models: Needle 3 for tool calling, structured extraction and embeddings, Whistle for speech transcription and Mirage for image description, plus an MLX adapter for a Nemotron-H checkpoint on Apple silicon.
 - **Good at:** Tiny models for on-device function calling and extraction; fine-tuning extras.
-- **Weak at:** The version I read does not mention NPUs or a general model zoo; MLX path supports only specific checkpoints; telemetry is on by default.
-- **What people say:** Its tracker has a proposal for a pure-Rust and WASM port for browsers and embedded use; I read no user comparison threads.
+- **Weak at:** The version read does not mention NPUs or a general model zoo; MLX path supports only specific checkpoints; telemetry is on by default.
+- **What people say:** Its tracker has a proposal for a pure-Rust and WASM port for browsers and embedded use; the research read no user comparison threads.
 - **Links:** [Repo](https://github.com/cactus-compute/cactus)
 - **Discussion:** [1](https://github.com/cactus-compute/cactus/issues/32)
 - **Popularity:** 15,050 GitHub stars · licence on record: Apache-2.0
@@ -51,7 +51,7 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** PyTorch on-device runtime that exports models to .pte files with backends for XNNPACK CPU, Core ML, Qualcomm, MediaTek, Samsung Exynos, Arm VGF and Vulkan, with LLM runners for C++, Python, Android and Apple and an experimental OpenAI-compatible server.
 - **Good at:** Broadest list of vendor delegates and platform targets from phone down to MCUs; text-generation export with quantisation and speculative decoding.
 - **Weak at:** A .pte is tied to one backend so each target needs its own export; several backends (MLX on iOS, WebGPU, Cortex-M, ESP32) are experimental; depends on torch.export coverage.
-- **Research note (no link, unverified):** Its tracker is dominated by release-tracker threads; I did not read a user thread on LLM deployment.
+- **Research note (no link, unverified):** Its tracker is dominated by release-tracker threads.
 - **Links:** [Repo](https://github.com/pytorch/executorch)
 - **Popularity:** 5,209 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48655974) · [2](https://news.ycombinator.com/item?id=48459512) · [3](https://news.ycombinator.com/item?id=49248246)
@@ -77,7 +77,6 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** Android, iOS and macOS app for trying on-device generative models (Gemma, FunctionGemma 270M, EmbeddingGemma) with chat, audio scribe, image questions, agent skills and benchmarking, running on LiteRT-LM.
 - **Good at:** Quickest way to see what a phone can run; good demos of small function-calling models.
 - **Weak at:** Labelled an experimental beta; Android without Google Play needs a side-loaded APK.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/google-ai-edge/gallery)
 - **Popularity:** 25,559 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48985020) · [2](https://news.ycombinator.com/item?id=48028641) · [3](https://news.ycombinator.com/item?id=49532931) · [4](https://news.ycombinator.com/item?id=48986384) · [5](https://github.com/google-ai-edge/gallery/issues/280) · [6](https://github.com/google-ai-edge/gallery/issues/64)
@@ -116,7 +115,7 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** Inference engine for multimodal LLMs on mobile and edge with a Python-like eager API, quantisation and a Qualcomm QNN NPU path (full-graph ahead-of-time mode added in 2026); tested on Snapdragon 8 Elite phones.
 - **Good at:** Research-grade NPU execution of small Qwen models on Snapdragon.
 - **Weak at:** NPU model list is narrow compared with the CPU list and you must install the proprietary QNN SDK yourself; v1 is being retired for v2.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/UbiquitousLearning/mllm)
 - **Popularity:** 1,652 GitHub stars · licence on record: MIT
 
@@ -127,7 +126,7 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** Lightweight inference engine used in many Alibaba apps; MNN-LLM runs Qwen, Llama and others on phones with OpenCL, Metal, Vulkan, CUDA and NPU backends (Core ML, Qualcomm QNN and Hexagon, MediaTek NeuroPilot); includes the MNN Chat Android and iOS apps and a 300M mobile model.
 - **Good at:** Mature mobile engine with wide NPU coverage and ready chat apps.
 - **Weak at:** Several NPU backends are flagged buggy or unoptimised; community discussion is mostly in Chinese.
-- **Research note (no link, unverified):** Its tracker's top threads are older build and Vulkan accuracy questions, many in Chinese; I read no recent LLM-specific user threads.
+- **Research note (no link, unverified):** Its tracker's top threads are older build and Vulkan accuracy questions, many in Chinese; the research read no recent LLM-specific user threads.
 - **Links:** [Repo](https://github.com/alibaba/MNN)
 - **Popularity:** 16,694 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MNN is a highly efficient and lightweight deep learning framework.” [source](https://github.com/alibaba/MNN)
@@ -140,7 +139,6 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** React Native phone app that runs GGUF models through llama.cpp (llama.rn), Whisper speech input and on-device TTS voices, with Hugging Face search, benchmarks and optional Qualcomm Hexagon or Apple Neural Engine use on supported devices.
 - **Good at:** Free, open, easiest way to run GGUF models on iOS and Android.
 - **Weak at:** Model choice limited by phone memory; web search and remote servers send data off-device when switched on.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/a-ghorbani/pocketpal-ai)
 - **Popularity:** 9,992 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44805797) · [2](https://news.ycombinator.com/item?id=47653770) · [3](https://news.ycombinator.com/item?id=47022047) · [4](https://news.ycombinator.com/item?id=44903099) · [5](https://news.ycombinator.com/item?id=41946812) · [6](https://github.com/a-ghorbani/pocketpal-ai/issues/55)

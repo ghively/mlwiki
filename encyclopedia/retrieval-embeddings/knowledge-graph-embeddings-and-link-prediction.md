@@ -53,7 +53,7 @@ Zero-shot graph foundation models like ULTRA are small and fast, but there is no
 - **What it does:** Library on Deep Graph Library for training TransE, TransR, RESCAL, DistMult, ComplEx and RotatE on graphs with tens of millions of nodes using multi-GPU and distributed training.
 - **Good at:** Very large graphs on multi-GPU or multi-machine setups.
 - **Weak at:** Needs DGL; its README suggests AWS GraphStorm if you only need TransE, DistMult or RotatE; far more machinery than a laptop needs.
-- **Research note (no link, unverified):** Used mostly in scale-oriented benchmarks; the README claims large speed-ups over competitors, which I did not verify.
+- **Research note (no link, unverified):** Used mostly in scale-oriented benchmarks.
 - **Links:** [Repo](https://github.com/awslabs/dgl-ke)
 - **Popularity:** 1,337 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “DGL-KE is a high performance, easy-to-use, and scalable package for learning large-scale knowledge graph embeddings.” [source](https://github.com/awslabs/dgl-ke)
@@ -128,7 +128,7 @@ Zero-shot graph foundation models like ULTRA are small and fast, but there is no
 - **What it does:** Open-source library covering several families of KG representation learning, from translational models to GNN and rule-based ones.
 - **Good at:** Broad coverage of method families in one place.
 - **Weak at:** Last pushed in March 2024.
-- **Research note (no link, unverified):** Mentioned in SIGIR 2022 as a toolkit; little recent discussion.
+- **Research note (no link, unverified):** Mentioned in SIGIR 2022 as a toolkit.
 - **Links:** [Repo](https://github.com/zjukg/NeuralKG)
 - **Popularity:** 402 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NeuralKG, as a library for diverse representation learning of KGs, provides implementations of three series of KGE methods, including Conventional KGEs, GNN-based KGEs, and Rule-based KGEs.” [source](https://github.com/zjukg/NeuralKG)

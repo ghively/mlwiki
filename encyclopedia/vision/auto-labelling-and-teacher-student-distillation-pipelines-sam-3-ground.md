@@ -63,6 +63,7 @@ No single open, small teacher is reliable on rare or fine-grained classes; every
 - **What it does:** Dataset curation tool that applies zoo models (including open-vocabulary detectors) to label a dataset and surfaces label errors.
 - **Good at:** Reviewing and fixing auto-labels before training.
 - **Weak at:** Not a labeller by itself.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/voxel51/fiftyone)
 - **Popularity:** 11,368 GitHub stars · licence on record: Apache-2.0
 
@@ -73,6 +74,7 @@ No single open, small teacher is reliable on rare or fine-grained classes; every
 - **What it does:** Same idea on SAM 2 so labels propagate across video frames, with Grounding DINO or Florence-2 as the grounder.
 - **Good at:** Labelling video clips with consistent instance IDs.
 - **Weak at:** Heavy; still a research repo.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/IDEA-Research/Grounded-SAM-2)
 - **Popularity:** 3,827 GitHub stars · licence on record: Apache-2.0
 
@@ -83,6 +85,7 @@ No single open, small teacher is reliable on rare or fine-grained classes; every
 - **What it does:** Boilerplates for wiring a model (SAM, Grounding DINO, YOLO) into Label Studio for pre-annotation.
 - **Good at:** Fits an existing Label Studio workflow.
 - **Weak at:** You maintain the model glue yourself.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/HumanSignal/label-studio-ml-backend)
 - **Popularity:** 1,117 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Label Studio ML backend is an SDK that lets you wrap your machine learning code and turn it into a web server.” [source](https://github.com/HumanSignal/label-studio-ml-backend)
@@ -94,6 +97,7 @@ No single open, small teacher is reliable on rare or fine-grained classes; every
 - **What it does:** Training toolkit that distils large vision foundation models (DINOv3) into YOLO, RT-DETR and ViT students on your unlabelled images.
 - **Good at:** Making a small model good without labels.
 - **Weak at:** AGPL; needs a real GPU for the teacher.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/lightly-ai/lightly-train)
 - **Popularity:** 1,752 GitHub stars · licence on record: AGPL-3.0
 
@@ -117,6 +121,7 @@ No single open, small teacher is reliable on rare or fine-grained classes; every
 - **What it does:** Built-in helper that runs a YOLO detector plus SAM to write segmentation labels for a folder of images.
 - **Good at:** Fastest route when the teacher is a COCO-trained YOLO.
 - **Weak at:** Limited to the teacher's classes.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/ultralytics/ultralytics)
 - **Popularity:** 63,976 GitHub stars · licence on record: AGPL-3.0
 

@@ -36,7 +36,7 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **What it does:** QLoRA fine-tune of Qwen3-1.7B that, given a spreadsheet schema and a plain-English request, outputs a single Excel formula starting with an equals sign; GGUF files and Ollama Modelfiles included for CPU-only laptops.
 - **Good at:** Offline Excel formula drafting on a laptop; the author evaluates by actually executing formulas against pandas ground truth rather than string match.
 - **Weak at:** Hackathon-era single-author project; the author's own results are much weaker on an independent spreadsheet benchmark than on their own test set.
-- **Research note (no link, unverified):** No outside discussion found; the card is candid about the gap between in-house and independent tests.
+- **Research note (no link, unverified):** The card is candid about the gap between in-house and independent tests.
 - **Links:** [Hugging Face](https://huggingface.co/abubakar56/formulalm-qwen3-1.7b-gguf)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b)
 - **Popularity:** 450 recent downloads · licence on record: apache-2.0
@@ -73,7 +73,7 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **What it does:** Qwen3 LoRA fine-tunes that answer an English description with a single JavaScript regex literal, exported to ONNX for Transformers.js on WebGPU, with a 4-bit variant of about 0.65 GB for the 0.6B model.
 - **Good at:** Simple and intermediate regex requests running fully in the browser with no server.
 - **Weak at:** The card says nearly always wrong on hard requests (lookarounds, backreferences, numeric ranges); 4-bit loses some on the hardest ones; JavaScript regex dialect only.
-- **Research note (no link, unverified):** No forum discussion found; the card itself urges testing every result because mistakes are often almost-right regexes.
+- **Research note (no link, unverified):** The card itself urges testing every result because mistakes are often almost-right regexes.
 - **Links:** [Hugging Face](https://huggingface.co/maximedubourg/regex-sft-qwen3-0.6b-onnx)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 291 recent downloads · licence on record: apache-2.0
@@ -85,7 +85,7 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **What it does:** T5 fine-tune for generating Excel formulas from descriptions; GGUF conversion available from mradermacher.
 - **Good at:** Small enough for CPU.
 - **Weak at:** Almost no documentation or licence; negligible usage.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/leonfromwork/excel-formula-t5)
 - **Popularity:** 6 recent downloads
 
@@ -96,7 +96,7 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **What it does:** LoRA adapter on IBM Granite 4.0 H 350M for Excel formula generation.
 - **Good at:** Shows a sub-400M route to formula generation.
 - **Weak at:** Model card is an unfilled template; no evaluation or licence.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/benkemp/granite-excel-formula-qlora)
 - **Family** (as declared on Hugging Face): adapter on [ibm-granite/granite-4.0-h-350m](https://huggingface.co/ibm-granite/granite-4.0-h-350m)
 - **Popularity:** 7 recent downloads
@@ -108,7 +108,7 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **What it does:** Llama-3.2-1B-Instruct fine-tuned with Unsloth on the phongo/RegEx dataset to emit regexes from natural-language descriptions; GGUF quantizations exist.
 - **Good at:** Quick local regex drafts via llama.cpp or Ollama.
 - **Weak at:** Small base model; Llama licence terms; little evidence of quality testing.
-- **Research note (no link, unverified):** Very few downloads and no discussion found.
+- **Research note (no link, unverified):** Very few downloads.
 - **Links:** [Hugging Face](https://huggingface.co/mishl/Regex-AI-Llama-3.2-1B)
 - **Family** (as declared on Hugging Face): quantized from [Llama 3.2 1B Instruct](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#llama-32-1b-instruct)
 - **Popularity:** 1 Hugging Face likes · 98 recent downloads · licence on record: llama3.2
@@ -121,7 +121,7 @@ No well-documented open spreadsheet-formula model: Microsoft's FLAME (60M) is de
 - **What it does:** A T5-small fine-tuned to translate English descriptions to regexes, in the line of the 2016 DeepRegex task.
 - **Good at:** Tiny demonstration model.
 - **Weak at:** Not documented, 2022-era, and likely limited to simple patterns.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/rymaju/t5-small-finetuned-en-to-regex) · [Paper](https://arxiv.org/abs/1608.03000)
 - **Popularity:** 154 recent downloads · licence on record: apache-2.0
 

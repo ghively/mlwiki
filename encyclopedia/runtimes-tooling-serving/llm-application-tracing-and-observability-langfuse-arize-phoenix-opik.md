@@ -70,6 +70,7 @@ There is no small single-binary trace viewer that a solo developer can point a l
 - **What it does:** The MLflow tracking server now records OpenTelemetry-based traces for LLM apps and agents, with automatic tracing for many frameworks and built-in LLM-judge evaluation.
 - **Good at:** One server for classic ML experiments and LLM traces; runs locally with a single command; broad autolog support.
 - **Weak at:** The UI is less focused on LLM debugging than dedicated tools; large traces at scale need a proper database backend.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mlflow/mlflow)
 
 ### OpenLIT

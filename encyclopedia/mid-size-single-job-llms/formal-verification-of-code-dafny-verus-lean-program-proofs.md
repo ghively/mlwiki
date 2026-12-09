@@ -42,7 +42,7 @@ No open model that writes Verus proofs end to end with local weights, no Lean mo
 - **What it does:** A step-by-step tactic model for Lean 4 meant to be driven by best-first tree search against the Lean checker, on a Qwen2.5-Math-7B base.
 - **Good at:** Search-based proving where each step is verified.
 - **Weak at:** Needs the search harness, not a drop-in chat model; maths-focused.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Math-7B](https://huggingface.co/Qwen/Qwen2.5-Math-7B)
 - **Popularity:** 7 Hugging Face likes · 2,819 recent downloads · licence on record: apache-2.0
@@ -79,7 +79,7 @@ No open model that writes Verus proofs end to end with local weights, no Lean mo
 - **What it does:** A set of task-specific Dafny models (hint generation, loop-invariant generation, multitask) built on Qwen2.5-Coder with GRPO on the Re:Form recipe.
 - **Good at:** Single-purpose helpers for invariant or hint generation that run on CPU.
 - **Weak at:** Non-commercial licence; no model cards or write-up found.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ThuraAung1601/Qwen2.5-Coder-0.5B-Instruct_reform-dafny-hint-gen-alldata_GRPO)
 - **Family** (as declared on Hugging Face): adapter on [Qwen/Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
 - **Popularity:** 28 recent downloads · licence on record: cc-by-nc-4.0
@@ -160,7 +160,7 @@ No open model that writes Verus proofs end to end with local weights, no Lean mo
 - **What it does:** Qwen2.5-family models trained on 18k Python-to-Dafny examples with supervised tuning and reinforcement learning rewarded by the real Dafny verifier, to generate verifiable Dafny code and specifications. Released from 0.5B up to a 14B RL model; the repo bundles a Dafny binary for a smoke test.
 - **Good at:** Producing syntactically valid, verifiable Dafny even at tiny sizes; the only open size ladder for this job.
 - **Weak at:** Trained on a narrow synthetic set (Python-to-Dafny), and the README lists no hardware needs or limitations.
-- **What people say:** No outside threads found; the single GitHub issue is a Hugging Face staffer inviting the authors to upload the DafnyComp dataset.
+- **What people say:** The single GitHub issue is a Hugging Face staffer inviting the authors to upload the DafnyComp dataset.
 - **Links:** [Hugging Face](https://huggingface.co/Veri-Code/ReForm-SFT-0.5B) · [Repo](https://github.com/Veri-Code/ReForm) · [Paper](https://huggingface.co/papers/2507.16331) · [Home](https://veri-code.github.io/ReForm-page/)
 - **Discussion:** [1](https://github.com/Veri-Code/ReForm/issues/1)
 - **Popularity:** 41 GitHub stars · 45 recent downloads · licence on record: mit
@@ -211,7 +211,7 @@ No open model that writes Verus proofs end to end with local weights, no Lean mo
 - **What it does:** A 300M byte-level model that proposes the next Lean tactic from the current goal; a retriever companion finds relevant premises.
 - **Good at:** Tiny, CPU-friendly proof step suggestions.
 - **Weak at:** Surpassed by the 7B-8B prover models; trained on mathlib, not code.
-- **Research note (no link, unverified):** Still downloaded as the default for Lean Copilot; no live discussions.
+- **Research note (no link, unverified):** Still downloaded as the default for Lean Copilot.
 - **Links:** [Hugging Face](https://huggingface.co/kaiyuy/leandojo-lean4-tacgen-byt5-small)
 - **Popularity:** 15 Hugging Face likes · 353 recent downloads · licence on record: mit
 

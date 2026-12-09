@@ -44,6 +44,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** DeBERTa-v3 regressor that predicts the US grade level needed to understand an English paragraph, trained on paragraphs from FineWeb-Edu, TinyStories, Wikipedia and arXiv abstracts. An XSmall version exists.
 - **Good at:** A learned grade-level estimate that is less syllable-dependent than formulas.
 - **Weak at:** English only; trained on 50-2,000 character paragraphs; the card warns it ignores subject familiarity and should not be the only basis for audience judgements.
+- **Research note (no link, unverified):** Downloads are modest.
 - **Links:** [Hugging Face](https://huggingface.co/agentlans/deberta-v3-base-readability-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [DeBERTa-v3 (xsmall to large) and mDeBERTa-v3](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#deberta-v3-xsmall-to-large-and-mdeberta-v3)
 - **Popularity:** 1 Hugging Face likes · 1,367 recent downloads · licence on record: apache-2.0
@@ -81,6 +82,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** High-versus-low quality fastText classifier from the Dolma 3 pipeline, trained with DCLM baseline, UltraChat and WildChat data.
 - **Good at:** Another cheap, permissive CPU filter with a documented data pipeline.
 - **Weak at:** Sparse card, no limitations stated.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/dolma3-fasttext-quality-classifier)
 - **Popularity:** 4 Hugging Face likes · 134 recent downloads · licence on record: apache-2.0
 
@@ -91,6 +93,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** Scores each line of text from 0 to 1 and labels it clean or a type of low-quality line, built for the FinerWeb-10BT dataset.
 - **Good at:** Line-level removal of boilerplate and junk inside otherwise good pages.
 - **Weak at:** English-centric; card warns about other languages and specialised domains.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/TurkuNLP/finerweb-quality-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [DeBERTa-v3 (xsmall to large) and mDeBERTa-v3](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#deberta-v3-xsmall-to-large-and-mdeberta-v3)
 - **Popularity:** 4 Hugging Face likes · 63 recent downloads · licence on record: apache-2.0
@@ -117,6 +120,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** One multilingual quality classifier for 101 languages used to filter FineWeb2-HQ-Plus; successor to per-language FineWeb2-HQ classifiers with instruction data and lower-resource upsampling.
 - **Good at:** Single model for many languages.
 - **Weak at:** Size and thresholds are not stated on the card.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/epfml/FineWeb2-HQ-Plus-Classifier)
 - **Popularity:** 1 Hugging Face likes · licence on record: apache-2.0
 
@@ -139,6 +143,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** The same recipe as FineWeb-Edu but with labels from Nemotron-4-340B-Instruct on a similar FineWeb subset; used as one member of the ensemble that built Nemotron-CC.
 - **Good at:** A differently-labelled second opinion for ensembles inside NeMo Curator.
 - **Weak at:** Custom NVIDIA licence; the card is inconsistent about the annotator model version.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/nemocurator-fineweb-nemotron-4-edu-classifier) · [Repo](https://github.com/NVIDIA-NeMo/Curator)
 - **Popularity:** 1,882 GitHub stars · 14 Hugging Face likes · 5,110 recent downloads · licence on record: other
 
@@ -149,6 +154,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** Labels documents High, Medium or Low quality, trained on about 23,000 human-annotated Common Crawl samples judged on accuracy, clarity, coherence, grammar, depth and usefulness.
 - **Good at:** Human-labelled (not LLM-labelled) quality annotations with a permissive licence.
 - **Weak at:** The card admits it is poor at recognising the High class, and that annotators disagree; no language list.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/quality-classifier-deberta)
 - **Popularity:** 78 Hugging Face likes · 4,970 recent downloads · licence on record: apache-2.0
 
@@ -172,6 +178,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** Scores English text as High, Mid or Low textbook-like quality (0-2 score), inspired by the Textbooks Are All You Need idea; the card says it processes over 2,000 examples a second on CPU.
 - **Good at:** Fast on-the-fly filtering.
 - **Weak at:** Downstream validation is thin on the card and the author flags it as not tested on instruction data.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kenhktsui/llm-data-textbook-quality-fasttext-classifier-v2)
 - **Popularity:** 29 Hugging Face likes · 1,473 recent downloads · licence on record: mit
 
@@ -209,6 +216,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 - **What it does:** Bilingual (English and Chinese) fastText quality classifier whose seed samples were chosen by a low-cost verification pipeline measuring effect on LLM training; produced the Ultra-FineWeb dataset.
 - **Good at:** CPU-fast filtering with separate English and Chinese weights.
 - **Weak at:** Only two languages; the dataset licences it was built from still apply.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/openbmb/Ultra-FineWeb-classifier)
 - **Popularity:** 56 Hugging Face likes · 283 recent downloads · licence on record: apache-2.0
 
@@ -216,7 +224,7 @@ No permissive, multilingual readability or CEFR-level scorer with published vali
 
 **library** · by community (cdimascio) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released 2019-01 · stale
 
-- **What it does:** Python readability formulas (Flesch, Flesch-Kincaid, Gunning Fog, Coleman-Liau, Dale-Chall, ARI, SMOG, Spache, Linsear Write) behind a simple object API. Based on the repo description; README not read in this pass.
+- **What it does:** Python readability formulas (Flesch, Flesch-Kincaid, Gunning Fog, Coleman-Liau, Dale-Chall, ARI, SMOG, Spache, Linsear Write) behind a simple object API. Based on the repo description; README not read.
 - **Good at:** Small and simple.
 - **Weak at:** Last commit in 2024; English only.
 - **Links:** [Repo](https://github.com/cdimascio/py-readability-metrics)

@@ -40,6 +40,7 @@ No independent, apples-to-apples VAD comparison across noise, music and far-fiel
 - **What it does:** Thresholds frame energy and zero-crossing rate, with hangover timers, to find speech.
 - **Good at:** Microcontrollers and quiet rooms where a neural model is overkill.
 - **Weak at:** Falls over with background noise, music and fans.
+- **Research note (no link, unverified):** Treated as the floor baseline.
 - **Links:** [Repo](https://github.com/librosa/librosa)
 - **Popularity:** 9,369 GitHub stars · licence on record: ISC
 
@@ -50,7 +51,7 @@ No independent, apples-to-apples VAD comparison across noise, music and far-fiel
 - **What it does:** Espressif speech framework with audio front-end, VADNet voice detection, WakeNet and MultiNet command recognition that runs on ESP32-class chips.
 - **Good at:** Complete microcontroller voice stack with echo cancellation and beamforming; actively updated (WakeNet10 in 2026).
 - **Weak at:** ESP chips only; some models are Espressif-specific.
-- **Research note (no link, unverified):** Standard choice in ESP32 voice projects; I read the repo README and release news but no forum thread.
+- **Research note (no link, unverified):** Standard choice in ESP32 voice projects; the research read the repo README and release news.
 - **Links:** [Repo](https://github.com/espressif/esp-sr)
 - **Popularity:** 1,599 GitHub stars
 - **Discussions that name it:** [1](https://github.com/espressif/esp-sr/issues/176) · [2](https://github.com/espressif/esp-sr/issues/206)
@@ -62,7 +63,7 @@ No independent, apples-to-apples VAD comparison across noise, music and far-fiel
 - **What it does:** A streaming and non-streaming VAD for Chinese and English that also does audio-event detection, with ONNX, CoreML and GGUF community ports.
 - **Good at:** Open VAD plus event detection for Mandarin-heavy audio.
 - **Weak at:** Only Chinese and English; young ecosystem.
-- **Research note (no link, unverified):** Listed in audio.cpp's package table and in VAD comparison Spaces; no forum threads read.
+- **Research note (no link, unverified):** Listed in audio.cpp's package table and in VAD comparison Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/FireRedTeam/FireRedVAD) · [Paper](https://arxiv.org/abs/2603.10420)
 - **Popularity:** 81 Hugging Face likes · 1,944 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48899230) · [2](https://news.ycombinator.com/item?id=48895771)
@@ -74,6 +75,7 @@ No independent, apples-to-apples VAD comparison across noise, music and far-fiel
 - **What it does:** A feed-forward sequential memory network VAD used in the FunASR pipeline in front of SenseVoice and Paraformer; an ExecuTorch port exists.
 - **Good at:** Tiny Chinese-first VAD that is part of the standard FunASR flow.
 - **Weak at:** Licence is the FunASR model licence, not a standard open one.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/funasr/fsmn-vad) · [Repo](https://github.com/modelscope/FunASR)
 - **Popularity:** 21,203 GitHub stars · 29 Hugging Face likes · 6,329 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FSMN-VAD uses a Feedforward Sequential Memory Network to detect speech/non-speech boundaries with high precision and low latency.” [source](https://huggingface.co/funasr/fsmn-vad)
@@ -161,7 +163,7 @@ No independent, apples-to-apples VAD comparison across noise, music and far-fiel
 - **What it does:** A 30 ms-frame VAD with a second head for end of turn and hesitation, packaged for the Alkove on-device voice SDK and WebAssembly.
 - **Good at:** Tiny browser-side VAD plus turn-end in one 1.2 MB file.
 - **Weak at:** Preview replaced by alkove-cue-1; requires the Alkove engine.
-- **Research note (no link, unverified):** No community threads; the card reports its own VAD and end-of-turn checks.
+- **Research note (no link, unverified):** The card reports its own VAD and end-of-turn checks.
 - **Links:** [Hugging Face](https://huggingface.co/alkove-ai/alkove-cue-1-preview)
 - **Popularity:** 3 Hugging Face likes · 10,751 recent downloads · licence on record: apache-2.0
 

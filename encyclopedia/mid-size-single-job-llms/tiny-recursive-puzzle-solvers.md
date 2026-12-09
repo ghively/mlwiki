@@ -12,7 +12,7 @@ HRM (27M, mid 2025) and TRM (7M, Oct 2025) showed that tiny networks trained fro
 
 ## What's still missing
 
-No tiny recursive model that generalises across puzzle families without per-task training; no maintained general-purpose library or inference package; ARC-AGI-3 (interactive) solvers I found rely on frontier multimodal models and so are excluded.
+No tiny recursive model that generalises across puzzle families without per-task training; no maintained general-purpose library or inference package; ARC-AGI-3 (interactive) solvers found rely on frontier multimodal models and so are excluded.
 
 ## At a glance
 
@@ -40,7 +40,7 @@ No tiny recursive model that generalises across puzzle families without per-task
 - **What it does:** Training method (curriculum-guided adaptive recursion) that the repo says makes training of tiny recursive models faster.
 - **Good at:** Aims to cut the compute cost of reproducing TRM-style results.
 - **Weak at:** Small community; one author.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Kaleemullah/trm-cgar-sudoku) · [Repo](https://github.com/Kaleemullahqasim/CGAR)
 - **Popularity:** 8 GitHub stars · 4 Hugging Face likes · 10 recent downloads · licence on record: MIT
 
@@ -63,6 +63,7 @@ No tiny recursive model that generalises across puzzle families without per-task
 - **What it does:** MLX implementations of TRM (mlx-trm) and HRM (hrm-mlx) for Apple silicon.
 - **Good at:** Train and run tiny reasoners on a Mac without CUDA or the flash-attn build issues.
 - **Weak at:** Smaller communities and less testing.
+- **Research note (no link, unverified):** HRM's GPU install problems make Apple ports an attractive route.
 - **Links:** [Repo](https://github.com/stockeh/mlx-trm)
 - **Popularity:** 79 GitHub stars
 
@@ -85,6 +86,7 @@ No tiny recursive model that generalises across puzzle families without per-task
 - **What it does:** Competition solution combining a Qwen3-4B model with test-time training, an improved ARC Prize 2024-winner pipeline, an improved TRM and 103K synthetic puzzles. Released as code plus Kaggle datasets.
 - **Good at:** Open recipe from a competition winner that fits 4 small GPUs; synthetic data pipeline is reusable.
 - **Weak at:** Training and test-time adaptation need real GPUs; tuned to ARC-AGI-2.
+- **Research note (no link, unverified):** The mdlARC README refers to it as the previous year's winner.
 - **Links:** [Repo](https://github.com/1ytic/NVARC)
 - **Popularity:** 154 GitHub stars
 
@@ -142,6 +144,7 @@ No tiny recursive model that generalises across puzzle families without per-task
 - **What it does:** General constraint and SMT solvers that solve Sudoku and many logic puzzles exactly in milliseconds on a CPU.
 - **Good at:** Exact and instant for Sudoku, scheduling and constraint puzzles, with no training.
 - **Weak at:** You have to write the rules; useless on ARC-style perception puzzles with no formal rules.
+- **Research note (no link, unverified):** Frequently cited as the sanity check for neural Sudoku claims.
 - **Links:** [Repo](https://github.com/Z3Prover/z3)
 - **Popularity:** 13,038 GitHub stars
 
@@ -152,6 +155,7 @@ No tiny recursive model that generalises across puzzle families without per-task
 - **What it does:** A hand-written domain-specific language for ARC transformations and generators that create unlimited new ARC-like tasks; the basis for program-search and synthetic-data approaches.
 - **Good at:** Symbolic route to ARC and a source of training data for neural models.
 - **Weak at:** Search space explodes; requires writing or learning programs per task.
+- **Research note (no link, unverified):** The NVARC and mdlARC projects use synthetic-puzzle data in the same spirit.
 - **Links:** [Repo](https://github.com/michaelhodel/arc-dsl)
 - **Popularity:** 349 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/michaelhodel/arc-dsl/issues/8) · [2](https://github.com/michaelhodel/arc-dsl/issues/2)

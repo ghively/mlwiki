@@ -60,7 +60,7 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** GLiNER variant trained for multiple tasks (NER, relation extraction, summarisation-style spans) with one checkpoint.
 - **Good at:** More tasks from one encoder than plain GLiNER.
 - **Weak at:** Low download count; overlapped by GLiNER2.
-- **Research note (no link, unverified):** Little independent discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5)
 - **Popularity:** 142 Hugging Face likes · 680 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Named Entity Recognition (NER): Identifies and categorizes entities such as names, organizations, dates, and other specific items in the text.” [source](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5)
@@ -139,6 +139,7 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
@@ -150,7 +151,7 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** Multimodal template-driven extraction models in three sizes; GGUF builds exist for the 2B and 4B.
 - **Good at:** Mixed text and image input in a small size.
 - **Weak at:** Superseded by NuExtract3 for new work.
-- **Research note (no link, unverified):** GGUF quantized builds are used in LM Studio-style setups; few public comparisons.
+- **Research note (no link, unverified):** GGUF quantized builds are used in LM Studio-style setups.
 - **Links:** [Hugging Face](https://huggingface.co/numind/NuExtract-2.0-2B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct); superseded by [NuExtract (tiny 0.5B, NuExtract3 4.5B)](../agents-safety/memory-extraction-and-query-expansion.md#nuextract-tiny-05b-nuextract3-45b)
 - **Popularity:** 48 Hugging Face likes · 3,243 recent downloads · licence on record: mit
@@ -203,6 +204,7 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** Dense general model with thinking mode, usable for summarisation, extraction and rewriting.
 - **Good at:** Long document summaries, JSON extraction.
 - **Weak at:** Dense 32B is slower than the A3B MoE.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0

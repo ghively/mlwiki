@@ -41,7 +41,7 @@ There is no small open pretrained reranker that learns from your click logs out 
 
 - **What it does:** A very large real click dataset from Baidu and a reproducibility study with Jax and Rax implementations of unbiased LTR methods and datasets on Hugging Face.
 - **Good at:** A real-world testbed for click-based reranking research.
-- **Weak at:** Large and heavy for 16 GB; the study's conclusions were not shown on the page I read.
+- **Weak at:** Large and heavy for 16 GB; the study's conclusions were not shown on the page read.
 - **Research note (no link, unverified):** The paper is titled as lessons from Baidu's large-scale search dataset, i.e. a critical look at how much unbiased methods help in practice.
 - **Links:** [Repo](https://github.com/philipphager/ultr-reproducibility) · [Paper](https://dl.acm.org/doi/10.1145/3626772.3657892) · [Home](https://github.com/ChuXiaokai/baidu_ultr_dataset)
 - **Popularity:** 8 GitHub stars · licence on record: MIT
@@ -80,7 +80,7 @@ There is no small open pretrained reranker that learns from your click logs out 
 
 - **What it does:** Open-source recommender engine with classical and LLM rankers and multimodal content.
 - **Good at:** A complete recommender service that ranks per user.
-- **Weak at:** Recommendation rather than search reranking, and I did not read its docs.
+- **Weak at:** Recommendation rather than search reranking, and the research did not read its docs.
 - **Research note (no link, unverified):** Nearly ten thousand GitHub stars.
 - **Links:** [Repo](https://github.com/gorse-io/gorse)
 - **Popularity:** 9,944 GitHub stars · licence on record: Apache-2.0
@@ -130,7 +130,7 @@ There is no small open pretrained reranker that learns from your click logs out 
 
 - **What it does:** Fork of the Elasticsearch LTR plugin for OpenSearch.
 - **Good at:** Gives OpenSearch users the same feature store and model hosting.
-- **Weak at:** Small star count and I did not open its documentation.
+- **Weak at:** Small star count and the research did not open its documentation.
 - **Research note (no link, unverified):** Updated in December 2026 per the repository.
 - **Links:** [Repo](https://github.com/opensearch-project/opensearch-learning-to-rank-base)
 - **Popularity:** 21 GitHub stars · licence on record: Apache-2.0

@@ -74,7 +74,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** A generalist judge model that can do pointwise and pairwise judging and also generate critiques; trained with verifiable-reward reinforcement learning on a Qwen2.5 base.
 - **Good at:** Broad judging range in one model; Apache; GGUF conversions exist.
 - **Weak at:** Limited English-language community discussion; 7B size.
-- **Research note (no link, unverified):** Low visibility outside the OpenCompass ecosystem; no threads found.
+- **Research note (no link, unverified):** Low visibility outside the OpenCompass ecosystem.
 - **Links:** [Hugging Face](https://huggingface.co/opencompass/CompassJudger-2-7B-Instruct)
 - **Popularity:** 4 Hugging Face likes · 649 recent downloads · licence on record: apache-2.0
 
@@ -196,7 +196,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** A Qwen3-4B classifier that reads a coding-agent trajectory and predicts behavioural rubric features and a task-success score, used to rank or filter agent runs.
 - **Good at:** Scoring long coding-agent runs without calling a frontier judge; MIT licence.
 - **Weak at:** Needs the OpenHands SDK for input formatting; full-length contexts need substantial memory; card gives no accuracy results; served through vLLM's classification task.
-- **Research note (no link, unverified):** Very new; the main discussion is the OpenHands announcement material, with little independent testing.
+- **Research note (no link, unverified):** The main discussion is the OpenHands announcement material, with little independent testing.
 - **Links:** [Hugging Face](https://huggingface.co/OpenHands/openhands-critic-4b-v1.0) · [Repo](https://github.com/OpenHands/OpenHands)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
 - **Popularity:** 94,783 GitHub stars · 10 Hugging Face likes · 115 recent downloads · licence on record: mit
@@ -232,7 +232,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** A reward model pre-trained to tell whether two answers come from the same policy, so it scores a candidate against a supplied reference answer rather than against abstract taste. Base and preference-tuned checkpoints are released.
 - **Good at:** Reference-based scoring for tasks that have a known good answer; small enough for a single consumer GPU.
 - **Weak at:** Every query needs a reference answer, so it is not a drop-in replacement for ordinary reward models; serving needs pinned lmdeploy/sglang/vllm versions; scores are unbounded.
-- **Research note (no link, unverified):** Niche so far: the cards and papers are the main discussion, with few hands-on reports.
+- **Research note (no link, unverified):** Niche so far: the cards and papers are the main discussion.
 - **Links:** [Hugging Face](https://huggingface.co/internlm/POLAR-1_8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [internlm/internlm2_5-1_8b](https://huggingface.co/internlm/internlm2_5-1_8b)
 - **Popularity:** 10 Hugging Face likes · 75 recent downloads · licence on record: apache-2.0
@@ -270,7 +270,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** Evaluation toolkit for LLM and RAG applications with metrics and test-set generation; judge metrics call an LLM you configure.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** The page's example uses a hosted OpenAI model; local judges are not described, and metrics were tuned on large judges. The repository page showed a different organisation name, so it may have moved.
-- **Research note (no link, unverified):** No practitioner reports gathered for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/explodinggradients/ragas) · [Home](https://pypi.org/project/ragas/)
 
 ### RewardAnything-8B-v1
@@ -280,7 +280,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** A Qwen3-8B reward model that takes a natural-language principle at run time (for example 'prefer concise, correct answers') and ranks candidate responses against it, with model names masked to reduce bias. Ships a Python package and a vLLM server mode.
 - **Good at:** Changing the grading standard without retraining; good for custom-rubric best-of-n.
 - **Weak at:** 8B generative judge is slower than a scalar RM; limited independent evidence.
-- **Research note (no link, unverified):** Small but real interest (about two dozen likes); no forum threads about local use were found.
+- **Research note (no link, unverified):** Small but real interest (about two dozen likes).
 - **Links:** [Hugging Face](https://huggingface.co/WisdomShell/RewardAnything-8B-v1)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 24 Hugging Face likes · 71 recent downloads · licence on record: apache-2.0
@@ -356,7 +356,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** An answer verifier that attaches a small linear or RBF probe to the last hidden state of an unmodified Qwen3.5 model, scoring how likely a question-answer pair is correct from one forward pass with no generated tokens. The 4B and 9B sizes fit in 16 GB; the 27B does not.
 - **Good at:** Very cheap scoring once the base model is loaded; ranks answers from any generator.
 - **Weak at:** Weakest on safety and disaster content; scores are ranks, not probabilities; tied to one base-model revision; only measured on five domains; not a grounding checker.
-- **Research note (no link, unverified):** Too new for community threads; the card is unusually candid about what it should not be used for.
+- **Research note (no link, unverified):** The card is unusually candid about what it should not be used for.
 - **Links:** [Hugging Face](https://huggingface.co/FINAL-Bench/ZTC-Judge-4B)
 - **Popularity:** 41 Hugging Face likes · 76 recent downloads · licence on record: apache-2.0
 
@@ -367,7 +367,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** A Phi-3.5-mini fine-tune built for custom-rubric evaluation of LLM systems (RAG, summarisation, agent steps). Official GGUF, AWQ and llamafile builds.
 - **Good at:** Small enough for a CPU or 4 GB GPU; Apache licence; custom rubrics.
 - **Weak at:** Not updated since 2024; 3.8B base limits nuance.
-- **Research note (no link, unverified):** Appears in small-judge comparisons as a lightweight baseline; no active community threads found.
+- **Research note (no link, unverified):** Appears in small-judge comparisons as a lightweight baseline.
 - **Links:** [Hugging Face](https://huggingface.co/flowaicom/Flow-Judge-v0.1)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/Phi-3.5-mini-instruct](https://huggingface.co/microsoft/Phi-3.5-mini-instruct)
 - **Popularity:** 73 Hugging Face likes · 3,296 recent downloads · licence on record: apache-2.0
@@ -391,7 +391,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** A DeBERTa-v3-large encoder with a scalar head, trained on public human-preference sets from 2022-23. One of the first openly released reward models and still the most-downloaded small one.
 - **Good at:** Runs on a laptop CPU in milliseconds; trivial to wire into scoring scripts; MIT licence.
 - **Weak at:** Short context (encoder limit), old preference data, no knowledge of modern chat or reasoning answers.
-- **Research note (no link, unverified):** Still the default 'tiny reward model' in tutorials and course material because it is small and MIT-licensed, even though newer models are stronger. No current practitioner threads found.
+- **Research note (no link, unverified):** Still the default 'tiny reward model' in tutorials and course material because it is small and MIT-licensed, even though newer models are stronger.
 - **Links:** [Hugging Face](https://huggingface.co/OpenAssistant/reward-model-deberta-v3-large-v2)
 - **Popularity:** 247 Hugging Face likes · 9,918 recent downloads · licence on record: mit
 
@@ -402,7 +402,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** The 2024 generation of Llama-8B-based reward models. ArmoRM mixes several interpretable reward dimensions (helpfulness, safety, verbosity and so on) through a gating layer into one score; OffsetBias RM was trained to resist stylistic biases; Tulu-3-8B-RM is Ai2's open RLHF reward model.
 - **Good at:** Still in wide use as drop-in scorers in existing RLHF pipelines; ArmoRM's per-dimension scores are interpretable.
 - **Weak at:** Superseded by Skywork-Reward-V2 at the same size; Llama licences; 4-bit 8B needs roughly 5 GB and quantised reward heads are not well tested.
-- **Research note (no link, unverified):** ArmoRM remains one of the most-liked reward models on the Hub (188 likes) but has seen no updates since 2024; people now start from the V2 family instead. No recent forum threads comparing them were found.
+- **Research note (no link, unverified):** ArmoRM remains one of the most-liked reward models on the Hub (188 likes) but has seen no updates since 2024; people now start from the V2 family instead.
 - **Links:** [Hugging Face](https://huggingface.co/RLHFlow/ArmoRM-Llama3-8B-v0.1)
 - **Popularity:** 188 Hugging Face likes · 14,367 recent downloads · licence on record: llama3
 
@@ -437,7 +437,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** Open step-level reward models for math and code reasoning on Qwen2.5-Math bases. The 1.5B version is among the smallest usable PRMs.
 - **Good at:** A PRM small enough for a modest GPU or CPU.
 - **Weak at:** Superseded by newer PRMs; custom licence.
-- **Research note (no link, unverified):** Still downloaded by people who need a tiny PRM; nothing recent in forums.
+- **Research note (no link, unverified):** Still downloaded by people who need a tiny PRM.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Math 1.5B Instruct](../mid-size-single-job-llms/small-math-reasoners.md#qwen25-math-15b-instruct)
 - **Popularity:** 34 Hugging Face likes · 6,487 recent downloads · licence on record: other
@@ -449,6 +449,7 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** Scalar reward model for ranking responses (bf16 is 54.5 GB; Q4 footprint estimated).
 - **Good at:** Preference scoring.
 - **Weak at:** Superseded by Skywork-Reward-V2 line (smaller).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-27b-it](https://huggingface.co/google/gemma-2-27b-it)
 - **Popularity:** 34 Hugging Face likes · 3,792 recent downloads

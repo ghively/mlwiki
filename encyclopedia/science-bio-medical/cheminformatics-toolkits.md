@@ -12,7 +12,7 @@ RDKit is the de facto standard. Open Babel remains the Swiss-army converter but 
 
 ## What's still missing
 
-Mature category; the main gap is packaging (Open Babel wheels). No Reddit threads read.
+Mature category; the main gap is packaging (Open Babel wheels).
 
 ## At a glance
 

@@ -43,7 +43,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** Learns the normal order of log event types with an LSTM and flags a sequence when the next event is not among the top predictions.
 - **Good at:** Small enough to train on a CPU; the classic sequence-based approach to log anomalies.
 - **Weak at:** Needs parsed template IDs and mostly-normal training data; not a service.
-- **What people say:** Users of this repo mostly ask about input format, how predict() passes its input, and how to set model parameters; no production reports.
+- **What people say:** Users of this repo mostly ask about input format, how predict() passes its input, and how to set model parameters.
 - **Links:** [Repo](https://github.com/Thijsvanede/DeepLog)
 - **Discussion:** [1](https://github.com/Thijsvanede/DeepLog/issues/2) · [2](https://github.com/Thijsvanede/DeepLog/issues/12)
 - **Popularity:** 290 GitHub stars · licence on record: MIT
@@ -69,7 +69,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** A toolkit for loading logs, building features and benchmarking anomaly-detection algorithms and log representations; includes an MCP server so an AI agent can run log analysis with it, and is the backend of LogDelta and VisualLogAnalyzer.
 - **Good at:** Actively maintained, installable from PyPI with uv or pip, and aimed at practical comparison across detectors.
 - **Weak at:** Small community and research-flavoured.
-- **Research note (no link, unverified):** No forum thread read; its repo was updated in late November 2026, which sets it apart from the stale research code around it.
+- **Research note (no link, unverified):** Its repo was updated in late November 2026, which sets it apart from the stale research code around it.
 - **Links:** [Repo](https://github.com/EvoTestOps/LogLead)
 - **Popularity:** 33 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “LogLead is designed to efficiently benchmark log anomaly detection algorithms and log representations.” [source](https://github.com/EvoTestOps/LogLead)
@@ -95,7 +95,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** Runs random cut forest detectors on numeric aggregations of data as it is ingested into OpenSearch (error counts, rates), with alerting and a dashboards UI.
 - **Good at:** Real-time anomaly scores on log-derived metrics inside a stack many teams already run; the RCF library itself is also Apache-2.0.
 - **Weak at:** Needs an OpenSearch cluster; looks at numeric aggregates, not message text or event order.
-- **Research note (no link, unverified):** No forum thread read; it is the packaged route most often named when people ask for a no-code option inside a log store.
+- **Research note (no link, unverified):** It is the packaged route most often named when people ask for a no-code option inside a log store.
 - **Links:** [Repo](https://github.com/opensearch-project/anomaly-detection)
 - **Popularity:** 97 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The OpenSearch Anomaly Detection plugin enables you to leverage Machine Learning based algorithms to automatically detect anomalies as your log data is ingested.” “Anomaly detection is using the Random Cut Forest (RCF) algorithm for detecting anomalous data points.” [source](https://github.com/opensearch-project/anomaly-detection)
@@ -133,6 +133,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** A service that trains ML models on streamed logs and scores new lines as normal or anomalous, designed for Kubernetes-style deployments.
 - **Good at:** An early attempt at a complete deployable service.
 - **Weak at:** Archived and last pushed in 2023; GPL licence.
+- **Research note (no link, unverified):** The repo is marked archived.
 - **Links:** [Repo](https://github.com/AICoE/log-anomaly-detector)
 - **Popularity:** 345 GitHub stars · licence on record: GPL-3.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The original goal for this project was to develop an automated means of notifying users when problems occur with their applications based on the information contained in their application logs.” [source](https://github.com/AICoE/log-anomaly-detector)
@@ -157,6 +158,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** A lightweight temporal convolutional network for log anomaly detection aimed at low resource use.
 - **Good at:** Very small model.
 - **Weak at:** Single-author repo untouched since 2021.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Aquariuaa/LightLog)
 - **Popularity:** 40 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “LightLog is an open source deep learning based lightweight log analysis tool for log anomaly detection.” [source](https://github.com/Aquariuaa/LightLog)
@@ -182,6 +184,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** A pre-train-then-tune pipeline for log anomaly detection meant to transfer from one system's logs to another.
 - **Good at:** Addresses the transfer problem directly in design.
 - **Weak at:** Base code only; no licence; last pushed May 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/HC-Guo/LogFormer)
 - **Popularity:** 53 GitHub stars
 
@@ -206,6 +209,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** Semi-supervised detection that retrieves similar known logs and has an LLM judge whether a new sequence is anomalous.
 - **Good at:** Needs little labelled data.
 - **Weak at:** Depends on an LLM; research implementation from the ISSRE 2024 paper.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/WanhaoZhang/LogRAG)
 - **Popularity:** 33 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This framework conducts phased detection using both Log Tokens and Log Templates to mitigate the impact of log parsing errors.” [source](https://github.com/WanhaoZhang/LogRAG)
@@ -217,6 +221,7 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **What it does:** Log anomaly detection without a parsing step: embeds raw log messages with a BERT-style encoder and classifies sequences with a transformer, avoiding parser errors.
 - **Good at:** Skips template mining and copes with out-of-vocabulary words.
 - **Weak at:** Supervised (needs labelled anomalies); last pushed mid-2023.
+- **Research note (no link, unverified):** It is a regular comparison baseline in later papers.
 - **Links:** [Repo](https://github.com/LogIntelligence/NeuralLog)
 - **Popularity:** 145 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “NeuralLog extracts the semantic meaning of raw log messages and represents them as semantic vectors.” [source](https://github.com/LogIntelligence/NeuralLog)

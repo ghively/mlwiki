@@ -37,8 +37,8 @@ No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub 
 
 - **What it does:** Lightweight xLSTM sequence model that detects DNS tunnels from packet sequences without building graphs.
 - **Good at:** Paper claims low latency and deployability.
-- **Weak at:** I did not find a repository link; research only.
-- **Research note (no link, unverified):** No discussion found.
+- **Weak at:** The research did not find a repository link; research only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/2512.09565)
 
 ### nDPI DNS flow risks
@@ -61,7 +61,7 @@ No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub 
 - **What it does:** Zero-dependency Python tool that shows each DNS lookup, TLS handshake and outbound connection with the process behind it, and flags DNS exfiltration (long hex, base32 or base64 labels, high entropy, many encoded subdomains), DGA, beacons and default RAT certificates. It can also sinkhole names and analyse pcap or Zeek logs.
 - **Good at:** Easy to read heuristics; works on pcaps anywhere Python runs.
 - **Weak at:** Live watch mode is Windows only; dictionary-word DGAs are not caught; author says results are leads, not verdicts.
-- **Research note (no link, unverified):** Small project (42 stars) with no threads yet.
+- **Research note (no link, unverified):** Small project (42 stars).
 - **Links:** [Repo](https://github.com/njuj/panoptes)
 - **Popularity:** 42 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=5274138) · [2](https://news.ycombinator.com/item?id=47874919) · [3](https://news.ycombinator.com/item?id=46451934) · [4](https://news.ycombinator.com/item?id=43505822) · [5](https://news.ycombinator.com/item?id=32906632) · [6](https://news.ycombinator.com/item?id=32904015)
@@ -72,7 +72,8 @@ No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub 
 
 - **What it does:** Analyses Zeek logs for command-and-control signs: beaconing, long connections, DNS tunnelling and threat-intel matches, with a terminal UI and CSV output. Stable release seen is v5.1.2 (v5.1.3 pre-release).
 - **Good at:** Free hunting over existing Zeek logs; rolling imports for ongoing data.
-- **Weak at:** Needs Docker plus Zeek installed separately and Rocky, RHEL 9 or Ubuntu 22.04 or 24.04 on amd64; the release notes I read do not describe the DNS tunnelling method.
+- **Weak at:** Needs Docker plus Zeek installed separately and Rocky, RHEL 9 or Ubuntu 22.04 or 24.04 on amd64; the release notes read do not describe the DNS tunnelling method.
+- **Research note (no link, unverified):** 684 stars on the rewritten repo and 2.5k on the archived legacy one, suggesting wide use of the original tool.
 - **Links:** [Repo](https://github.com/activecm/rita)
 - **Popularity:** 684 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “RITA is an open source framework for network traffic analysis.” [source](https://github.com/activecm/rita)
@@ -119,7 +120,7 @@ No maintained, pre-trained open DNS tunnelling classifier; the Hugging Face Hub 
 - **What it does:** Uses dynamic time warping on DNS timing sequences to find tunnelling and exfiltration, accompanying a CSNet 2024 paper.
 - **Good at:** No training data needed.
 - **Weak at:** 2 stars; academic code.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/EMCL-Research-ITSecLab/csnet24-dtw-dns-exfiltration)
 - **Popularity:** 2 GitHub stars
 

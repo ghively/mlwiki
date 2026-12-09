@@ -55,7 +55,7 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** Gemma 4 E2B packaged as a 2.0 GB .litertlm web bundle and as a WebLLM q4f16 build, plus E4B web bundles of about 3.0 GB.
 - **Good at:** A multimodal-capable model that loads in a browser tab on a decent GPU.
 - **Weak at:** Multi-gigabyte first download; WebGPU required.
-- **Research note (no link, unverified):** Hugging Face's v4 demo collection includes a Gemma 4 WebGPU demo; no practitioner thread read.
+- **Research note (no link, unverified):** Hugging Face's v4 demo collection includes a Gemma 4 WebGPU demo.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 E2B / E4B (audio input)](../speech-audio/small-audio-llms-and-speech-to-speech.md#gemma-4-e2b--e4b-audio-input)
 - **Popularity:** 564 Hugging Face likes · 1,668,506 recent downloads · licence on record: apache-2.0
@@ -78,6 +78,7 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** ONNX text-to-speech weights (86 MB q8f16, 155 MB q4f16) for in-browser TTS.
 - **Good at:** Natural English TTS in a tab; about 1 million downloads.
 - **Weak at:** Fixed voices.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
 - **Family** (as declared on Hugging Face): quantized from [Kokoro-82M](../ecosystems-hubs-catalogs/hugging-face-hub.md#kokoro-82m)
 - **Popularity:** 298 Hugging Face likes · 1,019,309 recent downloads · licence on record: apache-2.0
@@ -89,6 +90,7 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** A small language model whose q4f16 ONNX build is 255 MB; used as the example for Transformers.js structured-output (JSON-schema constrained generation).
 - **Good at:** Schema-constrained classification in a tab.
 - **Weak at:** Small model; LFM licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/onnx-community/LFM2.5-350M-ONNX)
 - **Family** (as declared on Hugging Face): quantized from [LFM2.5 350M](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#lfm25-350m)
 - **Popularity:** 5 Hugging Face likes · 3,057 recent downloads · licence on record: other
@@ -125,7 +127,6 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** A machine-learning compiler and deployment engine that builds the MLC weights and WASM libraries WebLLM uses, and also targets Android, iOS and desktop GPUs.
 - **Good at:** One compiled path to many GPUs; about 23.5 thousand stars.
 - **Weak at:** Each new architecture needs compiler work.
-- **What people say:** No thread read beyond the WebLLM issue.
 - **Links:** [Repo](https://github.com/mlc-ai/mlc-llm)
 - **Discussion:** [1](https://github.com/mlc-ai/web-llm/issues/778)
 - **Popularity:** 23,495 GitHub stars · licence on record: Apache-2.0
@@ -139,6 +140,7 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** The inference engine under Transformers.js, with WASM and WebGPU back ends; v4 of Transformers.js ships a rewritten C++ WebGPU runtime developed with the ONNX Runtime team.
 - **Good at:** Broadest operator coverage for browser inference; custom operators such as fused attention.
 - **Weak at:** Models must be exported to ONNX first.
+- **Research note (no link, unverified):** Its link is shown only via the Transformers.js release notes.
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50478410)
 
 ### TensorFlow.js
@@ -148,6 +150,7 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** The older WebGL-accelerated JavaScript ML library that hosts MediaPipe, MoveNet, BlazeFace and toxicity models.
 - **Good at:** Mature ecosystem of tiny pre-trained models.
 - **Weak at:** Last push in June 2026; most new work happens in Transformers.js and LiteRT.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/tensorflow/tfjs)
 - **Popularity:** 19,157 GitHub stars · licence on record: Apache-2.0
 
@@ -221,6 +224,7 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** The ONNX conversion of MiniLM used for in-browser embedding; 23 MB at uint8.
 - **Good at:** Semantic search in a web page with no server; about 4.8 million downloads.
 - **Weak at:** English short text only.
+- **Research note (no link, unverified):** Top of the Transformers.js model list among MiniLM variants.
 - **Links:** [Hugging Face](https://huggingface.co/Xenova/all-MiniLM-L6-v2)
 - **Family** (as declared on Hugging Face): quantized from [all-MiniLM-L6-v2](../ecosystems-hubs-catalogs/hugging-face-hub.md#all-minilm-l6-v2)
 - **Popularity:** 168 Hugging Face likes · 5,115,737 recent downloads · licence on record: apache-2.0

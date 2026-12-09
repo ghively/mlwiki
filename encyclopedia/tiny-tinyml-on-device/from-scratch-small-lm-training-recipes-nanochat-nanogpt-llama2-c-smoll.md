@@ -76,7 +76,7 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 - **What it does:** A community leaderboard repo searching for the fastest algorithm to train a GPT-2-small-class model to a fixed validation loss on 8 H100s, collecting techniques like the Muon optimizer, ReLU-squared, QK-norm and FP8 matmuls.
 - **Good at:** A tested menu of small-model training tricks that feed back into nanochat.
 - **Weak at:** Reproducing the record needs 8 H100s; the techniques transfer to smaller rigs but the tuned settings do not.
-- **Research note (no link, unverified):** Referenced across nanochat discussions as the source of the optimizer and architecture changes; no dedicated thread read.
+- **Research note (no link, unverified):** Referenced across nanochat discussions as the source of the optimizer and architecture changes.
 - **Links:** [Repo](https://github.com/KellerJordan/modded-nanogpt)
 - **Popularity:** 6,078 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50649633) · [2](https://github.com/KellerJordan/modded-nanogpt/issues/29)
@@ -126,6 +126,7 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 - **What it does:** A minimalist 3D-parallel (data/tensor/pipeline) pretraining library used for the SmolLM runs.
 - **Good at:** Multi-node pretraining of small-to-mid models with readable code.
 - **Weak at:** Multi-GPU focus; overkill for one card.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/huggingface/nanotron)
 - **Popularity:** 2,876 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Nanotron is a library for pretraining transformer models.” [source](https://github.com/huggingface/nanotron)
@@ -164,6 +165,7 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 - **What it does:** GPT-2 pretraining in plain C/CUDA with no PyTorch dependency. Last push June 2025.
 - **Good at:** Understanding the training loop at the kernel level; its PyTorch trainer fed modded-nanogpt.
 - **Weak at:** Not a general framework; inactive since nanochat took over.
+- **Research note (no link, unverified):** Referenced mainly via the GPT-2 replication discussion cited by the speedrun repo.
 - **Links:** [Repo](https://github.com/karpathy/llm.c)
 - **Popularity:** 31,605 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/karpathy/llm.c/issues/19) · [2](https://github.com/karpathy/llm.c/issues/114) · [3](https://github.com/karpathy/llm.c/pull/236) · [4](https://github.com/karpathy/llm.c/pull/134)
@@ -175,6 +177,7 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 - **What it does:** An open 1.1B Llama-architecture model pretrained on about 3T tokens to show small models can be trained far past the usual token budget. Repo archived May 2024.
 - **Good at:** Still a common lightweight demo and speculative-decoding draft model.
 - **Weak at:** Outclassed by newer 1B bases (Qwen3, Gemma 3, Llama 3.2).
+- **Research note (no link, unverified):** Over a million downloads for the chat checkpoint, mostly as a demo model.
 - **Links:** [Hugging Face](https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0) · [Repo](https://github.com/jzhang38/TinyLlama)
 - **Popularity:** 8,999 GitHub stars · 1,912 Hugging Face likes · 922,320 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48597608) · [2](https://github.com/jzhang38/TinyLlama/issues/24) · [3](https://github.com/jzhang38/TinyLlama/issues/48)

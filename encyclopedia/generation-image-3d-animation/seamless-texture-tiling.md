@@ -51,7 +51,7 @@ No model-patch method for DiTs equals the UNet circular-padding trick; no open m
 - **What it does:** Custom nodes for texture delighting and seamless tiling for production PBR work.
 - **Good at:** Combines de-lighting and tiling.
 - **Weak at:** Tiny project (3 stars).
-- **Research note (no link, unverified):** Little feedback.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/vanillasoap/ComfyUI-Seamless-Texture)
 - **Popularity:** 3 GitHub stars
 
@@ -113,7 +113,7 @@ No model-patch method for DiTs equals the UNet circular-padding trick; no open m
 - **What it does:** Flat, top-down unlit albedo LoRA with variants for Krea 2, MOSS-Image, Z-Image Turbo and Qwen-Image 2.1; some organic materials tile without a node.
 - **Good at:** Game-ready albedo style on modern DiTs.
 - **Weak at:** Albedo only, square only, seams vary (MOSS 1.0 does not wrap).
-- **Research note (no link, unverified):** Brand-new, no thread; card candidly lists seam failures.
+- **Research note (no link, unverified):** Brand-new; card candidly lists seam failures.
 - **Links:** [Hugging Face](https://huggingface.co/Sapiensinteticos/Krea-2-Sint-Albedo-Tileable-Textures)
 - **Family** (as declared on Hugging Face): adapter on [Krea 2 (Turbo / Raw)](../generation-image-3d-animation/text-to-image-general.md#krea-2-turbo--raw)
 - **Popularity:** 66 recent downloads · licence on record: other
@@ -161,7 +161,7 @@ No model-patch method for DiTs equals the UNet circular-padding trick; no open m
 - **What it does:** Tileable material generator with sketch, text, image and palette inputs.
 - **Good at:** MIT, controllable.
 - **Weak at:** Old, small.
-- **Research note (no link, unverified):** Little discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/gvecchio/MatFuse)
 - **Popularity:** 8 Hugging Face likes · 78 recent downloads · licence on record: mit
 

@@ -54,7 +54,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** A free rule-based, shallow-transfer machine translation platform: hand-written dictionaries and rules per language pair, run as a pipeline of small modules.
 - **Good at:** Closely related and low-resource language pairs, fully offline, tiny footprint, predictable output.
 - **Weak at:** Coverage is limited to pairs volunteers have built; fluency on distant pairs is far below neural models.
-- **Research note (no link, unverified):** Documentation and papers describe use for Wikipedia content translation and crisis translation for under-resourced languages; an Android app with offline mode is mentioned in a conference slide deck, which I could not verify as current.
+- **Research note (no link, unverified):** Documentation and papers describe use for Wikipedia content translation and crisis translation for under-resourced languages.
 - **Links:** [Repo](https://github.com/apertium/apertium) · [Home](https://en.wikipedia.org/wiki/Apertium)
 - **Popularity:** 118 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=8046735) · [2](https://news.ycombinator.com/item?id=9137365) · [3](https://news.ycombinator.com/item?id=753438)
@@ -147,7 +147,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** Third-generation Tencent translation models covering 102 languages with terminology, context and format control; GGUF builds are published officially, and a 30B-A3B MoE sibling exists but is too big for 16 GB at useful quality.
 - **Good at:** Apache-licensed, very small 1.8B option, and instruction-level control over terms and style.
 - **Weak at:** Brand new, little independent testing; vendor claims are benchmark-based.
-- **What people say:** Too new for deep community reaction. For its predecessor Hy-MT2, a user reported it ran on CPU with llama.cpp using under 4 GB RAM and a good speed, and another said it competes with models 3 to 4x larger and is the only one with built-in term and style control.
+- **What people say:** For its predecessor Hy-MT2, a user reported it ran on CPU with llama.cpp using under 4 GB RAM and a good speed, and another said it competes with models 3 to 4x larger and is the only one with built-in term and style control.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hy-MT3-1.8B) · [Home](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [Hy-MT3-1.8B](../long-tail-domains/subtitle-translation-and-matching.md#hy-mt3-18b)
 - **Discussion:** [1](https://huggingface.co/tencent/Hy-MT2-1.8B/discussions/2) · [2](https://huggingface.co/tencent/Hy-MT2-1.8B/discussions/4)
@@ -173,7 +173,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** A 350-million-parameter model fine-tuned for near real-time two-way English and Japanese translation of short to medium text, with GGUF, ONNX, MLX and MNN ports.
 - **Good at:** Tiny enough for phones and browsers; fast for English-Japanese.
 - **Weak at:** Only one language pair; revenue-threshold licence; vendor claims comparison to much larger models.
-- **Research note (no link, unverified):** Mostly housekeeping on its Hugging Face page; I found no independent reviews.
+- **Research note (no link, unverified):** Mostly housekeeping on its Hugging Face page.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-350M-ENJP-MT)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2-350M / LFM2-700M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#lfm2-350m--lfm2-700m)
 - **Popularity:** 99 Hugging Face likes · 695 recent downloads · licence on record: other
@@ -186,7 +186,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** A self-hosted translation web app and API built on Argos Translate models.
 - **Good at:** Drop-in self-hostable alternative to commercial translation APIs.
 - **Weak at:** AGPL; same quality limits as Argos models.
-- **Research note (no link, unverified):** Launched on Hacker News in 2021 as an open-source translation API; I did not read its comments this pass.
+- **Research note (no link, unverified):** Launched on Hacker News in 2021 as an open-source translation API.
 - **Links:** [Repo](https://github.com/LibreTranslate/LibreTranslate) · [Home](https://libretranslate.com)
 - **Popularity:** 17,906 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47365711) · [2](https://news.ycombinator.com/item?id=47322742) · [3](https://news.ycombinator.com/item?id=46050158)
@@ -262,6 +262,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** A 7B translation specialist for Iberian and European languages with GGUF builds.
 - **Good at:** Strong for Catalan, Spanish, Portuguese and other Iberian languages.
 - **Weak at:** GPL-3.0 copyleft; small user base.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/BSC-LT/salamandraTA-7B-instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [BSC-LT/salamandra-7b](https://huggingface.co/BSC-LT/salamandra-7b)
 - **Popularity:** 30 Hugging Face likes · 1,399 recent downloads · licence on record: gpl-3.0
@@ -286,6 +287,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** 7B multilingual translation model tuned with reinforcement learning, with GGUF builds.
 - **Good at:** High interest (hundreds of likes) as a dedicated translator.
 - **Weak at:** Custom licence terms.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B)
 - **Popularity:** 302 Hugging Face likes · 709 recent downloads · licence on record: other
 
@@ -296,7 +298,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** A 3.35B-parameter multilingual model family with regional variants and GGUF builds aimed at on-device use.
 - **Good at:** Broad language coverage in a phone-sized package.
 - **Weak at:** Non-commercial licence.
-- **Research note (no link, unverified):** Popular on Hugging Face (hundreds of likes); I did not read a specific thread.
+- **Research note (no link, unverified):** Popular on Hugging Face (hundreds of likes).
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/tiny-aya-global)
 - **Family** (as declared on Hugging Face): fine-tuned from [CohereLabs/tiny-aya-base](https://huggingface.co/CohereLabs/tiny-aya-base); others here built on it: [SushiOrbit tinyaya-global-medical](../mid-size-single-job-llms/medical-llms.md#sushiorbit-tinyaya-global-medical)
 - **Popularity:** 213 Hugging Face likes · 30,896 recent downloads · licence on record: cc-by-nc-4.0
@@ -308,6 +310,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** Open translation and multilingual LLM for translation-related tasks such as post-editing, with GGUF builds.
 - **Good at:** Strong translation-focused fine-tune that fits a 16 GB machine when quantised.
 - **Weak at:** Non-commercial and share-alike licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Unbabel/Tower-Plus-9B)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-9b](https://huggingface.co/google/gemma-2-9b)
 - **Popularity:** 43 Hugging Face likes · 8,413 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -359,7 +362,7 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** Many-to-many multilingual translation across 100 languages without pivoting through English; MIT-licensed, with CTranslate2 and Transformers.js conversions.
 - **Good at:** Permissive licence for a multilingual model.
 - **Weak at:** Superseded by NLLB and newer LLM translators on quality.
-- **Research note (no link, unverified):** Hugging Face shows heavy usage and ct2 int8 conversions; no recent forum discussion.
+- **Research note (no link, unverified):** Hugging Face shows heavy usage and ct2 int8 conversions.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/m2m100_418M)
 - **Popularity:** 356 Hugging Face likes · 209,970 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “M2M100 is a multilingual encoder-decoder (seq-to-seq) model trained for Many-to-Many multilingual translation.” [source](https://huggingface.co/facebook/m2m100_418M)

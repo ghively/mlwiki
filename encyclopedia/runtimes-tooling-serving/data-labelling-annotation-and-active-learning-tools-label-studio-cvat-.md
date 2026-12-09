@@ -69,6 +69,7 @@ No maintained open audio annotation tool matches Label Studio or CVAT for polish
 - **What it does:** Finds likely label errors in any text, image, tabular or audio dataset using a model's predicted probabilities (confident learning), and trains noise-robust models.
 - **Good at:** A one-call label-issue check that works with any classifier, including scikit-learn and XGBoost.
 - **Weak at:** Needs out-of-sample predicted probabilities; flags candidates rather than fixing them.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cleanlab/cleanlab)
 - **Popularity:** 11,766 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Use cleanlab to automatically: detect data issues (outliers, duplicates, label errors, etc), train robust models, infer consensus + annotator-quality for multi-annotator data, suggest data to (re)label next (active learning).” [source](https://github.com/cleanlab/cleanlab)
@@ -151,6 +152,7 @@ No maintained open audio annotation tool matches Label Studio or CVAT for polish
 - **What it does:** PyTorch self-supervised learning library (MoCo, SimCLR, BYOL, DINO, MAE, LeJEPA); the active-learning and curation features live in the separate paid platform.
 - **Good at:** Pretraining on unlabeled images to reduce labelling needs.
 - **Weak at:** Active learning is not in the open package; Python 3.13 not yet supported.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/lightly-ai/lightly)
 - **Popularity:** 3,839 GitHub stars · licence on record: MIT
 
@@ -172,6 +174,7 @@ No maintained open audio annotation tool matches Label Studio or CVAT for polish
 - **What it does:** A downloadable annotation tool and Python library from the makers of spaCy that runs air-gapped and uses models to assist labelling.
 - **Good at:** Fast single-annotator, model-in-the-loop labelling that keeps data local.
 - **Weak at:** Paid; the page read does not state pricing or active-learning details.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://prodi.gy)
 
 ### small-text

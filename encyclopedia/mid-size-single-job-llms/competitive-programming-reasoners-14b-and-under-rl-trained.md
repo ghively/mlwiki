@@ -59,7 +59,6 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** The same RL recipe as the 14B applied to a 1.5B distilled base, so contest-style reasoning runs on CPU or a phone.
 - **Good at:** Small enough for any hardware.
 - **Weak at:** Quality drops sharply with size on harder problems.
-- **Research note (no link, unverified):** No dedicated threads found beyond the shared DeepCoder discussion.
 - **Links:** [Hugging Face](https://huggingface.co/agentica-org/DeepCoder-1.5B-Preview) · [Repo](https://github.com/agentica-project/rllm)
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B)
 - **Popularity:** 419 GitHub stars · 76 Hugging Face likes · 337 recent downloads · licence on record: mit
@@ -88,7 +87,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** A Qwen3-8B based long-reasoning model trained with GPPO, which keeps gradients from clipped tokens, on about 30K maths and 15K code problems with open data.
 - **Good at:** Reproducible open RL recipe for maths and code.
 - **Weak at:** Little independent feedback.
-- **Research note (no link, unverified):** No practitioner threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B) · [Paper](https://arxiv.org/pdf/2508.07629)
 - **Family** (as declared on Hugging Face): fine-tuned from [Kwai-Klear/Klear-Reasoner-8B-SFT](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B-SFT)
 - **Popularity:** 19 Hugging Face likes · 88 recent downloads · licence on record: apache-2.0
@@ -100,7 +99,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** A 7B model pretrained for reasoning and then post-trained with RL on maths and code; the 0530 refresh scales SFT data and the RL window.
 - **Good at:** Strong small-size maths and contest code.
 - **Weak at:** Long thinking; HF repo mainly carries evaluation tables.
-- **What people say:** Heavily downloaded; the GitHub issues I saw are about Xiaomi's hosted token plan and an easy-data filter question rather than the open weights.
+- **What people say:** Heavily downloaded; the GitHub issues seen are about Xiaomi's hosted token plan and an easy-data filter question rather than the open weights.
 - **Links:** [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-7B-RL) · [Repo](https://github.com/XiaomiMiMo/MiMo)
 - **Discussion:** [1](https://github.com/XiaomiMiMo/MiMo/issues/12)
 - **Popularity:** 2,416 GitHub stars · 282 Hugging Face likes · 27,506 recent downloads · licence on record: mit
@@ -113,7 +112,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Qwen3 base models post-trained with sequential domain-wise RL (Cascade RL), including a code stage; the card notes RL for alignment boosts reasoning.
 - **Good at:** General reasoning plus contest code in a single model.
 - **Weak at:** Custom licence; a general model, not a pure contest specialist.
-- **Research note (no link, unverified):** No practitioner threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking) · [Paper](https://arxiv.org/abs/2512.13607)
 - **Popularity:** 83 Hugging Face likes · 2,599 recent downloads · licence on record: other
 
@@ -150,7 +149,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** The training code that produced OlympicCoder and DeepCoder (Open-R1 and rllm), including evaluation and RL scripts.
 - **Good at:** Reproducing or adapting the recipes for your own coding RL.
 - **Weak at:** Needs multi-GPU hardware for real training.
-- **Research note (no link, unverified):** Open-R1 is among the most-starred reproduction projects; no deep community review read.
+- **Research note (no link, unverified):** Open-R1 is among the most-starred reproduction projects.
 - **Links:** [Repo](https://github.com/huggingface/open-r1)
 - **Popularity:** 26,498 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/huggingface/open-r1/issues/239) · [2](https://github.com/huggingface/open-r1/pull/213)
@@ -162,7 +161,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Distillation-only (SFT) reasoning coders on Qwen2.5 trained on a large open set of contest solutions; included as the non-RL contrast to the models above.
 - **Good at:** Clean Apache-2.0 contest-code reasoners with open data.
 - **Weak at:** Not RL-trained; Python and C++ contest style only.
-- **Research note (no link, unverified):** No practitioner threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct)
 - **Popularity:** 20 Hugging Face likes · 721 recent downloads · licence on record: apache-2.0
@@ -174,6 +173,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Code-reasoning 32B trained on OpenCodeReasoning data; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Competitive and algorithmic coding.
 - **Weak at:** Narrow focus; verbose.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-1.1-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-32B-Instruct](https://huggingface.co/Qwen/Qwen2.5-32B-Instruct)
 - **Popularity:** 49 Hugging Face likes · 457 recent downloads
@@ -185,7 +185,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Phi-4 fine-tuned on chain-of-thought traces and then RL, focused on maths, science and coding, with common GGUF and MLX builds.
 - **Good at:** Fits a 16 GB card; permissive licence; broader than pure contest code.
 - **Weak at:** Long reasoning; general code is not its only job.
-- **What people say:** A Hacker News thread with about 130 points discusses the Phi reasoning release; I did not extract coding-specific verdicts.
+- **What people say:** A Hacker News thread with about 130 points discusses the Phi reasoning release.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-4-reasoning-plus)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/phi-4](https://huggingface.co/microsoft/phi-4)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=43852564)
@@ -264,7 +264,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** A DeepSeek-R1-Distill-Qwen-7B further trained with large-scale rule-based RL on maths and code, with open data and training code.
 - **Good at:** Open RL data and code for a 7B model.
 - **Weak at:** Not updated since mid-2025.
-- **Research note (no link, unverified):** No practitioner threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-OR1-7B) · [Repo](https://github.com/SkyworkAI/Skywork-OR1) · [Paper](https://arxiv.org/abs/2505.22312)
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
 - **Popularity:** 738 GitHub stars · 14 Hugging Face likes · 2,111 recent downloads · licence on record: Apache-2.0

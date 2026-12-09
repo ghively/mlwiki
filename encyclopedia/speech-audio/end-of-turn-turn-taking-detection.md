@@ -38,6 +38,7 @@ No open model robustly handles noisy phone audio, non-native speakers and multi-
 - **What it does:** A turn-taking module that combines acoustic and linguistic signals for Chinese and English full-duplex spoken dialogue, with open training and test sets.
 - **Good at:** Combining audio and text cues; open datasets.
 - **Weak at:** Research-grade packaging; size and exact control states are in the paper.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ASLP-lab/Easy-Turn)
 - **Popularity:** 18 Hugging Face likes · 2,000 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Easy Turn Trainset is a large-scale audio dataset for turn-taking detection, comprising both real and synthetic data.” [source](https://huggingface.co/ASLP-lab/Easy-Turn)
@@ -49,7 +50,7 @@ No open model robustly handles noisy phone audio, non-native speakers and multi-
 - **What it does:** A turn-taking detector from the FireRedChat voice-agent stack.
 - **Good at:** Chinese and English dialogue endpointing in an Apache package.
 - **Weak at:** Sparse docs in English.
-- **Research note (no link, unverified):** Little community discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/FireRedTeam/FireRedChat-turn-detector)
 - **Family** (as declared on Hugging Face): quantized from [google-bert/bert-base-multilingual-cased](https://huggingface.co/google-bert/bert-base-multilingual-cased)
 - **Popularity:** 9 Hugging Face likes · licence on record: apache-2.0
@@ -115,7 +116,7 @@ No open model robustly handles noisy phone audio, non-native speakers and multi-
 - **What it does:** A streaming audio-only model that detects end of turn and interruption (taking the floor versus backchannel or laugh), optionally across multiple speaker channels.
 - **Good at:** Multi-party meetings and barge-in logic from audio alone in 5M parameters.
 - **Weak at:** English; PyTorch runtime for v2; very new.
-- **Research note (no link, unverified):** No community threads; the card reports results on public turn benchmarks.
+- **Research note (no link, unverified):** The card reports results on public turn benchmarks.
 - **Links:** [Hugging Face](https://huggingface.co/p99lab/turn-1-mini)
 - **Popularity:** 7 Hugging Face likes · 5,271 recent downloads · licence on record: apache-2.0
 
@@ -151,7 +152,7 @@ No open model robustly handles noisy phone audio, non-native speakers and multi-
 - **What it does:** A Qwen2.5-7B-based text turn detector for full-duplex dialogue that classifies finished, unfinished and wait states; community GGUF builds exist.
 - **Good at:** Strong semantic understanding of intent for natural dialogue.
 - **Weak at:** Large (about 5 GB quantized) compared with 8M audio models; last model update May 2025.
-- **Research note (no link, unverified):** 80k downloads and several GGUF uploads; no field reports read.
+- **Research note (no link, unverified):** 80k downloads and several GGUF uploads.
 - **Links:** [Hugging Face](https://huggingface.co/TEN-framework/TEN_Turn_Detection) · [Repo](https://github.com/TEN-framework/ten-turn-detection)
 - **Popularity:** 628 GitHub stars · 71 Hugging Face likes · 207 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “TEN Turn Detection utilizes a multi-layered approach based on the transformer-based language model（Qwen2.5-7B） for semantic analysis.” [source](https://huggingface.co/TEN-framework/TEN_Turn_Detection)

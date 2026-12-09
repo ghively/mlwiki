@@ -48,7 +48,7 @@ No maintained general-purpose, multilingual stance or argument-structure model w
 - **What it does:** Argument relation classification in the AIF scheme (English) and argument-component classification for German text.
 - **Good at:** Argument relations and German argument spans.
 - **Weak at:** Non-commercial licence for the AIF model; few users.
-- **Research note (no link, unverified):** Small downloads; no discussion found.
+- **Research note (no link, unverified):** Small downloads.
 - **Links:** [Hugging Face](https://huggingface.co/raruidol/ArgumentMining-EN-ARI-AIF-RoBERTa_L)
 - **Popularity:** 5 Hugging Face likes · 54 recent downloads · licence on record: cc-by-nc-sa-4.0
 
@@ -82,7 +82,7 @@ No maintained general-purpose, multilingual stance or argument-structure model w
 - **What it does:** General DeBERTa-v3 stance classifier fine-tuned from public stance datasets.
 - **Good at:** Quick general stance baseline.
 - **Weak at:** Little documentation read; unknown domain coverage.
-- **Research note (no link, unverified):** Under 500 downloads; no feedback found.
+- **Research note (no link, unverified):** Under 500 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/yassine-mhirsi/debertav3-stance-detection)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/deberta-v3-large](https://huggingface.co/microsoft/deberta-v3-large)
 - **Popularity:** 481 recent downloads · licence on record: mit

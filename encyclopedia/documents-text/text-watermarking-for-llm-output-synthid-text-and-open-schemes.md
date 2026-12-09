@@ -108,6 +108,7 @@ No vetted, production-grade open watermark: SynthID's own repo says it is not fo
 - **What it does:** Official code for a fixed green-list watermark with provable robustness (ICLR 2024), with generate and detect scripts and a Hugging Face demo.
 - **Good at:** Stronger robustness to edits than context-dependent green lists, per the paper.
 - **Weak at:** Small repo, last activity in 2023, easier to learn the fixed list.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/XuandongZhao/Unigram-Watermark)
 - **Popularity:** 39 GitHub stars · licence on record: MIT
 

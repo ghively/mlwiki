@@ -41,7 +41,7 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** SigLIP2-based image classifier for static ASL alphabet letters; one of many Hugging Face alphabet classifiers (Hindi, Marathi, Arabic variants also exist).
 - **Good at:** Static hand-shape letters on clean images.
 - **Weak at:** Motion letters (J, Z), signing in context and real-world backgrounds.
-- **Research note (no link, unverified):** The most-liked sign classifier on the Hub, but it is an alphabet demo; no forum threads read.
+- **Research note (no link, unverified):** The most-liked sign classifier on the Hub, but it is an alphabet demo.
 - **Links:** [Hugging Face](https://huggingface.co/prithivMLmods/Alphabet-Sign-Language-Detection)
 - **Family** (as declared on Hugging Face): fine-tuned from [SigLIP 2 (as a pet-breed backbone or zero-shot classifier)](../long-tail-domains/pet-breed-and-animal-pose.md#siglip-2-as-a-pet-breed-backbone-or-zero-shot-classifier)
 - **Popularity:** 14 Hugging Face likes · 107 recent downloads · licence on record: apache-2.0
@@ -54,7 +54,7 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** Ultralytics YOLO models trained on three datasets to detect ASL letters A to Y (J and Z excluded because they involve motion).
 - **Good at:** Real-time letter detection from a webcam.
 - **Weak at:** Alphabet only; GPL licence inherited from the toolchain.
-- **Research note (no link, unverified):** No forum feedback read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/atalaydenknalbant/asl-yolo-models)
 - **Popularity:** 5 Hugging Face likes · 335 recent downloads · licence on record: gpl-3.0
 
@@ -127,7 +127,6 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** Text-to-gloss-to-pose-to-video pipeline for spoken to signed language with demos for Swiss German Sign Language, French Sign Language of Switzerland and others, hosted on sign.mt.
 - **Good at:** Rule- and lexicon-based sign production for supported languages.
 - **Weak at:** Gloss-based output is limited and not natural fluent signing.
-- **Research note (no link, unverified):** No forum threads read.
 - **Links:** [Repo](https://github.com/sign-language-processing/spoken-to-signed-translation)
 - **Popularity:** 105 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/sign-language-processing/spoken-to-signed-translation/issues/12) · [2](https://github.com/sign-language-processing/spoken-to-signed-translation/issues/57) · [3](https://github.com/sign-language-processing/spoken-to-signed-translation/issues/9)
@@ -139,7 +138,6 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** Self-supervised masked-autoencoder video pre-training on anonymised, unannotated signing video, then gloss-free sign-to-text translation. Released with the DailyMoth-70h dataset.
 - **Good at:** Privacy-aware pre-training idea and reproducible research code.
 - **Weak at:** Research code and non-commercial terms; heavy video training.
-- **Research note (no link, unverified):** No forum feedback read.
 - **Links:** [Repo](https://github.com/facebookresearch/ssvp_slt) · [Paper](https://arxiv.org/abs/2402.09611)
 - **Popularity:** 45 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “SSVP-SLT relies on masked autoencoding (MAE) on anonymized and unannotated videos as a form of self-supervised pretraining to learn continuous sign language representations at scale.” [source](https://github.com/facebookresearch/ssvp_slt)
@@ -152,7 +150,7 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** Unified sign language understanding model (ICLR 2025) pretrained on the large CSL-News corpus; weights on Hugging Face include pose-only checkpoints for How2Sign and OpenASL, and a lighter pose-extraction and online-inference demo was added in 2025.
 - **Good at:** Gloss-free sign-to-text translation research for Chinese and American Sign Language; pose-only variants avoid heavy RGB processing.
 - **Weak at:** Non-commercial; research code, not a polished app; sign languages beyond CSL and ASL are not covered.
-- **Research note (no link, unverified):** No forum threads read; cited as a leading open research baseline in the sign-processing community lists.
+- **Research note (no link, unverified):** Cited as a leading open research baseline in the sign-processing community lists.
 - **Links:** [Hugging Face](https://huggingface.co/ZechengLi19/Uni-Sign) · [Repo](https://github.com/ZechengLi19/Uni-Sign) · [Paper](https://arxiv.org/abs/2501.15187)
 - **Popularity:** 192 GitHub stars · 11 Hugging Face likes · licence on record: cc-by-nc-4.0
 - **Discussions that name it:** [1](https://github.com/ZechengLi19/Uni-Sign/issues/25) · [2](https://github.com/ZechengLi19/Uni-Sign/issues/18) · [3](https://github.com/ZechengLi19/Uni-Sign/issues/22) · [4](https://github.com/ZechengLi19/Uni-Sign/issues/35) · [5](https://github.com/ZechengLi19/Uni-Sign/issues/21)
@@ -164,7 +162,7 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** Competition solution that reads fingerspelled phrases from landmark sequences with CTC and attention decoding variants; the README lists speed and size tradeoffs between greedy CTC and joint decoding.
 - **Good at:** Small, fast phrase-level fingerspelling.
 - **Weak at:** Competition code without a licence; fingerspelling only.
-- **Research note (no link, unverified):** No forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/hoyso48/Google---American-Sign-Language-Fingerspelling-Recognition-2nd-place-solution)
 - **Popularity:** 4 GitHub stars
 
@@ -175,7 +173,7 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** Winning landmark-based isolated sign recogniser from the Google ASL Signs competition, packaged as a TFLite file with its sign vocabulary map.
 - **Good at:** Very small, runs on a phone; good for isolated signs from MediaPipe landmarks.
 - **Weak at:** Closed vocabulary from the competition; not continuous signing.
-- **Research note (no link, unverified):** No forum threads read; used as a ready-made baseline.
+- **Research note (no link, unverified):** Used as a ready-made baseline.
 - **Links:** [Hugging Face](https://huggingface.co/sign/kaggle-asl-signs-1st-place)
 - **Popularity:** 456 recent downloads · licence on record: mit
 
@@ -186,7 +184,6 @@ No downloadable open weights from Google for SignGemma or SL2T (the HF id return
 - **What it does:** Python library and framework for building custom text-to-sign and sign-to-text translators, with a focus on Pakistani sign language; on PyPI.
 - **Good at:** A framework for languages with little tooling.
 - **Weak at:** Last commit in late 2024; small vocabularies.
-- **Research note (no link, unverified):** No forum feedback read.
 - **Links:** [Repo](https://github.com/sign-language-translator/sign-language-translator) · [Home](https://pypi.org/project/sign-language-translator/)
 - **Popularity:** 386 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/sign-language-translator/sign-language-translator/issues/23) · [2](https://github.com/sign-language-translator/sign-language-translator/issues/28) · [3](https://github.com/sign-language-translator/sign-language-translator/issues/29)

@@ -51,7 +51,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** CLI, API and web UI that gives an AI probability using UnivFD by default, with hybrid, Nonescape and Sentry backends and calibration commands.
 - **Good at:** One command to run a documented detector; threshold calibration tooling.
 - **Weak at:** Depends on third-party detectors; the README says results are only a signal.
-- **Research note (no link, unverified):** Says calibration is one of the most effective cheap improvements; no outside threads.
+- **Research note (no link, unverified):** Says calibration is one of the most effective cheap improvements.
 - **Links:** [Repo](https://github.com/lynote-ai/ai-image-detector)
 - **Popularity:** 343 GitHub stars · licence on record: MIT
 
@@ -86,6 +86,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** Offline Rust tool that decides whether an image, video or audio file was made by AI by reading metadata and invisible watermarks from dozens of known AI tools, with three confidence levels.
 - **Good at:** No network, no model weights; fast and explainable.
 - **Weak at:** Only detects content that carries metadata or watermarks.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/MatrixA/aicheck)
 - **Popularity:** 246 GitHub stars
 
@@ -180,7 +181,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** Free desktop app for journalists and human-rights groups that reads Content Credentials, looks for editing and AI generation, shows the evidence and leaves the decision to a person, without uploading files.
 - **Good at:** Local verification workflow; model cards for its two classifiers; listed as a C2PA validator.
 - **Weak at:** Evidence is probabilistic and its guide documents limits.
-- **Research note (no link, unverified):** Won the OpenUK Security award in 2026 according to its README; I found no practitioner threads.
+- **Research note (no link, unverified):** Won the OpenUK Security award in 2026 according to its README.
 - **Links:** [Repo](https://github.com/Jura-Labs/jura-trace-dev) · [Home](https://juralabs.org/jura-trace)
 - **Popularity:** licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/Jura-Labs/jura-trace-dev/pull/10) · [2](https://github.com/Jura-Labs/jura-trace-dev/pull/9) · [3](https://github.com/Jura-Labs/jura-trace-dev/pull/5) · [4](https://github.com/Jura-Labs/jura-trace-dev/pull/4) · [5](https://github.com/Jura-Labs/jura-trace-dev/pull/41)
@@ -191,7 +192,8 @@ No open detector is robust to unseen generators, resizing and recompression, and
 
 - **What it does:** Video-classification deepfake detectors in b0 and b5 sizes trained on FaceForensics++, Celeb-DF v2 and KoDF, with high download counts and gated access.
 - **Good at:** Tiny b0 builds for video face-swap checks.
-- **Weak at:** Gated, so I could not read the card; detail on training and limits was not verified.
+- **Weak at:** Gated, so the research could not read the card; detail on training and limits was not verified.
+- **Research note (no link, unverified):** High downloads.
 - **Links:** [Hugging Face](https://huggingface.co/KoreaPeter/ms-eff-gcvit-deepfake-b0-ff-plus-plus)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/tf_efficientnet_b0.ns_jft_in1k](https://huggingface.co/timm/tf_efficientnet_b0.ns_jft_in1k)
 - **Popularity:** 2 Hugging Face likes · 79,153 recent downloads · licence on record: mit
@@ -203,7 +205,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** Dual-encoder LoRA detector trained on the OpenFake dataset, designed to stay stable on compressed or degraded images.
 - **Good at:** Quality-agnostic behaviour is a stated goal; named generators include Flux, SDXL, Midjourney and DALL-E 3.
 - **Weak at:** Evaluation is by the author on public sets; needs a custom model class.
-- **Research note (no link, unverified):** Another vendor model card compares against it as a baseline, but I found no practitioner threads.
+- **Research note (no link, unverified):** Another vendor model card compares against it as a baseline.
 - **Links:** [Hugging Face](https://huggingface.co/Bombek1/ai-image-detector-siglip-dinov2)
 - **Popularity:** 9 Hugging Face likes · 258 recent downloads · licence on record: mit
 
@@ -214,7 +216,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** A fine-tune of EmbeddingGemma-2's vision encoder (audio tower removed) that scores an image as the probability of being AI-generated from three native-resolution crops; GGUF build for llama.cpp.
 - **Good at:** Claims strong transfer to real-world (Reddit-style) images; about 1 GB on a GPU; permissive licence.
 - **Weak at:** Very new, claims are the vendor's own; no independent reports yet.
-- **Research note (no link, unverified):** No community discussion yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/abacusai/Smaug-AI-Image-Detector)
 - **Family** (as declared on Hugging Face): fine-tuned from [embeddinggemma-2](../ecosystems-hubs-catalogs/ollama-library.md#embeddinggemma-2)
 - **Popularity:** 18 Hugging Face likes · 7,010 recent downloads · licence on record: apache-2.0
@@ -289,6 +291,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** Open solution that won the Facebook Deepfake Detection Challenge using an ensemble of EfficientNet face-crop classifiers.
 - **Good at:** Documented training and inference code from a famous competition.
 - **Weak at:** 2019-2020 face-swap data; not updated since 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/selimsef/dfdc_deepfake_challenge)
 - **Popularity:** 868 GitHub stars · licence on record: MIT
 
@@ -299,6 +302,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** Detector for diffusion-model images with a published training and testing pipeline.
 - **Good at:** Open weights from a respected media-forensics group.
 - **Weak at:** Tuned to 2022-era diffusion models.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/grip-unina/DMimageDetection)
 - **Popularity:** 242 GitHub stars · licence on record: Apache-2.0
 
@@ -309,6 +313,7 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **What it does:** Compact CNNs (Meso-4) that detect face video forgeries by mesoscopic features, a landmark early paper.
 - **Good at:** Runs anywhere; instructive baseline.
 - **Weak at:** Predates modern generators; trained on 2018 fakes.
+- **Research note (no link, unverified):** Still in tutorials.
 - **Links:** [Repo](https://github.com/DariusAf/MesoNet)
 - **Popularity:** 306 GitHub stars · licence on record: Apache-2.0
 

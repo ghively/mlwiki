@@ -61,7 +61,7 @@ No open pretrained gesture or people-counting models for MLX90640/AMG8833, and n
 - **What it does:** The standard toolbox for classic presence and counting on thermal frames: upscaling, thresholding, background subtraction, connected components and tracking, with no training data needed.
 - **Good at:** Fixed-camera people counting and presence with a few lines of code; transparent behaviour.
 - **Weak at:** Struggles when ambient temperature approaches body temperature or the scene has hot appliances; needs per-site tuning.
-- **Research note (no link, unverified):** No specific thread read; the common pattern in thermal-sensor issues is hobbyists doing this by hand.
+- **Research note (no link, unverified):** The common pattern in thermal-sensor issues is hobbyists doing this by hand.
 - **Links:** [Repo](https://github.com/opencv/opencv) · [Home](https://opencv.org)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9965307) · [2](https://news.ycombinator.com/item?id=9979019)
@@ -73,7 +73,7 @@ No open pretrained gesture or people-counting models for MLX90640/AMG8833, and n
 - **What it does:** Trains, evaluates and deploys a tiny 2D CNN that classifies static hand postures (like, dislike, love sign and others) from VL53L5CX/VL53L8CX multizone ToF frames, with a NUCLEO-F401RE reference board and dataset recorded with ST's gesture EVK.
 - **Good at:** A complete, supported pipeline from recording to MCU deployment for ToF hand gestures.
 - **Weak at:** Locked to ST's sensors and tooling; the Model Zoo's wider issue list shows deployment and environment friction on other boards.
-- **What people say:** No hand-posture-specific thread was found; the zoo's issue tracker is mostly about setup and board support questions.
+- **What people say:** The zoo's issue tracker is mostly about setup and board support questions.
 - **Links:** [Repo](https://github.com/STMicroelectronics/stm32ai-modelzoo-services/tree/main/hand_posture) · [Home](https://www.st.com/en/imaging-and-photonics-solutions/vl53l5cx.html)
 - **Discussion:** [1](https://github.com/STMicroelectronics/stm32ai-modelzoo/issues/25)
 - **Popularity:** 174 GitHub stars
@@ -125,7 +125,7 @@ No open pretrained gesture or people-counting models for MLX90640/AMG8833, and n
 - **What it does:** Arduino library for the 8x8 ToF sensor with examples for multi-zone readout and range-driven interrupts. Last push Nov 2023.
 - **Good at:** Hobbyist-friendly examples for hand-over-sensor tricks.
 - **Weak at:** Open issues report examples failing on ESP8266 and two-sensor setups.
-- **Research note (no link, unverified):** Issue titles show users hitting problems with ESP8266 and two-sensor examples and asking for missing interrupt API calls; I did not read the threads in full.
+- **Research note (no link, unverified):** Issue titles show users hitting problems with ESP8266 and two-sensor examples and asking for missing interrupt API calls.
 - **Links:** [Repo](https://github.com/sparkfun/SparkFun_VL53L5CX_Arduino_Library)
 - **Popularity:** 47 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Multizone distance measurements are possible up to 8x8 zones with a wide 63° diagonal FoV which can be reduced by software.” [source](https://github.com/sparkfun/SparkFun_VL53L5CX_Arduino_Library)

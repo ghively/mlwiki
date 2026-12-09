@@ -24,17 +24,18 @@ Few small, permissively licensed PyTorch-native video encoders with long-clip su
 | [VideoPrism](#videoprism) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 code and weights; other materials CC-BY 4.0 | active |
 | [X-CLIP](#x-clip) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, apple | MIT | maintained |
 | [LanguageBind (video)](#languagebind-video) | neural-model | 3 GB | ≤16 GB | nvidia | MIT code; VIDAL-10M dataset CC-BY-NC | stale |
-| [ViCLIP](#viclip) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | not stated on the card I read | stale |
+| [ViCLIP](#viclip) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | not stated on the card read | stale |
 
 ## Entries
 
 ### Cosmos-Embed1
 
-**neural-model** · by NVIDIA · not stated on the card section I read params · memory need unknown · runs on nvidia · licence: NVIDIA Open Model License (commercial use allowed; gated download acceptance) · released 2025-06 · active
+**neural-model** · by NVIDIA · not stated on the card section read params · memory need unknown · runs on nvidia · licence: NVIDIA Open Model License (commercial use allowed; gated download acceptance) · released 2025-06 · active
 
 - **What it does:** Joint video-text embedder for physical AI (driving, robotics), QFormer-based, in 224p, 336p and 448p versions with 256 or 768-dim embeddings; also an anomaly-detection fine-tune.
 - **Good at:** Text-to-video retrieval, inverse video search, semantic dedup and kNN classification on driving and robot footage.
 - **Weak at:** Tuned for 8 frames sampled at 1 to 2 fps; domain is physical AI; terms include a clause ending rights if safety guardrails are bypassed.
+- **Research note (no link, unverified):** The 224p model has been downloaded hundreds of thousands of times.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Cosmos-Embed1-224p)
 - **Popularity:** 14 Hugging Face likes · 338,420 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “The video embedder processes frames individually with a ViT backbone.” [source](https://huggingface.co/nvidia/Cosmos-Embed1-224p)
@@ -99,19 +100,19 @@ Few small, permissively licensed PyTorch-native video encoders with long-clip su
 - **What it does:** Binds video, audio, depth and thermal to a language embedding space; the video encoder is usable for text-video retrieval and the thermal encoder for zero-shot thermal image matching.
 - **Good at:** One model family across several sensor modalities, including thermal.
 - **Weak at:** Thermal and depth are LoRA-tuned only and show weak separation in the README example; last news from January 2024.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LanguageBind/LanguageBind_Video_merge) · [Repo](https://github.com/PKU-YuanGroup/LanguageBind) · [Paper](https://arxiv.org/abs/2310.01852)
 - **Popularity:** 887 GitHub stars · 6 Hugging Face likes · 9,253 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “LanguageBind is a language-centric multimodal pretraining approach, taking the language as the bind across different modalities because the language modality is well-explored and contains rich semantics.” [source](https://huggingface.co/LanguageBind/LanguageBind_Video_merge)
 
 ### ViCLIP
 
-**neural-model** · by OpenGVLab · ViT-B/16 and ViT-L/14 variants params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: not stated on the card I read · released 2023 · stale
+**neural-model** · by OpenGVLab · ViT-B/16 and ViT-L/14 variants params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: not stated on the card read · released 2023 · stale
 
 - **What it does:** CLIP-style video-text model trained on the InternVid dataset, usable as a plain video encoder.
 - **Good at:** Simple, light video-text embedding with Hugging Face-format weights.
 - **Weak at:** Minimal model card; set a tokenizer path by hand.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/OpenGVLab/ViCLIP-L-14-hf)
 - **Family** (as declared on Hugging Face): fine-tuned from [openai/clip-vit-large-patch14](https://huggingface.co/openai/clip-vit-large-patch14)
 - **Popularity:** 1 Hugging Face likes · 5,440 recent downloads

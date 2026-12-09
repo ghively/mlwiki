@@ -45,7 +45,7 @@ Few open models for panoramic video depth (PVDepth code announced, not released)
 - **What it does:** Foundation model for panoramic depth (CVPR 2026) with inference scripts plus helpers for depth-to-normal, depth-to-point-cloud and ERP-to-cubemap.
 - **Good at:** Presented as a general panoramic depth model with weights, demo and partially released training data.
 - **Weak at:** Architecture and size not documented on the README; training dataset only partly uploaded.
-- **Research note (no link, unverified):** No independent discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Insta360-Research/DAP-weights) · [Repo](https://github.com/Insta360-Research-Team/DAP)
 - **Popularity:** 380 GitHub stars · 18 Hugging Face likes
 
@@ -56,7 +56,7 @@ Few open models for panoramic video depth (PVDepth code announced, not released)
 - **What it does:** From one equirectangular panorama returns scale-invariant depth, metric depth (indoor/outdoor scale heads chosen by a CLIP router), world-frame surface normals and a sky mask. Input is projected to a fixed 6x504x504 cubemap so cost does not grow with panorama size.
 - **Good at:** One model gives depth, metric scale, normals and sky; fixed memory regardless of input size.
 - **Weak at:** About 11.5 GiB at fp16 (9.8 GiB for single-task checkpoints), so needs a 12 GB-class GPU; weights non-commercial.
-- **Research note (no link, unverified):** Too new for much forum discussion; ships a Hugging Face demo Space and three checkpoints.
+- **Research note (no link, unverified):** Ships a Hugging Face demo Space and three checkpoints.
 - **Links:** [Hugging Face](https://huggingface.co/prs-eth/PaGeR) · [Repo](https://github.com/prs-eth/PaGeR) · [Home](https://pager360.github.io/)
 - **Popularity:** 163 GitHub stars · 7 Hugging Face likes · 534 recent downloads · licence on record: cc-by-nc-4.0
 

@@ -110,6 +110,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 - **What it does:** RT-DETR layout detector for patent and technical PDF pages with 25 classes including chemical structures, search reports and bibliographies.
 - **Good at:** Patent-specific classes no general layout model has.
 - **Weak at:** Struggles on low-resolution scans, rotated pages, handwriting and unseen templates; authors say not to rely on it alone for legal filings.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/PatSnap/Hiro-Layout)
 - **Popularity:** 8 Hugging Face likes · 277 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Hiro-Layout is a document layout analysis model for patent and technical PDF pages.” [source](https://huggingface.co/PatSnap/Hiro-Layout)
@@ -136,7 +137,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 - **What it does:** Detector for page elements (tables, charts, titles, text blocks) used to crop tables and charts before specialised models, part of NVIDIA's document ingestion pipeline.
 - **Good at:** Feeding the Nemotron table-structure and OCR models; commercial use allowed.
 - **Weak at:** NVIDIA GPU stack and custom code; little community use outside NVIDIA pipelines.
-- **Research note (no link, unverified):** No forum thread found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/nemotron-page-elements-v3)
 - **Popularity:** 52 Hugging Face likes · 10 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Nemotron Page Elements v3 model is a specialized object detection model designed to identify and extract elements from document pages.” [source](https://huggingface.co/nvidia/nemotron-page-elements-v3)
@@ -149,7 +150,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 - **What it does:** YOLOX detector that finds cells, rows and columns, including merged cells, in a cropped table image; table crops come from Page Elements v3.
 - **Good at:** Merged-cell structure on full-page tables with commercial use allowed.
 - **Weak at:** Misses cells near table bottoms, no table-title class, not robust to rotated tables and needs custom PyTorch code.
-- **Research note (no link, unverified):** No forum thread found; the model card lists these limitations itself.
+- **Research note (no link, unverified):** The model card lists these limitations itself.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/nemotron-table-structure-v1)
 - **Popularity:** 40 Hugging Face likes · 2,177 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Nemotron Table Structure v1 model is a specialized object detection model designed to identify and extract the structure of tables in images.” [source](https://huggingface.co/nvidia/nemotron-table-structure-v1)
@@ -306,7 +307,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 - **What it does:** Preview table-structure model that emits OTSL structure tokens plus one box per cell from a 448 pixel table crop; designed for quick CPU inference and GPU batching.
 - **Good at:** Merged cells and header cells with cell boxes; fits Docling's pipeline.
 - **Weak at:** Preview status (weights and options may change); inherits layout-stage errors since it sees only the crop; Docling still defaults to V1.
-- **What people say:** No forum thread found; Docling users on HN say Docling is good at tables in general.
+- **What people say:** Docling users on HN say Docling is good at tables in general.
 - **Links:** [Hugging Face](https://huggingface.co/docling-project/TableFormerV2) · [Repo](https://github.com/docling-project/docling)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44266456)
 - **Popularity:** 71,363 GitHub stars · 4 Hugging Face likes · 7,515 recent downloads · licence on record: apache-2.0
@@ -357,6 +358,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 - **What it does:** Ultralytics YOLO fine-tunes on DocLayNet that detect 11 classes (text, title, section-header, table, picture, caption, list-item, formula, page header/footer, footnote). A YOLO26 version followed in 2026-03.
 - **Good at:** Very small and fast; permissive licence on the weights.
 - **Weak at:** Needs 1280 px input (quality drops at 640, especially footnotes and captions); note upstream Ultralytics code licence is AGPL.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Armaggheddon/yolo11-document-layout)
 - **Family** (as declared on Hugging Face): fine-tuned from [Ultralytics/YOLO11](https://huggingface.co/Ultralytics/YOLO11); superseded by [Armaggheddon/yolo26-document-layout](https://huggingface.co/Armaggheddon/yolo26-document-layout)
 - **Popularity:** 17 Hugging Face likes · 3,800 recent downloads · licence on record: mit

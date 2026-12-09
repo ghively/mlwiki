@@ -51,7 +51,7 @@ No open model validated on home-cooked, restaurant or non-Western meals; no good
 - **What it does:** Two-stage model: a DINOv2-B image backbone with 253 ingredient queries predicts presence and grams per ingredient plus plate totals, then a frozen per-gram table and a small NutriText transformer return kcal and macros for each ingredient. An ONNX build exists.
 - **Good at:** Per-ingredient breakdown that sums to the plate total; works for any food name through the lookup
 - **Weak at:** Ingredient lists are unreliable on photos unlike Nutrition5k; hidden oils and sauces are guesses; plates over about 600 kcal are underestimated; weight is uncertain unless you pass total grams
-- **Research note (no link, unverified):** Very high download count on the Hub but I found no practitioner discussion; the card is unusually candid about limits.
+- **Research note (no link, unverified):** Very high download count on the Hub; the card is unusually candid about limits.
 - **Links:** [Hugging Face](https://huggingface.co/shalev396/calorie-lens) · [Home](https://huggingface.co/addisonbk/calorie-lens-onnx)
 - **Popularity:** 2 Hugging Face likes · 350,150 recent downloads · licence on record: mit
 
@@ -62,7 +62,7 @@ No open model validated on home-cooked, restaurant or non-Western meals; no good
 - **What it does:** CLIP ViT-B/32 with the last two blocks fine-tuned and a four-layer head that outputs one calorie number from a 224 by 224 photo; ONNX conversions exist.
 - **Good at:** Fast (card says under 50 ms on an M1) single-number estimate
 - **Weak at:** Trained on cafeteria food plus a Food-101 subset, so home-cooked and restaurant meals are less accurate; single dish only
-- **Research note (no link, unverified):** The card compares itself with cloud VLMs on its own test set and claims a lower error; I found no independent replication.
+- **Research note (no link, unverified):** The card compares itself with cloud VLMs on its own test set and claims a lower error.
 - **Links:** [Hugging Face](https://huggingface.co/jc-builds/CalorieCLIP)
 - **Popularity:** 20 Hugging Face likes · 60 recent downloads · licence on record: mit
 
@@ -108,7 +108,6 @@ No open model validated on home-cooked, restaurant or non-Western meals; no good
 - **What it does:** Small research re-implementations of the Nutrition5k baselines, predicting carbs or other macros from RGB, or RGB plus depth.
 - **Good at:** Transparent baselines for experiments
 - **Weak at:** Low adoption; research quality
-- **Research note (no link, unverified):** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/AIJonas/nutrition5k-deit-small-rgb-carb-stage2) · [Repo](https://github.com/google-research-datasets/Nutrition5k)
 - **Popularity:** 422 GitHub stars · 1 Hugging Face likes · 25 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://github.com/google-research-datasets/Nutrition5k/issues/7)
@@ -143,6 +142,7 @@ No open model validated on home-cooked, restaurant or non-Western meals; no good
 - **What it does:** Dense vision-language model; 19.8 GB Q4_K_M file (vision projector extra).
 - **Good at:** Reading photos, labels, tables and documents; structured output.
 - **Weak at:** Heavy for 32 GB once image tokens are added.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -154,7 +154,7 @@ No open model validated on home-cooked, restaurant or non-Western meals; no good
 - **What it does:** General vision-language models that can describe a plate and guess portions when prompted; one hobby fine-tune of Qwen3-VL-4B on Nutrition5k exists.
 - **Good at:** Naming mixed dishes and cuisines outside Food-101
 - **Weak at:** No food-specific validation; numbers are guesses; hidden ingredients invisible
-- **Research note (no link, unverified):** No practitioner threads read; the calorie-lens and CalorieCLIP cards both position task-specific regressors against VLMs.
+- **Research note (no link, unverified):** The calorie-lens and CalorieCLIP cards both position task-specific regressors against VLMs.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) · [Home](https://huggingface.co/google/gemma-4-E4B-it)
 - **Family** (as declared on Hugging Face): others here built on it: [LightNav-0](../robotics-games-simulation/robot-vision-language-action-policies.md#lightnav-0), [TimeLens2 (4B)](../vision/video-moment-retrieval-and-highlight-detection.md#timelens2-4b), [Ops-ColQwen3-4B](../retrieval-embeddings/visual-document-retrieval.md#ops-colqwen3-4b), [Tomoro ColQwen3 Embed 4B](../retrieval-embeddings/visual-document-retrieval.md#tomoro-colqwen3-embed-4b)
 - **Popularity:** 535 Hugging Face likes · 1,456,342 recent downloads · licence on record: apache-2.0
@@ -166,7 +166,7 @@ No open model validated on home-cooked, restaurant or non-Western meals; no good
 - **What it does:** Instance segmentation of food items on a plate, a building block for area or volume based portion estimation.
 - **Good at:** Gives masks per item instead of one label
 - **Weak at:** Licence stack is mixed; little documentation
-- **Research note (no link, unverified):** About 450 downloads; no threads.
+- **Research note (no link, unverified):** About 450 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/arunapb/yolo11l-food-segmentation)
 - **Popularity:** 1 Hugging Face likes · 304 recent downloads · licence on record: apache-2.0
 
@@ -175,4 +175,4 @@ No open model validated on home-cooked, restaurant or non-Western meals; no good
 - huggingface.co tag nutrition5k and calorie
 - github.com/google-research-datasets/Nutrition5k (archived)
 - arxiv DPF-Nutrition and follow-ups
-- r/loseit and r/LocalLLaMA (not searched this run)
+- r/loseit and r/LocalLLaMA (not searched)

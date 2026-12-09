@@ -187,7 +187,7 @@ Commercially licensed small entity linkers and triple extractors are scarce: ReL
 - **What it does:** Structured-prediction entity linker built on RoBERTa that classifies each token into a Wikipedia entity.
 - **Good at:** Compute-efficient inference (roughly 0.1 to 0.3 seconds per document per the README).
 - **Weak at:** GPL licence, no releases, small community.
-- **Research note (no link, unverified):** No community threads found; 39 stars on the repo.
+- **Research note (no link, unverified):** 39 stars on the repo.
 - **Links:** [Repo](https://github.com/shavarani/SpEL)
 - **Popularity:** 39 GitHub stars · licence on record: GPL-3.0
 
@@ -198,7 +198,7 @@ Commercially licensed small entity linkers and triple extractors are scarce: ReL
 - **What it does:** Phi-3 fine-tune that extracts subject-predicate-object triples given your list of entity types and predicates, with GGUF builds for llama.cpp, Ollama and LM Studio.
 - **Good at:** Schema-guided knowledge-graph construction on a laptop.
 - **Weak at:** Restrictive licence; cost and quality claims are the authors' own; needs trust_remote_code in Transformers.
-- **Research note (no link, unverified):** Authors claim it undercuts GPT-4 on cost for KG building; I did not read independent evaluations.
+- **Research note (no link, unverified):** Authors claim it undercuts GPT-4 on cost for KG building.
 - **Links:** [Hugging Face](https://huggingface.co/SciPhi/Triplex)
 - **Popularity:** 317 Hugging Face likes · 1,995 recent downloads · licence on record: cc-by-nc-sa-4.0
 

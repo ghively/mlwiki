@@ -71,6 +71,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** Plain Python trackers (centroid, IOU, SORT, ByteTrack-style) with OpenCV detector wrappers.
 - **Good at:** Easy classical trackers with minimal dependencies.
 - **Weak at:** Smaller community than BoxMOT or supervision.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/adipandas/multi-object-tracker)
 - **Popularity:** 697 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=26365595)
@@ -119,6 +120,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** Library of person re-identification models (OSNet and others) used as the appearance embedder in trackers.
 - **Good at:** Small, fast ReID features to plug into BoxMOT or Norfair.
 - **Weak at:** People only; domain shift to other classes.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/KaiyangZhou/deep-person-reid)
 - **Popularity:** 4,956 GitHub stars · licence on record: MIT
 
@@ -129,6 +131,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** model.track() wires BoT-SORT or ByteTrack into the YOLO predict loop with one argument.
 - **Good at:** Zero-setup tracking when you already use a YOLO model.
 - **Weak at:** AGPL; tied to Ultralytics detectors.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/ultralytics/ultralytics)
 - **Popularity:** 63,976 GitHub stars · licence on record: AGPL-3.0
 
@@ -139,6 +142,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** Adds camera-motion compensation and appearance features to ByteTrack-style association; also the default option in Ultralytics' tracker.
 - **Good at:** Moving-camera footage.
 - **Weak at:** Repo not updated since 2024; mainly used via other libraries.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/NirAharon/BoT-SORT)
 - **Popularity:** 1,589 GitHub stars · licence on record: MIT
 
@@ -149,6 +153,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** OC-SORT with adaptive appearance weighting and camera-motion compensation.
 - **Good at:** Better identity preservation than OC-SORT in dense motion.
 - **Weak at:** Needs a ReID network.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/GerardMaggiolino/Deep-OC-SORT) · [Paper](https://arxiv.org/abs/2302.11813)
 - **Popularity:** 288 GitHub stars · licence on record: MIT
 
@@ -159,6 +164,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** SORT plus a small appearance descriptor network for identity re-association.
 - **Good at:** Historic baseline and teaching example.
 - **Weak at:** Superseded by ByteTrack, OC-SORT and BoT-SORT.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/nwojke/deep_sort)
 - **Popularity:** 6,192 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50660658)
@@ -170,6 +176,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** One network that predicts detections and ReID embeddings in the same pass.
 - **Good at:** Single-pass speed for people tracking.
 - **Weak at:** Superseded by tracking-by-detection with modern detectors.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/ifzhang/FairMOT)
 - **Popularity:** 4,245 GitHub stars · licence on record: MIT
 
@@ -180,6 +187,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** End-to-end tracking transformer with track queries.
 - **Good at:** End-to-end association.
 - **Weak at:** Heavy, slow to train, mostly research.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/megvii-research/MOTR)
 - **Popularity:** 818 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “MOTR is a fully end-to-end multiple-object tracking framework based on Transformer.” [source](https://github.com/megvii-research/MOTR)
@@ -228,6 +236,7 @@ Overlaps with the existing 'Person re-identification and tracking' category for 
 - **What it does:** Reference implementation of HOTA and other MOT metrics for checking your own tracker on your own sequences.
 - **Good at:** Reliable evaluation code.
 - **Weak at:** No push since 2024-07.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/JonathonLuiten/TrackEval)
 - **Popularity:** 1,285 GitHub stars · licence on record: MIT
 

@@ -43,7 +43,7 @@ No open modern (ModernBERT-style) encoder for most non-European, non-Japanese la
 - **What it does:** XLM-RoBERTa adapted by multilingual adaptive fine-tuning to 17 African languages plus English, French and Arabic, with several vocabulary-reduced variants.
 - **Good at:** NER, sentiment and other classification in Hausa, Igbo, Yoruba, Swahili, Amharic, Zulu, Xhosa, Somali and related languages; the base for several MasakhaNER and AfriSenti models.
 - **Weak at:** Older architecture (512 token context, no long-context tricks); covers about 20 languages, far fewer than newer massive multilingual encoders.
-- **Research note (no link, unverified):** No active forum thread read; the Hub shows steady downloads and many community fine-tunes for African-language NER and sentiment, so it is the common starting point for that niche.
+- **Research note (no link, unverified):** The Hub shows steady downloads and many community fine-tunes for African-language NER and sentiment, so it is the common starting point for that niche.
 - **Links:** [Hugging Face](https://huggingface.co/Davlan/afro-xlmr-base)
 - **Popularity:** 8 Hugging Face likes · 7,038 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “AfroXLMR-base was created by MLM adaptation of XLM-R-base model on 17 African languages (Afrikaans, Amharic, Hausa, Igbo, Malagasy, Chichewa, Oromo, Naija, Kinyarwanda, Kirundi, Shona, Somali, Sesotho, Swahili, isiXhosa, Yoruba, and isiZulu) covering the major African language families and 3 high-resource languages (Arabic, French, and English).” [source](https://huggingface.co/Davlan/afro-xlmr-base)
@@ -150,6 +150,7 @@ No open modern (ModernBERT-style) encoder for most non-European, non-Japanese la
 - **What it does:** Japanese ModernBERT trained on a Japanese-heavy corpus with long context.
 - **Good at:** Japanese classification, retrieval and fill-mask fine-tuning.
 - **Weak at:** Japanese-centric; limited English and code.
+- **Research note (no link, unverified):** Hub downloads show real use (tens of thousands for the 310M model).
 - **Links:** [Hugging Face](https://huggingface.co/sbintuitions/modernbert-ja-130m)
 - **Family** (as declared on Hugging Face): others here built on it: [Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)](../documents-text/toxicity-and-profanity-detection.md#japanese-toxicity-classifiers-tsubu-ai-modernbert-ja-70m-and-130m-japan-opendata-ja-toxicity-guard)
 - **Popularity:** 51 Hugging Face likes · 15,614 recent downloads · licence on record: mit
@@ -161,6 +162,7 @@ No open modern (ModernBERT-style) encoder for most non-European, non-Japanese la
 - **What it does:** French ModernBERT-style encoder; a downstream NER fine-tune (CATIE-AQ Moderncamembert_4entities) also exists.
 - **Good at:** French classification and NER.
 - **Weak at:** French only; small download counts so less proven.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/almanach/moderncamembert-cv2-base)
 - **Popularity:** 4 Hugging Face likes · 164 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “ModernCamemBERT is a French language model pretrained on a large corpus of 1T tokens of High-Quality French text.” [source](https://huggingface.co/almanach/moderncamembert-cv2-base)
@@ -172,6 +174,7 @@ No open modern (ModernBERT-style) encoder for most non-European, non-Japanese la
 - **What it does:** German ModernBERT-architecture encoders pretrained on German web text with 8,192 context.
 - **Good at:** German classification and retrieval research.
 - **Weak at:** Licence blocks commercial use; German only.
+- **Research note (no link, unverified):** Note the research-only licence before building on it.
 - **Links:** [Hugging Face](https://huggingface.co/LSX-UniWue/ModernGBERT_1B) · [Paper](https://arxiv.org/abs/2505.13136)
 - **Popularity:** 11 Hugging Face likes · 644 recent downloads · licence on record: other
 
@@ -196,7 +199,7 @@ No open modern (ModernBERT-style) encoder for most non-European, non-Japanese la
 - **What it does:** BERT retrained longer on more data with dynamic masking; still a common English base for text classifiers.
 - **Good at:** Solid English classification and tagging baselines with huge ecosystem support.
 - **Weak at:** 512 tokens; superseded in recipe by modern encoders.
-- **Research note (no link, unverified):** No specific thread read; remains among the most-downloaded encoders on the Hub.
+- **Research note (no link, unverified):** Remains among the most-downloaded encoders on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/FacebookAI/roberta-base)
 - **Family** (as declared on Hugging Face): others here built on it: [Style-Embedding](../documents-text/authorship-attribution-and-stylometry.md#style-embedding), [CIRCL CWE parent and attack-technique classifiers](../security-ops/cve-severity-and-exploit-prediction.md#circl-cwe-parent-and-attack-technique-classifiers), [CIRCL VLAI vulnerability models](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#circl-vlai-vulnerability-models), [Intel toxic-prompt-roberta and lmsys toxicchat-t5-large](../documents-text/toxicity-and-profanity-detection.md#intel-toxic-prompt-roberta-and-lmsys-toxicchat-t5-large), [TMR (Target Mining RoBERTa) detector](../documents-text/ai-text-slop-detection.md#tmr-target-mining-roberta-detector), [roberta-base-squad2](../documents-text/extractive-question-answering-legacy.md#roberta-base-squad2) and 1 more
 - **Popularity:** 613 Hugging Face likes · 6,823,445 recent downloads · licence on record: mit

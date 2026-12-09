@@ -77,6 +77,7 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What it does:** Target-based calibration (calibrateCamera and the fisheye module) that solves intrinsics and distortion from several photos of a board.
 - **Good at:** Most accurate route when you control the camera; the standard everyone benchmarks against.
 - **Weak at:** Needs a printed target and many views; not a single-image method.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -99,6 +100,7 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What it does:** Accurate calibration with generic, non-parametric camera models from dense pattern images.
 - **Good at:** Very precise for unusual lenses.
 - **Weak at:** Needs special calibration patterns; last updated mid 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/puzzlepaint/camera_calibration)
 - **Popularity:** 832 GitHub stars · licence on record: BSD-3-Clause
 
@@ -109,6 +111,7 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What it does:** CNN that estimates focal length and a distortion parameter for wide field-of-view and fisheye cameras.
 - **Good at:** Handles fisheye, which most newer models ignore.
 - **Weak at:** Old, no licence file, built for video frames.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/alexvbogdan/DeepCalib)
 - **Popularity:** 402 GitHub stars
 
@@ -119,6 +122,7 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What it does:** Estimates roll, tilt, focal length (via field of view) and first radial distortion coefficient; suggested as a gravity prior for SfM and SLAM.
 - **Good at:** Covers distortion plus orientation in one network.
 - **Weak at:** Thesis code, few stars, no licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/AlanSavio25/DeepSingleImageCalibration)
 - **Popularity:** 37 GitHub stars
 
@@ -129,6 +133,7 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What it does:** MATLAB method that estimates focal length and rotation angle from one image using line segment cues, no neural network.
 - **Good at:** No training or GPU; useful for surveillance cameras with straight lines.
 - **Weak at:** Needs scenes with clear lines; MATLAB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ElderLab-York-University/OnlinefR)
 - **Popularity:** 19 GitHub stars
 
@@ -139,6 +144,7 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What it does:** Predicts a per-pixel up-vector and latitude field from which roll, pitch and field of view are derived (ParamNet).
 - **Good at:** Works across paintings, photos and renders; the representation GeoCalib builds on.
 - **Weak at:** Non-commercial; repo untouched since late 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/jinlinyi/PerspectiveFields)
 - **Popularity:** 319 GitHub stars
 
@@ -149,6 +155,7 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What it does:** In-the-wild monocular intrinsic calibration that can also detect crops and resizes of the image.
 - **Good at:** Accounts for image editing such as cropping, useful for web photos.
 - **Weak at:** Repo inactive since end 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ShngJZ/WildCamera)
 - **Popularity:** 91 GitHub stars · licence on record: Apache-2.0
 

@@ -60,6 +60,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** The first pretrained multimodal time-series model: it conditions forecasts on text or image context using flow matching, accepted at ICLR 2026.
 - **Good at:** Using domain text alongside the numbers; generative probabilistic output.
 - **Weak at:** Niche; needs aligned text or image context to shine.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/DecisionIntelligence/Aurora)
 - **Popularity:** 11 Hugging Face likes · 4,463 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Aurora is a highly capable multimodal time series foundation model.” “Based on the Modality-Guided Multi-head Self-Attention and Prototype-Guided Flow Matching, Aurora can effectively utilize the domain-specific knowledge contained in modalities and support generative probabilistic forecasting, thus covering versatile forecasting scenarios.” [source](https://huggingface.co/DecisionIntelligence/Aurora)
@@ -71,7 +72,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A 10.6M-parameter open-weight forecaster with covariates, multivariate input and a 32k context, from a company that also sells a hosted API.
 - **Good at:** Very small with covariate support.
 - **Weak at:** Brand new, vendor-claimed accuracy, bespoke licence.
-- **Research note (no link, unverified):** No community discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/yhatlabs/ChakraTS-OS-10M)
 - **Popularity:** 14 Hugging Face likes · 299 recent downloads · licence on record: other
 
@@ -108,6 +109,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** Zero-shot time series forecasting for univariate, multivariate and covariate-informed series, with optional steering by natural language text and aggregate forecasts (sum, max, min).
 - **Good at:** Accurate probabilistic forecasts without training on your data, with a long context window and many quantile levels.
 - **Weak at:** Needs a GPU for practical use; fine-tuning is not yet available.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-3-base)
 
 ### Cisco Time Series Model 1.0
@@ -117,6 +119,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A TimesFM-2.0-inspired decoder that takes a coarse and a fine resolution context (60x apart) to use very long history cheaply, built for monitoring data.
 - **Good at:** Long multiresolution context for telemetry and metrics.
 - **Weak at:** Univariate; small community.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/cisco-ai/cisco-time-series-model-1.0)
 - **Family** (as declared on Hugging Face): superseded by [cisco-ai/cisco-time-series-model-1.5](https://huggingface.co/cisco-ai/cisco-time-series-model-1.5)
 - **Popularity:** 12 Hugging Face likes · 1,341 recent downloads · licence on record: apache-2.0
@@ -129,7 +132,6 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A state-space encoder with a functional-basis decoder that forecasts in a continuous, time-scale-adjustable way so one model adapts to different sampling rates.
 - **Good at:** Handling data at different sampling rates without retraining; tiny footprint; synthetic-data pretraining in r1.1.
 - **Weak at:** Univariate; less known than Chronos or TimesFM.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1) · [Repo](https://github.com/ibm-granite/granite-tsfm) · [Paper](https://arxiv.org/abs/2508.05287)
 - **Popularity:** 929 GitHub stars · 29 Hugging Face likes · 33,704 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FlowState is the first time-scale adjustable Time Series Foundation Model (TSFM), open-sourced by IBM Research.” “FlowState: We present an SSM-based time series foundation model that can be dynamically adjusted to the specific characteristics of the time series during evaluation.” [source](https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1)
@@ -142,7 +144,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A zero-shot version of PatchTST with convolution and half-step feed-forward blocks, released under a permissive open-model-data licence.
 - **Good at:** IBM positions r2 as the top permissively licensed zero-shot model on GIFT-Eval; nearly 2M downloads.
 - **Weak at:** Large for the family (3 GB on disk); the rank claim is the vendor's.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2) · [Repo](https://github.com/ibm-granite/granite-tsfm)
 - **Popularity:** 929 GitHub stars · 18 Hugging Face likes · 1,973,701 recent downloads · licence on record: openmdw-1.0
 
@@ -153,6 +155,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** Pools the quantile forecasts of PatchTST-FM r1/r2, FlowState and TTM-r3 so you do not have to choose one model, with no fitted weights.
 - **Good at:** A choose-nothing default across four permissively licensed models.
 - **Weak at:** Runs four models, so slower; very new (277 downloads).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-timeseries-ensemble-r1)
 - **Popularity:** 9 Hugging Face likes · 280 recent downloads · licence on record: apache-2.0
 
@@ -163,7 +166,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** Tiny MLP-mixer forecasters that are pretrained for fixed context and horizon lengths, then used zero-shot or fine-tuned on a few thousand samples.
 - **Good at:** Lowest compute in the family; r3 uses a router over models from 1M to 35M parameters; fine-tuning on small data is fast.
 - **Weak at:** Fixed context and prediction lengths; less covariate machinery than Chronos-2 or Timestral.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; Hugging Face downloads (1.8M for r3 alone) show real usage.
+- **Research note (no link, unverified):** Hugging Face downloads (1.8M for r3 alone) show real usage.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-timeseries-ttm-r3) · [Repo](https://github.com/ibm-granite/granite-tsfm)
 - **Popularity:** 929 GitHub stars · 21 Hugging Face likes · 1,767,454 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/ibm-granite/granite-tsfm/issues/118)
@@ -175,7 +178,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** Combines MOMENT encoder predictions with retrieval of similar historical patterns for long-horizon forecasts.
 - **Good at:** Long-horizon forecasting with retrieval from the series' own history.
 - **Weak at:** Little documentation of use; new.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Kumo-Forecast)
 - **Popularity:** 25 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NVIDIA Kumo-Forecast provides forecasting functionality via NVIDIA's novel DARR (Domain-Aware Representation and Retrieval) which is a context-enhanced forecasting mode that combines direct model predictions with pattern retrieval from historical data.” “The Kumo-Forecast is a Transformer-based model for time series forecasting.” [source](https://huggingface.co/nvidia/Kumo-Forecast)
@@ -187,7 +190,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A decoder-only universal forecaster using quantile loss and multi-token prediction, trained on GIFT-Eval pretrain data and synthetic series.
 - **Good at:** Very small and fast; quantile output with missing-value awareness.
 - **Weak at:** Non-commercial licence; univariate-leaning.
-- **What people say:** No community thread read in this pass; recent HN discussion centres on newer models.
+- **What people say:** Recent HN discussion centres on newer models.
 - **Links:** [Hugging Face](https://huggingface.co/Salesforce/moirai-2.0-R-small)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50150434)
 - **Popularity:** 53 Hugging Face likes · 171,377 recent downloads · licence on record: cc-by-nc-4.0
@@ -199,7 +202,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A general-purpose time-series model that does forecasting, classification, anomaly detection and imputation with a single pretrained backbone.
 - **Good at:** Multitask use and embeddings; the backbone behind NVIDIA's Kumo-Forecast.
 - **Weak at:** Fixed 512-length windows; zero-shot forecasts trail the dedicated forecasters.
-- **Research note (no link, unverified):** No comments read in this pass; the model is mostly picked for anomaly, classification and imputation experiments rather than raw forecasting.
+- **Research note (no link, unverified):** The model is mostly picked for anomaly, classification and imputation experiments rather than raw forecasting.
 - **Links:** [Hugging Face](https://huggingface.co/AutonLab/MOMENT-1-large) · [Paper](https://arxiv.org/abs/2402.03885)
 - **Popularity:** 103 Hugging Face likes · 74,781 recent downloads · licence on record: mit
 
@@ -235,7 +238,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A frozen pretrained backbone plus a trained prompt that produces 99 quantiles for a requested horizon.
 - **Good at:** Dense probabilistic output; appeared alongside Timestral and t0 in an October 2026 GIFT-Eval comparison article.
 - **Weak at:** Non-commercial licence.
-- **Research note (no link, unverified):** No community discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/paris-noah/Tabby) · [Paper](https://arxiv.org/abs/2609.13956)
 - **Popularity:** 8 Hugging Face likes · 19,313 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -246,7 +249,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A linear-RNN forecaster pretrained entirely on synthetic series so that no real data leaks into evaluation.
 - **Good at:** Reproducible training, fully synthetic pretraining, parallel inference.
 - **Weak at:** Univariate and little used (75 downloads).
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/AutoML-org/TempoPFN) · [Paper](https://arxiv.org/abs/2510.25502)
 - **Popularity:** 10 Hugging Face likes · 75 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “TempoPFN introduced in TempoPFN: Synthetic Pre-Training of Linear RNNs for Zero-Shot Time Series Forecasting, is a univariate time series foundation model pretrained entirely on synthetic data.” “Built on a Linear RNN (GatedDeltaProduct) backbone, TempoPFN performs end-to-end forecasting without patching or windowing.” [source](https://huggingface.co/AutoML-org/TempoPFN)
@@ -258,7 +261,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** An agent framework that lets an LLM pick, run, compare and explain forecasting models including Chronos, Moirai, TimesFM and statistical baselines.
 - **Good at:** Natural-language forecasting workflows and model comparison.
 - **Weak at:** The LLM part usually means a cloud model unless you point it at a local one.
-- **What people say:** Introduced on HN as a forecasting agent combining LLMs with time-series foundation models; no substantial discussion followed.
+- **What people say:** Introduced on HN as a forecasting agent combining LLMs with time-series foundation models.
 - **Links:** [Repo](https://github.com/TimeCopilot/timecopilot)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45203146)
 - **Popularity:** 643 GitHub stars · licence on record: MIT
@@ -441,7 +444,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A non-causal transformer forecaster that fills masked future tokens in one pass.
 - **Good at:** Four sizes under a permissive Creative Commons licence.
 - **Weak at:** Tiny user base (tens of downloads).
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/qcw2333/YingLong_300m)
 - **Popularity:** 2 Hugging Face likes · 69 recent downloads · licence on record: cc-by-4.0
 

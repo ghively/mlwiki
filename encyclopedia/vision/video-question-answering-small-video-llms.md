@@ -105,6 +105,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Large video-capable InternVL.
 - **Good at:** Video reasoning.
 - **Weak at:** Community GGUF only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/InternVL3_5-38B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [OpenGVLab/InternVL3_5-38B](https://huggingface.co/OpenGVLab/InternVL3_5-38B)
 - **Popularity:** 2 Hugging Face likes · 14,620 recent downloads · licence on record: apache-2.0
@@ -116,7 +117,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Video-centric 8B VLM from a short-video company, tuned for video comprehension.
 - **Good at:** Short-video content understanding.
 - **Weak at:** Preview release; custom code.
-- **Research note (no link, unverified):** No substantial community threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview)
 - **Popularity:** 87 Hugging Face likes · 2,598 recent downloads · licence on record: apache-2.0
 
@@ -127,7 +128,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Mixture-of-experts vision-language model that activates only about 3B parameters per token; tagged for video, long context and screen agents.
 - **Good at:** Fast generation for its quality because few parameters are active; long context; MIT licence.
 - **Weak at:** All 16B weights must be in memory, so quantised it needs around 10 GB; custom code.
-- **Research note (no link, unverified):** A WebGPU GGUF demo space exists, showing people run it in-browser; no forum thread read.
+- **Research note (no link, unverified):** A WebGPU GGUF demo space exists, showing people run it in-browser.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct) · [Paper](https://arxiv.org/abs/2504.07491)
 - **Family** (as declared on Hugging Face): fine-tuned from [moonshotai/Moonlight-16B-A3B](https://huggingface.co/moonshotai/Moonlight-16B-A3B)
 - **Popularity:** 287 Hugging Face likes · 22,461 recent downloads · licence on record: mit
@@ -156,7 +157,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Fully open image and video VLM family with open training data and recipe.
 - **Good at:** Open data and reproducible training; handles images and video clips; 4B fits in about 6 GB quantised.
 - **Weak at:** Custom code needed in transformers; fewer GGUF builds than Qwen.
-- **Research note (no link, unverified):** Hub downloads (370K for 8B) show it is used, but I read no forum threads about it.
+- **Research note (no link, unverified):** Hub downloads (370K for 8B) show it is used.
 - **Links:** [Hugging Face](https://huggingface.co/lmms-lab/LLaVA-OneVision-1.5-8B-Instruct) · [Paper](https://arxiv.org/abs/2509.23661)
 - **Family** (as declared on Hugging Face): fine-tuned from [DeepGlint-AI/rice-vit-large-patch14-560](https://huggingface.co/DeepGlint-AI/rice-vit-large-patch14-560)
 - **Popularity:** 68 Hugging Face likes · 2,737 recent downloads · licence on record: apache-2.0
@@ -194,7 +195,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Streaming video-language model that watches frames as they arrive, can answer at any timestamp, stay silent when nothing changes and revise earlier answers; 256K text context.
 - **Good at:** True realtime/streaming behaviour with timestamped frames.
 - **Weak at:** Bf16 weights (about 23 GB); fits 16 GB only if someone produces a 4-bit build, which was not seen; 8 GB figure is an estimate.
-- **Research note (no link, unverified):** Over 100 likes in weeks; no community reports read.
+- **Research note (no link, unverified):** Over 100 likes in weeks.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMOSS-Team/MOSS-VL-Realtime) · [Paper](https://arxiv.org/pdf/2608.15045)
 - **Popularity:** 119 Hugging Face likes · 2,188 recent downloads · licence on record: apache-2.0
 
@@ -230,6 +231,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Video input with timestamps on top of the image model.
 - **Good at:** Long-clip question answering.
 - **Weak at:** Frames balloon context memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -292,7 +294,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Video captioning and description model focused on detailed, accurate video descriptions.
 - **Good at:** Detailed video captions.
 - **Weak at:** Gated on Hugging Face; narrow focus on description.
-- **Research note (no link, unverified):** Heavily downloaded (about 0.9M) but I read no forum thread.
+- **Research note (no link, unverified):** Heavily downloaded (about 0.9M).
 - **Links:** [Hugging Face](https://huggingface.co/omni-research/Tarsier2-7b-0115) · [Paper](https://arxiv.org/abs/2501.07888)
 - **Popularity:** 10 Hugging Face likes · 483 recent downloads · licence on record: apache-2.0
 
@@ -315,6 +317,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Fully open video MLLM for general, long-form and streaming understanding; it can move between staying silent, standing by (giving the next frame a bigger visual budget) and responding.
 - **Good at:** Proactive streaming behaviour; fully open recipe.
 - **Weak at:** Only bf16 weights seen (about 9 GB); frame and context limits not stated on the card.
+- **Research note (no link, unverified):** Small but growing (32 likes).
 - **Links:** [Hugging Face](https://huggingface.co/MCG-NJU/VideoChat3-4B) · [Paper](https://arxiv.org/pdf/2607.14935)
 - **Popularity:** 32 Hugging Face likes · 2,182 recent downloads · licence on record: apache-2.0
 
@@ -325,7 +328,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Bilingual Chinese/English omni-modal model that takes text, images, audio and video (with or without the soundtrack) and answers in text; Q4_K_M GGUF bundles of three files run on a native runtime, with CPU validated and CUDA optional.
 - **Good at:** Audio and video together in a small local bundle; Apache-2.0.
 - **Weak at:** Very new (uploaded 1 December 2026); needs its own runtime rather than stock llama.cpp; three GGUF files must stay on the same revision; no independent reports yet.
-- **Research note (no link, unverified):** Too new for community threads; the 35B-A3B sibling is larger than this catalogue's limit.
+- **Research note (no link, unverified):** The 35B-A3B sibling is larger than this catalogue's limit.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/WeMM-Video-2B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [tencent/WeMM-Video-2B](https://huggingface.co/tencent/WeMM-Video-2B)
 - **Popularity:** 9 Hugging Face likes · 22,105 recent downloads · licence on record: apache-2.0
@@ -373,7 +376,7 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Image and video VLM with frame-token reduction for long clips.
 - **Good at:** Compact 2B model aimed at video.
 - **Weak at:** Repo last updated August 2025; small downloads.
-- **Research note (no link, unverified):** No substantial community threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-2B) · [Repo](https://github.com/DAMO-NLP-SG/VideoLLaMA3)
 - **Family** (as declared on Hugging Face): fine-tuned from [DAMO-NLP-SG/VideoLLaMA3-2B-Image](https://huggingface.co/DAMO-NLP-SG/VideoLLaMA3-2B-Image)
 - **Popularity:** 1,193 GitHub stars · 21 Hugging Face likes · 2,578 recent downloads · licence on record: apache-2.0

@@ -81,7 +81,7 @@ Short-text and code-switched identification is still weak, romanised text is lar
 - **What it does:** A 183-language classifier using FLORES-200 codes, trained on openly licensed web text, with browser-ready ONNX.
 - **Good at:** Apache licence with broad coverage; the card says it beats fastText models on sentences and short prefixes in its own tests.
 - **Weak at:** Close varieties (Bosnian/Croatian) confused; Arabic dialects merged; Cantonese unsupported; one label for mixed text; self-reported benchmarks.
-- **Research note (no link, unverified):** Too new for community threads; the card concedes GlotLID still wins on several languages.
+- **Research note (no link, unverified):** The card concedes GlotLID still wins on several languages.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/language-detection-small)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)
 - **Popularity:** 232 recent downloads · licence on record: apache-2.0
@@ -133,7 +133,7 @@ Short-text and code-switched identification is still weak, romanised text is lar
 - **What it does:** A fastText detector for about 194-299 language varieties (the card is inconsistent) trained on openly licensed data, with a precision focus on closely related languages; v3 improves on v2.
 - **Good at:** Open data lineage; precise on closely related languages; ensembling with GlotLID raises precision.
 - **Weak at:** GPL-3.0 limits embedding; needs fasttext 0.9.3 and NumPy below 2.0; Arabic dialects may only resolve to macrolanguage.
-- **What people say:** The OpenLID-v3 experience report says top-1 ensembling with GlotLID gives the best precision; no forum threads found.
+- **What people say:** The OpenLID-v3 experience report says top-1 ensembling with GlotLID gives the best precision.
 - **Links:** [Hugging Face](https://huggingface.co/HPLT/OpenLID-v3) · [Paper](https://arxiv.org/pdf/2602.13139)
 - **Discussion:** [1](https://arxiv.org/html/2601.18026v2)
 - **Popularity:** 8 Hugging Face likes · 1,819 recent downloads · licence on record: gpl-3.0
@@ -145,7 +145,7 @@ Short-text and code-switched identification is still weak, romanised text is lar
 - **What it does:** Predicts BIO language tags per token for about 100 languages, aimed at code-switched and mixed-language documents; marked experimental.
 - **Good at:** Mixed-language text where a single label is wrong.
 - **Weak at:** Confuses close pairs (Danish/Norwegian, Spanish/Portuguese); short text and romanised text are weak; experimental.
-- **Research note (no link, unverified):** No community threads; research on token-level detection (MixLID, MaskLID) frames the problem as unsolved.
+- **Research note (no link, unverified):** Research on token-level detection (MixLID, MaskLID) frames the problem as unsolved.
 - **Links:** [Hugging Face](https://huggingface.co/polyglot-tagger/language-identification) · [Paper](https://arxiv.org/pdf/2406.06263)
 - **Family** (as declared on Hugging Face): fine-tuned from [XLM-RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#xlm-roberta-base-large)
 - **Popularity:** 122 recent downloads · licence on record: mit
@@ -158,7 +158,7 @@ Short-text and code-switched identification is still weak, romanised text is lar
 - **What it does:** Speed-focused detectors in C (ELD, over a million lines per second single-threaded by the author's claim), Rust (whichlang from Quickwit, whatlang-rs) and Node (TinyLD).
 - **Good at:** Embedding into search engines and edge services at very low cost.
 - **Weak at:** Few languages; ELD reads only the first 1,000 bytes; self-reported benchmarks.
-- **What people say:** In the ELD Show HN thread, commenters asked how n-gram scores are weighted and why no training code was supplied; whichlang and whatlang were announced on HN with little discussion.
+- **What people say:** In the ELD Show HN thread, commenters asked how n-gram scores are weighted and why no training code was supplied; whichlang and whatlang were announced on HN.
 - **Links:** [Repo](https://github.com/nitotm/eldc) · [Home](https://quickwit.io/blog/whichlang-language-detection-library/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48538745) · [2](https://news.ycombinator.com/item?id=35999558)
 - **Popularity:** 9 GitHub stars · licence on record: Apache-2.0

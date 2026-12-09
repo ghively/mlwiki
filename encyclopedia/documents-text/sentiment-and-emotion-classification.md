@@ -47,7 +47,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** Predicts 1 to 5 stars for product reviews in six languages.
 - **Good at:** Star-rating style output for reviews.
 - **Weak at:** Tuned to product reviews; adjacent star ratings are easily confused.
-- **Research note (no link, unverified):** A perennial pick for review scoring; no threads of note.
+- **Research note (no link, unverified):** A perennial pick for review scoring.
 - **Links:** [Hugging Face](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment)
 - **Popularity:** 502 Hugging Face likes · 487,783 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a bert-base-multilingual-uncased model finetuned for sentiment analysis on product reviews in six languages: English, Dutch, German, French, Spanish, and Italian.” [source](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment)
@@ -84,7 +84,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** Permissively licensed finance sentiment models, one tuned for finance tweets and one for news headlines.
 - **Good at:** Commercial-friendly alternatives to the non-commercial FinBERT.
 - **Weak at:** Small public training sets.
-- **Research note (no link, unverified):** No notable threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mrm8488/distilroberta-finetuned-financial-news-sentiment-analysis)
 - **Popularity:** 480 Hugging Face likes · 84,699 recent downloads · licence on record: apache-2.0
 
@@ -109,6 +109,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** A German BERT three-way sentiment classifier, one of the most downloaded single-language sentiment models on the Hub, with ONNX and safetensors builds.
 - **Good at:** Dependable German sentiment on a CPU; companion pip package.
 - **Weak at:** German only; three coarse classes; trained on specific review and social data so domain shift hurts.
+- **Research note (no link, unverified):** Hub shows about 13M downloads and 75 likes, indicating heavy use inside pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/oliverguhr/german-sentiment-bert)
 - **Popularity:** 75 Hugging Face likes · 345,141 recent downloads · licence on record: mit
 
@@ -119,7 +120,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** Sentiment (and emotion) models for Spanish tweets (RoBERTuito), English tweets (BERTweet) and other languages, bundled in the pysentimiento toolkit.
 - **Good at:** Spanish and Latin-American social text.
 - **Weak at:** Undeclared licences; older training.
-- **Research note (no link, unverified):** Standard in Spanish-language sentiment work; no notable threads found.
+- **Research note (no link, unverified):** Standard in Spanish-language sentiment work.
 - **Links:** [Hugging Face](https://huggingface.co/pysentimiento/robertuito-sentiment-analysis)
 - **Popularity:** 112 Hugging Face likes · 488,484 recent downloads
 
@@ -142,7 +143,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** A prompted LLM that labels a user message as negative, neutral or positive towards a defined target (a service, product or agent) and can add a short explanation; quantised builds exist for llama.cpp, Ollama and LM Studio.
 - **Good at:** Target-directed sentiment with explanations; label-only mode with max_new_tokens=3.
 - **Weak at:** Trained on only about 300 internal examples; needs the card's system prompt defining the target; English only; far heavier than encoder classifiers.
-- **Research note (no link, unverified):** Too new for community threads; the card is frank that generalisation is unverified.
+- **Research note (no link, unverified):** The card is frank that generalisation is unverified.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Sentiment-Analysis-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-7B-Instruct-v0.2](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2)
 - **Popularity:** 37 Hugging Face likes · 2,339 recent downloads · licence on record: mit
@@ -167,7 +168,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** Few-shot aspect extraction plus per-aspect polarity using SetFit, with example restaurant models.
 - **Good at:** Aspect-level sentiment from a few examples.
 - **Weak at:** Needs a labelled seed set; example models are domain-specific.
-- **Research note (no link, unverified):** A pointer for anyone who needs aspect-level rather than document-level sentiment; no threads found.
+- **Research note (no link, unverified):** A pointer for anyone who needs aspect-level rather than document-level sentiment.
 - **Links:** [Hugging Face](https://huggingface.co/tomaarsen/setfit-absa-bge-small-en-v1.5-restaurants-polarity) · [Repo](https://github.com/huggingface/setfit)
 - **Family** (as declared on Hugging Face): fine-tuned from [bge-small-en-v1.5](../ecosystems-hubs-catalogs/hugging-face-hub.md#bge-small-en-v15)
 - **Popularity:** 2,874 GitHub stars · 715 recent downloads · licence on record: apache-2.0
@@ -209,7 +210,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** Six-emotion classifiers on the Twitter emotion dataset, small enough for phones and browsers.
 - **Good at:** Tiny size, permissive licence.
 - **Weak at:** Six coarse emotions; English tweets only.
-- **Research note (no link, unverified):** Common in tutorials; no notable threads found.
+- **Research note (no link, unverified):** Common in tutorials.
 - **Links:** [Hugging Face](https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion)
 - **Popularity:** 164 Hugging Face likes · 50,092 recent downloads · licence on record: apache-2.0
 
@@ -232,7 +233,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** XLM-RoBERTa trained on multilingual tweets for three-way sentiment, with a newer 'multilingual' sibling.
 - **Good at:** Many languages on social text.
 - **Weak at:** Larger than monolingual versions; undeclared licence needs checking.
-- **Research note (no link, unverified):** Widely downloaded as the multilingual default for tweets; no notable threads found.
+- **Research note (no link, unverified):** Widely downloaded as the multilingual default for tweets.
 - **Links:** [Hugging Face](https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual)
 - **Popularity:** 36 Hugging Face likes · 166,892 recent downloads
 
@@ -243,7 +244,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** A recent encoder fine-tuned on GoEmotions as an update to the RoBERTa-base baseline.
 - **Good at:** A newer backbone than the RoBERTa-base baseline, same 28 labels.
 - **Weak at:** New with few users; inherits GoEmotions noise.
-- **Research note (no link, unverified):** Too new for community discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/cirimus/ultrabert-380M-go-emotions)
 - **Family** (as declared on Hugging Face): fine-tuned from [dmis-lab/UltraBERT-380M](https://huggingface.co/dmis-lab/UltraBERT-380M)
 - **Popularity:** 2 Hugging Face likes · 145 recent downloads · licence on record: apache-2.0
@@ -270,6 +271,7 @@ No modern, permissively licensed, multilingual emotion classifier with good rare
 - **What it does:** A fine-tune of the very small rubert-tiny for negative/neutral/positive Russian sentiment, with a -1 to +1 score option.
 - **Good at:** Tiny and fast on CPU; fits where a 100M+ model is too heavy.
 - **Weak at:** Russian only; short texts; licence not stated; no recent updates.
+- **Research note (no link, unverified):** Hub shows about 229k downloads and 18 likes.
 - **Links:** [Hugging Face](https://huggingface.co/cointegrated/rubert-tiny-sentiment-balanced)
 - **Popularity:** 18 Hugging Face likes · 230,796 recent downloads
 

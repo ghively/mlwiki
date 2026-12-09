@@ -43,7 +43,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** Lightweight verifier models for judging LLM answers across subjects, from the OpenCompass team, trained with an accompanying verification benchmark.
 - **Good at:** Apache licence; handles abnormal or invalid responses explicitly.
 - **Weak at:** Limited uptake so far.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Little community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/opencompass/CompassVerifier-3B)
 - **Popularity:** 7 Hugging Face likes · 240 recent downloads · licence on record: apache-2.0
 
@@ -54,7 +54,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** The oldest verifier: run the code against tests, compare strings or check a schema and give a 0/1 reward with no model.
 - **Good at:** Cheap, exact and hard to game when well designed.
 - **Weak at:** Only works when answers have a checkable form.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Standard choice for code RL and structured-output tasks.
+- **Research note (no link, unverified):** Standard choice for code RL and structured-output tasks.
 
 ### general-verifier (TIGER-Lab)
 
@@ -76,7 +76,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** Generative process reward model that reasons about each step (with optional code execution) before scoring, built on DeepSeek-R1-Distill models.
 - **Good at:** Test-time scaling of the verifier itself; MIT licence.
 - **Weak at:** Slow because it generates reasoning per step.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Appears in PRM comparison papers.
+- **Research note (no link, unverified):** Appears in PRM comparison papers.
 - **Links:** [Hugging Face](https://huggingface.co/GenPRM/GenPRM-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
 - **Popularity:** 6 Hugging Face likes · 121 recent downloads · licence on record: mit
@@ -88,7 +88,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** Step-level math PRM fine-tuned from Granite 3.3 8B Instruct.
 - **Good at:** Apache licence from a major vendor; moderate downloads.
 - **Weak at:** Math only.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: About 2,600 downloads; no discussion found.
+- **Research note (no link, unverified):** About 2,600 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-3.3-8b-math-prm-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-3.3-8b-instruct](https://huggingface.co/ibm-granite/granite-3.3-8b-instruct)
 - **Popularity:** 15 Hugging Face likes · 2,643 recent downloads · licence on record: apache-2.0
@@ -127,7 +127,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** A trajectory-aware PRM that scores both intermediate thinking steps and final answers, intended for data selection and RL as well as test-time search.
 - **Good at:** Designed for long reasoning traces, which older PRMs mis-score.
 - **Weak at:** Smaller community; GGUFs only from third parties.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Hub has about a dozen likes per checkpoint.
+- **Research note (no link, unverified):** Hub has about a dozen likes per checkpoint.
 - **Links:** [Hugging Face](https://huggingface.co/Gen-Verse/ReasonFlux-PRM-7B)
 - **Popularity:** 9 Hugging Face likes · 66 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “ReasonFlux-PRM is able to support both offline and online reward supervision, by selecting high-quality training data for model distillation, providing dense process-level rewards for policy optimization during reinforcement learning, and enabling reward-guided test-time scaling.” [source](https://huggingface.co/Gen-Verse/ReasonFlux-PRM-7B)
@@ -151,7 +151,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** A generative PRM that writes a verification chain of thought for each step, trained on very few step labels; the 14B needs a quantized build for 16 GB.
 - **Good at:** Label-efficient; explains its verdicts.
 - **Weak at:** Longer outputs than discriminative PRMs; mostly math.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Low download counts; mainly referenced in papers.
+- **Research note (no link, unverified):** Low download counts; mainly referenced in papers.
 - **Links:** [Hugging Face](https://huggingface.co/launch/ThinkPRM-1.5B)
 - **Popularity:** 5 Hugging Face likes · 731 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ThinkPRM-1.5B provides step-level verification scores by generating natural language critiques and correctness judgments for each step in a given solution prefix.” [source](https://huggingface.co/launch/ThinkPRM-1.5B)
@@ -165,7 +165,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** Family of answer-verification models that judge whether an LLM's answer matches a reference across question types, including multiple choice and short answer.
 - **Good at:** Very small variants; broad answer-type coverage.
 - **Weak at:** Non-commercial no-derivatives licence limits use; some checkpoints are Llama-based and carry that licence too.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Download counts are small; mainly appears in papers.
+- **Research note (no link, unverified):** Download counts are small; mainly appears in papers.
 - **Links:** [Hugging Face](https://huggingface.co/IAAR-Shanghai/xVerify-0.5B-I)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-0.5B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen25-05b-instruct)
 - **Popularity:** 11 Hugging Face likes · 107 recent downloads · licence on record: cc-by-nc-nd-4.0
@@ -177,7 +177,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** One of the first open automatic-label PRMs, trained from rollouts without human step annotation.
 - **Good at:** Historical baseline.
 - **Weak at:** Mistral-7B era; outclassed by newer PRMs.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Referenced in almost every PRM paper.
+- **Research note (no link, unverified):** Referenced in almost every PRM paper.
 - **Links:** [Hugging Face](https://huggingface.co/peiyi9979/math-shepherd-mistral-7b-prm)
 - **Popularity:** 49 Hugging Face likes · 8,365 recent downloads
 
@@ -188,7 +188,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** Open PRMs trained on DeepSeek- and Mistral-generated step data using a next-token prediction formulation.
 - **Good at:** Simple recipe.
 - **Weak at:** Older base model.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Cited in best-of-N work.
+- **Research note (no link, unverified):** Cited in best-of-N work.
 - **Links:** [Hugging Face](https://huggingface.co/RLHFlow/Llama3.1-8B-PRM-Deepseek-Data)
 - **Popularity:** 40 Hugging Face likes · 1,013 recent downloads
 
@@ -199,7 +199,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** Early open PRMs for math and code built on Qwen2.5-Math, used with Skywork's o1-style reasoning models.
 - **Good at:** The 1.5B is small enough for CPU-adjacent use.
 - **Weak at:** Older, community fine-tuning guidance is thin.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Cited as an early open PRM; limited new discussion.
+- **Research note (no link, unverified):** Cited as an early open PRM; limited new discussion.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Math 1.5B Instruct](../mid-size-single-job-llms/small-math-reasoners.md#qwen25-math-15b-instruct)
 - **Popularity:** 34 Hugging Face likes · 6,487 recent downloads · licence on record: other
@@ -211,7 +211,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **What it does:** A multi-domain PRM trained on synthetic data beyond math, including law and biology, to test whether PRMs generalise.
 - **Good at:** One of few non-math PRMs.
 - **Weak at:** Modest downloads and uncertain upkeep.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Mostly seen in papers on PRM generalisation.
+- **Research note (no link, unverified):** Mostly seen in papers on PRM generalisation.
 - **Links:** [Hugging Face](https://huggingface.co/UW-Madison-Lee-Lab/VersaPRM)
 - **Family** (as declared on Hugging Face): adapter on [UW-Madison-Lee-Lab/Llama-PRM800K](https://huggingface.co/UW-Madison-Lee-Lab/Llama-PRM800K)
 - **Popularity:** 4 Hugging Face likes · 89 recent downloads · licence on record: llama3.1

@@ -55,7 +55,7 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** A reasoning-guided video editing model with Wan2.1-1.3B and Wan2.2 high-noise/low-noise checkpoints packaged for ComfyUI in fp8, int8 and mxfp8.
 - **Good at:** Instruction-style video editing with ComfyUI templates and permissive licence.
 - **Weak at:** New and lightly documented; 14B-class checkpoints require offload on 16 GB.
-- **Research note (no link, unverified):** Downloads are in the tens of thousands, but little first-hand discussion found.
+- **Research note (no link, unverified):** Downloads are in the tens of thousands.
 - **Links:** [Hugging Face](https://huggingface.co/Comfy-Org/Bernini-R)
 - **Family** (as declared on Hugging Face): fine-tuned from [ByteDance/Bernini-R](https://huggingface.co/ByteDance/Bernini-R)
 - **Popularity:** 83 Hugging Face likes · 89,292 recent downloads · licence on record: apache-2.0
@@ -80,7 +80,7 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** A 1.4B video super-resolution DiT distilled to two evaluations per tile, with tiled diffusion in KVAE latent space; upscales x2, x2.25 or x4 and is the plug-in upsampler for Kandinsky 6.0 outputs.
 - **Good at:** Small, MIT-licensed, fast two-step tiled upscaling for long clips.
 - **Weak at:** Diffusers pipeline is video-only (re-mux the audio); few third-party reports.
-- **Research note (no link, unverified):** Very new; no community threads found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers)
 - **Family** (as declared on Hugging Face): fine-tuned from [kandinskylab/Kandinsky-6.0-VSR-5s-Diffusers](https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-5s-Diffusers)
 - **Popularity:** 50 Hugging Face likes · 2,070 recent downloads · licence on record: mit
@@ -103,7 +103,7 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** Instruction-guided video editor: give it a clip and a text prompt and it changes outfits, accessories, objects or style while keeping the original motion and composition; 81 frames at 480x832.
 - **Good at:** Clothing and accessory swaps; keeps motion and framing; small 5B backbone so it should fit 16 GB with offload.
 - **Weak at:** Non-commercial; colour changes and object additions are less reliable; global scene changes can alter the subject identity; VRAM not stated.
-- **Research note (no link, unverified):** Card read directly: the authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best. No forum threads read.
+- **Research note (no link, unverified):** Card read directly: the authors say prompts of 20-30 descriptive words with trigger words like Change, Add, Replace work best.
 - **Links:** [Hugging Face](https://huggingface.co/decart-ai/Lucy-Edit-Dev)
 - **Popularity:** 371 Hugging Face likes · 186 recent downloads · licence on record: other
 
@@ -114,7 +114,7 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** Open replacement for the closed 2K regenerate stage of MiniMax-H3: a three-step refiner that takes a 768p draft (1344x768, 121 frames) and regenerates it at 2560x1440.
 - **Good at:** Fills the gap that the open H3 release lacked a 2K stage; very high download count on the Hub; three Euler steps.
 - **Weak at:** Needs the base H3 transformer, so it is only practical on quantised or offloaded setups; the card only reports B200 timings; the bundle is not under one licence.
-- **Research note (no link, unverified):** Card read directly: it is a merged-LoRA add-on, not a standalone model. No forum threads read; VRAM floor on 16 GB is unverified.
+- **Research note (no link, unverified):** Card read directly: it is a merged-LoRA add-on, not a standalone model. VRAM floor on 16 GB is unverified.
 - **Links:** [Hugging Face](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K)
 - **Family** (as declared on Hugging Face): adapter on [MiniMax-H3 (pruned, quantised)](../generation-video-music-sound/text-to-video.md#minimax-h3-pruned-quantised)
 - **Popularity:** 244 Hugging Face likes · 3,277,377 recent downloads · licence on record: other

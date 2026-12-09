@@ -53,7 +53,7 @@ No open, high-quality global model fine-tuned from a modern vision-language mode
 - **What it does:** A visual place recognition model that turns a photo into a 512-dimensional descriptor for nearest-neighbour search over geotagged images; trained on a large street-view dataset in a way that scales to big areas.
 - **Good at:** Cheap, fast global descriptors for large street-level indexes.
 - **Weak at:** Older than EigenPlaces and MegaLoc and less robust to viewpoint change.
-- **What people say:** Still the retrieval stage in the first Netryx tool, where users ask where to download the index shards. Little other discussion found.
+- **What people say:** Still the retrieval stage in the first Netryx tool, where users ask where to download the index shards.
 - **Links:** [Repo](https://github.com/gmberton/CosPlace)
 - **Discussion:** [1](https://github.com/sparkyniner/Netryx-OpenSource-Next-Gen-Street-Level-Geolocation/issues/4)
 - **Popularity:** 405 GitHub stars · licence on record: MIT

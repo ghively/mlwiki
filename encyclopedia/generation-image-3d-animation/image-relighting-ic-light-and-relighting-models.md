@@ -35,7 +35,7 @@ No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, an
 - **What it does:** Non-neural ways to adjust illumination: Retinex-style shading separation, adaptive histogram equalisation (CLAHE), gamma curves, and simple shading from estimated normals.
 - **Good at:** Instant, deterministic exposure fixes on any device.
 - **Weak at:** Cannot invent new light sources, cast shadows or change direction.
-- **Research note (no link, unverified):** Mentioned as pre-processing steps before neural relighters; no dedicated threads read.
+- **Research note (no link, unverified):** Mentioned as pre-processing steps before neural relighters.
 
 ### FLUX.1 Kontext relighting LoRAs
 
@@ -82,7 +82,7 @@ No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, an
 - **What it does:** Fine-grained lighting control for diffusion models using radiance hints rendered from a proxy geometry, so you can specify exact light positions.
 - **Good at:** Precise lighting direction and material cues.
 - **Weak at:** Needs a geometry estimate and a two-step pipeline; research code.
-- **Research note (no link, unverified):** SIGGRAPH 2024 paper; little user discussion.
+- **Research note (no link, unverified):** SIGGRAPH 2024 paper.
 - **Links:** [Repo](https://github.com/iamNCJ/DiLightNet)
 - **Popularity:** 216 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “DiLightNet is a novel method for exerting *fine-grained lighting control* during text-driven diffusion-based image generation.” “It involves a three stage method for controlling the lighting during image generation: provisional image generation, foreground synthesis and background inpainting.” [source](https://github.com/iamNCJ/DiLightNet)
@@ -108,7 +108,7 @@ No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, an
 - **What it does:** Decomposes an image into intrinsic maps (albedo, normals, roughness, irradiance) and can re-synthesise the image under new lighting.
 - **Good at:** Explicit lighting and material control.
 - **Weak at:** Research release; licence unclear.
-- **Research note (no link, unverified):** Mentioned in relighting surveys; no practitioner threads found.
+- **Research note (no link, unverified):** Mentioned in relighting surveys.
 - **Links:** [Repo](https://github.com/zheng95z/rgbx)
 - **Popularity:** 533 GitHub stars
 - **Discussions that name it:** [1](https://github.com/zheng95z/rgbx/issues/9) · [2](https://github.com/zheng95z/rgbx/issues/11) · [3](https://github.com/zheng95z/rgbx/issues/7) · [4](https://github.com/zheng95z/rgbx/issues/5)

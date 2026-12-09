@@ -51,6 +51,7 @@ No pretrained target-speaker extraction model with a one-line install and clear 
 - **What it does:** Frequency-domain independent vector analysis and low-rank methods that separate sources from a microphone array without any training.
 - **Good at:** No training or GPU; works with 2 or more mics.
 - **Weak at:** Needs multiple microphones and fairly clean array geometry; permutation and scaling issues remain.
+- **Research note (no link, unverified):** Used as the classical benchmark for neural separators.
 - **Links:** [Repo](https://github.com/LCAV/pyroomacoustics)
 - **Popularity:** 2,019 GitHub stars · licence on record: MIT
 

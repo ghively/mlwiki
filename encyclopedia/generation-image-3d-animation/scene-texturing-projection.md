@@ -111,7 +111,7 @@ The best mesh-texturing models (Hunyuan3D-Paint 2.1 ~21 GB, TRELLIS.2 24 GB) do 
 - **What it does:** Cascaded multi-view method that textures a mesh from one reference image, predicting albedo and shading normals first, then metallic-roughness with a VLM adapter; Comfy-Org repack has albedo and MR LoRAs.
 - **Good at:** Physically-aware PBR channels per view.
 - **Weak at:** Non-commercial; metallic-roughness is the hard part; normals not exposed in the Comfy pack.
-- **Research note (no link, unverified):** Comfy-Org repack passed 100k downloads quickly; no first-hand threads read.
+- **Research note (no link, unverified):** Comfy-Org repack passed 100k downloads quickly.
 - **Links:** [Hugging Face](https://huggingface.co/Comfy-Org/UltraTex) · [Paper](https://arxiv.org/abs/2611.24941)
 - **Family** (as declared on Hugging Face): fine-tuned from [FLUX.2 klein 9B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-9b)
 - **Popularity:** 29 Hugging Face likes · 110,130 recent downloads · licence on record: other

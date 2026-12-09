@@ -81,7 +81,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Next-generation open generator for image and video background removal built on multi-hypothesis segmentation with a DINOv3 encoder, with transparent-video output.
 - **Good at:** Supports single images, batches and transparent video in one package; MIT-licensed open part.
 - **Weak at:** Just released (the research date is the release week); the better fusion network is not open; footprint not documented.
-- **Research note (no link, unverified):** Too new for community threads; it is already trending on the Hub and ComfyUI conversions are appearing.
+- **Research note (no link, unverified):** It is already trending on the Hub and ComfyUI conversions are appearing.
 - **Links:** [Hugging Face](https://huggingface.co/PramaLLC/BEN3) · [Repo](https://github.com/PramaLLC/BEN3) · [Paper](https://arxiv.org/abs/2611.38399)
 - **Popularity:** 102 GitHub stars · 152 Hugging Face likes · 736 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Built on multi-hypothesis segmentation and a DINOv3 visual encoder, BEN3 is designed for high-quality foreground segmentation, fine-detail preservation, and efficient image and video processing.” “Unlike conventional segmentation models that produce a single foreground mask, BEN3 generates multiple candidate masks using a DINOv3 ViT-B/16 encoder and a DPT-style decoder.” [source](https://huggingface.co/PramaLLC/BEN3)
@@ -107,7 +107,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** A 44M 'lite' backbone for speed and memory, plus matting-trained checkpoints (HR-matting, matting, dynamic-matting, portrait) that output soft alpha instead of hard masks.
 - **Good at:** Lite runs in the browser through ONNX and Transformers.js; the matting checkpoints give soft hair edges without a trimap.
 - **Weak at:** Lite loses fine detail; matting variants have fewer downloads and less community tuning.
-- **What people say:** No thread read specific to the variants. Hub counts show lite at over a million downloads and matting checkpoints in the tens of thousands, so people use both. The maintainer published ONNX exports of all weights after a contributor offered a Core ML port, and the contributor warned that ONNX on iOS may only use the CPU.
+- **What people say:** Hub counts show lite at over a million downloads and matting checkpoints in the tens of thousands, so people use both. The maintainer published ONNX exports of all weights after a contributor offered a Core ML port, and the contributor warned that ONNX on iOS may only use the CPU.
 - **Links:** [Hugging Face](https://huggingface.co/ZhengPeng7/BiRefNet_lite) · [Repo](https://github.com/ZhengPeng7/BiRefNet)
 - **Discussion:** [1](https://github.com/ZhengPeng7/BiRefNet/issues/45)
 - **Popularity:** 4,478 GitHub stars · 26 Hugging Face likes · 32,697 recent downloads · licence on record: mit
@@ -119,6 +119,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** ComfyUI node pack that wraps RMBG-1.4/2.0/3.0, BEN, BiRefNet, SAM and segmentation models for background removal and masking.
 - **Good at:** Single place to compare many cut-out models inside ComfyUI workflows; ships quantised RMBG-3.0.
 - **Weak at:** Licences differ per model and are easy to miss.
+- **Research note (no link, unverified):** Repo has over two thousand stars and daily commits.
 - **Links:** [Repo](https://github.com/1038lab/ComfyUI-RMBG)
 - **Popularity:** 2,265 GitHub stars · licence on record: GPL-3.0
 
@@ -141,6 +142,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Browser and Node package that removes backgrounds locally with bundled ISNet models.
 - **Good at:** Drop-in npm package for web apps; private by design.
 - **Weak at:** AGPL licence is a trap for closed-source products; last push mid-2025.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/imgly/background-removal-js)
 - **Popularity:** 7,382 GitHub stars · licence on record: AGPL-3.0
 
@@ -176,7 +178,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Trimap-conditioned matting by a pixel-space diffusion transformer in a single network pass with no VAE and no text encoder; inputs up to 2048 short side for the 8B model.
 - **Good at:** High-fidelity alpha for hard cases when you can supply a trimap.
 - **Weak at:** BF16 weights are about 14-16 GB so it only fits 16 GB barely and needs a quantised build (none published yet); needs a trimap.
-- **Research note (no link, unverified):** Too new for community discussion; the repo has over a hundred stars within a week of release.
+- **Research note (no link, unverified):** The repo has over a hundred stars within a week of release.
 - **Links:** [Hugging Face](https://huggingface.co/WhiteYC/PixelMatte) · [Repo](https://github.com/White-YC/pixelmatte) · [Paper](https://arxiv.org/abs/2611.34929)
 - **Family** (as declared on Hugging Face): fine-tuned from [HiDream-O1-Image](../generation-image-3d-animation/text-to-image-general.md#hidream-o1-image)
 - **Popularity:** 139 GitHub stars · 22 Hugging Face likes · licence on record: apache-2.0
@@ -239,6 +241,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Per-pixel human matting from the Sapiens2 family that outputs a soft alpha and pre-multiplied foreground colour at 1024x768.
 - **Good at:** Human-specific matting with foreground colour, an MLX conversion exists for Apple silicon.
 - **Weak at:** Humans only; needs the Sapiens2 repo install; licence is not OSI.
+- **Research note (no link, unverified):** Community conversions (MLX bf16, ComfyUI packs) appeared quickly.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/sapiens2-matting-1b) · [Repo](https://github.com/facebookresearch/sapiens2) · [Paper](https://arxiv.org/abs/2604.21681)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/sapiens2-pretrain-1b](https://huggingface.co/facebook/sapiens2-pretrain-1b)
 - **Popularity:** 1,051 GitHub stars · 7 Hugging Face likes · 8,626 recent downloads · licence on record: other
@@ -262,6 +265,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Bria video-oriented background-removal build of the RMBG-3.0 line; the card is behind a manual access gate so details could not be read.
 - **Good at:** Same size class as RMBG-2.0 so it fits in 16 GB easily.
 - **Weak at:** Gated; capability claims not verified here.
+- **Research note (no link, unverified):** The card is gated.
 - **Links:** [Hugging Face](https://huggingface.co/briaai/VRMBG-3.0)
 - **Popularity:** 48 Hugging Face likes · 214 recent downloads · licence on record: other
 
@@ -284,6 +288,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Real-time high-resolution matting that needs a second photo of the empty background.
 - **Good at:** Excellent edges when you can take a clean-plate photo; real-time at 4K.
 - **Weak at:** The clean plate requirement rules out most casual use.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/PeterL1n/BackgroundMattingV2)
 - **Popularity:** 7,219 GitHub stars · licence on record: MIT
 
@@ -294,6 +299,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** First open Confidence Guided Matting release, kept as the permissive ancestor of BEN2 and BEN3.
 - **Good at:** Apache-2.0 weights from the same group.
 - **Weak at:** Superseded by BEN2 and BEN3.
+- **Research note (no link, unverified):** The Hub shows it with under a hundred downloads, so almost everyone moved to BEN2.
 - **Links:** [Hugging Face](https://huggingface.co/PramaLLC/BEN) · [Paper](https://arxiv.org/abs/2501.06230)
 - **Popularity:** 97 Hugging Face likes · 62 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “BEN (Background Erase Network) introduces a novel approach to foreground segmentation through its innovative Confidence Guided Matting (CGM) pipeline.” [source](https://huggingface.co/PramaLLC/BEN)
@@ -317,6 +323,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Adds a matting head to SAM so you can click or box an instance and get an alpha matte.
 - **Good at:** Instance-level promptable alpha.
 - **Weak at:** Based on the first SAM; superseded by SAM 2/3 pipelines and by matting-specific models.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/SHI-Labs/Matting-Anything)
 - **Popularity:** 722 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we propose the Matting Anything Model (MAM), an efficient and versatile framework for estimating the alpha matte of any instance in an image with flexible and interactive visual or linguistic user prompt guidance.” [source](https://github.com/SHI-Labs/Matting-Anything)
@@ -328,6 +335,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Trimap-free real-time portrait matting from a single RGB image.
 - **Good at:** Tiny and fast; runs in the browser through Transformers.js.
 - **Weak at:** Portraits only; edges softer than modern models; repo inactive since 2024.
+- **Research note (no link, unverified):** Xenova's browser build is still downloaded over a hundred thousand times.
 - **Links:** [Hugging Face](https://huggingface.co/Xenova/modnet) · [Repo](https://github.com/ZHKKKe/MODNet)
 - **Popularity:** 4,393 GitHub stars · 88 Hugging Face likes · 122,527 recent downloads · licence on record: apache-2.0
 
@@ -338,6 +346,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** ISNet-style model trained to be a permissively licensed alternative to RMBG-1.4, with an ONNX build for Transformers.js.
 - **Good at:** Commercial-friendly licence and browser support.
 - **Weak at:** Repo untouched since mid 2024; quality trails BiRefNet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/onnx-community/ormbg-ONNX) · [Repo](https://github.com/schirrmacher/ormbg)
 - **Family** (as declared on Hugging Face): quantized from [schirrmacher/ormbg](https://huggingface.co/schirrmacher/ormbg)
 - **Popularity:** 17 GitHub stars · 13 Hugging Face likes · 47,646 recent downloads · licence on record: apache-2.0
@@ -349,6 +358,7 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Earlier small Bria background-removal model, an IS-Net derivative with Transformers.js and ONNX support.
 - **Good at:** Small enough for in-browser use; huge install base.
 - **Weak at:** Superseded by 2.0; non-commercial licence.
+- **Research note (no link, unverified):** The Hub shows it at tens of millions of downloads, driven by browser demos and ComfyUI nodes.
 - **Links:** [Hugging Face](https://huggingface.co/briaai/RMBG-1.4)
 - **Popularity:** 2,054 Hugging Face likes · 196,887 recent downloads · licence on record: other
 

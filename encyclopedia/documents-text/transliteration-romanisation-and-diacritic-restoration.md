@@ -12,7 +12,7 @@ Rule tables dominate: Unidecode and ICU for generic ASCII or Latin output, uroma
 
 ## What's still missing
 
-No single multilingual neural diacritic restorer; Arabic diacritisation tools I looked for (CAMeL Tools page does not list it) were not verified, and Vietnamese, Romanian and Yoruba models are one-off uploads.
+No single multilingual neural diacritic restorer; Arabic diacritisation tools looked for (CAMeL Tools page does not list it) were not verified, and Vietnamese, Romanian and Yoruba models are one-off uploads.
 
 ## At a glance
 
@@ -69,7 +69,7 @@ No single multilingual neural diacritic restorer; Arabic diacritisation tools I 
 
 - **What it does:** Character-level Hebrew model that adds nikud (vowel marks) to unvocalised text.
 - **Good at:** Hebrew vocalisation.
-- **Weak at:** Hebrew only; I did not read the card in detail.
+- **Weak at:** Hebrew only; the research did not read the card in detail.
 - **Research note (no link, unverified):** Over 3,000 downloads and 11 likes.
 - **Links:** [Hugging Face](https://huggingface.co/dicta-il/dictabert-large-char-menaked)
 - **Popularity:** 11 Hugging Face likes · 3,211 recent downloads · licence on record: cc-by-4.0
@@ -94,7 +94,7 @@ No single multilingual neural diacritic restorer; Arabic diacritisation tools I 
 
 - **What it does:** The ICU library includes rule-based transliterators (for example Any-Latin and Latin-ASCII) available from C, Java and Python bindings.
 - **Good at:** Wide script coverage with rule composition.
-- **Weak at:** I did not verify transliterator coverage details in this pass.
+- **Weak at:** The research did not verify transliterator coverage details.
 - **What people say:** Practitioners call the ICU transliterator fairly sophisticated and configurable, and praise PHP's intl bindings for exposing it and BreakIterator. Rules such as Any-Latin; Latin-ASCII map letters to sound-alike ASCII rather than only stripping diacritics. One note says the ICU engine caps rewrites per input code point at 16.
 - **Links:** [Repo](https://github.com/unicode-org/icu)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=2266111) · [2](https://news.ycombinator.com/item?id=8665180) · [3](https://news.ycombinator.com/item?id=37443880) · [4](https://news.ycombinator.com/item?id=48843566)
@@ -133,7 +133,7 @@ No single multilingual neural diacritic restorer; Arabic diacritisation tools I 
 - **What it does:** Token-classification models that add diacritics to Levantine Arabic transliteration and to Yoruba text.
 - **Good at:** Low-resource languages with few alternatives.
 - **Weak at:** Small training sets; Yoruba model is non-commercial.
-- **Research note (no link, unverified):** Tens of downloads; early.
+- **Research note (no link, unverified):** Tens of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/guymorlan/levanti_diacritics2translit)
 - **Popularity:** 259 recent downloads · licence on record: cc-by-sa-4.0
 
@@ -168,7 +168,7 @@ No single multilingual neural diacritic restorer; Arabic diacritisation tools I 
 - **What it does:** On-device input-method LLM fine-tunes converting romanised or ASCII-typed text (pinyin, romaji, Hinglish, Arabizi and more) into native script while leaving English words, URLs and code untouched; GGUF and MLX builds exist.
 - **Good at:** Mixed text where English terms must stay unchanged; small quantised builds (MLX 6-bit 4B about 3.4 GB).
 - **Weak at:** Needs an LLM runtime; fixed JSON chat prompt; very new.
-- **Research note (no link, unverified):** Multiple GGUF re-quantisations and thousands of downloads on the Hub; no forum feedback found.
+- **Research note (no link, unverified):** Multiple GGUF re-quantisations and thousands of downloads on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/UnimeType/Transliteration-2.0-4B)
 - **Family** (as declared on Hugging Face): quantized from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 371 recent downloads · licence on record: apache-2.0

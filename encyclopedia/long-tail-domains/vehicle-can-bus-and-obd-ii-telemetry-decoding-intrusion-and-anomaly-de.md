@@ -92,7 +92,7 @@ Intrusion detection models are research prototypes tied to a few datasets; no ma
 - **What it does:** Turns windows of CAN traffic into graphs and classifies benign versus attack with a graph attention network, then distils a large teacher into a small student for in-vehicle use.
 - **Good at:** A compact detector small enough for resource-limited hardware.
 - **Weak at:** Research code; window-level labels only.
-- **Research note (no link, unverified):** Brand-new; no outside discussion.
+- **Research note (no link, unverified):** Brand-new.
 - **Links:** [Hugging Face](https://huggingface.co/SidraBhatti/kd-gat-can-intrusion-detection)
 - **Popularity:** licence on record: mit
 
@@ -182,7 +182,7 @@ Intrusion detection models are research prototypes tied to a few datasets; no ma
 - **What it does:** Signal-level CAN intrusion detector: turns the CAN stream into time-series images and scores them with an ensemble of autoencoders at several temporal scales. Evaluated on the SynCAN dataset.
 - **Good at:** Detecting several attack types including flooding, suppress, plateau, continuous and playback.
 - **Weak at:** Needs the DBC to extract signals; weights are on Google Drive; no licence; small repo.
-- **Research note (no link, unverified):** Compared against CANet in its README; few stars, no forum threads read.
+- **Research note (no link, unverified):** Compared against CANet in its README; few stars.
 - **Links:** [Repo](https://github.com/shahriar0651/CANShield)
 - **Popularity:** 25 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a official implementation of CANShield, a deep learning-based signal-level intrusion detection framework for the CAN bus.” [source](https://github.com/shahriar0651/CANShield)

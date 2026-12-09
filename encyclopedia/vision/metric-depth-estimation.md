@@ -95,6 +95,7 @@ No small open model recovers trustworthy absolute scale on arbitrary scenes: ind
 - **What it does:** Zero-shot depth completion that guides Marigold with sparse depth measurements to get dense metric depth.
 - **Good at:** Fills in sparse LiDAR or SfM depth with detailed structure.
 - **Weak at:** Slow diffusion sampling; needs the sparse hints.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/prs-eth/marigold-dc)
 - **Popularity:** 273 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Depth completion upgrades sparse depth measurements into dense depth maps, guided by a conventional image.” [source](https://github.com/prs-eth/marigold-dc)
@@ -157,6 +158,7 @@ No small open model recovers trustworthy absolute scale on arbitrary scenes: ind
 - **What it does:** Metric depth (and normals) for equirectangular 360 panoramas, built from multi-view foundation models.
 - **Good at:** Handles the whole panorama at high resolution in one pass.
 - **Weak at:** Non-commercial; memory undocumented in what was read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/prs-eth/PaGeR-metric-depth) · [Repo](https://github.com/prs-eth/PaGeR) · [Paper](https://arxiv.org/abs/2605.26368)
 - **Popularity:** 163 GitHub stars · 2 Hugging Face likes · 58 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -241,6 +243,7 @@ No small open model recovers trustworthy absolute scale on arbitrary scenes: ind
 - **What it does:** MiDaS backbone with metric bins heads, one of the first widely used metric depth models.
 - **Good at:** Still available in transformers; many tutorials.
 - **Weak at:** Repo archived May 2025; superseded by newer metric models.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/zoedepth-nyu-kitti) · [Repo](https://github.com/isl-org/ZoeDepth)
 - **Popularity:** 2,834 GitHub stars · 27 Hugging Face likes · 24,979 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “ZoeDepth adapts DPT, a model for relative depth estimation, for so-called metric (also called absolute) depth estimation.” [source](https://huggingface.co/Intel/zoedepth-nyu-kitti)

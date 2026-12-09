@@ -83,6 +83,7 @@ No open model is maintained to take arbitrary new imagery to an OSM-ready routab
 - **What it does:** The DeepGlobe road-extraction challenge winner: a LinkNet with a pretrained encoder and dilated centre block that predicts a road-surface mask.
 - **Good at:** A classic, easy segmentation baseline that runs on one consumer GPU.
 - **Weak at:** Mask output only; needs skeleton and graph post-processing.
+- **Research note (no link, unverified):** Still the baseline in new road-extraction papers.
 - **Links:** [Repo](https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge)
 - **Popularity:** 680 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge/issues/1) · [2](https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge/issues/2) · [3](https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge/issues/4) · [4](https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge/issues/8) · [5](https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge/issues/6)

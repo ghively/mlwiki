@@ -67,7 +67,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A native desktop pixel-art studio that makes sprites (16-192 px, transparent), item packs, wall sets, 8-frame walk cycles in 1 or 4 directions, variants, angle changes and region repaints, all locally.
 - **Good at:** One app that front-ends several local models and exports GIFs; no account or per-image cost.
 - **Weak at:** Windows and NVIDIA only; days old with only a handful of stars.
-- **Research note (no link, unverified):** Too new for outside discussion; only dependency-bump PRs on the tracker.
+- **Research note (no link, unverified):** Only dependency-bump PRs on the tracker.
 - **Links:** [Repo](https://github.com/michyaraque/dotsmith)
 - **Popularity:** 6 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Dotsmith is a desktop app for making game-ready pixel art.” [source](https://github.com/michyaraque/dotsmith)
@@ -91,7 +91,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** Two LoRAs that draw 16x16 pixel-art game icons with dark outlines on a flat magenta key colour, one icon or a 2x2 sheet; you sample one pixel from each 32x32 block and key out the magenta.
 - **Good at:** Small icon sets with consistent outlines; objects outside the training set (snowman, anchor, teapot) reportedly come out as well as trained ones; 8 steps, no guidance.
 - **Weak at:** Needs the Krea 2 base (size not confirmed here, so footprint is unknown); fixed 16x16 grid and a licence that is not OSI-open.
-- **Research note (no link, unverified):** Same author as the MOSS-Image 16x16 LoRA and the large Angais pixel-art atlas dataset; uptake is modest (about 800 downloads) and no threads were found.
+- **Research note (no link, unverified):** Same author as the MOSS-Image 16x16 LoRA and the large Angais pixel-art atlas dataset; uptake is modest (about 800 downloads).
 - **Links:** [Hugging Face](https://huggingface.co/Angais/Krea-2-PixelArt-16x16)
 - **Family** (as declared on Hugging Face): adapter on [krea/Krea-2-Raw](https://huggingface.co/krea/Krea-2-Raw)
 - **Popularity:** 21 Hugging Face likes · 784 recent downloads · licence on record: other
@@ -115,7 +115,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A LoRA that draws 16x16 pixel-art game icons, one item per image with dark outline and flat shading, on a flat magenta background that a colour key removes cleanly (including holes in handles and rings).
 - **Good at:** Icon sets with easy cut-out; Apache-2.0 base and data synthesised from another open model.
 - **Weak at:** Icons only, 16x16 grid, a base model that is new and less supported than SDXL/FLUX.
-- **Research note (no link, unverified):** Modest uptake so far (about 1,300 downloads); no threads found.
+- **Research note (no link, unverified):** Modest uptake so far (about 1,300 downloads).
 - **Links:** [Hugging Face](https://huggingface.co/Angais/MOSS-Image-PixelArt-16x16) · [Repo](https://github.com/OpenMOSS/MOSS-Image)
 - **Family** (as declared on Hugging Face): adapter on [MOSS-Image (text placement via JSON)](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#moss-image-text-placement-via-json)
 - **Popularity:** 3,157 GitHub stars · 30 Hugging Face likes · 1,370 recent downloads · licence on record: apache-2.0
@@ -151,7 +151,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A LoRA for the distilled FLUX.2 klein 4B model that makes 512x512 RGBA pixel-art character sprites on transparent backgrounds in four steps.
 - **Good at:** Quick character and monster sprite drafts with a clean trigger-phrase workflow ("pixel art sprite, ... game asset, transparent background"); training data stated to be fully public domain.
 - **Weak at:** Output is a pixel-style render at 512x512, not a true small pixel grid, so it still wants a down-scaler such as proper-pixel-art or PixelOE; diffusers needs a recent git build.
-- **Research note (no link, unverified):** The card pitches it at Godot and Unity users who want no copyright worry; it is a newer, more permissive alternative to the adirik klein LoRA, and no community threads were found yet.
+- **Research note (no link, unverified):** The card pitches it at Godot and Unity users who want no copyright worry; it is a newer, more permissive alternative to the adirik klein LoRA.
 - **Links:** [Hugging Face](https://huggingface.co/Limbicnation/pixel-art-lora)
 - **Family** (as declared on Hugging Face): adapter on [FLUX.2 klein 4B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-4b)
 - **Popularity:** 68 Hugging Face likes · 11,462 recent downloads · licence on record: apache-2.0
@@ -202,7 +202,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A small flow-matching UNet trained from scratch on about 175,000 sprites that draws native 32x32 RGBA game icons with transparent backgrounds; output is thresholded and quantised to at most 16 colours.
 - **Good at:** Single-object icons (potions, armchairs, crowns, slimes) on a laptop CPU; clean native pixel grids with real transparency; style prefixes that switch to the look of one CC0 source pack.
 - **Weak at:** Fixed 32x32 size and one object per prompt; no characters in poses, scenes or animation; vocabulary limited to what the training sprites cover.
-- **Research note (no link, unverified):** The card is candid about scope (icons only, CPU is slow but works) and the training data is almost all CC0, which makes it one of the few commercially clean pixel models; Hub traction is small so far and no forum threads were found.
+- **Research note (no link, unverified):** The card is candid about scope (icons only, CPU is slow but works) and the training data is almost all CC0, which makes it one of the few commercially clean pixel models; Hub traction is small so far.
 - **Links:** [Hugging Face](https://huggingface.co/azygod/pixelart-50m) · [Home](https://huggingface.co/datasets/azyg0s/pixelart-172k)
 - **Popularity:** 4 Hugging Face likes · 327 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “A small text-to-image model that draws 32×32 RGBA pixel-art game icons with transparent backgrounds.” [source](https://huggingface.co/azygod/pixelart-50m)
@@ -228,7 +228,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** An autoregressive transformer that writes a 16x16 or 32x32 sprite pixel by pixel from a caption, choosing one of 1,024 palette colours or transparent per pixel; 'with outline' or 'no outline' in the caption controls the outline.
 - **Good at:** Small sprites with optional silhouette-locked colouring; multilingual captions; ONNX export for browsers.
 - **Weak at:** Only 16/32 px (24 px is a window in a 32 px canvas); non-commercial licence; supersedes canvas v2 (older 39M version).
-- **Research note (no link, unverified):** Too new for forum threads (about 160 downloads at check time); its sibling AnimGPT v3 is the intended animation partner.
+- **Research note (no link, unverified):** Its sibling AnimGPT v3 is the intended animation partner.
 - **Links:** [Hugging Face](https://huggingface.co/ihor-umanets/pixelsprite-canvas-v3)
 - **Popularity:** 3 Hugging Face likes · 171 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -280,7 +280,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A small category-conditioned rectified-flow transformer that draws 32x32 RGBA sprites from one of eight class labels, with ONNX exports that run in a browser.
 - **Good at:** A tiny, permissively licensed browser sprite toy and a clear small-model teaching example.
 - **Weak at:** Not a text model: only eight category labels.
-- **Research note (no link, unverified):** No forum discussion found; zero downloads at check time.
+- **Research note (no link, unverified):** Zero downloads at check time.
 - **Links:** [Hugging Face](https://huggingface.co/Cyronius/sprite-diffusion) · [Repo](https://github.com/Cyronius/model-experiments/tree/main/sprite-diffusion)
 - **Popularity:** 4 GitHub stars · 6 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A 24.2M-parameter, category-conditioned rectified-flow transformer for 32×32 RGBA pixel-art sprites.” [source](https://huggingface.co/Cyronius/sprite-diffusion)
@@ -292,7 +292,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A ComfyUI node pack with 41 nodes and 30 workflows for local text-to-pixel-art, image-to-pixel-art, rotations, spritesheets, tilesets, equipment layers, cutout-rig parts and normal maps, modelled on hosted tools like Retro Diffusion and PixelLab.
 - **Good at:** The most complete open local equivalent of the hosted pixel-art services; Apple Silicon tested.
 - **Weak at:** About 73 GB of models for the full install; developed on a 48 GB M5 Pro and NVIDIA is untested per the README.
-- **Research note (no link, unverified):** Quick traction (about 40 stars in its first week); no issue threads yet.
+- **Research note (no link, unverified):** Quick traction (about 40 stars in its first week).
 - **Links:** [Repo](https://github.com/brunocpf/spritekiln)
 - **Popularity:** 43 GitHub stars · licence on record: GPL-3.0
 
@@ -303,7 +303,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A CLIP-style embedder fine-tuned on a 1.4M pixel-art image atlas so short English descriptions find matching pixel-art images; Matryoshka sizes 512/256/128.
 - **Good at:** Searching and de-duplicating a large sprite or icon library by text on CPU; text-only tower available for cheap query encoding.
 - **Weak at:** A retrieval model, not a generator; English only; tuned to pixel art, so general photos search worse.
-- **Research note (no link, unverified):** A clean reference example of fine-tuning a tiny CLIP for a niche art style; practitioners would use it as the search layer over a generated sprite library. No outside threads found.
+- **Research note (no link, unverified):** A clean reference example of fine-tuning a tiny CLIP for a niche art style; practitioners would use it as the search layer over a generated sprite library.
 - **Links:** [Hugging Face](https://huggingface.co/tomaarsen/TinyCLIP-39M-PixelArt)
 - **Family** (as declared on Hugging Face): fine-tuned from [wkcn/TinyCLIP-ViT-39M-16-Text-19M-YFCC15M](https://huggingface.co/wkcn/TinyCLIP-ViT-39M-16-Text-19M-YFCC15M)
 - **Popularity:** 12 Hugging Face likes · 1,091 recent downloads · licence on record: apache-2.0
@@ -329,7 +329,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** The first version of the autoregressive pixel-by-pixel sprite drawer, 2.6x smaller than v3.
 - **Good at:** Fast tiny sprite drafts from a caption.
 - **Weak at:** Superseded by canvas v3; outline is not a caption word; non-commercial.
-- **Research note (no link, unverified):** No community threads found; superseded within weeks by v3.
+- **Research note (no link, unverified):** Superseded within weeks by v3.
 - **Links:** [Hugging Face](https://huggingface.co/ihor-umanets/pixelsprite-canvas-v2)
 - **Popularity:** 12 Hugging Face likes · 500 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -362,7 +362,7 @@ No commercially clean native pixel model above 64x64: RD Flow 64 and the pixelsp
 - **What it does:** A flow-based generative model for unguided generation of 128x128 RGBA pixel-art characters (no text prompt).
 - **Good at:** A compact study of unconditional sprite generation at 128x128.
 - **Weak at:** Unprompted and unmaintained since late 2025.
-- **Research note (no link, unverified):** Hobby repo with a handful of stars; no community discussion found.
+- **Research note (no link, unverified):** Hobby repo with a handful of stars.
 - **Links:** [Repo](https://github.com/mradovic38/sprite-flow)
 - **Popularity:** 5 GitHub stars · licence on record: MIT
 

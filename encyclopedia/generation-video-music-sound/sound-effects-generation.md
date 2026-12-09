@@ -40,7 +40,7 @@ No open model takes both a text description and a reference sound well, and none
 - **What it does:** Unified text-to-audio model that jointly produces intelligible speech, music, sound effects and ambience; a Q4 GGUF diffusion part is only about 1.3 GB.
 - **Good at:** Mixed scenes in one pass; multilingual variant; GGUF Q4/Q8.
 - **Weak at:** Needs structured tags; not compatible with transformers 5.x at release.
-- **Research note (no link, unverified):** Only about 1,400 downloads on the GGUF; no threads found.
+- **Research note (no link, unverified):** Only about 1,400 downloads on the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/mispeech/Dasheng-AudioGen) · [Repo](https://github.com/xiaomi-research/dasheng-audiogen) · [Paper](https://arxiv.org/abs/2605.27838)
 - **Popularity:** 55 GitHub stars · 18 Hugging Face likes · 349 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Dasheng-AudioGen is a unified audio generation model that can jointly synthesize intelligible speech, music, sound effects, and environmental acoustics from text descriptions.” “Dasheng-AudioGen uses structured tags to describe different audio aspects.” [source](https://huggingface.co/mispeech/Dasheng-AudioGen)
@@ -80,7 +80,7 @@ No open model takes both a text description and a reference sound well, and none
 - **What it does:** LLM-driven autoregressive flow-matching model that generates a mixed audio scene (speech, music, sound effects and environment) from tagged text; 16 kHz output.
 - **Good at:** One prompt for a whole scene; audio.cpp port with Q8.
 - **Weak at:** 16 kHz output; tagged-prompt format is fiddly.
-- **Research note (no link, unverified):** Early; no community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mispeech/midashenglm-gen) · [Repo](https://github.com/xiaomi-research/midashenglm-gen) · [Paper](https://arxiv.org/abs/2608.11804)
 - **Popularity:** 103 GitHub stars · 48 Hugging Face likes · 475 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MiDashengLM-Gen is an end-to-end framework that uses a pre-trained Large Language Model and audio tokenizer as the backbone, combined with per-token conditional flow matching for autoregressive, variable-length mixed-audio scene generation.” “It generates coherent 16 kHz audio scenes that simultaneously blend speech, music, sound effects, and environmental acoustics from structured text descriptions.” [source](https://huggingface.co/mispeech/midashenglm-gen)
@@ -134,7 +134,7 @@ No open model takes both a text description and a reference sound well, and none
 - **What it does:** Rectified-flow text-to-audio model aligned with CLAP-ranked preference optimisation, up to 30 s at 44.1 kHz.
 - **Good at:** Fast; follows prompts faithfully for its size.
 - **Weak at:** Unclear licence; stuck on 2024 training data.
-- **Research note (no link, unverified):** No recent threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/declare-lab/TangoFlux)
 - **Popularity:** 116 Hugging Face likes · 2,233 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “TangoFlux consists of FluxTransformer blocks which are Diffusion Transformer (DiT) and Multimodal Diffusion Transformer (MMDiT), conditioned on textual prompt and duration embedding to generate audio at 44.1kHz up to 30 seconds.” “TangoFlux learns a rectified flow trajectory from audio latent representation encoded by a variational autoencoder (VAE).” [source](https://huggingface.co/declare-lab/TangoFlux)
@@ -146,7 +146,7 @@ No open model takes both a text description and a reference sound well, and none
 - **What it does:** Complete text-to-audio system at 44.1 kHz with a flow-matching generator (25 steps) and a one-step MeanFlow variant (TinyAudio-MF) that runs in real time on a four-core CPU; an ONNX CPU path avoids PyTorch.
 - **Good at:** Tiny and fast; 0.48 GB peak GPU memory; MIT licence; ONNX export.
 - **Weak at:** Very new with few users; quality ceiling below the larger models.
-- **Research note (no link, unverified):** Very early (a couple of hundred downloads); no discussion threads found yet.
+- **Research note (no link, unverified):** Very early (a couple of hundred downloads).
 - **Links:** [Hugging Face](https://huggingface.co/junxiliu/TinyAudio) · [Repo](https://github.com/junxi25liu/TinyAudio) · [Paper](https://arxiv.org/abs/2609.31525) · [Home](https://tinyaudio-project.github.io/)
 - **Popularity:** 21 GitHub stars · 2 Hugging Face likes · 119 recent downloads · licence on record: mit
 
@@ -157,7 +157,7 @@ No open model takes both a text description and a reference sound well, and none
 - **What it does:** Sound-effects foundation model: a base text-to-audio flow model (50 steps) and a distilled 4-step version, plus video-to-audio variants (see that category).
 - **Good at:** High-fidelity effects with a very fast distilled model; ComfyUI node; Gradio demos and an API server in the repo.
 - **Weak at:** Non-commercial weights; trained only on public datasets.
-- **Research note (no link, unverified):** Mirrored widely within days; no hands-on forum reviews found.
+- **Research note (no link, unverified):** Mirrored widely within days.
 - **Links:** [Hugging Face](https://huggingface.co/drbaph/Woosh) · [Repo](https://github.com/SonyResearch/Woosh) · [Paper](https://arxiv.org/abs/2604.01929)
 - **Popularity:** 422 GitHub stars · 40 Hugging Face likes · licence on record: cc-by-nc-4.0
 

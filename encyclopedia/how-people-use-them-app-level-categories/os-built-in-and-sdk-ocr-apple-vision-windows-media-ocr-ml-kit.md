@@ -89,7 +89,7 @@ No cross-platform view comparing these engines on real documents; most compariso
 - **What it does:** Small Python wrapper around Apple Vision and Live Text that returns text, confidence and bounding box per string.
 - **Good at:** One pip install gives Python access to the best free OCR on a Mac.
 - **Weak at:** macOS only; Live Text mode has no recognition level or confidence control.
-- **Research note (no link, unverified):** No forum thread read; about 550 GitHub stars.
+- **Research note (no link, unverified):** About 550 GitHub stars.
 - **Links:** [Repo](https://github.com/straussmaximilian/ocrmac)
 - **Popularity:** 554 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A small Python wrapper to extract text from images on a Mac system.” [source](https://github.com/straussmaximilian/ocrmac)
@@ -113,7 +113,7 @@ No cross-platform view comparing these engines on real documents; most compariso
 - **What it does:** Windows OCR utility offering Windows OCR, the NPU Windows AI engine, Tesseract and direct UI-Automation text reading, with templates, regex and folder batch processing.
 - **Good at:** Chooses between four engines; works offline; scoop and choco installs.
 - **Weak at:** Windows only; quality depends on the engine and language packs.
-- **Research note (no link, unverified):** No forum thread read; PowerToys' Text Extractor is built from this code.
+- **Research note (no link, unverified):** PowerToys' Text Extractor is built from this code.
 - **Links:** [Repo](https://github.com/TheJoeFin/Text-Grab)
 - **Popularity:** 5,107 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “When text gets trapped inside images, videos, PDFs, and parts of apps where you cannot select it, Text Grab helps you get it back out.” [source](https://github.com/TheJoeFin/Text-Grab)
@@ -125,8 +125,8 @@ No cross-platform view comparing these engines on real documents; most compariso
 
 - **What it does:** Live Text lets users select and act on text in images; the ocrmac README says its Live Text path is stronger than the plain Vision OCR. Newer RecognizeDocumentsRequest returns structured paragraphs, lists and tables.
 - **Good at:** Better recognition than the plain Vision call per the ocrmac README; structured document output in the newer request.
-- **Weak at:** Needs recent OS versions and Apple silicon; Live Text via ocrmac gives no confidence scores; Apple's doc pages did not load in this run so versions are not verified here.
-- **Research note (no link, unverified):** Only the ocrmac README remark was found; no forum comparison was read.
+- **Weak at:** Needs recent OS versions and Apple silicon; Live Text via ocrmac gives no confidence scores; Apple's doc pages did not load so versions are not verified here.
+- **Research note (no link, unverified):** Only the ocrmac README remark was found.
 - **Links:** [Repo](https://github.com/straussmaximilian/ocrmac) · [Home](https://developer.apple.com/documentation/visionkit/enabling-live-text-interactions-with-images)
 - **Popularity:** 554 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/straussmaximilian/ocrmac/issues/1) · [2](https://github.com/straussmaximilian/ocrmac/issues/11) · [3](https://github.com/straussmaximilian/ocrmac/issues/4) · [4](https://github.com/straussmaximilian/ocrmac/issues/19)
@@ -138,7 +138,7 @@ No cross-platform view comparing these engines on real documents; most compariso
 - **What it does:** Newer Windows AI API that finds characters, words, lines and polygon boundaries with confidence values; it runs only on devices with an NPU (Copilot+ PCs).
 - **Good at:** Per Microsoft, faster and more accurate than the legacy OcrEngine; word polygons and confidence.
 - **Weak at:** Exclusively NPU machines; small or illegible text gives wrong results per the docs.
-- **Research note (no link, unverified):** No forum discussion read; Text-Grab exposes it as its WinAI engine option.
+- **Research note (no link, unverified):** Text-Grab exposes it as its WinAI engine option.
 - **Links:** [Home](https://learn.microsoft.com/en-us/windows/ai/apis/text-recognition)
 
 ### Windows.Media.Ocr (OcrEngine)
@@ -160,7 +160,6 @@ No cross-platform view comparing these engines on real documents; most compariso
 - **What it does:** Python package that calls the Windows OCR engine on Pillow or OpenCV images and can serve it over a small web API.
 - **Good at:** Gives scripts access to the built-in Windows engine.
 - **Weak at:** Tiny project (about 26 stars); Windows only.
-- **Research note (no link, unverified):** No discussion found.
 - **Links:** [Repo](https://github.com/GitHub30/winocr)
 - **Popularity:** 26 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/GitHub30/winocr/issues/6) · [2](https://github.com/GitHub30/winocr/issues/3)
@@ -172,7 +171,7 @@ No cross-platform view comparing these engines on real documents; most compariso
 - **What it does:** Experimental browser text detector that returns text boxes and on some platforms the recognised characters, using the operating system's OCR.
 - **Good at:** No library download if a platform supports it.
 - **Weak at:** Behind an experimental flag; spec says it is not stable enough across platforms and scripts, so text detection was moved out of the standard track.
-- **Research note (no link, unverified):** No forum discussion read; the Chrome docs themselves say to handle NotSupportedError.
+- **Research note (no link, unverified):** The Chrome docs themselves say to handle NotSupportedError.
 - **Links:** [Home](https://developer.chrome.com/docs/capabilities/shape-detection)
 
 ## Where to watch

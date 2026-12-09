@@ -12,7 +12,7 @@ Detoxify (unitary toxic-bert and unbiased RoBERTa, trained on Jigsaw data) is st
 
 ## What's still missing
 
-No permissively licensed, calibrated multilingual toxicity model with documented identity-bias behaviour that replaces Perspective's severity scores; most strong classifiers are OpenRAIL++ or gated, and Detoxify itself is from 2020 to 2022. Reddit threads could not be read in this run.
+No permissively licensed, calibrated multilingual toxicity model with documented identity-bias behaviour that replaces Perspective's severity scores; most strong classifiers are OpenRAIL++ or gated, and Detoxify itself is from 2020 to 2022.
 
 ## At a glance
 
@@ -104,7 +104,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Detoxify-style seven-label multi-label classifier covering English plus 33 languages, trained on Civil Comments (CC0) and translations, with ONNX for CPU and the browser.
 - **Good at:** Multilingual Detoxify-compatible labels under a permissive licence.
 - **Weak at:** Non-English scores run lower than English so thresholds need tuning; very new.
-- **Research note (no link, unverified):** Card advises tuning thresholds per platform and lowering them for non-English content; no practitioner threads yet.
+- **Research note (no link, unverified):** Card advises tuning thresholds per platform and lowering them for non-English content.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/multilingual-toxicity-small)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)
 - **Popularity:** 1,383 recent downloads · licence on record: apache-2.0
@@ -116,6 +116,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Mixture-of-experts guardrail model detecting harm, jailbreak and RAG risks in prompts and responses.
 - **Good at:** Low active-parameter cost with a permissive licence.
 - **Weak at:** Harm taxonomy rather than plain toxicity scores.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-guardian-3.2-3b-a800m)
 - **Family** (as declared on Hugging Face): superseded by [Granite Guardian 3.3 8B](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#granite-guardian-33-8b)
 - **Popularity:** 9 Hugging Face likes · 3,820 recent downloads · licence on record: apache-2.0
@@ -129,6 +130,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Small encoder that flags hate, abuse and profanity (HAP) in text, from IBM's Granite Guardian safety family.
 - **Good at:** Permissive licence and enterprise-grade provenance for a tiny HAP filter.
 - **Weak at:** English; encoder only, no reasons.
+- **Research note (no link, unverified):** A few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-guardian-hap-125m)
 - **Popularity:** 29 Hugging Face likes · 3,528 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model operates on chunks of texts and provides a score indicating the presence of hate speech, abuse, or profanity.” [source](https://huggingface.co/ibm-granite/granite-guardian-hap-125m)
@@ -152,7 +154,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Fresh Japanese-language toxicity encoders fine-tuned from ModernBERT-ja and Tohoku BERT.
 - **Good at:** Fills a gap for Japanese moderation on CPU.
 - **Weak at:** Brand new, near-zero downloads, no independent reports.
-- **Research note (no link, unverified):** No community discussion yet; listed so the category is visibly covered for Japanese.
+- **Research note (no link, unverified):** Listed so the category is visibly covered for Japanese.
 - **Links:** [Hugging Face](https://huggingface.co/tsubu-ai/modernbert-ja-130m-toxicity)
 - **Family** (as declared on Hugging Face): quantized from [ModernBERT-ja (SB Intuitions)](../documents-text/encoder-base-models.md#modernbert-ja-sb-intuitions)
 - **Popularity:** 157 recent downloads · licence on record: openrail++
@@ -189,6 +191,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Small safety classifiers that judge whether a conversation turn violates a configurable harm policy.
 - **Good at:** Mainstream, well-tested guardrails that fit on small devices.
 - **Weak at:** Gated and licence-restricted; categories are harm policies, not profanity.
+- **Research note (no link, unverified):** Llama Guard 3 1B has over a hundred thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-3-1B)
 - **Popularity:** 158 Hugging Face likes · 147,686 recent downloads · licence on record: llama3.2
 
@@ -225,7 +228,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Audio classifier fine-tuned from WavLM that flags toxic speech in voice chat directly from audio; ONNX community conversions exist.
 - **Good at:** Rare open model for spoken toxicity.
 - **Weak at:** Needs audio pipeline; English-centred.
-- **Research note (no link, unverified):** Little forum discussion found; adoption visible only through ONNX re-uploads.
+- **Research note (no link, unverified):** Adoption visible only through ONNX re-uploads.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/voice-safety-classifier-v3)
 - **Popularity:** 7 Hugging Face likes · 159 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The maximum supported audio duration is 30s.” [source](https://huggingface.co/Roblox/voice-safety-classifier-v3)
@@ -249,7 +252,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Toxicity and safety classifiers in three sizes; the small one is built on the multilingual mmBERT-small encoder.
 - **Good at:** Size ladder lets you pick CPU-friendly speed.
 - **Weak at:** New and unreviewed.
-- **Research note (no link, unverified):** No threads found; early-stage.
+- **Research note (no link, unverified):** early-stage.
 - **Links:** [Hugging Face](https://huggingface.co/Tamarillo/toxicity-safety-guard-small)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)
 - **Popularity:** 63 recent downloads · licence on record: apache-2.0
@@ -284,7 +287,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** RoBERTa and BERT classifiers for hate speech (Dynabench), offensive tweets (TweetEval), explained hate speech (HateXplain with rationales) and implicit hate (ToxiGen).
 - **Good at:** Covering hate and offensive categories that plain toxicity models miss; each has an open dataset behind it.
 - **Weak at:** Trained on specific platforms and eras; mixed licences.
-- **Research note (no link, unverified):** The Dynabench RoBERTa has about fifty thousand downloads; no forum thread read.
+- **Research note (no link, unverified):** The Dynabench RoBERTa has about fifty thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/roberta-hate-speech-dynabench-r4-target)
 - **Popularity:** 102 Hugging Face likes · 49,969 recent downloads
 
@@ -295,6 +298,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Classifiers trained on real user-to-LLM chats (ToxicChat) rather than comments, aimed at moderating prompts.
 - **Good at:** Prompt-style toxicity and jailbreak-adjacent text, with open licences.
 - **Weak at:** Small download counts; narrower than guard models.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/toxic-prompt-roberta)
 - **Family** (as declared on Hugging Face): quantized from [RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#roberta-base-large)
 - **Popularity:** 12 Hugging Face likes · 179 recent downloads · licence on record: mit
@@ -317,4 +321,4 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - huggingface.co/unitary, s-nlp, textdetox, Horizon-Labs
 - github.com/fastino-ai (GLiGuard)
 - garak-llm on the Hub
-- r/MachineLearning and r/LocalLLaMA (not directly readable by this run)
+- r/MachineLearning and r/LocalLLaMA (not directly readable by)

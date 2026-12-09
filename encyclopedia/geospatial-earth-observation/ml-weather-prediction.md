@@ -12,7 +12,7 @@ Operational AI forecasting is real: ECMWF runs AIFS Single and AIFS ENS (version
 
 ## What's still missing
 
-I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM need on a 16 GB card, and no small model gives trustworthy convective rain nowcasts from satellite imagery alone. A trusted, maintained 16 GB recipe for AIFS with chunked inference would be the most useful missing piece.
+The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM need on a 16 GB card, and no small model gives trustworthy convective rain nowcasts from satellite imagery alone. A trusted, maintained 16 GB recipe for AIFS with chunked inference would be the most useful missing piece.
 
 ## At a glance
 
@@ -57,7 +57,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** End-to-end data-driven weather system that ingests raw observations and produces forecasts without a traditional analysis step.
 - **Good at:** Open code under CC0 and demonstrates the observation-to-forecast idea on modest compute.
 - **Weak at:** Repo last pushed May 2025; research code rather than a packaged tool.
-- **Research note (no link, unverified):** About 227 stars; I did not find a field report.
+- **Research note (no link, unverified):** About 227 stars.
 - **Links:** [Repo](https://github.com/anna-allen/aardvark-weather-public)
 - **Popularity:** 227 GitHub stars · licence on record: CC0-1.0
 
@@ -68,7 +68,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Fast ML emulator of the atmosphere that runs weather to multi-decade climate rollouts; ERA5-trained and SHiELD-trained checkpoints plus the fme training package.
 - **Good at:** Stable long rollouts that conserve quantities; open weights, code and forcing data under Apache-2.0.
 - **Weak at:** Aimed at climate-scale emulation more than daily forecasting; the repo does not state GPU memory; data and forcing downloads are large.
-- **Research note (no link, unverified):** Repo was pushed the same day as this check and the ERA5 checkpoint has about 1,000 downloads; I found no practitioner thread.
+- **Research note (no link, unverified):** Repo was pushed the same day as this check and the ERA5 checkpoint has about 1,000 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/ACE2-ERA5) · [Repo](https://github.com/ai2cm/ace)
 - **Popularity:** 264 GitHub stars · 20 Hugging Face likes · 997 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Ai2 Climate Emulator (ACE) is a family of models designed to simulate atmospheric variability from the time scale of days to centuries.” [source](https://huggingface.co/allenai/ACE2-ERA5)
@@ -106,7 +106,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Generative downscaling from coarse ERA5-scale fields to kilometre-scale regional weather (ERA5 to HRRR, COSMO and CMIP6 variants on the Hub).
 - **Good at:** Local-scale detail for regional users; open checkpoints.
 - **Weak at:** Diffusion sampling is costly; region-specific.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/corrdiff-era5-hrrr)
 - **Popularity:** 1 Hugging Face likes · 219 recent downloads · licence on record: openmdw-1.1
 - **How it works, from the project's page** (picked by a model, not rewritten): “It predicts 99 state variables at km scale over the Continental United States (CONUS) from coarse global ERA5 reanalysis, with dense vertical resolution in the atmospheric boundary layer.” [source](https://huggingface.co/nvidia/corrdiff-era5-hrrr)
@@ -118,7 +118,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Framework with a zoo of prognostic, diagnostic and data-assimilation models behind one API for running AI weather and climate models.
 - **Good at:** One interface across many models; includes data fetchers.
 - **Weak at:** Each checkpoint carries separate licence terms you must check.
-- **What people say:** No forum thread read for this entry; the community WeatherNext patch notes that Earth2Studio's WeatherNext wrapper has to pin a git URL because the official package is not on PyPI.
+- **What people say:** The community WeatherNext patch notes that Earth2Studio's WeatherNext wrapper has to pin a git URL because the official package is not on PyPI.
 - **Links:** [Repo](https://github.com/NVIDIA/earth2studio)
 - **Discussion:** [1](https://github.com/google-deepmind/weathernext/issues/223)
 - **Popularity:** 1,273 GitHub stars · licence on record: Apache-2.0
@@ -131,7 +131,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** ECMWF's operational AI ensemble: many perturbed forecast members for probabilistic outputs, trained with a CRPS loss.
 - **Good at:** Native probabilistic forecasts with open weights.
 - **Weak at:** Larger than the single-run model; hardware requirement unpublished on the card.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ecmwf/aifs-ens-2.0)
 - **Popularity:** 8 Hugging Face likes · 3,844 recent downloads · licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The AIFS is ECMWF's Artificial Intelligence Forecasting System.” “It is run operationally by ECMWF, generating a 51-member 15-day (6-hourly) global forecast four times per day.” “AIFS ENS v2 is based on a graph neural network (GNN) encoder and decoder, and a sliding window transformer processor.” [source](https://huggingface.co/ecmwf/aifs-ens-2.0)
@@ -170,7 +170,6 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Probabilistic global ensemble forecasting with a purely convolutional spherical network, up to 60-day rollouts; NVIDIA says a 60-day 0.25 degree forecast takes under 4 minutes on a single GPU. Makani is the training library.
 - **Good at:** Very fast ensemble generation; Apache-2.0 checkpoint on the Hub.
 - **Weak at:** Single-GPU memory use is not published in the sources read; training aimed at 100+ GPUs; custom torch-harmonics build needed.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/fourcastnet3) · [Repo](https://github.com/NVIDIA/makani)
 - **Popularity:** 410 GitHub stars · 44 Hugging Face likes · 875 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46332715) · [2](https://github.com/NVIDIA/makani/pull/132) · [3](https://github.com/NVIDIA/makani/issues/65)
@@ -182,7 +181,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** A 15-day cascade forecast system released as ONNX models; FuXi-2.1 on the Hub is a newer deterministic global model with sharper output.
 - **Good at:** ONNX weights run through onnxruntime; active updates.
 - **Weak at:** Licence and hardware needs unstated; inputs are a specific ERA5-derived array of 70 variable-level combinations.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/tpys/FuXi) · [Paper](https://arxiv.org/abs/2306.12873)
 - **Popularity:** 195 GitHub stars
 
@@ -231,7 +230,6 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Python library that finds and downloads numerical weather prediction data (HRRR, GFS, IFS and more) from NOMADS and cloud archives, a common way to get initial conditions for AI models.
 - **Good at:** Painless access to model GRIBs with caching.
 - **Weak at:** Data access only, not a forecaster.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/blaylockbk/Herbie)
 - **Popularity:** 803 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Herbie is a Python package that makes downloading and working with numerical weather prediction (NWP) model data simple and fast.” [source](https://github.com/blaylockbk/Herbie)
@@ -257,7 +255,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** A hybrid model: a differentiable physics core for the dynamics with neural networks for the unresolved processes, usable for both weather and multi-year climate runs.
 - **Good at:** Physically consistent, stable over long runs (about two years for the 1.4 degree deterministic model); coarser checkpoints are cheap.
 - **Weak at:** Atmosphere only, so you must supply sea-surface temperature and sea ice; 0.7 degree is slow; CC BY-SA share-alike weights; hardware needs are not stated in the docs read.
-- **Research note (no link, unverified):** No forum thread read for this entry; the maintainers' docs list the stability limits and the negative-precipitation quirk of the 2.8 degree evaporation model.
+- **Research note (no link, unverified):** The maintainers' docs list the stability limits and the negative-precipitation quirk of the 2.8 degree evaporation model.
 - **Links:** [Repo](https://github.com/neuralgcm/neuralgcm) · [Paper](https://arxiv.org/abs/2311.07222) · [Home](https://neuralgcm.readthedocs.io/)
 - **Popularity:** 1,047 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45957078) · [2](https://news.ycombinator.com/item?id=45960250) · [3](https://github.com/neuralgcm/neuralgcm/issues/108)
@@ -269,7 +267,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Free weather API and self-hostable server that exposes forecasts, history and solar radiation from many numerical and AI models; downstream tools such as RoofCast read AIFS and other models through it.
 - **Good at:** The easiest way to consume AI and physics forecasts with no GPU; self-hosting by Docker or an Ubuntu package.
 - **Weak at:** Free tier is non-commercial; self-hosting disk needs not stated in the repo README.
-- **Research note (no link, unverified):** No forum thread read for this entry; the Home Assistant solar projects in this wiki all rely on it, which is the strongest adoption signal.
+- **Research note (no link, unverified):** The Home Assistant solar projects in this wiki all rely on it, which is the strongest adoption signal.
 - **Links:** [Repo](https://github.com/open-meteo/open-meteo) · [Home](https://open-meteo.com/)
 - **Popularity:** 6,764 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Open-Meteo is an open-source weather API that offers free access for non-commercial use.” “Open-Meteo uses open weather forecasts published by national weather services.” “Open-Meteo combines high-resolution regional and global weather models.” [source](https://github.com/open-meteo/open-meteo)
@@ -282,7 +280,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Foundation model trained on MERRA-2 reanalysis for weather and climate tasks; fine-tuned for climate downscaling (a Granite model) and gravity-wave parameterisation, with a rollout checkpoint for forecasting.
 - **Good at:** Permissive licence; downscaling and gravity-wave use cases other models lack.
 - **Weak at:** 2.3 billion parameters means weights alone are several GB and the fit in 16 GB is unverified; not tuned as a standalone operational forecaster.
-- **Research note (no link, unverified):** No forum thread read for this entry; its Hub page is among the more liked geospatial weights.
+- **Research note (no link, unverified):** Its Hub page is among the more liked geospatial weights.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-nasa-geospatial/Prithvi-WxC-1.0-2300M) · [Paper](https://arxiv.org/abs/2409.13598)
 - **Popularity:** 89 Hugging Face likes · 3,395 recent downloads · licence on record: cdla-permissive-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41645156)
@@ -294,7 +292,6 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Probabilistic radar nowcasting by optical flow and the STEPS stochastic generator, with blending into numerical forecasts, verification tools and plotting.
 - **Good at:** Reliable, CPU-only, ensemble rain nowcasts from radar; well-tested; pip install.
 - **Weak at:** Needs radar data you supply; extrapolates existing rain rather than predicting new storm growth.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/pySTEPS/pysteps)
 - **Popularity:** 596 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Pysteps is an open-source and community-driven Python library for probabilistic precipitation nowcasting, i.e. short-term ensemble prediction systems.” “The pysteps library supports standard input/output file formats and implements several optical flow methods as well as advanced stochastic generators to produce ensemble nowcasts.” [source](https://github.com/pySTEPS/pysteps)
@@ -333,7 +330,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Command-line runner that feeds ECMWF data to several AI weather models and handles the output; a 10-day forecast takes minutes on a GPU or hours on a CPU.
 - **Good at:** Historical one-command runs of the first generation of AI models.
 - **Weak at:** The README says it is no longer actively maintained and must not be used operationally; replaced by Anemoi.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ecmwf-lab/ai-models)
 - **Popularity:** 607 GitHub stars · licence on record: Apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “It will remain available for reference or historical purposes, but should NOT be used for any active operational purposes.” [source](https://github.com/ecmwf-lab/ai-models)
@@ -345,7 +342,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** A weather model designed to be trainable and runnable on academic-scale hardware, with weights on the Hub; the repo says it is unmaintained and points to the geoarches codebase.
 - **Good at:** Light-compute design philosophy.
 - **Weak at:** Repository unmaintained; licence unstated.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/gcouairon/ArchesWeather) · [Repo](https://github.com/gcouairon/ArchesWeather) · [Paper](https://arxiv.org/abs/2405.14527)
 - **Popularity:** 55 GitHub stars · 1 recent downloads · licence on record: bsd
 
@@ -356,7 +353,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** An early weather-and-climate foundation model fine-tunable for forecasting, downscaling and projection.
 - **Good at:** Historical reference for foundation-model weather work.
 - **Weak at:** The repository was archived and made read-only on 3 October 2026.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/microsoft/ClimaX)
 - **Popularity:** 704 GitHub stars · licence on record: MIT
 
@@ -367,7 +364,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** Precipitation nowcasting (next 90 minutes of radar) with a generative model that samples several plausible futures; weights on the Hub are trained only on the sample dataset.
 - **Good at:** Open reimplementation with data on the Hub (UK radar and US MRMS).
 - **Weak at:** Pretrained weights are sample-trained, not full-scale; the full UK dataset is about 1 TB; last Hub update 2022.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/openclimatefix/dgmr) · [Repo](https://github.com/openclimatefix/skillful_nowcasting)
 - **Popularity:** 301 GitHub stars · 1 Hugging Face likes · 2,304 recent downloads · licence on record: mit
 
@@ -402,7 +399,7 @@ I could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and NeuralGCM n
 - **What it does:** The 3D Earth-specific transformer that first matched traditional forecasts; released as ONNX files that run on CPU or GPU through onnxruntime.
 - **Good at:** Easy ONNX route; the ECMWF ai-models runner supports it.
 - **Weak at:** Non-commercial; wants ERA5 or ECMWF initial fields in a specific format; accuracy drops slightly with ECMWF initial conditions; RAM needs not stated.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/198808xc/Pangu-Weather)
 - **Popularity:** 1,403 GitHub stars
 

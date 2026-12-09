@@ -50,7 +50,7 @@ No small, permissively licensed lip-reading model works on in-the-wild conversat
 - **What it does:** Audio-visual speech recognition built to handle cocktail-party style overlapping speech, with Hugging Face weights.
 - **Good at:** Targets overlap and noisy scenes where audio-only fails.
 - **Weak at:** Tiny project (a couple dozen stars); no licence statement.
-- **Research note (no link, unverified):** Very few downloads; no threads.
+- **Research note (no link, unverified):** Very few downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nguyenvulebinh/AVSRCocktail) · [Repo](https://github.com/nguyenvulebinh/AVSRCocktail)
 - **Popularity:** 24 GitHub stars · 2 Hugging Face likes · 126 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “A robust audio-visual speech recognition system designed for multi-speaker environments and noisy cocktail party scenarios.” [source](https://huggingface.co/nguyenvulebinh/AVSRCocktail)
@@ -87,6 +87,7 @@ No small, permissively licensed lip-reading model works on in-the-wild conversat
 - **What it does:** Adds AV-HuBERT video features to Whisper so it uses lip movements to stay accurate in noise, for English and multiple languages.
 - **Good at:** Keeps Whisper's multilingual strength while adding a visual stream.
 - **Weak at:** Research code; large GPU needs for the bigger Whisper backbones.
+- **Research note (no link, unverified):** Moderate star count (about 200).
 - **Links:** [Repo](https://github.com/roudimit/whisper-flamingo)
 - **Popularity:** 210 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “We propose Whisper-Flamingo which integrates visual features into the Whisper speech recognition and translation model with gated cross attention.” [source](https://github.com/roudimit/whisper-flamingo)

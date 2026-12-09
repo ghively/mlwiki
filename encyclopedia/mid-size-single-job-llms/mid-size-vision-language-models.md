@@ -38,6 +38,7 @@ Qwen3-VL 32B and 30B-A3B are the in-band vision-language models with official GG
 - **What it does:** Dense vision-language model; official Q4_K_M GGUF is 19.8 GB (plus a separate vision projector file).
 - **Good at:** Document, chart and GUI understanding.
 - **Weak at:** Dense and slower; vision projector adds memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 23 Hugging Face likes · 65,107 recent downloads · licence on record: apache-2.0

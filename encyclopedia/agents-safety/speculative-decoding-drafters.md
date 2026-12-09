@@ -44,6 +44,7 @@ Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B e
 - **What it does:** Draft model for speculative decoding: it proposes blocks of 8 tokens that the larger Amazon Ergo target model then verifies, speeding up generation.
 - **Good at:** Acting as a fast companion to the Ergo target model in serving runtimes that support the DSparkDraftModel implementation.
 - **Weak at:** Only useful alongside the Ergo target model and a runtime that provides its custom draft implementation; it does not generate useful output on its own.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Amazon-FMR/Ergo-dspark)
 
 ### DFlash 2 drafters (Qwen3-8B speculator and 27B-class family)
@@ -129,7 +130,7 @@ Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B e
 - **What it does:** Standalone GGUF drafter files (5 attention layers) for Liquid's own models, run with llama-server -md ... --spec-type draft-dspark. The 2.6B sidecar is 664 MB in F16 and 191 MB at Q4_K_M; sub-4-bit quantisation of the draft hurts. Footprint shown is the 1.2B target plus sidecar.
 - **Good at:** Official llama.cpp-ready files for a family that already runs well on phones and laptops.
 - **Weak at:** Only works with the matching LFM2.5 target; licence has a revenue threshold; Liquid's headline speed-up was measured on B300 with SGLang.
-- **Research note (no link, unverified):** Moderate download counts for the small sidecars; third-party repackagers have mirrored them. No hands-on speed reports from consumer hardware found.
+- **Research note (no link, unverified):** Moderate download counts for the small sidecars; third-party repackagers have mirrored them.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-2.6B-DSpark-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [LiquidAI/LFM2.5-2.6B-DSpark](https://huggingface.co/LiquidAI/LFM2.5-2.6B-DSpark)
 - **Popularity:** 60 Hugging Face likes · 1,932 recent downloads · licence on record: other
@@ -192,6 +193,7 @@ Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B e
 - **What it does:** A draft model that proposes several tokens in parallel, which the larger Qwen4-35B-A3B target model then verifies, speeding up generation in SGLang. It has five causal attention layers and ships as one BF16 safetensors file; the target model must be served alongside it.
 - **Good at:** Raising output speed for the Qwen4-35B-A3B target on SGLang, with strong acceptance on math and coding prompts and weaker acceptance on multi-turn chat.
 - **Weak at:** It cannot generate useful text alone, needs the target model and an SGLang build with Qwen4 support, and acceptance quality at the full configured context length is not established.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
 
 ### Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)
@@ -234,6 +236,5 @@ Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B e
 
 - ggml-org/llama.cpp docs/speculative.md and issues labelled speculative
 - z-lab, RedHatAI, LiquidAI, openbmb, google (gemma-4-*-assistant) orgs on Hugging Face
-- r/LocalLLaMA drafter threads (Reddit not reachable in this research)
 - vLLM and SGLang release notes
 - arXiv speculative-decoding listings (DSpark follow-ups: TreeSpark, PCTree)

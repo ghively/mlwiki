@@ -38,6 +38,7 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** A wav2vec2 model that predicts arousal, dominance and valence as continuous values rather than fixed emotion labels.
 - **Good at:** Research and prototyping of dimensional emotion; 190k downloads show wide reuse.
 - **Weak at:** Non-commercial licence; trained on a limited corpus.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim)
 - **Popularity:** 177 Hugging Face likes · 198,989 recent downloads · licence on record: cc-by-nc-sa-4.0
 
@@ -48,7 +49,7 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** A vision-transformer-style classifier over spectrograms that tags 527 AudioSet sound classes (speech, laughter, music, sirens and more).
 - **Good at:** General sound-event tagging; 1.6M downloads.
 - **Weak at:** Clip-level labels, not exact timestamps; fixed 10-second windows.
-- **Research note (no link, unverified):** Standard baseline in tutorials; no new threads read.
+- **Research note (no link, unverified):** Standard baseline in tutorials.
 - **Links:** [Hugging Face](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593)
 - **Family** (as declared on Hugging Face): others here built on it: [AI-Music-Detection AST classifiers](../speech-audio/audio-deepfake-and-ai-music-detection.md#ai-music-detection-ast-classifiers), [Community fine-tunes of AST and wav2vec2 for heart sounds](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#community-fine-tunes-of-ast-and-wav2vec2-for-heart-sounds)
 - **Popularity:** 384 Hugging Face likes · 1,576,518 recent downloads · licence on record: bsd-3-clause
@@ -74,7 +75,7 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** An end-to-end streaming speaker tagger that labels frames with who is speaking (overlap included), which can be combined with ASR for multi-speaker transcripts.
 - **Good at:** Low-latency who-spoke-when with overlap in a 99M model; GGUF, ONNX and CoreML ports exist.
 - **Weak at:** Limited number of simultaneous speakers per model; very new.
-- **Research note (no link, unverified):** 440k downloads and many community ports in weeks suggest a hit; no forum reports read.
+- **Research note (no link, unverified):** 440k downloads and many community ports in weeks suggest a hit.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-3-Diarization) · [Paper](https://arxiv.org/abs/2611.12246)
 - **Popularity:** 815 Hugging Face likes · 218,851 recent downloads · licence on record: openmdw-1.1
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50170608)
@@ -86,7 +87,7 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** Extracts hand-designed acoustic and prosodic features (eGeMAPS, ComParE) that are fed to simple classifiers such as SVMs for emotion, stress or paralinguistics.
 - **Good at:** Tiny, explainable, CPU-only baseline that needs little training data.
 - **Weak at:** Lower accuracy than self-supervised models; licence is not fully open.
-- **Research note (no link, unverified):** No fresh threads read; still the standard feature extractor in academic paralinguistics.
+- **Research note (no link, unverified):** Still the standard feature extractor in academic paralinguistics.
 - **Links:** [Repo](https://github.com/audeering/opensmile)
 - **Popularity:** 861 GitHub stars
 - **Discussions that name it:** [1](https://github.com/audeering/opensmile/issues/43) · [2](https://github.com/audeering/opensmile/issues/35) · [3](https://github.com/audeering/opensmile/issues/5) · [4](https://github.com/audeering/opensmile/issues/36)
@@ -98,7 +99,7 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** Two tiny text models: the reader infers emotion and sarcasm from the words of a user turn, and the tagger writes delivery and breath tags into an LLM reply for expressive TTS.
 - **Good at:** Millisecond CPU emotion reading from transcripts; pairs with Voice Reader for audio-based tone.
 - **Weak at:** English only; text-only so it misses voice cues.
-- **Research note (no link, unverified):** No community threads yet; documented as part of Pipecat's Real-time Context Standard.
+- **Research note (no link, unverified):** Documented as part of Pipecat's Real-time Context Standard.
 - **Links:** [Hugging Face](https://huggingface.co/pipecat-ai/tone-models)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/ettin-encoder-17m](https://huggingface.co/jhu-clsp/ettin-encoder-17m)
 - **Popularity:** 12 Hugging Face likes · licence on record: bsd-2-clause
@@ -110,7 +111,7 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** Listens to the last 8 seconds of a user turn and returns tone (positive, neutral, sad, frustrated), sarcasm, laughter, arousal and speech rate for an LLM to read as context.
 - **Good at:** Giving voice agents a cheap on-CPU sense of how the user sounds.
 - **Weak at:** Labelled experimental; sarcasm rarely exceeds 0.5; readings are cues, not verdicts.
-- **Research note (no link, unverified):** Too new for community reports; the card itself warns calibration may change between releases.
+- **Research note (no link, unverified):** The card itself warns calibration may change between releases.
 - **Links:** [Hugging Face](https://huggingface.co/pipecat-ai/voice-reader)
 - **Family** (as declared on Hugging Face): quantized from [laion/whisper-tiny-base-emotion-voice-burst](https://huggingface.co/laion/whisper-tiny-base-emotion-voice-burst)
 - **Popularity:** 30 Hugging Face likes · 4,424 recent downloads · licence on record: bsd-2-clause
@@ -150,7 +151,7 @@ No small open model reliably gives emotion, laughter, sarcasm and dialect labels
 - **What it does:** A wav2vec2 classifier fine-tuned on the IEMOCAP acted-speech corpus for four emotions.
 - **Good at:** A well-documented, permissively licensed starting point for emotion fine-tuning.
 - **Weak at:** Four classes from acted data; generalises poorly to natural speech; older checkpoint.
-- **Research note (no link, unverified):** Common in tutorials; no fresh discussion.
+- **Research note (no link, unverified):** Common in tutorials.
 - **Links:** [Hugging Face](https://huggingface.co/speechbrain/emotion-recognition-wav2vec2-IEMOCAP) · [Repo](https://github.com/speechbrain/speechbrain)
 - **Popularity:** 11,964 GitHub stars · 196 Hugging Face likes · 17,285 recent downloads · licence on record: apache-2.0
 

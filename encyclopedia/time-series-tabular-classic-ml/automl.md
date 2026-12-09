@@ -58,7 +58,6 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Neural-architecture-search AutoML on Keras for images, text and structured data.
 - **Good at:** Easy deep-learning model search in Keras.
 - **Weak at:** Slow; usually worse than boosters on plain tables; version 3 came in November 2025.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/keras-team/autokeras)
 - **Popularity:** 9,339 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=32900169)
@@ -70,7 +69,6 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Deep feature synthesis that automatically builds aggregate features across related tables.
 - **Good at:** Multi-table relational data where hand feature work is the bottleneck.
 - **Weak at:** Generates many features; needs selection.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/alteryx/featuretools)
 - **Popularity:** 7,704 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Featuretools is a python library for automated feature engineering.” [source](https://github.com/alteryx/featuretools)
@@ -84,7 +82,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** A lightweight, cost-aware AutoML and tuning library that searches learners and hyperparameters under a time budget.
 - **Good at:** Small compute budgets; works on top of LightGBM and XGBoost; tunes any function.
 - **Weak at:** Less ensembling than AutoGluon.
-- **What people say:** Mentioned on HN as a cost-effective hyperparameter-optimisation AutoML library; no extended discussion read.
+- **What people say:** Mentioned on HN as a cost-effective hyperparameter-optimisation AutoML library.
 - **Links:** [Repo](https://github.com/microsoft/FLAML)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=27934346)
 - **Popularity:** 4,425 GitHub stars · licence on record: MIT
@@ -99,7 +97,6 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Trains and cross-validates GBM, random forest, GLM, deep nets and stacked ensembles, with a leaderboard.
 - **Good at:** Mature leaderboard workflow with exportable Java MOJO scoring artefacts.
 - **Weak at:** JVM dependency; heavier than pure-Python tools.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/h2oai/h2o-3)
 - **Popularity:** 7,534 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=29213807) · [2](https://news.ycombinator.com/item?id=26165189)
@@ -111,7 +108,6 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Tree-structured Parzen Estimator and random search for hyperparameters, with optional Spark or MongoDB parallelism.
 - **Good at:** Long-standing TPE implementation used by many older projects.
 - **Weak at:** Less active; Optuna is more convenient.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/hyperopt/hyperopt)
 - **Popularity:** 7,601 GitHub stars
 - **Discussions that name it:** [1](https://github.com/hyperopt/hyperopt/issues/267) · [2](https://github.com/hyperopt/hyperopt/issues/565)
@@ -123,7 +119,6 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Fast AutoML with presets for tabular data, text and time series, built on boosters and linear models with automatic feature handling.
 - **Good at:** Fast preset-driven runs; includes interpretation reports.
 - **Weak at:** Smaller community; last release December 2025.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/sb-ai-lab/LightAutoML)
 - **Popularity:** 1,487 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “LightAutoML (LAMA) allows you create machine learning models using just a few lines of code, or build your own custom pipeline using ready blocks.” [source](https://github.com/sb-ai-lab/LightAutoML)
@@ -136,7 +131,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Declarative low-code deep learning: describe inputs and outputs in a YAML file and Ludwig builds, trains and tunes the model, including tabular and LLM fine-tuning.
 - **Good at:** Config-driven experiments, mixed-modality tables.
 - **Weak at:** Not the strongest option for plain tables.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ludwig-ai/ludwig)
 - **Popularity:** 11,796 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Declarative deep learning framework for LLMs, multimodal models, and tabular AI.” “Ludwig is a declarative deep learning framework that lets you train, fine-tune, and deploy AI models — from LLM fine-tuning to tabular classification — using a YAML config file and zero boilerplate Python.” [source](https://github.com/ludwig-ai/ludwig)
@@ -148,7 +143,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** AutoML for tabular data with feature engineering, hyperparameter tuning, markdown reports that explain each model and several modes (Explain, Perform, Compete).
 - **Good at:** Readable automatic reports; a good fit for teaching and audits.
 - **Weak at:** Smaller ecosystem than AutoGluon.
-- **What people say:** The author compared AutoML frameworks on ten tabular Kaggle competitions in a Show HN, and the Optuna integration was announced separately; no longer discussion was read.
+- **What people say:** The author compared AutoML frameworks on ten tabular Kaggle competitions in a Show HN, and the Optuna integration was announced separately.
 - **Links:** [Repo](https://github.com/mljar/mljar-supervised)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=26165192)
 - **Popularity:** 3,307 GitHub stars · licence on record: MIT
@@ -187,7 +182,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** A low-code wrapper that compares many scikit-learn-style models in one call and builds pipelines; version 4 moves to a scikit-learn-native engine.
 - **Good at:** Quick model comparison and notebook-friendly tutorials.
 - **Weak at:** The licence is no longer plain MIT: the Functional Source licence limits competing commercial use for two years per release; the last tagged PyPI-style release found was 3.3.2 in April 2024.
-- **What people say:** No dedicated community thread read in this pass; the older HN threads question whether low-code wrappers simplify machine learning.
+- **What people say:** The older HN threads question whether low-code wrappers simplify machine learning.
 - **Links:** [Repo](https://github.com/pycaret/pycaret)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=23680166)
 - **Popularity:** 9,876 GitHub stars
@@ -200,7 +195,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Bayesian optimisation with random-forest surrogates for hyperparameter tuning, used inside auto-sklearn.
 - **Good at:** Handles mixed categorical and numeric search spaces.
 - **Weak at:** Less popular than Optuna.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/automl/SMAC3)
 - **Popularity:** 1,275 GitHub stars
 
@@ -224,7 +219,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Bayesian-optimisation AutoML over scikit-learn pipelines with meta-learning warm starts and ensemble selection.
 - **Good at:** Historic standard for scikit-learn pipeline search.
 - **Weak at:** Latest release v0.15.0 dates from February 2023; compatibility with new Python and NumPy versions lags.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; the release page shows no release since early 2023.
+- **Research note (no link, unverified):** The release page shows no release since early 2023.
 - **Links:** [Repo](https://github.com/automl/auto-sklearn)
 - **Popularity:** 8,149 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=37274671) · [2](https://news.ycombinator.com/item?id=30402056) · [3](https://news.ycombinator.com/item?id=29213807)
@@ -236,7 +231,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** AutoML with objective-aware search for classification, regression and time-series.
 - **Good at:** Objective-driven search with business-cost metrics.
 - **Weak at:** Slowing releases; last push January 2026.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/alteryx/evalml)
 - **Popularity:** 852 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “EvalML is an AutoML library which builds, optimizes, and evaluates machine learning pipelines using domain-specific objective functions.” [source](https://github.com/alteryx/evalml)
@@ -248,7 +243,7 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** AutoML toolkit for hyperparameter tuning, neural architecture search, compression and feature engineering.
 - **Good at:** Historic all-in-one toolkit.
 - **Weak at:** Archived in July 2024.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; the repository is archived.
+- **Research note (no link, unverified):** The repository is archived.
 - **Links:** [Repo](https://github.com/microsoft/nni)
 - **Popularity:** 14,371 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “NNI automates feature engineering, neural architecture search, hyperparameter tuning, and model compression for deep learning.” [source](https://github.com/microsoft/nni)

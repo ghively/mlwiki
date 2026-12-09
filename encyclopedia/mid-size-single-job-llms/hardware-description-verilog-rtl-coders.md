@@ -46,7 +46,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Reinforcement learning for Verilog where the reward also comes from synthesis and place-and-route style analysis (Icarus Verilog, Yosys, OpenROAD in Docker), aiming at functionally correct and efficient hardware; weights on Qwen2.5 and DeepSeek-Coder bases. Repo notes an ACL 2026 paper.
 - **Good at:** Optimising for area/power feedback, not only passing a testbench.
 - **Weak at:** Very new; the HF cards are empty apart from the licence and training needs Docker toolchains.
-- **Research note (no link, unverified):** No outside discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/zhirongchen/chipseek-r1-qwen2.5) · [Repo](https://github.com/rong-hash/chipseek)
 - **Popularity:** 19 GitHub stars · 16 recent downloads · licence on record: apache-2.0
 
@@ -57,7 +57,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Reasoning models on Qwen2.5-Coder for Chisel (the Scala hardware construction language): spec to Chisel, and Verilog decompiled into Chisel.
 - **Good at:** The only widely quantized open model aimed at Chisel.
 - **Weak at:** Narrow: Chisel only, and a small user base.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/observerw/ChiseLLM-7B) · [Repo](https://github.com/observerw/ChiseLLM)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-7B-Instruct](../documents-text/table-question-answering-legacy.md#qwen25-coder-7b-instruct)
 - **Popularity:** 27 GitHub stars · 1 Hugging Face likes · 16 recent downloads · licence on record: mit
@@ -69,7 +69,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** A very small CodeT5+ fine-tune for VHDL; the card only states the base model and licence, so the name is the main documentation.
 - **Good at:** Runs anywhere, including CPU, for VHDL experiments.
 - **Weak at:** No documentation of training data, tasks or limits.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/OSS-forge/codet5p-770m-vhdl)
 - **Family** (as declared on Hugging Face): fine-tuned from [Salesforce/codet5p-770m](https://huggingface.co/Salesforce/codet5p-770m)
 - **Popularity:** 7 Hugging Face likes · 46 recent downloads · licence on record: gpl-3.0
@@ -95,7 +95,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Qwen3-based models that turn a natural-language verification property into a SystemVerilog Assertion, trained on data synthesised from real RTL, with a formal-verification server used to check outputs.
 - **Good at:** Writing assertions, a different job from writing RTL and one with few open models.
 - **Weak at:** Needs a commercial or open formal tool to be sure an assertion is right.
-- **Research note (no link, unverified):** No outside threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/wyt2000/CodeV-SVA-8B) · [Repo](https://github.com/wyt2000/CodeV-SVA) · [Paper](https://arxiv.org/abs/2603.14239)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 8 GitHub stars · 182 recent downloads · licence on record: apache-2.0
@@ -108,7 +108,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** A Gemma 4 E4B fine-tune for Verilog and SystemVerilog that also covers fixing bugs from compiler or test logs, UPF low-power descriptions, UVM testbenches, SVA assertions and regression failure analysis; made by RL on simulator rewards, a chat-vector merge and several LoRA rounds. A GGUF build targets 8 GB cards.
 - **Good at:** Widest task coverage of any small HDL model (RTL, UVM, UPF, assertions); keeps chat ability.
 - **Weak at:** Brand new; claims are unverified by outsiders.
-- **Research note (no link, unverified):** No discussion found; the card itself says bf16 needs a 16 GB GPU and points 8 GB users to the GGUF.
+- **Research note (no link, unverified):** The card itself says bf16 needs a 16 GB GPU and points 8 GB users to the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/chienhsinlin/helioslm-hdl-e4b)
 - **Family** (as declared on Hugging Face): fine-tuned from [Gemma 4 (E2B, E4B, 12B, 26B-A4B)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-e2b-e4b-12b-26b-a4b)
 - **Popularity:** 338 recent downloads · licence on record: apache-2.0
@@ -161,7 +161,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Larger Verilog coders fine-tuned on an expanded OriGen-derived set of about 126k examples; Qwen2.5-14B-Instruct and Gemma-2-12B bases, with GGUF quants available.
 - **Good at:** Higher-capacity spec-to-RTL than the 7B models while still fitting a 16 GB card at 4-bit.
 - **Weak at:** Model cards are thin; no reasoning mode and no tool loop.
-- **Research note (no link, unverified):** No practitioner discussion found; popularity is visible only through third-party quant downloads.
+- **Research note (no link, unverified):** Popularity is visible only through third-party quant downloads.
 - **Links:** [Hugging Face](https://huggingface.co/LLM4Code/VeriCoder_Qwen14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct)
 - **Popularity:** 3 Hugging Face likes · 32 recent downloads · licence on record: apache-2.0
@@ -186,7 +186,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Qwen2.5-Coder and CodeLlama models trained with supervised reasoning traces and then GRPO reinforcement learning using testbench feedback. The 3B model is the smallest useful RTL model of this generation and has GGUF builds.
 - **Good at:** Verilog generation on very small hardware; the 1.5B and 3B sizes run on a phone-class or CPU-only machine.
 - **Weak at:** Small models lose track on larger modules, and the cards give no licence, which matters for commercial use.
-- **Research note (no link, unverified):** No substantive discussion found; the GitHub repo has no issues and uptake shows up as downloads of third-party GGUF quants.
+- **Research note (no link, unverified):** The GitHub repo has no issues and uptake shows up as downloads of third-party GGUF quants.
 - **Links:** [Hugging Face](https://huggingface.co/Nellyw888/VeriReason-Qwen2.5-3b-RTLCoder-Verilog-GRPO-reasoning-tb) · [Repo](https://github.com/NellyW8/VeriReason) · [Paper](https://arxiv.org/abs/2505.11849) · [Home](https://nellyw8.github.io/VeriReason/)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder 3B (base)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-3b-base)
 - **Popularity:** 29 GitHub stars · 1 Hugging Face likes · 65 recent downloads
@@ -200,7 +200,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Reasoning Verilog models trained on a reasoning-trace dataset, in Qwen2.5 and later Qwen3-8B and Qwen3-14B variants.
 - **Good at:** Reasoning-style RTL on commodity hardware.
 - **Weak at:** Model cards are untouched auto-generated trainer stubs, so little is documented about data or limits.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nyu-dice-lab/VeriThoughts-Reasoning-7B-Qwen3)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 1 Hugging Face likes · 40 recent downloads · licence on record: apache-2.0
@@ -212,6 +212,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Chisel hardware-construction-language coder; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Chisel and RTL code generation.
 - **Weak at:** Niche and not actively updated.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/observerw/ChiseLLM-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-32B (Q4_K_M)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-32b-q4_k_m)
 - **Popularity:** 24 recent downloads · licence on record: mit
@@ -223,7 +224,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** Instruction-tuned Verilog generators built on DeepSeek-Coder-6.7B, CodeLlama-7B and CodeQwen1.5-7B, trained on Verilog paired with multi-level summaries written by another LLM.
 - **Good at:** Plain spec-to-Verilog generation with small hardware needs.
 - **Weak at:** No reasoning traces and no simulator feedback loop; the authors themselves moved on to CodeV-R1.
-- **Research note (no link, unverified):** The model card still says the repo is under development; no practitioner threads found, uptake is mainly through third-party GGUF quants.
+- **Research note (no link, unverified):** The model card still says the repo is under development.
 - **Links:** [Hugging Face](https://huggingface.co/yang-z/CodeV-QW-7B) · [Paper](https://arxiv.org/abs/2407.10424)
 - **Popularity:** 3 Hugging Face likes · 25 recent downloads · licence on record: apache-2.0
 
@@ -234,7 +235,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** A CodeQwen1.5-7B fine-tune built to reduce hallucinated Verilog (wrong symbols, wrong logic) with data aligned to how HDL engineers write specs.
 - **Good at:** Attacking specific hallucination types in RTL.
 - **Weak at:** Dated base model; not updated since release.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/yangyiyao/HaVen-CodeQwen) · [Repo](https://github.com/Intelligent-Computing-Research-Group/HaVen) · [Paper](https://arxiv.org/pdf/2501.04908)
 - **Popularity:** 43 GitHub stars · 45 recent downloads
 
@@ -257,7 +258,7 @@ No open model that handles whole multi-module designs, timing-aware or power-awa
 - **What it does:** The first open Verilog-specific code models, CodeGen-multi fine-tuned on GitHub Verilog; the 2B is tiny enough for CPU.
 - **Good at:** Historical baseline and very small footprint.
 - **Weak at:** Code completion style only; far behind modern models.
-- **Research note (no link, unverified):** No threads found; cited mainly as a baseline in later papers.
+- **Research note (no link, unverified):** Cited mainly as a baseline in later papers.
 - **Links:** [Hugging Face](https://huggingface.co/shailja/fine-tuned-codegen-2B-Verilog)
 - **Popularity:** 8 Hugging Face likes · 337 recent downloads · licence on record: bigcode-openrail-m
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “As such it is _not_ an instruction model and commands like "Write a module that implements a 2-to-1 Mux." do not work well.” [source](https://huggingface.co/shailja/fine-tuned-codegen-2B-Verilog)

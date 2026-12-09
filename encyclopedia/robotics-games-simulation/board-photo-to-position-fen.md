@@ -87,7 +87,7 @@ No permissively licensed (MIT or Apache) single-model photo-to-FEN checkpoint ma
 - **What it does:** Object-detection models that find and label pieces on a board, with ONNX or TFLite exports; you convert boxes to squares and then to FEN yourself.
 - **Good at:** Fast to fine-tune on your own pieces; weights run on phones and edge devices.
 - **Weak at:** They only output boxes, so a separate board-localisation step is needed; AGPL licences on Ultralytics-based repos can be a trap.
-- **Research note (no link, unverified):** Download counts are in the hundreds to low thousands; no forum threads read.
+- **Research note (no link, unverified):** Download counts are in the hundreds to low thousands.
 - **Links:** [Hugging Face](https://huggingface.co/yamero999/chess-piece-detection-yolo11n)
 - **Popularity:** 4 Hugging Face likes · 259 recent downloads · licence on record: apache-2.0
 
@@ -112,7 +112,6 @@ No permissively licensed (MIT or Apache) single-model photo-to-FEN checkpoint ma
 - **What it does:** A framework that digitises a live game from camera frames: LAPS board detection, then CNN piece classification, with a documented runtime-versus-accuracy trade-off for embedded boards.
 - **Good at:** Fast piece classifiers chosen for small embedded computers.
 - **Weak at:** Dated and AGPL-3.0 copyleft.
-- **Research note (no link, unverified):** No forum threads read.
 - **Links:** [Repo](https://github.com/davidmallasen/LiveChess2FEN)
 - **Popularity:** 96 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/davidmallasen/LiveChess2FEN/pull/16)
@@ -124,7 +123,6 @@ No permissively licensed (MIT or Apache) single-model photo-to-FEN checkpoint ma
 - **What it does:** An early Reddit chess bot that predicted FEN from screenshots of 2D digital boards.
 - **Good at:** Historical reference for screenshot-only recognition.
 - **Weak at:** Cannot read real photos and uses old TensorFlow.
-- **Research note (no link, unverified):** No recent discussion.
 - **Links:** [Repo](https://github.com/Elucidation/tensorflow_chessbot)
 - **Popularity:** 567 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A TensorFlow Convolutional Neural Network algorithm trained on 32x32 grayscale chess tiles predicts chessboards layouts from online chessboard screenshots.” [source](https://github.com/Elucidation/tensorflow_chessbot)

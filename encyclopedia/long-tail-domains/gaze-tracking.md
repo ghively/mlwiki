@@ -63,7 +63,7 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** Gaze target estimation: given an image and a person's head box, predicts where in the scene that person is looking, using a frozen large pre-trained image encoder and a light decoder.
 - **Good at:** Social-scene analysis (who looks at what) with a small trainable part; CVPR 2025 highlight with MIT code.
 - **Weak at:** Not a screen-point tracker and not meant for live cursor control; the encoder choice sets the memory cost.
-- **Research note (no link, unverified):** No forum threads read; mostly cited from the paper and repo.
+- **Research note (no link, unverified):** Mostly cited from the paper and repo.
 - **Links:** [Repo](https://github.com/fkryan/gazelle) · [Paper](https://arxiv.org/abs/2412.09586)
 - **Popularity:** 885 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is the official implementation for Gaze-LLE, a transformer approach for estimating gaze targets that leverages the power of pretrained visual foundation models.” “Gaze-LLE provides a streamlined gaze architecture that learns only a lightweight gaze decoder on top of a frozen, pretrained visual encoder (DINOv2).” [source](https://github.com/fkryan/gazelle)
@@ -89,7 +89,7 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** Pythonic webcam eye-tracking library with a newer browser version (GazeFollower2). Aimed at research experiments needing gaze points.
 - **Good at:** Active development through December 2026 and a browser variant.
 - **Weak at:** Non-commercial licence.
-- **Research note (no link, unverified):** No forum feedback read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/GanchengZhu/GazeFollower)
 - **Popularity:** 44 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “GazeFollower is a powerful and easy-to-use gaze tracking system designed specifically for use with web cameras.” [source](https://github.com/GanchengZhu/GazeFollower)
@@ -101,7 +101,7 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** TFLite model (float16 and int8) estimating where on a phone screen you are looking, with single-eye and dual-eye variants trained with low-light and glasses augmentation.
 - **Good at:** Very small phone-ready files.
 - **Weak at:** Single-author project; accuracy claims are the author's own.
-- **Research note (no link, unverified):** No third-party reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/BcantCode/GazeInceptionLite)
 - **Popularity:** 1 Hugging Face likes · 160 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Lightweight TFLite model that estimates where you're looking on a mobile phone screen.” [source](https://huggingface.co/BcantCode/GazeInceptionLite)
@@ -113,7 +113,6 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** Gaze-target estimation head (where in the scene a person looks) trained on GazeFollow on top of frozen DINOv2-large; cites arXiv 2603.06256.
 - **Good at:** Scene-level gaze targets; checkpoint itself is tiny.
 - **Weak at:** Needs the DINOv2-large backbone downloaded separately; almost no usage reports.
-- **What people say:** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/zdai257/GazeMoE)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/dinov2-large](https://huggingface.co/facebook/dinov2-large)
 - **Discussion:** [1](https://huggingface.co/zdai257/GazeMoE)
@@ -140,7 +139,6 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** 48 MB fp16 TFLite conversion of L2CS-Net trained on Gaze360, tagged for Android and GPU delegates.
 - **Good at:** On-phone gaze direction from a face crop without PyTorch.
 - **Weak at:** Needs an external face detector and crop; no model card prose.
-- **What people say:** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/L2CS-Gaze360-LiteRT)
 - **Discussion:** [1](https://huggingface.co/litert-community/L2CS-Gaze360-LiteRT)
 - **Popularity:** 1 Hugging Face likes · 97 recent downloads · licence on record: mit
@@ -243,7 +241,7 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** Pre-exported gaze pitch and yaw model from eye images, optimised for Qualcomm devices, based on the david-wb gaze-estimation EyeNet.
 - **Good at:** On-device NPU deployment on Snapdragon phones.
 - **Weak at:** Needs eye crops and a separate face pipeline; Qualcomm-targeted exports.
-- **Research note (no link, unverified):** No forum feedback read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/EyeGaze)
 - **Popularity:** 2 Hugging Face likes · licence on record: bsd-3-clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Predicts gaze direction (pitch, yaw) from 96x160 grayscale eye images using the EyeNet model.” [source](https://huggingface.co/qualcomm/EyeGaze)
@@ -268,7 +266,7 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** Python face-analysis library on ONNX Runtime covering detection, landmarks, recognition, gaze, attributes and anti-spoofing in one install; gaze uses the MobileGaze models.
 - **Good at:** One pip install gives face boxes plus gaze direction on CPU, Apple Silicon or CUDA.
 - **Weak at:** Gaze is one of 15 tasks and gets less attention than detection and recognition; weights download on first use.
-- **What people say:** Most-starred active repo under the GitHub gaze-estimation topic page I read.
+- **What people say:** Most-starred active repo under the GitHub gaze-estimation topic page read.
 - **Links:** [Repo](https://github.com/yakhyo/uniface)
 - **Discussion:** [1](https://github.com/topics/gaze-estimation)
 - **Popularity:** 2,362 GitHub stars · licence on record: MIT
@@ -293,7 +291,7 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **What it does:** Takes left-eye crop, right-eye crop and head-pose angles and outputs a 3D gaze vector. The Open Model Zoo is now in maintenance mode as a source of models.
 - **Good at:** Tiny and fast on Intel CPUs and NPUs; clear input and output definitions.
 - **Weak at:** Needs separate face, landmark and head-pose models; no longer a growing zoo.
-- **Research note (no link, unverified):** No recent discussion read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/openvinotoolkit/open_model_zoo)
 - **Popularity:** 4,446 GitHub stars · licence on record: Apache-2.0
 

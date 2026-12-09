@@ -151,6 +151,7 @@ Cellpose and StarDist remain the two standard local tools; Cellpose-SAM (Cellpos
 - **What it does:** Otsu or adaptive thresholding followed by distance-transform watershed, the classic non-neural way to segment well-separated nuclei.
 - **Good at:** No training, tiny footprint, easy to explain.
 - **Weak at:** Breaks down on dense, touching or low-contrast cells.
+- **Research note (no link, unverified):** Often used as the baseline to check a deep model is actually needed.
 
 ### StarDist
 
@@ -184,6 +185,7 @@ Cellpose and StarDist remain the two standard local tools; Cellpose-SAM (Cellpos
 - **What it does:** Self-supervised denoising from a single noisy image: it learns to predict a pixel from its neighbours, so no clean targets are needed.
 - **Good at:** Denoises fluorescence images with no paired data; very few training images.
 - **Weak at:** Cannot remove structured noise; original repo not updated since late 2024; superseded by CAREamics.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/juglab/n2v)
 - **Popularity:** 498 GitHub stars
 

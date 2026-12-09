@@ -63,7 +63,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** Qwen3 models distilled from a large teacher model on one narrow task: natural-language question to SQL; the 0.6B runs almost anywhere and the 4B is the practical local option.
 - **Good at:** A tiny dedicated text-to-SQL model for a known schema when a 7B is too heavy.
 - **Weak at:** Trained on a single fixed task and data distribution; check new schemas carefully and execute SQL in a read-only sandbox.
-- **Research note (no link, unverified):** Small but real interest (the 4B has double-digit likes); vendor-authored evaluation only, no independent threads found.
+- **Research note (no link, unverified):** Small but real interest (the 4B has double-digit likes); vendor-authored evaluation only.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
 - **Popularity:** 13 Hugging Face likes · 42 recent downloads · licence on record: apache-2.0
@@ -86,7 +86,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** Qwen2.5-Coder-based text-to-SQL models trained on a large synthetic multi-database corpus; the 7B and 14B fit 16 GB quantised.
 - **Good at:** Turning questions plus a schema into executable SQL, the dependable route for table QA over databases.
 - **Weak at:** Needs the schema and a database to run against; spreadsheets must be loaded into SQL first.
-- **Research note (no link, unverified):** Appears mostly in GGUF uploads; no forum thread read.
+- **Research note (no link, unverified):** Appears mostly in GGUF uploads.
 - **Links:** [Hugging Face](https://huggingface.co/seeklhy/OmniSQL-7B)
 - **Popularity:** 20 Hugging Face likes · 2,215 recent downloads · licence on record: apache-2.0
 
@@ -111,7 +111,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** A general code model that many people use directly as the 'write SQL or pandas, then execute it' engine for spreadsheet questions.
 - **Good at:** Writing SQL and pandas for CSV and Excel questions with a schema in the prompt; huge community support.
 - **Weak at:** Not trained specifically for tables; needs the schema and sample rows in the prompt and a sandboxed executor.
-- **What people say:** Practitioners mostly use Qwen2.5-Coder-7B-Instruct as a small local coding model, and it is described as strong for its size and a sweet spot for fast completions, though one person says not to expect more than glorified autocompletion. One user found its generated code ran but still gave a wrong answer on a puzzle, and another saw it refuse a question about Tiananmen Square. No comment discusses spreadsheet or table question answering specifically.
+- **What people say:** Practitioners mostly use Qwen2.5-Coder-7B-Instruct as a small local coding model, and it is described as strong for its size and a sweet spot for fast completions, though one person says not to expect more than glorified autocompletion. One user found its generated code ran but still gave a wrong answer on a puzzle, and another saw it refuse a question about Tiananmen Square.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder 7B (base)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-7b-base); others here built on it: [VeriPrefer (preference-tuned Verilog coders)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#veriprefer-preference-tuned-verilog-coders), [SWE-agent-LM-7B](../mid-size-single-job-llms/small-coding-agents.md#swe-agent-lm-7b), [Arctic-Text2SQL-R1-7B](../documents-text/table-question-answering-legacy.md#arctic-text2sql-r1-7b), [NextCoder (7B, 14B)](../mid-size-single-job-llms/small-coding-agents.md#nextcoder-7b-14b), [nomic-embed-code](../retrieval-embeddings/code-embeddings-and-code-search.md#nomic-embed-code), [ChiseLLM (7B, 32B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#chisellm-7b-32b) and 6 more
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42463483) · [2](https://news.ycombinator.com/item?id=45775708) · [3](https://news.ycombinator.com/item?id=44225190) · [4](https://news.ycombinator.com/item?id=42859730)
@@ -152,7 +152,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** Qwen3-8B trained with reinforcement learning (GRPO-style) and a hybrid reward for multi-step table reasoning, SQL and code execution through a built-in interpreter; plans in think tags then calls tools.
 - **Good at:** Multi-step data analysis where the model queries files and reads results back.
 - **Weak at:** Chinese-heavy data; static knowledge; chat template quirks around the think tag; only community GGUFs.
-- **Research note (no link, unverified):** Very new with little discussion; community GGUF quants have appeared.
+- **Research note (no link, unverified):** Community GGUF quants have appeared.
 - **Links:** [Hugging Face](https://huggingface.co/tablegpt/TableGPT-R1)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 11 Hugging Face likes · 58 recent downloads · licence on record: apache-2.0
@@ -181,7 +181,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** Llama-2-7B fine-tuned on DuckDB SQL dialect questions, useful for querying local CSV and Parquet through DuckDB.
 - **Good at:** DuckDB-flavoured SQL over local files.
 - **Weak at:** Llama-2 base and a narrow dialect.
-- **Research note (no link, unverified):** Only GGUF quants found; no forum thread read.
+- **Research note (no link, unverified):** Only GGUF quants found.
 - **Links:** [Hugging Face](https://huggingface.co/QuantFactory/DuckDB-NSQL-7B-v0.1-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [meta-llama/Llama-2-7b](https://huggingface.co/meta-llama/Llama-2-7b)
 - **Popularity:** 4 Hugging Face likes · 643 recent downloads · licence on record: llama2
@@ -207,7 +207,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** BART-large pre-trained on both natural and synthetic table QA data to work with few labelled examples; checkpoints for WTQ and WikiSQL.
 - **Good at:** Few-shot table QA research baselines.
 - **Weak at:** Low adoption and no updates since 2022.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/neulab/omnitab-large-finetuned-wtq)
 - **Popularity:** 7 Hugging Face likes · 63 recent downloads
 
@@ -242,7 +242,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** BERT jointly pre-trained on text and table rows to produce table-aware representations for semantic parsing.
 - **Good at:** Historical encoder for text-to-SQL parsers.
 - **Weak at:** Archived since 2021; not an end-to-end QA model.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/facebookresearch/TaBERT)
 - **Popularity:** 612 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository contains source code for the TaBERT model, a pre-trained language model for learning joint representations of natural language utterances and (semi-)structured tables for semantic parsing.” “TaBERT is pre-trained on a massive corpus of 26M Web tables and their associated natural language context, and could be used as a drop-in replacement of a semantic parsers original encoder to compute representations for utterances and table schemas (columns).” [source](https://github.com/facebookresearch/TaBERT)
@@ -255,7 +255,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** Llama-2-7B instruction-tuned on a broad table-task collection (QA, fact verification, column typing) as a generalist table model.
 - **Good at:** Research baseline for general table understanding.
 - **Weak at:** Superseded by Qwen-based table models; community quants are few.
-- **Research note (no link, unverified):** Follow-up fine-tunes on Phi-3-mini and Qwen3-8B appeared in 2025; little general discussion.
+- **Research note (no link, unverified):** Follow-up fine-tunes on Phi-3-mini and Qwen3-8B appeared in 2025.
 - **Links:** [Hugging Face](https://huggingface.co/osunlp/TableLlama) · [Repo](https://github.com/OSU-NLP-Group/TableLlama)
 - **Popularity:** 138 GitHub stars · 35 Hugging Face likes · 132 recent downloads · licence on record: cc-by-4.0
 
@@ -266,7 +266,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** Llama-2-based models for tabular manipulation in office scenarios, mixing code-execution answers for spreadsheets with text reasoning for document tables.
 - **Good at:** Spreadsheet and document-table tasks with a generated-code path.
 - **Weak at:** Llama-2 base is dated; licence terms are inherited.
-- **Research note (no link, unverified):** GGUF quantisations of the 7B and 13B are on the Hub; no forum thread was read.
+- **Research note (no link, unverified):** GGUF quantisations of the 7B and 13B are on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/RUCKBReasoning/TableLLM-7b) · [Repo](https://github.com/RUCKBReasoning/TableLLM)
 - **Popularity:** 256 GitHub stars · 16 Hugging Face likes · 49 recent downloads · licence on record: llama2
 - **When to use it, from the project's page** (picked by a model, not rewritten): “We evaluate the code solution generation ability of TableLLM on three benchmarks: WikiSQL, Spider and Self-created table operation benchmark.” [source](https://huggingface.co/RUCKBReasoning/TableLLM-7b)
@@ -291,7 +291,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **What it does:** BART pre-trained to imitate a SQL executor over synthetic queries, then fine-tuned for WikiSQL, WTQ and related table QA tasks.
 - **Good at:** Answer generation (not just cell selection) over small tables on CPU.
 - **Weak at:** Short table context; repo archived; surpassed by code-generating LLMs.
-- **Research note (no link, unverified):** No recent community discussion found; mostly appears in older pipeline examples.
+- **Research note (no link, unverified):** Mostly appears in older pipeline examples.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/tapex-large-finetuned-wtq) · [Repo](https://github.com/microsoft/Table-Pretraining)
 - **Popularity:** 300 GitHub stars · 80 Hugging Face likes · 904 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “TAPEX realizes table pre-training by learning a neural SQL executor over a synthetic corpus, which is obtained by automatically synthesizing executable SQL queries.” “TAPEX is based on the BART architecture, the transformer encoder-decoder (seq2seq) model with a bidirectional (BERT-like) encoder and an autoregressive (GPT-like) decoder.” [source](https://huggingface.co/microsoft/tapex-large-finetuned-wtq)

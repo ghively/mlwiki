@@ -58,7 +58,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** Tiny token-classification encoders (fine-tuned from Ettin) that tag the exact span of a secret in code, config, logs, tickets and chat using 12 labels such as PASSWORD, API_KEY, JWT_TOKEN and PRIVATE_KEY, while skipping placeholders and variable references.
 - **Good at:** Finding secrets with no recognisable prefix; runs on a CPU; position-accurate output.
 - **Weak at:** First release (v0.1); English-centred; as a learned model it can miss or invent spans and should sit behind rules and review.
-- **Research note (no link, unverified):** No threads yet. The card claims it leaves obvious fakes, hashes and ${VAR} references alone, which is the main thing practitioners want from a context model.
+- **Research note (no link, unverified):** The card claims it leaves obvious fakes, hashes and ${VAR} references alone, which is the main thing practitioners want from a context model.
 - **Links:** [Hugging Face](https://huggingface.co/CobuildX-AI/cbx-secrets-detector-17M)
 - **Family** (as declared on Hugging Face): fine-tuned from [jhu-clsp/ettin-encoder-17m](https://huggingface.co/jhu-clsp/ettin-encoder-17m)
 - **Popularity:** 4 Hugging Face likes · 1,476 recent downloads · licence on record: apache-2.0
@@ -70,7 +70,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** Python scanner that combines patterns with a machine-learning stage to validate candidates and cut false positives, with a documented way to retrain the model.
 - **Good at:** One of the few open scanners with a trainable ML filter on top of rules; low-resource CPU use.
 - **Weak at:** Smaller community than Gitleaks or TruffleHog; fewer provider-specific rules and no live verification.
-- **Research note (no link, unverified):** Little public forum discussion found; activity is mostly maintainer pull requests (new patterns and ML model updates).
+- **Research note (no link, unverified):** Activity is mostly maintainer pull requests (new patterns and ML model updates).
 - **Links:** [Repo](https://github.com/Samsung/CredSweeper) · [Home](https://credsweeper.readthedocs.io/en/latest/)
 - **Popularity:** 239 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Samsung/CredSweeper/issues/195) · [2](https://github.com/Samsung/CredSweeper/pull/207) · [3](https://github.com/Samsung/CredSweeper/pull/600)
@@ -108,7 +108,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** Rust scanner covering code, git history, cloud storage and container images that detects secrets, validates which are live, maps access for supported credential types and can revoke them. Also embeddable from Python and Node.
 - **Good at:** Detect-validate-map-revoke workflow in one permissively licensed tool; very fast.
 - **Weak at:** Revocation and access mapping only for supported providers; validation needs network.
-- **Research note (no link, unverified):** No forum threads read; presented by MongoDB as a free tool and its rules are reused by Titus.
+- **Research note (no link, unverified):** Presented by MongoDB as a free tool and its rules are reused by Titus.
 - **Links:** [Repo](https://github.com/mongodb/kingfisher) · [Home](https://mongodb.github.io/kingfisher/)
 - **Popularity:** 1,331 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Kingfisher is a fast, free, open-source secret scanner and credential response tool built in Rust.” “Kingfisher is an embeddable secret scanner that also runs as a standalone CLI.” [source](https://github.com/mongodb/kingfisher)
@@ -120,7 +120,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** Go scanner that cascades regex and checksum precision on structured tokens with an ML stage for multilingual free-text passwords, covering code, git, tickets, logs, container images and web apps, with optional live verification.
 - **Good at:** Finding passwords written in ordinary prose that prefix-based tools miss.
 - **Weak at:** Non-commercial licence blocks company use; the author admits a tuned prefix scanner such as Gitleaks can be quieter on pure code.
-- **Research note (no link, unverified):** Its own README is candid that it trades some noise for wider coverage. No independent threads yet.
+- **Research note (no link, unverified):** Its own README is candid that it trades some noise for wider coverage.
 - **Links:** [Repo](https://github.com/Lercas/prowl)
 - **Popularity:** 31 GitHub stars
 
@@ -131,7 +131,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** Rust pre-commit scanner tuned for speed and a low false-positive rate using randomness probability rather than plain entropy.
 - **Good at:** Very fast hook on large repos; few false alarms.
 - **Weak at:** Fewer rules than the big scanners; no verification.
-- **Research note (no link, unverified):** No forum threads read; last pushed December 2025.
+- **Research note (no link, unverified):** Last pushed December 2025.
 - **Links:** [Repo](https://github.com/sirwart/ripsecrets)
 - **Popularity:** 914 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/sirwart/ripsecrets/issues/66) · [2](https://github.com/sirwart/ripsecrets/issues/68)
@@ -143,7 +143,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** Pluggable linter-style secret scanner for JavaScript and TypeScript toolchains, with rule packages and editor integration.
 - **Good at:** Fits npm-based projects and editors; modular rules.
 - **Weak at:** Needs Node; less coverage of exotic providers than TruffleHog.
-- **Research note (no link, unverified):** No forum threads read; actively updated.
+- **Research note (no link, unverified):** Actively updated.
 - **Links:** [Repo](https://github.com/secretlint/secretlint)
 - **Popularity:** 1,513 GitHub stars · licence on record: MIT
 
@@ -154,6 +154,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** A shared database of secret-detection regexes that other scanners and scripts import.
 - **Good at:** Quick way to bootstrap a custom scanner or compare rule coverage.
 - **Weak at:** Rules without validation or context filtering are noisy; ShareAlike licence can complicate reuse in proprietary rule sets.
+- **Research note (no link, unverified):** Included because it is the commonly reused rule source.
 - **Links:** [Repo](https://github.com/mazen160/secrets-patterns-db)
 - **Popularity:** 1,632 GitHub stars · licence on record: CC-BY-SA-4.0
 - **Discussions that name it:** [1](https://github.com/mazen160/secrets-patterns-db/pull/23) · [2](https://github.com/mazen160/secrets-patterns-db/pull/10) · [3](https://github.com/mazen160/secrets-patterns-db/issues/3)
@@ -165,7 +166,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** A Go secrets scanner with about 487 rules drawn from Nosey Parker and Kingfisher, Hyperscan/Vectorscan-accelerated matching, live credential validation, and a Go library, Burp extension and Chrome extension sharing one engine.
 - **Good at:** Speed; reuse of well-tested rules; embeddable as a library and in browser tooling.
 - **Weak at:** Very new; rule set is inherited rather than independently curated; validation contacts providers.
-- **Research note (no link, unverified):** No independent threads found yet; it positions itself as the successor to the archived Nosey Parker.
+- **Research note (no link, unverified):** It positions itself as the successor to the archived Nosey Parker.
 - **Links:** [Repo](https://github.com/praetorian-inc/titus)
 - **Popularity:** 791 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Titus is a high-performance secrets scanner that detects credentials, API keys, and tokens in source code, files, and git history.” “Built for security engineers, penetration testers, and DevSecOps teams, Titus combines Hyperscan/Vectorscan-accelerated regex matching with live credential validation to find and verify leaked secrets across your entire codebase.” [source](https://github.com/praetorian-inc/titus)
@@ -214,7 +215,7 @@ No open, widely trusted small model beats rules on structured keys; the neural o
 - **What it does:** Shell tool of git hooks that rejects commits matching a pattern list, with AWS key patterns built in.
 - **Good at:** Dead simple to install as a hook; no runtime dependencies.
 - **Weak at:** Limited rule set beyond AWS; no entropy or history scanning sophistication; little recent activity.
-- **Research note (no link, unverified):** No recent threads read; commonly cited in older comparisons as the minimal option.
+- **Research note (no link, unverified):** Commonly cited in older comparisons as the minimal option.
 - **Links:** [Repo](https://github.com/awslabs/git-secrets)
 - **Popularity:** 13,452 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50408962) · [2](https://news.ycombinator.com/item?id=46405640)

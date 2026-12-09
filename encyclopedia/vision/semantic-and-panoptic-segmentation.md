@@ -67,6 +67,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Apple-converted DETR-ResNet50 semantic segmentation packaged as a Core ML model.
 - **Good at:** Direct drop-in for iOS and macOS apps using the Neural Engine.
 - **Weak at:** Single fixed model; older architecture.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/apple/coreml-detr-semantic-segmentation)
 - **Popularity:** 35 Hugging Face likes · 877 recent downloads · licence on record: apache-2.0
 
@@ -77,6 +78,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Detection and segmentation platform that hosts Panoptic FPN, Mask2Former, Panoptic-DeepLab and MaskDINO-style research code.
 - **Good at:** Mature, well-documented panoptic training pipeline.
 - **Weak at:** Heavy install and aging code; new research is moving to transformers-native or plain-ViT repos.
+- **Research note (no link, unverified):** Repo still receives commits in 2026.
 - **Links:** [Repo](https://github.com/facebookresearch/detectron2)
 - **Popularity:** 35,016 GitHub stars · licence on record: Apache-2.0
 
@@ -123,6 +125,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Interactive pixel-classification app: you paint a few brush strokes and a random forest on hand-crafted filters labels the rest of the image or volume.
 - **Good at:** Works with a handful of labels, no GPU, great for microscopy and odd domains where no pre-trained model exists.
 - **Weak at:** Hand-crafted features cap accuracy on complex natural scenes; GUI-centred, not a library for pipelines.
+- **Research note (no link, unverified):** The repo is committed to on the day of research, so it is clearly still maintained.
 - **Links:** [Repo](https://github.com/ilastik/ilastik)
 - **Popularity:** 421 GitHub stars
 
@@ -133,6 +136,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** On-device segmentation task with small bundled models (selfie, hair, multi-class) for Android, iOS, web and Python.
 - **Good at:** Runs at video rate on phones and in the browser; zero-setup SDK.
 - **Weak at:** Few classes; not meant for scene-parsing accuracy; Google-defined model set.
+- **Research note (no link, unverified):** The repo is one of the most active in this catalog (commits on the day of research).
 - **Links:** [Repo](https://github.com/google-ai-edge/mediapipe)
 - **Popularity:** 37,998 GitHub stars · licence on record: Apache-2.0
 
@@ -143,6 +147,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Classic box-or-scribble guided foreground extraction (GrabCut) and marker-based watershed implemented in the standard CV library.
 - **Good at:** Everywhere, tiny, and still a sensible baseline for clean backgrounds.
 - **Weak at:** Needs user hints; breaks on cluttered scenes.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -153,6 +158,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Segmentation toolkit and model zoo with lightweight real-time networks, human-segmentation models and export to Paddle Lite and ONNX.
 - **Good at:** Mobile and edge deployment, big zoo with permissive licence, strong in China-region toolchains.
 - **Weak at:** Paddle framework is less common in Western stacks; fewer English community write-ups.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/PaddlePaddle/PaddleSeg)
 - **Popularity:** 9,419 GitHub stars · licence on record: Apache-2.0
 
@@ -189,6 +195,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Classical algorithms that cut an image into regions or superpixels using colour and edge statistics, no training.
 - **Good at:** Instant, deterministic, no model download; good for pre-segmentation and label propagation.
 - **Weak at:** Does not know what objects are; fails on texture and lighting changes.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/scikit-image/scikit-image)
 - **Popularity:** 6,645 GitHub stars
 
@@ -212,6 +219,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Community SegFormer fine-tunes that label garment parts and face regions (skin, hair, eyes, lips), the common first step in try-on and portrait-editing pipelines.
 - **Good at:** Tiny, CPU-friendly and used by hundreds of thousands of downloads.
 - **Weak at:** Licences are unclear on the cards; fixed small label sets; trained on limited datasets.
+- **Research note (no link, unverified):** The Hub shows the clothes model at over 300k downloads and 500 likes, the face-parsing model at over 130k downloads.
 - **Links:** [Hugging Face](https://huggingface.co/mattmdjaga/segformer_b2_clothes)
 - **Popularity:** 516 Hugging Face likes · 381,479 recent downloads · licence on record: other
 
@@ -222,6 +230,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** PyTorch library that pairs decoders (U-Net, FPN, DeepLabV3+, UPerNet, Segformer-style) with 500+ pre-trained encoders for custom semantic segmentation.
 - **Good at:** The quickest way to train a custom segmentation model on your own masks; active releases; good ONNX export.
 - **Weak at:** Ships architectures, not ready general-purpose checkpoints; you supply the labelled data.
+- **Research note (no link, unverified):** Repo is actively committed (late November 2026) and widely used in Kaggle-style pipelines.
 - **Links:** [Repo](https://github.com/qubvel-org/segmentation_models.pytorch)
 - **Popularity:** 11,822 GitHub stars · licence on record: MIT
 
@@ -232,6 +241,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Instance segmentation heads on the YOLO detectors with the most polished train/export workflow (ONNX, TensorRT, Core ML, TFLite, NCNN, OpenVINO).
 - **Good at:** Fast and easy to train on a few hundred labelled images and to deploy almost anywhere.
 - **Weak at:** AGPL is a trap for closed products; instance masks only, not stuff classes.
+- **Research note (no link, unverified):** The repo is the most-starred project in this section and receives commits daily.
 - **Links:** [Repo](https://github.com/ultralytics/ultralytics)
 - **Popularity:** 63,976 GitHub stars · licence on record: AGPL-3.0
 
@@ -242,6 +252,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Open-vocabulary semantic segmentation through cost aggregation over CLIP image-text similarity.
 - **Good at:** Segments by arbitrary class names without per-class training and gives dense class maps (not just one mask).
 - **Weak at:** Repo inactive since April 2024; heavy research stack.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cvlab-kaist/CAT-Seg)
 - **Popularity:** 399 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “We introduce cost aggregation to open-vocabulary semantic segmentation, which jointly aggregates both image and text modalities within the matching cost.” [source](https://github.com/cvlab-kaist/CAT-Seg)
@@ -253,6 +264,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Produces a binary mask for any text phrase or example image by adding a small decoder on top of CLIP.
 - **Good at:** Zero-shot masks for arbitrary words with no training; very easy to use from transformers; extremely widely embedded in inpainting pipelines.
 - **Weak at:** Coarse, low-resolution masks; unreliable on small objects and abstract phrases. The original repo has not been pushed since January 2024; use the transformers port.
+- **Research note (no link, unverified):** The Hub shows well over a hundred million downloads, so it is probably the most-deployed open-vocabulary mask generator, mainly as a quick text-to-mask step inside larger workflows.
 - **Links:** [Hugging Face](https://huggingface.co/CIDAS/clipseg-rd64-refined) · [Repo](https://github.com/timojl/clipseg) · [Paper](https://arxiv.org/abs/2112.10003)
 - **Popularity:** 1,338 GitHub stars · 141 Hugging Face likes · 310,390 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This model is intended for zero-shot and one-shot image segmentation.” [source](https://huggingface.co/CIDAS/clipseg-rd64-refined)
@@ -264,6 +276,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Deep dual-resolution network aimed at real-time Cityscapes/CamVid segmentation.
 - **Good at:** Fast on edge hardware; still used as a baseline in embedded pipelines.
 - **Weak at:** Superseded by PIDNet and plain-ViT models; repo inactive since 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ydhongHIT/DDRNet)
 - **Popularity:** 493 GitHub stars · licence on record: MIT
 
@@ -274,6 +287,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Pretrained DeepLabV3 and V3+ with ResNet and MobileNet backbones for Pascal VOC and Cityscapes.
 - **Good at:** Simple baseline that runs on a CPU; MobileNet variant is phone-sized.
 - **Weak at:** Dated accuracy; repo untouched since 2022.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/VainF/DeepLabV3Plus-Pytorch)
 - **Popularity:** 2,712 GitHub stars · licence on record: MIT
 
@@ -284,7 +298,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Lightweight ReLU-linear-attention segmentation backbone with pretrained Cityscapes and ADE20K models and export scripts.
 - **Good at:** Built for speed on GPUs and edge devices; the same family also gave EfficientViT-SAM.
 - **Weak at:** The authors announced in September 2025 they no longer maintain the codebase and moved work to DC-Gen; closed class lists.
-- **Research note (no link, unverified):** No forum thread read. The repo README itself says the codebase is no longer maintained, so expect to pin old dependencies.
+- **Research note (no link, unverified):** The repo README itself says the codebase is no longer maintained, so expect to pin old dependencies.
 - **Links:** [Repo](https://github.com/mit-han-lab/efficientvit) · [Paper](https://arxiv.org/abs/2205.14756)
 - **Popularity:** 3,380 GitHub stars · licence on record: Apache-2.0
 
@@ -295,6 +309,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Masked-attention mask transformer that handles semantic, instance and panoptic segmentation with one architecture; the long-time reference universal segmenter.
 - **Good at:** Panoptic output on COCO, ADE20K, Cityscapes and Mapillary Vistas with ready checkpoints in transformers; strong accuracy for its size.
 - **Weak at:** Repo was archived in 2024; heavier and slower than EoMT-style plain-ViT models; training needs the Detectron2 stack.
+- **Research note (no link, unverified):** It is still among the most downloaded segmentation checkpoints on the Hub (the Mapillary and ADE variants have hundreds of thousands of downloads) because transformers ships it, even though the source repo is archived.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/mask2former-swin-tiny-coco-instance) · [Repo](https://github.com/facebookresearch/Mask2Former) · [Paper](https://arxiv.org/abs/2112.01527)
 - **Popularity:** 3,411 GitHub stars · 19 Hugging Face likes · 203,064 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Mask2Former addresses instance, semantic and panoptic segmentation with the same paradigm: by predicting a set of masks and corresponding labels.” [source](https://huggingface.co/facebook/mask2former-swin-tiny-coco-instance)
@@ -306,6 +321,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Large benchmark toolbox with dozens of segmentation architectures (UperNet, DeepLabV3+, SegFormer, PIDNet and more) and config-driven training.
 - **Good at:** Reproducible reference implementations and a big zoo of configs.
 - **Weak at:** Last pushed in August 2024; tied to the OpenMMLab dependency stack that is awkward to install on new CUDA versions.
+- **Research note (no link, unverified):** Repo activity has stopped, so expect to pin old PyTorch versions.
 - **Links:** [Repo](https://github.com/open-mmlab/mmsegmentation)
 - **Popularity:** 9,989 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MMSegmentation is an open source semantic segmentation toolbox based on PyTorch.” [source](https://github.com/open-mmlab/mmsegmentation)
@@ -317,6 +333,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** One model trained once that switches between semantic, instance and panoptic output through a text task token.
 - **Good at:** Single checkpoint covers all three tasks on ADE20K, Cityscapes and COCO; permissive MIT licence.
 - **Weak at:** Large backbones only in the official release; last repo activity in late 2024.
+- **Research note (no link, unverified):** Many Hugging Face Spaces (room painters, interior tools, tree-canopy demos) build on the ADE20K Swin-L checkpoint, which suggests it is the go-to for scene-parsing demos.
 - **Links:** [Hugging Face](https://huggingface.co/shi-labs/oneformer_ade20k_swin_large) · [Repo](https://github.com/SHI-Labs/OneFormer) · [Paper](https://arxiv.org/abs/2211.06220)
 - **Popularity:** 1,746 GitHub stars · 39 Hugging Face likes · 64,662 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “OneFormer is the first multi-task universal image segmentation framework.” [source](https://huggingface.co/shi-labs/oneformer_ade20k_swin_large)
@@ -328,6 +345,7 @@ No permissively licensed small general-purpose panoptic model with a recent chec
 - **What it does:** Human body-part and clothing parsing network pretrained on LIP, ATR and Pascal-Person-Part.
 - **Good at:** Standard parser behind many virtual try-on datasets.
 - **Weak at:** Repo untouched since August 2024; trained on older datasets.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/GoGoDuck912/Self-Correction-Human-Parsing)
 - **Popularity:** 1,268 GitHub stars · licence on record: MIT
 

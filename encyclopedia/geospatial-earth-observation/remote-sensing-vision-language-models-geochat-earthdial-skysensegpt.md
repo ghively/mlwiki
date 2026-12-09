@@ -40,6 +40,7 @@ No remote-sensing VLM ships with a clean permissive licence, a quantized one-com
 - **What it does:** A 2B Qwen2-VL model adapted to remote-sensing visual instructions, with community GGUF quantizations for llama.cpp-style runtimes.
 - **Good at:** Running a remote-sensing VLM on CPU or a small GPU.
 - **Weak at:** Small model; GGUF vision support depends on the runtime.
+- **Research note (no link, unverified):** Hundreds of downloads of the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/remote-sensing-Qwen2-VL-2B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [AdaptLLM/remote-sensing-Qwen2-VL-2B-Instruct](https://huggingface.co/AdaptLLM/remote-sensing-Qwen2-VL-2B-Instruct)
 - **Popularity:** 348 recent downloads · licence on record: apache-2.0
@@ -51,6 +52,7 @@ No remote-sensing VLM ships with a clean permissive licence, a quantized one-com
 - **What it does:** Qwen2.5-VL-3B post-trained on remote-sensing visual instructions, so it behaves like a stock modern VLM with better aerial image knowledge.
 - **Good at:** A familiar transformers pipeline and a base model that already supports high-resolution inputs.
 - **Weak at:** The Qwen research licence limits commercial use; the card shows no remote-sensing-specific grounding abilities.
+- **Research note (no link, unverified):** Modest uptake (hundreds of downloads).
 - **Links:** [Hugging Face](https://huggingface.co/AdaptLLM/remote-sensing-Qwen2.5-VL-3B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b)
 - **Popularity:** 7 Hugging Face likes · 654 recent downloads
@@ -113,6 +115,7 @@ No remote-sensing VLM ships with a clean permissive licence, a quantized one-com
 - **What it does:** General vision-language model that can caption, answer questions about and ground objects in aerial and satellite images without remote-sensing-specific training.
 - **Good at:** Strong general image understanding and OCR on maps; Q4_K_M GGUF is 19.8 GB plus a 1.2 GB mmproj, so about 22 GB with context.
 - **Weak at:** Not trained on multispectral, SAR or oblique-free overhead imagery; small-object counting and fine land-cover classes are unreliable without fine-tuning.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -176,7 +179,7 @@ No remote-sensing VLM ships with a clean permissive licence, a quantized one-com
 - **What it does:** A 7B remote-sensing vision-language model trained with honesty-oriented data so it can say when an object is not present. A GGUF conversion exists on the Hub.
 - **Good at:** Question answering and refusal when the object is absent.
 - **Weak at:** Sparse documentation; no licence on the card.
-- **Research note (no link, unverified):** Little public discussion found; a small community GGUF build exists.
+- **Research note (no link, unverified):** A small community GGUF build exists.
 - **Links:** [Hugging Face](https://huggingface.co/FitzPC/vhm_7B)
 - **Popularity:** 2 Hugging Face likes · 255 recent downloads
 

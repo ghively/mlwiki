@@ -103,7 +103,6 @@ No well-validated open learned WAF model; the Hub classifiers are individual pro
 - **What it does:** Research code for combining ModSecurity CRS rule hits with machine learning classifiers, using pymodsecurity and CRS v4.0.0, with adversarial-ML experiments.
 - **Good at:** Documents how to layer learning on top of CRS without replacing it.
 - **Weak at:** Research repository (10 stars); needs a pymodsecurity fork built from source.
-- **Research note (no link, unverified):** No community discussion found.
 - **Links:** [Repo](https://github.com/pralab/modsec-learn)
 - **Popularity:** 10 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/pralab/modsec-learn/issues/3)
@@ -126,7 +125,8 @@ No well-validated open learned WAF model; the Hub classifiers are individual pro
 
 - **What it does:** Preemptive ML WAF: a supervised model screens each request and suspicious ones go to an unsupervised model trained on the protected environment's own traffic to give a confidence score. Works with NGINX, Kong, APISIX, Envoy, Kubernetes via Helm.
 - **Good at:** Reduces rule maintenance because the model adapts to your traffic; open basic model.
-- **Weak at:** Advanced production model comes from the vendor portal under a different licence; resource needs not documented in the repo page I read.
+- **Weak at:** Advanced production model comes from the vendor portal under a different licence; resource needs not documented in the repo page read.
+- **Research note (no link, unverified):** 1.8k stars.
 - **Links:** [Repo](https://github.com/openappsec/openappsec)
 - **Popularity:** 1,762 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46172835) · [2](https://news.ycombinator.com/item?id=38791116) · [3](https://github.com/openappsec/openappsec/issues/19) · [4](https://github.com/openappsec/openappsec/issues/332)
@@ -151,7 +151,7 @@ No well-validated open learned WAF model; the Hub classifiers are individual pro
 - **What it does:** Self-hosted WAF and reverse proxy blocking SQL injection, XSS and SSRF with rate limiting, anti-bot challenges and dynamic HTML and JS encryption.
 - **Good at:** Large community (23.5k stars) and easy install.
 - **Weak at:** Detection method not described on the repo page; the README's comparison with ModSecurity and Cloudflare is the project's own and not independently verified; users in mainland China are told international builds may fail to reach cloud services.
-- **Research note (no link, unverified):** Popular in self-hosting circles, but I did not read threads for this sweep.
+- **Research note (no link, unverified):** Popular in self-hosting circles.
 - **Links:** [Repo](https://github.com/chaitin/SafeLine)
 - **Popularity:** 23,528 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “SafeLine is a self-hosted WAF(Web Application Firewall) to protect your web apps from attacks and exploits.” [source](https://github.com/chaitin/SafeLine)

@@ -44,7 +44,6 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** Detection and segmentation platform with a checkpoint zoo; still receives occasional pushes (October 2026).
 - **Good at:** Research baselines and instance segmentation recipes.
 - **Weak at:** Models are mostly large; slow release cadence.
-- **Research note (no link, unverified):** No commentary read.
 - **Links:** [Repo](https://github.com/facebookresearch/detectron2)
 - **Popularity:** 35,016 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=37320305) · [2](https://github.com/facebookresearch/detectron2/issues/9) · [3](https://github.com/facebookresearch/detectron2/issues/21)
@@ -70,6 +69,7 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** Intel and public pretrained models with demos, downloader and accuracy checker. The README says it is in maintenance mode as a source of models and points to OpenVINO notebooks.
 - **Good at:** Reference demos for face, pose, text and speech models on Intel CPUs and iGPUs.
 - **Weak at:** No new models; recent commits are tooling fixes (accuracy checker and ASR support).
+- **Research note (no link, unverified):** Maintenance-mode notice in the README is the main signal.
 - **Links:** [Repo](https://github.com/openvinotoolkit/open_model_zoo)
 - **Popularity:** 4,446 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/openvinotoolkit/open_model_zoo/pull/1639) · [2](https://github.com/openvinotoolkit/open_model_zoo/pull/639)
@@ -119,7 +119,6 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** Real-time multi-person pose estimator with MMDeploy export to ONNX Runtime, TensorRT and ncnn; the authors report a small variant running on a Snapdragon 865 phone.
 - **Good at:** Body and hand keypoints on CPU or phone with an Apache licence.
 - **Weak at:** MMPose last released v1.3.2 in July 2024; needs MMDeploy for non-PyTorch runtimes.
-- **Research note (no link, unverified):** No fresh community threads read in this pass.
 - **Links:** [Repo](https://github.com/open-mmlab/mmpose) · [Paper](https://arxiv.org/abs/2303.07399)
 - **Popularity:** 8,106 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MMPose is an open-source toolbox for pose estimation based on PyTorch.” [source](https://github.com/open-mmlab/mmpose)
@@ -132,7 +131,6 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** Reference implementations of official, research and community TensorFlow 2 models with an Orbit training loop.
 - **Good at:** Reading and reusing reference training code for MobileNet-class and detection models.
 - **Weak at:** TensorFlow-only and slow-moving relative to PyTorch ecosystems.
-- **Research note (no link, unverified):** No fresh practitioner threads read.
 - **Links:** [Repo](https://github.com/tensorflow/models)
 - **Popularity:** 77,630 GitHub stars
 - **Discussions that name it:** [1](https://github.com/tensorflow/models/issues/9033) · [2](https://github.com/tensorflow/models/issues/8892)
@@ -183,7 +181,6 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** MXNet-based toolkit with pretrained vision models; last push November 2024.
 - **Good at:** Historical MXNet baselines.
 - **Weak at:** MXNet is effectively gone from active use.
-- **Research note (no link, unverified):** No commentary read.
 - **Links:** [Repo](https://github.com/dmlc/gluon-cv)
 - **Popularity:** 5,913 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=20089825) · [2](https://github.com/dmlc/gluon-cv/issues/1100)
@@ -210,7 +207,6 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** YOLO-series toolbox implementing RTMDet, YOLOv5, YOLOv6, YOLOv7 and YOLOv8 on the MM stack.
 - **Good at:** Comparing YOLO variants under one training recipe.
 - **Weak at:** GPL-3.0, unlike the rest of OpenMMLab; no pushes since July 2024.
-- **Research note (no link, unverified):** No practitioner threads read.
 - **Links:** [Repo](https://github.com/open-mmlab/mmyolo)
 - **Popularity:** 3,492 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MMYOLO is an open source toolbox for YOLO series algorithms based on PyTorch and MMDetection.” “MMYOLO unifies the implementation of modules in various YOLO algorithms and provides a unified benchmark.” “MMYOLO decomposes the framework into different components where users can easily customize a model by combining different modules with various training and testing strategies.” [source](https://github.com/open-mmlab/mmyolo)
@@ -236,7 +232,7 @@ The ONNX Model Zoo repo is kept for history only: its Git LFS downloads ended on
 - **What it does:** The place the ONNX Model Zoo's models were moved to, exported from timm, torchvision, torch hub and transformers with the TurnkeyML toolchain across several opsets.
 - **Good at:** Many pre-converted vision backbones in ONNX at several opset versions.
 - **Weak at:** Latest updates are from late 2025; model cards are thin.
-- **Research note (no link, unverified):** No practitioner commentary found; the main reference is the deprecation notice in the old repo.
+- **Research note (no link, unverified):** The main reference is the deprecation notice in the old repo.
 - **Links:** [Hugging Face](https://huggingface.co/onnxmodelzoo)
 
 ### Other OpenMMLab toolboxes (MMPretrain, MMSegmentation, MMOCR, MMRotate, MMAction2, MMDeploy)

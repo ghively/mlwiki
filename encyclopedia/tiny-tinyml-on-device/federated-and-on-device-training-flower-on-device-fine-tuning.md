@@ -40,6 +40,7 @@ On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolk
 - **What it does:** An industrial-grade federated learning framework covering secure multi-party computation, homomorphic encryption and federated LLM recipes.
 - **Good at:** Cross-company deployments with a heavy security stack.
 - **Weak at:** Heavy installation; docs and community are partly in Chinese.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/FederatedAI/FATE)
 - **Popularity:** 6,112 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FATE (Federated AI Technology Enabler) is the world's first industrial grade federated learning open source framework to enable enterprises and institutions to collaborate on data while protecting data security and privacy.” “It implements secure computation protocols based on homomorphic encryption and multi-party computation (MPC).” [source](https://github.com/FederatedAI/FATE)
@@ -91,6 +92,7 @@ On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolk
 - **What it does:** An FL runtime for building secure federated applications across organisations with provisioning, privacy filters and PyTorch/TensorFlow/XGBoost workflows.
 - **Good at:** Cross-silo FL with enterprise-style provisioning and admin.
 - **Weak at:** Heavier operational setup than Flower for quick experiments.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/NVIDIA/NVFlare)
 - **Popularity:** 1,020 GitHub stars · licence on record: Apache-2.0
 
@@ -112,6 +114,7 @@ On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolk
 - **What it does:** An open framework for federated learning aimed at healthcare and enterprise collaborations, with secure aggregation and trusted-execution options.
 - **Good at:** Cross-institution workflows with a defined plan and workspace.
 - **Weak at:** Smaller community than Flower.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/securefederatedai/openfederatedlearning)
 - **Popularity:** 845 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It increases privacy by allowing collaborative model training or validation across local private datasets without ever sharing that data with a central server.” [source](https://github.com/securefederatedai/openfederatedlearning)
@@ -145,6 +148,7 @@ On-device fine-tuning on phones and MCUs has no maintained open end-to-end toolk
 - **What it does:** A scalable FL platform and benchmark with realistic datasets and device heterogeneity traces. Last push Dec 2023.
 - **Good at:** Realistic cross-device simulation.
 - **Weak at:** Not updated since 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/SymbioticLab/FedScale)
 - **Popularity:** 421 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FedScale is a scalable and extensible open-source federated learning (FL) engine and benchmark.” “FedScale (fedscale.ai) provides high-level APIs to implement FL algorithms, deploy and evaluate them at scale across diverse hardware and software backends.” [source](https://github.com/SymbioticLab/FedScale)

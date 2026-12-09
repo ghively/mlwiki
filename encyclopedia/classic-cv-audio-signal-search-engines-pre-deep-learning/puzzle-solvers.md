@@ -25,7 +25,7 @@ Maze/Sokoban/Minesweeper/Wordle solvers and jigsaw solvers were not surveyed bec
 | [OR-Tools (CP-SAT)](#or-tools-cp-sat) | library | 0.2 GB | ≤16 GB | cpu, apple | Apache-2.0 | active |
 | [python-constraint2](#python-constraint2) | library | 50 MB | ≤16 GB | cpu | BSD-2-Clause | active |
 | [rubiks-cube-NxNxN-solver and cube20src](#rubiks-cube-nxnxn-solver-and-cube20src) | classical-method | 2 GB | ≤16 GB | cpu | MIT; GPL-3.0 | maintained |
-| [Simon Tatham's Portable Puzzle Collection](#simon-tathams-portable-puzzle-collection) | tool-app | 50 MB | ≤16 GB | cpu, phone, browser | MIT (from prior knowledge; the project page could not be opened this session) | active |
+| [Simon Tatham's Portable Puzzle Collection](#simon-tathams-portable-puzzle-collection) | tool-app | 50 MB | ≤16 GB | cpu, phone, browser | MIT (from prior knowledge; the project page could not be opened) | active |
 | [SWI-Prolog (CLP(FD))](#swi-prolog-clpfd) | library | 0.1 GB | ≤16 GB | cpu, browser | BSD-2-Clause | active |
 | [Z3](#z3) | library | 0.1 GB | ≤16 GB | cpu, apple, browser | MIT (PyPI; GitHub shows no SPDX id) | active |
 | [Berkeley Crossword Solver](#berkeley-crossword-solver) | neural-model | ? | ? | nvidia | MIT | stale |
@@ -127,11 +127,11 @@ Maze/Sokoban/Minesweeper/Wordle solvers and jigsaw solvers were not surveyed bec
 
 ### Simon Tatham's Portable Puzzle Collection
 
-**tool-app** · by Simon Tatham · needs about 50 MB of memory (estimate) · runs on cpu, phone, browser · licence: MIT (from prior knowledge; the project page could not be opened this session) · released 2004 · active
+**tool-app** · by Simon Tatham · needs about 50 MB of memory (estimate) · runs on cpu, phone, browser · licence: MIT (from prior knowledge; the project page could not be opened) · released 2004 · active
 
 - **What it does:** A collection of small single-player puzzle games with built-in solvers and generators for each puzzle, in C with ports to desktop, Android and the web. Listed from prior knowledge.
 - **Good at:** Reference implementations of puzzle generators and solvers in compact C code.
-- **Weak at:** Not verified in this session; not a general-purpose solver.
+- **Weak at:** Not verified; not a general-purpose solver.
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9041257) · [2](https://news.ycombinator.com/item?id=8033310) · [3](https://news.ycombinator.com/item?id=7459729) · [4](https://news.ycombinator.com/item?id=50032063) · [5](https://news.ycombinator.com/item?id=44920288) · [6](https://news.ycombinator.com/item?id=44729235)
 
 ### SWI-Prolog (CLP(FD))

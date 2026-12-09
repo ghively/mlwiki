@@ -49,7 +49,8 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 
 - **What it does:** An ICML 2026 speed-up of SAM 3D Objects that takes an image plus one or more masks and reconstructs objects faster.
 - **Good at:** Reduces the multi-minute SAM 3D latency.
-- **Weak at:** Needs the SAM 3D weights and licence; memory benefit not documented in what I read.
+- **Weak at:** Needs the SAM 3D weights and licence; memory benefit not documented in the sources checked.
+- **Research note (no link, unverified):** About 200 stars.
 - **Links:** [Repo](https://github.com/wlfeng0509/Fast-SAM3D)
 - **Popularity:** 206 GitHub stars
 - **Discussions that name it:** [1](https://github.com/wlfeng0509/Fast-SAM3D/issues/13) · [2](https://github.com/wlfeng0509/Fast-SAM3D/issues/7) · [3](https://github.com/wlfeng0509/Fast-SAM3D/issues/6) · [4](https://github.com/wlfeng0509/Fast-SAM3D/issues/8) · [5](https://github.com/wlfeng0509/Fast-SAM3D/issues/3)
@@ -102,6 +103,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 - **What it does:** An MLX bf16 conversion of SAM 3D Objects so it can run on Apple-silicon Macs with unified memory.
 - **Good at:** Gives Mac users a route without CUDA.
 - **Weak at:** Small download count; memory requirement not stated on the card.
+- **Research note (no link, unverified):** A couple of hundred downloads.
 - **Links:** [Hugging Face](https://huggingface.co/mlx-community/sam-3d-objects-bf16)
 - **Family** (as declared on Hugging Face): fine-tuned from [MoGe-3](../vision/metric-depth-estimation.md#moge-3)
 - **Popularity:** 2 Hugging Face likes · 162 recent downloads · licence on record: other
@@ -113,7 +115,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 - **What it does:** A ggml/GGUF conversion of SAM 3D Objects with quantised stage files (for example the structure generator shrinks from about 3.0 GB at f16 to about 0.9 GB at q4_k) and Vulkan or CPU inference, with a CUDA PBR step.
 - **Good at:** Trims memory so SAM 3D can run on smaller or non-CUDA GPUs; exports Gaussian PLY and textured GLB.
 - **Weak at:** Third-party, young, quality loss at q4_k not independently documented; weights keep the SAM Licence.
-- **Research note (no link, unverified):** The HF repo has a few thousand downloads; I could not find independent reports of quality at the lower quantisations.
+- **Research note (no link, unverified):** The HF repo has a few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Asher-1/SAM_3D_OBJECTS_GGUF) · [Repo](https://github.com/Asher-1/sam-3d-objects-ggml)
 - **Popularity:** 2 GitHub stars · 1 Hugging Face likes · 4,095 recent downloads
 
@@ -124,7 +126,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 - **What it does:** A C++/ggml conversion of Meta's SAM 3D that runs natively on CPU or Vulkan with no Python, PyTorch or CUDA, aimed at tracking and extracting 3D objects.
 - **Good at:** Dependency-free local runtime.
 - **Weak at:** Some CPU geometry checks are still open per the README; conversions are not low-bit quants yet.
-- **Research note (no link, unverified):** About 50 stars; too new for substantive threads.
+- **Research note (no link, unverified):** About 50 stars.
 - **Links:** [Repo](https://github.com/localai-org/sam3d.cpp)
 - **Popularity:** 54 GitHub stars · licence on record: Apache-2.0
 

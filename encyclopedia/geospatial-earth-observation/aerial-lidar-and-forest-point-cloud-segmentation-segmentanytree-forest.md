@@ -96,7 +96,7 @@ No small, maintained tree-segmentation model that installs cleanly on current NV
 - **What it does:** 3D deep-learning pipeline for semantic and instance segmentation of high-density airborne LiDAR point clouds for forest inventory.
 - **Good at:** Early open deep-learning tree segmenter; basis of the FOR-instance style benchmarks.
 - **Weak at:** Research code with complex 3D dependencies.
-- **Research note (no link, unverified):** No forum thread read; ~120 stars and a July 2026 push.
+- **Research note (no link, unverified):** ~120 stars and a July 2026 push.
 - **Links:** [Repo](https://github.com/prs-eth/ForAINet)
 - **Popularity:** 120 GitHub stars
 - **Discussions that name it:** [1](https://github.com/prs-eth/ForAINet/issues/20) · [2](https://github.com/prs-eth/ForAINet/issues/1) · [3](https://github.com/prs-eth/ForAINet/issues/10) · [4](https://github.com/prs-eth/ForAINet/issues/4) · [5](https://github.com/prs-eth/ForAINet/issues/8)
@@ -162,7 +162,7 @@ No small, maintained tree-segmentation model that installs cleanly on current NV
 - **What it does:** Codebase for 3D point-cloud perception with Point Transformer V3 and self-supervised Sonata/Concerto/Utonia encoders; used as a general backbone for forest segmentation research.
 - **Good at:** Strong general 3D backbone and trainer you can fine-tune on forest labels.
 - **Weak at:** Not forest-specific; research dependency stack.
-- **Research note (no link, unverified):** ~3,300 stars. No forum thread read.
+- **Research note (no link, unverified):** ~3,300 stars.
 - **Links:** [Repo](https://github.com/Pointcept/Pointcept)
 - **Popularity:** 3,324 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Pointcept/Pointcept/issues/108) · [2](https://github.com/Pointcept/Pointcept/issues/91) · [3](https://github.com/Pointcept/Pointcept/issues/8) · [4](https://github.com/Pointcept/Pointcept/issues/190) · [5](https://github.com/Pointcept/Pointcept/issues/40)

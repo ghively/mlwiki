@@ -161,7 +161,6 @@ There is no open, zero-shot, score-controlled singer that is both high quality a
 - **What it does:** An ESPnet-style music processing toolkit including singing synthesis recipes and baselines; the repo is archived.
 - **Good at:** Reproducible research recipes.
 - **Weak at:** Archived; superseded by newer models and OpenVPI tooling.
-- **Research note (no link, unverified):** No community discussion found.
 - **Links:** [Repo](https://github.com/SJTMusicTeam/Muskits)
 - **Popularity:** 321 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/SJTMusicTeam/Muskits/pull/99) · [2](https://github.com/SJTMusicTeam/Muskits/pull/138) · [3](https://github.com/SJTMusicTeam/Muskits/pull/44) · [4](https://github.com/SJTMusicTeam/Muskits/pull/5)
@@ -197,7 +196,7 @@ There is no open, zero-shot, score-controlled singer that is both high quality a
 - **What it does:** An end-to-end singing synthesis model (VITS-based) enhanced by a digital signal processing synthesiser.
 - **Good at:** Compact end-to-end research model.
 - **Weak at:** No licence file, last update 2024, limited tooling compared with DiffSinger.
-- **Research note (no link, unverified):** Mainly cited in papers; no practitioner threads found.
+- **Research note (no link, unverified):** Mainly cited in papers.
 - **Links:** [Repo](https://github.com/zhangyongmao/VISinger2)
 - **Popularity:** 357 GitHub stars
 

@@ -133,7 +133,7 @@ No open multilingual on-device keyboard LM maintained by a vendor; FUTO's offici
 - **What it does:** 40M-parameter English decoder-only model with 16K BPE vocabulary, exported to CoreML fp16 for next-word prediction in an iOS keyboard.
 - **Good at:** A clear open recipe (architecture, data, training run) for an iOS-sized prediction model.
 - **Weak at:** English only; expects prompts without trailing whitespace; trained on subtitle and curated text, not real typing logs.
-- **Research note (no link, unverified):** Little discussion; the card notes it replaced a bilingual model that leaked French tokens into English suggestions.
+- **Research note (no link, unverified):** The card notes it replaced a bilingual model that leaked French tokens into English suggestions.
 - **Links:** [Hugging Face](https://huggingface.co/getonit/Keyboard-LM)
 - **Popularity:** 2 Hugging Face likes · 196 recent downloads · licence on record: apache-2.0
 
@@ -172,7 +172,6 @@ No open multilingual on-device keyboard LM maintained by a vendor; FUTO's offici
 - **What it does:** C++ context-aware spell checker using an n-gram language model with bindings for Python and other languages; the paid JamSpellPro adds a gradient-boosted ranker.
 - **Good at:** Uses surrounding words to choose among candidates; fast.
 - **Weak at:** Open version unchanged since 2024; you must train or download a model per language; the improved Pro version is not the open release.
-- **Research note (no link, unverified):** No specific thread read.
 - **Links:** [Repo](https://github.com/bakwc/JamSpell)
 - **Popularity:** 666 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/bakwc/JamSpell/issues/53) · [2](https://github.com/bakwc/JamSpell/issues/133) · [3](https://github.com/bakwc/JamSpell/issues/65) · [4](https://github.com/bakwc/JamSpell/issues/24)
@@ -184,7 +183,7 @@ No open multilingual on-device keyboard LM maintained by a vendor; FUTO's offici
 - **What it does:** Toolkit of neural spelling-correction models (BERT, ELMo and CNN-LSTM variants) with checkpoints and noising tools.
 - **Good at:** Context-aware correction in sentences.
 - **Weak at:** Last updated 2023; too heavy for keyboards.
-- **Research note (no link, unverified):** No specific thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/neuspell/neuspell)
 - **Popularity:** 717 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “NeuSpell is an open-source toolkit for context sensitive spelling correction in English.” [source](https://github.com/neuspell/neuspell)
@@ -196,6 +195,7 @@ No open multilingual on-device keyboard LM maintained by a vendor; FUTO's offici
 - **What it does:** AOSP-based open Android keyboard that HeliBoard forked from.
 - **Good at:** Simple, privacy-respecting baseline.
 - **Weak at:** Repo has seen no pushes since mid-2024.
+- **Research note (no link, unverified):** Users have moved to HeliBoard for maintenance.
 - **Links:** [Repo](https://github.com/openboard-team/openboard)
 - **Popularity:** 2,765 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/openboard-team/openboard/issues/787) · [2](https://github.com/openboard-team/openboard/issues/439) · [3](https://github.com/openboard-team/openboard/issues/3) · [4](https://github.com/openboard-team/openboard/issues/35) · [5](https://github.com/openboard-team/openboard/issues/279)
@@ -207,6 +207,7 @@ No open multilingual on-device keyboard LM maintained by a vendor; FUTO's offici
 - **What it does:** Seq2seq model that rewrites noisy English text into corrected text; sibling German and multilingual models exist.
 - **Good at:** Sentence-level correction of typos and casing.
 - **Weak at:** Hub downloads are low; too large for per-keystroke use.
+- **Research note (no link, unverified):** Liked on the Hub (dozens of likes).
 - **Links:** [Hugging Face](https://huggingface.co/oliverguhr/spelling-correction-english-base)
 - **Popularity:** 77 Hugging Face likes · 917 recent downloads · licence on record: mit
 

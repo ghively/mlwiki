@@ -12,7 +12,7 @@ The research line runs from hand-built flow statistics with random forests, thro
 
 ## What's still missing
 
-No maintained, packaged, licence-clear pre-trained classifier that a home user can drop in; no standard cross-network evaluation that the community trusts; web search was exhausted during this sweep so FlowPic's original repository, TrafficFormer and FS-Net were not verified.
+No maintained, packaged, licence-clear pre-trained classifier that a home user can drop in; no standard cross-network evaluation that the community trusts; web search was exhausted so FlowPic's original repository, TrafficFormer and FS-Net were not verified.
 
 ## At a glance
 

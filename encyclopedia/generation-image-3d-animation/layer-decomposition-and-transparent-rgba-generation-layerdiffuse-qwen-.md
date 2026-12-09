@@ -47,7 +47,7 @@ No small, permissively licensed text-to-RGBA model for FLUX-class or Z-Image-cla
 - **What it does:** A port of LayerDiffuse to the Hugging Face diffusers pipeline so it can be used from Python scripts without WebUI code.
 - **Good at:** Scriptable transparent generation.
 - **Weak at:** Small community project; limited maintenance and docs.
-- **Research note (no link, unverified):** Few direct threads; used by ComfyUI nodes and tutorials.
+- **Research note (no link, unverified):** Used by ComfyUI nodes and tutorials.
 - **Links:** [Hugging Face](https://huggingface.co/rootonchair/diffuser_layerdiffuse)
 - **Popularity:** 6 Hugging Face likes · 781 recent downloads · licence on record: mit
 

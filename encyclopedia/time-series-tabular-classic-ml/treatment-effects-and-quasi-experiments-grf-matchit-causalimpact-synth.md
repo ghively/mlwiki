@@ -75,6 +75,7 @@ Every estimate rests on assumptions about the design that software cannot verify
 - **What it does:** An R package that estimates group-time average treatment effects in difference-in-differences designs with multiple time periods and staggered treatment timing. It can aggregate them into event-study, group-level, or overall ATT summaries and plot them.
 - **Good at:** Handles staggered adoption, treatment effect heterogeneity, and parallel trends that hold only after conditioning on covariates. It provides simultaneous confidence bands, a Wald pre-test of parallel trends, and aggregation into event-study and overall effects.
 - **Weak at:** It relies on the parallel trends assumption, and the pre-test only checks pre-treatment periods, so it cannot confirm the assumption holds afterward. For a single treated unit or few units, synthetic control or CausalImpact is a better fit.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bcallaway11/did)
 - **Popularity:** 430 GitHub stars
 

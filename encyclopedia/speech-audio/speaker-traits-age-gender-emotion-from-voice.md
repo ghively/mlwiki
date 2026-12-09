@@ -110,7 +110,7 @@ Open commercially-licensed age and gender models are scarce (the leading one is 
 - **What it does:** A frozen 768-dimension voice embedding with 61 tiny regression heads (55 emotion and perceptual dimensions, 4 audio-quality scores, age, gender, duration and talking speed). Earlier Empathic Insight Voice models cover similar emotion taxonomies.
 - **Good at:** Broad set of continuous voice attributes at about 17 MB of heads on top of one small encoder; commercial-friendly licence for the commercial encoder.
 - **Weak at:** New and lightly documented; trained on synthetic or annotator-derived labels, and the authors' own comparisons against vendor APIs are unverified.
-- **Research note (no link, unverified):** No community threads yet; it surfaces mainly through LAION's own cards.
+- **Research note (no link, unverified):** It surfaces mainly through LAION's own cards.
 - **Links:** [Hugging Face](https://huggingface.co/laion/voiceclap-commercial-attribute-heads) · [Home](https://huggingface.co/laion/Empathic-Insight-Voice-Large)
 - **Family** (as declared on Hugging Face): fine-tuned from [laion/voiceclap-commercial](https://huggingface.co/laion/voiceclap-commercial)
 - **Popularity:** 8 Hugging Face likes · 44 recent downloads · licence on record: apache-2.0
@@ -211,7 +211,7 @@ Open commercially-licensed age and gender models are scarce (the leading one is 
 - **What it does:** A 17,000-parameter distilled model that predicts arousal, dominance and valence from 16 kHz audio.
 - **Good at:** Smallest emotion model found, suited to microcontrollers and always-on devices.
 - **Weak at:** Research licence only; dimensional output only; less accurate than the large models.
-- **Research note (no link, unverified):** Few downloads and no discussion yet; the page itself points commercial users to a paid audEERING licence.
+- **Research note (no link, unverified):** Few downloads; the page itself points commercial users to a paid audEERING licence.
 - **Links:** [Hugging Face](https://huggingface.co/audeering/wav2small) · [Paper](https://arxiv.org/abs/2408.13920)
 - **Popularity:** 2 Hugging Face likes · 254 recent downloads · licence on record: cc-by-nc-sa-4.0
 
@@ -222,7 +222,7 @@ Open commercially-licensed age and gender models are scarce (the leading one is 
 - **What it does:** A Whisper encoder fine-tuned for emotion on a merge of RAVDESS, SAVEE, TESS and Urdu emotion data.
 - **Good at:** Uses a strong general-purpose encoder with multi-corpus training.
 - **Weak at:** Still acted corpora; one community maintainer and no independent evaluation.
-- **Research note (no link, unverified):** Moderate downloads and likes; no substantive field reports found.
+- **Research note (no link, unverified):** Moderate downloads and likes.
 - **Links:** [Hugging Face](https://huggingface.co/firdhokk/speech-emotion-recognition-with-openai-whisper-large-v3)
 - **Family** (as declared on Hugging Face): fine-tuned from [Whisper large-v3](../speech-audio/speech-to-text-offline-transcription.md#whisper-large-v3)
 - **Popularity:** 127 Hugging Face likes · 2,239 recent downloads · licence on record: apache-2.0
@@ -245,7 +245,7 @@ Open commercially-licensed age and gender models are scarce (the leading one is 
 - **What it does:** HuBERT-large fine-tuned on the 200K-utterance DUSHA Russian dataset for four-class emotion.
 - **Good at:** Large real-world-style Russian training set; heavily downloaded (190K) as the default Russian emotion model.
 - **Weak at:** Russian only; four coarse classes.
-- **Research note (no link, unverified):** No substantive threads; used as the standard Russian baseline in notebooks.
+- **Research note (no link, unverified):** Used as the standard Russian baseline in notebooks.
 - **Links:** [Hugging Face](https://huggingface.co/xbgoose/hubert-large-speech-emotion-recognition-russian-dusha-finetuned)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/hubert-large-ls960-ft](https://huggingface.co/facebook/hubert-large-ls960-ft)
 - **Popularity:** 18 Hugging Face likes · 189,460 recent downloads · licence on record: apache-2.0

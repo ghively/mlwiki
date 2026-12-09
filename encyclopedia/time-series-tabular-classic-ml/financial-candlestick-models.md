@@ -53,7 +53,7 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** A linear-time forecaster using causal convolution and variate pooling, pretrained on a synthetic financial corpus that reproduces heavy tails, volatility clustering, jumps and regime shifts.
 - **Good at:** Robust to missing spans; scales linearly with sequence length and variate count.
 - **Weak at:** Non-commercial licence; inference code lives in a separate repository.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0)
 - **Popularity:** 11 Hugging Face likes · 3,043 recent downloads · licence on record: other
 
@@ -64,7 +64,7 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** A decoder-only mixture-of-experts forecaster trained on over 20 billion financial time points, with a joint point and probabilistic loss.
 - **Good at:** Multi-resolution financial series forecasting with probabilistic output.
 - **Weak at:** Large checkpoint for the category; limited community; model card is partly unfinished.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Vincent05R/FinCast) · [Repo](https://github.com/Vincent05R/FinCast-fts)
 - **Popularity:** 145 GitHub stars · 8 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Foundation model for financial time-series forecasting, flexible input and output length.” [source](https://huggingface.co/Vincent05R/FinCast)
@@ -76,7 +76,6 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** Deep reinforcement learning environments and agents for trading and portfolio allocation using Stable-Baselines-style algorithms.
 - **Good at:** Teaching and experimenting with RL trading pipelines.
 - **Weak at:** Research-grade; RL policies overfit backtests easily.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/AI4Finance-Foundation/FinRL)
 - **Popularity:** 17,235 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/AI4Finance-Foundation/FinRL/issues/573) · [2](https://github.com/AI4Finance-Foundation/FinRL/issues/440) · [3](https://github.com/AI4Finance-Foundation/FinRL/issues/915) · [4](https://github.com/AI4Finance-Foundation/FinRL/issues/339)
@@ -88,7 +87,7 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** TimesFM-architecture models pretrained only on global excess-return data from 1990 up to a chosen cut-off year, so researchers can test forecasting without look-ahead.
 - **Good at:** Clean look-ahead-free pretrained checkpoints per cut-off year for academic backtesting.
 - **Weak at:** Research use; tiny download counts; not trading signals.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/FinText/TimesFM_20M_2023_Global)
 - **Popularity:** 56 recent downloads · licence on record: apache-2.0
 
@@ -99,7 +98,7 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** A free open-source crypto trading bot with backtesting, hyperparameter optimisation and an adaptive ML module (FreqAI) that retrains boosted-tree or neural models on the fly.
 - **Good at:** Complete bot, backtester and paper-trading in one self-hosted app; very active project.
 - **Weak at:** You are responsible for strategy risk; backtests are easy to overfit.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; roughly 57k GitHub stars indicate a large community.
+- **Research note (no link, unverified):** Roughly 57k GitHub stars indicate a large community.
 - **Links:** [Repo](https://github.com/freqtrade/freqtrade)
 - **Popularity:** 57,507 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41357532) · [2](https://news.ycombinator.com/item?id=30851726)
@@ -149,7 +148,7 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** An AI-oriented quant research platform with data handling, factor models (LightGBM, LSTM, transformers), backtesting and portfolio tools.
 - **Good at:** End-to-end research workflow with many model zoos and a reproducible backtest engine.
 - **Weak at:** Heavy platform; default data targets Chinese equities; learning curve.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; about 50k GitHub stars show wide use.
+- **Research note (no link, unverified):** About 50k GitHub stars show wide use.
 - **Links:** [Repo](https://github.com/microsoft/qlib)
 - **Popularity:** 50,789 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Qlib is an open-source, AI-oriented quantitative investment platform that aims to realize the potential, empower research, and create value using AI technologies in quantitative investment, from exploring ideas to implementing productions.” “Qlib supports diverse machine learning modeling paradigms, including supervised learning, market dynamics modeling, and reinforcement learning.” [source](https://github.com/microsoft/qlib)
@@ -195,6 +194,7 @@ No open model has shown a robust out-of-sample trading edge; the only published 
 - **What it does:** A LoRA fine-tune of Llama-2 7B that reads company news and basic financials and writes a market commentary and next-week direction guess (text, not candles).
 - **Good at:** Adjacent text-based approach that runs quantised in about 5 GB; GGUF community conversions exist.
 - **Weak at:** Old base model; not a price-bar model; commentary is not validated trading signal.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora) · [Repo](https://github.com/AI4Finance-Foundation/FinGPT)
 - **Family** (as declared on Hugging Face): adapter on [meta-llama/Llama-2-7b-chat-hf](https://huggingface.co/meta-llama/Llama-2-7b-chat-hf)
 - **Popularity:** 21,755 GitHub stars · 159 Hugging Face likes · 2,309 recent downloads · licence on record: apache-2.0

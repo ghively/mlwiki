@@ -48,6 +48,7 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** 4-bit Qwen2.5-VL-3B fine-tune for Arabic handwriting, print and historical text trained on public datasets such as KHATT and Muharaf; a v3 exists.
 - **Good at:** Naskh, Ruq'ah and Maghrebi styles at a modest memory cost.
 - **Weak at:** Diwani and Thuluth styles and Persian numerals are weak; all quality figures are self-reported.
+- **Research note (no link, unverified):** Widely downloaded for a niche model.
 - **Links:** [Hugging Face](https://huggingface.co/sherif1313/Arabic-handwritten-OCR-4bit-Qwen2.5-VL-3B-v2)
 - **Family** (as declared on Hugging Face): quantized from [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b); superseded by [sherif1313/Arabic-English-handwritten-OCR-v3](https://huggingface.co/sherif1313/Arabic-English-handwritten-OCR-v3)
 - **Popularity:** 15 Hugging Face likes · 39,568 recent downloads · licence on record: apache-2.0
@@ -72,7 +73,7 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** Models trained on the CATMuS medieval manuscript dataset in several architectures: a Kraken recogniser, TrOCR variants for Latin and multilingual medieval hands, and Qwen2-VL and LFM2-VL fine-tunes.
 - **Good at:** Medieval Latin and related hands that general OCR does not read.
 - **Weak at:** Narrow domain; several variants have no licence statement or documentation.
-- **Research note (no link, unverified):** Mostly used by digital humanities groups; no forum thread read.
+- **Research note (no link, unverified):** Mostly used by digital humanities groups.
 - **Links:** [Hugging Face](https://huggingface.co/medieval-data/qwen2-vl-2b-catmus)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct)
 - **Popularity:** 6 Hugging Face likes · 20 recent downloads
@@ -137,6 +138,7 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** TrOCR-large-handwritten fine-tune for Finnish, Swedish and English archival handwriting; small and ONNX builds are also published.
 - **Good at:** Archive-grade line recognition with an institution behind it.
 - **Weak at:** Latin letters plus a, o only; poor outside Finnish, Swedish, English; line level, needs separate segmentation.
+- **Research note (no link, unverified):** The card states the limits.
 - **Links:** [Hugging Face](https://huggingface.co/Kansallisarkisto/multicentury-htr-model)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/trocr-large-handwritten](https://huggingface.co/microsoft/trocr-large-handwritten)
 - **Popularity:** 2 Hugging Face likes · 348 recent downloads · licence on record: apache-2.0
@@ -162,7 +164,7 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** Fine-tune of LightOnOCR for historic German (Kurrent-style) handwriting, one of many small single-script fine-tunes of open OCR VLMs.
 - **Good at:** Shows that a small OCR VLM can be adapted to a hard historic hand with a modest dataset.
 - **Weak at:** Narrow and lightly documented.
-- **Research note (no link, unverified):** No forum thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/b-straub/LightOnOCR-3-1B-Historic-German-Handwriting)
 - **Family** (as declared on Hugging Face): fine-tuned from [lightonai/LightOnOCR-3-1B](https://huggingface.co/lightonai/LightOnOCR-3-1B)
 - **Popularity:** 3 Hugging Face likes · 1,680 recent downloads · licence on record: cc-by-sa-4.0
@@ -216,6 +218,7 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** SATRN text recogniser plus two RTMDet segmenters (regions and lines), trained with MMOCR for Swedish cursive from the mid-1600s to late 1800s.
 - **Good at:** Swedish historical cursive in book layouts; MIT licence.
 - **Weak at:** Weak outside its period, on tables, newspapers, block letters; authors suggest fine-tuning on 50-100 transcribed pages.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Riksarkivet/satrn_htr)
 - **Popularity:** 8 Hugging Face likes · 23 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Swedish National Archives presents an end-to-end Handwritten Text Recognition (HTR) pipeline for running-text documents ranging from the mid 17th century to the late 19th century.” [source](https://huggingface.co/Riksarkivet/satrn_htr)
@@ -255,6 +258,7 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** QLoRA adapter on QCRI Fanar-2-Oryx-IVU that reads everyday handwritten Arabic (notebooks, phone photos, forms, cheque amounts), with a line splitter and grammar-constrained cheque decoding.
 - **Good at:** Everyday Arabic handwriting at line level.
 - **Weak at:** Poor on ornamental or fully vocalised calligraphy; historical manuscripts remain hard; its KHATT test numbers are in-domain.
+- **Research note (no link, unverified):** Author numbers only.
 - **Links:** [Hugging Face](https://huggingface.co/mabdulaziz499/Warraq-Arabic-HTR-7B)
 - **Family** (as declared on Hugging Face): adapter on [QCRI/Fanar-2-Oryx-IVU](https://huggingface.co/QCRI/Fanar-2-Oryx-IVU)
 - **Popularity:** 4 Hugging Face likes · 117 recent downloads · licence on record: apache-2.0
@@ -278,7 +282,7 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** Small educational CNN, RNN and CTC handwritten word recogniser trained on IAM.
 - **Good at:** Easy to read, train and run on CPU; good teaching reference.
 - **Weak at:** Word level, not production quality for real documents.
-- **Research note (no link, unverified):** Popular tutorial repository; no forum thread read.
+- **Research note (no link, unverified):** Popular tutorial repository.
 - **Links:** [Repo](https://github.com/githubharald/SimpleHTR)
 - **Popularity:** 2,193 GitHub stars · licence on record: MIT
 

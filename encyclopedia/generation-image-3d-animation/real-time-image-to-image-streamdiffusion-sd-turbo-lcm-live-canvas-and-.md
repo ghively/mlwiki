@@ -36,7 +36,7 @@ No maintained real-time pipeline for SDXL or FLUX-class models with temporal con
 - **What it does:** A tool for running and customising real-time, interactive generative AI pipelines, including StreamDiffusionV2.
 - **Good at:** Packaging real-time video models for live streaming workflows.
 - **Weak at:** Licence unclear; young project.
-- **Research note (no link, unverified):** Hosts StreamDiffusionV2 weights on Hugging Face; few independent reviews found.
+- **Research note (no link, unverified):** Hosts StreamDiffusionV2 weights on Hugging Face.
 - **Links:** [Repo](https://github.com/daydreamlive/scope)
 - **Popularity:** 466 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Scope is a tool for running and customizing real-time, interactive generative AI pipelines and models.” [source](https://github.com/daydreamlive/scope)
@@ -125,7 +125,7 @@ No maintained real-time pipeline for SDXL or FLUX-class models with temporal con
 - **What it does:** A TouchDesigner implementation for real-time Stable Diffusion with StreamDiffusion-style acceleration.
 - **Good at:** Live visuals inside TouchDesigner.
 - **Weak at:** No updates since mid-2024.
-- **Research note (no link, unverified):** Used mostly by creative-coding artists; little forum discussion found in this sweep.
+- **Research note (no link, unverified):** Used mostly by creative-coding artists.
 - **Links:** [Repo](https://github.com/olegchomp/TouchDiffusion)
 - **Popularity:** 308 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “TouchDesigner implementation for real-time Stable Diffusion interactive generation with StreamDiffusion.” [source](https://github.com/olegchomp/TouchDiffusion)

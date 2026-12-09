@@ -12,7 +12,7 @@ Academic localisers are plentiful and mostly run on a single consumer GPU, but p
 
 ## What's still missing
 
-No validated open model for claim photos or receipts with published evaluation; licences on the best localisers are often non-commercial; most methods break on AI inpainting and on screenshots or heavy recompression. I did not find Reddit or Hacker News threads in this pass because web search was unavailable; community voice is from GitHub issue lists.
+No validated open model for claim photos or receipts with published evaluation; licences on the best localisers are often non-commercial; most methods break on AI inpainting and on screenshots or heavy recompression. The research did not find Reddit or Hacker News threads because web search was unavailable; community voice is from GitHub issue lists.
 
 ## At a glance
 
@@ -44,7 +44,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** Detects and localises manipulated regions by combining RGB with JPEG compression-artifact (DCT) features; v2 covers general forgery types, v1 splicing only.
 - **Good at:** Spliced or double-compressed JPEGs; now has an open-commercial-friendly licence.
 - **Weak at:** Relies on JPEG artifacts, so recompression or screenshots reduce its signal; documented setup is for Python 3.6 and PyTorch 1.1; weights on Google Drive and Baidu.
-- **What people say:** 44 open issues on the repo; the author has moved on to SAFIRE. The 4 GB footprint is my estimate.
+- **What people say:** 44 open issues on the repo; the author has moved on to SAFIRE. The 4 GB footprint is an estimate.
 - **Links:** [Repo](https://github.com/mjkwon2021/CAT-Net)
 - **Discussion:** [1](https://github.com/mjkwon2021/CAT-Net)
 - **Popularity:** 319 GitHub stars
@@ -58,7 +58,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** Detects tampered text in document images (CVPR 2023) with a released large dataset and a detector tuned to compression artifacts in documents.
 - **Good at:** The closest open research match to receipt and invoice text edits.
 - **Weak at:** Dataset access needs an academic application; training code only on request; does not cover AI-generated text edits.
-- **What people say:** No community threads read; the access conditions mean most commercial claims work needs its own data. Footprint is my estimate.
+- **What people say:** The access conditions mean most commercial claims work needs its own data. Footprint is an estimate.
 - **Links:** [Repo](https://github.com/qcf-568/DocTamper)
 - **Discussion:** [1](https://github.com/qcf-568/DocTamper)
 - **Popularity:** 229 GitHub stars
@@ -96,7 +96,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** Classifies pixels as forged or pristine using contrastive learning and unsupervised clustering at test time; features can also be bolted onto other localisers.
 - **Good at:** Cross-dataset generalisation is the stated goal; MIT licence with pretrained weights.
 - **Weak at:** Old pinned dependencies (torch 1.9); weights on Google Drive; test datasets are research-use only.
-- **What people say:** Low-traffic repo with 3 open issues; no community threads found. Footprint is my estimate.
+- **What people say:** Low-traffic repo with 3 open issues; Footprint is an estimate.
 - **Links:** [Repo](https://github.com/HighwayWu/FOCAL)
 - **Discussion:** [1](https://github.com/HighwayWu/FOCAL)
 - **Popularity:** 102 GitHub stars · licence on record: MIT
@@ -123,7 +123,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** A plain Vision Transformer adapted for image manipulation detection and localisation, with high-resolution input and edge supervision.
 - **Good at:** Permissive licence and released checkpoints; trained on public forgery datasets.
 - **Weak at:** Training needs a 48 GB GPU in the README; inference documented on an old CUDA 11.7 stack; weights on Google Drive and Baidu.
-- **What people say:** It is the usual MIT-licensed starting point and is now a baseline inside IMDLBenCo. The footprint is my estimate for inference.
+- **What people say:** It is the usual MIT-licensed starting point and is now a baseline inside IMDLBenCo. The footprint is an estimate for inference.
 - **Links:** [Repo](https://github.com/SunnyHaze/IML-ViT)
 - **Discussion:** [1](https://github.com/SunnyHaze/IML-ViT)
 - **Popularity:** 310 GitHub stars · licence on record: MIT
@@ -136,7 +136,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** A localiser that mixes micro and macro views of an image (AAAI 2025), built on the IMDLBenCo codebase with a Segformer encoder.
 - **Good at:** Recent academic method with MIT licence and two released checkpoints.
 - **Weak at:** Small repo, few users; checkpoints from Google Drive and Baidu; training needs extra Segformer weights.
-- **What people say:** Very little community discussion yet (two open issues). The footprint is my estimate.
+- **What people say:** Very little community discussion yet (two open issues). The footprint is an estimate.
 - **Links:** [Repo](https://github.com/scu-zjz/Mesorch)
 - **Discussion:** [1](https://github.com/scu-zjz/Mesorch)
 - **Popularity:** 108 GitHub stars · licence on record: MIT
@@ -163,7 +163,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** A Segment-Anything-style forgery localiser that learns to separate regions by source image, handling multi-source forgeries (AAAI 2025).
 - **Good at:** Pieces edited in from several different source images; licence now allows commercial use with attribution.
 - **Weak at:** SAM-class model, heavier than CNN localisers; checkpoint on Google Drive; the README does not state size.
-- **What people say:** Small but growing; 12 open issues. Footprint is my estimate.
+- **What people say:** Small but growing; 12 open issues. Footprint is an estimate.
 - **Links:** [Repo](https://github.com/mjkwon2021/SAFIRE) · [Paper](https://arxiv.org/abs/2412.08197)
 - **Discussion:** [1](https://github.com/mjkwon2021/SAFIRE)
 - **Popularity:** 93 GitHub stars
@@ -191,7 +191,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** Fuses RGB features with a learned camera-noise fingerprint (Noiseprint++) in a transformer to output a localisation map, a reliability map and an image-level integrity score.
 - **Good at:** Handles both classic cheapfakes and some deep-learning edits; the reliability map warns where its own answer is shaky.
 - **Weak at:** Non-commercial licence, so not usable in a claims product; training code for Noiseprint++ still missing; open reports that published localisation numbers cannot be reproduced.
-- **What people say:** The issue tracker is dominated by questions about training Noiseprint++, a batch-processing failure, a licence-clarification request for the weights, and reproduction of reported results. A community port runs the Noiseprint++ part on Apple Core ML with about 1 GB peak on a 4-megapixel image, taking more than ten seconds per image on an M4. The 2 GB footprint is my estimate.
+- **What people say:** The issue tracker is dominated by questions about training Noiseprint++, a batch-processing failure, a licence-clarification request for the weights, and reproduction of reported results. A community port runs the Noiseprint++ part on Apple Core ML with about 1 GB peak on a 4-megapixel image, taking more than ten seconds per image on an M4. The 2 GB footprint is an estimate.
 - **Links:** [Hugging Face](https://huggingface.co/alastorid/TruFor-DnCNN-CoreML-FP16) · [Repo](https://github.com/grip-unina/TruFor)
 - **Discussion:** [1](https://github.com/grip-unina/TruFor/issues) · [2](https://github.com/grip-unina/TruFor/issues/36) · [3](https://github.com/grip-unina/TruFor/issues/32)
 - **Popularity:** 291 GitHub stars · 2 recent downloads · licence on record: other
@@ -240,7 +240,7 @@ No validated open model for claim photos or receipts with published evaluation; 
 - **What it does:** Progressive spatio-channel correlation network that predicts manipulation masks coarse to fine (IEEE TCSVT).
 - **Good at:** MIT licence and a synthetic-training recipe for creating training data.
 - **Weak at:** Only 9 commits and 9 open issues; the training dataset sits on Baidu; weights are in a repo folder.
-- **What people say:** Mentioned mainly as an academic baseline; no active user community seen.
+- **What people say:** Mentioned mainly as an academic baseline.
 - **Links:** [Repo](https://github.com/proteus1991/PSCC-Net)
 - **Discussion:** [1](https://github.com/proteus1991/PSCC-Net)
 - **Popularity:** 149 GitHub stars · licence on record: MIT

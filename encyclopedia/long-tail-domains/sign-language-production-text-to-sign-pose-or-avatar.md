@@ -46,7 +46,7 @@ No open model produces fluent, grammatical sign output with facial and spatial g
 
 - **What it does:** Renders a .pose file as video with either a Pix2Pix generator (256 by 256) or a MediaPipe-based Stable Diffusion ControlNet, with optional upscaling and AnimateDiff smoothing.
 - **Good at:** Giving skeleton output a human-looking rendering.
-- **Weak at:** Small project with few stars; footprint figure is my estimate for ControlNet on a consumer GPU; temporal consistency needs the extra post-processing step.
+- **Weak at:** Small project with few stars; footprint figure is an estimate for ControlNet on a consumer GPU; temporal consistency needs the extra post-processing step.
 - **What people say:** Users report out-of-memory errors when running the ControlNet path, and dependency resolution breaks because the repo has no pinned requirements. Others ask how to swap in a different avatar and what the optional pix2pix install extra is.
 - **Links:** [Repo](https://github.com/sign-language-processing/pose-to-video)
 - **Discussion:** [1](https://github.com/sign-language-processing/pose-to-video/issues/11) · [2](https://github.com/sign-language-processing/pose-to-video/issues/5) · [3](https://github.com/sign-language-processing/pose-to-video/issues/6) · [4](https://github.com/sign-language-processing/pose-to-video/issues/1)
@@ -60,7 +60,7 @@ No open model produces fluent, grammatical sign output with facial and spatial g
 - **What it does:** Multilingual sign-language dataset and a video-to-pose processing pipeline (DWPose-based) that accompany the SignLLM sign-language-production paper. Covers ASL, German, Swiss, Argentine, Korean and Turkish sign languages.
 - **Good at:** Training data and preprocessing for pose-based sign models.
 - **Weak at:** The README does not release the SignLLM model code; it only promises a future application.
-- **Research note (no link, unverified):** The paper was accepted to an ICCV 2025 workshop per the README; I found no independent replication threads.
+- **Research note (no link, unverified):** The paper was accepted to an ICCV 2025 workshop per the README.
 - **Links:** [Repo](https://github.com/SignLLM/Prompt2Sign)
 - **Popularity:** 227 GitHub stars
 - **Discussions that name it:** [1](https://github.com/SignLLM/Prompt2Sign/issues/3) · [2](https://github.com/SignLLM/Prompt2Sign/issues/2) · [3](https://github.com/SignLLM/Prompt2Sign/issues/1)
@@ -108,7 +108,6 @@ No open model produces fluent, grammatical sign output with facial and spatial g
 - **What it does:** Converts a SignWriting notation string into a skeletal pose animation, with planned diffusion and translation-based approaches.
 - **Good at:** Notation-to-pose research baseline.
 - **Weak at:** The repository was archived in August 2026 and it is unclear which approaches were finished.
-- **Research note (no link, unverified):** No outside discussion found.
 - **Links:** [Repo](https://github.com/sign-language-processing/signwriting-animation)
 - **Popularity:** 6 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This project aims to automatically animate SignWriting into skeletal poses.” [source](https://github.com/sign-language-processing/signwriting-animation)

@@ -95,7 +95,7 @@ A small (under 50M parameter) multilingual zero-shot image-text model with a per
 - **What it does:** Two mobile CNN families: Ghost modules produce cheap feature maps, and EfficientNet-Lite removes the operators that break quantisation so int8 TFLite works.
 - **Good at:** Widely supported by mobile runtimes and quantisation tools.
 - **Weak at:** Behind MobileNetV4 and EfficientViT on accuracy per millisecond.
-- **Research note (no link, unverified):** Still pulled from timm as stable baselines; little recent discussion.
+- **Research note (no link, unverified):** Still pulled from timm as stable baselines.
 - **Links:** [Hugging Face](https://huggingface.co/timm/efficientnet_lite0.ra_in1k)
 - **Popularity:** 8,756 recent downloads · licence on record: apache-2.0
 
@@ -119,7 +119,7 @@ A small (under 50M parameter) multilingual zero-shot image-text model with a per
 - **What it does:** Fast image-text models trained with multi-modal reinforced training; MobileCLIP2 improves the recipe and ships OpenCLIP-format weights, Core ML builds and ONNX conversions for Transformers.js.
 - **Good at:** Zero-shot classification and image search at phone speeds; the S0 model is meant as a much smaller and faster replacement for OpenAI ViT-B/16-class CLIP.
 - **Weak at:** Licence is not OSI-open; Apple-centred tooling; weaker on fine-grained categories than much larger CLIP/SigLIP models.
-- **What people say:** The apple/ml-mobileclip tracker showed zero open issues when read, so feedback goes through forks and conversion repos (timm OpenCLIP, Xenova ONNX); no thread read.
+- **What people say:** The apple/ml-mobileclip tracker showed zero open issues when read, so feedback goes through forks and conversion repos (timm OpenCLIP, Xenova ONNX).
 - **Links:** [Hugging Face](https://huggingface.co/timm/MobileCLIP2-S0-OpenCLIP) · [Paper](http://arxiv.org/abs/2508.20691)
 - **Discussion:** [1](https://github.com/apple/ml-mobileclip/issues)
 - **Popularity:** 3 Hugging Face likes · 73,813 recent downloads · licence on record: apple-amlr
@@ -180,7 +180,7 @@ A small (under 50M parameter) multilingual zero-shot image-text model with a per
 - **What it does:** The workhorse small ImageNet CNNs used as simple baselines and fine-tuning backbones; resnet-18 has tens of thousands of monthly Hub downloads.
 - **Good at:** Rock-solid fine-tuning behaviour and support in every runtime and converter.
 - **Weak at:** Less efficient per parameter than MobileNetV4 or EfficientViT.
-- **Research note (no link, unverified):** Still what most tutorials start with; no specific thread read.
+- **Research note (no link, unverified):** Still what most tutorials start with.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/resnet-18)
 - **Popularity:** 87 Hugging Face likes · 56,218 recent downloads · licence on record: apache-2.0
 

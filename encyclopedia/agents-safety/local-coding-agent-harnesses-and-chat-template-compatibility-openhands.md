@@ -60,7 +60,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** VS Code extension, CLI and SDK for an autonomous coding agent with approval gates; supports Ollama and LM Studio.
 - **Good at:** Very popular (72k stars); clear permission model.
 - **Weak at:** Large system prompt is heavy for small local models.
-- **Research note (no link, unverified):** Not sourced from a thread read; generally the baseline others compare to.
+- **Research note (no link, unverified):** Generally the baseline others compare to.
 - **Links:** [Repo](https://github.com/cline/cline)
 - **Popularity:** 72,038 GitHub stars · licence on record: Apache-2.0
 
@@ -84,7 +84,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** IDE assistant (chat, edit, autocomplete) with strong local support through Ollama and llama.cpp.
 - **Good at:** Autocomplete with small local models.
 - **Weak at:** Agent mode needs a model with reliable tool calls.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Long-time default for local autocomplete setups.
+- **Research note (no link, unverified):** Long-time default for local autocomplete setups.
 - **Links:** [Repo](https://github.com/continuedev/continue)
 - **Popularity:** 36,610 GitHub stars · licence on record: Apache-2.0
 
@@ -108,6 +108,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Coding-agent model for OpenHands-style harnesses; Q8_0 is 25.1 GB, Q6_K 19.3 GB (Q4_K_M 14.3 GB is under band).
 - **Good at:** Strong agent behaviour at Q6/Q8 for 24B.
 - **Weak at:** Q8 leaves little room for context on 32 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Devstral Small 2 (24B)](../mid-size-single-job-llms/small-coding-agents.md#devstral-small-2-24b)
 - **Popularity:** 205 Hugging Face likes · 162,482 recent downloads · licence on record: other
@@ -119,7 +120,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Extensible desktop and CLI agent built around MCP extensions, usable with Ollama and other local servers.
 - **Good at:** MCP-first design; runs commands and tests.
 - **Weak at:** Quality depends on the model's tool-call reliability.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Popular (57k stars) in the MCP community.
+- **Research note (no link, unverified):** Popular (57k stars) in the MCP community.
 - **Links:** [Repo](https://github.com/aaif-goose/goose)
 - **Popularity:** 57,263 GitHub stars · licence on record: Apache-2.0
 
@@ -143,7 +144,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Fork-based agentic coding platform in VS Code and CLI with local provider support.
 - **Good at:** Active; broad model support.
 - **Weak at:** Commercial platform alongside the MIT repo.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Gaining users after Roo's archiving.
+- **Research note (no link, unverified):** Gaining users after Roo's archiving.
 - **Links:** [Repo](https://github.com/Kilo-Org/kilocode)
 - **Popularity:** 28,189 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50388891) · [2](https://news.ycombinator.com/item?id=50411076) · [3](https://news.ycombinator.com/item?id=50528739)
@@ -221,7 +222,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Research agent that fixes GitHub issues using an agent-computer interface; the team now points people to mini-swe-agent.
 - **Good at:** Original reference harness for SWE-bench.
 - **Weak at:** Heavier than its successor.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Mostly a research baseline.
+- **Research note (no link, unverified):** Mostly a research baseline.
 - **Links:** [Repo](https://github.com/SWE-agent/SWE-agent)
 - **Popularity:** 20,912 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/SWE-agent/SWE-agent/issues/66) · [2](https://github.com/SWE-agent/SWE-agent/pull/17) · [3](https://github.com/SWE-agent/SWE-agent/issues/717)
@@ -233,6 +234,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Agentic coding model that reads the working directory, uses the tools it is given, reasons before acting, keeps reasoning across agent-loop turns, and answers plainly when no tools are needed. Built as a looped mixture-of-experts with a million-token context window.
 - **Good at:** Multi-step software engineering tasks, tool calling in agent loops, and very long context reading.
 - **Weak at:** Its own card reports weaker results on some sandboxed multi-turn CLI and agent packs than on core tool-calling tests. Independent testing is not yet available.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/migtissera/Tess-4.5-26B-A3B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Inkling 2 Mini](../ecosystems-hubs-catalogs/hugging-face-hub.md#inkling-2-mini); others here built on it: [Tess-4.5-26B-A3B-GGUF](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#tess-45-26b-a3b-gguf)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Tess-4.5-26B-A3B is built for software engineering and agentic work in English.” [source](https://huggingface.co/migtissera/Tess-4.5-26B-A3B)
@@ -256,6 +258,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Model trained on SWE-agent trajectories for repository issue fixing; Mungert GGUFs exist (size estimated).
 - **Good at:** Purpose-built for SWE-agent.
 - **Weak at:** Older Qwen2.5-based; superseded by newer coder models.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/SWE-bench/SWE-agent-LM-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-32B (Q4_K_M)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-32b-q4_k_m)
 - **Popularity:** 86 Hugging Face likes · 1,024 recent downloads · licence on record: apache-2.0

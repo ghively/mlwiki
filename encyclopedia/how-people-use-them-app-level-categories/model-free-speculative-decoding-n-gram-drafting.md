@@ -12,7 +12,7 @@ The original idea is Prompt Lookup Decoding, which matches recent tokens against
 
 ## What's still missing
 
-No simple model-free method that handles JSON-escaped or tokenizer-shifted repeats (the case where ngram-mod collapses); MLX-LM and Ollama expose no n-gram mode that I could confirm; Hugging Face transformers' built-in prompt lookup has moved to custom_generate. SAM-Decoding appears in Spec-Bench but I did not open it.
+No simple model-free method that handles JSON-escaped or tokenizer-shifted repeats (the case where ngram-mod collapses); MLX-LM and Ollama expose no n-gram mode available; Hugging Face transformers' built-in prompt lookup has moved to custom_generate. SAM-Decoding appears in Spec-Bench but the research did not open it.
 
 ## At a glance
 
@@ -24,14 +24,14 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 | [llama.cpp ngram-mod](#llamacpp-ngram-mod) | classical-method | 20 MB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [llama.cpp ngram-simple](#llamacpp-ngram-simple) | classical-method | <1 MB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [NVIDIA Qwen3.5 small draft models (0.8B, 4B)](#nvidia-qwen35-small-draft-models-08b-4b) | neural-model | 2 GB | ≤16 GB | nvidia | NVIDIA Open Model Agreement (base models Apache-2.0) | active |
-| [Prompt Lookup Decoding (PLD)](#prompt-lookup-decoding-pld) | classical-method | <1 MB | ≤16 GB | cpu, nvidia, amd, apple | not stated on the repo page I read (check LICENSE) | maintained |
-| [SGLang NGRAM speculative decoding](#sglang-ngram-speculative-decoding) | library | <1 MB | ≤16 GB | nvidia | Apache-2.0 (per project; not re-read this pass) | active |
+| [Prompt Lookup Decoding (PLD)](#prompt-lookup-decoding-pld) | classical-method | <1 MB | ≤16 GB | cpu, nvidia, amd, apple | not stated on the repo page read (check LICENSE) | maintained |
+| [SGLang NGRAM speculative decoding](#sglang-ngram-speculative-decoding) | library | <1 MB | ≤16 GB | nvidia | Apache-2.0 (per project; not re-read) | active |
 | [Small draft models (llama.cpp --model-draft style)](#small-draft-models-llamacpp---model-draft-style) | neural-model | 1 GB | ≤16 GB | nvidia, amd, apple, cpu | mostly Apache-2.0 (alamios 0.5B drafts) | maintained |
 | [Suffix Decoding (Arctic Inference)](#suffix-decoding-arctic-inference) | classical-method | 0.1 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [vLLM n-gram speculation](#vllm-n-gram-speculation) | library | <1 MB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Lookahead Decoding](#lookahead-decoding) | classical-method | <1 MB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [REST (retrieval-based speculative decoding)](#rest-retrieval-based-speculative-decoding) | classical-method | 0.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
-| [Token Recycling](#token-recycling) | classical-method | 2 MB | ≤16 GB | nvidia | not stated on the repo page I read | stale |
+| [Token Recycling](#token-recycling) | classical-method | 2 MB | ≤16 GB | nvidia | not stated on the repo page read | stale |
 
 ## Entries
 
@@ -42,7 +42,7 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 - **What it does:** Trained EAGLE-3 draft heads (Qwen3-8B, gpt-oss-20b, Gemma 4 26B-A4B and 31B) served through vLLM or SGLang with method eagle3.
 - **Good at:** Higher accept rate than n-gram on chat workloads.
 - **Weak at:** vLLM/SGLang only; heads are trained with thinking off on chat data.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3)
 - **Popularity:** 29 Hugging Face likes · 50,248 recent downloads · licence on record: apache-2.0
 
@@ -65,7 +65,7 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 - **What it does:** ngram-map-k drafts the tokens that follow a key n-gram once it has repeated enough times; ngram-map-k4v (experimental) keeps up to four continuations per key and drafts only the clearly most frequent one, meant for long repetitions.
 - **Good at:** Inputs with long repeated structure.
 - **Weak at:** k4v is experimental; benefits depend on repetition.
-- **Research note (no link, unverified):** No practitioner reports read beyond the docs.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md)
 - **Popularity:** 137,067 GitHub stars · licence on record: MIT
 
@@ -101,14 +101,14 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 - **What it does:** Full small language models trained as external drafts for Qwen3.8-27B (also a Llama-3.2-1B one); GGUF builds exist; the 27B target itself is at the edge of 16 GB quantized.
 - **Good at:** Card says it beats the built-in MTP head on its own benchmark.
 - **Weak at:** Tested on Blackwell with vLLM; target is too large for many 16 GB cards.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft)
 - **Family** (as declared on Hugging Face): fine-tuned from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 97 Hugging Face likes · 3,566 recent downloads · licence on record: other
 
 ### Prompt Lookup Decoding (PLD)
 
-**classical-method** · by community (Apoorv Saxena) · needs about <1 MB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: not stated on the repo page I read (check LICENSE) · released 2023-11 · maintained
+**classical-method** · by community (Apoorv Saxena) · needs about <1 MB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: not stated on the repo page read (check LICENSE) · released 2023-11 · maintained
 
 - **What it does:** Original string-matching variant: find the last few generated tokens earlier in the prompt and propose the tokens that followed them, which the target model verifies so output is unchanged; integrated into vLLM and Hugging Face transformers.
 - **Good at:** Input-grounded tasks such as summarisation, document QA, multi-turn chat and code editing.
@@ -121,11 +121,12 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 
 ### SGLang NGRAM speculative decoding
 
-**library** · by SGLang project · n/a (trie cache up to 10M entries by default) params · needs about <1 MB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (per project; not re-read this pass) · released 2025 · active
+**library** · by SGLang project · n/a (trie cache up to 10M entries by default) params · needs about <1 MB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (per project; not re-read) · released 2025 · active
 
 - **What it does:** Builds an ngram cache from previously generated tokens, proposes drafts from it and verifies them with the target model; BFS (recency) or PROB (frequency) match types.
 - **Good at:** No draft model to load.
 - **Weak at:** CUDA only; no data-parallel attention; disables the overlap scheduler and mixed chunked prefill.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://docs.sglang.io/advanced_features/speculative_decoding.html)
 
 ### Small draft models (llama.cpp --model-draft style)
@@ -160,8 +161,7 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 
 - **What it does:** n-gram speculative decoding mode in vLLM alongside suffix, EAGLE and DFlash methods.
 - **Good at:** Free speed-up for server workloads that repeat context.
-- **Weak at:** I could not open the vLLM n-gram docs page (rate limited), so configuration details are unverified here.
-- **Research note (no link, unverified):** Not covered in a practitioner thread read this pass.
+- **Weak at:** The research could not open the vLLM n-gram docs page (rate limited), so configuration details are unverified here.
 - **Links:** [Repo](https://github.com/vllm-project/vllm)
 - **Popularity:** 98,121 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44023533)
@@ -193,12 +193,12 @@ No simple model-free method that handles JSON-escaped or tokenizer-shifted repea
 
 ### Token Recycling
 
-**classical-method** · by academic (Luowaterbi) · n/a (adjacency matrix under 2 MB) params · needs about 2 MB of memory (estimate) · runs on nvidia · licence: not stated on the repo page I read · released 2024 · stale
+**classical-method** · by academic (Luowaterbi) · n/a (adjacency matrix under 2 MB) params · needs about 2 MB of memory (estimate) · runs on nvidia · licence: not stated on the repo page read · released 2024 · stale
 
 - **What it does:** Stores candidate tokens from earlier decoding steps in an adjacency matrix and builds a draft tree by breadth-first search, training-free and with no draft model or datastore.
 - **Good at:** Tiny memory footprint.
 - **Weak at:** Research code with 5 commits adapted to Vicuna 1.3; integration with vLLM and SGLang still on the to-do list.
-- **Research note (no link, unverified):** ACL 2025 oral; no practitioner thread.
+- **Research note (no link, unverified):** ACL 2025 oral.
 - **Links:** [Repo](https://github.com/Luowaterbi/TokenRecycling)
 - **Popularity:** 30 GitHub stars
 

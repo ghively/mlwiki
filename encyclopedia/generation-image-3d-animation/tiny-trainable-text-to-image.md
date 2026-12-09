@@ -78,7 +78,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 - **What it does:** A custom C++ OpenCL runtime that runs the Bonsai ternary model on a Snapdragon 8 Elite Adreno GPU; needs about 6 GB free RAM and 7.7 GB of weights.
 - **Good at:** First sign of a >1B-class diffusion model on a phone GPU.
 - **Weak at:** Verified on a single phone; full-image timing unclear.
-- **Research note (no link, unverified):** Brand-new, no discussion.
+- **Research note (no link, unverified):** Brand-new.
 - **Links:** [Hugging Face](https://huggingface.co/nnopt-dev/Bonsai-Image-Ternary-4B-OpenCL)
 - **Family** (as declared on Hugging Face): fine-tuned from [prism-ml/bonsai-image-ternary-4B-unpacked](https://huggingface.co/prism-ml/bonsai-image-ternary-4B-unpacked)
 - **Popularity:** 29 recent downloads · licence on record: apache-2.0
@@ -90,7 +90,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 - **What it does:** One 333M flow-matching DiT that does text-to-image, instruction editing and glyph-guided text rendering at 512/768 px.
 - **Good at:** A hobbyist-scale one-in-all model.
 - **Weak at:** Edits are unreliable, text only 1-3 words, small faces and hands fail.
-- **Research note (no link, unverified):** New solo release; no threads.
+- **Research note (no link, unverified):** New solo release.
 - **Links:** [Hugging Face](https://huggingface.co/rootxhacker/HobbyLM-image-2)
 - **Family** (as declared on Hugging Face): fine-tuned from [rootxhacker/HobbyLM-Image](https://huggingface.co/rootxhacker/HobbyLM-Image)
 - **Popularity:** 8 Hugging Face likes · licence on record: apache-2.0
@@ -113,7 +113,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 - **What it does:** Compact 512 px MeanFlow text-to-image model distilled in 4 steps, with FLAN-T5 conditioning; supported in stable-diffusion.cpp.
 - **Good at:** Smallest runnable general text-to-image in sd.cpp.
 - **Weak at:** Fixed 512x512, weak anatomy and text, no safety checker.
-- **Research note (no link, unverified):** No discussion; appears in sd.cpp model list.
+- **Research note (no link, unverified):** Appears in sd.cpp model list.
 - **Links:** [Hugging Face](https://huggingface.co/lox9973/MiniT2I-B-16-MF-compact)
 - **Family** (as declared on Hugging Face): fine-tuned from [MiniT2I/MiniT2I-B-16-MF-jax](https://huggingface.co/MiniT2I/MiniT2I-B-16-MF-jax)
 - **Popularity:** 24 Hugging Face likes · 144 recent downloads · licence on record: mit
@@ -163,7 +163,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 - **What it does:** Anime-only 512 px latent diffusion model trained under a 60 W laptop budget; 333 MB fp16, about 1.4 GB VRAM, 1-1.5 s per image on a laptop GPU.
 - **Good at:** Runs in a second on entry laptops and on CPU.
 - **Weak at:** Non-commercial; below ~200M parameters the results are modest.
-- **Research note (no link, unverified):** An earlier community thread cited in the sweep answered with 'I dont see any value in this'; no first-hand thread read this pass.
+- **Research note (no link, unverified):** An earlier community thread cited in the sweep answered with 'I dont see any value in this'
 - **Links:** [Hugging Face](https://huggingface.co/OtakuTTI/Otaku-TTI-1.1)
 - **Popularity:** 4 Hugging Face likes
 
@@ -210,7 +210,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 - **What it does:** Linear-attention DiT family with DC-AE (32x) latents; the 1.6B model was the original efficiency pitch and has a Nunchaku 4-bit build.
 - **Good at:** High resolution (up to 4K) at small size.
 - **Weak at:** Superseded in quality by 2026 DiTs.
-- **Research note (no link, unverified):** Little 2026 discussion; Hub listing shows 1.6B at ~220 likes.
+- **Research note (no link, unverified):** Hub listing shows 1.6B at ~220 likes.
 - **Links:** [Hugging Face](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px)
 - **Popularity:** 224 Hugging Face likes · 413 recent downloads · licence on record: apache-2.0
 

@@ -52,7 +52,7 @@ No open engine matches Porcupine's out-of-box quality for non-English custom wor
 - **What it does:** Hub wake-word classifiers built from HuBERT, AST or Whisper-tiny backbones for specific phrases (Hey Orbis, Alexa, Alo Bong in Vietnamese).
 - **Good at:** Quick custom phrase demos using Transformers.
 - **Weak at:** Very low download counts; heavier than microWakeWord.
-- **Research note (no link, unverified):** All have under 1.3k downloads; no discussion.
+- **Research note (no link, unverified):** All have under 1.3k downloads.
 - **Links:** [Hugging Face](https://huggingface.co/TigreGotico/wakehubert-tiny) · [Repo](https://huggingface.co/pollen-robotics/wake-word-detector)
 - **Family** (as declared on Hugging Face): quantized from [facebook/hubert-base-ls960](https://huggingface.co/facebook/hubert-base-ls960)
 - **Popularity:** 2 Hugging Face likes · 1,221 recent downloads · licence on record: apache-2.0
@@ -91,7 +91,7 @@ No open engine matches Porcupine's out-of-box quality for non-English custom wor
 - **What it does:** A lightweight engine for training custom high-accuracy wake-word models for any device; Pollen Robotics published a Reachy wake model with it.
 - **Good at:** Open training pipeline outside the Home Assistant ecosystem.
 - **Weak at:** Young project (about 140 stars); little validation.
-- **Research note (no link, unverified):** A Show HN drew two points and no comments.
+- **Research note (no link, unverified):** A Show HN drew two points.
 - **Links:** [Hugging Face](https://huggingface.co/pollen-robotics/nanowakeword-wake-up) · [Repo](https://github.com/arcosoph/nanowakeword)
 - **Popularity:** 137 GitHub stars · 1 Hugging Face likes · 44 recent downloads · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/arcosoph/nanowakeword/issues/12) · [2](https://github.com/arcosoph/nanowakeword/issues/8) · [3](https://github.com/arcosoph/nanowakeword/issues/10) · [4](https://github.com/arcosoph/nanowakeword/issues/15) · [5](https://github.com/arcosoph/nanowakeword/issues/9)
@@ -168,7 +168,7 @@ No open engine matches Porcupine's out-of-box quality for non-English custom wor
 - **What it does:** A GRU-based wake-word listener trained from recordings; last pushed in November 2023.
 - **Good at:** Historic Linux and Raspberry Pi wake-word option.
 - **Weak at:** Unmaintained; needs hundreds of recordings to train.
-- **Research note (no link, unverified):** No fresh threads; listed in guides as legacy.
+- **Research note (no link, unverified):** Listed in guides as legacy.
 - **Links:** [Repo](https://github.com/MycroftAI/mycroft-precise)
 - **Popularity:** 965 GitHub stars · licence on record: Apache-2.0
 

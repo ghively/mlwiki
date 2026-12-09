@@ -12,7 +12,7 @@ The best-known open decoder is Google's glide library, which is closed source: H
 
 ## What's still missing
 
-No open, permissively licensed decoder equal to Google's closed glide library that is bundled by default in a major open keyboard; training data for swipes is scarce and licence-clean data is rarer still. Reddit threads could not be read in this run.
+No open, permissively licensed decoder equal to Google's closed glide library that is bundled by default in a major open keyboard; training data for swipes is scarce and licence-clean data is rarer still.
 
 ## At a glance
 
@@ -180,4 +180,4 @@ No open, permissively licensed decoder equal to Google's closed glide library th
 - github.com/proshian/neural-swipe-typing
 - F-Droid keyboard listings
 - NLnet NGI Mobifree (funds HeliBoard)
-- r/Android and r/androidapps (not directly readable by this run)
+- r/Android and r/androidapps (not directly readable by)

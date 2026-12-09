@@ -28,7 +28,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 | [MLPerf Tiny anomaly detection reference (ToyADMOS autoencoder)](#mlperf-tiny-anomaly-detection-reference-toyadmos-autoencoder) | neural-model | 0 MB | ≤16 GB | mcu | Apache-2.0 | maintained |
 | [MOMENT anomaly detection mode](#moment-anomaly-detection-mode) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [NanoEdge AI Studio (anomaly detection)](#nanoedge-ai-studio-anomaly-detection) | tool-app | 0 MB | ≤16 GB | mcu | ST proprietary freeware desktop tool (closed source, generates a static library) | active |
-| [ST FP-AI-MONITOR1 condition monitoring function pack](#st-fp-ai-monitor1-condition-monitoring-function-pack) | library | 0 MB | ≤16 GB | mcu | ST software licence (not verified this pass) | maintained |
+| [ST FP-AI-MONITOR1 condition monitoring function pack](#st-fp-ai-monitor1-condition-monitoring-function-pack) | library | 0 MB | ≤16 GB | mcu | ST software licence (not verified) | maintained |
 | [STUMPY (matrix profile)](#stumpy-matrix-profile) | library | 0.1 GB | ≤16 GB | cpu | BSD-3-Clause | active |
 | [AE-ASD (autoencoder and IDNN methods)](#ae-asd-autoencoder-and-idnn-methods) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [Noisy-ArcMix / TASTgram-MFN](#noisy-arcmix--tastgram-mfn) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
@@ -45,7 +45,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** A complete example: MPU6050 vibration data logging, a small 1D CNN that detects misalignment and imbalance in rotating machinery, and an ESP32 that triggers a braking routine.
 - **Good at:** End-to-end data to device example that you can read in an afternoon.
 - **Weak at:** Hobby scale with no licence; trained on a lab rig.
-- **Research note (no link, unverified):** No community discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Hemanth-M-1806/predictive-maintance-1dcnn)
 - **How it works, from the project's page** (picked by a model, not rewritten): “An end-to-end TinyML application that utilizes a 1D Convolutional Neural Network (1D-CNN) to analyze real-time multi-axis vibration signals (MPU6050) and detect mechanical anomalies (misalignment and imbalance) on rotating machinery.” [source](https://github.com/Hemanth-M-1806/predictive-maintance-1dcnn)
 
@@ -56,7 +56,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** Self-supervised audio pretraining with acoustic tokenizers; its frozen embeddings are a common feature extractor for sound-event and anomaly tasks.
 - **Good at:** A strong general audio feature extractor that is easy to use frozen.
 - **Weak at:** Weights are on OneDrive rather than a hub; far above microcontroller scale.
-- **Research note (no link, unverified):** Used heavily in DCASE-style papers; I read no forum threads.
+- **Research note (no link, unverified):** Used heavily in DCASE-style papers; the research read no forum threads.
 - **Links:** [Repo](https://github.com/microsoft/unilm) · [Paper](https://arxiv.org/abs/2212.09058)
 - **Popularity:** 22,254 GitHub stars · licence on record: MIT
 
@@ -102,6 +102,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** ICASSP 2025 code that uses a generic pretrained audio model (BEATs) and a simple scorer for domain-generalised anomalous sound detection across DCASE 2020 and 2023 data.
 - **Good at:** Strong, simple approach that avoids training a new deep model per machine.
 - **Weak at:** BEATs is far too large for an MCU; needs a Pi-class device or PC.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Phuriches/GenRepASD) · [Paper](https://arxiv.org/abs/2409.05035)
 - **Popularity:** 30 GitHub stars · licence on record: MIT
 
@@ -112,7 +113,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** General-purpose outlier detectors trained on 'normal' feature vectors (spectral bands, RMS, crest factor); PyOD 3 bundles dozens of algorithms and now ships agentic helpers.
 - **Good at:** Strong baseline for vibration features on a cheap gateway; trivial to run and explain.
 - **Weak at:** Needs sensible features; not directly an MCU deployment.
-- **Research note (no link, unverified):** No forum threads read this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/yzhao062/pyod) · [Home](https://github.com/scikit-learn/scikit-learn)
 - **Popularity:** 10,112 GitHub stars · licence on record: BSD-2-Clause
 
@@ -146,16 +147,17 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 
 - **What it does:** Desktop AutoML that tests many small unsupervised detectors on your normal data and exports the best as a compact library that can keep learning on the device.
 - **Good at:** Very small generated code and a no-ML-expert workflow for vibration and sound.
-- **Weak at:** Closed; I could not open ST's pages this pass, so licence and feature details should be verified.
+- **Weak at:** Closed; the research could not open ST's pages, so licence and feature details should be verified.
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39026247) · [2](https://news.ycombinator.com/item?id=22412951)
 
 ### ST FP-AI-MONITOR1 condition monitoring function pack
 
-**library** · by STMicroelectronics · needs about 0 MB of memory (estimate) · runs on mcu · licence: ST software licence (not verified this pass) · released unknown · maintained
+**library** · by STMicroelectronics · needs about 0 MB of memory (estimate) · runs on mcu · licence: ST software licence (not verified) · released unknown · maintained
 
 - **What it does:** STM32 firmware package demonstrating on-sensor condition monitoring (anomaly detection and classification) on a vibration sensor node.
 - **Good at:** A ready STM32 reference design for vibration monitoring.
-- **Weak at:** ST pages timed out this pass so details are from general knowledge; the GitHub mirror README could not be fetched.
+- **Weak at:** ST pages timed out so details are from general knowledge; the GitHub mirror README could not be fetched.
+- **What people say:** No community discussion linked yet.
 
 ### STUMPY (matrix profile)
 
@@ -164,7 +166,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** A Python library that computes the matrix profile of a time series, finding repeated patterns (motifs) and the most unusual subsequences (discords) with no training step.
 - **Good at:** Training-free anomaly and motif discovery on vibration or sensor streams.
 - **Weak at:** Works on windows of data on a PC or Pi-class board, not on microcontrollers; sensitive to window length choice.
-- **Research note (no link, unverified):** The repo tags anomaly-detection and lists motif discovery, segmentation and time series chains as supported tasks. I did not read forum threads.
+- **Research note (no link, unverified):** The repo tags anomaly-detection and lists motif discovery, segmentation and time series chains as supported tasks.
 - **Links:** [Repo](https://github.com/TDAmeritrade/stumpy)
 - **Popularity:** 4,179 GitHub stars
 
@@ -175,7 +177,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** Reimplements the DCASE 2020 autoencoder baseline and an interpolation-deep-neural-network (IDNN) variant for anomalous sound detection.
 - **Good at:** Small models that are quick to retrain.
 - **Weak at:** Not updated since January 2023.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/liuyoude/AE-ASD)
 - **Popularity:** 13 GitHub stars · licence on record: MIT
 
@@ -186,6 +188,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** Adds a noisy angular-margin loss with mixup to the STgram family so the normal-sound cluster is more compact and easier to separate from anomalies.
 - **Good at:** MIT-licensed training recipe that improves a familiar baseline.
 - **Weak at:** Research code last touched in August 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/soonhyeon/Noisy-ArcMix)
 - **Popularity:** 33 GitHub stars · licence on record: MIT
 
@@ -196,7 +199,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** A DCASE 2023 first-shot system combining supervised and self-supervised learning of machine and attribute labels, from a researcher who has run a long series of DCASE entries.
 - **Good at:** A well-regarded research recipe for domain-shifted anomaly detection.
 - **Weak at:** GPL-3.0 copyleft; research repo.
-- **Research note (no link, unverified):** No forum discussion read; mainly used by challenge participants.
+- **Research note (no link, unverified):** Mainly used by challenge participants.
 - **Links:** [Repo](https://github.com/wilkinghoff/ssl4asd)
 - **Popularity:** 44 GitHub stars · licence on record: GPL-3.0
 
@@ -219,7 +222,7 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** A non-neural pipeline: a weighted frequency-domain audio representation fed to a Gaussian mixture model estimator for anomaly scoring on DCASE data.
 - **Good at:** Tiny, trains in seconds, easy to port to C.
 - **Weak at:** Needs hand-set features and per-machine tuning.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/liuyoude/TWFR-GMM)
 - **Popularity:** 28 GitHub stars · licence on record: MIT
 

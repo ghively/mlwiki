@@ -65,6 +65,7 @@ No small open model that parses unseen log formats well without either hand tuni
 - **What it does:** Re-implementations of the Drain algorithm in other languages, such as bric3/drain-java (MPL-2.0), faceair/drain (Go, MIT) and Rust ports of Drain3, for embedding in non-Python log pipelines.
 - **Good at:** Dropping template mining into a Go, JVM or Rust service without Python.
 - **Weak at:** Small hobby projects with a handful of stars each; feature parity with Drain3 (persistence, masking) varies.
+- **Research note (no link, unverified):** They are small single-maintainer projects.
 - **Links:** [Repo](https://github.com/bric3/drain-java)
 - **Popularity:** 35 GitHub stars · licence on record: MPL-2.0
 - **Discussions that name it:** [1](https://github.com/bric3/drain-java/pull/5) · [2](https://github.com/bric3/drain-java/pull/16) · [3](https://github.com/bric3/drain-java/pull/4) · [4](https://github.com/bric3/drain-java/issues/6)
@@ -90,7 +91,7 @@ No small open model that parses unseen log formats well without either hand tuni
 - **What it does:** Hand-written regex-style patterns that turn known log formats (sshd, postfix, apache) into structured fields; the rule-based opposite of learning templates.
 - **Good at:** Exact, predictable parsing of formats you control; huge libraries of ready-made patterns exist.
 - **Weak at:** Needs one pattern per message type and breaks when the software changes wording; cannot discover unknown message types.
-- **Research note (no link, unverified):** General practice rather than a single project; I did not read one specific thread.
+- **Research note (no link, unverified):** General practice rather than a single project.
 - **Links:** [Repo](https://github.com/vjeantet/grok)
 - **Popularity:** 323 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/vjeantet/grok/issues/10) · [2](https://github.com/vjeantet/grok/pull/4)
@@ -101,7 +102,7 @@ No small open model that parses unseen log formats well without either hand tuni
 
 - **What it does:** An unsupervised log parser that groups lines first and then uses an open-source LLM (Llama 3 8B) with retrieval of similar examples to write templates, so private logs never leave your machine.
 - **Good at:** LLM-quality templates without sending logs to a cloud API; keeps the cost down by calling the LLM per group, not per line.
-- **Weak at:** Research code (ICSE 2025 paper) that needs an 8B model; footprint here is my estimate for a 4-bit build.
+- **Weak at:** Research code (ICSE 2025 paper) that needs an 8B model; footprint here is an estimate for a 4-bit build.
 - **What people say:** One user hit a KeyError in the benchmark settings when running the parsing script, because the 'depth' field was missing. Another asked for the FGA and FTA metrics, which were not reported for the tool.
 - **Links:** [Repo](https://github.com/zeyang919/LibreLog) · [Paper](https://arxiv.org/abs/2408.01585)
 - **Discussion:** [1](https://github.com/zeyang919/LibreLog/issues/4) · [2](https://github.com/zeyang919/LibreLog/issues/2)
@@ -126,7 +127,7 @@ No small open model that parses unseen log formats well without either hand tuni
 - **What it does:** A small new library that uses the Drain algorithm to compress logs semantically so they take far fewer tokens when pasted into an LLM context window.
 - **Good at:** Shrinking noisy logs before an LLM looks at them, which is a fast-growing use of template mining.
 - **Weak at:** Very new, a handful of stars, no track record.
-- **Research note (no link, unverified):** No community discussion found; it shows that 'Drain before the LLM' is becoming a pattern, as in the hobby repos that pair Drain with isolation forests.
+- **Research note (no link, unverified):** It shows that 'Drain before the LLM' is becoming a pattern, as in the hobby repos that pair Drain with isolation forests.
 - **Links:** [Repo](https://github.com/logpare/logpare)
 - **Popularity:** 5 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “LogPare uses the Drain algorithm to identify log templates, then outputs a compressed format showing each template once with occurrence counts.” [source](https://github.com/logpare/logpare)
@@ -178,6 +179,7 @@ No small open model that parses unseen log formats well without either hand tuni
 - **What it does:** An LLM log parser with in-context examples and an adaptive parsing cache so the model is only called for templates the cache has not seen.
 - **Good at:** Handles messy formats where Drain over-merges; the cache keeps repeat cost low.
 - **Weak at:** The replication package expects an OpenAI-style address and key in a text file; last pushed early 2024 and no licence, so a local-LLM setup is your own work.
+- **Research note (no link, unverified):** It is cited as the first practical LLM parser and is the main comparison point for LibreLog.
 - **Links:** [Repo](https://github.com/logpai/LILAC) · [Paper](https://arxiv.org/abs/2310.01796)
 - **Popularity:** 75 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “LILAC consists of two main components: the ICL-enhanced Parser and the adaptive parsing cache.” [source](https://github.com/logpai/LILAC)

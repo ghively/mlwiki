@@ -162,6 +162,7 @@ Few permissively licensed multi-table generators; no widely used pretrained gene
 - **What it does:** A denoising diffusion model for tabular data, combining Gaussian diffusion for numbers with multinomial diffusion for categories.
 - **Good at:** High-fidelity sampling that beat GAN baselines in its paper; good for research use.
 - **Weak at:** Research code; slower training and sampling than GAN or copula models; no push since July 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/yandex-research/tab-ddpm) · [Paper](https://arxiv.org/abs/2209.15421)
 - **Popularity:** 568 GitHub stars · licence on record: MIT
 
@@ -172,6 +173,7 @@ Few permissively licensed multi-table generators; no widely used pretrained gene
 - **What it does:** Latent diffusion for mixed-type tables: a VAE embeds rows in a continuous space and a score-based diffusion model generates them.
 - **Good at:** Handles mixed columns with a single model and faster sampling than tabular diffusion in pixel space.
 - **Weak at:** Research code; no push since July 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/amazon-science/tabsyn) · [Paper](https://arxiv.org/abs/2310.09656)
 - **Popularity:** 211 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “TabSyn is a deep generative model for the synthesis of mixed-type tabular data (i.e., continuous/numerical and discrete/categorical).” “Tabsyn consists of two parts: 1) A Variational AutoEncoder (VAE) that encodes mixed-type of tabular data into the continuous latent space. 2) A score-based diffusion model for learning the densities of the latent embeddings.” [source](https://github.com/amazon-science/tabsyn)

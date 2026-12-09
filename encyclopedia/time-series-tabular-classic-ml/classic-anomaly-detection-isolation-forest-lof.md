@@ -43,7 +43,6 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** A NeurIPS 2022 benchmark harness that runs about 30 detectors on dozens of tabular datasets, so you can test which family suits your data.
 - **Good at:** A reproducible way to compare unsupervised, semi-supervised and supervised detectors.
 - **Weak at:** A research harness, not a production tool.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/Minqi824/ADBench)
 - **Popularity:** 1,032 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://github.com/Minqi824/ADBench/issues/1) · [2](https://github.com/Minqi824/ADBench/issues/7) · [3](https://github.com/Minqi824/ADBench/issues/2) · [4](https://github.com/Minqi824/ADBench/issues/15) · [5](https://github.com/Minqi824/ADBench/issues/12)
@@ -55,7 +54,7 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** Detectors for outliers, adversarial inputs and data drift (Mahalanobis, VAE, Spot-the-diff, MMD and others) for ML monitoring.
 - **Good at:** Drift and outlier monitoring around deployed models.
 - **Weak at:** Licence is BSL, not OSI-open; last push December 2025.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; the licence file in the repository is the Seldon Business Source License.
+- **Research note (no link, unverified):** The licence file in the repository is the Seldon Business Source License.
 - **Links:** [Repo](https://github.com/SeldonIO/alibi-detect)
 - **Popularity:** 2,555 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Alibi Detect is a source-available Python library focused on outlier, adversarial and drift detection.” [source](https://github.com/SeldonIO/alibi-detect)
@@ -81,7 +80,7 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** Parameter-free detectors that estimate each feature's tail probability from empirical distributions and combine them into one score (ECOD uses empirical CDFs, COPOD uses copulas).
 - **Good at:** No hyperparameters, fast, and tells you which feature made a row unusual.
 - **Weak at:** Treat features as independent-ish, so interaction anomalies are missed.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/yzhao062/pyod)
 - **Popularity:** 10,112 GitHub stars · licence on record: BSD-2-Clause
 
@@ -92,7 +91,7 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** A pretrained transformer that scores outliers in any new table without training or tuning (zero-shot).
 - **Good at:** No hyperparameters; tiny.
 - **Weak at:** New and lightly tested outside the paper.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/YuchenShen/FoMo-0D)
 - **Popularity:** 1 Hugging Face likes · 6,774 recent downloads · licence on record: mit
 
@@ -116,7 +115,6 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** A fast C++ implementation of Isolation Forest and its variants (extended hyperplane splits, SCiForest, FCF) with categorical and missing-value support, plus imputation and distance outputs.
 - **Good at:** Handles categoricals and missing values natively; multi-threaded; R, Python and C++ interfaces.
 - **Weak at:** Smaller community; many options to choose among.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/david-cortes/isotree)
 - **Popularity:** 233 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43622564) · [2](https://github.com/david-cortes/isotree/issues/3) · [3](https://github.com/david-cortes/isotree/issues/8) · [4](https://github.com/david-cortes/isotree/issues/13) · [5](https://github.com/david-cortes/isotree/issues/26) · [6](https://github.com/david-cortes/isotree/issues/56)
@@ -140,7 +138,7 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** Online learning library with Half-Space Trees and one-class detectors that learn one sample at a time and can score on the fly.
 - **Good at:** Truly incremental detection with no retraining; small memory.
 - **Weak at:** Fewer algorithms than PyOD; drift handling needs thought.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/online-ml/river)
 - **Popularity:** 6,164 GitHub stars · licence on record: BSD-3-Clause
 
@@ -151,7 +149,6 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** Streaming tree-based anomaly detection that sketches a sliding window and scores each new point by how much it changes the tree structure.
 - **Good at:** Constant memory on streams; the same algorithm underlies AWS's managed detectors.
 - **Weak at:** rrcf has been quiet since early 2024; tuning window and tree counts matters.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/kLabUM/rrcf)
 - **Popularity:** 522 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The *Robust Random Cut Forest* (RRCF) algorithm is an ensemble method for detecting outliers in streaming data.” [source](https://github.com/kLabUM/rrcf)
@@ -177,7 +174,7 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** Compares each point's local density with that of its neighbours; points in sparser regions than their neighbours get a high outlier factor.
 - **Good at:** Clusters with different densities where a global threshold fails; novelty detection mode for new data.
 - **Weak at:** Distance-based so scales poorly beyond a few hundred thousand rows; sensitive to the neighbour count and to unscaled features.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
 
@@ -188,7 +185,7 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** OneClassSVM draws a flexible boundary around normal data; EllipticEnvelope fits a robust Gaussian (minimum covariance determinant) and flags points far from it.
 - **Good at:** Small clean datasets with a well-behaved normal class; EllipticEnvelope is explainable.
 - **Weak at:** OneClassSVM is slow on large data and sensitive to kernel settings; EllipticEnvelope assumes roughly Gaussian data.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
 
@@ -199,7 +196,6 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** A library of deep anomaly detectors (DeepSVDD, REPEN, RDP, DevNet, PReNet, DAGMM and time-series methods) in one API.
 - **Good at:** Experiments with deep and weakly-supervised detectors.
 - **Weak at:** No pushes since July 2025; deep detectors often lose to simple ones.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/xuhongzuo/DeepOD)
 - **Popularity:** 578 GitHub stars · licence on record: BSD-2-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “DeepOD supports tabular anomaly detection and time-series anomaly detection.” [source](https://github.com/xuhongzuo/DeepOD)
@@ -212,7 +208,7 @@ Nothing missing at the classical level. Pretrained zero-shot detectors are rare 
 - **What it does:** Uses randomly oriented hyperplane splits so the anomaly score map is not stuck to the axes.
 - **Good at:** Cleaner anomaly score surfaces on low-dimensional data.
 - **Weak at:** Last release November 2019; isotree and PyOD maintain successors.
-- **What people say:** The 2018 Show HN reply asked about categorical handling; no answer was read in the thread.
+- **What people say:** The 2018 Show HN reply asked about categorical handling.
 - **Links:** [Repo](https://github.com/sahandha/eif)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=18418446)
 - **Popularity:** 502 GitHub stars

@@ -45,7 +45,7 @@ No proxy yet schedules models by real VRAM and RAM budget across several GPUs ou
 - **What it does:** AI gateway that exposes 100+ providers, including local OpenAI-compatible servers, behind one OpenAI-format API with keys, budgets and routing.
 - **Good at:** Routing and auth across local and cloud backends; mature ecosystem.
 - **Weak at:** Does not load or unload models itself, so it pairs with llama-swap or router mode rather than replacing them.
-- **Research note (no link, unverified):** I did not read a practitioner thread in this pass; it is a gateway, not a swapper.
+- **Research note (no link, unverified):** It is a gateway, not a swapper.
 - **Links:** [Repo](https://github.com/BerriAI/litellm)
 - **Popularity:** 64,374 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “LiteLLM is an open source AI Gateway that gives you a single, unified interface to call 100+ LLM providers — OpenAI, Anthropic, Gemini, Bedrock, Azure, and more — using the OpenAI format.” [source](https://github.com/BerriAI/litellm)
@@ -84,7 +84,7 @@ No proxy yet schedules models by real VRAM and RAM budget across several GPUs ou
 - **What it does:** Lightweight proxy and load balancer for LLM back ends with routing and automatic failover across several local servers.
 - **Good at:** Spreading load across several LAN inference boxes.
 - **Weak at:** Small project; not a model loader.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/thushan/olla)
 - **Popularity:** 349 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Olla is a high-performance, low-overhead, low-latency proxy and load balancer for managing LLM infrastructure.” “Olla provides model discovery and unified model catalogues within each provider, enabling seamless routing to available models on compatible endpoints.” [source](https://github.com/thushan/olla)

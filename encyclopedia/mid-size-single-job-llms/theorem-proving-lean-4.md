@@ -51,7 +51,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Qwen2.5-0.5B micro-specialist for two jobs: detecting Lean 4 soundness and trust-boundary bypasses (sorry, axiom, native_decide, unsafe and others) in strict JSON, and proposing tactics verified against a live Lean checker.
 - **Good at:** Tiny auditor to guard against fake proofs in AI-generated Lean code.
 - **Weak at:** Narrow scope on pure Init tactics; not a general prover.
-- **Research note (no link, unverified):** Few downloads; no discussion.
+- **Research note (no link, unverified):** Few downloads.
 - **Links:** [Hugging Face](https://huggingface.co/ahrazzle/aletheia-prover-0.5b)
 - **Family** (as declared on Hugging Face): adapter on [Qwen/Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B)
 - **Popularity:** 487 recent downloads · licence on record: apache-2.0
@@ -63,7 +63,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Tactic-by-tactic prover for Lean 4 meant to be used with best-first tree search, in 7B (and a 32B sibling).
 - **Good at:** Step-level proving fits interactive and search-based workflows better than whole-proof models.
 - **Weak at:** Needs a search harness; V1-7B is the earlier version.
-- **Research note (no link, unverified):** No threads of substance.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-7B) · [Repo](https://github.com/ByteDance-Seed/BFS-Prover-V2)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Math-7B](https://huggingface.co/Qwen/Qwen2.5-Math-7B)
 - **Popularity:** 55 GitHub stars · 7 Hugging Face likes · 2,819 recent downloads · licence on record: apache-2.0
@@ -75,6 +75,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Step-level tactic generator for best-first proof search in Lean 4; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Tactic prediction inside tree search.
 - **Weak at:** Requires the search harness; no chat use.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-32B](https://huggingface.co/Qwen/Qwen2.5-32B)
 - **Popularity:** 12 Hugging Face likes · 247 recent downloads · licence on record: apache-2.0
@@ -86,7 +87,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Continued-pretraining checkpoint of Qwen3-8B-Base on a 33B-token Lean-focused mix with 32K sequences; a fine-tuned 9B SFT checkpoint is also listed.
 - **Good at:** A base to build your own prover on.
 - **Weak at:** Intermediate checkpoint, not a ready prover; sparse card.
-- **Research note (no link, unverified):** No threads yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/davinci-prover/davinci-prover-8B-midtrain)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base)
 - **Popularity:** 50 recent downloads · licence on record: apache-2.0
@@ -112,7 +113,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Qwen3-8B model for verifying code in Lean 4: it splits a verification goal into lemmas, proves each in an edit-compile-fix loop with the Lean compiler, and assembles them. Trained with reinforcement learning against online Lean verification.
 - **Good at:** A rare open small model for proving code correct, not just maths.
 - **Weak at:** Needs the surrounding hierarchical search harness; evaluated on only a few benchmarks.
-- **Research note (no link, unverified):** Low downloads so far; no forum threads found.
+- **Research note (no link, unverified):** Low downloads so far.
 - **Links:** [Hugging Face](https://huggingface.co/Goedel-LM/Goedel-Code-Prover-8B) · [Repo](https://github.com/goedelcodeprover/Goedel-Code-Prover) · [Paper](https://arxiv.org/abs/2603.19329)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 138 GitHub stars · 12 Hugging Face likes · 100 recent downloads · licence on record: apache-2.0
@@ -151,7 +152,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Turns natural-language problem statements into Lean 4 theorem statements, the step before proving.
 - **Good at:** Open autoformalizer to produce training or evaluation problems.
 - **Weak at:** Statements may compile yet differ in meaning from the original; human review needed.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/project-numina/Kimina-Autoformalizer-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-7B-Instruct](../documents-text/table-question-answering-legacy.md#qwen25-coder-7b-instruct)
 - **Popularity:** 21 Hugging Face likes · 219 recent downloads · licence on record: apache-2.0
@@ -244,7 +245,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Qwen3.5-9B LoRA that rewrites existing Lean 4 proofs to be shorter or cleaner, trained on verified rewrites from Mathlib, Batteries and other projects; available through LM Studio for LLMLean.
 - **Good at:** Practical task (proof golfing) with Lean-verified training data; runs locally.
 - **Weak at:** Training data was distilled from a closed teacher model; very new.
-- **Research note (no link, unverified):** A few hundred downloads for the GGUF; no threads.
+- **Research note (no link, unverified):** A few hundred downloads for the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/l3lab/llmlean-optimize-9B-v0.1)
 - **Family** (as declared on Hugging Face): adapter on [Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507](../agents-safety/tool-function-calling-small-llms.md#qwen35-small-family-08b-2b-4b-9b-and-qwen3-4b-instruct-2507)
 - **Popularity:** 1 Hugging Face likes · 43 recent downloads
@@ -256,7 +257,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Agentic whole-proof prover: it retrieves compiler-verified proofs from memory, writes an attempt, runs the Lean compiler and revises on failure over several rounds; the same loop is used in training. 32B sibling also exists.
 - **Good at:** Reported by its authors to beat much larger earlier provers; retrieval plus compiler feedback is built into the model.
 - **Weak at:** Needs the surrounding loop and a memory of proofs; authors' own evaluation only.
-- **Research note (no link, unverified):** Early days (hundreds of downloads); no independent reports yet.
+- **Research note (no link, unverified):** Early days (hundreds of downloads).
 - **Links:** [Hugging Face](https://huggingface.co/m-a-p/OProver-8B) · [Paper](https://arxiv.org/abs/2605.17283)
 - **Popularity:** 2 Hugging Face likes · 526 recent downloads · licence on record: apache-2.0
 
@@ -267,7 +268,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Qwen3-4B-based family of compute-efficient Lean provers; a diffusion variant and a 32B sibling exist.
 - **Good at:** Authors claim it beats far larger earlier provers while fitting 4-6 GB GPUs; GGUF available.
 - **Weak at:** Claims are the authors' own; paper link on the card is still a placeholder.
-- **Research note (no link, unverified):** A Lean-focused web search surfaces it as a notable small prover; no independent threads yet.
+- **Research note (no link, unverified):** A Lean-focused web search surfaces it as a notable small prover.
 - **Links:** [Hugging Face](https://huggingface.co/Pythagoras-LM/Pythagoras-Prover-4B) · [Repo](https://github.com/Pythagoras-LM/Pythagoras-Prover)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
 - **Popularity:** 9 GitHub stars · 9 Hugging Face likes · 2,382 recent downloads · licence on record: apache-2.0
@@ -279,7 +280,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Earlier 7B prover with proof-assistant feedback RL and a tree-search variant.
 - **Good at:** Historic baseline; many tutorials use it.
 - **Weak at:** Outclassed by V2 and later models.
-- **Research note (no link, unverified):** No recent threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL)
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-Prover-V1.5-SFT](https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-SFT)
 - **Popularity:** 66 Hugging Face likes · 2,120 recent downloads · licence on record: other
@@ -291,7 +292,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Prover continued from Kimina or DeepSeek bases using post-training with verifier feedback; community GGUFs exist.
 - **Good at:** Open training approach based on verifier feedback.
 - **Weak at:** Few downloads and no maintenance signal.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/stoney0062/Leanabell-Prover-V2-KM)
 - **Popularity:** 1 Hugging Face likes · 19 recent downloads · licence on record: apache-2.0
 
@@ -314,7 +315,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Prover trained with tool-integrated reasoning: it interacts with a Lean environment during generation.
 - **Good at:** Early example of interleaving proof attempts with compiler feedback.
 - **Weak at:** Preview release; superseded by later agentic provers.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
 - **Popularity:** 3 Hugging Face likes · 2,140 recent downloads · licence on record: apache-2.0
@@ -326,6 +327,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Tool-integrated Lean 4 prover that iterates with Lean feedback; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Interactive proof refinement with a Lean verifier.
 - **Weak at:** Preview release; needs the Lean tool loop.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#deepseek-r1-distill-qwen-32b-q4_k_m)
 - **Popularity:** 11 Hugging Face likes · 2,139 recent downloads · licence on record: apache-2.0

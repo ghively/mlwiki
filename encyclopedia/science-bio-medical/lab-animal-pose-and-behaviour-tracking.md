@@ -138,6 +138,7 @@ DeepLabCut, SLEAP and Lightning Pose form the open core of pose estimation; all 
 - **What it does:** Classic computer vision: subtract the empty arena, threshold and track the largest blob. Enough for position, speed and time-in-zone in many open-field assays.
 - **Good at:** Runs on anything; no training; explainable.
 - **Weak at:** No body parts; fails with several touching animals or changing light.
+- **What people say:** No community discussion linked yet.
 
 ### SimBA (Simple Behavioral Analysis)
 

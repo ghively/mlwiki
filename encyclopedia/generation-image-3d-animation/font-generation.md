@@ -12,7 +12,7 @@ Neural font generation is dominated by few-shot Chinese/Korean research: you giv
 
 ## What's still missing
 
-No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B; FlowVecFont, VecFontLLM and FontCrafter have no code in my read). No packaged tool that goes from a few glyphs to a complete, kerned, installable font with a permissive licence; most weights are non-commercial or per-font.
+No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B; FlowVecFont, VecFontLLM and FontCrafter have no code in the sources checked). No packaged tool that goes from a few glyphs to a complete, kerned, installable font with a permissive licence; most weights are non-commercial or per-font.
 
 ## At a glance
 
@@ -42,7 +42,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** Architecture-level disentangled diffusion for few-shot Chinese font generation, no fine-tune needed (optional PEFT), published in Neural Networks.
 - **Good at:** Newest few-shot diffusion approach with code.
 - **Weak at:** You must train it yourself (no weights), four-GPU example command and a multi-stage pipeline; reference images must be named by character.
-- **Research note (no link, unverified):** Tiny repo with a few stars; no reports.
+- **Research note (no link, unverified):** Tiny repo with a few stars.
 - **Links:** [Repo](https://github.com/JayLee1002/ALD-Font) · [Paper](https://arxiv.org/abs/2602.18874)
 - **Popularity:** 3 GitHub stars
 
@@ -53,7 +53,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** ACM MM 2025 few-shot font generator with a dual-attention hybrid module for stroke accuracy and texture; sibling GC-Font (BMVC 2025) is also Apache-2.0.
 - **Good at:** Recent, permissively licensed few-shot Chinese font research code.
 - **Weak at:** Research code; footprint unknown.
-- **Research note (no link, unverified):** No community reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/wrchen2001/DA-Font) · [Paper](https://arxiv.org/abs/2509.16632)
 - **Popularity:** 59 GitHub stars · licence on record: Apache-2.0
 
@@ -64,7 +64,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** Turns a photo of your handwriting into a TTF/WOFF/WOFF2 using adaptive thresholding, blob detection and Potrace; runs as a local Node CLI and the README says AI never draws the letters.
 - **Good at:** No GPU, no uploads, MIT, you own the resulting font.
 - **Weak at:** No kerning, ligatures or letter randomisation yet; single-variant font; unlabeled photos need labeling; examples are Latin only.
-- **Research note (no link, unverified):** Nearly 900 stars; no independent reviews read in this pass.
+- **Research note (no link, unverified):** Nearly 900 stars.
 - **Links:** [Repo](https://github.com/danilo-znamerovszkij/draw-your-font)
 - **Popularity:** 896 GitHub stars · licence on record: MIT
 
@@ -102,6 +102,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** Python tool that builds a font from a filled-in handwriting template using Potrace and FontForge (with an SVG-to-TTF converter).
 - **Good at:** Simple, offline, accessible (README mentions dysgraphia).
 - **Weak at:** Output quality and language coverage not stated; single style.
+- **Research note (no link, unverified):** Over 550 stars.
 - **Links:** [Repo](https://github.com/yashlamba/handwrite)
 - **Popularity:** 557 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/yashlamba/handwrite/issues/85) · [2](https://github.com/yashlamba/handwrite/pull/62)
@@ -125,7 +126,6 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** One-shot Chinese calligraphy generator with a differentiable morphological loss for ink-stroke realism.
 - **Good at:** Aims at brush calligraphy, which FontDiffuser-style models handle poorly.
 - **Weak at:** Early; tiny repo.
-- **Research note (no link, unverified):** No community reports read.
 - **Links:** [Repo](https://github.com/JingVIPLab/Inkdiffuser) · [Paper](https://arxiv.org/abs/2605.05865)
 - **Popularity:** 3 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Inkdiffuser is a PyTorch-based font generation and diffusion project focused on ink spread, stroke structure, and image quality evaluation.” [source](https://github.com/JingVIPLab/Inkdiffuser)
@@ -138,7 +138,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** Turns a static font into a variable font by predicting per-point displacements along design axes.
 - **Good at:** Fills a niche nobody else covers: variable-font axes from a static font.
 - **Weak at:** Research code; no outside reports.
-- **Research note (no link, unverified):** No community reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ndvbd/NIV) · [Paper](https://arxiv.org/abs/2606.05261)
 - **Popularity:** 22 GitHub stars
 
@@ -161,7 +161,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** Transformer-based vector font synthesiser that produces Bezier outlines directly from a few reference glyphs, with a refinement stage.
 - **Good at:** True vector output with control points instead of bitmaps.
 - **Weak at:** Latin-style fonts only in the original; no updates since Dec 2023.
-- **Research note (no link, unverified):** No community reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/yizhiwang96/deepvecfont-v2)
 - **Popularity:** 119 GitHub stars · licence on record: MIT
 
@@ -183,8 +183,8 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 
 - **What it does:** Mixture of heterogeneous aggregation experts that improves content/style separation for unseen low-resource characters.
 - **Good at:** Fixes MX-Font weaknesses on rare characters.
-- **Weak at:** Small repo; no weights mentioned in my read.
-- **Research note (no link, unverified):** No community reports read.
+- **Weak at:** Small repo; no weights mentioned in the sources checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/stephensun11/MXFontpp) · [Paper](https://arxiv.org/abs/2503.02799)
 - **Popularity:** 25 GitHub stars · licence on record: MIT
 
@@ -195,7 +195,7 @@ No open general-purpose vector-font model that runs in 16 GB (VecGlypher is 27B;
 - **What it does:** Few-shot font generation with structure-aware enhancement and quantization-based local similarity transfer.
 - **Good at:** Keeps fine stroke details via a learned codebook.
 - **Weak at:** Two separate repos (ICCV 2023 and AAAI 2024) with different maintainers; licence only checked on the first.
-- **Research note (no link, unverified):** No community reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/awei669/VQ-Font)
 - **Popularity:** 158 GitHub stars · licence on record: MIT
 

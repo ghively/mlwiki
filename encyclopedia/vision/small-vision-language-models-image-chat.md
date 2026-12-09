@@ -94,7 +94,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** A 15B image-and-text reasoning model built by depth-upscaling and continual pretraining, released with a technical report.
 - **Good at:** Step-by-step reasoning over images and text; MIT licence with no extra conditions.
 - **Weak at:** Upper end of the 16 GB limit: needs a 4-bit build; thinking traces make answers slow.
-- **Research note (no link, unverified):** About 470 likes on the Hub for a niche enterprise release suggests solid interest; no forum thread read in this pass.
+- **Research note (no link, unverified):** About 470 likes on the Hub for a niche enterprise release suggests solid interest.
 - **Links:** [Hugging Face](https://huggingface.co/ServiceNow-AI/Apriel-1.5-15b-Thinker) · [Paper](https://arxiv.org/abs/2510.01141)
 - **Popularity:** 474 Hugging Face likes · 1,657 recent downloads · licence on record: mit
 
@@ -105,7 +105,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Multilingual vision-language model covering 23 languages.
 - **Good at:** Image questions in many non-English languages.
 - **Weak at:** Non-commercial licence; gated download.
-- **Research note (no link, unverified):** About 1.2M downloads; the main reason to pick it is language coverage. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 1.2M downloads; the main reason to pick it is language coverage.
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/aya-vision-8b) · [Paper](https://arxiv.org/abs/2412.04261)
 - **Popularity:** 323 Hugging Face likes · 943 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -116,7 +116,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Long-context vision-language model built from Qwen2.5-7B and SigLIP2.
 - **Good at:** Long video and multi-image prompts.
 - **Weak at:** Gated, custom licence; custom code.
-- **Research note (no link, unverified):** About 630K downloads; no forum thread read in this pass.
+- **Research note (no link, unverified):** About 630K downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Eagle2.5-8B) · [Paper](https://arxiv.org/abs/2504.15271)
 - **Family** (as declared on Hugging Face): merged from [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct); merged from [google/siglip2-so400m-patch16-512](https://huggingface.co/google/siglip2-so400m-patch16-512)
 - **Popularity:** 51 Hugging Face likes · 11,897 recent downloads · licence on record: other
@@ -155,6 +155,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense multimodal Gemma 3; Q4_K_M 16.5 GB (measured). QAT q4_0 build exists.
 - **Good at:** Widely supported across llama.cpp/Ollama/MLX; good multilingual captions.
 - **Weak at:** Older than Gemma 4.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-3-27b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B-it QAT (Q4_0)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-3-27b-it-qat-q4_0)
 - **Popularity:** 212 Hugging Face likes · 68,619 recent downloads · licence on record: gemma
@@ -179,6 +180,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Full-precision 12B (Q8_0 is 12.7 GB, so only bf16 is in band).
 - **Good at:** Highest-fidelity 12B for people who dislike quantisation.
 - **Weak at:** Q8 gives nearly the same quality at half the memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma-4-12B-it](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-12b-it)
 - **Popularity:** 985 Hugging Face likes · 2,157,184 recent downloads · licence on record: apache-2.0
@@ -190,6 +192,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE Gemma 4; UD-Q4_K_M 16.9 GB (measured), roughly 19 GB with context.
 - **Good at:** Fast multimodal chat on 24 GB cards.
 - **Weak at:** Fine-grained OCR weaker than the dense 31B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
@@ -201,6 +204,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense multimodal Gemma; Q4_K_M 18.3 GB (measured).
 - **Good at:** Multilingual image chat, documents.
 - **Weak at:** Large for 24 GB once context is long.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
@@ -237,7 +241,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Compact VLM aimed at visual document understanding: extracts chart data as CSV or code, converts tables, reads forms and invoices, and describes figures, designed to sit beside the Docling converter.
 - **Good at:** Chart-to-table, table-to-structure and form field extraction in a permissive licence; pairs with Granite Docling and Granite Embedding Vision.
 - **Weak at:** Specialised for documents, so general photo chat and grounding are not its focus; little community feedback yet.
-- **Research note (no link, unverified):** Little independent community discussion found; downloads are small compared with Qwen and Gemma.
+- **Research note (no link, unverified):** Downloads are small compared with Qwen and Gemma.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-vision-5.0-4b)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/siglip2-so400m-patch16-384](https://huggingface.co/google/siglip2-so400m-patch16-384)
 - **Popularity:** 86 Hugging Face likes · 994 recent downloads · licence on record: apache-2.0
@@ -251,6 +255,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Chat model that takes text and images and produces text, with reasoning and tool-calling support. Two llama.cpp GGUF quantized builds of Inkling-2-Mini at about 2.4 and 2.6 bits per weight.
 - **Good at:** Keeps most of the original model's quality at roughly half the size, with strong results on instruction following, maths, coding and tool calling.
 - **Weak at:** Quantization costs some accuracy, most visibly on multi-turn tool calling and coding tests. Benchmarks reported only by the publisher.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Inkling 2 Mini](../ecosystems-hubs-catalogs/hugging-face-hub.md#inkling-2-mini)
 - **Popularity:** 186 Hugging Face likes · 19,010 recent downloads · licence on record: apache-2.0
@@ -275,6 +280,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE InternVL; Q4_K_M 18.6 GB (mradermacher, measured).
 - **Good at:** Fast MoE multimodal chat.
 - **Weak at:** Community GGUF only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/InternVL3_5-30B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [OpenGVLab/InternVL3_5-30B-A3B](https://huggingface.co/OpenGVLab/InternVL3_5-30B-A3B)
 - **Popularity:** 1 Hugging Face likes · 8,217 recent downloads · licence on record: apache-2.0
@@ -286,6 +292,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Large InternVL; Q4_K_M 19.8 GB (mradermacher, measured).
 - **Good at:** Strong multimodal reasoning for size.
 - **Weak at:** Few runtimes handle InternVL well; community GGUF only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/InternVL3_5-38B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [OpenGVLab/InternVL3_5-38B](https://huggingface.co/OpenGVLab/InternVL3_5-38B)
 - **Popularity:** 2 Hugging Face likes · 14,620 recent downloads · licence on record: apache-2.0
@@ -297,7 +304,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Hybrid-architecture on-device VLMs with a SigLIP2 NaFlex encoder, box prediction, full-page OCR with layout, and a 3B that runs in under 3.3 GB.
 - **Good at:** Speed and memory: vendor reports real-time captioning in the browser via WebGPU and about 20 tokens per second on a flagship phone; ships GGUF and ONNX builds, with a community LiteRT conversion.
 - **Weak at:** Not for long context or reasoning-heavy visual tasks (the card says so); the licence is not open source; large strange-aspect images produced different outputs from the PyTorch reference in early llama.cpp ports.
-- **What people say:** Little independent discussion found; the main public issue is a llama.cpp report of LFM2-VL giving different outputs on wide, large images when run in F16, which a maintainer reproduced and advised BF16 for.
+- **What people say:** The main public issue is a llama.cpp report of LFM2-VL giving different outputs on wide, large images when run in F16, which a maintainer reproduced and advised BF16 for.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-VL-3B) · [Home](https://www.liquid.ai/blog/lfm2-5-vl-3b)
 - **Family** (as declared on Hugging Face): fine-tuned from [LiquidAI/LFM2.5-2.6B-Base](https://huggingface.co/LiquidAI/LFM2.5-2.6B-Base)
 - **Discussion:** [1](https://github.com/ggml-org/llama.cpp/issues/17290)
@@ -339,7 +346,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Open image, multi-image and video model family; the 0.5B build has ONNX and Transformers.js support and the 1.5 8B release uses an open training recipe.
 - **Good at:** Tiny 0.5B variant runs in a browser; fully open data for 1.5.
 - **Weak at:** Older 0.5B is weak at reasoning; 1.5 needs custom code.
-- **Research note (no link, unverified):** The 0.5B build has about 13.7M downloads on the Hub, mostly as a lightweight test and demo model. No forum thread read in this pass.
+- **Research note (no link, unverified):** The 0.5B build has about 13.7M downloads on the Hub, mostly as a lightweight test and demo model.
 - **Links:** [Hugging Face](https://huggingface.co/llava-hf/llava-onevision-qwen2-0.5b-ov-hf) · [Paper](https://arxiv.org/abs/2408.03326)
 - **Popularity:** 61 Hugging Face likes · 126,566 recent downloads · licence on record: apache-2.0
 
@@ -375,7 +382,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** A 51M-parameter vision model (about 22 MB in 2-bit) that writes scene descriptions, boxes, masks, Latin-script OCR and label decisions for phones and wearables.
 - **Good at:** Extreme size: structured scene extraction on a phone NPU or CPU in a browser sandbox; seven-language descriptions.
 - **Weak at:** OCR only for Latin scripts; not a conversational VLM; brand new with no independent testing yet.
-- **Research note (no link, unverified):** Too new for community reviews; it shot to over 100k downloads within weeks.
+- **Research note (no link, unverified):** It shot to over 100k downloads within weeks.
 - **Links:** [Hugging Face](https://huggingface.co/Cactus-Compute/mirage) · [Repo](https://github.com/cactus-compute/cactus) · [Home](https://cactuscompute.com/blog/mirage)
 - **Popularity:** 15,050 GitHub stars · 372 Hugging Face likes · 104,708 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A vision model for image understanding and structured extraction.” [source](https://huggingface.co/Cactus-Compute/mirage)
@@ -400,6 +407,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Vision-capable 24B; Q6_K 19.3 GB, Q8_0 25.1 GB (measured). Q4_K_M is 14.3 GB so only the higher quants are in band.
 - **Good at:** Clean instruction following with image input.
 - **Weak at:** Weaker vision than Qwen3-VL.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
@@ -465,7 +473,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Hybrid Mamba-Transformer VLM with an NVFP4 QAD build for fast video and document understanding.
 - **Good at:** Throughput on NVIDIA GPUs and long video or document inputs.
 - **Weak at:** NVIDIA-centric; NVFP4 needs recent hardware; licence is custom.
-- **Research note (no link, unverified):** Little community feedback found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-NVFP4-QAD)
 - **Popularity:** 36 Hugging Face likes · 123,876 recent downloads · licence on record: other
 
@@ -476,7 +484,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Efficiency-focused vision-language model that compresses visual tokens before the language model.
 - **Good at:** Low latency at small size.
 - **Weak at:** Thin documentation on the Hub card; NVIDIA-only tooling.
-- **Research note (no link, unverified):** About 210K Hub downloads; no forum thread read in this pass.
+- **Research note (no link, unverified):** About 210K Hub downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Efficient-Large-Model/NVILA-Lite-2B)
 - **Family** (as declared on Hugging Face): others here built on it: [RoboRefer (2B and 8B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#roborefer-2b-and-8b)
 - **Popularity:** 8 Hugging Face likes · 424 recent downloads
@@ -539,6 +547,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE Qwen3-VL; Q4_K_M 18.6 GB (measured).
 - **Good at:** Quick image and video chat on 24 GB.
 - **Weak at:** Less accurate than the dense 32B on hard reasoning.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
@@ -550,6 +559,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense vision-language model with strong grounding, video and GUI skills; Q4_K_M 19.8 GB (measured).
 - **Good at:** Grounding, OCR, video, agentic screen use in one model.
 - **Weak at:** Heavy prefill for high-res images on Apple Silicon.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -561,6 +571,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Full-precision 8B (safetensors total about 17.5 GB, measured).
 - **Good at:** Unquantised vision work on 24 GB GPUs.
 - **Weak at:** Q8 is the better value.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 2B / 4B / 8B](../vision/small-vision-language-models-image-chat.md#qwen3-vl-2b--4b--8b)
 - **Popularity:** 10 Hugging Face likes · 7,087 recent downloads · licence on record: apache-2.0
@@ -600,6 +611,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Previous-generation dense multimodal Qwen; Q4_K_M file is 16.7 GB (measured on unsloth repo).
 - **Good at:** Image chat and OCR-style reading at 24 GB.
 - **Weak at:** Superseded by Qwen3.6-27B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
 - **Popularity:** 508 Hugging Face likes · 460,084 recent downloads · licence on record: apache-2.0
@@ -611,6 +623,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Earlier MoE multimodal Qwen; Q4_K_M file 22.0 GB (measured).
 - **Good at:** Fast decoding for its size.
 - **Weak at:** Superseded by Qwen3.6-35B-A3B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-35B-A3B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-35b-a3b-q4_k_m)
 - **Popularity:** 874 Hugging Face likes · 463,634 recent downloads · licence on record: apache-2.0
@@ -622,6 +635,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense natively multimodal image+text model; 16.7 GB Q4_K_M class file (Qwen3.5-27B GGUF measured) plus context.
 - **Good at:** General image chat, documents, charts, screenshots on one 24 GB GPU or 32 GB Mac.
 - **Weak at:** Slow prompt processing on Macs; thinking output is long.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m)
 - **Popularity:** 973 Hugging Face likes · 299,980 recent downloads · licence on record: apache-2.0
@@ -670,7 +684,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** A 10B vision-language model with a separate base checkpoint, from StepFun's Step3 line.
 - **Good at:** General image reasoning and long-form answers at a size that fits a 12 GB card quantized.
 - **Weak at:** Custom code; few quantized builds and little runtime support compared with Qwen3-VL.
-- **Research note (no link, unverified):** Roughly 1.9M Hub downloads and 400+ likes show real uptake; no forum thread read in this pass.
+- **Research note (no link, unverified):** Roughly 1.9M Hub downloads and 400+ likes show real uptake.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/Step3-VL-10B) · [Paper](https://arxiv.org/abs/2601.09668)
 - **Family** (as declared on Hugging Face): fine-tuned from [stepfun-ai/Step3-VL-10B-Base](https://huggingface.co/stepfun-ai/Step3-VL-10B-Base)
 - **Popularity:** 416 Hugging Face likes · 7,754 recent downloads · licence on record: apache-2.0
@@ -696,7 +710,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** The smallest mixture-of-experts DeepSeek vision model.
 - **Good at:** Fast on small GPUs; OCR and grounding.
 - **Weak at:** Superseded; transformers support needs the DeepSeek package.
-- **Research note (no link, unverified):** About 6.4M Hub downloads; no forum thread read in this pass.
+- **Research note (no link, unverified):** About 6.4M Hub downloads.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/deepseek-vl2-tiny) · [Paper](https://arxiv.org/abs/2412.10302)
 - **Popularity:** 256 Hugging Face likes · 26,977 recent downloads · licence on record: other
 
@@ -720,7 +734,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Phone-first multimodal Gemma taking image, audio and video; memory-saving per-layer embeddings keep the working set near 2 or 4B.
 - **Good at:** Runs on phones; image plus audio in one model.
 - **Weak at:** Superseded by Gemma 4 E2B/E4B; gated download and Gemma licence terms.
-- **Research note (no link, unverified):** Over 1.4M downloads and 940 likes for E4B; no forum thread read in this pass.
+- **Research note (no link, unverified):** Over 1.4M downloads and 940 likes for E4B.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3n-E4B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3n-E4B](https://huggingface.co/google/gemma-3n-E4B); others here built on it: [Gemma 3n E2B / E4B](../speech-audio/small-audio-llms-and-speech-to-speech.md#gemma-3n-e2b--e4b)
 - **Popularity:** 940 Hugging Face likes · 10,227 recent downloads · licence on record: gemma
@@ -732,7 +746,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Reasoning vision-language model on a GLM-4 9B base; predecessor of the GLM-4.6V-Flash entry.
 - **Good at:** Image and video reasoning, Chinese and English.
 - **Weak at:** Superseded by GLM-4.6V-Flash; long thinking output.
-- **Research note (no link, unverified):** About 5M Hub downloads and 790 likes; still pulled in quantized form. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 5M Hub downloads and 790 likes; still pulled in quantized form.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking) · [Paper](https://arxiv.org/abs/2507.01006)
 - **Family** (as declared on Hugging Face): fine-tuned from [zai-org/GLM-4-9B-0414](https://huggingface.co/zai-org/GLM-4-9B-0414)
 - **Popularity:** 791 Hugging Face likes · 32,960 recent downloads · licence on record: mit
@@ -744,7 +758,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Hugging Face's 8B document-and-image model, ancestor of SmolVLM and the Docmatix dataset.
 - **Good at:** Document QA and OCR-style tasks for its era.
 - **Weak at:** Superseded by SmolVLM2 and Qwen3-VL.
-- **Research note (no link, unverified):** About 3M downloads; mostly kept for reproducibility and fine-tune recipes. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 3M downloads; mostly kept for reproducibility and fine-tune recipes.
 - **Links:** [Hugging Face](https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3) · [Paper](https://arxiv.org/abs/2408.12637)
 - **Popularity:** 308 Hugging Face likes · 34,940 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Idefics3 is an open multimodal model that accepts arbitrary sequences of image and text inputs and produces text outputs.” [source](https://huggingface.co/HuggingFaceM4/Idefics3-8B-Llama3)
@@ -757,7 +771,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE VLM with MoonViT encoder and Thinking variants; its MoonViT also lives inside NVIDIA's LocateAnything.
 - **Good at:** Fast generation for its quality because only 3B are active; MIT.
 - **Weak at:** Needs the whole 16B in memory; limited quant support; overtaken by Qwen3.5.
-- **Research note (no link, unverified):** Little recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [moonshotai/Moonlight-16B-A3B](https://huggingface.co/moonshotai/Moonlight-16B-A3B)
 - **Popularity:** 287 Hugging Face likes · 22,461 recent downloads · licence on record: mit
@@ -795,7 +809,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** The original fully open Molmo vision model that introduced pointing outputs.
 - **Good at:** Pointing and counting; open training data.
 - **Weak at:** Superseded by the Molmo2 entry above.
-- **Research note (no link, unverified):** About 2.8M downloads and 570 likes; still used as a pointing baseline. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 2.8M downloads and 570 likes; still used as a pointing baseline.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/Molmo-7B-D-0924) · [Paper](https://arxiv.org/abs/2409.17146)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-7B](https://huggingface.co/Qwen/Qwen2-7B); others here built on it: [GraspMolmo](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#graspmolmo)
 - **Popularity:** 570 Hugging Face likes · 14,710 recent downloads · licence on record: apache-2.0
@@ -831,7 +845,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** A 4B vision model with multi-image input, long used as a small OCR and chart reader.
 - **Good at:** Multi-frame and multi-image prompts at 4B.
 - **Weak at:** Superseded by Phi-4-multimodal and Qwen3-VL; custom code.
-- **Research note (no link, unverified):** Still about 21M downloads on the Hub, mostly from pipelines that never upgraded. No forum thread read in this pass.
+- **Research note (no link, unverified):** Still about 21M downloads on the Hub, mostly from pipelines that never upgraded.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-3.5-vision-instruct)
 - **Family** (as declared on Hugging Face): others here built on it: [Phi-Ground](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#phi-ground)
 - **Popularity:** 739 Hugging Face likes · 272,552 recent downloads · licence on record: mit
@@ -856,7 +870,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Mistral's first open vision model: a 12B decoder with a from-scratch vision encoder that handles images at native size and aspect ratio.
 - **Good at:** Multi-image prompts, charts and documents, English and European languages.
 - **Weak at:** Older; newer 4-9B models (Qwen3-VL, Gemma 4) match it at lower memory. Ships in Mistral's own format, not plain transformers.
-- **Research note (no link, unverified):** Still has 700 Hub likes and runs in vLLM and llama.cpp; no forum thread read in this pass.
+- **Research note (no link, unverified):** Still has 700 Hub likes and runs in vLLM and llama.cpp.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Pixtral-12B-2409)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Pixtral-12B-Base-2409](https://huggingface.co/mistralai/Pixtral-12B-Base-2409)
 - **Popularity:** 700 Hugging Face likes · 8,372 recent downloads · licence on record: apache-2.0
@@ -869,7 +883,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Any-to-any model taking text, image, audio and video and answering in text or speech.
 - **Good at:** One small model for vision plus voice.
 - **Weak at:** Large total size for a '3B'; superseded by newer Qwen omni releases.
-- **Research note (no link, unverified):** About 10M downloads; no forum thread read in this pass.
+- **Research note (no link, unverified):** About 10M downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Omni-3B) · [Paper](https://arxiv.org/abs/2503.20215)
 - **Popularity:** 372 Hugging Face likes · 97,819 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Qwen2.5-Omni is an end-to-end multimodal model designed to perceive diverse modalities, including text, images, audio, and video, while simultaneously generating text and natural speech responses in a streaming manner.” “Omni and Novel Architecture: We propose Thinker-Talker architecture, an end-to-end multimodal model designed to perceive diverse modalities, including text, images, audio, and video, while simultaneously generating text and natural speech responses in a streaming manner.” [source](https://huggingface.co/Qwen/Qwen2.5-Omni-3B)
@@ -895,7 +909,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Salesforce's BLIP-3 open multimodal model on a Phi-3 mini base.
 - **Good at:** Interleaved image-text prompts.
 - **Weak at:** Non-commercial; superseded by newer 2-4B models.
-- **Research note (no link, unverified):** About 196K downloads; no forum thread read in this pass.
+- **Research note (no link, unverified):** About 196K downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Salesforce/xgen-mm-phi3-mini-instruct-r-v1) · [Paper](https://arxiv.org/abs/2408.08872)
 - **Popularity:** 184 Hugging Face likes · 254 recent downloads · licence on record: cc-by-nc-4.0
 

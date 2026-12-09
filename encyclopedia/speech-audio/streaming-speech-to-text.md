@@ -40,7 +40,7 @@ Few open streaming models support more than about 35 languages with stable parti
 - **What it does:** A native streaming Chinese and English recognizer with selectable latency (240-560 ms) and a rolling KV cache so memory stays constant on endless audio.
 - **Good at:** Designed for 24/7 captioning without drift; semantic VAD that tells thinking pauses from end of turn.
 - **Weak at:** Needs an adapted vLLM build; 4B means about 9 GB; very new with only a few hundred downloads.
-- **Research note (no link, unverified):** Too new for much community commentary.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Edge0/Audio8-ASR-Infinite) · [Repo](https://github.com/Edge0-AI/Audio8-ASR-Infinite)
 - **Popularity:** 132 GitHub stars · 535 Hugging Face likes · 357 recent downloads · licence on record: apache-2.0
 
@@ -65,7 +65,7 @@ Few open streaming models support more than about 35 languages with stable parti
 - **What it does:** A production toolkit for training and serving Paraformer, SenseVoice and Fun-ASR with streaming ASR, VAD, punctuation, diarization and emotion/event models plus runtime packages.
 - **Good at:** Chinese-language streaming pipelines with VAD and punctuation included.
 - **Weak at:** Chinese-centric documentation; model licence needs reading.
-- **Research note (no link, unverified):** No fresh community threads read; frequently referenced from SenseVoice and Fun-ASR cards.
+- **Research note (no link, unverified):** Frequently referenced from SenseVoice and Fun-ASR cards.
 - **Links:** [Repo](https://github.com/modelscope/FunASR)
 - **Popularity:** 21,203 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Industrial speech recognition toolkit for offline, streaming, and edge deployment.” [source](https://github.com/modelscope/FunASR)
@@ -132,7 +132,7 @@ Few open streaming models support more than about 35 languages with stable parti
 - **What it does:** A cache-aware FastConformer RNN-T that streams transcription in 35 languages with selectable chunk sizes and language ID.
 - **Good at:** Multilingual live transcription in one small model; widely downloaded and ported to GGUF.
 - **Weak at:** Chunk size trades latency for accuracy; NeMo-centric tooling.
-- **What people say:** Several community Spaces (Farsi fine-tune, live-call demos) built on it appeared quickly; no long-form field reports were read.
+- **What people say:** Several community Spaces (Farsi fine-tune, live-call demos) built on it appeared quickly.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b)
 - **Discussion:** [1](https://openwhispr.com/blog/parakeet-vs-whisper-vs-nemotron)
 - **Popularity:** 1,285 Hugging Face likes · 392,012 recent downloads · licence on record: other

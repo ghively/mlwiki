@@ -54,7 +54,7 @@ There is no open, well-validated quality predictor for modern expressive neural 
 - **What it does:** A compact speech quality assessment model distilled from a larger wav2vec 2.0 XLS-R based predictor and pruned; pip install distillmos.
 - **Good at:** Much smaller and faster than the XLS-R teacher, suited to scoring large datasets.
 - **Weak at:** Little independent testing and a custom licence.
-- **Research note (no link, unverified):** No public discussion found beyond the repo.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/microsoft/Distill-MOS)
 - **Popularity:** 58 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Distill-MOS is a compact and efficient speech quality assessment model learned from a larger speech quality assessment model based on wav2vec2.0 XLS-R embeddings.” [source](https://github.com/microsoft/Distill-MOS)
@@ -158,7 +158,7 @@ There is no open, well-validated quality predictor for modern expressive neural 
 - **What it does:** A versatile evaluation toolkit for speech and audio that wraps dozens of metrics (MOS predictors, intelligibility, speaker similarity, enhancement metrics) behind one config.
 - **Good at:** Reproducible multi-metric evaluation in one place; actively maintained.
 - **Weak at:** Heavy dependency footprint, each wrapped metric brings its own licence.
-- **Research note (no link, unverified):** Research community staple for TTS and codec papers; few independent forum threads.
+- **Research note (no link, unverified):** Research community staple for TTS and codec papers.
 - **Links:** [Repo](https://github.com/wavlab-speech/versa)
 - **Popularity:** 441 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “VERSA (Versatile Evaluation of Speech and Audio) is a comprehensive toolkit for evaluating speech and audio quality.” “It provides seamless access to over 90 evaluation/profiling metrics with 10x variants, enabling researchers and developers to assess audio quality through multiple dimensions.” [source](https://github.com/wavlab-speech/versa)

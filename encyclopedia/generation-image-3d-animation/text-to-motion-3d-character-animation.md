@@ -72,7 +72,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** Diffusion-based autoregressive motion model for real-time text-driven control: online text prompts, composition, in-betweening, scene interaction and waypoint goal reaching; the policy runs above 300 fps per the authors.
 - **Good at:** Interactive text control with goals, joints or scenes; exports NPZ for Blender with the SMPL-X add-on.
 - **Weak at:** Repo says it is 'under construction'; action coverage follows BABEL; custom scenes need SDF preprocessing; training needs AMASS and BABEL.
-- **Research note (no link, unverified):** Authors profiled on an RTX 4090; I did not find independent reports.
+- **Research note (no link, unverified):** Authors profiled on an RTX 4090.
 - **Links:** [Repo](https://github.com/zkf1997/DART)
 - **Popularity:** 278 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/zkf1997/DART/issues/11) · [2](https://github.com/zkf1997/DART/issues/1) · [3](https://github.com/zkf1997/DART/issues/3) · [4](https://github.com/zkf1997/DART/issues/19) · [5](https://github.com/zkf1997/DART/issues/15)
@@ -97,7 +97,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 
 - **What it does:** Kinematic diffusion model that makes 3D human and humanoid-robot motion from text with kinematic constraints (keyframes, root paths, sparse joints). Trained on about 700 hours of optical mocap (or a public 288-hour subset); nine checkpoints across SOMA, Unitree G1 and SMPL-X skeletons, v1.2 shipped Oct 2026.
 - **Good at:** Natural, controllable studio-quality motion; keyframe and path constraints; exports NPZ, MuJoCo CSV for the G1 robot and AMASS NPZ for SMPL-X; a lot of community tooling already (Blender, Unity, ComfyUI).
-- **Weak at:** README says about 17 GB VRAM on GPU because of the text encoder; moving the encoder to CPU brings VRAM under 3 GB but then the 8B encoder needs a lot of system RAM (my inference, not stated). Encoder cannot simply be swapped for another LLM. Gated Llama weights need a Hugging Face token; Blackwell GPUs needed fixes.
+- **Weak at:** README says about 17 GB VRAM on GPU because of the text encoder; moving the encoder to CPU brings VRAM under 3 GB but then the 8B encoder needs a lot of system RAM (an inference, not stated). Encoder cannot simply be swapped for another LLM. Gated Llama weights need a Hugging Face token; Blackwell GPUs needed fixes.
 - **What people say:** A maintainer explained that the Llama-3-8B is wrapped by LLM2Vec so you cannot just swap in Qwen without retraining that module. A user got it working on an AMD Radeon 9070 XT using AMD's PyTorch on Windows with Python 3.12. An RTX 5090 user reported it failing on the 50-series.
 - **Links:** [Repo](https://github.com/nv-tlabs/kimodo) · [Home](https://kimodo.net/)
 - **Discussion:** [1](https://github.com/nv-tlabs/kimodo/issues/39) · [2](https://github.com/nv-tlabs/kimodo/issues/30) · [3](https://github.com/nv-tlabs/kimodo/issues/53)
@@ -112,7 +112,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** A cluster of add-ons that put Kimodo, ARDY and MotionBricks inside Blender (toyxyz Motion AI Tool needs Blender 5.2+ and a Windows companion app; default NF4 setup needs no Hugging Face token), Unity and an MMD in-betweener.
 - **Good at:** Motion blocks, pose keys and paths, FBX export and retargeting onto your own rig, instead of a command line.
 - **Weak at:** Windows companion and NVIDIA GPU required for the toyxyz tool; several are single-maintainer projects.
-- **What people say:** Showcase posts in the Kimodo issue tracker suggest real adoption; no critical reviews read in this pass.
+- **What people say:** Showcase posts in the Kimodo issue tracker suggest real adoption.
 - **Links:** [Repo](https://github.com/toyxyz/toyxyz-motion-ai-tool)
 - **Discussion:** [1](https://github.com/nv-tlabs/kimodo/issues/47)
 - **Popularity:** 59 GitHub stars · licence on record: GPL-3.0
@@ -136,7 +136,6 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** CVPR 2025 method that combines diffusion with masked autoregression over continuous latents, with fixed-precision 'redundant representation' removal; actively updated through Dec 2026.
 - **Good at:** Clean MIT-licensed research code and recent maintenance.
 - **Weak at:** Same HumanML3D-scale data and skeleton limits as other academic models.
-- **Research note (no link, unverified):** No community reports read in this pass.
 - **Links:** [Repo](https://github.com/neu-3dvi/MARDM)
 - **Popularity:** 130 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/neu-3dvi/MARDM/issues/12) · [2](https://github.com/neu-3dvi/MARDM/issues/13) · [3](https://github.com/neu-3dvi/MARDM/issues/6) · [4](https://github.com/neu-3dvi/MARDM/issues/19) · [5](https://github.com/neu-3dvi/MARDM/issues/17)
@@ -173,7 +172,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** Modular latent generative model that fills transitions between recent poses and up to four target poses at about 30 fps, for real-time character and robot control (SOMA human, Unitree G1).
 - **Good at:** Real-time locomotion chaining and object-interaction poses (vaulting, sitting) without retraining.
 - **Weak at:** TensorRT runtime needs an NVIDIA GPU and a few minutes to build a plan on first launch; no VRAM figure published; not accepting outside contributions.
-- **Research note (no link, unverified):** Mostly discussed through its ports and tools; the toyxyz Blender add-on wraps it. I did not find independent hands-on reports in this pass.
+- **Research note (no link, unverified):** Mostly discussed through its ports and tools; the toyxyz Blender add-on wraps it.
 - **Links:** [Repo](https://github.com/NVlabs/motionbricks)
 - **Popularity:** 1,805 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “MotionBricks is a modular latent generative model that animates characters and robots in real time.” [source](https://github.com/NVlabs/motionbricks)
@@ -187,7 +186,6 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** Latent consistency model for one- or few-step text-to-motion with a latent motion ControlNet for trajectory and pelvis control; V2 arrived Dec 2024.
 - **Good at:** Very few sampling steps, so near-interactive control on one GPU.
 - **Weak at:** Non-commercial licence; old pinned PyTorch 1.13 / Python 3.10 environment; HumanML3D skeleton only.
-- **Research note (no link, unverified):** No community reports read in this pass.
 - **Links:** [Repo](https://github.com/Dai-Wenxun/MotionLCM)
 - **Popularity:** 469 GitHub stars
 - **Discussions that name it:** [1](https://github.com/Dai-Wenxun/MotionLCM/issues/12) · [2](https://github.com/Dai-Wenxun/MotionLCM/issues/6) · [3](https://github.com/Dai-Wenxun/MotionLCM/issues/23) · [4](https://github.com/Dai-Wenxun/MotionLCM/issues/1) · [5](https://github.com/Dai-Wenxun/MotionLCM/issues/28)
@@ -199,6 +197,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** Expressive-text motion generator (MoMask++: multi-scale residual VQ-VAE plus a masked transformer) released with a text-motion dataset on Hugging Face.
 - **Good at:** Handles longer, richer prompts than HumanML3D-style captions; weights are downloadable.
 - **Weak at:** Pretrained weights are fetched via script/Google Drive; no VRAM figure; older Python 3.8 stack.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/snap-research/SnapMoGen) · [Paper](https://arxiv.org/abs/2507.09122)
 - **Popularity:** 136 GitHub stars
 
@@ -209,7 +208,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** The original transformer-diffusion text-to-motion baseline that most later papers compare against; also the base for editing and prefix completion.
 - **Good at:** Simple, readable, widely forked; good teaching and baseline model.
 - **Weak at:** Slow multi-step sampling and weaker realism than 2025-26 models.
-- **Research note (no link, unverified):** Still the code most later repos fork; no fresh community opinions read in this pass.
+- **Research note (no link, unverified):** Still the code most later repos fork.
 - **Links:** [Hugging Face](https://huggingface.co/guytevet/motion-diffusion-model) · [Repo](https://github.com/GuyTevet/motion-diffusion-model)
 - **Popularity:** 4,160 GitHub stars · 2 Hugging Face likes · licence on record: mit
 
@@ -231,7 +230,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** Treats motion as a foreign language so one language model does text-to-motion, motion captioning and prediction.
 - **Good at:** Multi-task: caption motions as well as generate them.
 - **Weak at:** Older HumanML3D-quality output; repo mostly dormant since mid-2025.
-- **Research note (no link, unverified):** No community reports read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/OpenMotionLab/MotionGPT)
 - **Popularity:** 2,007 GitHub stars · licence on record: MIT
 
@@ -242,7 +241,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** VQ-VAE plus GPT that generates HumanML3D motions from text.
 - **Good at:** Compact and easy to reproduce.
 - **Weak at:** Surpassed by masked and diffusion successors; HumanML3D skeleton only.
-- **Research note (no link, unverified):** No community reports read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Mael-zys/T2M-GPT)
 - **Popularity:** 786 GitHub stars · licence on record: Apache-2.0
 
@@ -253,7 +252,7 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** Contrastive text-motion embedding that retrieves existing mocap clips for a text query instead of generating new motion.
 - **Good at:** Returns real captured motion, so no foot-sliding invented by a generator; useful as a search layer over a mocap library.
 - **Weak at:** Only returns what is in your library; no new motion.
-- **Research note (no link, unverified):** No community reports read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Mathux/TMR)
 - **Popularity:** 319 GitHub stars · licence on record: MIT
 

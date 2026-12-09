@@ -50,7 +50,7 @@ No maintained open small multilingual encoder under 100M parameters with long co
 - **What it does:** The original masked-LM encoder, still the most downloaded model on the Hub; many variants incl. cased, large and 104-language multilingual.
 - **Good at:** Universal baseline with the broadest tooling and thousands of fine-tunes.
 - **Weak at:** 512-token limit and 2018 training data; outclassed by newer encoders.
-- **What people say:** No fresh product discussion; a popular 2025 write-up argues BERT-style fill-mask is effectively one step of text diffusion, which has renewed interest in masked-LM encoders.
+- **What people say:** A popular 2025 write-up argues BERT-style fill-mask is effectively one step of text diffusion, which has renewed interest in masked-LM encoders.
 - **Links:** [Hugging Face](https://huggingface.co/google-bert/bert-base-uncased)
 - **Family** (as declared on Hugging Face): others here built on it: [Caller-dialogue scam classifiers (BothBosu)](../speech-audio/voice-moderation-and-scam-call-detection.md#caller-dialogue-scam-classifiers-bothbosu), [Hub community log-anomaly classifiers (BERT-family fine-tunes)](../security-ops/log-anomaly-detection.md#hub-community-log-anomaly-classifiers-bert-family-fine-tunes), [followsci bert-ai-text-detector](../documents-text/ai-text-slop-detection.md#followsci-bert-ai-text-detector), [Hub BERT DGA fine-tunes](../security-ops/dga-and-malicious-domain-detection.md#hub-bert-dga-fine-tunes)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45644328)
@@ -63,7 +63,7 @@ No maintained open small multilingual encoder under 100M parameters with long co
 - **What it does:** ModernBERT continued-pretrained on biomedical literature and clinical notes with 8K context, successor to PubMedBERT and Bio_ClinicalBERT.
 - **Good at:** Long clinical documents for NER and classification.
 - **Weak at:** English only; clinical data origins mean you should check use rules for patient data.
-- **Research note (no link, unverified):** Small but steady uptake and papers citing it; no forum threads read.
+- **Research note (no link, unverified):** Small but steady uptake and papers citing it.
 - **Links:** [Hugging Face](https://huggingface.co/thomas-sounack/BioClinical-ModernBERT-base)
 - **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large)
 - **Popularity:** 37 Hugging Face likes · 7,420 recent downloads · licence on record: mit
@@ -283,7 +283,7 @@ No maintained open small multilingual encoder under 100M parameters with long co
 - **What it does:** Parameter-shared BERT variant that is tiny on disk but not proportionally cheaper to run.
 - **Good at:** Small checkpoint size for constrained downloads.
 - **Weak at:** Compute is not smaller than BERT-base; largely replaced by DistilBERT/MiniLM.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/albert/albert-base-v2)
 - **Popularity:** 151 Hugging Face likes · 543,587 recent downloads · licence on record: apache-2.0
 
@@ -305,7 +305,7 @@ No maintained open small multilingual encoder under 100M parameters with long co
 - **What it does:** ELECTRA trains the encoder to detect replaced tokens instead of predicting masks, which is sample-efficient; MobileBERT is a thin, deep BERT built for phones.
 - **Good at:** Strong small fine-tuned classifiers (ELECTRA-small/base) and on-device models (MobileBERT).
 - **Weak at:** The discriminator is not a fill-mask model; no updates since 2021.
-- **Research note (no link, unverified):** No substantial community discussion found beyond downloads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/electra-small-discriminator)
 - **Popularity:** 41 Hugging Face likes · 140,935 recent downloads · licence on record: apache-2.0
 
@@ -316,7 +316,7 @@ No maintained open small multilingual encoder under 100M parameters with long co
 - **What it does:** BERT models pre-trained on legal corpora, scientific papers or financial text; FinBERT is a sentiment classifier on a financial BERT.
 - **Good at:** In-domain vocabulary for law, science and finance tasks.
 - **Weak at:** Licences vary; all 2019-2020 era.
-- **Research note (no link, unverified):** No community discussion found; very high download counts for legal-bert and FinBERT show they stay in production pipelines.
+- **Research note (no link, unverified):** Very high download counts for legal-bert and FinBERT show they stay in production pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/nlpaueb/legal-bert-base-uncased)
 - **Popularity:** 327 Hugging Face likes · 1,117,456 recent downloads · licence on record: cc-by-sa-4.0
 

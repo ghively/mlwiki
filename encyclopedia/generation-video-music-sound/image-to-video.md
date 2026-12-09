@@ -80,7 +80,7 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** A 3B diffusion model that generates 5-second clips with synchronized 44 kHz audio (including lip-sync) from text or an image, with a 10-step distilled checkpoint and a plug-in 1.4B super-resolution model to reach Full HD.
 - **Good at:** Small enough for 8-12 GB with diffusers CPU offload; MIT licence; audio and video in one go; matching S2V avatar and VSR models from the same lab.
 - **Weak at:** Only 5-second clips; Lite quality sits below the 29B Pro; very new with few community reports.
-- **Research note (no link, unverified):** Too new for much forum discussion; the Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.
+- **Research note (no link, unverified):** The Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers) · [Home](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers)
 - **Popularity:** 34 Hugging Face likes · 2,162 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Both models generate 5-second video clips with synchronized 44 kHz audio, including lip-sync, in text-to-audio-video (T2AV) and image-to-audio-video (TI2AV) modes; a plug-in super-resolution model raises the output resolution to Full-HD (1920×1080).” [source](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers)
@@ -105,6 +105,7 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** Same checkpoints handle image conditioning.
 - **Good at:** Speed.
 - **Weak at:** Drift on long clips.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-Video)
 - **Popularity:** 2,427 Hugging Face likes · 1,559,453 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The model works on resolutions that are divisible by 32 and number of frames that are divisible by 8 + 1 (e.g. 257).” [source](https://huggingface.co/Lightricks/LTX-Video)
@@ -141,6 +142,7 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** fp8 about 16 GB plus UMT5 and CLIP vision.
 - **Good at:** Mature LoRA support.
 - **Weak at:** Superseded by 2.2.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P)
 - **Family** (as declared on Hugging Face): others here built on it: [SteadyDancer](../generation-video-music-sound/character-and-pose-driven-animation.md#steadydancer)
 - **Popularity:** 246 Hugging Face likes · 149,103 recent downloads · licence on record: apache-2.0
@@ -153,6 +155,7 @@ No small open I2V model matches the identity consistency of closed services; no 
 - **What it does:** Image-conditioned two-expert Wan 2.2.
 - **Good at:** Best open image fidelity and camera motion at 720p.
 - **Weak at:** Slow; two experts.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Wan-AI/Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B)
 - **Popularity:** 480 Hugging Face likes · 1,312,444 recent downloads · licence on record: apache-2.0

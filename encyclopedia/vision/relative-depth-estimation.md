@@ -109,7 +109,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** From-scratch C++17/ggml port with single-file GGUF models, quantisation down to q4_k, and CUDA, Metal and Vulkan backends and no Python.
 - **Good at:** Dependency-free deployment and low memory; CPU speed said to beat PyTorch on the author's machine.
 - **Weak at:** One-maintainer project; benchmark claims are the author's own.
-- **Research note (no link, unverified):** Mentioned by the author as faster than PyTorch on CPU; no independent thread read.
+- **Research note (no link, unverified):** Mentioned by the author as faster than PyTorch on CPU.
 - **Links:** [Hugging Face](https://huggingface.co/mudler/depth-anything.cpp-gguf) · [Repo](https://github.com/mudler/depth-anything.cpp)
 - **Family** (as declared on Hugging Face): quantized from [Depth Anything 3](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#depth-anything-3)
 - **Popularity:** 1,361 GitHub stars · 14 Hugging Face likes · 8,196 recent downloads · licence on record: apache-2.0
@@ -133,6 +133,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** Monocular depth model trained by distilling several teacher depth models; same DPT/DINOv2 shape as Depth Anything, in several sizes.
 - **Good at:** Permissive licence and multiple sizes; good fine-detail relative depth.
 - **Weak at:** Less ecosystem tooling than Depth Anything (no first-party transformers or Core ML builds read).
+- **Research note (no link, unverified):** The Hub card has a few dozen likes and the model is an occasional ComfyUI alternative to Depth Anything V2.
 - **Links:** [Hugging Face](https://huggingface.co/xingyang1/Distill-Any-Depth) · [Paper](https://arxiv.org/abs/2502.19204)
 - **Popularity:** 36 Hugging Face likes · licence on record: apache-2.0
 
@@ -143,6 +144,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** Diffusion-based dense predictor for depth and normals trained to predict annotations directly in one or few steps.
 - **Good at:** One-step inference faster than Marigold; detailed outputs.
 - **Weak at:** Lotus-2 needs a GPU with at least 40 GB and the FLUX.1-dev weights, so it is out of scope here.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/EnVision-Research/Lotus)
 - **Popularity:** 840 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We present Lotus, a diffusion-based visual foundation model for dense geometry prediction.” [source](https://github.com/EnVision-Research/Lotus)
@@ -167,6 +169,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** Depth, normals and albedo estimation from a diffusion transformer built on Qwen-Image-Edit, presented at SIGGRAPH Asia 2026.
 - **Good at:** State-of-the-art sharpness among open diffusion-based estimators according to its authors; one framework for depth, normals and albedo.
 - **Weak at:** Borderline for the 16 GB limit: about 17 GB at 1024x1024 and 29 GB at 2048x2048 (lower resolution fits); several minutes of quantisation on first load; Linux and CUDA only.
+- **Research note (no link, unverified):** Many community Spaces (CPU, 4K, depth-studio variants) appeared within weeks of release.
 - **Links:** [Hugging Face](https://huggingface.co/huawei-bayerlab/marigold-v2-0) · [Repo](https://github.com/huawei-bayerlab/marigold-v2) · [Paper](https://arxiv.org/abs/2609.08084)
 - **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2509 (Q8_0 GGUF)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2509-q8_0-gguf)
 - **Popularity:** 988 GitHub stars · 133 Hugging Face likes · licence on record: apache-2.0
@@ -179,6 +182,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** Ready-converted Depth Anything V2 and DA3 Small builds for Neural Engine, Snapdragon NPUs, LiteRT/TFLite and browser ONNX.
 - **Good at:** No conversion work; vendor-optimised for each NPU.
 - **Weak at:** Only the small models; per-port licences.
+- **Research note (no link, unverified):** Apple's Core ML build is among the most liked depth repos on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/apple/coreml-depth-anything-v2-small)
 - **Popularity:** 106 Hugging Face likes · 29,662 recent downloads · licence on record: apache-2.0
 
@@ -189,7 +193,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** Pixel-space diffusion transformer that avoids VAE artefacts and produces flying-pixel-free depth, with metric point clouds produced via MoGe.
 - **Good at:** Clean object boundaries and point clouds without edge smear.
 - **Weak at:** Relative depth only on its own; memory not documented.
-- **Research note (no link, unverified):** Authors claim more detail than Depth Anything V2 and MoGe-2 and more robustness than Depth Pro; no independent thread read.
+- **Research note (no link, unverified):** Authors claim more detail than Depth Anything V2 and MoGe-2 and more robustness than Depth Pro.
 - **Links:** [Hugging Face](https://huggingface.co/gangweix/Pixel-Perfect-Depth) · [Repo](https://github.com/gangweiX/Pixel-Perfect-Depth)
 - **Popularity:** 1,078 GitHub stars · 10 Hugging Face likes · licence on record: apache-2.0
 
@@ -224,6 +228,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** First Depth Anything model trained on a large pseudo-labelled corpus.
 - **Good at:** Still embedded in many tools and Xenova browser builds.
 - **Weak at:** Superseded by V2 and DA3.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LiheYoung/depth-anything-small-hf) · [Repo](https://github.com/LiheYoung/Depth-Anything)
 - **Popularity:** 8,262 GitHub stars · 36 Hugging Face likes · 14,597 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “You can use the raw model for tasks like zero-shot depth estimation.” [source](https://huggingface.co/LiheYoung/depth-anything-small-hf)
@@ -235,6 +240,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** ViT-based dense prediction architecture that also underlies many later depth heads.
 - **Good at:** Reference implementation in transformers; still the head design in many modern models.
 - **Weak at:** Superseded for depth quality.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/dpt-large) · [Repo](https://github.com/isl-org/DPT)
 - **Popularity:** 2,325 GitHub stars · 208 Hugging Face likes · 26,012 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “DPT uses the Vision Transformer (ViT) as backbone and adds a neck + head on top for monocular depth estimation.” [source](https://huggingface.co/Intel/dpt-large)
@@ -246,6 +252,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** One-step diffusion-based perception model for depth, normals and segmentation.
 - **Good at:** Single-step speed.
 - **Weak at:** Last update January 2025; overtaken by newer estimators.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/aim-uofa/GenPercept)
 - **Popularity:** 234 GitHub stars · licence on record: BSD-2-Clause
 
@@ -256,6 +263,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** The classic zero-shot relative depth family (v3.1 includes BEiT, Swin, LeViT and small variants).
 - **Good at:** Mature, tiny mobile variants, supported by almost every tool.
 - **Weak at:** Repo archived in 2024; softer than Depth Anything V2.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/isl-org/MiDaS)
 - **Popularity:** 5,410 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository contains code to compute depth from a single image.” [source](https://github.com/isl-org/MiDaS)
@@ -267,6 +275,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** Self-supervised monocular depth trained from video with no depth labels.
 - **Good at:** Tiny; can be trained on your own unlabeled video.
 - **Weak at:** Quality far behind foundation depth models; non-commercial.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/nianticlabs/monodepth2)
 - **Popularity:** 4,513 GitHub stars
 

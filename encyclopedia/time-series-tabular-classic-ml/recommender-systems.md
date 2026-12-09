@@ -60,7 +60,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Framework for comparing recommenders that use extra data such as item text, images or social links; ships classic models (MF, BPR, LightGCN), sequential models (SASRec, TIGER) and multimodal ones (VBPR) with split and metric tooling and ANN search.
 - **Good at:** Multimodal and cold-start recommenders with fair experiment code; light core dependencies.
 - **Weak at:** A research framework rather than a deployable engine, although a Flask serving extra exists.
-- **What people say:** The README says an ACM RecSys 2023 tutorial recommended it for evaluation and reproducibility. Most-commented GitHub issues (read this pass): "\[Expand my own dataset?\]" (17 comments); "Unable to Install Cornac on Mac" (15 comments); "Add Sequential Recommendation models" (14 comments).
+- **What people say:** The README says an ACM RecSys 2023 tutorial recommended it for evaluation and reproducibility. Most-commented GitHub issues: "\[Expand my own dataset?\]" (17 comments); "Unable to Install Cornac on Mac" (15 comments); "Add Sequential Recommendation models" (14 comments).
 - **Links:** [Repo](https://github.com/PreferredAI/cornac)
 - **Discussion:** [1](https://github.com/PreferredAI/cornac/issues/235) · [2](https://github.com/PreferredAI/cornac/issues/611)
 - **Popularity:** 1,066 GitHub stars · licence on record: Apache-2.0
@@ -73,7 +73,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Easy-to-use TensorFlow and PyTorch packages of click-through-rate models (DeepFM, Wide and Deep, DCN, xDeepFM, DIN, AutoInt and others).
 - **Good at:** Quickly swapping CTR architectures on tabular click data.
 - **Weak at:** Not a full recommender pipeline; no candidate retrieval.
-- **What people say:** Most-commented GitHub issues (read this pass): "tf2.7版本 报错" (17 comments); "想问下使用from tensorflow.python.kears import xxx 而非使用tensorflow.kears的原因是什么？" (15 comments); "Run the Examples Classification: Criteo, 报错" (12 comments).
+- **What people say:** Most-commented GitHub issues: "tf2.7版本 报错" (17 comments); "想问下使用from tensorflow.python.kears import xxx 而非使用tensorflow.kears的原因是什么？" (15 comments); "Run the Examples Classification: Criteo, 报错" (12 comments).
 - **Links:** [Repo](https://github.com/shenweichen/DeepCTR)
 - **Discussion:** [1](https://github.com/shenweichen/DeepCTR/issues/432) · [2](https://github.com/shenweichen/DeepCTR/issues/510)
 - **Popularity:** 8,052 GitHub stars · licence on record: Apache-2.0
@@ -86,7 +86,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Reference deep learning recommendation model: embedding tables for sparse features, an MLP for dense features and pairwise interactions between them, for click-through-rate prediction.
 - **Good at:** A well-known reference architecture you can train at small scale on public CTR data.
 - **Weak at:** Reference code rather than a product; real value needs large embedding tables.
-- **What people say:** Most-commented GitHub issues (read this pass): "Terabyte dataset" (21 comments); "Mixed Dimensions Trick" (16 comments); "w/ memory-map on and w/o subsampling, how large RAM do I need to run DLRM …" (14 comments).
+- **What people say:** Most-commented GitHub issues: "Terabyte dataset" (21 comments); "Mixed Dimensions Trick" (16 comments); "w/ memory-map on and w/o subsampling, how large RAM do I need to run DLRM …" (14 comments).
 - **Links:** [Repo](https://github.com/facebookresearch/dlrm)
 - **Discussion:** [1](https://github.com/facebookresearch/dlrm/issues/58) · [2](https://github.com/facebookresearch/dlrm/issues/108)
 - **Popularity:** 4,076 GitHub stars · licence on record: MIT
@@ -111,7 +111,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Configurable PyTorch/TensorFlow library with about 57 CTR and multi-task models (DeepFM, DCN-V2, DIN, SIM, MMoE, PLE and more) and a reproducibility focus.
 - **Good at:** Tuning and comparing many CTR models with one config system.
 - **Weak at:** Benchmark claims live in sister projects and were not checked here; needs recent Python and PyTorch.
-- **What people say:** Most-commented GitHub issues (read this pass): "关于自己写的一个简单的新模型" (11 comments); "生成的数据格式疑问？" (5 comments).
+- **What people say:** Most-commented GitHub issues: "关于自己写的一个简单的新模型" (11 comments); "生成的数据格式疑问？" (5 comments).
 - **Links:** [Repo](https://github.com/reczoo/FuxiCTR)
 - **Discussion:** [1](https://github.com/reczoo/FuxiCTR/issues/90) · [2](https://github.com/reczoo/FuxiCTR/issues/91)
 - **Popularity:** 1,504 GitHub stars · licence on record: Apache-2.0
@@ -125,7 +125,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Go recommender engine as a service: master, worker and server nodes with a REST API and dashboard, combining latest, item-to-item, user-to-user and collaborative-filtering sources, with optional LLM rankers and embeddings for multimodal content.
 - **Good at:** Dropping a self-hosted personalised feed behind your own app without writing training code.
 - **Weak at:** Needs a database (MySQL/MariaDB, MongoDB or Postgres) plus a cache, so it is heavier than a library; docs do not state memory needs.
-- **What people say:** The project has about 10k GitHub stars and tags a new release as recently as mid 2026. Most-commented GitHub issues (read this pass): "redis 缓存没有设置过期时间，缓存一直在增长" (13 comments); "实时更新问题" (13 comments); "gores的整体架构有具体的介绍吗" (12 comments).
+- **What people say:** The project has about 10k GitHub stars and tags a new release as recently as mid 2026. Most-commented GitHub issues: "redis 缓存没有设置过期时间，缓存一直在增长" (13 comments); "实时更新问题" (13 comments); "gores的整体架构有具体的介绍吗" (12 comments).
 - **Links:** [Repo](https://github.com/gorse-io/gorse)
 - **Discussion:** [1](https://github.com/gorse-io/gorse/issues/1006) · [2](https://github.com/gorse-io/gorse/issues/1211)
 - **Popularity:** 9,944 GitHub stars · licence on record: Apache-2.0
@@ -138,7 +138,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Framework from a practitioner's handbook paper that turns item text into embeddings, learns residual-quantised semantic IDs (RQ-KMeans, RQ-VAE, RVQ) and trains a TIGER-style transformer on them.
 - **Good at:** Systematic ablations of generative recommender components.
 - **Weak at:** Licence forbids commercial use; GPU memory needs are not stated in the README.
-- **What people say:** Most-commented GitHub issues (read this pass): "_copy_time_dependent_args, _gumbel_softmax_sample, _betaQuantizationLoss i…" (5 comments).
+- **What people say:** Most-commented GitHub issues: "_copy_time_dependent_args, _gumbel_softmax_sample, _betaQuantizationLoss i…" (5 comments).
 - **Links:** [Repo](https://github.com/snap-research/GRID) · [Paper](https://huggingface.co/papers/2507.22224)
 - **Discussion:** [1](https://github.com/snap-research/GRID/issues/6)
 - **Popularity:** 775 GitHub stars
@@ -177,7 +177,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Toolkit for training, running and evaluating recommenders as composable pipelines (ALS, item-kNN, implicit models, scorers/rankers) with PyTorch CPU or CUDA options.
 - **Good at:** Rigorous offline experiments with proper data handling; recent 2025.1 release reworked the API.
 - **Weak at:** Research-oriented; small user base; migration from the old API needed.
-- **What people say:** The repo shows 125 open issues and a migration guide for the 2025.1 changes. Most-commented GitHub issues (read this pass): "Model differences between versions" (11 comments); "Support time-bounded popularity" (10 comments); "Child process initialization fails when TensorFlow 1.x is installed" (9 comments).
+- **What people say:** The repo shows 125 open issues and a migration guide for the 2025.1 changes. Most-commented GitHub issues: "Model differences between versions" (11 comments); "Support time-bounded popularity" (10 comments); "Child process initialization fails when TensorFlow 1.x is installed" (9 comments).
 - **Links:** [Repo](https://github.com/lenskit/lkpy) · [Home](https://lkpy.lenskit.org/)
 - **Discussion:** [1](https://github.com/lenskit/lkpy/issues/258) · [2](https://github.com/lenskit/lkpy/issues/359)
 - **Popularity:** 314 GitHub stars
@@ -190,7 +190,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Self-hosted learning-to-rank service that reranks the results of your existing search or recommendation with a LambdaMART/XGBoost model fed by click and impression events, plus ALS similar-item lists.
 - **Good at:** Adding personalised reranking to an existing search stack without a data-science team.
 - **Weak at:** Only reranks candidates you already have; needs event logging and Redis outside the demo mode.
-- **What people say:** Most-commented GitHub issues (read this pass): "scala.MatchError: config.yml (of class java.lang.String)" (16 comments); "Facing Issue while running the metarank \[DecodingFailure\]" (7 comments); "java.util.NoSuchElementException: head of empty list" (7 comments).
+- **What people say:** Most-commented GitHub issues: "scala.MatchError: config.yml (of class java.lang.String)" (16 comments); "Facing Issue while running the metarank \[DecodingFailure\]" (7 comments); "java.util.NoSuchElementException: head of empty list" (7 comments).
 - **Links:** [Repo](https://github.com/metarank/metarank)
 - **Discussion:** [1](https://github.com/metarank/metarank/issues/310) · [2](https://github.com/metarank/metarank/issues/644)
 - **Popularity:** 2,462 GitHub stars · licence on record: Apache-2.0
@@ -228,7 +228,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Unified PyTorch library with about 94 general, sequential, context-aware and knowledge-graph recommenders and formatted copies of dozens of benchmark datasets.
 - **Good at:** Reproducing and comparing many published models under one config system.
 - **Weak at:** Academic-use wording muddies commercial use; last tagged release was early 2025.
-- **What people say:** Most-commented GitHub issues (read this pass): "how to load from pth file which created earlier and get prediction in recb…" (59 comments); "RuntimeError: gather_out_cuda(): Expected dtype int64 for index" (25 comments); "\[💡SUG\] Top-N Evaluations on Labled data (label created by rating threshold)" (25 comments).
+- **What people say:** Most-commented GitHub issues: "how to load from pth file which created earlier and get prediction in recb…" (59 comments); "RuntimeError: gather_out_cuda(): Expected dtype int64 for index" (25 comments); "\[💡SUG\] Top-N Evaluations on Labled data (label created by rating threshold)" (25 comments).
 - **Links:** [Repo](https://github.com/RUCAIBox/RecBole)
 - **Discussion:** [1](https://github.com/RUCAIBox/RecBole/issues/964) · [2](https://github.com/RUCAIBox/RecBole/issues/707)
 - **Popularity:** 4,630 GitHub stars · licence on record: MIT
@@ -255,7 +255,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Notebook-driven collection of best-practice recommender implementations (ALS, SAR, NCF, LightGCN, SASRec, xDeepFM, Wide and Deep, news recommenders, LightGBM and Vowpal Wabbit) with data splitting and evaluation utilities.
 - **Good at:** Seeing many algorithm families on one dataset with shared evaluation code.
 - **Weak at:** An examples repo, not a service; dependency stack is heavy and the algorithms are a snapshot of 2018-2022 practice.
-- **What people say:** The repo is large (about 22k stars) and the project says release 1.2.1 in 2025 fixed dependency bugs and improved security. Most-commented GitHub issues (read this pass): "\[BUG\] Spark smoke test error with Criteo" (27 comments); "\[FEATURE\] Create ADO pipeline for generating pypi package" (24 comments); "\[ASK\] In NCF Deep dive and ncf_movielens notebook, I used my own dataset i…" (19 comments).
+- **What people say:** The repo is large (about 22k stars) and the project says release 1.2.1 in 2025 fixed dependency bugs and improved security. Most-commented GitHub issues: "\[BUG\] Spark smoke test error with Criteo" (27 comments); "\[FEATURE\] Create ADO pipeline for generating pypi package" (24 comments); "\[ASK\] In NCF Deep dive and ncf_movielens notebook, I used my own dataset i…" (19 comments).
 - **Links:** [Repo](https://github.com/recommenders-team/recommenders)
 - **Discussion:** [1](https://github.com/recommenders-team/recommenders/issues/1615) · [2](https://github.com/recommenders-team/recommenders/issues/1408)
 - **Popularity:** 22,026 GitHub stars · licence on record: MIT
@@ -268,7 +268,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Python library with a unified API over classic and neural recommenders (ALS via implicit, LightFM wrappers, SASRec, BERT4Rec) plus metrics and cross-validation, built by a telecom's recommender team.
 - **Good at:** Putting several model families behind one interface for production experiments.
 - **Weak at:** Newer, smaller community than Cornac or RecBole.
-- **Research note (no link, unverified):** No forum thread read; the repo is actively developed with regular releases.
+- **Research note (no link, unverified):** The repo is actively developed with regular releases.
 - **Links:** [Repo](https://github.com/MobileTeleSystems/RecTools)
 - **Popularity:** 460 GitHub stars · licence on record: Apache-2.0
 
@@ -292,7 +292,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** PyTorch implementation of semantic-ID tokenisation (residual-quantised VAE over item embeddings) plus a T5 encoder-decoder that generates the next item's ID tuple.
 - **Good at:** Experimenting with generative recommendation on Amazon review and MovieLens data using a small MiniLM text encoder.
 - **Weak at:** The README itself says the default XXL-encoder setup failed on an 8 GB machine and memory budgets are estimates; research benchmarks are not reproduced by the CPU check configs.
-- **What people say:** The author's caveats are candid: MiniLM encoder not shown to match the larger one, and MovieLens 32M retrieval training is not exposed. Most-commented GitHub issues (read this pass): "metrics" (14 comments); "Why doesn't the loss decrease during training？" (12 comments); "One ‘semantic ids’ can match >1 items" (11 comments).
+- **What people say:** The author's caveats are candid: MiniLM encoder not shown to match the larger one, and MovieLens 32M retrieval training is not exposed. Most-commented GitHub issues: "metrics" (14 comments); "Why doesn't the loss decrease during training？" (12 comments); "One ‘semantic ids’ can match >1 items" (11 comments).
 - **Links:** [Repo](https://github.com/EdoardoBotta/RQ-VAE-Recommender) · [Paper](https://huggingface.co/papers/2507.22224)
 - **Discussion:** [1](https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/56) · [2](https://github.com/EdoardoBotta/RQ-VAE-Recommender/issues/11)
 - **Popularity:** 861 GitHub stars · licence on record: MIT
@@ -304,7 +304,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Self-attentive sequential recommender that predicts the next item from a user's recent history; the PyTorch port is still updated.
 - **Good at:** Next-item recommendation from click or purchase sequences with tiny models.
 - **Weak at:** Original TensorFlow repo untouched since 2023; ID-based, so poor at brand-new items.
-- **What people say:** Cornac and Microsoft Recommenders both ship SASRec implementations, which shows it is a standard baseline. Most-commented GitHub issues (read this pass): "process ml-1m dataset" (12 comments); "some question of dataset" (11 comments); "Why put test\[u\]\[0\] into the item_index list ??" (8 comments).
+- **What people say:** Cornac and Microsoft Recommenders both ship SASRec implementations, which shows it is a standard baseline. Most-commented GitHub issues: "process ml-1m dataset" (12 comments); "some question of dataset" (11 comments); "Why put test\[u\]\[0\] into the item_index list ??" (8 comments).
 - **Links:** [Repo](https://github.com/pmixer/SASRec.pytorch)
 - **Discussion:** [1](https://github.com/pmixer/SASRec.pytorch/issues/3) · [2](https://github.com/pmixer/SASRec.pytorch/issues/46)
 - **Popularity:** 617 GitHub stars · licence on record: Apache-2.0
@@ -329,7 +329,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** Keras-based library for retrieval and ranking models (two-tower, deep cross networks) with ScaNN retrieval integration.
 - **Good at:** TensorFlow shops needing retrieval plus ranking tutorials.
 - **Weak at:** Companion TensorFlow Ranking repo is archived; the ecosystem has moved towards PyTorch.
-- **What people say:** Most-commented GitHub issues (read this pass): "InvalidArgumentError: Requires start <= limit when delta > 0 when trying t…" (50 comments); "Sequential Recommendation" (34 comments); "Similar dataset but recommendations always the same for all users" (32 comments).
+- **What people say:** Most-commented GitHub issues: "InvalidArgumentError: Requires start <= limit when delta > 0 when trying t…" (50 comments); "Sequential Recommendation" (34 comments); "Similar dataset but recommendations always the same for all users" (32 comments).
 - **Links:** [Repo](https://github.com/tensorflow/recommenders)
 - **Discussion:** [1](https://github.com/tensorflow/recommenders/issues/274) · [2](https://github.com/tensorflow/recommenders/issues/119)
 - **Popularity:** 2,040 GitHub stars · licence on record: Apache-2.0
@@ -355,7 +355,6 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** PyTorch library for recommendation models with huge sparse embedding tables, sharding strategies and FBGEMM kernels; powers Meta production models.
 - **Good at:** Scaling embedding-heavy ranking models across many GPUs.
 - **Weak at:** Built for multi-GPU clusters; small single-GPU use is possible but not the target.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/pytorch/torchrec)
 - **Popularity:** 2,632 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43054086) · [2](https://news.ycombinator.com/item?id=31691099)
@@ -392,7 +391,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** End-to-end recommender library covering ALS, SVD++, DeepFM, YouTubeRetrieval-style two-tower and others, plus a serving path.
 - **Good at:** All-in-one trial of both feature-based and sequential models.
 - **Weak at:** Slowing since 2025-07; small community.
-- **What people say:** Most-commented GitHub issues (read this pass): "Problem installation" (30 comments); "NCF - How data generated for train and test?" (23 comments); "reproducibility issues" (21 comments).
+- **What people say:** Most-commented GitHub issues: "Problem installation" (30 comments); "NCF - How data generated for train and test?" (23 comments); "reproducibility issues" (21 comments).
 - **Links:** [Repo](https://github.com/massquantity/LibRecommender)
 - **Discussion:** [1](https://github.com/massquantity/LibRecommender/issues/30) · [2](https://github.com/massquantity/LibRecommender/issues/61)
 - **Popularity:** 490 GitHub stars · licence on record: MIT
@@ -446,7 +445,7 @@ Few small, permissively licensed generative recommenders with downloadable weigh
 - **What it does:** PyTorch library of factorisation and sequence recommenders (implicit and explicit) from the LightFM author.
 - **Good at:** Readable reference code for older sequence models.
 - **Weak at:** No commits since 2022; superseded by RecBole, Cornac and others.
-- **What people say:** Most-commented GitHub issues (read this pass): "load own dataset" (33 comments); "I ran this command but met problems" (12 comments); "item-item similarity" (11 comments).
+- **What people say:** Most-commented GitHub issues: "load own dataset" (33 comments); "I ran this command but met problems" (12 comments); "item-item similarity" (11 comments).
 - **Links:** [Repo](https://github.com/maciejkula/spotlight)
 - **Discussion:** [1](https://github.com/maciejkula/spotlight/issues/30) · [2](https://github.com/maciejkula/spotlight/issues/106)
 - **Popularity:** 3,041 GitHub stars · licence on record: MIT

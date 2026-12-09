@@ -108,7 +108,7 @@ No permissively licensed, CPU-friendly, truly multi-person whole-body 3D model; 
 - **What it does:** Pre-compiled pose models for Snapdragon NPUs in ONNX/QNN formats, including a Qualcomm export of RTMPose.
 - **Good at:** Drop-in on-NPU deployment with published per-chipset assets.
 - **Weak at:** Tied to the Qualcomm toolchain for best speed; the underlying model weights keep their original dataset caveats.
-- **Research note (no link, unverified):** Not much community discussion; the interest is mainly from Android and edge developers.
+- **Research note (no link, unverified):** The interest is mainly from Android and edge developers.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/RTMPose-Body2d)
 - **Popularity:** 11 Hugging Face likes · 28 recent downloads · licence on record: apache-2.0
 

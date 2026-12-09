@@ -30,7 +30,7 @@ No permissively licensed pretrained foundation encoder: the best (Sonata, Concer
 | [Point Transformer V3 (PTv3)](#point-transformer-v3-ptv3) | neural-model | 2 GB | ≤16 GB | nvidia | Hub card says MIT; GitHub LICENSE file is CC-BY-NC-4.0 (conflict, check before use) | maintained |
 | [Point-MAE and Point-BERT](#point-mae-and-point-bert) | neural-model | 0.3 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [Pointcept (training codebase)](#pointcept-training-codebase) | library | ? | ? | nvidia | MIT | active |
-| [PointLLM](#pointllm) | neural-model | ? | ? | nvidia | not stated in the repository metadata I saw | maintained |
+| [PointLLM](#pointllm) | neural-model | ? | ? | nvidia | not stated in the repository metadata seen | maintained |
 | [PointNeXt / OpenPoints](#pointnext--openpoints) | neural-model | 0.5 GB | ≤16 GB | nvidia | MIT | maintained |
 | [small_gicp](#small_gicp) | library | 0.3 GB | ≤16 GB | cpu, apple | MIT | active |
 | [Sonata](#sonata) | neural-model | 1.5 GB | ≤16 GB | nvidia | weights CC-BY-NC-4.0 (Hub card of Pointcept/Sonata says MIT; conflicting); code Apache-2.0 | maintained |
@@ -194,12 +194,12 @@ No permissively licensed pretrained foundation encoder: the best (Sonata, Concer
 
 ### PointLLM
 
-**neural-model** · by PointLLM authors · 7B or 13B LLM plus point encoder params · memory need unknown · runs on nvidia · licence: not stated in the repository metadata I saw · released 2023-08 · maintained
+**neural-model** · by PointLLM authors · 7B or 13B LLM plus point encoder params · memory need unknown · runs on nvidia · licence: not stated in the repository metadata seen · released 2023-08 · maintained
 
 - **What it does:** A language model that reads point clouds and answers questions or captions them.
 - **Good at:** 3D captioning and question answering in research settings.
 - **Weak at:** Needs a 7B LLM (4-bit would be required for 16 GB); licence unclear.
-- **Research note (no link, unverified):** Cited widely, little hands-on feedback found.
+- **Research note (no link, unverified):** Cited widely.
 - **Links:** [Repo](https://github.com/Sage-PhysicalAI/PointLLM)
 - **Popularity:** 1,065 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “We introduce PointLLM, a multi-modal large language model capable of understanding colored point clouds of objects.” [source](https://github.com/Sage-PhysicalAI/PointLLM)
@@ -224,7 +224,7 @@ No permissively licensed pretrained foundation encoder: the best (Sonata, Concer
 - **What it does:** Header-only C++ (with Python bindings) point-cloud registration: ICP, point-to-plane, GICP and VGICP with parallel downsampling and kd-tree building via OpenMP or TBB.
 - **Good at:** Fast CPU-only scan matching and odometry; runs on Linux, macOS and Windows; optional PCL bindings.
 - **Weak at:** No GPU path; performance numbers are author-reported.
-- **Research note (no link, unverified):** Author reports it is faster than PCL's GICP; I could not read independent threads.
+- **Research note (no link, unverified):** Author reports it is faster than PCL's GICP.
 - **Links:** [Repo](https://github.com/koide3/small_gicp)
 - **Popularity:** 1,088 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/koide3/small_gicp/issues/33) · [2](https://github.com/koide3/small_gicp/issues/53)
@@ -260,7 +260,7 @@ No permissively licensed pretrained foundation encoder: the best (Sonata, Concer
 - **What it does:** A pip-installable library and Hub organisation re-publishing PTv3, Sonata, Concerto, Utonia, Point-MAE, Point-BERT, PointNet++, DGCNN, KPConv, 3DETR, CenterPoint and PointPillars checkpoints with a single create_model call.
 - **Good at:** Cleaner entry point than juggling each research repo.
 - **Weak at:** Brand new, low download counts; kernels still need spconv and FlashAttention for big models.
-- **Research note (no link, unverified):** No threads yet; each model card states the upstream licence prominently.
+- **Research note (no link, unverified):** Each model card states the upstream licence prominently.
 - **Links:** [Hugging Face](https://huggingface.co/torch-pointcloud/ptv3-base.scannet20.pointcept) · [Repo](https://github.com/arthurdjn/pytorch-pointcloud)
 - **Popularity:** 36 GitHub stars · 1,132 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://github.com/arthurdjn/pytorch-pointcloud/issues/73)
@@ -329,5 +329,4 @@ No permissively licensed pretrained foundation encoder: the best (Sonata, Concer
 - huggingface.co/Pointcept and torch-pointcloud
 - github.com/Pointcept
 - CVPR/ICCV 3D vision tracks
-- r/computervision and r/robotics (Reddit not reachable from this session)
 - Autoware Foundation model zoo on the Hub

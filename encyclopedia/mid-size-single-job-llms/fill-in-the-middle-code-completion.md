@@ -72,7 +72,7 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 
 - **What it does:** Tiny full-line completion models that JetBrains IDEs download and run locally for inline suggestions.
 - **Good at:** Very low latency and memory use; works on CPU inside the IDE without any server.
-- **Weak at:** Not downloadable as standalone weights in the places I found; cannot be reused in other editors.
+- **Weak at:** Not downloadable as standalone weights in the places found; cannot be reused in other editors.
 - **What people say:** A JetBrains staff reply on HF states the local in-IDE models are around 100-400M parameters, far smaller than Mellum-4b.
 - **Links:** [Home](https://www.jetbrains.com/ai-assistant/)
 - **Discussion:** [1](https://huggingface.co/JetBrains/Mellum-4b-base/discussions/9)
@@ -123,7 +123,7 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 - **What it does:** Neovim plugin that offers as-you-type completion from many LLM back ends, including local servers that support FIM.
 - **Good at:** Works with the blink/nvim-cmp ecosystem and many providers.
 - **Weak at:** GPL licence; quality depends entirely on the model you point it at.
-- **Research note (no link, unverified):** No forum thread read in this pass; popularity (about 1.5k stars) suggests it is a common Neovim choice.
+- **Research note (no link, unverified):** Popularity (about 1.5k stars) suggests it is a common Neovim choice.
 - **Links:** [Repo](https://github.com/milanglacier/minuet-ai.nvim)
 - **Popularity:** 1,468 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/milanglacier/minuet-ai.nvim/issues/70) · [2](https://github.com/milanglacier/minuet-ai.nvim/issues/6)
@@ -217,6 +217,7 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 - **What it does:** Self-hosted AI coding assistant server with completion, chat and repository indexing; can run on a laptop GPU with small FIM models.
 - **Good at:** A complete self-hosted server rather than just a plugin.
 - **Weak at:** Heavier to operate than a plain llama-server; licence has parts outside Apache.
+- **Research note (no link, unverified):** Widely starred (about 34k) but the last repo push seen was mid-2026.
 - **Links:** [Repo](https://github.com/TabbyML/tabby)
 - **Popularity:** 33,942 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Tabby is a self-hosted AI coding assistant, offering an open-source and on-premises alternative to GitHub Copilot.” [source](https://github.com/TabbyML/tabby)
@@ -229,6 +230,7 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 - **What it does:** The non-neural baseline: incremental parsing and language-server completion that propose names and signatures deterministically.
 - **Good at:** Always correct syntax and symbol names, zero GPU cost; also provides cheap context (scope, imports) to feed a small FIM model.
 - **Weak at:** Cannot write logic or multi-line bodies.
+- **Research note (no link, unverified):** Included as the standard comparison point for what a model must beat.
 - **Links:** [Repo](https://github.com/tree-sitter/tree-sitter)
 - **Popularity:** 27,687 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Tree-sitter is a parser generator tool and an incremental parsing library.” [source](https://github.com/tree-sitter/tree-sitter)
@@ -241,7 +243,7 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 - **What it does:** A 2B code-completion model from Google trained specifically for fill-in-the-middle, meant to be fast enough for IDE use.
 - **Good at:** Small and fast with a purpose-built FIM format.
 - **Weak at:** Gated behind the Gemma licence click-through on HF; older than Qwen2.5-Coder and generally behind it for quality.
-- **Research note (no link, unverified):** HF threads are mostly access requests for the gated repo; no recent comparisons found.
+- **Research note (no link, unverified):** HF threads are mostly access requests for the gated repo.
 - **Links:** [Hugging Face](https://huggingface.co/google/codegemma-2b)
 - **Popularity:** 102 Hugging Face likes · 2,190 recent downloads · licence on record: gemma
 
@@ -287,7 +289,7 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 - **What it does:** Open code base models with FIM trained on permissively licensed data, available at 3B, 7B and 15B.
 - **Good at:** Clear data provenance and a long-standing licence that many enterprises accept.
 - **Weak at:** A 2024 design; newer Qwen and Seed code models are generally preferred for completion quality. The OpenRAIL-M licence carries use restrictions.
-- **Research note (no link, unverified):** No recent forum threads about it as a current pick were found; HF discussions are mostly card corrections.
+- **Research note (no link, unverified):** HF discussions are mostly card corrections.
 - **Links:** [Hugging Face](https://huggingface.co/bigcode/starcoder2-3b) · [Repo](https://github.com/bigcode-project/starcoder2)
 - **Popularity:** 2,098 GitHub stars · 229 Hugging Face likes · 36,208 recent downloads · licence on record: bigcode-openrail-m
 - **How it works, from the project's page** (picked by a model, not rewritten): “The model uses Grouped Query Attention, a context window of 16,384 tokens with a sliding window attention of 4,096 tokens, and was trained using the Fill-in-the-Middle objective on 3+ trillion tokens.” [source](https://huggingface.co/bigcode/starcoder2-3b)

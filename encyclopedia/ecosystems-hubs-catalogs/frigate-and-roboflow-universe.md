@@ -164,7 +164,7 @@ No fully open, community-trained detector with Frigate+-scale surveillance data 
 - **What it does:** Public hub of more than a million datasets and about 50,000 trained models you can search, fork into your workspace, test in the browser, or run through Roboflow Inference by model ID.
 - **Good at:** Finding labelled data for odd object classes; forking a dataset and training a small detector.
 - **Weak at:** Quality varies widely; Universe models are normally run via Roboflow cloud or local Inference with an API key; classification weights need separate workspace access.
-- **What people say:** No reliable practitioner threads could be read; a 2022 Show HN introduced it as 90k datasets and 7k pretrained models and drew a single comment.
+- **What people say:** A 2022 Show HN introduced it as 90k datasets and 7k pretrained models and drew a single comment.
 - **Links:** [Repo](https://docs.roboflow.com/datasets/universe/universe/what-is-roboflow-universe) · [Home](https://universe.roboflow.com/)
 - **Discussion:** [1](https://docs.roboflow.com/models/model-weights/download-roboflow-model-weights) · [2](https://docs.roboflow.com/models/model-licenses)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40769574) · [2](https://news.ycombinator.com/item?id=39816302) · [3](https://news.ycombinator.com/item?id=39815848) · [4](https://news.ycombinator.com/item?id=38290047) · [5](https://news.ycombinator.com/item?id=38289967)

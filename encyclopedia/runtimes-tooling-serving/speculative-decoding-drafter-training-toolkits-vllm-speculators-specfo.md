@@ -35,6 +35,7 @@ Almost no worked recipe for training a drafter on one 16 GB GPU; the toolkits as
 - **What it does:** A model-compression toolkit that bundles quantization (FP8, INT4 GPTQ/AWQ, NVFP4, ternary methods) with AngelSpec, a torch-native trainer for draft models covering EAGLE3, MTP plus TTT and the DFly variants, for LLMs, VLMs and audio models.
 - **Good at:** One toolkit for both quantizing a model and training its drafter; supports Hunyuan, Qwen3, DeepSeek and Kimi targets.
 - **Weak at:** The quickstart assumes 8 GPUs (4 inference, 4 training) with the vLLM backend and mooncake-transfer-engine; the licence is non-standard.
+- **Research note (no link, unverified):** The project reports very frequent releases through late November 2026.
 - **Links:** [Repo](https://github.com/Tencent/AngelSlim)
 - **Popularity:** 1,853 GitHub stars
 - **Discussions that name it:** [1](https://github.com/Tencent/AngelSlim/issues/163)
@@ -58,6 +59,7 @@ Almost no worked recipe for training a drafter on one 16 GB GPU; the toolkits as
 - **What it does:** Loads drafters with --spec-type: a plain small draft model, draft-eagle3, DFlash-family heads, MTP heads, or draftless n-gram methods. EAGLE-3 and DFlash checkpoints must be converted against the target model directory.
 - **Good at:** Lets drafters trained with the toolkits above run on consumer hardware; n-gram modes need no extra model.
 - **Weak at:** A mismatched spec type silently disables drafting; draft-dspark currently supports only Qwen3 backbones.
+- **Research note (no link, unverified):** The docs page is the source for flags.
 - **Links:** [Repo](https://github.com/ggml-org/llama.cpp) · [Home](https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md)
 - **Popularity:** 137,067 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/ggml-org/llama.cpp/pull/22673) · [2](https://news.ycombinator.com/item?id=47841456) · [3](https://news.ycombinator.com/item?id=39463578)
@@ -107,6 +109,7 @@ Almost no worked recipe for training a drafter on one 16 GB GPU; the toolkits as
 - **What it does:** Adds extra decoding heads to a model to predict several future tokens, verified with tree attention; Medusa-1 freezes the base model, Medusa-2 trains the whole model.
 - **Good at:** Simple idea, trains only small heads, self-distillation works without the original data.
 - **Weak at:** Inference supports single GPU, batch size 1 only; the latest news item on the page is from January 2024.
+- **Research note (no link, unverified):** EAGLE-style drafters have largely replaced it in new work.
 - **Links:** [Repo](https://github.com/FasterDecoding/Medusa)
 - **Popularity:** 2,775 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Medusa is a simple framework that democratizes the acceleration techniques for LLM generation with multiple decoding heads.” [source](https://github.com/FasterDecoding/Medusa)

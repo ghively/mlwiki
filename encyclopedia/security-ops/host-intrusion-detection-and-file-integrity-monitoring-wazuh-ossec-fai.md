@@ -38,6 +38,7 @@ Almost no learned, open host-intrusion models exist; the useful tools are rules 
 - **What it does:** File integrity checker that stores hashes and attributes (permissions, ownership, size, timestamps) and reports differences; README calls it a simple free Tripwire alternative.
 - **Good at:** Small and predictable; runs from cron.
 - **Weak at:** No real-time alerts or UI; database management is manual.
+- **Research note (no link, unverified):** Long-standing default FIM on Linux distributions; 774 stars.
 - **Links:** [Repo](https://github.com/aide/aide)
 - **Popularity:** 774 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://github.com/aide/aide/issues/182) · [2](https://github.com/aide/aide/issues/229) · [3](https://github.com/aide/aide/issues/124)
@@ -63,6 +64,7 @@ Almost no learned, open host-intrusion models exist; the useful tools are rules 
 - **What it does:** Cloud workload protection platform with a Linux kernel-level agent and driver, runtime application self-protection probes for Python, Go, JVM, Node and PHP, and Kubernetes audit analysis.
 - **Good at:** Kernel-level host telemetry and RASP in one open stack.
 - **Weak at:** Community edition has fewer detections than the enterprise edition (several features are limited or enterprise-only); mixed licences.
+- **Research note (no link, unverified):** 2.7k stars.
 - **Links:** [Repo](https://github.com/bytedance/Elkeid)
 - **Popularity:** 2,707 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Elkeid not only has the traditional HIDS (Host Intrusion Detection System) ability for host layer intrusion detection and malicious file identification, but also can well identify malicious behaviors in containers.” [source](https://github.com/bytedance/Elkeid)
@@ -88,7 +90,7 @@ Almost no learned, open host-intrusion models exist; the useful tools are rules 
 - **What it does:** Deterministic noise filter plus a LoRA-fine-tuned Gemma 4 E2B (GGUF Q8_0, about 4.9 GB) that writes verdict cards for Wazuh alerts, run through Ollama on a laptop with 8 GB VRAM.
 - **Good at:** Keeps alert data local and cuts noise (about 98 percent of a lab alert stream closed deterministically).
 - **Weak at:** Author says recall on real attacks is unmeasured, sample sizes are small, training data is unpublished, and it is not validated as an autonomous escalation decider.
-- **What people say:** Posted as a Show HN with 2 points and no comments; the author is candid about its limits.
+- **What people say:** Posted as a Show HN with 2 points; the author is candid about its limits.
 - **Links:** [Repo](https://github.com/oleg-vdv/kezekshi-l1)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50391894)
 - **Popularity:** 1 GitHub stars · licence on record: Apache-2.0
@@ -100,6 +102,7 @@ Almost no learned, open host-intrusion models exist; the useful tools are rules 
 - **What it does:** Agentless local security auditor that checks defences, configuration issues and vulnerable packages and compares against standards such as ISO 27001, PCI DSS and HIPAA; commercial enterprise edition also exists.
 - **Good at:** One shell script, no install needed; useful hardening hints.
 - **Weak at:** Point-in-time audit rather than monitoring.
+- **Research note (no link, unverified):** 16.9k stars.
 - **Links:** [Repo](https://github.com/CISOfy/lynis)
 - **Popularity:** 16,868 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Lynis is a security auditing tool for systems based on UNIX like Linux, macOS, BSD, and others.” “It performs an in-depth security scan and runs on the system itself.” [source](https://github.com/CISOfy/lynis)
@@ -127,6 +130,7 @@ Almost no learned, open host-intrusion models exist; the useful tools are rules 
 - **What it does:** Exposes the operating system as SQL tables for scheduled queries and monitoring on Linux, macOS and Windows.
 - **Good at:** Flexible endpoint visibility with a common query language.
 - **Weak at:** FIM and rules need fleet tooling around it (the project does not endorse specific managers).
+- **Research note (no link, unverified):** 23.8k stars.
 - **Links:** [Repo](https://github.com/osquery/osquery)
 - **Popularity:** 23,821 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9755455) · [2](https://news.ycombinator.com/item?id=9753738) · [3](https://news.ycombinator.com/item?id=9514980) · [4](https://github.com/osquery/osquery/pull/2181)

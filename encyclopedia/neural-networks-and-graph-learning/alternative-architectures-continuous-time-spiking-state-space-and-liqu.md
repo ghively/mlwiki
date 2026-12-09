@@ -115,6 +115,7 @@ Tooling, pretrained weights and community experience are thinner than for mainst
 - **What it does:** Lava is an open-source Python software framework from Intel for building event-driven, massively parallel neuromorphic applications. It runs on conventional CPUs and Intel's Loihi chips and includes libraries for deep learning and constrained optimization plus tools that map algorithms to hardware.
 - **Good at:** It offers abstractions (processes connected by message passing) for writing distributed, event-based applications that can be deployed across CPUs and neuromorphic hardware. Its compiler and runtime are designed to be extended to other architectures.
 - **Weak at:** The project is archived, so Intel no longer provides maintenance, fixes or updates. Running on Loihi hardware requires joining Intel's research community, since those systems are not commercially available, so for ordinary single-machine work you are effectively limited to CPU simulation.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/lava-nc/lava) · [Home](https://lava-nc.org)
 - **Popularity:** 743 GitHub stars
 

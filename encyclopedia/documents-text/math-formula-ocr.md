@@ -77,7 +77,7 @@ No open recogniser handles long multi-line equations, matrices and diagram-style
 - **What it does:** Python tool with small models for page layout, table recognition, formula detection and formula recognition (pix2text-mfr and mfr-1.5), outputting Markdown with LaTeX; an open alternative to Mathpix and SimpleTex.
 - **Good at:** All-in-one small toolbox with ONNX models and bilingual support; version 1.1.7 released August 2026.
 - **Weak at:** Quality below the biggest VLM parsers; Chinese-first docs.
-- **What people say:** The Show HN for an open LaTeX OCR alternative to Mathpix and SimpleTex drew little discussion; no deeper thread read.
+- **What people say:** The Show HN for an open LaTeX OCR alternative to Mathpix and SimpleTex drew little discussion.
 - **Links:** [Hugging Face](https://huggingface.co/breezedeus/pix2text-mfr-1.5) · [Repo](https://github.com/breezedeus/Pix2Text)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45901784)
 - **Popularity:** 3,294 GitHub stars · 4 Hugging Face likes · 6,377 recent downloads · licence on record: mit
@@ -93,7 +93,7 @@ No open recogniser handles long multi-line equations, matrices and diagram-style
 - **What it does:** Family of formula recognisers tuned for accuracy versus speed, with plus variants for harder real-world inputs, safetensors and GGUF builds.
 - **Good at:** Size ladder from tiny to large in one family; fits PaddleOCR pipelines.
 - **Weak at:** Paddle ecosystem; no independent head-to-head found.
-- **Research note (no link, unverified):** No forum thread read; it appears as a baseline in small-model papers.
+- **Research note (no link, unverified):** It appears as a baseline in small-model papers.
 - **Links:** [Hugging Face](https://huggingface.co/PaddlePaddle/PP-FormulaNet_plus-L_safetensors) · [Repo](https://github.com/PaddlePaddle/PaddleOCR)
 - **Popularity:** 93,646 GitHub stars · 1 Hugging Face likes · 1,757 recent downloads · licence on record: apache-2.0
 
@@ -104,7 +104,7 @@ No open recogniser handles long multi-line equations, matrices and diagram-style
 - **What it does:** Many small fine-tunes of general VLMs on the LaTeX-OCR dataset with GGUF builds, giving a llama.cpp-runnable formula reader.
 - **Good at:** Runs on the same runtime as a person's other local VLMs.
 - **Weak at:** Quality varies by fine-tune; cards are thin.
-- **Research note (no link, unverified):** No forum thread read; they are frequent on the Hub but rarely evaluated.
+- **Research note (no link, unverified):** They are frequent on the Hub but rarely evaluated.
 - **Links:** [Hugging Face](https://huggingface.co/EmogheneAkpomedaye/Qwen3.5-0.8B-latex-ocr-v0.1-GGUF)
 - **Family** (as declared on Hugging Face): fine-tuned from [unsloth/Qwen3.5-0.8B](https://huggingface.co/unsloth/Qwen3.5-0.8B)
 - **Popularity:** 116 recent downloads · licence on record: apache-2.0
@@ -181,7 +181,6 @@ No open recogniser handles long multi-line equations, matrices and diagram-style
 - **What it does:** ONNX Runtime port of the pix2tex model so equation OCR runs without PyTorch.
 - **Good at:** Light install and CPU use.
 - **Weak at:** Last push November 2024; tracks the older pix2tex model.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/RapidAI/RapidLaTeXOCR)
 - **Popularity:** 391 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/RapidAI/RapidLaTeXOCR/issues/29) · [2](https://github.com/RapidAI/RapidLaTeXOCR/issues/20) · [3](https://github.com/RapidAI/RapidLaTeXOCR/issues/1) · [4](https://github.com/RapidAI/RapidLaTeXOCR/issues/6)

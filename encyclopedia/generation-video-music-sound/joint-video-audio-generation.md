@@ -48,7 +48,7 @@ No sub-16 GB open model yet matches H3/LTX-2.5 dialogue quality natively; Ovi (1
 - **What it does:** A 3B diffusion model that generates 5-second clips with synchronized 44 kHz audio (including lip-sync) from text or an image, with a 10-step distilled checkpoint and a plug-in 1.4B super-resolution model to reach Full HD.
 - **Good at:** Small enough for 8-12 GB with diffusers CPU offload; MIT licence; audio and video in one go; matching S2V avatar and VSR models from the same lab.
 - **Weak at:** Only 5-second clips; Lite quality sits below the 29B Pro; very new with few community reports.
-- **Research note (no link, unverified):** Too new for much forum discussion; the Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.
+- **Research note (no link, unverified):** The Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers) · [Home](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers)
 - **Popularity:** 34 Hugging Face likes · 2,162 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “We present Kandinsky 6.0 Video, a family of foundation diffusion models for synchronized text-to-audio-video generation, comprising Kandinsky 6.0 Video Lite (3B parameters) and Kandinsky 6.0 Video Pro (29B parameters).” “Both models generate 5-second video clips with synchronized 44 kHz audio, including lip-sync, in text-to-audio-video (T2AV) and image-to-audio-video (TI2AV) modes; a plug-in super-resolution model raises the output resolution to Full-HD (1920×1080).” [source](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers)
@@ -60,6 +60,7 @@ No sub-16 GB open model yet matches H3/LTX-2.5 dialogue quality natively; Ovi (1
 - **What it does:** Joint audio-video DiT; fp4 checkpoint 20 GB, fp8 27 GB, plus Gemma text encoder.
 - **Good at:** Synchronized dialogue and sound.
 - **Weak at:** fp4 wants Blackwell; tight on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-2)
 - **Family** (as declared on Hugging Face): superseded by [LTX-2.3](../generation-video-music-sound/text-to-video.md#ltx-23)
 - **Popularity:** 1,775 Hugging Face likes · 565,576 recent downloads · licence on record: other
@@ -87,6 +88,7 @@ No sub-16 GB open model yet matches H3/LTX-2.5 dialogue quality natively; Ovi (1
 - **What it does:** Updated joint audio-video model; unsloth GGUF distilled Q4_0 is 12.7 GB, plus Gemma encoder and VAE.
 - **Good at:** Runs in ComfyUI on 24 GB cards.
 - **Weak at:** Quant quality loss; footprint estimated.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/LTX-2.3-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [LTX-2.3](../generation-video-music-sound/text-to-video.md#ltx-23)
 - **Popularity:** 597 Hugging Face likes · 560,555 recent downloads · licence on record: other

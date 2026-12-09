@@ -203,7 +203,7 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **What it does:** Two-stage restoration (feature cleaner plus vocoder) built to clean noisy multilingual recordings for TTS datasets; DialogueSidon variants separate and restore two-speaker mono audio.
 - **Good at:** Restoring badly recorded speech across languages; two-speaker separation.
 - **Weak at:** Weights for the dialogue models are non-commercial; built for dataset cleaning rather than live use.
-- **Research note (no link, unverified):** Newer project, not yet widely discussed in threads I could read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/sarulab-speech/Sidon)
 - **Popularity:** 230 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Sidon consists of two stages: a w2v-BERT 2.0 feature predictor finetuned to cleanse representations from degraded speech, and a vocoder trained to synthesise restored waveforms from those features.” [source](https://github.com/sarulab-speech/Sidon)

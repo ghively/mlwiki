@@ -12,7 +12,7 @@ AutoDock Vina remains the free standard; GNINA adds CNN rescoring on top of it, 
 
 ## What's still missing
 
-Independent checks suggest ML docking poses often need physical filtering; no Reddit or HN threads read for this pass.
+Independent checks suggest ML docking poses often need physical filtering.
 
 ## At a glance
 

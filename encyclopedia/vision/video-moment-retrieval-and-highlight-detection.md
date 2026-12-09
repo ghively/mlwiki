@@ -35,7 +35,7 @@ No easy desktop app for text-query moment search over long local video; DETR-sty
 - **What it does:** Python library and Gradio demo that bundles several moment-retrieval and highlight-detection models and also supports audio moment retrieval; inference on videos up to 150 seconds.
 - **Good at:** Trying many MR/HD models behind one API with pretrained weights and downloaded features; CPU inference with CLIP features.
 - **Weak at:** Tested on Python 3.9 and CUDA 11.8; CLIP+SlowFast features are very slow without a GPU.
-- **Research note (no link, unverified):** Not checked beyond the repo (about 275 stars, news into January 2026).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/line/lighthouse)
 - **Popularity:** 275 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Furthermore, Lighthouse supports audio moment retrieval, a task to identify relevant moments from an audio input based on a given text query.” [source](https://github.com/line/lighthouse)
@@ -47,7 +47,7 @@ No easy desktop app for text-query moment search over long local video; DETR-sty
 - **What it does:** General vision-language model with text-timestamp alignment for second-level event localisation in long video; GGUF and FP8 builds are published.
 - **Good at:** Zero-shot moment finding plus describing the video in the same model.
 - **Weak at:** Less specialised than TimeLens fine-tunes; long video needs frame and context budgeting.
-- **Research note (no link, unverified):** Not checked beyond heavy download counts (over a million for the 4B).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)
 - **Family** (as declared on Hugging Face): others here built on it: [LightNav-0](../robotics-games-simulation/robot-vision-language-action-policies.md#lightnav-0), [TimeLens2 (4B)](../vision/video-moment-retrieval-and-highlight-detection.md#timelens2-4b), [Ops-ColQwen3-4B](../retrieval-embeddings/visual-document-retrieval.md#ops-colqwen3-4b), [Tomoro ColQwen3 Embed 4B](../retrieval-embeddings/visual-document-retrieval.md#tomoro-colqwen3-embed-4b)
 - **Popularity:** 535 Hugging Face likes · 1,456,342 recent downloads · licence on record: apache-2.0
@@ -72,7 +72,7 @@ No easy desktop app for text-query moment search over long local video; DETR-sty
 - **What it does:** Qwen3-VL-4B fine-tuned to return all matching time spans for a query, treating evidence as sets of intervals; GGUF quants exist for several sizes.
 - **Good at:** Small enough for a laptop GPU and permissively licensed; handles queries with multiple matching segments.
 - **Weak at:** Needs flash-attention in the reference code; brand new so little field feedback.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/MCG-NJU/TimeLens2-4B) · [Paper](https://arxiv.org/abs/2607.17423)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 4B Instruct](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#qwen3-vl-4b-instruct)
 - **Popularity:** 15 Hugging Face likes · 610 recent downloads · licence on record: apache-2.0
@@ -85,7 +85,7 @@ No easy desktop app for text-query moment search over long local video; DETR-sty
 - **What it does:** First end-to-end transformer that predicts moment spans and saliency from a text query; also publishes the QVHighlights dataset.
 - **Good at:** Light model that is the reference baseline for the field.
 - **Weak at:** Pinned to Python 3.7 and PyTorch 1.9; features are about 8 GB and tied to the HERO extractor.
-- **Research note (no link, unverified):** Not checked beyond the repo; it lists 44 open issues.
+- **Research note (no link, unverified):** It lists 44 open issues.
 - **Links:** [Repo](https://github.com/jayleicn/moment_detr)
 - **Popularity:** 359 GitHub stars · licence on record: MIT
 
@@ -96,7 +96,7 @@ No easy desktop app for text-query moment search over long local video; DETR-sty
 - **What it does:** Makes the video representation depend on the text query to improve moment retrieval and highlight detection; superseded by CG-DETR from the same group.
 - **Good at:** Stronger query-video matching than Moment-DETR with a small footprint.
 - **Weak at:** Python 3.7 required; QVHighlights feature link expired and the README points to CG-DETR.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/wjun0830/QD-DETR)
 - **Popularity:** 254 GitHub stars
 
@@ -107,7 +107,7 @@ No easy desktop app for text-query moment search over long local video; DETR-sty
 - **What it does:** One pretrained model for moment retrieval, highlight curves and video summarisation, using unified temporal labels and CLIP pseudo-labelling.
 - **Good at:** Multi-task temporal grounding on a single small GPU; Gradio demo provided.
 - **Weak at:** Slurm-oriented training scripts; checkpoints on Google Drive; last news October 2023.
-- **Research note (no link, unverified):** Not checked; 21 open issues.
+- **Research note (no link, unverified):** 21 open issues.
 - **Links:** [Repo](https://github.com/showlab/UniVTG)
 - **Popularity:** 382 GitHub stars · licence on record: MIT
 

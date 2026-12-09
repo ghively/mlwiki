@@ -94,6 +94,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Licensed-data-only model driven by structured JSON captions so lighting, camera and attributes can be edited independently; one model for generation and editing.
 - **Good at:** Controllable attributes, clean data provenance, editing.
 - **Weak at:** Non-commercial, 50 steps for base, prompt tool needs a Gemini key.
+- **Research note (no link, unverified):** StableGen lists it as experimental.
 - **Links:** [Hugging Face](https://huggingface.co/briaai/Fibo-2.0-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [RMBG-3.0](../vision/background-removal-and-matting.md#rmbg-30)
 - **Popularity:** 233 Hugging Face likes · 1,203 recent downloads · licence on record: other
@@ -154,7 +155,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 8B DiT with an 8-step Turbo variant; strong on dense and long-form text, posters and comics. stable-diffusion.cpp says it runs on 4 GB VRAM; Q4_K_M GGUF is 5.0 GB.
 - **Good at:** Long text rendering, structured layouts, bilingual Chinese-English.
 - **Weak at:** Weaker on counting, position and attribute binding than single-object prompts; low diversity.
-- **Research note (no link, unverified):** Mostly seen as repacks and GGUFs on the Hub; no first-hand threads read.
+- **Research note (no link, unverified):** Mostly seen as repacks and GGUFs on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/baidu/ERNIE-Image-Turbo)
 - **Popularity:** 340 Hugging Face likes · 2,596 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “In particular, ERNIE-Image-Turbo remains strong on complex instruction following, text rendering, and structured image generation, making it well suited for posters, comics, multi-panel layouts, and other content creation tasks that require both visual quality and efficiency.” [source](https://huggingface.co/baidu/ERNIE-Image-Turbo)
@@ -191,6 +192,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 12B rectified-flow text-to-image transformer, full bf16 weights (23.8 GB GGUF F16 equivalent). Footprint is the diffusion transformer only; text encoder and VAE add several GB, so offload the encoder after prompt encoding on a 24 GB card.
 - **Good at:** Prompt adherence, anatomy and the largest LoRA/ControlNet ecosystem of any open image model.
 - **Weak at:** Non-commercial licence; Q8 (12.7 GB) is nearly as good if memory is tight.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-dev) · [Repo](https://huggingface.co/city96/FLUX.1-dev-gguf)
 - **Family** (as declared on Hugging Face): others here built on it: [Hyper-SD](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#hyper-sd), [InfiniteYou (FLUX)](../generation-image-3d-animation/identity-preserving-portraits.md#infiniteyou-flux), [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs), [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union), [FLUX.1 Turbo-Alpha](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-turbo-alpha), [FLUX.1 Krea \[dev\]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) and 4 more
 - **Popularity:** 16,099 Hugging Face likes · 360,872 recent downloads · licence on record: other
@@ -202,6 +204,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Opinionated FLUX.1-dev variant tuned for a less glossy, more photographic look; same 12B size and bf16 footprint.
 - **Good at:** Photographic realism with less over-polished look.
 - **Weak at:** Same non-commercial licence; same memory as FLUX.1-dev.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev)
 - **Family** (as declared on Hugging Face): fine-tuned from [FLUX.1-dev (bf16 transformer)](../generation-image-3d-animation/text-to-image-general.md#flux1-dev-bf16-transformer)
 - **Popularity:** 971 Hugging Face likes · 21,668 recent downloads · licence on record: other
@@ -268,6 +271,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 17B sparse-MoE diffusion transformer; Q8_0 GGUF is 18.7 GB (bf16 34 GB). Uses several text encoders including a Llama, which add memory.
 - **Good at:** MIT-licensed, strong prompt following and style range.
 - **Weak at:** Many large text encoders; slower than FLUX.1-dev at equal size.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/HiDream-ai/HiDream-I1-Full) · [Repo](https://huggingface.co/city96/HiDream-I1-Full-gguf)
 - **Family** (as declared on Hugging Face): others here built on it: [HiDream-E1.1 (Q8-class)](../generation-image-3d-animation/image-editing-and-inpainting.md#hidream-e11-q8-class)
 - **Popularity:** 1,005 Hugging Face likes · 860 recent downloads · licence on record: mit
@@ -279,6 +283,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Pixel-level unified transformer with no external VAE or text encoder, usable for editing; nine community quantisations exist.
 - **Good at:** Unified generate/edit, MIT, sd.cpp support.
 - **Weak at:** Reference code needs CUDA and flash-attn tweaks; the optional prompt agent needs Gemma weights.
+- **Research note (no link, unverified):** Moderate Hub download numbers.
 - **Links:** [Hugging Face](https://huggingface.co/HiDream-ai/HiDream-O1-Image)
 - **Family** (as declared on Hugging Face): others here built on it: [PixelMatte](../vision/background-removal-and-matting.md#pixelmatte)
 - **Popularity:** 559 Hugging Face likes · 57,127 recent downloads · licence on record: mit
@@ -315,6 +320,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Pixel-space generator with no VAE; a 4-step Turbo exists and the same backbone is fine-tuned for depth and restoration. A LiteRT on-device build exists.
 - **Good at:** No VAE artefacts, Apache, small.
 - **Weak at:** Base needs 100 steps; text and counting unreliable; CUDA only in the reference code.
+- **Research note (no link, unverified):** Hub listing shows over 300 likes; sd.cpp added support.
 - **Links:** [Hugging Face](https://huggingface.co/speridlabs/iris-3b)
 - **Popularity:** 325 Hugging Face likes · 413 recent downloads · licence on record: apache-2.0
 
@@ -387,6 +393,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Bilingual image generator with a matching edit model; sd.cpp supports both and GGUF builds exist. Edit card says about 18 GB with CPU offload.
 - **Good at:** Chinese-English prompts, consistency in multi-turn edits.
 - **Weak at:** Text must be quoted to render well.
+- **Research note (no link, unverified):** Steady but small interest.
 - **Links:** [Hugging Face](https://huggingface.co/meituan-longcat/LongCat-Image)
 - **Popularity:** 252 Hugging Face likes · 13,845 recent downloads · licence on record: apache-2.0
 
@@ -434,7 +441,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Graphic-design oriented model for e-commerce hero images, UI drafts, lighting and in-image text; ships with a sibling that decomposes designs into transparent RGBA layers.
 - **Good at:** Posters, UI mock-ups, text-heavy layouts, layer decomposition for editing.
 - **Weak at:** New; GGUF and ComfyUI quants are community-made.
-- **Research note (no link, unverified):** Only community GGUF/Comfy repacks and HF likes seen; no practitioner threads read in this pass.
+- **Research note (no link, unverified):** Only community GGUF/Comfy repacks and HF likes seen.
 - **Links:** [Hugging Face](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)
 - **Popularity:** 368 Hugging Face likes · 2,443 recent downloads · licence on record: mit
 
@@ -445,7 +452,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Single-checkpoint text-to-image and multi-reference editing that makes about 16-megapixel images (up to 4096x4096) in 6 distilled steps with no CFG. Borderline for 16 GB: community GGUF builds of the pruned DiT run 6.9 GB (Q2_K) to 14.1 GB (Q5_K_M), but the Qwen3-VL-32B text encoder and a 24-channel VAE are separate downloads that must be quantised or offloaded.
 - **Good at:** Very high resolution straight from the model, instruction following, one checkpoint for generate and edit, native ComfyUI-GGUF loading.
 - **Weak at:** Heavy companion encoder, short English-only card, custom (non-standard) licence, quantised quality below Q4 is untested by anyone independent.
-- **What people say:** The Hub shows it as the most-liked 2026 image release in this sweep (about 1,575 likes on the official repo, millions of downloads of the Comfy-Org repack and a GGUF repack with several hundred thousand), so people are clearly running it locally on 12-16 GB cards; the GGUF card recommends Q4_K_M for 16 GB.
+- **What people say:** The Hub shows it as the most-liked 2026 image release (about 1,575 likes on the official repo, millions of downloads of the Comfy-Org repack and a GGUF repack with several hundred thousand), so people are clearly running it locally on 12-16 GB cards; the GGUF card recommends Q4_K_M for 16 GB.
 - **Links:** [Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) · [Repo](https://github.com/MiniMax-AI/MiniMax-H3-Image)
 - **Family** (as declared on Hugging Face): fine-tuned from [MiniMax-H3 (pruned, quantised)](../generation-video-music-sound/text-to-video.md#minimax-h3-pruned-quantised); others here built on it: [Steppe H3 to FLUX.2 latent translator](../generation-image-3d-animation/fast-preview-decoders.md#steppe-h3-to-flux2-latent-translator), [Ostris H3 Image VAE](../generation-image-3d-animation/fast-preview-decoders.md#ostris-h3-image-vae)
 - **Discussion:** [1](https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF) · [2](https://huggingface.co/Comfy-Org/MiniMax-H3-Image)
@@ -473,7 +480,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Sparse mixture-of-experts DiT with 64 routed experts; released as a pretraining-only base with no preference tuning. Q5_1 DiT is 12.7 GB plus a Qwen3-VL-8B Q4 encoder.
 - **Good at:** Large capacity at 2B-class compute per step.
 - **Weak at:** Base only (no RL/DPO), still needs ~13 GB of weights.
-- **Research note (no link, unverified):** Seen as a sd.cpp community conversion; little discussion.
+- **Research note (no link, unverified):** Seen as a sd.cpp community conversion.
 - **Links:** [Hugging Face](https://huggingface.co/NucleusAI/Nucleus-Image)
 - **Popularity:** 261 Hugging Face likes · 205 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Nucleus-Image is a text-to-image generation model built on a sparse mixture-of-experts (MoE) diffusion transformer architecture.” [source](https://huggingface.co/NucleusAI/Nucleus-Image)
@@ -552,7 +559,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Semantic-first diffusion family with Base, RL and 4-step Turbo variants paired to Qwen3-VL 2B/4B encoders and the FLUX.2 VAE.
 - **Good at:** Small sizes that still use a modern LLM encoder, quick Turbo.
 - **Weak at:** Non-commercial and gated; tiny community.
-- **Research note (no link, unverified):** Few likes and no discussion threads were found.
+- **Research note (no link, unverified):** Few likes.
 - **Links:** [Hugging Face](https://huggingface.co/SeFi-Image/SeFi-Image-5B-turbo)
 - **Popularity:** 59 Hugging Face likes · licence on record: cc-by-nc-4.0
 
@@ -563,7 +570,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Native multimodal model that understands, generates and edits images and interleaves text with pictures, with a VAE-free visual path; U1.6 targets aesthetics and self-correction.
 - **Good at:** Posters, portraits and illustrations, one model for chat plus image, GGUF available.
 - **Weak at:** New and unproven in forums; larger than single-purpose generators.
-- **What people say:** The one report available is a deployment problem: following the Docker deployment guide, a user could chat with the model through text but text-to-image calls failed with a "'NoneType' object has no attribute 'get_conv_template'" error. No resolution or wider praise or comparison appears in the comments.
+- **What people say:** The one report available is a deployment problem: following the Docker deployment guide, a user could chat with the model through text but text-to-image calls failed with a "'NoneType' object has no attribute 'get_conv_template'" error.
 - **Links:** [Hugging Face](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT) · [Repo](https://github.com/OpenSenseNova/SenseNova-U1)
 - **Discussion:** [1](https://github.com/OpenSenseNova/SenseNova-U1/issues/170)
 - **Popularity:** 7,129 GitHub stars · 93 Hugging Face likes · 1,554 recent downloads · licence on record: apache-2.0

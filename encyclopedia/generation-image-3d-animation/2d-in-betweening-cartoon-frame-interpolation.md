@@ -170,6 +170,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 - **What it does:** Lightweight, fast frame interpolation with small, large and giant checkpoints and an arbitrary-timestep GoPro model; takes video or frame folders.
 - **Good at:** Small checkpoints; multi-frame input; arbitrary timestep model.
 - **Weak at:** Non-commercial; not anime-specific; no hardware figures published.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/MCG-NKU/AMT)
 - **Popularity:** 275 GitHub stars
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It aims to provide practical solutions for video generation from a few given frames (at least two frames).” [source](https://github.com/MCG-NKU/AMT)
@@ -181,7 +182,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 - **What it does:** Converts two line drawings into vertex graphs, matches vertices with a transformer and fuses the graphs to produce intermediate line frames.
 - **Good at:** Works on clean line art without colour; produces geometry-aware in-betweens.
 - **Weak at:** Black-and-white line input only; pinned to Python 3.8 / PyTorch 1.7 / CUDA 10.1; non-commercial.
-- **Research note (no link, unverified):** No fresh community threads read; later papers use it as a baseline.
+- **Research note (no link, unverified):** Later papers use it as a baseline.
 - **Links:** [Repo](https://github.com/lisiyao21/AnimeInbet) · [Paper](https://arxiv.org/abs/2309.16643)
 - **Popularity:** 373 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “To preserve the precision and detail of the line drawings, we propose a new approach, AnimeInbet, which geometrizes raster line drawings into graphs of endpoints and reframes the inbetweening task as a graph fusion problem with vertex repositioning.” [source](https://github.com/lisiyao21/AnimeInbet)
@@ -204,6 +205,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 - **What it does:** Inter-frame attention for efficient video frame interpolation.
 - **Good at:** Clean Apache-2.0 reference implementation.
 - **Weak at:** No anime tuning; no updates since 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/MCG-NJU/EMA-VFI)
 - **Popularity:** 505 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this work, we propose to exploit inter-frame attention for extracting motion and appearance information in video frame interpolation.” [source](https://github.com/MCG-NJU/EMA-VFI)
@@ -215,6 +217,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 - **What it does:** Single-network frame interpolation designed for large motion between near-duplicate photos; shipped in the ComfyUI frame-interpolation bundle as film_net_fp16.
 - **Good at:** Handles larger displacement than early RIFE versions.
 - **Weak at:** Photographic training data; last updated 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/google-research/frame-interpolation)
 - **Popularity:** 3,157 GitHub stars · licence on record: Apache-2.0
 
@@ -225,6 +228,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 - **What it does:** Generalizable implicit motion modelling for frame interpolation, with arbitrary-timestep interpolation.
 - **Good at:** Arbitrary-timestep output, useful for retiming.
 - **Weak at:** Heavier than RIFE; not anime-specific.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/GSeanCDAT/GIMM-VFI)
 - **Popularity:** 408 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “GIMM-VFI performs generalizable continuous motion modeling and interpolations between two adjacent video frames at arbitrary timesteps.” [source](https://github.com/GSeanCDAT/GIMM-VFI)
@@ -236,7 +240,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 - **What it does:** Older Chinese-language RIFE interpolation GUI aimed at removing anime stutter, with frame-extraction handling.
 - **Good at:** Was the go-to anime interpolation tool in its time.
 - **Weak at:** No updates since 2023.
-- **Research note (no link, unverified):** Listed for completeness; no recent threads.
+- **Research note (no link, unverified):** Listed for completeness.
 - **Links:** [Repo](https://github.com/Justin62628/Squirrel-RIFE)
 - **Popularity:** 3,530 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/Justin62628/Squirrel-RIFE/issues/73) · [2](https://github.com/Justin62628/Squirrel-RIFE/issues/323) · [3](https://github.com/Justin62628/Squirrel-RIFE/issues/332) · [4](https://github.com/Justin62628/Squirrel-RIFE/issues/148) · [5](https://github.com/Justin62628/Squirrel-RIFE/issues/149)
@@ -248,7 +252,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 - **What it does:** Uses thin-plate spline warping to handle large motion in line-art in-betweening and introduces a weighted Chamfer distance metric.
 - **Good at:** Handles large motion in line art with a small research codebase.
 - **Weak at:** Small project (about 48 stars) with no GUI.
-- **Research note (no link, unverified):** No community reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Tian-one/tps-inbetween) · [Paper](https://arxiv.org/abs/2408.09131)
 - **Popularity:** 48 GitHub stars · licence on record: MIT
 

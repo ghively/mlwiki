@@ -51,7 +51,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** A scikit-learn-style toolkit for time-series classification, regression, clustering, anomaly detection and forecasting, including ROCKET, MiniRocket, HYDRA and InceptionTime.
 - **Good at:** The widest set of modern time-series classifiers and distance measures in one permissively licensed package.
 - **Weak at:** Fast-moving API; overlaps with sktime.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/aeon-toolkit/aeon)
 - **Popularity:** 1,486 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/aeon-toolkit/aeon/pull/2465) · [2](https://github.com/aeon-toolkit/aeon/pull/2382)
@@ -63,7 +62,7 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** A domain-specific TSPulse variant pretrained on real smart-meter data (EnergyBench) for energy-meter analytics.
 - **Good at:** Smart-meter anomaly and imputation work at a fraction of a million parameters.
 - **Weak at:** Only meter-style data; very new.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/EnergyFM/energy-tspulse)
 - **Family** (as declared on Hugging Face): fine-tuned from [TSPulse](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tspulse)
 - **Popularity:** 46 recent downloads · licence on record: apache-2.0
@@ -99,7 +98,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** A foundation backbone that reconstructs masked patches, giving zero-shot anomaly scores, imputation and embeddings for classification.
 - **Good at:** General multitask use with no training; sktime adapter exists.
 - **Weak at:** Fixed window length; heavier than TSPulse.
-- **What people say:** No dedicated community thread read in this pass.
 - **Links:** [Hugging Face](https://huggingface.co/AutonLab/MOMENT-1-large) · [Paper](https://arxiv.org/abs/2402.03885)
 - **Discussion:** [1](https://github.com/sktime/sktime/pull/6570)
 - **Popularity:** 103 Hugging Face likes · 74,781 recent downloads · licence on record: mit
@@ -111,7 +109,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** An unsupervised time-series anomaly detection library with pipelines such as AER, TadGAN and LSTM-DT and a benchmark framework.
 - **Good at:** End-to-end pipelines with human-in-the-loop labelling.
 - **Weak at:** Pipeline-style API with a learning curve.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/sintel-dev/Orion)
 - **Popularity:** 1,372 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Orion is a machine learning library built for *unsupervised time series anomaly detection*.” [source](https://github.com/sintel-dev/Orion)
@@ -125,7 +122,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** A toolkit for partially observed time series: imputation, forecasting, classification, clustering and anomaly detection with many deep imputers (SAITS, BRITS, CSDI and others).
 - **Good at:** The most complete open set of missing-value imputation models behind one API.
 - **Weak at:** Mostly deep models that need training per dataset.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/WenjieDu/PyPOTS)
 - **Popularity:** 2,102 GitHub stars · licence on record: BSD-3-Clause
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It is designed for real-world time series, including those with missing values.” “Native missing-value support: Missingness-aware models can learn directly from incomplete time series without prior imputation.” [source](https://github.com/WenjieDu/PyPOTS)
@@ -138,7 +134,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Online machine-learning library with streaming anomaly detectors (Half-Space Trees, running z-scores, quantile filters) that update one sample at a time.
 - **Good at:** Constant-memory detection on live streams without retraining.
 - **Weak at:** Smaller set of detectors; tuning window sizes matters.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/online-ml/river)
 - **Popularity:** 6,164 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/online-ml/river/pull/895)
@@ -150,7 +145,7 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Transforms each series with thousands of random convolution kernels and fits a linear classifier on the features, giving a strong classifier in seconds.
 - **Good at:** Fast, accurate series classification with no deep-learning training; scales to large sets.
 - **Weak at:** Not interpretable; classification and regression only; reference repositories are GPL.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; the reference MiniRocket repo has not been updated since 2022 and the maintained implementations live in aeon and sktime.
+- **Research note (no link, unverified):** The reference MiniRocket repo has not been updated since 2022 and the maintained implementations live in aeon and sktime.
 - **Links:** [Repo](https://github.com/angus924/minirocket)
 - **Popularity:** 358 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/angus924/minirocket/issues/1) · [2](https://github.com/angus924/minirocket/issues/3) · [3](https://github.com/angus924/minirocket/issues/17) · [4](https://github.com/angus924/minirocket/issues/24) · [5](https://github.com/angus924/minirocket/issues/26)
@@ -162,7 +157,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Offline change-point detection with PELT, binary segmentation, window and dynamic-programming search over several cost functions.
 - **Good at:** Locating where a series changes regime with a clear algorithmic choice.
 - **Weak at:** Offline only; you must pick a penalty or number of changes.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/deepcharles/ruptures)
 - **Popularity:** 2,128 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://github.com/deepcharles/ruptures/pull/222) · [2](https://github.com/deepcharles/ruptures/pull/100) · [3](https://github.com/deepcharles/ruptures/pull/240) · [4](https://github.com/deepcharles/ruptures/pull/248) · [5](https://github.com/deepcharles/ruptures/pull/198)
@@ -212,7 +206,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** fastai-based deep-learning library for time-series classification, regression and forecasting with InceptionTime, TST, ROCKET variants and data-augmentation helpers.
 - **Good at:** Quick notebook experiments on classification with GPU models.
 - **Weak at:** Last push July 2026 and tied to fastai; less rigorous benchmarking than aeon.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/timeseriesAI/tsai)
 - **Popularity:** 6,159 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/timeseriesAI/tsai/issues/72) · [2](https://github.com/timeseriesAI/tsai/issues/126) · [3](https://github.com/timeseriesAI/tsai/issues/258) · [4](https://github.com/timeseriesAI/tsai/issues/231)
@@ -237,7 +230,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Extracts hundreds of statistical features from each series and selects the relevant ones for a downstream classifier or regressor.
 - **Good at:** Feeding a gradient-boosted model with interpretable time-series features.
 - **Weak at:** Feature extraction is slow on large datasets; superseded by ROCKET for pure accuracy.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/blue-yonder/tsfresh)
 - **Popularity:** 9,497 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The package provides systematic time-series feature extraction by combining established algorithms from statistics, time-series analysis, signal processing, and nonlinear dynamics with a robust feature selection algorithm.” [source](https://github.com/blue-yonder/tsfresh)
@@ -250,7 +242,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Time-series machine learning with dynamic time warping (DTW) k-means clustering, kNN classification, shapelets and piecewise-aggregate representations.
 - **Good at:** DTW-based clustering and nearest-neighbour classification of short series.
 - **Weak at:** DTW is quadratic in length; older design than aeon.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/tslearn-team/tslearn)
 - **Popularity:** 3,197 GitHub stars · licence on record: BSD-2-Clause
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Depending on the use case, tslearn supports different tasks: classification, clustering and regression.” [source](https://github.com/tslearn-team/tslearn)
@@ -279,7 +270,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Rule-based and unsupervised time-series detectors (threshold, quantile, persist, seasonal, level-shift) that you chain into pipelines.
 - **Good at:** Transparent, explainable detectors an operator can tune.
 - **Weak at:** No releases since 2024; pandas compatibility may lag.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/arundo/adtk)
 - **Popularity:** 1,215 GitHub stars · licence on record: MPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=21559543) · [2](https://github.com/arundo/adtk/issues/99) · [3](https://github.com/arundo/adtk/issues/152)
@@ -291,7 +281,7 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** A time-series intelligence framework with forecasting and anomaly detection plus a benchmark harness, now archived.
 - **Good at:** Reference for how to evaluate detectors on time series.
 - **Weak at:** Repository archived in March 2026; no further fixes.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; archived status is visible on the repository.
+- **Research note (no link, unverified):** Archived status is visible on the repository.
 - **Links:** [Repo](https://github.com/salesforce/Merlion)
 - **Popularity:** 4,487 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Merlion is a Python library for time series intelligence.” [source](https://github.com/salesforce/Merlion)
@@ -304,7 +294,7 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Trains an LSTM per telemetry channel to forecast, then flags dynamically thresholded forecast errors; published with spacecraft data.
 - **Good at:** A well-known template for forecast-then-threshold detection.
 - **Weak at:** Not updated since January 2025; per-channel training; non-OSI licence.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/khundman/telemanom)
 - **Popularity:** 1,209 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Telemanom employs vanilla LSTMs using Keras/Tensorflow to identify anomalies in multivariate sensor data.” [source](https://github.com/khundman/telemanom)
@@ -316,7 +306,6 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** An automated time-series outlier detection system with a pipeline search over detectors.
 - **Good at:** Research reference for automated detector search.
 - **Weak at:** No pushes since September 2023.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/datamllab/tods)
 - **Popularity:** 1,665 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “TODS is a full-stack automated machine learning system for outlier detection on multivariate time-series data.” “TODS provides exhaustive modules for building machine learning-based outlier detection systems, including: data processing, time series processing, feature analysis (extraction), detection algorithms, and reinforcement module.” [source](https://github.com/datamllab/tods)

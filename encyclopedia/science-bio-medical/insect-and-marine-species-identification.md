@@ -73,6 +73,7 @@ No general-purpose small marine-species classifier at BioCLIP 2 quality that is 
 - **What it does:** Align a barcode against a reference database (BLAST+) or use k-mer classifiers to assign taxa without neural models; the long-standing baseline for metabarcoding.
 - **Good at:** Transparent and well understood; no training; runs on a laptop with a local database.
 - **Weak at:** Database must be downloaded and kept current; slower than learned embeddings for huge searches.
+- **Research note (no link, unverified):** Treated as the reference method against which BarcodeBERT is compared.
 
 ### EcoTaxa
 
@@ -105,6 +106,7 @@ No general-purpose small marine-species classifier at BioCLIP 2 quality that is 
 - **What it does:** DIY insect camera trap that runs a YOLO detector and a classification model on a Luxonis OAK-D camera for continuous, low-power flower-visitor monitoring; this repo holds the training notebooks and classifier.
 - **Good at:** Cheap edge hardware; open training notebooks; designed for field use.
 - **Weak at:** Limited taxonomic groups; AGPL licence; relies on a specific camera.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/maxsitt/insect-detect-ml)
 - **Popularity:** 23 GitHub stars · licence on record: AGPL-3.0
 
@@ -126,6 +128,7 @@ No general-purpose small marine-species classifier at BioCLIP 2 quality that is 
 - **What it does:** Classifiers for benthic cover types (corals, algae, substrate) in Pacific survey photos, published as Hub checkpoints.
 - **Good at:** Small and ready to run on survey imagery of the region.
 - **Weak at:** Region-specific; AGPL licence carries over from Ultralytics.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/NMFS-OSI/yolo11m-cls-noaa-pacific-benthic-cover-t1)
 - **Family** (as declared on Hugging Face): quantized from [Ultralytics/YOLO11](https://huggingface.co/Ultralytics/YOLO11)
 - **Popularity:** 58 recent downloads · licence on record: agpl-3.0

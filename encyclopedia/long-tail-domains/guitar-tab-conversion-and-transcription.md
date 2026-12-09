@@ -82,7 +82,7 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 - **What it does:** Reads cropped single-system images of rendered guitar tablature (Guitar Pro, alphaTab, MuseScore-style) into Tabbox tokens covering bars, durations, tuplets, tuning, capo and techniques. Has a Space demo.
 - **Good at:** Clean digital tab renders.
 - **Weak at:** Not a general OCR; photos and hand-drawn tab are out of scope.
-- **Research note (no link, unverified):** No outside reports.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kk9293/guitar-tab-omr) · [Repo](https://github.com/LIU9293/guitar-tab-omr)
 - **Popularity:** 10 GitHub stars · 3 Hugging Face likes · 67 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Guitar Tab OMR is a PyTorch optical music recognition model for converting rendered guitar tablature system images into Tabbox guitar OMR tokens.” [source](https://huggingface.co/kk9293/guitar-tab-omr)
@@ -91,12 +91,11 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 
 ### MT3
 
-**neural-model** · by Google Magenta · T5-style transformer (not verified in this pass) params · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 · released 2021-11 · maintained
+**neural-model** · by Google Magenta · T5-style transformer (not verified) params · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 · released 2021-11 · maintained
 
 - **What it does:** Multi-task multitrack transcription that produces MIDI for several instruments from one recording.
 - **Good at:** Multi-instrument transcription as a starting point before assigning guitar notes to frets.
 - **Weak at:** Not guitar specific; T5X stack.
-- **Research note (no link, unverified):** No forum feedback read.
 - **Links:** [Repo](https://github.com/magenta/mt3)
 - **Popularity:** 1,782 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MT3 is a multi-instrument automatic music transcription model that uses the T5X framework.” [source](https://github.com/magenta/mt3)
@@ -133,7 +132,7 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 - **What it does:** Offline desktop app that turns a recording (up to 15 minutes, audio or video) into guitar, bass or ukulele notation and tab, detects tempo, key, tuning and capo, can isolate an instrument from a band, can watch the hand in video, and exports Guitar Pro, MIDI or alphaTex.
 - **Good at:** Full editor and practice loop with notes lit on the neck; no account or upload.
 - **Weak at:** Public beta; solo recordings give the best results; Mac build still pending.
-- **Research note (no link, unverified):** Too new for outside discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/JackF007/taBello)
 - **Popularity:** 2 GitHub stars · licence on record: GPL-3.0
 
@@ -169,7 +168,7 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 - **What it does:** Polyphonic guitar tablature transcription with continuous-valued pitch contour streaming; code also covers an inhibition-based feasibility model.
 - **Good at:** Research baseline that handles pitch bends.
 - **Weak at:** No commits since 2023; GuitarSet-scale data.
-- **Research note (no link, unverified):** No forum feedback read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cwitkowitz/guitar-transcription-continuous) · [Paper](https://arxiv.org/abs/2212.03023)
 - **Popularity:** 41 GitHub stars · licence on record: MIT
 

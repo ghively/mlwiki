@@ -57,7 +57,7 @@ Few open checkpoints for outdoor vehicle LiDAR beyond research code; no ready-ma
 - **What it does:** Depth completion trained to handle many LiDAR scan patterns, keypoint sparsity levels and noise; v1.1 adds a Depth Anything V2 prior.
 - **Good at:** Robust across sensors and sparsity patterns; can regularise Gaussian splatting or densify LiDAR maps.
 - **Weak at:** Old environment pins (Python 3.8, PyTorch 1.10, CUDA 11.3, Apex); v1.1 is not uniformly better than v1.0; training needs very large GPUs.
-- **Research note (no link, unverified):** Little forum discussion; README is candid that v1.1 needs a separate Depth Anything V2 checkpoint and has patchy regressions.
+- **Research note (no link, unverified):** README is candid that v1.1 needs a separate Depth Anything V2 checkpoint and has patchy regressions.
 - **Links:** [Repo](https://github.com/princeton-vl/OMNI-DC)
 - **Popularity:** 134 GitHub stars · licence on record: BSD-3-Clause
 

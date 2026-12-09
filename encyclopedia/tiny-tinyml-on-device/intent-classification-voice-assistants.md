@@ -206,7 +206,7 @@ No small open model reliably says 'I do not know that command'; every open inten
 - **What it does:** A speech recogniser that only recognises the phrases generated from Home Assistant's sentence templates and your exposed entity names, so voice-to-intent is fast and accurate on a Raspberry Pi. Development moved to OHF-Voice/apps and is being rewritten around a constrained CTC decoder.
 - **Good at:** Reliable command recognition on weak hardware, tied directly to your devices.
 - **Weak at:** Only understands phrases that match templates; limited languages (English and French at launch).
-- **Research note (no link, unverified):** Search results describe it as the low-power alternative to Whisper for Assist; no long forum thread was read.
+- **Research note (no link, unverified):** Search results describe it as the low-power alternative to Whisper for Assist.
 - **Links:** [Repo](https://github.com/OHF-Voice/speech-to-phrase)
 - **Popularity:** 364 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50013475)
@@ -218,7 +218,7 @@ No small open model reliably says 'I do not know that command'; every open inten
 - **What it does:** A multilingual (68 languages) static-embedding classifier over 391 OVOS skill and intent labels, fine-tuned from a Model2Vec distiluse model with the Model2Vec classifier trainer.
 - **Good at:** High held-out accuracy across languages according to its own card (scored on sentences never seen in training, with text and intent both excluded), at CPU speed.
 - **Weak at:** No 'none of these' label, so out-of-scope sentences still get a confident nearest skill; some languages are weaker and the card lists per-language confidence thresholds.
-- **Research note (no link, unverified):** Very new; the card itself documents the lack of an out-of-scope class and per-language thresholds, which matches practitioner advice to always add a reject threshold.
+- **Research note (no link, unverified):** The card itself documents the lack of an out-of-scope class and per-language thresholds, which matches practitioner advice to always add a reject threshold.
 - **Links:** [Hugging Face](https://huggingface.co/thalovant/thalovant-m2v-intents)
 - **Family** (as declared on Hugging Face): fine-tuned from [Jarbas/m2v-256-distiluse-base-multilingual-cased-v2](https://huggingface.co/Jarbas/m2v-256-distiluse-base-multilingual-cased-v2)
 - **Popularity:** 2,391 recent downloads · licence on record: apache-2.0

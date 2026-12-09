@@ -92,6 +92,7 @@ There is still no simple, fully open tool that versions millions of small files 
 - **What it does:** Data quality and data contract engine: write YAML contracts and verify tables in SQL databases, warehouses and dataframes from the CLI or Python.
 - **Good at:** Declarative YAML checks; many data source connectors; runs locally without an account.
 - **Weak at:** ELv2 is not OSI open source; publishing contracts, results and anomaly monitoring need Soda Cloud.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/sodadata/soda-core)
 
 ### Deepchecks
@@ -101,6 +102,7 @@ There is still no simple, fully open tool that versions millions of small files 
 - **What it does:** Python suites of checks for data integrity, train-test drift and model performance on tabular, NLP and vision data.
 - **Good at:** Ready-made suites with HTML reports; covers data and model checks together.
 - **Weak at:** No release since December 2024; AGPL is a hurdle for some companies.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/deepchecks/deepchecks) · [Home](https://pypi.org/project/deepchecks/)
 - **Popularity:** 4,070 GitHub stars
 

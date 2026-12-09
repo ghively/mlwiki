@@ -42,7 +42,7 @@ No open, maintained, pretrained model for IoT device type from traffic; the best
 - **What it does:** Shows which smart devices are on your home network, who they talk to and how much data they send, with a local dashboard on port 8080; now shipped as a prebuilt Go program with the older Python version still available.
 - **Good at:** Free, local, good for seeing what a new smart device phones home to.
 - **Weak at:** Needs admin rights and an Npcap driver on Windows; a local capture tool rather than a classifier.
-- **Research note (no link, unverified):** No forum thread read; the README points to a wiki user guide and says the main version moved to Go.
+- **Research note (no link, unverified):** The README points to a wiki user guide and says the main version moved to Go.
 - **Links:** [Repo](https://github.com/nyu-mlab/iot-inspector-client)
 - **Popularity:** 486 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “IoT Inspector shows you what the smart devices on your home network are doing: which devices are there, who they talk to, and how much data they send.” [source](https://github.com/nyu-mlab/iot-inspector-client)
@@ -55,7 +55,7 @@ No open, maintained, pretrained model for IoT device type from traffic; the best
 - **What it does:** The 2016 method for identifying IoT device types from the first packets a device sends: 23 packet features (protocols present, sizes, destination counters, port classes) grouped into windows of about a dozen packets, then classified. The port reads pcaps and writes the feature CSVs.
 - **Good at:** The reference design most later work compares with; tiny compute.
 - **Weak at:** The port is a feature extractor only, with no classifier documented, and its usage examples do not match the file names.
-- **Research note (no link, unverified):** No forum thread read; the repo was updated as recently as November 2026, but the README itself says the code dates from 2017 and was only moved to Python 3.
+- **Research note (no link, unverified):** The repo was updated as recently as November 2026, but the README itself says the code dates from 2017 and was only moved to Python 3.
 - **Links:** [Repo](https://github.com/andypitcher/IoT_Sentinel) · [Paper](https://arxiv.org/abs/1611.04880)
 - **Popularity:** 49 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/andypitcher/IoT_Sentinel/issues/6)
@@ -100,8 +100,8 @@ No open, maintained, pretrained model for IoT device type from traffic; the best
 
 - **What it does:** A self-hosted network visibility tool that discovers devices through arp-scan, Pi-hole and DHCP imports, UniFi controller and SNMP routers, alerts on new or changed devices and runs in Docker, as a Home Assistant add-on or an Unraid app.
 - **Good at:** Practical homelab inventory with new-device alerts; plugin system for custom scanners.
-- **Weak at:** Inventory and change alerts, not deep fingerprinting; I did not confirm its device-type guessing.
-- **Research note (no link, unverified):** No forum thread read; it is a large community project with a Discord.
+- **Weak at:** Inventory and change alerts, not deep fingerprinting; the research did not confirm its device-type guessing.
+- **Research note (no link, unverified):** It is a large community project with a Discord.
 - **Links:** [Repo](https://github.com/netalertx/NetAlertX) · [Home](https://docs.netalertx.com)
 - **Popularity:** 7,490 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NetAlertX is a network visibility and asset intelligence platform for homelabs, IT teams, MSPs, and distributed environments.” “It provides centralized network visibility and continuous asset discovery across remote sites, VLANs, branch offices, and segmented networks from a single interface.” “NetAlertX scans your local network and can store metadata about connected devices.” [source](https://github.com/netalertx/NetAlertX)
@@ -161,6 +161,7 @@ No open, maintained, pretrained model for IoT device type from traffic; the best
 - **What it does:** The original TLS client fingerprint hash, still found in many feeds and logs.
 - **Good at:** Huge existing blocklists and tooling support.
 - **Weak at:** The repo is archived; JA4 was designed as its successor because TLS extension randomisation weakens JA3.
+- **Research note (no link, unverified):** The repository is archived.
 - **Links:** [Repo](https://github.com/salesforce/ja3)
 - **Popularity:** 3,096 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50398990) · [2](https://github.com/salesforce/ja3/issues/88) · [3](https://github.com/salesforce/ja3/issues/79)
@@ -172,6 +173,7 @@ No open, maintained, pretrained model for IoT device type from traffic; the best
 - **What it does:** A Zeek package that hashes the order of options in a DHCP client's parameter request list and looks it up in a local dhcp-db.txt, returning a device type with a confidence score; a helper script queries the Fingerbank API for fingerprints missing from the local file.
 - **Good at:** Local, explainable, nearly free; installs with zkg install kyd.
 - **Weak at:** Local database is small because Fingerbank's full database grew too large for GitHub; DHCP fingerprints appear only when a device asks for a lease.
+- **Research note (no link, unverified):** Last pushed in 2020.
 - **Links:** [Repo](https://github.com/fatemabw/kyd)
 - **Popularity:** 30 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/fatemabw/kyd/pull/1)
@@ -183,6 +185,7 @@ No open, maintained, pretrained model for IoT device type from traffic; the best
 - **What it does:** Passive OS fingerprinting from TCP/IP quirks of SYN packets; no probes are sent.
 - **Good at:** Silent and tiny; still a reference for the technique.
 - **Weak at:** Mirror last pushed in 2019; fingerprints for newer stacks are thin.
+- **Research note (no link, unverified):** Satori's own description is 'Python rewrite of passive OS fingerprinting tool'.
 - **Links:** [Repo](https://github.com/p0f/p0f)
 - **Popularity:** 524 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=8806376) · [2](https://news.ycombinator.com/item?id=8803812) · [3](https://news.ycombinator.com/item?id=8804099) · [4](https://news.ycombinator.com/item?id=9950345) · [5](https://github.com/p0f/p0f/issues/16) · [6](https://github.com/p0f/p0f/pull/1)
@@ -194,6 +197,7 @@ No open, maintained, pretrained model for IoT device type from traffic; the best
 - **What it does:** Code for four IoT device identification approaches from the paper, with links to the datasets used, for re-evaluating how well such classifiers hold up.
 - **Good at:** A way to test whether a method generalises beyond its own capture.
 - **Weak at:** Research code from 2022.
+- **Research note (no link, unverified):** The README does not summarise results.
 - **Links:** [Repo](https://github.com/DADABox/revisiting-iot-device-identification)
 - **Popularity:** 7 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/DADABox/revisiting-iot-device-identification/issues/1)

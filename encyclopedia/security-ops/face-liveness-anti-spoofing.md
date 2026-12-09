@@ -73,7 +73,7 @@ No open, permissively licensed model handles replay with screens, 3D masks or in
 - **What it does:** MiniFASNetV2 converted to LiteRT so it runs on phone GPUs, a Raspberry Pi 5 and WebGPU in the browser.
 - **Good at:** Ready-to-use mobile and web build of the standard model.
 - **Weak at:** Inherits the original model's limits.
-- **Research note (no link, unverified):** No threads yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/Silent-Face-Anti-Spoofing-LiteRT)
 - **Popularity:** 2 Hugging Face likes · 23,350 recent downloads · licence on record: apache-2.0
 
@@ -95,7 +95,7 @@ No open, permissively licensed model handles replay with screens, 3D masks or in
 - **What it does:** A DINOv2-small image classifier for live versus spoof on the Hub with several versions.
 - **Good at:** Modern backbone, small.
 - **Weak at:** No licence or card detail; low usage.
-- **Research note (no link, unverified):** No threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nguyenkhoa/dinov2_Liveness_detection_v2.2.3)
 - **Family** (as declared on Hugging Face): fine-tuned from [nguyenkhoa/dinov2_Liveness_detection_v2.2.2](https://huggingface.co/nguyenkhoa/dinov2_Liveness_detection_v2.2.2)
 - **Popularity:** 2 Hugging Face likes · 126 recent downloads
@@ -129,6 +129,7 @@ No open, permissively licensed model handles replay with screens, 3D masks or in
 - **What it does:** Estimates heart rate from facial video colour changes, which printed photos and many screens lack, so it can serve as a liveness cue.
 - **Good at:** A physiological signal that is hard for flat replays to fake.
 - **Weak at:** Needs steady lighting and several seconds of video; research code and GPL.
+- **Research note (no link, unverified):** Included as the main open non-appearance method.
 - **Links:** [Repo](https://github.com/phuselab/pyVHR)
 - **Popularity:** 600 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Package pyVHR (short for Python framework for Virtual Heart Rate) is a comprehensive framework for studying methods of pulse rate estimation relying on video, also known as remote photoplethysmography (rPPG).” [source](https://github.com/phuselab/pyVHR)

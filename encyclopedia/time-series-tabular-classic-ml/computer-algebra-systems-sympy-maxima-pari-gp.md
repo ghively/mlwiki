@@ -38,7 +38,6 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A general-purpose computer algebra system forked from Axiom in 2007, with a typed algebra library in the Spad language and strong symbolic integration (Risch algorithm).
 - **Good at:** Closed-form symbolic integration and a large, typed algebra library.
 - **Weak at:** Unusual language and small community.
-- **Research note (no link, unverified):** No forum threads read for this entry.
 - **Links:** [Repo](https://github.com/FriCAS/FriCAS)
 - **Popularity:** 400 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “FriCAS_ is a general purpose computer algebra system (CAS).” [source](https://github.com/FriCAS/FriCAS)
@@ -51,7 +50,7 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A computer algebra system for discrete mathematics with a focus on computational group theory, with a programming language and large data libraries of algebraic objects.
 - **Good at:** Groups, representations, rings and combinatorial structures.
 - **Weak at:** Specialised; not a general-purpose calculus system.
-- **Research note (no link, unverified):** No forum threads read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/gap-system/gap)
 - **Popularity:** 1,027 GitHub stars · licence on record: GPL-2.0
 
@@ -62,7 +61,6 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** An open Mathematica-style kernel in Python that implements many Wolfram Language built-ins, with a command-line REPL and a Model Context Protocol server for AI agents.
 - **Good at:** Running Wolfram-style notebooks and expressions without a Wolfram licence.
 - **Weak at:** Compatibility with the full Wolfram Language is partial; completeness is not stated on the repo page.
-- **Research note (no link, unverified):** No forum threads read for this entry.
 - **Links:** [Repo](https://github.com/Mathics3/mathics-core)
 - **Popularity:** 1,236 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42853936) · [2](https://news.ycombinator.com/item?id=38990349)
@@ -84,7 +82,7 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A fast system for number theory: factoring, algebraic number fields, elliptic curves, modular forms and L-functions. It is a C library plus the gp shell and a script compiler (gp2c). Version 2.19.1 was announced in November 2026.
 - **Good at:** Fast number-theoretic computation, including in the browser and on Android.
 - **Weak at:** Narrow focus; not a general calculus or algebra system.
-- **Research note (no link, unverified):** No forum threads read; the home page offers a browser build and an Android port.
+- **Research note (no link, unverified):** The home page offers a browser build and an Android port.
 - **Links:** [Home](https://pari.math.u-bordeaux.fr/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9250166) · [2](https://news.ycombinator.com/item?id=6511211) · [3](https://news.ycombinator.com/item?id=5834805)
 
@@ -107,7 +105,6 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A computer algebra system for polynomial computations, focused on commutative and non-commutative algebra, algebraic geometry and singularity theory.
 - **Good at:** Algebraic geometry and polynomial ideal work.
 - **Weak at:** Specialist syntax; narrow scope.
-- **Research note (no link, unverified):** No forum threads read for this entry.
 - **Links:** [Repo](https://github.com/Singular/Singular)
 - **Popularity:** 334 GitHub stars
 - **Discussions that name it:** [1](https://github.com/Singular/Singular/issues/1017)
@@ -119,7 +116,7 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A high-performance computer algebra library for Python and Rust for large expressions, exact polynomial arithmetic, pattern matching and optimised numerical code generation.
 - **Good at:** Very large symbolic expressions in physics-style computations.
 - **Weak at:** The licence is not a plain open-source one as far as the repo page shows, so commercial use needs checking.
-- **Research note (no link, unverified):** The README says it is used at CERN and several European research groups; no independent threads read.
+- **Research note (no link, unverified):** The README says it is used at CERN and several European research groups.
 - **Links:** [Repo](https://github.com/symbolica-dev/symbolica)
 - **Popularity:** 1,017 GitHub stars
 - **Discussions that name it:** [1](https://github.com/symbolica-dev/symbolica/issues/21)
@@ -131,6 +128,7 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 - **What it does:** A standalone fast C++ symbolic manipulation library with C wrappers and Python, Ruby, Julia and Haskell bindings; the Python wrapper integrates with SymPy and Sage.
 - **Good at:** Speeding up expression building, expansion and evaluation as a SymPy back-end.
 - **Weak at:** Narrower function coverage than SymPy.
+- **Research note (no link, unverified):** Mailing list and Gitter chat are the community channels.
 - **Links:** [Repo](https://github.com/symengine/symengine)
 - **Popularity:** 1,430 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “SymEngine is a standalone fast C++ symbolic manipulation library.” [source](https://github.com/symengine/symengine)

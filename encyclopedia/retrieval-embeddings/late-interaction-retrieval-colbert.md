@@ -212,6 +212,7 @@ No open multi-vector model is both small and strongly multilingual with a fully 
 - **What it does:** Multimodal ColBERT retrievers for text, images and visual documents built on Qwen3.5 with bidirectional attention; the two sizes share a vector space.
 - **Good at:** Visual-document and text late interaction in one model; 0.6B can query a 9B index.
 - **Weak at:** 9B version too big for 16 GB without quantization; large index size.
+- **Research note (no link, unverified):** Hub card only.
 - **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b)
 - **Popularity:** 80 Hugging Face likes · 2,544 recent downloads · licence on record: mit
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Mixed text+image inputs are not supported.” [source](https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b)
@@ -284,6 +285,7 @@ No open multi-vector model is both small and strongly multilingual with a fully 
 - **What it does:** A Python wrapper that made the Stanford ColBERT stack easy to use for RAG.
 - **Good at:** Simplest way to try ColBERTv2 on a document set.
 - **Weak at:** No push since May 2025; PyLate, txtai and Sentence Transformers 6 are the maintained paths.
+- **Research note (no link, unverified):** About 4k stars.
 - **Links:** [Repo](https://github.com/AnswerDotAI/RAGatouille)
 - **Popularity:** 3,980 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39985846) · [2](https://github.com/AnswerDotAI/RAGatouille/issues/14) · [3](https://github.com/AnswerDotAI/RAGatouille/pull/173)

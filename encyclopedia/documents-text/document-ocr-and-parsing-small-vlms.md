@@ -126,7 +126,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Framework that specialises a general VLM for structural parsing, aiming to cut structural hallucination such as scrambled table rows or invented formulas.
 - **Good at:** Familiar Qwen3-VL architecture, easy to evaluate and fine-tune.
 - **Weak at:** Lacks the community profile of the leaders.
-- **Research note (no link, unverified):** No forum thread found; a guide lists it as an easy-to-evaluate option.
+- **Research note (no link, unverified):** A guide lists it as an easy-to-evaluate option.
 - **Links:** [Hugging Face](https://huggingface.co/FireRedTeam/FireRed-OCR)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL-2B-Instruct](../documents-text/document-question-answering-legacy.md#qwen3-vl-2b-instruct)
 - **Popularity:** 167 Hugging Face likes · 2,707 recent downloads · licence on record: apache-2.0
@@ -139,6 +139,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
@@ -163,7 +164,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Second Granite Docling generation built on Granite 4.0 350M and 1B; emits DocLang markup with element types, positions, reading order, merged-cell tables, LaTeX formulas, code and picture captions, with extra vision tokens only where the page needs them.
 - **Good at:** Structured output that Docling converts to Markdown, HTML and JSON; MLX builds exist.
 - **Weak at:** Weeks old; few independent reports.
-- **What people say:** Posted to HN in November 2026 with a one-line positive reaction; no deeper threads yet.
+- **What people say:** Posted to HN in November 2026 with a one-line positive reaction.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-docling-v2-500m) · [Paper](https://arxiv.org/abs/2611.37727)
 - **Family** (as declared on Hugging Face): fine-tuned from [Granite 4.0 (350M, H-Micro 3B)](../documents-text/summarization.md#granite-40-350m-h-micro-3b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50719796)
@@ -206,7 +207,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Low-latency document parser trained on millions of parsing samples with multi-task RL; the Pro sibling is a 35B MoE and does not fit this catalog. Typhoon-OCR 2 builds on it for Thai.
 - **Good at:** Speed on English and Chinese, tables, formulas and reading order.
 - **Weak at:** Mainly English and Chinese; weaker on complex charts, rotated tables and fine formatting such as bold or strikethrough.
-- **Research note (no link, unverified):** No forum threads found; a guide positions it as the fast high-volume option.
+- **Research note (no link, unverified):** A guide positions it as the fast high-volume option.
 - **Links:** [Hugging Face](https://huggingface.co/infly/Infinity-Parser2-Flash)
 - **Family** (as declared on Hugging Face): others here built on it: [Typhoon OCR 2](../documents-text/document-ocr-and-parsing-small-vlms.md#typhoon-ocr-2)
 - **Popularity:** 43 Hugging Face likes · 4,256 recent downloads · licence on record: apache-2.0
@@ -218,6 +219,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Large open VLM with strong document and chart handling.
 - **Good at:** Charts, OCR-heavy images, multi-page reasoning.
 - **Weak at:** Llama.cpp vision support lags; Q4_K_M 19.8 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/OpenGVLab_InternVL3_5-38B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [OpenGVLab/InternVL3_5-38B](https://huggingface.co/OpenGVLab/InternVL3_5-38B)
 - **Popularity:** 2,094 recent downloads
@@ -229,7 +231,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** DeepSeek-OCR derivative with speculative decoding and reward-dense post-training aimed at fast parsing on small GPUs.
 - **Good at:** Speed on low-budget GPUs.
 - **Weak at:** Non-commercial licence blocks product use.
-- **Research note (no link, unverified):** Guides flag the non-commercial licence; no forum thread found.
+- **Research note (no link, unverified):** Guides flag the non-commercial licence.
 - **Links:** [Hugging Face](https://huggingface.co/jinaai/jina-ocr-v1) · [Paper](https://arxiv.org/abs/2609.03181)
 - **Popularity:** 209 Hugging Face likes · 915 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The model builds on DeepSeek-OCR and inherits two of its efficiency-oriented components: a DeepEncoder vision tower that represents a 1024×1024 global view with 256 visual tokens and augments it with dynamic local tiles, and a 3B-parameter mixture-of-experts decoder with approximately 570M active parameters per token.” [source](https://huggingface.co/jinaai/jina-ocr-v1)
@@ -345,6 +347,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
@@ -356,7 +359,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Compact multilingual parser (17 languages) with a 0.1B ViT and 0.6B LLM exposed through a /parse endpoint; the B model has DFlash acceleration and CPU inference was added in August.
 - **Good at:** Very small, Apache licence, CLI plus FastAPI server.
 - **Weak at:** Self-reported results only; little third-party testing.
-- **Research note (no link, unverified):** No forum thread found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/zenosai/MonkeyOCRv2-B-Parsing)
 - **Popularity:** 21 Hugging Face likes · 47,950 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The current release has been evaluated on document parsing, document understanding, text recognition, formula recognition, text detection, document tampering detection, and overlapping-text segmentation.” “Beyond these evaluated tasks, the encoder may also be useful for text-rich scenarios such as scientific papers, historical documents, medical reports, charts and tables, and remote-sensing maps or reports.” [source](https://huggingface.co/zenosai/MonkeyOCRv2-B-Parsing)
@@ -381,7 +384,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** NVIDIA text-detection and recognition OCR (not a VLM) for en, zh, ja, ko, ru, es, fr, de, it, nl, pt, with layout analysis for ingestion pipelines. v1 (2025-10) is the English-first predecessor.
 - **Good at:** Fast GPU text spotting with boxes across 11 languages.
 - **Weak at:** Needs an NVIDIA GPU; weights are .pth files with no parameter count published on the card; not a full document-to-Markdown parser.
-- **Research note (no link, unverified):** Low community discussion so far; I found no thread.
+- **Research note (no link, unverified):** Low community discussion so far.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/nemotron-ocr-v2)
 - **Popularity:** 273 Hugging Face likes · 1,310 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “It integrates three core neural network modules: a detector for text region localization, a recognizer for transcription of detected regions, and a relational model for layout and structure analysis.” [source](https://huggingface.co/nvidia/nemotron-ocr-v2)
@@ -394,7 +397,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Sub-1B parser that returns text, classes, boxes and reading order; adds single, double and triple parse modes, an MTP head and a DFlash2 drafter, with large gains on Indic and CJK scripts. Nemotron-Parse 2.0 (0.9B, 2026-08) is the predecessor.
 - **Good at:** Multilingual OCR across many scripts, structured output with boxes; vLLM supported.
 - **Weak at:** Reference hardware is H100 class on Linux; no cross-page table or document-wide reading order; triple-pass output needs a merge policy.
-- **Research note (no link, unverified):** No forum thread found; the card itself warns that language coverage does not guarantee quality on handwriting or degraded scans.
+- **Research note (no link, unverified):** The card itself warns that language coverage does not guarantee quality on handwriting or degraded scans.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-3.5-Parse)
 - **Family** (as declared on Hugging Face): others here built on it: [OpenThai2.2-OCR-Markdown](../documents-text/document-ocr-and-parsing-small-vlms.md#openthai22-ocr-markdown)
 - **Popularity:** 250 Hugging Face likes · 22,449 recent downloads · licence on record: openmdw-1.1
@@ -406,6 +409,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Document-focused vision-language model (hybrid Mamba-Transformer) for OCR, charts and video.
 - **Good at:** Document and chart understanding; BF16 is the full-quality path.
 - **Weak at:** BF16 ~24 GB; FP8/NVFP4 builds are smaller (under 16 GB band).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16)
 - **Popularity:** 90 Hugging Face likes · 15,526 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It would be used by individuals or businesses that need to process documents such as invoices, receipts, and manuals.” “The expected use is for tasks like summarization and Visual Question Answering (VQA).” [source](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16)
@@ -417,7 +421,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Qwen2.5-VL-3B fine-tune that converts PDFs and images to Markdown and, uniquely, merges tables and paragraphs that are split across pages. Runs with its own vLLM-based toolkit.
 - **Good at:** Cross-page table and paragraph merging; the card says it runs on a 24 GB GTX 3090 class card (smaller cards untested by the authors).
 - **Weak at:** Non-commercial licence; vendor-reported quality claims only; few downloads.
-- **Research note (no link, unverified):** Not widely discussed; I found no forum thread. The card itself claims it is the first open project with native cross-page merging.
+- **Research note (no link, unverified):** Not widely discussed; The card itself claims it is the first open project with native cross-page merging.
 - **Links:** [Hugging Face](https://huggingface.co/ChatDOC/OCRFlux-3B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b)
 - **Popularity:** 367 Hugging Face likes · 638 recent downloads
@@ -430,7 +434,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** 4B document VLM that writes Markdown with HTML tables and specialises in merged cells, huge tables, charts read off the plot, formatting like strikethrough and visual grounding; the teacher for the CPU OCRia-nano-1 stack.
 - **Good at:** Hard tables and charts; GGUF and NVFP4 builds appeared within weeks.
 - **Weak at:** Custom licence; brand new.
-- **Research note (no link, unverified):** Too new for forum threads; the OCRia-nano-1 distillation story is the main talking point.
+- **Research note (no link, unverified):** The OCRia-nano-1 distillation story is the main talking point.
 - **Links:** [Hugging Face](https://huggingface.co/llamaindex/OCRia-1)
 - **Family** (as declared on Hugging Face): fine-tuned from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 133 Hugging Face likes · 86,356 recent downloads · licence on record: other
@@ -455,7 +459,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Thai-and-English page-to-Markdown model derived from NVIDIA Nemotron-3.5-Parse; tables as HTML, formulas as LaTeX, each block with a box and class.
 - **Good at:** Thai documents, which most Western OCR models handle poorly.
 - **Weak at:** Language scope limited to Thai and English; very new.
-- **Research note (no link, unverified):** MLX 8-bit conversions appeared within weeks of release; no forum thread read.
+- **Research note (no link, unverified):** MLX 8-bit conversions appeared within weeks of release.
 - **Links:** [Hugging Face](https://huggingface.co/iapp/OpenThai2.2-OCR-Markdown-20261127)
 - **Family** (as declared on Hugging Face): quantized from [Nemotron-3.5-Parse](../documents-text/document-ocr-and-parsing-small-vlms.md#nemotron-35-parse)
 - **Popularity:** 71 Hugging Face likes · 159,538 recent downloads · licence on record: other
@@ -469,7 +473,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** 0.8B Qwen3.5-based model that does page parsing, plain OCR, key-information extraction, figure captioning and cross-page table reconstruction, chosen by prompt.
 - **Good at:** Many tasks in one tiny model; trained with distillation and reinforcement learning; GGUF builds already exist.
 - **Weak at:** Little track record beyond the model card and a guide.
-- **Research note (no link, unverified):** A 2026 guide ranked its predecessor OvisOCR2 second for accuracy per parameter; no forum thread found.
+- **Research note (no link, unverified):** A 2026 guide ranked its predecessor OvisOCR2 second for accuracy per parameter.
 - **Links:** [Hugging Face](https://huggingface.co/ATH-MaaS/OvisOCR3)
 - **Family** (as declared on Hugging Face): fine-tuned from [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](../agents-safety/speculative-decoding-drafters.md#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b)
 - **Popularity:** 141 Hugging Face likes · 718,429 recent downloads · licence on record: apache-2.0
@@ -495,7 +499,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** 4B-class end-to-end model that goes beyond transcription to chart understanding, document QA and key-information extraction in 192 languages from one prompt-driven backbone.
 - **Good at:** Understanding tasks (charts, KIE, DocQA) in the same model as parsing; GGUF builds from llama.cpp maintainers.
 - **Weak at:** Heavier than the 1B-class leaders; about 9.5 GB in BF16.
-- **Research note (no link, unverified):** A 2026 guide calls it the pick when you want extraction and understanding, not just transcription; no deeper forum thread found.
+- **Research note (no link, unverified):** A 2026 guide calls it the pick when you want extraction and understanding, not just transcription.
 - **Links:** [Hugging Face](https://huggingface.co/baidu/Qianfan-OCR) · [Paper](https://arxiv.org/abs/2603.13398)
 - **Popularity:** 881 Hugging Face likes · 15,737 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Qianfan-OCR is a 4B-parameter end-to-end document intelligence model developed by the Baidu Qianfan Team.” “It unifies document parsing, layout analysis, and document understanding within a single vision-language architecture.” [source](https://huggingface.co/baidu/Qianfan-OCR)
@@ -507,6 +511,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** MoE vision-language model; only 3B parameters active so it reads pages much faster than a dense 32B at similar memory.
 - **Good at:** Fast page-to-Markdown and table extraction on 24 GB cards or 32 GB Macs.
 - **Weak at:** Less accurate than the dense 32B on hard layouts.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
@@ -518,6 +523,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.
 - **Good at:** Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.
 - **Weak at:** Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 23 Hugging Face likes · 65,107 recent downloads · licence on record: apache-2.0
@@ -542,7 +548,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Thai and English document OCR models; the 2B is fine-tuned from Infinity-Parser2-Flash and a 0.8B GGUF exists.
 - **Good at:** Thai documents, which general OCR models handle poorly.
 - **Weak at:** Language-specific.
-- **Research note (no link, unverified):** No forum thread found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/typhoon-ai/typhoon-ocr2-2b)
 - **Family** (as declared on Hugging Face): fine-tuned from [Infinity-Parser2-Flash](../documents-text/document-ocr-and-parsing-small-vlms.md#infinity-parser2-flash)
 - **Popularity:** 20 Hugging Face likes · 3,058 recent downloads · licence on record: apache-2.0
@@ -583,7 +589,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Unified 0.8B model (Qwen3.5-0.8B base) for page parsing and OCR-centric question answering, including historical handwriting and calligraphy in Chinese scripts.
 - **Good at:** Tiny footprint with formula and table recognition; community GGUF and other conversions appeared within days of release.
 - **Weak at:** Little independent testing yet.
-- **Research note (no link, unverified):** No substantial forum thread found; community fine-tunes (CORD LoRA) already exist on the Hub.
+- **Research note (no link, unverified):** Community fine-tunes (CORD LoRA) already exist on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-0.8B-Base](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base)
 - **Popularity:** 322 Hugging Face likes · 57,413 recent downloads · licence on record: apache-2.0
@@ -631,7 +637,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** First-generation Nanonets page-to-Markdown model; emits tables as HTML, equations as LaTeX, signatures, watermarks, page numbers as tags, checkboxes as unicode boxes and image descriptions in img tags.
 - **Good at:** Reading structure marks (signatures, checkboxes, watermarks) that plain OCR drops; GGUF builds exist (unsloth).
 - **Weak at:** Superseded by Nanonets-OCR2; licence is unclear.
-- **Research note (no link, unverified):** Still one of the most-liked OCR repos and widely quantised; no practitioner thread read for this pass, so treat adoption as inferred from Hub likes and GGUF re-uploads.
+- **Research note (no link, unverified):** Still one of the most-liked OCR repos and widely quantised.
 - **Links:** [Hugging Face](https://huggingface.co/nanonets/Nanonets-OCR-s)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b)
 - **Popularity:** 1,587 Hugging Face likes · 5,897 recent downloads
@@ -643,7 +649,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Arabic full-page OCR fine-tune of Qwen2-VL-2B trained on a 5,000-page synthetic set.
 - **Good at:** Clean printed Arabic pages, noticeably better than the base model and Tesseract per the author.
 - **Weak at:** No diacritics (Tashkeel), no handwriting, weak on cropped text, tables and multi-column pages, five training fonts only.
-- **Research note (no link, unverified):** Author-reported only; no independent thread read.
+- **Research note (no link, unverified):** Author-reported only.
 - **Links:** [Hugging Face](https://huggingface.co/NAMAA-Space/Qari-OCR-0.1-VL-2B-Instruct)
 - **Family** (as declared on Hugging Face): adapter on [unsloth/Qwen2-VL-2B-Instruct-unsloth-bnb-4bit](https://huggingface.co/unsloth/Qwen2-VL-2B-Instruct-unsloth-bnb-4bit)
 - **Popularity:** 45 Hugging Face likes · 196 recent downloads · licence on record: apache-2.0
@@ -657,6 +663,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Earlier 32B vision-language model with document parsing and structured JSON output trained in.
 - **Good at:** Invoices, forms, charts to JSON.
 - **Weak at:** Superseded by Qwen3-VL-32B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/Qwen_Qwen2.5-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen2.5-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct)
 - **Popularity:** 8 Hugging Face likes · 76,358 recent downloads · licence on record: apache-2.0

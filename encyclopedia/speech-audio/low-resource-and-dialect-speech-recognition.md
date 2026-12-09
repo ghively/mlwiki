@@ -59,6 +59,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Conformer CTC and RNN-T speech recognisers for Russian, plus a multilingual variant; ONNX and GGUF exports are available.
 - **Good at:** Best-regarded open Russian ASR; MIT licence; sherpa-onnx has Russian punctuation variants.
 - **Weak at:** Russian-focused.
+- **Research note (no link, unverified):** Over 420k downloads for v3 and ports in GGUF and ONNX.
 - **Links:** [Hugging Face](https://huggingface.co/ai-sage/GigaAM-v3)
 - **Popularity:** 227 Hugging Face likes · 420,681 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “GigaAM-v3 is a Conformer-based foundation model with 220–240M parameters, pretrained on diverse Russian speech data using the HuBERT-CTC objective.” [source](https://huggingface.co/ai-sage/GigaAM-v3)
@@ -70,6 +71,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Transcribes speech in 21 languages, producing both raw unformatted and formatted transcripts, in full-context or streaming mode with short look-ahead settings.
 - **Good at:** Broad coverage of Russian, major European languages and many Central Asian, Caucasian and Turkic languages, with formatted output and streaming support.
 - **Weak at:** Streaming at the shortest latency settings loses some accuracy, and it needs a GPU or ONNX runtime setup with custom code rather than a simple plug-in.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2)
 - **Popularity:** 49 Hugging Face likes · 28,055 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “GigaAM Multilingual-v2 brings speech recognition to 21 languages.” [source](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2)
@@ -82,6 +84,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Distilled Whisper large-v3 specialised for Japanese, with faster-whisper, ONNX and MLX conversions.
 - **Good at:** Faster than full Whisper while tuned for Japanese; bilingual variant exists.
 - **Weak at:** Japanese (and English in the bilingual variant) only.
+- **Research note (no link, unverified):** Tens of thousands of downloads across versions and conversions.
 - **Links:** [Hugging Face](https://huggingface.co/kotoba-tech/kotoba-whisper-v2.2)
 - **Popularity:** 136 Hugging Face likes · 15,375 recent downloads · licence on record: apache-2.0
 
@@ -144,7 +147,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Wav2vec2 encoder plus an LLM-style decoder with optional language conditioning; the December 2025 Unlimited variants decode audio of any length.
 - **Good at:** Higher accuracy than CTC in Meta's own reporting while still fitting 5 to 10 GiB for 300M to 3B; supports language tags and context.
 - **Weak at:** About 1x real-time on Meta's measure, so far slower than CTC; the 7B model (about 17 GiB) does not fit 16 GB.
-- **What people say:** Maintainers use the Unlimited 1B model to answer user bug reports, so it is the practical default; no further thread read.
+- **What people say:** Maintainers use the Unlimited 1B model to answer user bug reports, so it is the practical default.
 - **Links:** [Hugging Face](https://huggingface.co/hf-audio/omniasr-llm-300m-v2) · [Repo](https://github.com/facebookresearch/omnilingual-asr)
 - **Discussion:** [1](https://github.com/facebookresearch/omnilingual-asr/issues/63)
 - **Popularity:** 2,984 GitHub stars · 2,428 recent downloads · licence on record: apache-2.0
@@ -157,6 +160,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Transcribes Thai speech to text on a CPU, with no punctuation and numbers written as words. Offers two output heads, a TDT head and a faster CTC head, and ships as a NeMo file and ONNX graphs.
 - **Good at:** Thai speech including read speech, TV talk shows, the Isan dialect and near-microphone meetings; fast on ordinary CPUs.
 - **Weak at:** Far-microphone meetings and noisy recordings are much harder; it reads whole utterances and is not streaming; output has no punctuation.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205)
 
 ### Parakeet-TDT-0.6B-v3
@@ -194,6 +198,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Transcribes Persian (Farsi) speech to text offline, using a 60M-parameter streaming-capable Zipformer2 transducer fine-tuned from the tinyasr Persian model; optionally adds a Persian KenLM language model.
 - **Good at:** Persian speech recognition running locally on CPU, including on Android, iOS, desktop and in the browser; small download size.
 - **Weak at:** English is kept from the original bilingual model and is slightly worse than the original; scores depend on whether the optional language model is used.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.5)
 
 ### Swiss German Whisper-large-v3-turbo fine-tune
@@ -203,6 +208,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Turbo Whisper fine-tuned on Swiss German dialect speech, outputting standard German text; CT2 int8 and MLX ports exist.
 - **Good at:** A rare working example of dialect-to-standard-language ASR.
 - **Weak at:** Non-commercial on the main repo; dialect variety limits accuracy.
+- **Research note (no link, unverified):** Several community CT2 and MLX conversions appeared, showing real local use.
 - **Links:** [Hugging Face](https://huggingface.co/Flurin17/whisper-large-v3-turbo-swiss-german)
 - **Family** (as declared on Hugging Face): fine-tuned from [Whisper large-v3-turbo (as dictation engine)](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#whisper-large-v3-turbo-as-dictation-engine)
 - **Popularity:** 41 Hugging Face likes · 1,374 recent downloads · licence on record: cc-by-nc-4.0
@@ -216,6 +222,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Offline streaming speech recognition API with small downloadable models for many languages, usable on Android, iOS, Raspberry Pi and servers.
 - **Good at:** Tiny models, true streaming, bindings for many languages; works on weak hardware.
 - **Weak at:** Accuracy below modern end-to-end models; punctuation needs an add-on.
+- **Research note (no link, unverified):** Still a staple for embedded offline recognition.
 - **Links:** [Repo](https://github.com/alphacep/vosk-api)
 - **Popularity:** 15,302 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Vosk is an offline open source speech recognition toolkit.” [source](https://github.com/alphacep/vosk-api)
@@ -250,6 +257,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Wav2vec2 models pretrained and fine-tuned for Indian languages, with recipes.
 - **Good at:** Indian-language coverage with open recipes.
 - **Weak at:** Older; later Indic Whisper and Omnilingual models compete.
+- **Research note (no link, unverified):** Repo still receives occasional commits.
 - **Links:** [Repo](https://github.com/AI4Bharat/IndicWav2Vec)
 - **Popularity:** 123 GitHub stars · licence on record: MIT
 

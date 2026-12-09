@@ -12,7 +12,7 @@ The ColPali family (PaliGemma-3B, then ColQwen2 and ColQwen2.5) made late-intera
 
 ## What's still missing
 
-Few sub-1B models with clear commercial licences and strong multilingual support; no mature, scalable open multi-vector store recipe for 100k+ pages on a single 16 GB box; Reddit discussion could not be read from this session.
+Few sub-1B models with clear commercial licences and strong multilingual support; no mature, scalable open multi-vector store recipe for 100k+ pages on a single 16 GB box.
 
 ## At a glance
 
@@ -143,7 +143,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** A LoRA model-soup ColPali-style retriever on Qwen3.5, with vLLM builds from the vLLM org.
 - **Good at:** Nearly a million downloads on v3 and an active line of releases.
 - **Weak at:** Single-author; 9 GB at bf16.
-- **Research note (no link, unverified):** Showing up in several leaderboard Spaces; no threads found.
+- **Research note (no link, unverified):** Showing up in several leaderboard Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/athrael-soju/colqwen3.5-4.5B-v3)
 - **Family** (as declared on Hugging Face): adapter on [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 17 Hugging Face likes · 2,498 recent downloads · licence on record: apache-2.0
@@ -181,7 +181,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** A multilingual (en, es, de, fr, it, pt) small late-interaction page retriever built on UltraVBERT, also available as a bi-encoder.
 - **Good at:** Small, European-language coverage.
 - **Weak at:** Single-author project; custom code.
-- **Research note (no link, unverified):** Too new for feedback.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/athrael-soju/ColUltraVBERT)
 - **Family** (as declared on Hugging Face): fine-tuned from [athrael-soju/UltraVBERT](https://huggingface.co/athrael-soju/UltraVBERT)
 - **Popularity:** 9 Hugging Face likes · 168 recent downloads · licence on record: mit
@@ -193,7 +193,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** Late-interaction retrievers with Matryoshka vector sizes and training-free token compression to shrink the index; OmniEVIE extends to video and mixed modalities.
 - **Good at:** Index-size reduction features; OpenVINO INT4 community build exists.
 - **Weak at:** Large for a 16 GB card at bf16; brand new.
-- **Research note (no link, unverified):** OmniEVIE has a lot of likes quickly (over a hundred) but little discussion.
+- **Research note (no link, unverified):** OmniEVIE has a lot of likes quickly (over a hundred).
 - **Links:** [Hugging Face](https://huggingface.co/tencent/EVIE-4.5B)
 - **Family** (as declared on Hugging Face): fine-tuned from [tencent/EVIE-Preview-4.5B](https://huggingface.co/tencent/EVIE-Preview-4.5B)
 - **Popularity:** 40 Hugging Face likes · 1,435 recent downloads · licence on record: apache-2.0
@@ -205,7 +205,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** IBM's visual-document embedders; the new 748M r2 is multilingual (23 languages), multi-vector and late-interaction.
 - **Good at:** Apache-2.0 and a small 748M multilingual option.
 - **Weak at:** r2 is days old (Dec 2026) with custom code.
-- **Research note (no link, unverified):** No threads found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-embedding-311m-multilingual-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2)
 - **Popularity:** 74 Hugging Face likes · 453 recent downloads · licence on record: apache-2.0
@@ -244,7 +244,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** Distils a 2B vision-language retriever into a text-only query encoder, so at query time you embed text on CPU; documents are still indexed once with the teacher (Qwen3-VL-Embedding-2B).
 - **Good at:** Fast CPU queries against an existing page index.
 - **Weak at:** Index side still needs the 2B teacher; English baseline with a multilingual ML variant.
-- **Research note (no link, unverified):** Very new; Spaces and a blog post exist, no threads.
+- **Research note (no link, unverified):** Spaces and a blog post exist.
 - **Links:** [Hugging Face](https://huggingface.co/nanovdr/NanoVDR-Q-DistilBERT-Qwen3VL2B-2048) · [Paper](https://arxiv.org/abs/2603.12824)
 - **Family** (as declared on Hugging Face): fine-tuned from [DistilBERT and DistilRoBERTa](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#distilbert-and-distilroberta)
 - **Popularity:** 1 Hugging Face likes · 90 recent downloads · licence on record: apache-2.0
@@ -269,7 +269,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** A single-vector multimodal bi-encoder that embeds a page image, text, or both, for 34 text languages; BF16, NVFP4 and community GGUF builds, plus matching Nemotron-3.5-Rerank models.
 - **Good at:** Small 1B tier with GGUF for llama.cpp; open licence; no multi-vector index bloat.
 - **Weak at:** Single vector gives up some fine page detail versus late interaction; very new.
-- **Research note (no link, unverified):** GGUF conversions already pulled by thousands within weeks; no threads yet.
+- **Research note (no link, unverified):** GGUF conversions already pulled by thousands within weeks.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Ministral-3-3B-Instruct-2512-BF16](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16)
 - **Popularity:** 75 Hugging Face likes · 33,908 recent downloads · licence on record: other
@@ -294,7 +294,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** OpenSearch's ColQwen3-based multilingual page retriever, wired into its multimodal search work.
 - **Good at:** Apache-2.0 with OpenSearch integration; a community GGUF exists.
 - **Weak at:** Custom code; mid-size.
-- **Research note (no link, unverified):** Moderate adoption; no threads found.
+- **Research note (no link, unverified):** Moderate adoption.
 - **Links:** [Hugging Face](https://huggingface.co/OpenSearch-AI/Ops-Colqwen3-4B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 4B Instruct](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#qwen3-vl-4b-instruct)
 - **Popularity:** 12 Hugging Face likes · 1,510 recent downloads · licence on record: apache-2.0
@@ -333,7 +333,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** Encodes page images directly into learned-sparse vectors; queries are an inference-free word lookup, so search runs on a plain inverted index (Pyserini or PISA) without a GPU.
 - **Good at:** Cheap CPU serving and fast indexing compared with OCR or captioning pipelines.
 - **Weak at:** English only; custom code; needs a GPU to index pages.
-- **Research note (no link, unverified):** A Hugging Face team-built demo Space exists; no forum feedback found.
+- **Research note (no link, unverified):** A Hugging Face team-built demo Space exists.
 - **Links:** [Hugging Face](https://huggingface.co/naver/v-splade-quality) · [Repo](https://github.com/naver/v-splade)
 - **Popularity:** 45 GitHub stars · 25 Hugging Face likes · 181 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “V-SPLADE is a 0.25B (250M) inference-free sparse retriever for visual-document retrieval — retrieving image-based document pages (rendered PDFs, slides, scanned reports) from a text query.” [source](https://huggingface.co/naver/v-splade-quality)

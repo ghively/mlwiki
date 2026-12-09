@@ -105,6 +105,7 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 - **What it does:** Centroid-based object detection that runs on microcontrollers in under 100 KB of RAM, trained in the Edge Impulse web studio.
 - **Good at:** Counting and locating objects on Cortex-M class chips.
 - **Weak at:** Gives positions rather than precise boxes; vendor platform lock-in.
+- **Research note (no link, unverified):** FOMO is aimed at the same tiny regime as sub-100K-parameter detectors such as One Ware's, which an HN post claimed beat YOLO26n on small objects.
 - **Links:** [Home](https://edgeimpulse.com)
 
 ### EfficientDet-Lite and SSD MobileNet (MediaPipe Object Detector)
@@ -166,7 +167,7 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 - **What it does:** Catalog of prebuilt, device-optimised vision models (YOLO, RF-DETR, D-FINE, OWLv2, SAM 2/3, Mask2Former) compiled for Snapdragon phones, PCs and IoT NPUs.
 - **Good at:** Ready-compiled models for Snapdragon NPUs; covers classification, detection, segmentation, pose and depth.
 - **Weak at:** Only useful on Qualcomm silicon; model licences are the original ones.
-- **Research note (no link, unverified):** Repo lists Samsung Galaxy S21-S25, Xiaomi and Snapdragon X Elite targets; no forum thread read in this pass.
+- **Research note (no link, unverified):** Repo lists Samsung Galaxy S21-S25, Xiaomi and Snapdragon X Elite targets.
 - **Links:** [Repo](https://github.com/qualcomm/ai-hub-models)
 - **Popularity:** 1,280 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39539393)

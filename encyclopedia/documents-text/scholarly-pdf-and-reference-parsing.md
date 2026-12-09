@@ -65,7 +65,6 @@ No open, small neural reference parser clearly beats GROBID's DeLFT models acros
 - **What it does:** Converts reference strings to CSL-JSON or BibTeX with a small local model and includes a checker for fake or hallucinated references.
 - **Good at:** Explicitly aimed at checking for invented citations as well as parsing.
 - **Weak at:** One-star, month-old repo; unproven.
-- **Research note (no link, unverified):** No community discussion yet.
 - **Links:** [Repo](https://github.com/un-seen/citeparse)
 - **Popularity:** 1 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50569474)
@@ -153,7 +152,7 @@ No open, small neural reference parser clearly beats GROBID's DeLFT models acros
 - **What it does:** Parses scientific PDFs into title, authors, sections and references; the AI2 team later moved on to other tooling.
 - **Good at:** Historical dataset building (Semantic Scholar corpus).
 - **Weak at:** Last pushed in 2024 and widely regarded as superseded by GROBID.
-- **Research note (no link, unverified):** No current practitioner threads; cited mostly in older work.
+- **Research note (no link, unverified):** Cited mostly in older work.
 - **Links:** [Repo](https://github.com/allenai/science-parse)
 - **Popularity:** 712 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Science Parse parses scientific papers (in PDF form) and returns them in structured form.” [source](https://github.com/allenai/science-parse)

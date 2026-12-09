@@ -24,7 +24,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 | [iki](#iki) | tool-app | 1 GB | ≤16 GB | browser | MIT | active |
 | [Inochi2D](#inochi2d) | library | 1 MB | ≤16 GB | cpu, browser | BSD-2-Clause | active |
 | [jpg-to-live2d workflow (See-through + psd2live)](#jpg-to-live2d-workflow-see-through--psd2live) | tool-app | 8 GB | ≤16 GB | nvidia | MIT workflow code; models and psd2live keep their own terms | active |
-| [Live2D Cubism Editor and SDK](#live2d-cubism-editor-and-sdk) | tool-app | ? | ? | cpu | Proprietary; editor has free and paid tiers and the Cubism runtime/SDK has its own licence (not read in this pass) | active |
+| [Live2D Cubism Editor and SDK](#live2d-cubism-editor-and-sdk) | tool-app | ? | ? | cpu | Proprietary; editor has free and paid tiers and the Cubism runtime/SDK has its own licence (not read) | active |
 | [nijigenerate / nijilive](#nijigenerate--nijilive) | tool-app | 0.5 GB | ≤16 GB | cpu | BSD-2-Clause | active |
 | [OpenSeeFace](#openseeface) | library | 0.2 GB | ≤16 GB | cpu | BSD-2-Clause | maintained |
 | [PSD2Live](#psd2live) | tool-app | 1 GB | ≤16 GB | cpu, apple, nvidia, amd | App and Cubism/PSD export targets GPL-3.0; IR format, evaluator and Rust runtime MIT. Does not include or distribute Live2D's proprietary Cubism SDK | active |
@@ -45,7 +45,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 - **What it does:** Browser tool that auto-rigs a parts-separated PSD into an animated 2.5D avatar with idle, blink, lip-sync, hair physics, webcam tracking and OBS browser-source output; everything runs client-side.
 - **Good at:** No install; runs entirely in the browser; transparent WebM export and OBS output.
 - **Weak at:** Needs parts-separated layers (recommends See-through for splitting); mouth just switches open/closed images; Safari cannot export transparent WebM.
-- **Research note (no link, unverified):** Used downstream in several small community avatar and desktop-pet projects; no critical reviews read in this pass.
+- **Research note (no link, unverified):** Used downstream in several small community avatar and desktop-pet projects.
 - **Links:** [Repo](https://github.com/852wa/Anime2.5DRig)
 - **Popularity:** 429 GitHub stars · licence on record: MIT
 
@@ -69,7 +69,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 - **What it does:** Windows VTuber app on Talking Head Anime 3 that works like VTube Studio, driven by iFacialMocap or a webcam.
 - **Good at:** VTubing from a single static image.
 - **Weak at:** Issues are disabled, so support is by README only; requires NVIDIA GPU and phone or webcam tracking.
-- **Research note (no link, unverified):** Star count is high (over 3,000) but I found no recent discussion threads.
+- **Research note (no link, unverified):** Star count is high (over 3,000).
 - **Links:** [Repo](https://github.com/yuyuyzl/EasyVtuber)
 - **Popularity:** 3,076 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/yuyuyzl/EasyVtuber/pull/2)
@@ -81,7 +81,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 - **What it does:** Open 2D puppet engine for the web ('Live2D alternative that rigs itself'); its .iki JSON format and WebGL2 runtime play characters with blink, gaze, lip-sync, nod and hair physics. Rigging is pixel geometry; AI only drives the workflow through Claude Code or Codex plugins.
 - **Good at:** Free for commercial use; plays in a browser, Electron or OBS; clean typed format.
 - **Weak at:** 0.x, format may change; no face tracking; cannot load .moc3; drawing parts through the Codex image tool is a paid cloud call; front-facing busts only.
-- **Research note (no link, unverified):** A new project with no independent reports yet.
+- **Research note (no link, unverified):** A new project.
 - **Links:** [Repo](https://github.com/zeikar/iki)
 - **Popularity:** 62 GitHub stars · licence on record: MIT
 
@@ -112,7 +112,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 
 ### Live2D Cubism Editor and SDK
 
-**tool-app** · by Live2D Inc. · memory need unknown · runs on cpu · licence: Proprietary; editor has free and paid tiers and the Cubism runtime/SDK has its own licence (not read in this pass) · released 2014 · active
+**tool-app** · by Live2D Inc. · memory need unknown · runs on cpu · licence: Proprietary; editor has free and paid tiers and the Cubism runtime/SDK has its own licence (not read) · released 2014 · active
 
 - **What it does:** The commercial reference for 2D puppet rigging whose .moc3/.cmo3 formats the open tools above try to target.
 - **Good at:** Industry standard with a large model and tutorial ecosystem.
@@ -126,7 +126,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 
 - **What it does:** Open-source editor and runtime for the nijilive puppet format derived from Inochi2D v0.8.
 - **Good at:** Actively developed fork-style continuation with an editor and runtime.
-- **Weak at:** Smaller ecosystem than Inochi2D; I did not verify format compatibility beyond the repo description.
+- **Weak at:** Smaller ecosystem than Inochi2D; the research did not verify format compatibility beyond the repo description.
 - **What people say:** Recent pull requests add depth-map import and editing from PSD, PNG and DepthDraw sources, an anime AutoRig workflow for front-view standing artwork, and fixes for PSD clipping import and welding. Other changes cover folder-structure preservation on import and computer-use drag support for deformation tools.
 - **Links:** [Repo](https://github.com/nijigenerate/nijigenerate)
 - **Discussion:** [1](https://github.com/nijigenerate/nijigenerate/pull/194) · [2](https://github.com/nijigenerate/nijigenerate/pull/195) · [3](https://github.com/nijigenerate/nijigenerate/pull/196) · [4](https://github.com/nijigenerate/nijigenerate/pull/203) · [5](https://github.com/nijigenerate/nijigenerate/pull/19)
@@ -202,7 +202,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 
 - **What it does:** Widely used VTuber app that plays Live2D models with webcam or phone tracking and a plugin API; psd2live and others export to its format.
 - **Good at:** Mature tracking and plugin ecosystem.
-- **Weak at:** Proprietary; I did not read its pricing or licence terms in this pass.
+- **Weak at:** Proprietary; the research did not read its pricing or licence terms.
 - **Links:** [Repo](https://github.com/DenchiSoft/VTubeStudio)
 - **Popularity:** 1,343 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42415908) · [2](https://news.ycombinator.com/item?id=31989949)

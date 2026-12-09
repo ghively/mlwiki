@@ -33,7 +33,7 @@ No open model with a calibrated danger-aware output for look-alike toxic species
 - **What it does:** Taxonomy-aware CLIP models whose Hub tags list fungi among covered groups, usable by listing candidate species names or a regional checklist.
 - **Good at:** No retraining: supply a local species list and get ranked matches.
 - **Weak at:** Fungi photos are a hard case for any generalist; you must supply a candidate list.
-- **Research note (no link, unverified):** No fungi-specific thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://hf.co/imageomics/bioclip-2)
 - **Family** (as declared on Hugging Face): superseded by [BioCLIP 2.5 Huge](../science-bio-medical/species-identification-photos-all-taxa.md#bioclip-25-huge); others here built on it: [BioCLIP 2 ONNX conversion with iNaturalist embeddings](../science-bio-medical/species-identification-photos-all-taxa.md#bioclip-2-onnx-conversion-with-inaturalist-embeddings)
 
@@ -44,7 +44,7 @@ No open model with a calibrated danger-aware output for look-alike toxic species
 - **What it does:** Dozens of timm image classifiers (224 and 384 px, full and mini subsets) fine-tuned on the FungiTastic species benchmark.
 - **Good at:** Reference models trained on expert-verified labels with DNA-sequenced test ground truth; many size choices.
 - **Weak at:** Non-commercial licence; species-level accuracy is poor for species with few training photos; benchmark covers one region mostly.
-- **What people say:** No forum thread read. The GitHub tracker holds a single open issue asking for the dataset on Hugging Face; Hub downloads per checkpoint are only in the hundreds.
+- **What people say:** The GitHub tracker holds a single open issue asking for the dataset on Hugging Face; Hub downloads per checkpoint are only in the hundreds.
 - **Links:** [Hugging Face](https://hf.co/BVRA/tf_efficientnetv2_b3.in1k_ft_fungitastic_384) · [Repo](https://github.com/BohemianVRA/FungiTastic) · [Paper](https://arxiv.org/abs/2408.13632)
 - **Discussion:** [1](https://github.com/BohemianVRA/FungiTastic/issues/6)
 - **Popularity:** 23 GitHub stars · licence on record: BSD-3-Clause
@@ -57,6 +57,7 @@ No open model with a calibrated danger-aware output for look-alike toxic species
 - **What it does:** Small DINOv3 ViT fine-tuned on FungiTastic over 2,827 species and exported to TFLite with preprocessing built in so a phone app can feed raw camera frames.
 - **Good at:** Mobile-ready (91 MB float32 or 46 MB fp16); honest per-bucket reporting showing accuracy depends on training images per species.
 - **Weak at:** Rare species are weak; custom DINOv3 licence; single-image prediction only.
+- **Research note (no link, unverified):** The card itself says the main limitation is that accuracy depends strongly on how many training images a species has.
 - **Links:** [Hugging Face](https://hf.co/paulbauriegel/fungitastic-dinov3-vits16-384)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/vit_small_patch16_dinov3.lvd1689m](https://huggingface.co/timm/vit_small_patch16_dinov3.lvd1689m)
 
@@ -67,7 +68,7 @@ No open model with a calibrated danger-aware output for look-alike toxic species
 - **What it does:** 341-class fungus and lichen classifier trained on iNaturalist 2021 data, compiled for TFLite Micro, Coral Edge TPU and Ethos-U.
 - **Good at:** Tiny, runs on an ESP32-S3 or Coral board; distinctive shapes are named well.
 - **Weak at:** Only 341 species; the card warns a wrong top answer is common and says not for edibility decisions; its test set was small.
-- **Research note (no link, unverified):** No third-party thread read; the card is blunt about its own limits.
+- **Research note (no link, unverified):** The card is blunt about its own limits.
 - **Links:** [Hugging Face](https://hf.co/mlgraham/species-classifier-fungi) · [Repo](https://github.com/mlgraham/species-classifiers)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/mobilenetv2_100.ra_in1k](https://huggingface.co/timm/mobilenetv2_100.ra_in1k)
 - **Popularity:** licence on record: Apache-2.0
@@ -79,6 +80,7 @@ No open model with a calibrated danger-aware output for look-alike toxic species
 - **What it does:** Small fine-tuned image classifiers over a few hundred mushroom types from a Kaggle-style dataset.
 - **Good at:** Quick to try.
 - **Weak at:** Small coverage; narrow dataset; no safety guidance read.
+- **Research note (no link, unverified):** The Hub shows only 75 to 173 downloads.
 - **Links:** [Hugging Face](https://hf.co/dima806/mushrooms_image_detection)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/vit-base-patch16-224-in21k](https://huggingface.co/google/vit-base-patch16-224-in21k)
 

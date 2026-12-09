@@ -67,7 +67,7 @@ No open pico model is trained for anything other than English story text; a <10M
 - **What it does:** From-scratch tiny models from the same lab: PicoMistral-23M learns conversational structure from 120k UltraChat samples, AbstractsLlama-8M is a pico model for scientific-abstract style text.
 - **Good at:** Grammatically correct English on very weak hardware.
 - **Weak at:** Semantic drift; PicoMistral-23M is above the 10M mark; not factual.
-- **Research note (no link, unverified):** No community threads found; the author's own card calls them experimental.
+- **Research note (no link, unverified):** The author's own card calls them experimental.
 - **Links:** [Hugging Face](https://huggingface.co/PicoKittens/PicoMistral-23M)
 - **Popularity:** 12 Hugging Face likes · 92 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Semantic Drift: Due to its small size, the model often loses the "thread" of a conversation or shifts topics unexpectedly.” [source](https://huggingface.co/PicoKittens/PicoMistral-23M)
@@ -140,7 +140,7 @@ No open pico model is trained for anything other than English story text; a <10M
 - **What it does:** A from-scratch ~13M Llama-style English model with GGUF conversions, used as a small demo and test model.
 - **Good at:** Small enough for any machine.
 - **Weak at:** Not coherent beyond short text; above the 10M mark.
-- **Research note (no link, unverified):** Moderate downloads, no discussion found.
+- **Research note (no link, unverified):** Moderate downloads.
 - **Links:** [Hugging Face](https://huggingface.co/arnir0/Tiny-LLM)
 - **Popularity:** 81 Hugging Face likes · 5,351 recent downloads · licence on record: mit
 
@@ -151,7 +151,7 @@ No open pico model is trained for anything other than English story text; a <10M
 - **What it does:** Community retrains of the TinyStories recipe on Chinese stories.
 - **Good at:** Showing the recipe transfers to other languages.
 - **Weak at:** Above the 10M mark in the 110M case; small usage.
-- **Research note (no link, unverified):** No notable discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/fzmnm/TinyStoriesChinese-110M)
 - **Popularity:** 1 Hugging Face likes · 669 recent downloads · licence on record: cc
 
@@ -174,7 +174,7 @@ No open pico model is trained for anything other than English story text; a <10M
 - **What it does:** Variants of the TinyStories models trained on instruction-style prompts that specify words, features or a summary the story must contain.
 - **Good at:** Following simple story constraints such as 'include the word...'.
 - **Weak at:** No other instruction following; same narrow vocabulary as the base models.
-- **Research note (no link, unverified):** Little separate discussion; treated as part of the TinyStories release.
+- **Research note (no link, unverified):** Treated as part of the TinyStories release.
 - **Links:** [Hugging Face](https://huggingface.co/roneneldan/TinyStories-Instruct-1M) · [Paper](https://arxiv.org/abs/2305.07759)
 - **Popularity:** 4 Hugging Face likes · 1,313 recent downloads
 

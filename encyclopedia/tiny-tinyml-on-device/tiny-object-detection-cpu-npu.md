@@ -99,7 +99,7 @@ An Apache-2.0 nano detector with 2025-class training and NMS-free output that al
 - **What it does:** NanoDet-m-0.5x quantised to int8 and compiled for i.MX 8M Plus, i.MX 93, i.MX 95/952 and shipped as C byte arrays for i.MX RT1170 and RT700 on TensorFlow Lite Micro; 320x320 input and 80 COCO classes, modified to use only the coarsest output stride.
 - **Good at:** A real COCO object detector that runs in a few hundred KB on a vendor MCU or NPU, with box decoding left to NumPy example code.
 - **Weak at:** Medium-to-large objects only because of the single coarse stride; NMS and decode are not in the graph; NXP hardware only.
-- **Research note (no link, unverified):** Very new on the Hub (about 180 downloads); no community thread found.
+- **Research note (no link, unverified):** Very new on the Hub (about 180 downloads).
 - **Links:** [Hugging Face](https://huggingface.co/nxp/nanodet-m-imx)
 - **Popularity:** 194 recent downloads · licence on record: mit
 

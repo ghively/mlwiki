@@ -49,7 +49,7 @@ AlphaEarth's weights are not open, so only its precomputed layers can be used; T
 - **What it does:** FAISS kNN similarity search and a small web UI over AlphaEarth embeddings.
 - **Good at:** Shows the 'find similar places' pattern on a laptop.
 - **Weak at:** Tiny personal project (about 1 star), no licence.
-- **Research note (no link, unverified):** No forum thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/yagays/alphaearth-embeddings)
 - **Popularity:** 1 GitHub stars
 
@@ -144,7 +144,7 @@ AlphaEarth's weights are not open, so only its precomputed layers can be used; T
 - **What it does:** Foundation model for satellite time series (CVPR 2026) used for land classification and canopy-height prediction; generates the TESSERA embeddings.
 - **Good at:** Compact per-pixel temporal representation; open code under MIT.
 - **Weak at:** Running it yourself means building your own Sentinel time-series stack; the project mainly serves the precomputed layers.
-- **Research note (no link, unverified):** About 830 stars, pushed Nov 2026. No forum thread read.
+- **Research note (no link, unverified):** About 830 stars, pushed Nov 2026.
 - **Links:** [Repo](https://github.com/ucam-eo/tessera)
 - **Popularity:** 834 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45378823) · [2](https://github.com/ucam-eo/tessera/issues/24) · [3](https://github.com/ucam-eo/tessera/issues/17)

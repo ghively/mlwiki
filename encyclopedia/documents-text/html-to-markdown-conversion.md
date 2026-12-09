@@ -146,7 +146,6 @@ No permissively licensed small model that is both fast and faithful on arbitrary
 - **What it does:** Rust HTML-to-Markdown engine with bindings for Python, Node, WASM, Java, Go, C#, PHP, Ruby, Elixir, R and more.
 - **Good at:** One fast implementation callable from almost any language, including browser WASM.
 - **Weak at:** No independent quality comparisons found; part of the wider Xberg document-intelligence project.
-- **Research note (no link, unverified):** No community threads found beyond comparison tables rating its HTML5 support as full.
 - **Links:** [Repo](https://github.com/xberg-io/html-to-markdown) · [Home](https://docs.html-to-markdown.xberg.io)
 - **Popularity:** 894 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9355106) · [2](https://news.ycombinator.com/item?id=5904744)

@@ -54,7 +54,7 @@ Optuna is the usual first choice for hyperparameter tuning, with its imperative 
 - **What it does:** Bayesian optimisation and design of experiments aimed at chemistry and lab work, with categorical and chemical-descriptor encodings and transfer learning across campaigns.
 - **Good at:** Experiment campaigns where parameters are substances or other non-numeric choices.
 - **Weak at:** Narrower focus than general tuners.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/emdgroup/baybe)
 - **Popularity:** 540 GitHub stars · licence on record: Apache-2.0
 
@@ -65,7 +65,6 @@ Optuna is the usual first choice for hyperparameter tuning, with its imperative 
 - **What it does:** A minimal pure-Python Gaussian-process Bayesian optimiser for low-dimensional continuous problems.
 - **Good at:** Getting started quickly with a handful of continuous parameters.
 - **Weak at:** Limited to simple spaces; no pruning or multi-objective features.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/bayesian-optimization/BayesianOptimization)
 - **Popularity:** 8,739 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Bayesian optimization works by constructing a posterior distribution of functions (gaussian process) that best describes the function you want to optimize.” [source](https://github.com/bayesian-optimization/BayesianOptimization)
@@ -120,7 +119,6 @@ Optuna is the usual first choice for hyperparameter tuning, with its imperative 
 - **What it does:** Gaussian processes in JAX and Equinox with composable kernels and variational inference.
 - **Good at:** JAX-native, differentiable GP research code.
 - **Weak at:** Smaller user base than GPyTorch.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/QuantClimate/GPJax)
 - **Popularity:** 679 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/QuantClimate/GPJax/pull/230) · [2](https://github.com/QuantClimate/GPJax/pull/43) · [3](https://github.com/QuantClimate/GPJax/pull/357) · [4](https://github.com/QuantClimate/GPJax/pull/90)
@@ -210,7 +208,7 @@ Optuna is the usual first choice for hyperparameter tuning, with its imperative 
 - **What it does:** An asynchronous distributed hyperparameter optimiser with a database-backed experiment store and several algorithms.
 - **Good at:** Reproducible distributed tuning with a CLI workflow.
 - **Weak at:** Small community; last push in April 2026.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Epistimio/orion)
 - **Popularity:** 305 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Oríon is an asynchronous framework for black-box function optimization.” [source](https://github.com/Epistimio/orion)
@@ -222,7 +220,7 @@ Optuna is the usual first choice for hyperparameter tuning, with its imperative 
 - **What it does:** A simple built-in exact Gaussian process with a kernel catalogue and marginal-likelihood fitting.
 - **Good at:** Quick GP regression with uncertainty on a few thousand points without extra dependencies.
 - **Weak at:** Exact O(n cubed) cost, no GPU, no sparse approximations.
-- **Research note (no link, unverified):** Often the first GP people try; they move to GPyTorch or GPflow when data grows. (General view.)
+- **Research note (no link, unverified):** Often the first GP people try; they move to GPyTorch or GPflow when data grows. (General view.).
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
 

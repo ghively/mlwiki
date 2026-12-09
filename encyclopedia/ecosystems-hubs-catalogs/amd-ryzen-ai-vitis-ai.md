@@ -42,7 +42,7 @@ No fully open NPU kernel stack and no official Linux Ryzen AI SDK; custom fine-t
 - **What it does:** Open-source desktop app and SDK for building local agents with coding-agent skills, evals and an auto-fix loop on Lemonade, with optional cloud providers that can be disabled entirely.
 - **Good at:** A fully local agent stack for Ryzen AI machines on Windows, Linux or macOS.
 - **Weak at:** Cloud chat options exist and send history to the provider if enabled.
-- **Research note (no link, unverified):** Listed on Lemonade's marketplace; no independent threads found.
+- **Research note (no link, unverified):** Listed on Lemonade's marketplace.
 - **Links:** [Repo](https://github.com/amd/gaia)
 - **Popularity:** 1,668 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48559461)
@@ -54,7 +54,7 @@ No fully open NPU kernel stack and no official Linux Ryzen AI SDK; custom fine-t
 - **What it does:** AMD's PyTorch and ONNX quantization toolkit that produces INT8, BF16, int4 AWQ and MXFP4 models; used to prepare Ryzen AI NPU models and the many MXFP4 checkpoints under amd/ on Hugging Face.
 - **Good at:** Official route to 8-bit CNNs and 4-bit LLMs for Ryzen AI.
 - **Weak at:** Most amd/ Quark checkpoints on Hugging Face are datacentre-sized (hundreds of billions of parameters) and irrelevant to 16 GB boxes.
-- **Research note (no link, unverified):** No community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/amd/Quark)
 - **Popularity:** 193 GitHub stars · licence on record: MIT
 
@@ -125,7 +125,7 @@ No fully open NPU kernel stack and no official Linux Ryzen AI SDK; custom fine-t
 - **What it does:** Ryzen AI 1.8 added NeuTTS-Air and NeuTTS-Nano voice models, EmbeddingGemma-300M and TranslateGemma-4B bundles built for the NPU.
 - **Good at:** A complete on-NPU voice and retrieval toolkit for a Windows laptop agent.
 - **Weak at:** Very low download counts so far; 4K-context variants only.
-- **Research note (no link, unverified):** No threads found; bundles are about 20 to 25 downloads each.
+- **Research note (no link, unverified):** Bundles are about 20 to 25 downloads each.
 - **Links:** [Hugging Face](https://huggingface.co/amd/embeddinggemma-300m_npu_rai_1.8.0_npu_4K)
 - **Popularity:** 21 recent downloads · licence on record: gemma
 
@@ -136,7 +136,7 @@ No fully open NPU kernel stack and no official Linux Ryzen AI SDK; custom fine-t
 - **What it does:** Pre-built NPU-only and NPU-plus-iGPU 'hybrid' ONNX bundles for Qwen3.5 (4B and 9B), Gemma 4 (E2B, 12B), Phi-4, Llama 3.2 1B, Mistral 7B, Hy-MT2-1.8B translation, Qwen3-VL-4B and SmolLM2-135M. Older 1.8.0 hybrid and 2025 'onnx-ryzenai-npu' versions still sit beside them.
 - **Good at:** Gives Ryzen AI users a tested model list; the 3B to 4B class runs comfortably in 16 GB of shared memory.
 - **Weak at:** Downloads are low (tens to hundreds each) because most users go through Lemonade or FastFlowLM instead; 1.9 releases may be incompatible with older SDK versions; Phi-4 14B and Qwen3.5-9B are functional but not tuned.
-- **Research note (no link, unverified):** Download counts of 100 to 270 per bundle suggest these are mostly consumed through AMD's tools. No forum threads compare them with GGUF on the iGPU.
+- **Research note (no link, unverified):** Download counts of 100 to 270 per bundle suggest these are mostly consumed through AMD's tools.
 - **Links:** [Hugging Face](https://huggingface.co/amd/Qwen3.5_4B_rai_1.9.0_npu) · [Home](https://ryzenai.docs.amd.com/en/latest/relnotes.html)
 - **Popularity:** 2 Hugging Face likes · 211 recent downloads · licence on record: apache-2.0
 
@@ -174,7 +174,7 @@ No fully open NPU kernel stack and no official Linux Ryzen AI SDK; custom fine-t
 - **What it does:** Development stack for deploying neural networks on AMD adaptable SoCs and Alveo cards, with a DPU IP, quantizer, compiler, runtime and the Vitis ONNX Runtime EP. Release 5.0 (2026-02) targets Vitis and PetaLinux 2025.1 and says the model zoo and compiler have no update.
 - **Good at:** FPGA-based fixed-latency vision inference and the lineage of the VitisAI EP now used by Ryzen AI.
 - **Weak at:** Vitis AI Library is not available in 5.0; the stack has seen few model updates since 3.5 (2023); needs Vivado and PetaLinux.
-- **Research note (no link, unverified):** I found no active community threads; Ryzen AI users have effectively moved to the NPU path while FPGA users stay on older releases.
+- **Research note (no link, unverified):** Ryzen AI users have effectively moved to the NPU path while FPGA users stay on older releases.
 - **Links:** [Repo](https://github.com/Xilinx/Vitis-AI) · [Home](https://xilinx.github.io/Vitis-AI/)
 - **Popularity:** 1,820 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45401374) · [2](https://news.ycombinator.com/item?id=40622966) · [3](https://news.ycombinator.com/item?id=40616642)

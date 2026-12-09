@@ -39,6 +39,7 @@ No small, permissively licensed, mask-free video matting model has appeared sinc
 - **What it does:** ComfyUI nodes that run MatAnyone and MatAnyone 2 on a clip given a first-frame mask.
 - **Good at:** Fits into existing ComfyUI video workflows alongside SAM 2.
 - **Weak at:** Clean seed mask is still on the user; two separate node packs.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/FuouM/ComfyUI-MatAnyone)
 - **Popularity:** 108 GitHub stars · licence on record: MIT
 
@@ -86,6 +87,7 @@ No small, permissively licensed, mask-free video matting model has appeared sinc
 - **What it does:** Promptable video matting from points, boxes or masks using SAM 2 components and a trimap-to-alpha refiner.
 - **Good at:** Click-to-matte without a separate segmentation step; web demo included.
 - **Weak at:** Weights labelled experimental; licence and memory not documented.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Chenyi007/Matting-Anything-2)
 
 ### mu-Matting (alphaMatte4K)
@@ -95,6 +97,7 @@ No small, permissively licensed, mask-free video matting model has appeared sinc
 - **What it does:** Resolution-agnostic two-stage human video matting with a coarse alpha predictor and a sparse-3D-convolution refiner trained on a new 4K dataset.
 - **Good at:** Aims at hair and translucent-edge precision in 4K video.
 - **Weak at:** Old CUDA 11.8 and spconv 1.2 stack; barely any community.
+- **Research note (no link, unverified):** The repo is small (single-digit stars).
 - **Links:** [Repo](https://github.com/kadatec/mu-Matting) · [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Chen_alphaMatte4K__muMatting_Dataset_and_Model_for_Ultra-Micro_Precision_Alpha_CVPR_2026_paper.html)
 - **Popularity:** 7 GitHub stars
 
@@ -130,6 +133,7 @@ No small, permissively licensed, mask-free video matting model has appeared sinc
 - **What it does:** Real-time 4K matting that uses a photo of the empty background as a hint, popular for fixed-camera streams.
 - **Good at:** Clean edges for locked-off cameras.
 - **Weak at:** Needs a clean plate and a static camera.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/PeterL1n/BackgroundMattingV2)
 - **Popularity:** 7,219 GitHub stars · licence on record: MIT
 
@@ -152,6 +156,7 @@ No small, permissively licensed, mask-free video matting model has appeared sinc
 - **What it does:** Recurrent real-time human matting with no trimap and no first-frame mask; exports exist for ONNX, CoreML, TensorFlow.js and TensorFlow.
 - **Good at:** Real-time on modest GPUs and in the browser; no prompts needed; the standard webcam background tool.
 - **Weak at:** Humans only; edges softer than newer models; confused by complex or harmonised frames; repo inactive since April 2024; GPL.
+- **Research note (no link, unverified):** ComfyUI and VR-matting projects still ship it as the fast option next to MatAnyone 2, which suggests it remains the default when you need no mask.
 - **Links:** [Repo](https://github.com/PeterL1n/RobustVideoMatting)
 - **Popularity:** 9,668 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “RVM is specifically designed for robust human video matting.” “Unlike existing neural models that process frames as independent images, RVM uses a recurrent neural network to process videos with temporal memory.” [source](https://github.com/PeterL1n/RobustVideoMatting)

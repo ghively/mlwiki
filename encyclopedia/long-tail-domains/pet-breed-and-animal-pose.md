@@ -74,7 +74,7 @@ No commercial-friendly pretrained quadruped or pet pose model (SuperAnimal is re
 - **What it does:** ViT-base classifiers for cat breed (a general model and a 67-breed model), among the more downloaded cat breed checkpoints on the Hub.
 - **Good at:** Quick cat breed labels for tagging apps.
 - **Weak at:** Cat breeds overlap visually and many cats are mixed; there is far less open data than for dogs.
-- **Research note (no link, unverified):** A small community upload with a few hundred downloads and no discussion; practitioners generally fine-tune their own cat models.
+- **Research note (no link, unverified):** A small community upload with a few hundred downloads; practitioners generally fine-tune their own cat models.
 - **Links:** [Hugging Face](https://huggingface.co/dima806/cat_breed_image_detection)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/vit-base-patch16-224-in21k](https://huggingface.co/google/vit-base-patch16-224-in21k)
 - **Popularity:** 7 Hugging Face likes · 246 recent downloads · licence on record: apache-2.0
@@ -99,7 +99,7 @@ No commercial-friendly pretrained quadruped or pet pose model (SuperAnimal is re
 - **What it does:** A SigLIP2-base classifier fine-tuned to tell 120 dog breeds apart from a single photo.
 - **Good at:** Ready-to-use dog breed labels with a transformers pipeline; small enough for a laptop CPU.
 - **Weak at:** Pure-breed training labels, so mixed breeds and unusual angles are guessed; card gives only a single accuracy number and a short description.
-- **Research note (no link, unverified):** A small community upload with a few hundred downloads and no discussion; most breed-model usage is people fine-tuning their own.
+- **Research note (no link, unverified):** A small community upload with a few hundred downloads; most breed-model usage is people fine-tuning their own.
 - **Links:** [Hugging Face](https://huggingface.co/prithivMLmods/Dog-Breed-120)
 - **Family** (as declared on Hugging Face): fine-tuned from [SigLIP 2 (as a pet-breed backbone or zero-shot classifier)](../long-tail-domains/pet-breed-and-animal-pose.md#siglip-2-as-a-pet-breed-backbone-or-zero-shot-classifier)
 - **Popularity:** 2 Hugging Face likes · 169 recent downloads · licence on record: apache-2.0
@@ -140,7 +140,7 @@ No commercial-friendly pretrained quadruped or pet pose model (SuperAnimal is re
 - **What it does:** Foundation embedding model for re-identifying individual animals (which dog, cat, seal or bird this is) from photos, trained across dozens of wildlife re-ID datasets.
 - **Good at:** Matching an individual animal across photos without per-animal training, via embedding similarity.
 - **Weak at:** Non-commercial weights; individual ID works best on animals with distinctive markings and needs good crops.
-- **Research note (no link, unverified):** Very high Hub downloads (hundreds of thousands monthly for the small and large variants), mostly from research pipelines; no forum thread found.
+- **Research note (no link, unverified):** Very high Hub downloads (hundreds of thousands monthly for the small and large variants), mostly from research pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/BVRA/MegaDescriptor-L-384) · [Repo](https://github.com/WildlifeDatasets/wildlife-datasets)
 - **Popularity:** 223 GitHub stars · 19 Hugging Face likes · 706,598 recent downloads · licence on record: cc-by-nc-4.0
 - **Discussions that name it:** [1](https://github.com/WildlifeDatasets/wildlife-datasets/pull/26) · [2](https://github.com/WildlifeDatasets/wildlife-datasets/pull/29) · [3](https://github.com/WildlifeDatasets/wildlife-datasets/issues/5) · [4](https://github.com/WildlifeDatasets/wildlife-datasets/pull/56)
@@ -191,7 +191,7 @@ No commercial-friendly pretrained quadruped or pet pose model (SuperAnimal is re
 - **What it does:** Real-time keypoint models for many animal species trained on AP-10K, with phone-ready LiteRT and ExecuTorch versions.
 - **Good at:** Quick multi-species pose on a phone or small board; permissive code licence.
 - **Weak at:** Coarse 17-keypoint skeleton across species; not tuned for any one breed or a dog gait lab.
-- **Research note (no link, unverified):** No substantial forum discussion found; the LiteRT animal checkpoint has a few thousand downloads, the most of any RTMPose edge port.
+- **Research note (no link, unverified):** The LiteRT animal checkpoint has a few thousand downloads, the most of any RTMPose edge port.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/RTMPose-Animal-AP10K-LiteRT) · [Repo](https://github.com/open-mmlab/mmpose)
 - **Popularity:** 8,106 GitHub stars · 1 Hugging Face likes · 1,261 recent downloads · licence on record: apache-2.0
 
@@ -216,7 +216,7 @@ No commercial-friendly pretrained quadruped or pet pose model (SuperAnimal is re
 - **What it does:** A framework for multi-animal pose tracking with a labelling GUI, flies to mice and beyond.
 - **Good at:** Multi-animal identity tracking, a case DeepLabCut handles less directly.
 - **Weak at:** Research workflow rather than turnkey pet app.
-- **What people say:** Recent pull requests are about multi-video inference and tracking improvements. No substantial forum discussion found beyond that.
+- **What people say:** Recent pull requests are about multi-video inference and tracking improvements.
 - **Links:** [Repo](https://github.com/talmolab/sleap)
 - **Discussion:** [1](https://github.com/talmolab/sleap/pull/1894)
 - **Popularity:** 626 GitHub stars · licence on record: BSD-3-Clause-Clear

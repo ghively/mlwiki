@@ -44,7 +44,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** DeBERTa-v3 fine-tuned on SQuAD 2.0, deepset's most accurate English reader.
 - **Good at:** Best extractive accuracy in the deepset line when GPU or fast CPU is available.
 - **Weak at:** Slower; DeBERTa fine-tunes can be touchy about hyperparameters.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/deepset/deberta-v3-large-squad2)
 - **Popularity:** 52 Hugging Face likes · 13,567 recent downloads · licence on record: cc-by-4.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It's been trained on question-answer pairs, including unanswerable questions, for the task of Extractive Question Answering.” [source](https://huggingface.co/deepset/deberta-v3-large-squad2)
@@ -56,7 +56,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** DistilBERT distilled on SQuAD 1.1; the stock model in the transformers question-answering pipeline docs, with an ONNX build for Transformers.js in the browser.
 - **Good at:** Smallest well-supported QA model for browser demos and CPU serving.
 - **Weak at:** SQuAD 1.1 means it always returns some span, even when the passage has no answer.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad)
 - **Family** (as declared on Hugging Face): others here built on it: [Transformers.js question-answering pipeline](../documents-text/extractive-question-answering-legacy.md#transformersjs-question-answering-pipeline)
 - **Popularity:** 281 Hugging Face likes · 145,255 recent downloads · licence on record: apache-2.0
@@ -81,6 +81,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** Multilingual DeBERTa-v3 fine-tuned on SQuAD 2.0.
 - **Good at:** Multilingual extractive QA with a stronger encoder than XLM-R base.
 - **Weak at:** Community checkpoint with a thin card.
+- **Research note (no link, unverified):** Gets unusual likes for a community QA model.
 - **Links:** [Hugging Face](https://huggingface.co/timpal0l/mdeberta-v3-base-squad2)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/mdeberta-v3-base](https://huggingface.co/microsoft/mdeberta-v3-base)
 - **Popularity:** 261 Hugging Face likes · 6,694 recent downloads · licence on record: mit
@@ -94,7 +95,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** MiniLM fine-tuned on SQuAD 2.0: the smallest of deepset's readers.
 - **Good at:** Tiny footprint, fast on weak CPUs.
 - **Weak at:** Lowest accuracy in the family; uncased, English only.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/deepset/minilm-uncased-squad2)
 - **Popularity:** 48 Hugging Face likes · 10,318 recent downloads · licence on record: cc-by-4.0
 
@@ -130,7 +131,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** Distilled version of roberta-base-squad2 with 6 layers, aimed at about twice the speed.
 - **Good at:** Low-latency CPU serving of extractive QA.
 - **Weak at:** Some accuracy loss versus the teacher; same 512-token limit.
-- **Research note (no link, unverified):** A frequent choice when latency matters; no deep discussion found.
+- **Research note (no link, unverified):** A frequent choice when latency matters.
 - **Links:** [Hugging Face](https://huggingface.co/deepset/tinyroberta-squad2)
 - **Popularity:** 115 Hugging Face likes · 160,995 recent downloads · licence on record: cc-by-4.0
 
@@ -166,7 +167,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** Multilingual extractive reader fine-tuned on English SQuAD 2.0 that transfers zero-shot to other languages.
 - **Good at:** Non-English extractive QA when no local-language SQuAD model exists.
 - **Weak at:** Transfer quality varies by language; large variant is heavier.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/deepset/xlm-roberta-base-squad2)
 - **Popularity:** 26 Hugging Face likes · 60,917 recent downloads · licence on record: cc-by-4.0
 
@@ -177,7 +178,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** BERT-large with whole-word masking fine-tuned on SQuAD 1.1; the high-accuracy BERT reference reader.
 - **Good at:** Reference reader for reproducing older QA results.
 - **Weak at:** Larger and slower than RoBERTa/DeBERTa alternatives and not SQuAD-2.0 aware.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google-bert/bert-large-uncased-whole-word-masking-finetuned-squad)
 - **Popularity:** 192 Hugging Face likes · 26,441 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This model should be used as a question-answering model.” [source](https://huggingface.co/google-bert/bert-large-uncased-whole-word-masking-finetuned-squad)
@@ -200,7 +201,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** MobileBERT fine-tuned on SQuAD 2.0 for phone-class devices.
 - **Good at:** Very small and fast extractive QA on mobile or edge CPUs.
 - **Weak at:** Lower accuracy than DistilBERT/RoBERTa readers; no maintenance.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/csarron/mobilebert-uncased-squad-v2)
 - **Popularity:** 8 Hugging Face likes · 12,172 recent downloads · licence on record: mit
 
@@ -211,7 +212,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** Encoder pre-trained with recurring-span selection so it needs very few labelled QA examples to become a reader.
 - **Good at:** Building a reader for a new domain from a handful of labelled examples.
 - **Weak at:** Research checkpoint with minimal maintenance.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tau/splinter-base-qass)
 - **Popularity:** 1 Hugging Face likes · 185 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The prime use for this model is few-shot extractive QA.” [source](https://huggingface.co/tau/splinter-base-qass)
@@ -223,7 +224,7 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** T5 trained on many QA formats (extractive, multiple-choice, yes/no, abstractive) with one text-to-text interface.
 - **Good at:** One model for several QA shapes, a precursor of instruction tuning.
 - **Weak at:** Surpassed by Flan-T5 and small instruct LLMs.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/unifiedqa-t5-base)
 - **Popularity:** 12 Hugging Face likes · 805 recent downloads
 

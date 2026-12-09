@@ -40,7 +40,6 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - **What it does:** Android SDK providing neural super resolution (temporal upscaler) and frame generation (one interpolated frame between rendered frames) for Vulkan games. Devices with Adreno matrix cores run inference on the GPU; others may route through the NPU.
 - **Good at:** The Snapdragon counterpart to Arm's neural tools, with a public repo of headers, docs and a Vulkan sample.
 - **Weak at:** Closed runtime binary with no model weights published; supported hardware is Snapdragon 8 Elite Gen 6 and above at launch; the repo has three commits.
-- **Research note (no link, unverified):** Too new for independent discussion.
 - **Links:** [Repo](https://github.com/SnapdragonGameStudios/adreno-neural-fusion) · [Home](https://www.qualcomm.com/developer/blog/2026/09/introducing-adreno-neural-fusion-sdk-for-snapdragon-mobile-platforms)
 - **Popularity:** 44 GitHub stars
 - **Discussions that name it:** [1](https://github.com/SnapdragonGameStudios/adreno-neural-fusion/issues/1)
@@ -52,6 +51,7 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - **What it does:** Open upscaler and frame-generation SDK for DirectX 12 and Vulkan. The 2.4.0 'Redstone' SDK lists FSR Upscaler 3.1.6, ML-Upscaler (FSR 4) 4.1.2, Frame Generation 3.1.6 and an ML Frame Generation 4.0.2 component. FSR 4 per OptiScaler's README is officially RDNA3 or RDNA4 desktop GPUs only.
 - **Good at:** The widely used open baseline for game upscaling; FSR 2.2 is the ancestor of Arm ASR.
 - **Weak at:** Not a mobile SDK (Android is not mentioned); the ML parts' openness is unclear from the page; desktop-GPU oriented.
+- **Research note (no link, unverified):** Listed here because Arm ASR and OptiScaler are built on it.
 - **Links:** [Repo](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK)
 - **Popularity:** 1,912 GitHub stars
 - **Discussions that name it:** [1](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/issues/65) · [2](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/issues/164) · [3](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/issues/124) · [4](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/issues/137) · [5](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/issues/73)
@@ -89,7 +89,7 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - **What it does:** Generates the frame between two rendered frames to raise frame rate up to 2x. Internally optical flow estimation, frame generation and frame pacing; shadows and particles without motion vectors use a Vulkan optical-flow extension. Combined with NSS at 2x, Arm says only one eighth of pixels need rendering.
 - **Good at:** Open weights plus an Unreal plugin and a Learning Path that uses Arm's Project Moku sample for evaluating visual quality and frame pacing.
 - **Weak at:** Assumes linear motion between the two frames; not suited to retraining on non-deterministic scenes because training needs two aligned render passes; under active development, and Arm lists it in an early-access programme.
-- **Research note (no link, unverified):** No independent threads found. Arm describes quality as improving as the training dataset grows.
+- **Research note (no link, unverified):** Arm describes quality as improving as the training dataset grows.
 - **Links:** [Hugging Face](https://huggingface.co/Arm/neural-frame-rate-upscaling) · [Home](https://developer.arm.com/mobile-graphics-and-gaming/neural-graphics)
 - **Popularity:** 8 Hugging Face likes · 408 recent downloads · licence on record: other
 
@@ -100,6 +100,7 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - **What it does:** Python toolkit to train, fine-tune, evaluate and quantise neural graphics models (NSS, NFRU or your own) and export them to the VGF format used by Vulkan ML extensions, with fp32, QAT int8 and PTQ int8 options.
 - **Good at:** The route to retrain NSS on your own game content; open licence.
 - **Weak at:** Labelled beta; needs Ubuntu 22.04 or later, Python 3.11 to 3.13, an NVIDIA GPU and CUDA 13.1.1 or newer; hardware requirements for training are well above the 16 GB inference target.
+- **Research note (no link, unverified):** Small project (96 stars, 242 commits).
 - **Links:** [Repo](https://github.com/arm/neural-graphics-model-gym)
 - **Popularity:** 96 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Neural Graphics Model Gym is a Python® toolkit for developing real-time Neural Graphics machine learning models.” [source](https://github.com/arm/neural-graphics-model-gym)
@@ -112,7 +113,7 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - **What it does:** A temporal upscaler: takes low-resolution colour, motion vectors and frame history and outputs a higher-resolution frame; Arm says 540p can become 1080p with up to 50% GPU time saved. Pretrained weights and a compiled VGF model are on Hugging Face, with Unreal Engine integration.
 - **Good at:** Open weights you may retrain on your own game's frames; designed to run on a mobile GPU's neural accelerator; v1 added a new architecture with three cost settings.
 - **Weak at:** Needs accurate motion vectors, struggles below about 10 FPS with fast camera movement; the low setting shows flicker and motion artefacts; real silicon with the Vulkan ML extensions is only starting to ship, so most people run it in emulation; model size not stated.
-- **What people say:** No community thread found in this sweep: the Hugging Face repo's 13 discussions are all closed and their text was not readable. Arm's own post says the Unreal plugin uses software emulation so its speed does not reflect real hardware.
+- **What people say:** Arm's own post says the Unreal plugin uses software emulation so its speed does not reflect real hardware.
 - **Links:** [Hugging Face](https://huggingface.co/Arm/neural-super-sampling) · [Repo](https://github.com/arm/neural-graphics-model-gym) · [Home](https://developer.arm.com/mobile-graphics-and-gaming/neural-graphics)
 - **Discussion:** [1](https://huggingface.co/Arm/neural-super-sampling/discussions)
 - **Popularity:** 96 GitHub stars · 46 Hugging Face likes · 507 recent downloads · licence on record: other
@@ -138,6 +139,7 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - **What it does:** OptiScaler sits between a game and its DLSS, FSR or XeSS integration so you can swap in FSR 2.x to 4.x or XeSS and add frame generation (FSR-FG, XeFG) with an overlay; it has Windows and Linux setup scripts. Magpie is a Windows window upscaler offering Anime4K, FSR and CRT shaders.
 - **Good at:** Free, open source, extends upscaling to cards and games the vendor tools skip.
 - **Weak at:** OptiScaler warns against use in online games because of anti-cheat risk; neither targets phones.
+- **Research note (no link, unverified):** OptiScaler has 13.2k stars; Magpie has about 3k commits and 114 open issues.
 - **Links:** [Repo](https://github.com/optiscaler/OptiScaler) · [Home](https://github.com/Blinue/Magpie)
 - **Popularity:** 13,252 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/optiscaler/OptiScaler/issues/248) · [2](https://github.com/optiscaler/OptiScaler/issues/781) · [3](https://github.com/optiscaler/OptiScaler/issues/9)
@@ -149,6 +151,7 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - **What it does:** Tiny single-image upscalers exported for Qualcomm devices as ONNX, TFLite and QNN with float and w8a8 variants. These are image super-resolution nets, not temporal game upscalers, but are the open small networks closest to real-time use on a phone NPU.
 - **Good at:** Ready-made quantised TFLite and ONNX files, regular releases (the cards were updated 2026-12-02).
 - **Weak at:** No motion vectors or temporal reuse, so not a game upscaler; spatial only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/QuickSRNetSmall)
 - **Family** (as declared on Hugging Face): others here built on it: [QuickSRNetSmall int8 for Arm Ethos-U (ExecuTorch)](../tiny-tinyml-on-device/tiny-super-resolution.md#quicksrnetsmall-int8-for-arm-ethos-u-executorch)
 - **Popularity:** 3 Hugging Face likes · 308 recent downloads · licence on record: bsd-3-clause
@@ -184,4 +187,4 @@ No open neural game upscaler yet that has been tested on shipping phones, as NSS
 - developer.arm.com neural-graphics pages, github.com/arm and huggingface.co/Arm
 - github.com/SnapdragonStudios and SnapdragonGameStudios for SGSR and Adreno Neural Fusion
 - Khronos ML extensions for Vulkan (VK_ARM_tensors, VK_ARM_data_graph) as they stabilise
-- r/hardware, r/emulation and Android gaming forums for first real-device reports (not read in this sweep)
+- r/hardware, r/emulation and Android gaming forums for first real-device reports (not read)

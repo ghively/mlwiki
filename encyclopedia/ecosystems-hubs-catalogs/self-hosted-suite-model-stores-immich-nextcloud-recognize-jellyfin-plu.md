@@ -182,7 +182,6 @@ Commercially clean face recognition for these suites: InsightFace models are non
 - **What it does:** On-premises backends for the Nextcloud Assistant: a llama.cpp text processor for any GGUF model, local Whisper speech-to-text, translation and a document chat; Nextcloud rates Whisper yellow on its ethical AI scale because training data is not open.
 - **Good at:** Keeping Assistant features on your own hardware through the AppAPI.
 - **Weak at:** You choose and supply the model; performance depends on that choice.
-- **Research note (no link, unverified):** No practitioner threads read.
 - **Links:** [Repo](https://github.com/nextcloud/llm2)
 - **Popularity:** 34 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/nextcloud/llm2/issues/62) · [2](https://github.com/nextcloud/llm2/issues/50)
@@ -208,6 +207,7 @@ Commercially clean face recognition for these suites: InsightFace models are non
 - **What it does:** Photo app whose NOTICE file lists the models it ships: YuNet face detection and SFace recognition from the OpenCV Zoo, a FaceNet model, an ImageNet classifier and the Yahoo OpenNSFW classifier.
 - **Good at:** Clear model provenance documented in-repo.
 - **Weak at:** Commercial and membership terms sit around the AGPL code.
+- **Research note (no link, unverified):** The NOTICE file is notable for being unusually explicit about every model's licence.
 - **Links:** [Repo](https://github.com/photoprism/photoprism)
 - **Popularity:** 40,509 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “PhotoPrism® is an AI-powered, privacy-first app for browsing, organizing, and sharing photos and videos.” [source](https://github.com/photoprism/photoprism)

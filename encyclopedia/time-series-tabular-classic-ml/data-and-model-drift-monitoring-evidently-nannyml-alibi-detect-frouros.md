@@ -140,7 +140,7 @@ No open pretrained drift models; fragmented tooling with several abandoned proje
 - **What it does:** Creates small statistical profiles of datasets (sketches) that can be compared over time to spot drift, without keeping the raw data.
 - **Good at:** Lightweight, privacy-friendly summaries that scale to streaming and big data.
 - **Weak at:** Last release December 2024 and last push January 2025, so treat as unmaintained.
-- **What people say:** Open issues are mostly platform bugs (Windows) and CI warnings; no active maintainer discussion in the threads read.
+- **What people say:** Open issues are mostly platform bugs (Windows) and CI warnings.
 - **Links:** [Repo](https://github.com/whylabs/whylogs) · [Home](https://pypi.org/project/whylogs/)
 - **Discussion:** [1](https://github.com/whylabs/whylogs/issues/1304)
 - **Popularity:** 2,838 GitHub stars · licence on record: Apache-2.0

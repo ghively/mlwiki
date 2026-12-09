@@ -65,7 +65,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Engine for inference and training of image, video and audio diffusion models with a VRAM manager that moves parameters between disk, RAM and VRAM, plus NF4 and INT8 quantisation; covers FLUX, Qwen-Image, Z-Image, Wan, LTX and ACE-Step.
 - **Good at:** Layer-level disk offload and training support on low-VRAM cards; fast model coverage.
 - **Weak at:** Small core team so issue replies may be slow; models download from ModelScope by default.
-- **Research note (no link, unverified):** Project's own examples claim a 3.5-bit image model on about 4 GB VRAM; I did not verify that or read user threads.
+- **Research note (no link, unverified):** Project's own examples claim a 3.5-bit image model on about 4 GB VRAM; the research did not verify that or read user threads.
 - **Links:** [Repo](https://github.com/modelscope/DiffSynth-Studio)
 - **Popularity:** 13,461 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “VRAM Management: Dynamically schedules model parameters across disk, memory, and VRAM, allowing consumer-grade GPUs with low VRAM to run inference with large models.” [source](https://github.com/modelscope/DiffSynth-Studio)
@@ -90,7 +90,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Free image and image-to-video generation app for iPhone, iPad and Mac with infinite canvas, style transfer and local LoRA training; listed in the Hugging Face local apps menu.
 - **Good at:** Best polished on-device Apple app for image generation.
 - **Weak at:** Closed licence status unclear; Apple-only.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://drawthings.ai/)
 
 ### FLUX.2-dev (Q4_K_M GGUF)
@@ -100,6 +100,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** 32B image generation/editing transformer; Q4_K_M GGUF is 20.0 GB, run via ComfyUI-GGUF or stable-diffusion.cpp with the text encoder offloaded.
 - **Good at:** Top open image quality that fits 24 GB with offload.
 - **Weak at:** Slow; text encoder adds memory; non-commercial licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/FLUX.2-dev-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [FLUX.2 \[dev\] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf)
 - **Popularity:** 96 Hugging Face likes · 106,303 recent downloads · licence on record: other
@@ -112,6 +113,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Audio-video generation transformer; UD-Q4_K_M GGUF is 16.5 GB, plus text encoder and VAE. The fp8 build is 29 GB and misses this band.
 - **Good at:** Joint audio and video clips on 24 GB.
 - **Weak at:** Needs quantised build; high-res runs need offload.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/LTX-2.3-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [LTX-2.3](../generation-video-music-sound/text-to-video.md#ltx-23)
 - **Popularity:** 597 Hugging Face likes · 560,555 recent downloads · licence on record: other
@@ -149,6 +151,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** 20B image diffusion transformer; Q8_0 GGUF is 22.4 GB (Q4 and Nunchaku SVDQuant fit under 16 GB).
 - **Good at:** Accurate in-image text rendering at near-lossless quality.
 - **Weak at:** Q8 needs a 24 GB card; smaller quants trade quality.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen-Image-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen-Image (original / 2512)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-original--2512)
 - **Popularity:** 37 Hugging Face likes · 188,278 recent downloads · licence on record: apache-2.0
@@ -173,6 +176,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Video model with high-noise and low-noise 14B experts; each Q8_0 GGUF is 15.4 GB, swapped in turn, plus T5 and VAE.
 - **Good at:** Open video at high quality on 24 GB via offload (ComfyUI, Wan2GP).
 - **Weak at:** Slow; expert swapping needs system RAM.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
 - **Popularity:** 328 Hugging Face likes · 561,210 recent downloads · licence on record: apache-2.0
@@ -197,7 +201,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Next-frame-section video diffusion with a compressed constant-length context, so generation memory does not grow with video length; desktop app needing at least 6 GB of GPU memory.
 - **Good at:** Long video on laptop-class GPUs.
 - **Weak at:** NVIDIA RTX 30/40/50 only; TeaCache and sage attention change results; the newest news item is from July 2025 and 470 issues are open.
-- **Research note (no link, unverified):** The author warns that look-alike sites with FramePack-like names are spam or fake; I read no user threads.
+- **Research note (no link, unverified):** The author warns that look-alike sites with FramePack-like names are spam or fake; the research read no user threads.
 - **Links:** [Repo](https://github.com/lllyasviel/FramePack)
 - **Popularity:** 17,413 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FramePack is a next-frame (next-frame-section) prediction neural network structure that generates videos progressively.” “FramePack compresses input contexts to a constant length so that the generation workload is invariant to video length.” [source](https://github.com/lllyasviel/FramePack)
@@ -210,7 +214,7 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Optimised fork of the AUTOMATIC1111 web UI that added low-VRAM memory management and early Flux support.
 - **Good at:** Was the easy low-VRAM way to run Flux before ComfyUI quantisation matured.
 - **Weak at:** Last push in July 2025 per GitHub metadata, so newer models are not supported.
-- **Research note (no link, unverified):** I read no thread; GitHub metadata shows activity stopped mid-2025.
+- **Research note (no link, unverified):** The research read no thread; GitHub metadata shows activity stopped mid-2025.
 - **Links:** [Repo](https://github.com/lllyasviel/stable-diffusion-webui-forge)
 - **Popularity:** 13,169 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42777476) · [2](https://news.ycombinator.com/item?id=39577488) · [3](https://news.ycombinator.com/item?id=42938403) · [4](https://github.com/lllyasviel/stable-diffusion-webui-forge/issues/1712) · [5](https://github.com/lllyasviel/stable-diffusion-webui-forge/issues/2601)

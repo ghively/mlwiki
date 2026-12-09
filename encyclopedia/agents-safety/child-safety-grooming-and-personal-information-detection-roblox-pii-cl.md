@@ -52,7 +52,7 @@ There are no open, multilingual grooming classifiers with released training data
 - **What it does:** Small community classifiers fine-tuned on the PAN12 predator-identification corpus plus NPS Chat for binary safe vs grooming labelling.
 - **Good at:** Tiny and easy to run; fine for experiments and baselines.
 - **Weak at:** PAN12 is a 2012 dataset of predator-bait chats; models trained on it are unlikely to match current slang or platforms and have no stated evaluation for moderation use.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Low download counts; treat as research baselines.
+- **Research note (no link, unverified):** Low download counts; treat as research baselines.
 - **Links:** [Hugging Face](https://huggingface.co/erikaecl/hansen-grooming-distilbert)
 - **Family** (as declared on Hugging Face): fine-tuned from [DistilBERT and DistilRoBERTa](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#distilbert-and-distilroberta)
 - **Popularity:** 1 Hugging Face likes · 23 recent downloads · licence on record: apache-2.0
@@ -142,7 +142,7 @@ There are no open, multilingual grooming classifiers with released training data
 - **What it does:** A high-recall text classifier that scores a whole English conversation for grooming risk (0 to 1) to help moderators prioritise review; intended to be used with a policy-based LLM agent and human review, and the release contains only weights and docs.
 - **Good at:** Small enough for CPU; 2048-token window; clear guidance on a classifier, LLM, human pipeline and on sanitising text before it reaches an LLM.
 - **Weak at:** English only; no training code or data released; the card states it should not be a final decision maker.
-- **Research note (no link, unverified):** Very new with few downloads and no public discussion yet.
+- **Research note (no link, unverified):** Very new with few downloads.
 - **Links:** [Hugging Face](https://huggingface.co/sonyinteractive/grooming-risk-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [embeddinggemma and Qwen3-VL-Embedding (Frigate semantic search)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#embeddinggemma-and-qwen3-vl-embedding-frigate-semantic-search)
 - **Popularity:** 3 Hugging Face likes · 33 recent downloads · licence on record: apache-2.0

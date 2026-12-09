@@ -92,7 +92,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 - **What it does:** A FRIDA encoder fine-tuned on about 1.4 million examples across 151 question types so one forward pass answers choice, score, true/false and ranking questions over Russian text, with options written in the request instead of retraining.
 - **Good at:** Fast structured judgments and candidate ranking on a consumer GPU without text generation.
 - **Weak at:** Only returns declared options, Russian-focused, and new.
-- **Research note (no link, unverified):** Gained a few dozen likes quickly; no usage threads yet.
+- **Research note (no link, unverified):** Gained a few dozen likes quickly.
 - **Links:** [Hugging Face](https://huggingface.co/ai-forever/FRIDA-Decisions)
 - **Family** (as declared on Hugging Face): fine-tuned from [FRIDA](../retrieval-embeddings/language-specific-retrieval-models.md#frida)
 - **Popularity:** 60 Hugging Face likes · 1,278 recent downloads · licence on record: mit
@@ -105,7 +105,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 
 - **What it does:** Larger successor-style Russian and English embedding model from the FRIDA team.
 - **Good at:** Higher capacity for Russian and English retrieval.
-- **Weak at:** Barely documented in this pass; 2.2B parameters needs about 4.5 GB in half precision.
+- **Weak at:** Barely documented when checked; 2.2B parameters needs about 4.5 GB in half precision.
 - **Research note (no link, unverified):** Only a few hundred downloads so far.
 - **Links:** [Hugging Face](https://huggingface.co/ai-forever/FRIDA-Embeddings-V2-2B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.5-2B (general VLM for document QA)](../documents-text/document-question-answering-legacy.md#qwen35-2b-general-vlm-for-document-qa)
@@ -183,7 +183,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 - **What it does:** Polish retrieval encoders distilled from English teachers on millions of translated pairs and then fine-tuned contrastively; queries need a \[query\]: prefix.
 - **Good at:** Polish retrieval at base size on CPU or a large size for GPUs.
 - **Weak at:** Missing the query prefix hurts results; the larger v2 inherits Gemma licence terms.
-- **Research note (no link, unverified):** The original mmlw-retrieval-roberta-large remains the most downloaded Polish retriever in this pass.
+- **Research note (no link, unverified):** The original mmlw-retrieval-roberta-large remains the most downloaded Polish retriever.
 - **Links:** [Hugging Face](https://huggingface.co/sdadas/mmlw-retrieval-roberta-large-v2)
 - **Popularity:** 3 Hugging Face likes · 6,048 recent downloads · licence on record: gemma
 
@@ -193,7 +193,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 
 - **What it does:** Persian and English embedding model, with a GGUF build from another user.
 - **Good at:** A working Persian embedder when no larger family exists.
-- **Weak at:** Little documentation was read in this pass.
+- **Weak at:** Little documentation was read when checked.
 - **Research note (no link, unverified):** Modest community interest.
 - **Links:** [Hugging Face](https://huggingface.co/heydariAI/persian-embeddings)
 - **Family** (as declared on Hugging Face): fine-tuned from [XLM-RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#xlm-roberta-base-large)
@@ -233,7 +233,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 - **What it does:** Japanese general text embedding family built on ModernBERT-Ja with an 8192-token context and a 100K SentencePiece vocabulary, so no external word segmenter is needed.
 - **Good at:** Japanese retrieval, classification and clustering via prefixes for each use, with sizes from very small to mid.
 - **Weak at:** Japanese only; needs transformers 4.48 or newer; prefixes must be added by you.
-- **What people say:** By far the most downloaded Japanese embedder family in this pass; ONNX conversions of the 30m model exist, and the Hugging Face threads are quiet.
+- **What people say:** By far the most downloaded Japanese embedder family; ONNX conversions of the 30m model exist, and the Hugging Face threads are quiet.
 - **Links:** [Hugging Face](https://huggingface.co/cl-nagoya/ruri-v3-310m) · [Paper](https://arxiv.org/abs/2409.07737)
 - **Family** (as declared on Hugging Face): fine-tuned from [cl-nagoya/ruri-v3-pt-310m](https://huggingface.co/cl-nagoya/ruri-v3-pt-310m)
 - **Discussion:** [1](https://huggingface.co/cl-nagoya/ruri-v3-310m/discussions)
@@ -281,6 +281,7 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 - **What it does:** Turkish sentence embedding model with an ONNX conversion by another user.
 - **Good at:** Small CPU-friendly Turkish embeddings.
 - **Weak at:** No licence stated on the card.
+- **Research note (no link, unverified):** Small community.
 - **Links:** [Hugging Face](https://huggingface.co/trmteb/turkish-embedding-model)
 - **Family** (as declared on Hugging Face): fine-tuned from [dbmdz/bert-base-turkish-uncased](https://huggingface.co/dbmdz/bert-base-turkish-uncased)
 - **Popularity:** 8 Hugging Face likes · 3,035 recent downloads
@@ -313,9 +314,10 @@ No strong, current, permissively licensed Indic retriever or reranker family com
 
 **neural-model** · by dangvantuan · 305M params · needs about 0.65 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2024-08 · maintained
 
-- **What it does:** Vietnamese long-document embedding model, the most downloaded Vietnamese embedder in this pass.
+- **What it does:** Vietnamese long-document embedding model, the most downloaded Vietnamese embedder when checked.
 - **Good at:** Vietnamese documents longer than a sentence.
 - **Weak at:** Older than the BGE-M3 fine-tunes.
+- **Research note (no link, unverified):** Widely downloaded.
 - **Links:** [Hugging Face](https://huggingface.co/dangvantuan/vietnamese-document-embedding)
 - **Popularity:** 30 Hugging Face likes · 114,355 recent downloads · licence on record: apache-2.0
 

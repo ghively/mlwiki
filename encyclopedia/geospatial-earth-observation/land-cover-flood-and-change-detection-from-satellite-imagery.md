@@ -8,7 +8,7 @@ Labels each pixel of satellite or aerial imagery as land-cover class, water or f
 
 ## State of play
 
-Practitioners now start from an open geospatial foundation model (Prithvi-EO-2.0, TerraMind, Granite geospatial) and fine-tune a small decoder through TerraTorch or TorchGeo; ready-made flood and burn-scar checkpoints exist for these. For radar flood mapping Microsoft's small Sentinel-1 model is a lightweight open option. Bi-temporal change detection remains a research-heavy area with many Siamese transformer and Mamba models, but toolkits like open-cd and torchange bundle them behind one config system, and the repos often need hand-fixing for custom band counts and CUDA ops. Classic methods stay in daily use: water indices with Otsu thresholds, random forests in Orfeo Toolbox or eo-learn, and CCDC-style time-series break detection. Global land-cover products (Dynamic World, ESA WorldCover, Esri) are consumed as data; I found no open weights for the models behind them. Cloud cover and domain shift between regions remain the main open problems.
+Practitioners now start from an open geospatial foundation model (Prithvi-EO-2.0, TerraMind, Granite geospatial) and fine-tune a small decoder through TerraTorch or TorchGeo; ready-made flood and burn-scar checkpoints exist for these. For radar flood mapping Microsoft's small Sentinel-1 model is a lightweight open option. Bi-temporal change detection remains a research-heavy area with many Siamese transformer and Mamba models, but toolkits like open-cd and torchange bundle them behind one config system, and the repos often need hand-fixing for custom band counts and CUDA ops. Classic methods stay in daily use: water indices with Otsu thresholds, random forests in Orfeo Toolbox or eo-learn, and CCDC-style time-series break detection. Global land-cover products (Dynamic World, ESA WorldCover, Esri) are consumed as data; the research found no open weights for the models behind them. Cloud cover and domain shift between regions remain the main open problems.
 
 ## What's still missing
 
@@ -60,6 +60,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** A Python framework that structures Sentinel and other EO data into patches, handles cloud masking and compositing, and plugs into scikit-learn or deep-learning training for land cover and crop mapping.
 - **Good at:** End-to-end, reproducible EO pipelines from download to classifier.
 - **Weak at:** Heavily oriented to Sentinel Hub data access; a large dependency stack.
+- **Research note (no link, unverified):** Widely used in the Sentinel Hub community.
 - **Links:** [Repo](https://github.com/sentinel-hub/eo-learn)
 - **Popularity:** 1,255 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/sentinel-hub/eo-learn/pull/142)
@@ -71,7 +72,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** Segments surface water and flood from Sentinel-2 and Sentinel-1 imagery, fine-tuned on Copernicus Emergency Management events in the UK and Ireland; the base model can be fine-tuned for other regions.
 - **Good at:** Flooded-area maps in the UK and Ireland, with a Colab notebook on a T4.
 - **Weak at:** Tuned to UK and Ireland flood events; some events were obscured by cloud in training.
-- **Research note (no link, unverified):** Little discussion found; the card suggests fine-tuning the base model for other places.
+- **Research note (no link, unverified):** The card suggests fine-tuning the base model for other places.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-geospatial-uki-flooddetection)
 - **Popularity:** 21 Hugging Face likes · 204 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned geospatial foundation model for detecting flood and surface water in the United Kingdom and Ireland using multispectral and synthetic aperture radar (SAR) satellite imagery.” “The model predicts areas of water from Sentinel-2 and Sentinel-1 SAR imagery and was trained on flood events from the United Kingdom and Ireland, recorded by the Copernicus Emergency Management service (CEMS).” [source](https://huggingface.co/ibm-granite/granite-geospatial-uki-flooddetection)
@@ -95,7 +96,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** Computes a normalized water index from green and near-infrared or shortwave-infrared bands and picks a threshold automatically (Otsu) to map open water.
 - **Good at:** Fast, explainable surface-water maps with no training data; a sensible first baseline for flood work.
 - **Weak at:** Struggles with shadows, built-up areas, turbid or vegetated water and anything under cloud.
-- **Research note (no link, unverified):** Widely recommended as the first thing to try before any deep model; no specific thread read.
+- **Research note (no link, unverified):** Widely recommended as the first thing to try before any deep model.
 
 ### open-cd
 
@@ -118,7 +119,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** A baseline U-Net trained for land-cover segmentation directly from SAR imagery (Umbra open data).
 - **Good at:** Land cover from radar when optical imagery is cloudy.
 - **Weak at:** A contest baseline, not a tuned production model; Umbra imagery is high resolution and not global.
-- **Research note (no link, unverified):** Little discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/torchgeo/umbra_gec_unet_effb4_openearthmap_sar)
 - **Popularity:** 68 recent downloads · licence on record: cc-by-4.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This repo contains the baseline model for the 2025 IEEE GRSS Data Fusion Contest Track 1 which is trained on the OpenEarthMap-SAR dataset for land cover land use semantic segmentation.” [source](https://huggingface.co/torchgeo/umbra_gec_unet_effb4_openearthmap_sar)
@@ -130,6 +131,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** An image-processing library for remote sensing with random-forest and SVM classifiers, segmentation, change detection and large-scene streaming; the SR4RS tool also builds on it.
 - **Good at:** Classical supervised land-cover classification on large rasters without loading them into RAM.
 - **Weak at:** Learning curve; fewer deep-learning conveniences than the Python stacks.
+- **Research note (no link, unverified):** Maintained continuously (the GitHub mirror was updated the same day it was checked).
 - **Links:** [Repo](https://github.com/orfeotoolbox/OTB)
 - **Popularity:** 397 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/orfeotoolbox/OTB/pull/22) · [2](https://github.com/orfeotoolbox/OTB/pull/27) · [3](https://github.com/orfeotoolbox/OTB/pull/25)
@@ -189,7 +191,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** An early transformer change detector that turns each image into a few tokens and models context between dates.
 - **Good at:** A light, easily understood baseline for building change detection.
 - **Weak at:** No licence is stated on the repo; not updated since 2021.
-- **Research note (no link, unverified):** Often cited and reimplemented in later toolkits; little current discussion.
+- **Research note (no link, unverified):** Often cited and reimplemented in later toolkits.
 - **Links:** [Repo](https://github.com/justchenhao/BIT_CD)
 - **Popularity:** 526 GitHub stars
 
@@ -212,7 +214,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** A community fine-tune of the 600M Prithvi model for flood segmentation, published as a single large checkpoint.
 - **Good at:** Larger-backbone flood segmentation experiments.
 - **Weak at:** About 6.6 GB of files; sparse documentation; last updated 2025-07.
-- **Research note (no link, unverified):** Little discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/chrimerss/flood-foundation-prithvi-600m)
 - **Popularity:** 343 recent downloads · licence on record: mit
 
@@ -223,7 +225,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** Small fully convolutional networks that take two co-registered images and output a change map; the standard tiny baselines.
 - **Good at:** Training from scratch on small datasets on any machine, including CPU.
 - **Weak at:** Older architectures; no pretrained foundation-model features.
-- **Research note (no link, unverified):** Still re-implemented as the lower bound in newer papers and toolkits; no fresh discussion found.
+- **Research note (no link, unverified):** Still re-implemented as the lower bound in newer papers and toolkits.
 - **Links:** [Repo](https://github.com/rcdaudt/fully_convolutional_change_detection)
 - **Popularity:** 238 GitHub stars
 
@@ -234,7 +236,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** Earlier Prithvi checkpoint fine-tuned for surface-water and flood segmentation on the Sen1Floods11 dataset.
 - **Good at:** A small, ready checkpoint for water mapping from Sentinel-2 bands.
 - **Weak at:** Superseded by Prithvi-EO-2.0 and TerraMind-based flood models; Hub download counts are near zero.
-- **Research note (no link, unverified):** Little discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11)
 - **Popularity:** 58 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The pretrained Prithvi-EO-1.0-100m model is finetuned to segment the extent of floods on Sentinel-2 images from the Sen1Floods11 dataset.” [source](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11)

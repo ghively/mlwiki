@@ -50,7 +50,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** Text-to-3D that also accepts constraint meshes (hull, avoidance and touch regions with optional part labels) so the object fits given geometry; ships a Blender add-on.
 - **Good at:** Controllable props that must fit a volume, avoid regions or touch targets; peaks at about 14 GB.
 - **Weak at:** Needs a CUDA GPU with at least 16 GB; revenue-based licence; 25-55 s per object on an H200.
-- **Research note (no link, unverified):** Very new; no outside discussion found yet beyond the repo and demo page, so judge it from its own sample output.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/StabilityLabs/arbor) · [Repo](https://github.com/Stability-AI/arbor) · [Home](https://arbor.jdihlmann.com/)
 - **Family** (as declared on Hugging Face): fine-tuned from [TRELLIS text (base / large / xlarge)](../generation-image-3d-animation/text-to-3d.md#trellis-text-base--large--xlarge)
 - **Popularity:** 113 GitHub stars · 38 Hugging Face likes · licence on record: other
@@ -76,7 +76,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** A local 3D asset studio: concept image or text prompt to game-ready geometry, rig, animation, effects, and Godot/Unity/Unreal/Bevy packages, with isometric sprite-sheet export.
 - **Good at:** End-to-end game-asset workflow on an 8 GB NVIDIA or AMD card.
 - **Weak at:** The repo is an archive; current versions are closed and licensed from the vendor site.
-- **What people say:** Only one external PR (AMD ROCm support) so far; too new for forum feedback.
+- **What people say:** Only one external PR (AMD ROCm support) so far.
 - **Links:** [Repo](https://github.com/Snodrod/AstraForge)
 - **Discussion:** [1](https://github.com/Snodrod/AstraForge/pull/1)
 - **Popularity:** 69 GitHub stars · licence on record: MIT
@@ -100,7 +100,6 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** Generates 3D Gaussian splats directly from text or images by repurposing an image diffusion model (ICLR 2025).
 - **Good at:** Text-to-splat in one pass using a standard 2D diffusion backbone.
 - **Weak at:** Research code; no packaged app.
-- **Research note (no link, unverified):** No practitioner threads read.
 - **Links:** [Repo](https://github.com/chenguolin/DiffSplat)
 - **Popularity:** 556 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “DiffSplat is a generative framework to synthesize 3D Gaussian Splats from text prompts & single-view images in 1~2 seconds.” [source](https://github.com/chenguolin/DiffSplat)
@@ -140,6 +139,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** Turns a text scene description into a standalone Three.js HTML file that can be opened in a browser and explored.
 - **Good at:** Writing interactive Three.js scenes in one HTML file, often using fewer output tokens than the base model in the author's tests.
 - **Weak at:** Early preview with a small set of tested scenes; the author reports some scenes still fail the browser check, and the model is large for a small-model encyclopedia.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder)
 
 ### Maris3D SLM Blender 0.5B
@@ -149,7 +149,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** A 0.5B model plus a Blender add-on that turns a plain sentence into an object plan (names, counts, materials, relations) which ordinary code turns into Blender tool calls; the model never writes coordinates.
 - **Good at:** Furniture, buildings, vehicles and plants assembled offline in Blender from a sentence; also has an MCP server and Ollama/llama-server options.
 - **Weak at:** Early: by its own numbers only about a quarter of 180 benchmark requests fully passed though most were usable; edits and geometry nodes are weakest; no lights or cameras from plain requests.
-- **Research note (no link, unverified):** Notable for the design choice of keeping numbers out of the model, which makes a 0.5B model viable; no forum threads found yet.
+- **Research note (no link, unverified):** Notable for the design choice of keeping numbers out of the model, which makes a 0.5B model viable.
 - **Links:** [Hugging Face](https://huggingface.co/slm4apps/Maris3D-Blender) · [Repo](https://github.com/slm4apps/maris3d)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
 - **Popularity:** 1 GitHub stars · 11 Hugging Face likes · 2,034 recent downloads · licence on record: apache-2.0
@@ -161,7 +161,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** A 4B coding fine-tune of Qwen3.5 that writes a self-contained Three.js HTML page for a text scene description; GGUF builds can take a reference image with the original Qwen3.5 vision projector. It makes scene code, not meshes.
 - **Good at:** Browser-viewable procedural scenes, low-poly props and voxel-style worlds that you can open and edit as code; runs in a few GB with llama.cpp, Ollama or LM Studio, and even a LiteRT build.
 - **Weak at:** Scenes are procedural primitives, not sculpted assets; long LoRA runs on the 4B base reportedly distorted proportions; the card calls it an early preview and says to pin the Three.js 0.160 core module.
-- **Research note (no link, unverified):** One of the most-liked small 3D-themed models on the Hub (about 1,000 likes and 680k downloads at check time) with GGUF, MTP, LiteRT and Ollama re-uploads; coverage is mostly news posts and the author notes that quality is judged by eye. No independent benchmark threads found.
+- **Research note (no link, unverified):** One of the most-liked small 3D-themed models on the Hub (about 1,000 likes and 680k downloads at check time) with GGUF, MTP, LiteRT and Ollama re-uploads; coverage is mostly news posts and the author notes that quality is judged by eye.
 - **Links:** [Hugging Face](https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder) · [Home](https://ollama.com/maternion/qwen3.5-3d-coder:4b)
 - **Family** (as declared on Hugging Face): fine-tuned from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 1,063 Hugging Face likes · 669,454 recent downloads · licence on record: apache-2.0
@@ -237,7 +237,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** A primitive-diffusion model that generates PBR 3D assets from images (and, per its card, text).
 - **Good at:** Permissive licence and a compact checkpoint.
 - **Weak at:** Dormant since mid-2025; overtaken by TRELLIS/Hunyuan3D.
-- **Research note (no link, unverified):** Research baseline (about 1,000 GitHub stars); no recent discussion.
+- **Research note (no link, unverified):** Research baseline (about 1,000 GitHub stars).
 - **Links:** [Hugging Face](https://huggingface.co/3DTopia/3DTopia-XL) · [Repo](https://github.com/3DTopia/3DTopia-XL)
 - **Popularity:** 1,050 GitHub stars · 49 Hugging Face likes · 94 recent downloads · licence on record: apache-2.0
 
@@ -248,7 +248,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** Research pipelines that bridge 2D and 3D diffusion to make Gaussians (GaussianDreamer) or full 3D assets (Kiss3DGen) from text.
 - **Good at:** Historical baselines for text-to-3D with permissive licences.
 - **Weak at:** Not updated since 2025; superseded by feed-forward models.
-- **Research note (no link, unverified):** Mentioned mostly in survey papers; no recent community discussion found.
+- **Research note (no link, unverified):** Mentioned mostly in survey papers.
 - **Links:** [Repo](https://github.com/hustvl/GaussianDreamer)
 - **Popularity:** 833 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A fast 3D object generation framework, named as GaussianDreamer, is proposed, where the 3D diffusion model provides priors for initialization and the 2D diffusion model enriches the geometry and appearance.” [source](https://github.com/hustvl/GaussianDreamer)

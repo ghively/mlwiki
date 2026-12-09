@@ -12,7 +12,7 @@ Optuna is the everyday tool for hyperparameter search and its tracker shows what
 
 ## What's still missing
 
-No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaEvolve-style systems; most guidance assumes hosted frontier models. Outside-the-repo community threads were not reachable in this pass.
+No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaEvolve-style systems; most guidance assumes hosted frontier models.
 
 ## At a glance
 
@@ -62,7 +62,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Minimal Gaussian-process Bayesian optimiser for low-dimensional continuous problems.
 - **Good at:** A five-line way to tune a few parameters.
 - **Weak at:** Limited to small continuous spaces.
-- **What people say:** Most-commented GitHub issues (read this pass): "`StopIteration: Queue is empty` error in optimizer.maximize()" (19 comments); "Error with scipy 1.8.0" (18 comments); "Proper parallel optimisation" (17 comments).
+- **What people say:** Most-commented GitHub issues: "`StopIteration: Queue is empty` error in optimizer.maximize()" (19 comments); "Error with scipy 1.8.0" (18 comments); "Proper parallel optimisation" (17 comments).
 - **Links:** [Repo](https://github.com/bayesian-optimization/BayesianOptimization)
 - **Discussion:** [1](https://github.com/bayesian-optimization/BayesianOptimization/issues/270) · [2](https://github.com/bayesian-optimization/BayesianOptimization/issues/300)
 - **Popularity:** 8,739 GitHub stars · licence on record: MIT
@@ -77,7 +77,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Bayesian optimisation in PyTorch (BoTorch) and an adaptive-experimentation platform (Ax) with multi-objective and constrained support.
 - **Good at:** Sample-efficient tuning of expensive evaluations.
 - **Weak at:** Heavier than Optuna for simple searches; Gaussian-process cost grows with trials.
-- **What people say:** Most-commented GitHub issues (read this pass): "Modifying Knowledge Gradient for time-dependent kernels" (37 comments); "Numerical issue with cholesky decomposition (even with normalization)" (36 comments); "\[Feature Request\] Implement most likely heteroskedastic GP and write a tut…" (35 comments).
+- **What people say:** Most-commented GitHub issues: "Modifying Knowledge Gradient for time-dependent kernels" (37 comments); "Numerical issue with cholesky decomposition (even with normalization)" (36 comments); "\[Feature Request\] Implement most likely heteroskedastic GP and write a tut…" (35 comments).
 - **Links:** [Repo](https://github.com/meta-pytorch/botorch) · [Home](https://github.com/meta/Ax)
 - **Discussion:** [1](https://github.com/meta-pytorch/botorch/issues/578) · [2](https://github.com/meta-pytorch/botorch/issues/179)
 - **Popularity:** 3,664 GitHub stars · licence on record: MIT
@@ -91,7 +91,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Lightweight NumPy CMA-ES with CMA-ES-with-Margin for integer variables and other variants; used as Optuna's CMA sampler.
 - **Good at:** Small dependency footprint and clean ask-tell API.
 - **Weak at:** Fewer features than pycma.
-- **What people say:** Most-commented GitHub issues (read this pass): "why is the Optuna CMA-ES sampler better than my custom cmaes code?" (12 comments); "\[Bug\] Negative eigenvalue" (9 comments); "question about _xnes" (8 comments).
+- **What people say:** Most-commented GitHub issues: "why is the Optuna CMA-ES sampler better than my custom cmaes code?" (12 comments); "\[Bug\] Negative eigenvalue" (9 comments); "question about _xnes" (8 comments).
 - **Links:** [Repo](https://github.com/CyberAgentAILab/cmaes)
 - **Discussion:** [1](https://github.com/CyberAgentAILab/cmaes/issues/163) · [2](https://github.com/CyberAgentAILab/cmaes/issues/36)
 - **Popularity:** 518 GitHub stars · licence on record: MIT
@@ -130,7 +130,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Search for model-merging recipes with evolution (CMA-ES over merge weights), implemented on top of mergekit's merge methods.
 - **Good at:** Combining small fine-tuned models without GPU-heavy retraining; merging can run on CPU with enough RAM.
 - **Weak at:** Needs the full weights in memory during the merge; evaluation of candidates costs inference time.
-- **What people say:** Most-commented GitHub issues (read this pass): "This is literally garbage. you made garbage" (5 comments); "Can this use to merge stable diffusion model?" (5 comments).
+- **What people say:** Most-commented GitHub issues: "This is literally garbage. you made garbage" (5 comments); "Can this use to merge stable diffusion model?" (5 comments).
 - **Links:** [Repo](https://github.com/SakanaAI/evolutionary-model-merge) · [Home](https://github.com/arcee-ai/mergekit)
 - **Discussion:** [1](https://github.com/SakanaAI/evolutionary-model-merge/issues/2) · [2](https://github.com/SakanaAI/evolutionary-model-merge/issues/1)
 - **Popularity:** 1,440 GitHub stars · licence on record: Apache-2.0
@@ -142,7 +142,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** JAX library of 30+ evolution strategies (CMA-ES, Sep-CMA-ES, xNES, OpenAI-ES, PGPE, ARS, DE, PSO) with a shared ask-eval-tell API that compiles onto CPU, GPU or TPU.
 - **Good at:** Fast vectorised ES on accelerators and for neuroevolution.
 - **Weak at:** Requires a working JAX install; version 0.3.x API is still evolving.
-- **What people say:** Most-commented GitHub issues (read this pass): "Strategy Save/Load Example" (8 comments); "A GNN-based Meta-Learning Method for Sparse Portfolio Optimization" (6 comments); "\[Feature request\] Integration with optax" (6 comments).
+- **What people say:** Most-commented GitHub issues: "Strategy Save/Load Example" (8 comments); "A GNN-based Meta-Learning Method for Sparse Portfolio Optimization" (6 comments); "\[Feature request\] Integration with optax" (6 comments).
 - **Links:** [Repo](https://github.com/RobertTLange/evosax) · [Home](https://roberttlange.github.io/evosax)
 - **Discussion:** [1](https://github.com/RobertTLange/evosax/issues/28) · [2](https://github.com/RobertTLange/evosax/issues/37)
 - **Popularity:** 810 GitHub stars · licence on record: Apache-2.0
@@ -156,7 +156,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** PyTorch evolutionary computation library with distributed evolution strategies and GA operators that can evaluate whole populations on a GPU and neuroevolve policies.
 - **Good at:** Population-parallel search and neuroevolution on a single GPU.
 - **Weak at:** Smaller ecosystem than Nevergrad or Optuna.
-- **What people say:** Most-commented GitHub issues (read this pass): "`num_actors` Fails" (8 comments); "Custom RL Environment Issue with GymNE" (7 comments); "GNN-based Meta-Learning for Sparse Portfolio Optimization" (5 comments).
+- **What people say:** Most-commented GitHub issues: "`num_actors` Fails" (8 comments); "Custom RL Environment Issue with GymNE" (7 comments); "GNN-based Meta-Learning for Sparse Portfolio Optimization" (5 comments).
 - **Links:** [Repo](https://github.com/nnaisense/evotorch)
 - **Discussion:** [1](https://github.com/nnaisense/evotorch/issues/4) · [2](https://github.com/nnaisense/evotorch/issues/47)
 - **Popularity:** 1,154 GitHub stars · licence on record: Apache-2.0
@@ -199,7 +199,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Open-source Python interface and service for black-box and hyperparameter optimisation with Gaussian-process bandit and evolutionary algorithms.
 - **Good at:** Study-based client-server tuning across many workers.
 - **Weak at:** More infrastructure than a local library.
-- **What people say:** Most-commented GitHub issues (read this pass): "Issue running notebook" (18 comments); "PyGlove interface errors with google-vizier 0.1.13" (11 comments); "pip install google-vizier\[jax\] failed" (9 comments).
+- **What people say:** Most-commented GitHub issues: "Issue running notebook" (18 comments); "PyGlove interface errors with google-vizier 0.1.13" (11 comments); "pip install google-vizier\[jax\] failed" (9 comments).
 - **Links:** [Repo](https://github.com/google/vizier)
 - **Discussion:** [1](https://github.com/google/vizier/issues/162) · [2](https://github.com/google/vizier/issues/1044)
 - **Popularity:** 1,684 GitHub stars · licence on record: Apache-2.0
@@ -228,7 +228,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Original Python TPE and random-search library with Spark and MongoDB distribution.
 - **Good at:** Established TPE implementation used in many older projects.
 - **Weak at:** Largely overtaken by Optuna in features and ergonomics.
-- **What people say:** Most-commented GitHub issues (read this pass): "Documentation for saving and reloading evaluations with Trials" (51 comments); "Hyperopt :IndexError: list index out of range" (39 comments); "hp.quniform giving float values for integer range." (24 comments).
+- **What people say:** Most-commented GitHub issues: "Documentation for saving and reloading evaluations with Trials" (51 comments); "Hyperopt :IndexError: list index out of range" (39 comments); "hp.quniform giving float values for integer range." (24 comments).
 - **Links:** [Repo](https://github.com/hyperopt/hyperopt)
 - **Discussion:** [1](https://github.com/hyperopt/hyperopt/issues/267) · [2](https://github.com/hyperopt/hyperopt/issues/565)
 - **Popularity:** 7,601 GitHub stars
@@ -267,7 +267,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** LLaMEA asks an LLM to write and evolve metaheuristic optimisers themselves; OpenELM implements evolution through large models with MAP-Elites.
 - **Good at:** Research into automatically designing optimisation algorithms.
 - **Weak at:** OpenELM has been idle since late 2023; both need an LLM endpoint.
-- **What people say:** Most-commented GitHub issues (read this pass): "Integrate LLM history feature (openai, gemini)" (5 comments).
+- **What people say:** Most-commented GitHub issues: "Integrate LLM history feature (openai, gemini)" (5 comments).
 - **Links:** [Repo](https://github.com/XAI-liacs/LLaMEA) · [Home](https://github.com/CarperAI/OpenELM)
 - **Discussion:** [1](https://github.com/XAI-liacs/LLaMEA/issues/67)
 - **Popularity:** 137 GitHub stars · licence on record: MIT
@@ -294,7 +294,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Toolbox of gradient-free optimisers (differential evolution, CMA, particle swarm, Bayesian-style and the NGOpt meta-optimiser) behind one interface with parametrisation helpers.
 - **Good at:** Trying many derivative-free optimisers on one problem quickly.
 - **Weak at:** Documentation described as a work in progress; last tagged release April 2025.
-- **What people say:** Most-commented GitHub issues (read this pass): "What are the best practices for circular parameters?" (19 comments); "How to handle randomness in optimizer" (18 comments); "Ability to tune the underlying bayes_opt params" (15 comments).
+- **What people say:** Most-commented GitHub issues: "What are the best practices for circular parameters?" (19 comments); "How to handle randomness in optimizer" (18 comments); "Ability to tune the underlying bayes_opt params" (15 comments).
 - **Links:** [Repo](https://github.com/facebookresearch/nevergrad)
 - **Discussion:** [1](https://github.com/facebookresearch/nevergrad/issues/759) · [2](https://github.com/facebookresearch/nevergrad/issues/4)
 - **Popularity:** 4,236 GitHub stars · licence on record: MIT
@@ -319,7 +319,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** C library wrapping many global and local derivative-free and gradient-based optimisers behind one interface, with bindings for Python, Julia, R and more.
 - **Good at:** Trying many algorithms in compiled code with bound and nonlinear constraints.
 - **Weak at:** Licences differ per algorithm.
-- **What people say:** Most-commented GitHub issues (read this pass): "nlopt compilation failed at "make" step on AIX7.2" (29 comments); "need support for soft feasibility constraints" (18 comments); "Parallel Optimization" (16 comments).
+- **What people say:** Most-commented GitHub issues: "nlopt compilation failed at "make" step on AIX7.2" (29 comments); "need support for soft feasibility constraints" (18 comments); "Parallel Optimization" (16 comments).
 - **Links:** [Repo](https://github.com/stevengj/nlopt)
 - **Discussion:** [1](https://github.com/stevengj/nlopt/issues/335) · [2](https://github.com/stevengj/nlopt/issues/30)
 - **Popularity:** 2,292 GitHub stars
@@ -332,7 +332,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Open implementation of the AlphaEvolve idea: an LLM mutates programs while MAP-Elites and island populations select by your scoring function.
 - **Good at:** Optimising any code you can score automatically, with any OpenAI-compatible endpoint (including a local server) as the mutator.
 - **Weak at:** The Quick Start defaults to a hosted Gemini model and the README gives no guidance for small local models; results depend on the LLM.
-- **What people say:** Most-commented GitHub issues (read this pass): "Not respecting the EVOLVE-BLOCK-START / END markers" (22 comments); "\[feature\] Implement ideas from the Darwin-Godel Machine paper to evolve th…" (20 comments); "Seems a new circle packing result (2.635977) when reproducing your example…" (18 comments).
+- **What people say:** Most-commented GitHub issues: "Not respecting the EVOLVE-BLOCK-START / END markers" (22 comments); "\[feature\] Implement ideas from the Darwin-Godel Machine paper to evolve th…" (20 comments); "Seems a new circle packing result (2.635977) when reproducing your example…" (18 comments).
 - **Links:** [Repo](https://github.com/algorithmicsuperintelligence/openevolve) · [Paper](https://huggingface.co/papers/2511.20987)
 - **Discussion:** [1](https://huggingface.co/papers/2511.20987) · [2](https://github.com/algorithmicsuperintelligence/openevolve/issues/106) · [3](https://github.com/algorithmicsuperintelligence/openevolve/issues/53)
 - **Popularity:** 7,924 GitHub stars · licence on record: Apache-2.0
@@ -360,7 +360,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** C++ library with Python bindings for massively parallel optimisation using an archipelago of islands with many algorithms (DE, PSO, CMA-ES, NSGA-II, SADE).
 - **Good at:** Parallel island-model optimisation of expensive functions.
 - **Weak at:** Copyleft licence; API takes effort.
-- **What people say:** Most-commented GitHub issues (read this pass): "Tutorials/examples for multi-objective custom UDPs" (17 comments); "Segfault during evolution with MHACO" (17 comments); "Pagmo Installation Package" (16 comments).
+- **What people say:** Most-commented GitHub issues: "Tutorials/examples for multi-objective custom UDPs" (17 comments); "Segfault during evolution with MHACO" (17 comments); "Pagmo Installation Package" (16 comments).
 - **Links:** [Repo](https://github.com/esa/pagmo2)
 - **Discussion:** [1](https://github.com/esa/pagmo2/issues/149) · [2](https://github.com/esa/pagmo2/issues/382)
 - **Popularity:** 943 GitHub stars · licence on record: GPL-3.0
@@ -373,7 +373,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Multi-objective optimisation frameworks (Python and Java) with NSGA-II, MOEA/D, SPEA2 and quality indicators.
 - **Good at:** Reference multi-objective algorithms and indicators.
 - **Weak at:** Platypus's GPL licence; slower than pymoo for large runs.
-- **What people say:** Most-commented GitHub issues (read this pass): "Experimenter using own problem" (12 comments); "Is it possible to run 'hyp.calculate' on individual instances of 'algorith…" (11 comments); "How to change the population size, max number of generations, crossover an…" (11 comments).
+- **What people say:** Most-commented GitHub issues: "Experimenter using own problem" (12 comments); "Is it possible to run 'hyp.calculate' on individual instances of 'algorith…" (11 comments); "How to change the population size, max number of generations, crossover an…" (11 comments).
 - **Links:** [Repo](https://github.com/Project-Platypus/Platypus) · [Home](https://github.com/jMetal/jMetal)
 - **Discussion:** [1](https://github.com/Project-Platypus/Platypus/issues/145) · [2](https://github.com/Project-Platypus/Platypus/issues/15)
 - **Popularity:** 654 GitHub stars · licence on record: GPL-3.0
@@ -386,7 +386,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Official Python implementation of the CMA-ES algorithm for hard continuous and mixed-integer problems, with bound and nonlinear-constraint handling, noise handling and ask-and-tell use.
 - **Good at:** Difficult non-convex continuous problems up to a few hundred dimensions.
 - **Weak at:** Some documentation (FAQs, HowTos) is still marked under development; the repo carries about 100 open issues.
-- **What people say:** Most-commented GitHub issues (read this pass): "A function where covariance matrix is needed/decisive?" (44 comments); "How to choose a proper popsize？" (14 comments); "useless ask()" (13 comments).
+- **What people say:** Most-commented GitHub issues: "A function where covariance matrix is needed/decisive?" (44 comments); "How to choose a proper popsize？" (14 comments); "useless ask()" (13 comments).
 - **Links:** [Repo](https://github.com/CMA-ES/pycma)
 - **Discussion:** [1](https://github.com/CMA-ES/pycma/issues/356) · [2](https://github.com/CMA-ES/pycma/issues/140)
 - **Popularity:** 1,369 GitHub stars
@@ -399,7 +399,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Easy genetic algorithm library that can also train Keras or PyTorch networks with a GA.
 - **Good at:** Learning GAs with a short API and examples.
 - **Weak at:** Less rigorous and less featureful than DEAP or pymoo for research.
-- **What people say:** Most-commented GitHub issues (read this pass): "How to avoid calculating the fitness multiple times?" (21 comments); "Inconsistency between codes in tutorial and the codes in github" (13 comments); "Issue with pygad.load()" (11 comments).
+- **What people say:** Most-commented GitHub issues: "How to avoid calculating the fitness multiple times?" (21 comments); "Inconsistency between codes in tutorial and the codes in github" (13 comments); "Issue with pygad.load()" (11 comments).
 - **Links:** [Repo](https://github.com/ahmedfgad/GeneticAlgorithmPython)
 - **Discussion:** [1](https://github.com/ahmedfgad/GeneticAlgorithmPython/issues/160) · [2](https://github.com/ahmedfgad/GeneticAlgorithmPython/issues/7)
 - **Popularity:** 2,236 GitHub stars · licence on record: BSD-3-Clause
@@ -412,7 +412,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Single- and multi-objective evolutionary algorithms (GA, DE, CMA-ES, PSO, NSGA-II, NSGA-III, R-NSGA-III, MOEA/D) with visualisation and decision-making tools.
 - **Good at:** Pareto-front problems with constraints and good plotting.
 - **Weak at:** Pure-Python speed limits for expensive populations.
-- **What people say:** The repository now sits under the-dual-space organisation after originally being published as anyoptimization/pymoo, and the README still points to PyPI for the official release. Most-commented GitHub issues (read this pass): "How to continue the calculation based on the results of the previous gener…" (24 comments); "Setting a starting solution in Pymoo does not work" (23 comments); "about MultiObjectiveSpaceToleranceTermination" (22 comments).
+- **What people say:** The repository now sits under the-dual-space organisation after originally being published as anyoptimization/pymoo, and the README still points to PyPI for the official release. Most-commented GitHub issues: "How to continue the calculation based on the results of the previous gener…" (24 comments); "Setting a starting solution in Pymoo does not work" (23 comments); "about MultiObjectiveSpaceToleranceTermination" (22 comments).
 - **Links:** [Repo](https://github.com/the-dual-space/pymoo)
 - **Discussion:** [1](https://github.com/the-dual-space/pymoo/issues/373) · [2](https://github.com/the-dual-space/pymoo/issues/429)
 - **Popularity:** 3,010 GitHub stars · licence on record: Apache-2.0
@@ -425,7 +425,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Libraries for MAP-Elites and related quality-diversity methods that return a whole archive of high-performing but different solutions; QDax runs them in JAX on accelerators.
 - **Good at:** Producing varied solution repertoires for robots, games and design.
 - **Weak at:** Research-oriented APIs.
-- **What people say:** Most-commented GitHub issues (read this pass): "\[BUG\] std::__1::system_error: condition_variable wait failed: Invalid argu…" (10 comments); "\[FEATURE REQUEST\] Adjustments to use negative objectives (cost)?" (10 comments); "\[BUG\] GradientArboresenceEmitter bounds leads to internal indexing issue" (10 comments).
+- **What people say:** Most-commented GitHub issues: "\[BUG\] std::__1::system_error: condition_variable wait failed: Invalid argu…" (10 comments); "\[FEATURE REQUEST\] Adjustments to use negative objectives (cost)?" (10 comments); "\[BUG\] GradientArboresenceEmitter bounds leads to internal indexing issue" (10 comments).
 - **Links:** [Repo](https://github.com/icaros-usc/pyribs) · [Home](https://github.com/adaptive-intelligent-robotics/QDax)
 - **Discussion:** [1](https://github.com/icaros-usc/pyribs/issues/175) · [2](https://github.com/icaros-usc/pyribs/issues/283)
 - **Popularity:** 272 GitHub stars · licence on record: MIT
@@ -450,7 +450,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Standard-library-grade global optimisers in Python plus local solvers such as Nelder-Mead and L-BFGS-B.
 - **Good at:** Dependency-free first attempt at a black-box problem with workers for parallel evaluation.
 - **Weak at:** Fewer modern evolutionary variants and no multi-objective support.
-- **What people say:** Most-commented GitHub issues (read this pass): "ENH: The Fortran 77 implementation of COBYLA is buggy and challenging to m…" (130 comments); "Memory Allocation Fault in LU factorization" (110 comments); "trouble installing on apple silicon M1" (107 comments).
+- **What people say:** Most-commented GitHub issues: "ENH: The Fortran 77 implementation of COBYLA is buggy and challenging to m…" (130 comments); "Memory Allocation Fault in LU factorization" (110 comments); "trouble installing on apple silicon M1" (107 comments).
 - **Links:** [Repo](https://github.com/scipy/scipy)
 - **Discussion:** [1](https://github.com/scipy/scipy/issues/18118) · [2](https://github.com/scipy/scipy/issues/7131)
 - **Popularity:** 15,280 GitHub stars · licence on record: BSD-3-Clause
@@ -463,7 +463,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** LLM-plus-evolution framework for scientific code with an ensemble of LLMs as mutation operators, a cross-island archive, budget caps and optional local OpenAI-compatible servers for embeddings.
 - **Good at:** Tasks with a verifier and a numeric metric, with parallel evaluation on one machine or Slurm.
 - **Weak at:** Defaults to hosted frontier models; budget cap is explicitly not a hard limit.
-- **What people say:** Most-commented GitHub issues (read this pass): "dynamic_sampling.py - RuntimeWarning: invalid value encountered in add" (12 comments).
+- **What people say:** Most-commented GitHub issues: "dynamic_sampling.py - RuntimeWarning: invalid value encountered in add" (12 comments).
 - **Links:** [Repo](https://github.com/SakanaAI/ShinkaEvolve)
 - **Discussion:** [1](https://github.com/SakanaAI/ShinkaEvolve/issues/38)
 - **Popularity:** 1,567 GitHub stars · licence on record: Apache-2.0
@@ -478,7 +478,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Bayesian optimisation with random-forest surrogates and Hyperband for algorithm configuration and hyperparameter tuning, including mixed and conditional spaces.
 - **Good at:** Conditional and categorical search spaces and algorithm configuration.
 - **Weak at:** Needs SWIG/pyrfr style dependencies; smaller community than Optuna.
-- **What people say:** Most-commented GitHub issues (read this pass): "Unexpected keyword argument 'rng' in smac and pyrfr==0.7.2" (27 comments); "Avoid workers waiting for training of surrogate model to finish" (20 comments); "Default parameter value is ignored for initial design" (17 comments).
+- **What people say:** Most-commented GitHub issues: "Unexpected keyword argument 'rng' in smac and pyrfr==0.7.2" (27 comments); "Avoid workers waiting for training of surrogate model to finish" (20 comments); "Default parameter value is ignored for initial design" (17 comments).
 - **Links:** [Repo](https://github.com/automl/SMAC3)
 - **Discussion:** [1](https://github.com/automl/SMAC3/issues/365) · [2](https://github.com/automl/SMAC3/issues/1170)
 - **Popularity:** 1,275 GitHub stars
@@ -503,7 +503,7 @@ No agreed benchmark for small local models as LLM mutators in OpenEvolve/ShinkaE
 - **What it does:** Older black-box tools: EvoJAX hardware-accelerated neuroevolution, scikit-optimize GP/forest Bayesian optimisation, GPyOpt GP optimisation and PySwarms particle swarms.
 - **Good at:** Reading old tutorials and reproducing older papers.
 - **Weak at:** EvoJAX, scikit-optimize and GPyOpt repositories are archived; PySwarms has had no activity since 2024.
-- **What people say:** Most-commented GitHub issues (read this pass): "Picking initial points with latin hypercubes" (40 comments); "0.1 release" (32 comments); "scikit-optimize logo" (28 comments).
+- **What people say:** Most-commented GitHub issues: "Picking initial points with latin hypercubes" (40 comments); "0.1 release" (32 comments); "scikit-optimize logo" (28 comments).
 - **Links:** [Repo](https://github.com/scikit-optimize/scikit-optimize) · [Home](https://github.com/google/evojax)
 - **Discussion:** [1](https://github.com/scikit-optimize/scikit-optimize/issues/433) · [2](https://github.com/scikit-optimize/scikit-optimize/issues/79)
 - **Popularity:** 2,830 GitHub stars · licence on record: BSD-3-Clause

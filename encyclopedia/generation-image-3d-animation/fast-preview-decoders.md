@@ -67,7 +67,7 @@ No generic tiny decoder: each new VAE (FLUX.2, Qwen 2.1, Krea 2, H3) needs its o
 - **What it does:** Compact image VAE (8x down, 32 latent channels) trained for latent diffusion.
 - **Good at:** Small, MIT VAE for new from-scratch models.
 - **Weak at:** Trained on an undisclosed internal set; mixed generation gains.
-- **Research note (no link, unverified):** New; no threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/KVAE-2D-3.0)
 - **Popularity:** 15 Hugging Face likes · 232 recent downloads · licence on record: mit
 
@@ -102,6 +102,7 @@ No generic tiny decoder: each new VAE (FLUX.2, Qwen 2.1, Krea 2, H3) needs its o
 - **What it does:** Replaces VAE decode (and decode-then-upscale) with a pixel-space diffusion decoder conditioned on the latent and prompt; sd.cpp supports it as an edit-style pipeline with a Gemma-2-2B encoder.
 - **Good at:** Sharper detail at decode time, 4x-style upscaling.
 - **Weak at:** Not a preview tool; slower than a VAE and non-commercial.
+- **Research note (no link, unverified):** ~420 likes on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/PiD)
 - **Family** (as declared on Hugging Face): fine-tuned from [Z-Image (base)](../generation-image-3d-animation/text-to-image-general.md#z-image-base)
 - **Popularity:** 418 Hugging Face likes · 272 recent downloads

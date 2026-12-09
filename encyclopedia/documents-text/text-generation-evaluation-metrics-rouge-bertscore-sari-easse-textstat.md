@@ -12,7 +12,7 @@ The reference-overlap metrics (BLEU, chrF, ROUGE) and BERTScore are old, small a
 
 ## What's still missing
 
-No maintained, signature-based reproducibility story for embedding metrics (BERTScore and its successors), and no small modern replacement for BERTScore that supports current embedding models. Many learned metrics are unmaintained research code. Entries on AlignScore, UniEval, BARTScore and Prometheus were drawn from repo metadata and my own knowledge, with no model card or thread read in this pass.
+No maintained, signature-based reproducibility story for embedding metrics (BERTScore and its successors), and no small modern replacement for BERTScore that supports current embedding models. Many learned metrics are unmaintained research code. Entries on AlignScore, UniEval, BARTScore and Prometheus were drawn from repo metadata and general knowledge, with no model card or thread read.
 
 ## At a glance
 
@@ -127,6 +127,7 @@ No maintained, signature-based reproducibility story for embedding metrics (BERT
 - **What it does:** BERT-based learned regression metric for NLG that compares a candidate to a reference. Tiny and base checkpoints and PyTorch ports (lucadiliello, Elron) exist.
 - **Good at:** A learned metric that captures meaning better than n-gram overlap.
 - **Weak at:** Original TensorFlow code last updated in 2023; needs a reference; superseded by COMET and MetricX for translation.
+- **Research note (no link, unverified):** The tiny Elron port is downloaded far more than the original.
 - **Links:** [Hugging Face](https://huggingface.co/lucadiliello/BLEURT-20) · [Repo](https://github.com/google-research/bleurt)
 - **Popularity:** 791 GitHub stars · 6 Hugging Face likes · 3,556 recent downloads · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/google-research/bleurt/issues/9) · [2](https://github.com/google-research/bleurt/issues/1) · [3](https://github.com/google-research/bleurt/issues/35) · [4](https://github.com/google-research/bleurt/issues/8) · [5](https://github.com/google-research/bleurt/issues/7)
@@ -138,6 +139,7 @@ No maintained, signature-based reproducibility story for embedding metrics (BERT
 - **What it does:** Sentence-simplification evaluation toolkit: SARI, BLEU, SAMSA and FKGL, standard test sets (TurkCorpus, PWKP, HSplit), word-level edit analysis and an HTML report.
 - **Good at:** Standardised simplification evaluation with SARI implemented consistently.
 - **Weak at:** Requires Python 3.6 or 3.7 and a git-clone install; copyleft licence; its SARI differs from the original implementation (normalises the source, fixes an overflow); SAMSA is off by default for speed.
+- **Research note (no link, unverified):** The README itself documents the SARI differences.
 - **Links:** [Repo](https://github.com/feralvam/easse)
 - **Popularity:** 168 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/feralvam/easse/issues/73) · [2](https://github.com/feralvam/easse/issues/81) · [3](https://github.com/feralvam/easse/issues/80)

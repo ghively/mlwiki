@@ -36,7 +36,7 @@ Only English backchannel models exist, trained on human-human audio; no open mod
 - **What it does:** A text classifier on an Ettin-32M encoder that, from the words so far plus timing counters, says whether a listener would respond now and with what (mhm, oh no, about what?).
 - **Good at:** Adds listener behaviour in 5-12 ms on one CPU thread without an LLM.
 - **Weak at:** English only; text-only so it ignores prosody; 129 MB float32.
-- **Research note (no link, unverified):** No community reports yet; the author suggests pre-rendering the audio for timing.
+- **Research note (no link, unverified):** The author suggests pre-rendering the audio for timing.
 - **Links:** [Hugging Face](https://huggingface.co/KoljaB/backchannel-cue-32m)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/ettin-encoder-32m](https://huggingface.co/jhu-clsp/ettin-encoder-32m)
 - **Popularity:** 27 Hugging Face likes · 119 recent downloads · licence on record: mit
@@ -48,6 +48,7 @@ Only English backchannel models exist, trained on human-human audio; no open mod
 - **What it does:** Outputs a turn-state signal for full-duplex dialogue (complete, incomplete, backchannel, wait) from acoustic plus linguistic features (state names come from the paper; verify on the card).
 - **Good at:** Unified signal combining audio and text.
 - **Weak at:** Chinese and English; research packaging.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ASLP-lab/Easy-Turn)
 - **Popularity:** 18 Hugging Face likes · 2,000 recent downloads · licence on record: apache-2.0
 
@@ -88,7 +89,7 @@ Only English backchannel models exist, trained on human-human audio; no open mod
 - **What it does:** A streaming conv-plus-GRU audio model that outputs continuer, assessment, negative, floor-take and non-speech probabilities every 40 ms while the bot is speaking.
 - **Good at:** About 0.3 ms CPU per chunk; catches most interruptions within 700 ms without waiting for a transcript.
 - **Weak at:** English only; trained on human-human dialogue; echo is simulated, real phone codecs untested.
-- **Research note (no link, unverified):** Too new for community discussion; the card's own limitations section is candid.
+- **Research note (no link, unverified):** The card's own limitations section is candid.
 - **Links:** [Hugging Face](https://huggingface.co/pipecat-ai/backchannel-detector) · [Repo](https://github.com/pipecat-ai/pipecat-vap) · [Paper](https://arxiv.org/abs/2205.09812)
 - **Popularity:** 21 Hugging Face likes · licence on record: bsd-2-clause
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Band-limiting is simulated; real phone codecs are untested.” [source](https://huggingface.co/pipecat-ai/backchannel-detector)
@@ -100,7 +101,7 @@ Only English backchannel models exist, trained on human-human audio; no open mod
 - **What it does:** Reads tone, sarcasm, laughter, arousal and speech rate from the last 8 seconds of user audio.
 - **Good at:** Cheap tone perception for LLM context.
 - **Weak at:** Experimental; sarcasm rarely above 0.5.
-- **Research note (no link, unverified):** See rich-transcription entry; no independent reports yet.
+- **Research note (no link, unverified):** See rich-transcription entry.
 - **Links:** [Hugging Face](https://huggingface.co/pipecat-ai/voice-reader)
 - **Family** (as declared on Hugging Face): quantized from [laion/whisper-tiny-base-emotion-voice-burst](https://huggingface.co/laion/whisper-tiny-base-emotion-voice-burst)
 - **Popularity:** 30 Hugging Face likes · 4,424 recent downloads · licence on record: bsd-2-clause

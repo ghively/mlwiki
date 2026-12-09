@@ -35,7 +35,7 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** A curated namespace on Docker Hub of ready-to-run quantised models such as small SmolLM and Qwen variants, pulled with tags like ai/smollm2:360M-Q4_K_M.
 - **Good at:** One-command pulls of small, pre-quantised GGUF models with predictable tags.
 - **Weak at:** Curated rather than exhaustive; most people still pull from Hugging Face directly.
-- **Research note (no link, unverified):** Docker says it intends to keep a first-class AI catalog on Hub; I found no independent practitioner opinion in this pass.
+- **Research note (no link, unverified):** Docker says it intends to keep a first-class AI catalog on Hub.
 - **Links:** [Paper](https://www.docker.com/blog/oci-artifacts-for-ai-model-packaging/) · [Home](https://docs.docker.com/ai/model-runner/)
 
 ### Docker Model Runner (DMR)
@@ -45,7 +45,7 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** Docker CLI plugin and API (docker model pull/run) that pulls models from Docker Hub, any OCI registry or Hugging Face and serves them through llama.cpp, vLLM (NVIDIA only) or Diffusers.
 - **Good at:** Fits existing Docker workflows, Compose files and registry access controls; also available as a standalone dmr binary.
 - **Weak at:** The API is unauthenticated, so anything that can reach it can pull and run models; on Mac and Windows engines run in a sandbox rather than a container; default context is small unless set.
-- **What people say:** The main issue thread on Windows and WSL2 is a pile of 'llama.cpp terminated unexpectedly' crashes with differing causes. A maintainer reply there says model-runner is being deprecated in favour of a successor repo; I could not confirm that elsewhere, so treat it as unverified.
+- **What people say:** The main issue thread on Windows and WSL2 is a pile of 'llama.cpp terminated unexpectedly' crashes with differing causes. A maintainer reply there says model-runner is being deprecated in favour of a successor repo; the research could not confirm that elsewhere, so treat it as unverified.
 - **Links:** [Repo](https://github.com/docker/model-runner) · [Home](https://docs.docker.com/ai/model-runner/)
 - **Discussion:** [1](https://github.com/docker/model-runner/issues/479)
 - **Popularity:** 670 GitHub stars · licence on record: Apache-2.0
@@ -59,7 +59,6 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** CLI (kit) that bundles weights, datasets, code, prompts and config into a versioned ModelKit stored in any OCI registry, pullable layer by layer; also supports the ModelPack format.
 - **Good at:** Treating a whole ML project (not just weights) as one signed, versioned OCI artifact.
 - **Weak at:** Policy, scanning and audit features belong to the separate commercial Jozu Hub.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/kitops-ml/kitops)
 - **Popularity:** 1,455 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “KitOps is a CNCF open source tool for packaging, versioning, and securely sharing AI/ML projects.” [source](https://github.com/kitops-ml/kitops)
@@ -73,7 +72,7 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** A vendor-neutral spec for packaging, distributing and running AI models in cloud-native environments on top of the OCI image spec, treating model files as opaque binaries so a model can be an OCI volume source in Kubernetes.
 - **Good at:** Aims to be the shared standard so tools stop inventing media types.
 - **Weak at:** No stated adoption by runtimes on its own page; the page names Harbor, Hugging Face, KitOps, Kubeflow, Ollama and ORAS only as hoped-for integrations.
-- **What people say:** Docker's packaging post names ModelPack only as something to harmonise with; I found no practitioner threads.
+- **What people say:** Docker's packaging post names ModelPack only as something to harmonise with.
 - **Links:** [Repo](https://github.com/modelpack/model-spec)
 - **Discussion:** [1](https://www.docker.com/blog/oci-artifacts-for-ai-model-packaging/)
 - **Popularity:** 242 GitHub stars · licence on record: Apache-2.0
@@ -87,7 +86,6 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** General OCI registry client for pushing and pulling arbitrary artifacts (including model files) to and from container registries.
 - **Good at:** Plain, registry-agnostic transport for any file type.
 - **Weak at:** No model awareness; you define the layout and metadata yourself.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/oras-project/oras)
 - **Popularity:** 2,522 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/oras-project/oras/pull/1199) · [2](https://github.com/oras-project/oras/pull/1483) · [3](https://github.com/oras-project/oras/pull/1514) · [4](https://github.com/oras-project/oras/pull/1163) · [5](https://github.com/oras-project/oras/pull/1767)
@@ -99,7 +97,6 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** Podman Desktop extension for working with LLMs locally using containers: model catalog, playgrounds and recipe applications.
 - **Good at:** Container-native desktop route for people already on Podman.
 - **Weak at:** Small community compared with LM Studio or Ollama.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/containers/podman-desktop-extension-ai-lab)
 - **Popularity:** 304 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Podman AI Lab is an open source extension for Podman Desktop to work with LLMs (Large Language Models) on a local environment.” “Podman AI Lab uses Podman machines to run inference servers for LLM models and AI applications.” [source](https://github.com/containers/podman-desktop-extension-ai-lab)

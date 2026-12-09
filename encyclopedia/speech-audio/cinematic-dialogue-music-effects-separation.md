@@ -59,6 +59,7 @@ Few polished, packaged apps exist; most options are research repos. Film audio w
 - **What it does:** TIGER and BSRNN separators whose frequency band boundaries are predicted per mixture, separating a 44.1 kHz mono soundtrack into music, effects and speech.
 - **Good at:** Newer variant tuned for the cinematic task; demo Space available.
 - **Weak at:** Very new; mono input only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/JusperLee/DBS-TIGER-DnR)
 - **Popularity:** 3 Hugging Face likes · 9,389 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “DBS-TIGER separates a 44.1 kHz mono soundtrack into music, sound effects and speech.” [source](https://huggingface.co/JusperLee/DBS-TIGER-DnR)

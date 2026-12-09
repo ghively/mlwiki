@@ -81,7 +81,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** A single multilingual encoder that does safety classification, PII detection, adversarial-attack detection and intent or tone analysis in one forward pass, using the GLiNER2 framework.
 - **Good at:** Replaces several separate guard models with one CPU-sized encoder.
 - **Weak at:** Young; schema-based prompting needs the gliner2 library.
-- **Research note (no link, unverified):** Downloads are healthy for a niche model; no extended threads found.
+- **Research note (no link, unverified):** Downloads are healthy for a niche model.
 - **Links:** [Hugging Face](https://huggingface.co/hivetrace/gliner-guard-omni)
 - **Family** (as declared on Hugging Face): fine-tuned from [fastino/gliner2-multi-v1](https://huggingface.co/fastino/gliner2-multi-v1)
 - **Popularity:** 25 Hugging Face likes · 6,765 recent downloads · licence on record: apache-2.0
@@ -121,7 +121,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** Tiny RoBERTa-style English encoders for hate, abuse and profanity detection, designed for bulk filtering and CPU latency.
 - **Good at:** Extremely fast, runs on CPU, usable for filtering large text corpora.
 - **Weak at:** English only; binary toxic or not.
-- **Research note (no link, unverified):** Used as the cheapest layer in pipelines; I found no deeper discussion.
+- **Research note (no link, unverified):** Used as the cheapest layer in pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-guardian-hap-38m)
 - **Popularity:** 48 Hugging Face likes · 2,002 recent downloads · licence on record: apache-2.0
 
@@ -183,6 +183,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** Multimodal safety classifier for prompts and responses.
 - **Good at:** Image + text moderation in one model; 24 GB bf16 (a w4a16 quant exists, ~8 GB, under band).
 - **Weak at:** Large for a classifier; licence restrictions.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
 - **Popularity:** 141 Hugging Face likes · 169,163 recent downloads · licence on record: other
 
@@ -229,7 +230,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** Multilingual safety moderators for 17 languages trained on the 1.9M-sample PolyGuardMix corpus, in Qwen-based sizes.
 - **Good at:** Language breadth with a 0.5B option; open data and a permissive licence.
 - **Weak at:** Academic release cadence; older base models.
-- **Research note (no link, unverified):** Little community discussion; cited in multilingual guard papers.
+- **Research note (no link, unverified):** Cited in multilingual guard papers.
 - **Links:** [Hugging Face](https://huggingface.co/ToxicityPrompts/PolyGuard-Qwen-Smol)
 - **Popularity:** 6 Hugging Face likes · 2,255 recent downloads · licence on record: cc-by-4.0
 
@@ -253,7 +254,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** The same Qwen3Guard family with a token-level classification head, so it can flag a reply while it is still being generated and cut the stream early.
 - **Good at:** Real-time moderation of streaming output without waiting for the full reply.
 - **Weak at:** Needs custom integration (feature-extraction style head rather than a plain chat model); fewer ready-made GGUF builds.
-- **What people say:** HN coverage at launch focused on the idea of moderating the token stream; little hands-on discussion found.
+- **What people say:** HN coverage at launch focused on the idea of moderating the token stream.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45355552)
@@ -266,7 +267,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** A 2.5B guard following the MLCommons hazard taxonomy that returns multi-class predictions with confidence scores and lets you adjust the threshold per category.
 - **Good at:** Per-category threshold control; small and Apache-2.0.
 - **Weak at:** Small community; one of two sibling filters.
-- **Research note (no link, unverified):** No substantive community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/SamsungSDS-Research/SGuard-ContentFilter-2B-v1)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-3.3-2b-instruct](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct)
 - **Popularity:** 13 Hugging Face likes · 613 recent downloads · licence on record: apache-2.0
@@ -280,7 +281,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** A Gemma 3-based image safety classifier for sexually explicit, dangerous and violent content, for both input images and generated images.
 - **Good at:** Open image-safety model with a clear category set; GGUF conversion available.
 - **Weak at:** Images only, no text policy judging; gated.
-- **What people say:** Mentioned as the only well-known open image-moderation model from a major lab; few forum threads.
+- **What people say:** Mentioned as the only well-known open image-moderation model from a major lab.
 - **Links:** [Hugging Face](https://huggingface.co/google/shieldgemma-2-4b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-4b-pt](https://huggingface.co/google/gemma-3-4b-pt)
 - **Discussion:** [1](https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/)
@@ -354,7 +355,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** A custom-policy safety guard with a reasoning-off fast mode and a reasoning-on mode that writes a trace; also handles topic-following.
 - **Good at:** Bring-your-own-policy plus a fast mode; low memory.
 - **Weak at:** Superseded by Nemotron 3.5 Content Safety, which merges it with the multimodal model.
-- **Research note (no link, unverified):** Mostly picked up for abliterated and GGUF re-uploads; little discussion.
+- **Research note (no link, unverified):** Mostly picked up for abliterated and GGUF re-uploads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
 - **Popularity:** 31 Hugging Face likes · 1,768 recent downloads · licence on record: other
@@ -379,6 +380,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **What it does:** Policy-conditioned text safety classifier; community GGUFs exist (Q4 size estimated, bf16 about 54 GB).
 - **Good at:** Largest of the ShieldGemma line.
 - **Weak at:** Old (2024), based on Gemma 2.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/shieldgemma-27b)
 - **Popularity:** 29 Hugging Face likes · 223 recent downloads · licence on record: gemma
 

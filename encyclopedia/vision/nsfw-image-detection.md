@@ -158,7 +158,7 @@ No maintained, permissively licensed body-part detector exists that is free of t
 - **What it does:** Four SwiftFormer-based classifiers that label an image NSFW, NSFL (gore) or SFW; the smallest is about 3M parameters. CoreML builds exist.
 - **Good at:** One of the few open models with an explicit gore class; very small; MIT.
 - **Weak at:** Proprietary scraped training set (about 320k images) and NSFW labels partly bootstrapped from other models; only three classes.
-- **Research note (no link, unverified):** Compares itself against Marqo and Falconsai on its own data. A third-party DINOv3-based 'Aegis' classifier and ONNX/CoreML ports already build on it; no deep community threads yet.
+- **Research note (no link, unverified):** Compares itself against Marqo and Falconsai on its own data. A third-party DINOv3-based 'Aegis' classifier and ONNX/CoreML ports already build on it.
 - **Links:** [Hugging Face](https://huggingface.co/OwenElliott/image-safety-classifier-s)
 - **Family** (as declared on Hugging Face): quantized from [timm/swiftformer_s.dist_in1k](https://huggingface.co/timm/swiftformer_s.dist_in1k)
 - **Popularity:** 6 Hugging Face likes · 921 recent downloads · licence on record: mit
@@ -209,7 +209,7 @@ No maintained, permissively licensed body-part detector exists that is free of t
 - **What it does:** Mobile-friendly EfficientNet classifiers (from the NSFW video-frame work of Akyon) that separate safe, porn, hentai, drawing and sexy classes, meant for images or sampled video frames.
 - **Good at:** Five classes including drawn content; small enough for phones and edge boxes; used through the 'moderators' toolkit.
 - **Weak at:** Little community validation so far; downloads are in the hundreds to low thousands.
-- **Research note (no link, unverified):** No substantial forum threads found; adoption is still small.
+- **Research note (no link, unverified):** Adoption is still small.
 - **Links:** [Hugging Face](https://huggingface.co/viddexa/nsfw-detection-2-mini)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/efficientnet-b4](https://huggingface.co/google/efficientnet-b4)
 - **Popularity:** 14 Hugging Face likes · 1,022 recent downloads · licence on record: apache-2.0
@@ -222,7 +222,7 @@ No maintained, permissively licensed body-part detector exists that is free of t
 - **What it does:** TensorFlow SavedModel trained to detect lewd images, released by the dating company that built it for unsolicited-photo blurring.
 - **Good at:** Production-origin model with a permissive licence.
 - **Weak at:** Repo untouched since late 2023; TensorFlow only; trained for a dating-app context.
-- **Research note (no link, unverified):** No recent community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bumble-tech/private-detector)
 - **Popularity:** 1,367 GitHub stars · licence on record: Apache-2.0
 
@@ -233,7 +233,7 @@ No maintained, permissively licensed body-part detector exists that is free of t
 - **What it does:** YOLO11 detector for NSFW regions with sample code to mask the regions or the whole image, for pre-publication image and video control.
 - **Good at:** Box output like NudeNet but on a newer YOLO generation, with masking code.
 - **Weak at:** Licence statement conflicts with the AGPL base model; very few downloads and no updates since 2024.
-- **Research note (no link, unverified):** No substantial community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/erax-ai/EraX-NSFW-V1.0)
 - **Family** (as declared on Hugging Face): fine-tuned from [Ultralytics/YOLO11](https://huggingface.co/Ultralytics/YOLO11)
 - **Popularity:** 43 Hugging Face likes · 73 recent downloads · licence on record: apache-2.0

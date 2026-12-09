@@ -51,6 +51,7 @@ Few well-maintained open pretrained transient classifiers with documented licenc
 - **What it does:** Transformer pretrained on millions of light curves to produce embeddings that can be fine-tuned for variable-star classification with few labels.
 - **Good at:** Small pretrained encoder for sparse, irregular light curves; new weights (astromer2, ZTF variants) on the Hub.
 - **Weak at:** Python library last updated 2023; training data is survey-specific.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/light-curve/astromer2) · [Repo](https://github.com/astromer-science/python-library)
 - **Popularity:** 3 GitHub stars · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Astromer 2 is a BERT-inspired transformer encoder pretrained on 1.5 million MACHO light curves via masked magnitude prediction.” “It produces per-timestep contextual embeddings that can be aggregated into a fixed-size representation for downstream tasks such as few-shot classification.” [source](https://huggingface.co/light-curve/astromer2)
@@ -62,6 +63,7 @@ Few well-maintained open pretrained transient classifiers with documented licenc
 - **What it does:** Periodogram methods: Lomb-Scargle finds periodic variability in unevenly sampled light curves and Box Least Squares searches for transit-like dips.
 - **Good at:** Fast, standard, no training; the base of transit detection pipelines.
 - **Weak at:** Struggles with high noise and stellar variability; many false positives.
+- **What people say:** No community discussion linked yet.
 
 ### DeepDISC
 
@@ -133,6 +135,7 @@ Few well-maintained open pretrained transient classifiers with documented licenc
 - **What it does:** The classic command-line program for building catalogues from astronomical images with background modelling, deblending and a star-galaxy classifier based on a small neural net.
 - **Good at:** Decades of use and tuning knowledge; fast; configurable.
 - **Weak at:** Config-file workflow; works best with its companions (SCAMP, SWarp).
+- **Research note (no link, unverified):** The repo remains maintained.
 - **Links:** [Repo](https://github.com/astromatic/sextractor)
 - **Popularity:** 182 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50696923) · [2](https://news.ycombinator.com/item?id=40528207) · [3](https://github.com/astromatic/sextractor/issues/35) · [4](https://github.com/astromatic/sextractor/issues/28) · [5](https://github.com/astromatic/sextractor/issues/17)
@@ -155,6 +158,7 @@ Few well-maintained open pretrained transient classifiers with documented licenc
 - **What it does:** Deep-learning classifier for supernova spectra that gives type, age and redshift and runs in a web app or Python.
 - **Good at:** Lightweight; spectral classification for supernova types.
 - **Weak at:** Not updated since 2023; spectra rather than light curves.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/daniel-muthukrishna/astrodash)
 - **Popularity:** 41 GitHub stars · licence on record: MIT
 

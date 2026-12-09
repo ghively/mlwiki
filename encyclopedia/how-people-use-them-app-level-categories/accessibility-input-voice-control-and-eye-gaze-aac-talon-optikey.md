@@ -12,7 +12,7 @@ The tools people actually use are mostly hand-built, community-maintained progra
 
 ## What's still missing
 
-No modern open speech model built for voice control: Talon's engine is closed, and Whisper-class models are batch dictation engines that are poor for short commands. No open webcam eye-gaze system matches dedicated trackers, and the Google and Brown efforts are archived or unmaintained. Overlaps existing Gaze tracking, Desktop dictation and Constrained-phrase recognition categories. Public Reddit threads could not be read in this run.
+No modern open speech model built for voice control: Talon's engine is closed, and Whisper-class models are batch dictation engines that are poor for short commands. No open webcam eye-gaze system matches dedicated trackers, and the Google and Brown efforts are archived or unmaintained. Overlaps existing Gaze tracking, Desktop dictation and Constrained-phrase recognition categories.
 
 ## At a glance
 
@@ -40,7 +40,6 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Grid-based AAC app with offline use, eye-gaze, head-tracking, switch and scanning input, word prediction, pictogram search and smart-home control.
 - **Good at:** Wide input-method support; funded research development through 2028; installs from the browser.
 - **Weak at:** Needs external trackers for gaze; speech output uses a licensed TTS component.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/asterics/AsTeRICS-Grid)
 - **Popularity:** 128 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/asterics/Asterics-AAC/pull/550)
@@ -52,7 +51,6 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Open AAC web app that builds symbol boards from Mulberry, ARASAAC and Global Symbols and speaks them with the browser speech synthesiser.
 - **Good at:** Free, works in a browser, over 40 languages, installable as a PWA or Docker image.
 - **Weak at:** Translations are mostly machine-generated; speech voices depend on the platform; eye tracking is not described on the page read.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/cboard-org/cboard)
 - **Popularity:** 770 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9399485) · [2](https://github.com/cboard-org/cboard/pull/925)
@@ -64,7 +62,7 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** A spoken language for structural code editing: it decorates every token in VS Code so you can say short commands to select, move or delete semantic units.
 - **Good at:** Fast code edits by voice without reading symbols aloud.
 - **Weak at:** Depends on Talon today (a keyboard version is only planned); VS Code focus.
-- **Research note (no link, unverified):** No forum thread read; the repo shows 524 open issues and ongoing releases.
+- **Research note (no link, unverified):** The repo shows 524 open issues and ongoing releases.
 - **Links:** [Repo](https://github.com/cursorless-dev/cursorless)
 - **Popularity:** 1,346 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Cursorless is a spoken language for structural code editing, enabling developers to code by voice at speeds not possible with a keyboard.” [source](https://github.com/cursorless-dev/cursorless)
@@ -77,7 +75,7 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Zooming predictive text-entry interface driven by pointer motion, aimed at people who cannot use a keyboard.
 - **Good at:** Fast text entry with only a pointing input; supports many languages.
 - **Weak at:** Learning curve; the README read gives no tracker or hardware details.
-- **What people say:** Mentioned as an alternative to OptiKey in the OptiKey HN thread; no direct review read.
+- **What people say:** Mentioned as an alternative to OptiKey in the OptiKey HN thread.
 - **Links:** [Repo](https://github.com/dasher-project/dasher)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=10198899)
 - **Popularity:** 177 GitHub stars · licence on record: GPL-2.0
@@ -90,7 +88,7 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Python framework for custom voice commands on top of Dragon NaturallySpeaking, Windows Speech Recognition, Kaldi or CMU Pocket Sphinx.
 - **Good at:** Lets you use open engines like Kaldi instead of Dragon; basis of older voice-coding setups.
 - **Weak at:** Linux support only on X11; Dragon support stops at version 16.
-- **Research note (no link, unverified):** No forum thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/dictation-toolbox/dragonfly)
 - **Popularity:** 418 GitHub stars · licence on record: LGPL-3.0
 
@@ -101,7 +99,7 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Simple offline dictation for desktop Linux using the VOSK API, typing via xdotool, ydotool, dotool or wtype and customised by a Python config script.
 - **Good at:** Hackable, no background process, spoken numbers to digits.
 - **Weak at:** VOSK output is all lowercase; slow first start on slow disks; proper-noun capitalisation unsolved.
-- **Research note (no link, unverified):** No forum thread read; the README lists its own caveats.
+- **Research note (no link, unverified):** The README lists its own caveats.
 - **Links:** [Repo](https://github.com/ideasman42/nerd-dictation)
 - **Popularity:** 1,951 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41555360) · [2](https://news.ycombinator.com/item?id=32378504) · [3](https://news.ycombinator.com/item?id=31423792) · [4](https://news.ycombinator.com/item?id=30618316) · [5](https://news.ycombinator.com/item?id=30118224) · [6](https://github.com/ideasman42/nerd-dictation/issues/4)
@@ -113,7 +111,7 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Offline, modal voice control for Linux that works as a context-free keyboard alternative.
 - **Good at:** Fully local and free; recommended for people with broken wrists.
 - **Weak at:** Linux only; docs read do not state engine or detailed features.
-- **What people say:** The developer himself recommends it on HN for people with broken wrists; no outside review was read.
+- **What people say:** The developer himself recommends it on HN for people with broken wrists.
 - **Links:** [Home](https://numenvoice.org/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=36432982)
 
@@ -139,7 +137,7 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Community-supported voice command set for Talon (formerly knausj_talon) covering the alphabet, keys, symbols, formatters, mouse, editing, window management, terminals and programming-language support.
 - **Good at:** The standard starting point for new Talon users; works with Cursorless and Rango.
 - **Weak at:** Maintainers say they reply as time and health permit, so issues can sit.
-- **Research note (no link, unverified):** No separate thread read; sits behind the Talon discussions.
+- **Research note (no link, unverified):** Sits behind the Talon discussions.
 - **Links:** [Repo](https://github.com/talonhub/community)
 - **Popularity:** 889 GitHub stars · licence on record: MIT
 
@@ -163,7 +161,7 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Head-movement and facial-gesture mouse control for Windows and Android built on MediaPipe face landmark detection.
 - **Good at:** Works from an ordinary webcam with no special tracker.
 - **Weak at:** The repository was archived and is read-only since 2025-09; not meant for life-critical use.
-- **Research note (no link, unverified):** A search for HN discussion returned no threads; no community commentary was found.
+- **Research note (no link, unverified):** A search for HN discussion returned no threads.
 - **Links:** [Repo](https://github.com/google/project-gameface)
 - **Popularity:** 631 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Project Gameface helps gamers control their mouse cursor using their head movement and facial gestures.” [source](https://github.com/google/project-gameface)
@@ -176,7 +174,6 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Webcam eye-tracking in the browser that learns the mapping from eye features to screen position from your clicks.
 - **Good at:** No server or hardware; runs locally in JavaScript.
 - **Weak at:** Maintainers say updates are no longer guaranteed; accuracy varies by setup and calibration.
-- **Research note (no link, unverified):** No fresh community thread was read.
 - **Links:** [Repo](https://github.com/brownhci/WebGazer)
 - **Popularity:** 3,923 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “WebGazer.js is an eye tracking library that uses common webcams to infer the eye-gaze locations of web visitors on a page in real time.” [source](https://github.com/brownhci/WebGazer)

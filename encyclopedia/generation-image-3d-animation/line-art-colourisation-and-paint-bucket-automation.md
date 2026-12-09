@@ -123,6 +123,7 @@ No permissively licensed paint-bucket model equivalent to BasicPBC; reference-di
 - **What it does:** Reference-based line-art video colourisation with a video diffusion model that keeps colours temporally consistent.
 - **Good at:** Consistent colours across frames from one coloured reference.
 - **Weak at:** No licence; last push January 2025.
+- **Research note (no link, unverified):** About 200 stars.
 - **Links:** [Repo](https://github.com/luckyhzt/LVCD)
 - **Popularity:** 202 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “We propose the first video diffusion framework for reference-based lineart video colorization.” “Unlike previous works that rely solely on image generative models to colorize lineart frame by frame, our approach leverages a large-scale pretrained video diffusion model to generate colorized animation videos.” “Firstly, we introduce Sketch-guided ControlNet which provides additional control to finetune an image-to-video diffusion model for controllable video synthesis, enabling the generation of animation videos conditioned on lineart.” [source](https://github.com/luckyhzt/LVCD)

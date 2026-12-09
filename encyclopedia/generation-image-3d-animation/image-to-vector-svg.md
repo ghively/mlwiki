@@ -68,7 +68,7 @@ No small open model that handles photographs into clean layered SVG with colour 
 - **What it does:** One shared Rust engine behind a web editor, desktop app, CLI and Node library that traces images and exports SVG, PDF, EPS, AI, DXF and EMF with palette control and background removal.
 - **Good at:** Local tracing in the browser with batch conversion and many export formats.
 - **Weak at:** Does not say which tracing library it uses; AGPL.
-- **Research note (no link, unverified):** New project, over 650 stars; no independent reviews read.
+- **Research note (no link, unverified):** New project, over 650 stars.
 - **Links:** [Repo](https://github.com/Microck/openvector)
 - **Popularity:** 673 GitHub stars · licence on record: AGPL-3.0
 
@@ -117,8 +117,8 @@ No small open model that handles photographs into clean layered SVG with colour 
 
 - **What it does:** Fine-tune of Qwen3.5-9B tagged text-to-SVG with a scene-graph/faithfulness focus (arXiv 2611.06048); GGUF quants run from about 4 GB (Q2) to 9.9 GB (Q8), with Q4_K_M at 5.9 GB.
 - **Good at:** Small GGUFs for llama.cpp-style runtimes; Apache-2.0.
-- **Weak at:** Model card gives little detail; I did not verify image-to-SVG ability, only the text-to-SVG tags.
-- **Research note (no link, unverified):** About 1,000 downloads of the static GGUF quants in the first weeks; no reviews read.
+- **Weak at:** Model card gives little detail; the research did not verify image-to-SVG ability, only the text-to-SVG tags.
+- **Research note (no link, unverified):** About 1,000 downloads of the static GGUF quants in the first weeks.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/SVGFaith-Decomposer-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Yukinonooo/SVGFaith-Decomposer](https://huggingface.co/Yukinonooo/SVGFaith-Decomposer)
 - **Popularity:** 1,075 recent downloads · licence on record: apache-2.0
@@ -129,7 +129,7 @@ No small open model that handles photographs into clean layered SVG with colour 
 
 - **What it does:** Multimodal model built on DeepSeek-OCR that redraws an image (up to 2048x2048, 1024 vision tokens) as structured editable SVG, with greedy decoding for diagrams and charts and higher temperature for photos.
 - **Good at:** Long outputs (often over 10,000 tokens), thin strokes and small text kept; community GGUF builds for llama.cpp, Ollama and LM Studio and several ComfyUI nodes appeared within days.
-- **Weak at:** Official examples need x86-64 Linux, an NVIDIA BF16 GPU and a vLLM install that patches site-packages (footprint figure is my estimate from the 3B size, not published); greedy decoding loops on old posters and some icons; duplicate ids break some renderers.
+- **Weak at:** Official examples need x86-64 Linux, an NVIDIA BF16 GPU and a vLLM install that patches site-packages (footprint figure is an estimate from the 3B size, not published); greedy decoding loops on old posters and some icons; duplicate ids break some renderers.
 - **What people say:** A ComfyUI node author reported greedy repetition loops on scanned 1930s posters and a Tango icon, flat illustrations being fine, and duplicate ids that make resvg drop fills. A user of a community ZeroGPU studio reported notches in a capybara illustration's ears and heavily simplified gradients.
 - **Links:** [Hugging Face](https://huggingface.co/baidu/Unlimited-SVG) · [Repo](https://github.com/baidu/Unlimited-SVG)
 - **Discussion:** [1](https://github.com/baidu/Unlimited-SVG/issues/8) · [2](https://github.com/baidu/Unlimited-SVG/issues/16)
@@ -170,7 +170,6 @@ No small open model that handles photographs into clean layered SVG with colour 
 - **What it does:** Collection of differentiable-rendering vectorisers: image vectorisation (DiffVG, LIVE, CLIPasso, CLIPascene) and text-to-SVG (VectorFusion, DiffSketcher, SVGDreamer, Word-As-Image).
 - **Good at:** One place to run many research vectorisers.
 - **Weak at:** Stable Diffusion based methods need model downloads; xFormers install issues; layout pipeline unfinished.
-- **Research note (no link, unverified):** No community reports read.
 - **Links:** [Repo](https://github.com/ximinng/PyTorch-SVGRender)
 - **Popularity:** 499 GitHub stars · licence on record: MPL-2.0
 - **Discussions that name it:** [1](https://github.com/ximinng/PyTorch-SVGRender/issues/1) · [2](https://github.com/ximinng/PyTorch-SVGRender/issues/12) · [3](https://github.com/ximinng/PyTorch-SVGRender/issues/17) · [4](https://github.com/ximinng/PyTorch-SVGRender/issues/20) · [5](https://github.com/ximinng/PyTorch-SVGRender/issues/23) · [6](https://news.ycombinator.com/item?id=43787091)

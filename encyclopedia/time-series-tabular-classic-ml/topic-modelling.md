@@ -12,7 +12,7 @@ Two families coexist. Classical probabilistic models (LDA via Gensim, MALLET, to
 
 ## What's still missing
 
-No stable, agreed way to get reproducible topic counts from embedding-clustering methods; the strongest LLM-labelled approaches need a GPU server. Community threads from Reddit and Hacker News were not reachable in this pass.
+No stable, agreed way to get reproducible topic counts from embedding-clustering methods; the strongest LLM-labelled approaches need a GPU server.
 
 ## At a glance
 
@@ -104,7 +104,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Neural topic models that feed SBERT embeddings (and optionally bag-of-words) into a VAE; ZeroShotTM supports cross-lingual topic inference with multilingual encoders.
 - **Good at:** Topics across languages and for documents containing words unseen in training.
 - **Weak at:** The authors describe it as a research tool; latest changes in 2025.
-- **What people say:** Most-commented GitHub issues (read this pass): "representation embedding" (18 comments); "Numpy error evalation scores" (17 comments); "How to work with Large dataset?" (14 comments).
+- **What people say:** Most-commented GitHub issues: "representation embedding" (18 comments); "Numpy error evalation scores" (17 comments); "How to work with Large dataset?" (14 comments).
 - **Links:** [Repo](https://github.com/MilaNLProc/contextualized-topic-models)
 - **Discussion:** [1](https://github.com/MilaNLProc/contextualized-topic-models/issues/128) · [2](https://github.com/MilaNLProc/contextualized-topic-models/issues/126)
 - **Popularity:** 1,277 GitHub stars · licence on record: MIT
@@ -117,7 +117,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** NeurIPS 2024 neural topic model that models topics with optimal transport between document, topic and word embeddings from a pretrained transformer.
 - **Good at:** Quick training with a fixed topic count and a clean pip install.
 - **Weak at:** Small project (about 170 stars); no outside reports read; tuning for speed may cost quality per the README.
-- **What people say:** Most-commented GitHub issues (read this pass): "loss value can not decline" (13 comments); "Recommended setup for large embeddings" (6 comments).
+- **What people say:** Most-commented GitHub issues: "loss value can not decline" (13 comments); "Recommended setup for large embeddings" (6 comments).
 - **Links:** [Repo](https://github.com/BobXWu/FASTopic)
 - **Discussion:** [1](https://github.com/bobxwu/FASTopic/issues/3) · [2](https://github.com/bobxwu/FASTopic/issues/15)
 - **Popularity:** 171 GitHub stars · licence on record: Apache-2.0
@@ -144,7 +144,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Java toolkit whose sampling-based LDA is the long-time gold standard for stable, interpretable topics on digital-humanities-sized corpora.
 - **Good at:** Reliable LDA with hyperparameter optimisation and command-line workflow.
 - **Weak at:** Java 17 and Maven needed; bare-bones interface; 98 open issues.
-- **What people say:** Most-commented GitHub issues (read this pass): "Request: Backport Java Upgrade & bsh Removal to 2.0.x (Release 2.0.9)" (19 comments); "topic composition file looks very strange" (15 comments); "mallet can not be used in android" (9 comments).
+- **What people say:** Most-commented GitHub issues: "Request: Backport Java Upgrade & bsh Removal to 2.0.x (Release 2.0.9)" (19 comments); "topic composition file looks very strange" (15 comments); "mallet can not be used in android" (9 comments).
 - **Links:** [Repo](https://github.com/mimno/Mallet)
 - **Discussion:** [1](https://github.com/mimno/Mallet/issues/217) · [2](https://github.com/mimno/Mallet/issues/41)
 - **Popularity:** 1,033 GitHub stars
@@ -171,7 +171,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Framework to train, evaluate and compare topic models (LDA, NMF, LSI, HDP, CTM, ETM, NeuralLDA, ProdLDA) with Bayesian hyperparameter optimisation and coherence and diversity metrics.
 - **Good at:** Fair comparisons and tuning of many topic models.
 - **Weak at:** Research tool; 35 open issues.
-- **What people say:** Most-commented GitHub issues (read this pass): "num_samples should be a positive integer value, but got num_samples=0" (9 comments); "ETM - Possibility of using KeyedVectors input for pre-trained W2V embeddin…" (8 comments); "Docker image failed with OCTIS in requirement" (7 comments).
+- **What people say:** Most-commented GitHub issues: "num_samples should be a positive integer value, but got num_samples=0" (9 comments); "ETM - Possibility of using KeyedVectors input for pre-trained W2V embeddin…" (8 comments); "Docker image failed with OCTIS in requirement" (7 comments).
 - **Links:** [Repo](https://github.com/MIND-Lab/OCTIS)
 - **Discussion:** [1](https://github.com/MIND-Lab/OCTIS/issues/30) · [2](https://github.com/MIND-Lab/OCTIS/issues/32)
 - **Popularity:** 807 GitHub stars · licence on record: MIT
@@ -184,7 +184,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Interactive visualisation of LDA-style topics and their term relevance, a port of the R LDAvis.
 - **Good at:** Exploring and presenting topic models from Gensim, scikit-learn and others.
 - **Weak at:** Visualisation only; last release in 2023.
-- **What people say:** Most-commented GitHub issues (read this pass): "pyLDAvis.display() doesn't show anything" (25 comments); "TypeError: (-0.0025023526479494543+0j) is not JSON serializable , with skl…" (21 comments); "KeyError in gensim.prepare" (21 comments).
+- **What people say:** Most-commented GitHub issues: "pyLDAvis.display() doesn't show anything" (25 comments); "TypeError: (-0.0025023526479494543+0j) is not JSON serializable , with skl…" (21 comments); "KeyError in gensim.prepare" (21 comments).
 - **Links:** [Repo](https://github.com/bmabey/pyLDAvis)
 - **Discussion:** [1](https://github.com/bmabey/pyLDAvis/issues/101) · [2](https://github.com/bmabey/pyLDAvis/issues/69)
 - **Popularity:** 1,848 GitHub stars · licence on record: BSD-3-Clause
@@ -198,7 +198,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Built-in LDA and non-negative matrix factorisation on TF-IDF matrices inside the standard scikit-learn pipeline.
 - **Good at:** Quick baselines and pipelines where you already use scikit-learn.
 - **Weak at:** Fewer topic-model variants and diagnostics than specialised tools.
-- **What people say:** Most-commented GitHub issues (read this pass): "Make automatic validation for all scikit-learn public functions" (243 comments); "Ensure that functions's docstrings pass numpydoc validation" (217 comments); "Ensure that docstrings pass numpydoc validation" (212 comments).
+- **What people say:** Most-commented GitHub issues: "Make automatic validation for all scikit-learn public functions" (243 comments); "Ensure that functions's docstrings pass numpydoc validation" (217 comments); "Ensure that docstrings pass numpydoc validation" (212 comments).
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Discussion:** [1](https://github.com/scikit-learn/scikit-learn/issues/24862) · [2](https://github.com/scikit-learn/scikit-learn/issues/21350)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
@@ -223,7 +223,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** C++ Gibbs-sampling topic modelling with a Python wrapper offering LDA, labelled and supervised LDA, hierarchical LDA, HDP, correlated, dynamic and pachinko models, accelerated with AVX/SSE.
 - **Good at:** Fast per-iteration training and many model variants on a plain CPU.
 - **Weak at:** Needs a SIMD-capable CPU for speed; last release was August 2024.
-- **What people say:** Most-commented GitHub issues (read this pass): "Calling `infer` causes a crash" (36 comments); "Is term weighting implemented correctly?" (11 comments); "Adding document metadata into the DMR-Model" (9 comments).
+- **What people say:** Most-commented GitHub issues: "Calling `infer` causes a crash" (36 comments); "Is term weighting implemented correctly?" (11 comments); "Adding document metadata into the DMR-Model" (9 comments).
 - **Links:** [Repo](https://github.com/bab2min/tomotopy)
 - **Discussion:** [1](https://github.com/bab2min/tomotopy/issues/62) · [2](https://github.com/bab2min/tomotopy/issues/9)
 - **Popularity:** 603 GitHub stars · licence on record: MIT
@@ -236,7 +236,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Jointly embeds documents and words, reduces with UMAP, finds dense clusters with HDBSCAN and takes the nearest word vectors to each cluster centre as topic words; finds the topic count itself and doubles as semantic search.
 - **Good at:** No topic count to choose, with topic, document and word vectors in one space.
 - **Weak at:** The contextual version is flagged beta; default Doc2Vec embeddings are weaker than modern sentence encoders; last release late 2023.
-- **What people say:** Most-commented GitHub issues (read this pass): "Topic Information Gain implementation" (21 comments); "numpy causing various errors" (12 comments); "ImportError: universal-sentence-encoder is not available." (12 comments).
+- **What people say:** Most-commented GitHub issues: "Topic Information Gain implementation" (21 comments); "numpy causing various errors" (12 comments); "ImportError: universal-sentence-encoder is not available." (12 comments).
 - **Links:** [Repo](https://github.com/ddangelov/Top2Vec)
 - **Discussion:** [1](https://github.com/ddangelov/Top2Vec/issues/158) · [2](https://github.com/ddangelov/Top2Vec/issues/125)
 - **Popularity:** 3,118 GitHub stars · licence on record: BSD-3-Clause
@@ -277,7 +277,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** scikit-learn-style library bundling many embedding-based topic models (S3, KeyNMF, GMM, FASTopic, BERTopic, Top2Vec, ZeroShotTM, CombinedTM) with dynamic, online, seeded and multimodal variants and optional LLM topic naming.
 - **Good at:** Comparing several modern topic approaches behind one API.
 - **Weak at:** Young project (about 130 stars).
-- **What people say:** Most-commented GitHub issues (read this pass): "Feature Request: Allow Setting encoder to None When Using Pre-Computed Emb…" (8 comments); "sklearn wrapper: 'function' object has no attribute 'fit'" (6 comments); "seed_phrase is ignored" (6 comments).
+- **What people say:** Most-commented GitHub issues: "Feature Request: Allow Setting encoder to None When Using Pre-Computed Emb…" (8 comments); "sklearn wrapper: 'function' object has no attribute 'fit'" (6 comments); "seed_phrase is ignored" (6 comments).
 - **Links:** [Repo](https://github.com/x-tabdeveloping/turftopic)
 - **Discussion:** [1](https://github.com/x-tabdeveloping/turftopic/issues/45) · [2](https://github.com/x-tabdeveloping/turftopic/issues/1)
 - **Popularity:** 128 GitHub stars · licence on record: MIT
@@ -317,7 +317,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Topic model that represents words and topics in an embedding space to cope with big vocabularies.
 - **Good at:** Interpretable topics with large vocabularies and rare words.
 - **Weak at:** Reference code untouched since 2023; superseded in practice by embedding-clustering tools.
-- **What people say:** Most-commented GitHub issues (read this pass): "Example Code for Use" (7 comments); "Preprocessing" (7 comments); "Is that true that a lot of repeated topics appear?" (7 comments).
+- **What people say:** Most-commented GitHub issues: "Example Code for Use" (7 comments); "Preprocessing" (7 comments); "Is that true that a lot of repeated topics appear?" (7 comments).
 - **Links:** [Repo](https://github.com/adjidieng/ETM) · [Paper](https://huggingface.co/papers/1907.04907)
 - **Discussion:** [1](https://github.com/adjidieng/ETM/issues/4) · [2](https://github.com/adjidieng/ETM/issues/1)
 - **Popularity:** 559 GitHub stars · licence on record: MIT
@@ -329,7 +329,7 @@ No stable, agreed way to get reproducible topic counts from embedding-clustering
 - **What it does:** Pure Gibbs-sampling LDA and a semi-supervised variant that nudges topics toward seed words.
 - **Good at:** Seeded topic discovery without embeddings.
 - **Weak at:** Slowing maintenance (last pushes in 2024 and 2025).
-- **What people say:** Most-commented GitHub issues (read this pass): "Strange results on log-likelihood calculation" (14 comments); "Implement the `transform` method" (14 comments); "ModuleNotFoundError: No module named 'lda._lda'; 'lda' is not a package" (10 comments).
+- **What people say:** Most-commented GitHub issues: "Strange results on log-likelihood calculation" (14 comments); "Implement the `transform` method" (14 comments); "ModuleNotFoundError: No module named 'lda._lda'; 'lda' is not a package" (10 comments).
 - **Links:** [Repo](https://github.com/lda-project/lda) · [Home](https://github.com/vi3k6i5/GuidedLDA)
 - **Discussion:** [1](https://github.com/lda-project/lda/issues/102) · [2](https://github.com/lda-project/lda/issues/17)
 - **Popularity:** 1,317 GitHub stars · licence on record: MPL-2.0

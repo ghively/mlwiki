@@ -55,6 +55,7 @@ No maintained small open model for controllable text simplification with a fidel
 - **What it does:** LongT5 fine-tuned to turn scientific text into plain-language summaries; handles long inputs.
 - **Good at:** Lay summaries of scientific papers and abstracts on CPU.
 - **Weak at:** Single domain (science); fidelity is not guaranteed.
+- **Research note (no link, unverified):** Heavily downloaded for such a niche checkpoint.
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/long-t5-tglobal-base-sci-simplify)
 - **Family** (as declared on Hugging Face): quantized from [google/long-t5-tglobal-base](https://huggingface.co/google/long-t5-tglobal-base)
 - **Popularity:** 10 Hugging Face likes · 227,025 recent downloads · licence on record: apache-2.0
@@ -66,7 +67,7 @@ No maintained small open model for controllable text simplification with a fidel
 - **What it does:** T5-large fine-tuned to rewrite scientific abstracts in plainer language.
 - **Good at:** Plain-language rewrites of research abstracts.
 - **Weak at:** Domain-specific; may drop numbers and qualifiers.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/haining/scientific_abstract_simplification)
 - **Popularity:** 24 Hugging Face likes · 123 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Scientific Abstract Simplification (SAS) is a tool designed to rewrite complex scientific abstracts into simpler, more comprehensible versions.” [source](https://huggingface.co/haining/scientific_abstract_simplification)
@@ -127,7 +128,6 @@ No maintained small open model for controllable text simplification with a fidel
 - **What it does:** Control-token approach: condition a seq2seq model on tokens for length ratio, replacement and word difficulty to dial simplification up or down.
 - **Good at:** Historical reference for control-token simplification, which later LLM work reuses.
 - **Weak at:** Archived since 2023; replaced by MUSS and LLM prompting.
-- **Research note (no link, unverified):** No recent community discussion found.
 - **Links:** [Repo](https://github.com/facebookresearch/access)
 - **Popularity:** 104 GitHub stars
 - **Discussions that name it:** [1](https://github.com/facebookresearch/access/issues/11) · [2](https://github.com/facebookresearch/access/issues/10)
@@ -139,7 +139,7 @@ No maintained small open model for controllable text simplification with a fidel
 - **What it does:** Flan-T5 fine-tuned on instruction-style text edits: fix grammar, simplify, paraphrase, make formal, neutralise, improve coherence. Community ONNX INT8 builds (about 780 MB) and a Candle/WASM browser demo exist.
 - **Good at:** Sentence- and paragraph-level edits with a plain instruction such as 'Make this text simpler:' on a laptop CPU.
 - **Weak at:** Non-commercial licence; short inputs only; not hosted by any inference provider so you run it yourself.
-- **Research note (no link, unverified):** Used as a local grammar and rewrite engine in demos and browser ports; the licence is the usual complaint. No forum thread was read in detail.
+- **Research note (no link, unverified):** Used as a local grammar and rewrite engine in demos and browser ports; the licence is the usual complaint.
 - **Links:** [Hugging Face](https://huggingface.co/grammarly/coedit-large) · [Paper](https://arxiv.org/abs/2305.09857)
 - **Popularity:** 163 Hugging Face likes · 2,530 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -150,7 +150,7 @@ No maintained small open model for controllable text simplification with a fidel
 - **What it does:** Unsupervised paragraph-level simplification trained with reinforcement learning against fluency, simplicity and salience rewards; code, data and models released.
 - **Good at:** Paragraph-level simplification without parallel data, and a clean example of reward-based training that the 2026 verifier-driven work echoes.
 - **Weak at:** GPT-2 scale and 2021 recipe; no updates since 2023.
-- **Research note (no link, unverified):** No recent community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/tingofurro/keep_it_simple)
 - **Popularity:** 39 GitHub stars · licence on record: Apache-2.0
 
@@ -173,7 +173,6 @@ No maintained small open model for controllable text simplification with a fidel
 - **What it does:** BART-based multi-task pre-trained generator with a prompt set tuned for data-to-text benchmarks (table-to-text, graph-to-text).
 - **Good at:** Fluent single-record verbalisation of structured data on small hardware.
 - **Weak at:** Frozen in 2022 and tuned on academic benchmark formats, not real business tables.
-- **Research note (no link, unverified):** No community discussion found.
 - **Links:** [Hugging Face](https://huggingface.co/RUCAIBox/mvp-data-to-text) · [Repo](https://github.com/RUCAIBox/MVP)
 - **Popularity:** 73 GitHub stars · 4 Hugging Face likes · 39 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/RUCAIBox/MVP/issues/7) · [2](https://github.com/RUCAIBox/MVP/issues/4)
@@ -185,7 +184,7 @@ No maintained small open model for controllable text simplification with a fidel
 - **What it does:** T5-base and BLOOM-560M fine-tuned on Google's ToTTo (controlled table-to-text) dataset; BLOOM version carries the Hub 'table-to-text' tag.
 - **Good at:** Describing a highlighted cell set of a Wikipedia-style table as one sentence.
 - **Weak at:** Learned on one benchmark; unlikely to transfer to business spreadsheets; unclear licence.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Narrativa/t5-base-finetuned-totto-table-to-text)
 - **Popularity:** 5 Hugging Face likes · 292 recent downloads
 

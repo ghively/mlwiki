@@ -102,7 +102,7 @@ No small (under 4 GB) model handles long paragraphs or arbitrary fonts reliably;
 - **What it does:** A follow-up that adds per-text control of font and colour and is faster than AnyText.
 - **Good at:** Setting font and colour for each text region.
 - **Weak at:** Small community; research release with limited tooling.
-- **Research note (no link, unverified):** The AnyText README promotes it as faster and better; little third-party discussion found.
+- **Research note (no link, unverified):** The AnyText README promotes it as faster and better.
 - **Links:** [Repo](https://github.com/tyxsspa/AnyText2)
 - **Popularity:** 230 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “AnyText2 is a novel method that enables precise control over multilingual text attributes in natural scene image generation and editing.” “First, we propose a WriteNet+AttnX architecture that injects text rendering capabilities into a pre-trained T2I model.” [source](https://github.com/tyxsspa/AnyText2)

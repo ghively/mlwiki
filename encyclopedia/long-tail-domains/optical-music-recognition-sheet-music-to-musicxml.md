@@ -47,7 +47,6 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Android app that runs the homr OMR models on the phone and exports MusicXML; nothing leaves the device.
 - **Good at:** Scan and convert on a phone; multi-page PDFs.
 - **Weak at:** About 30 seconds per page on recent phones; app must stay in the foreground; quality equals homr.
-- **What people say:** No threads found.
 - **Links:** [Repo](https://github.com/aicelen/Andromr)
 - **Discussion:** [1](https://github.com/aicelen/Andromr)
 - **Popularity:** 26 GitHub stars · licence on record: AGPL-3.0
@@ -72,7 +71,7 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Image-to-MusicXML model that the author compared with Audiveris on a set of piano pieces (The Entertainer, Moonlight Sonata third movement, La Campanella and others) using mir_eval.
 - **Good at:** Piano repertoire; ships a staff detector with the model.
 - **Weak at:** Single-author evaluation on public MuseScore pieces.
-- **Research note (no link, unverified):** No independent reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/clquwu/Clarity-OMR)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/davit_base.msft_in1k](https://huggingface.co/timm/davit_base.msft_in1k)
 - **Popularity:** 7 Hugging Face likes · 57 recent downloads · licence on record: cc-by-sa-4.0
@@ -84,7 +83,7 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Printed-score reader: a 270-class symbol detector plus a 2M evidence transformer that corrects readings in context, outputting MusicXML, a JSON trace and a Verovio HTML viewer.
 - **Good at:** Small enough for CPU; good transparency (per-symbol reading log); handles string-quartet scans better than piano.
 - **Weak at:** Unmarked triplets read as plain notes; text relies on a separate OCR; weaker on dense piano pages; the README admits a human-unreadable page stays unreadable.
-- **What people say:** Only the repo README read; no community threads found.
+- **What people say:** Only the repo README read.
 - **Links:** [Repo](https://github.com/kobimusic/copisteria)
 - **Discussion:** [1](https://github.com/topics/optical-music-recognition)
 - **Popularity:** 39 GitHub stars · licence on record: Apache-2.0
@@ -136,7 +135,7 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Small LEGATO variant reading sheet music to ABC notation.
 - **Good at:** Tiny and permissively licensed.
 - **Weak at:** Gated repo; the larger family members are stronger.
-- **Research note (no link, unverified):** No forum feedback read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/guang-yang/legato-small)
 - **Popularity:** 4 Hugging Face likes · 42 recent downloads · licence on record: mit
 
@@ -146,8 +145,8 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 
 - **What it does:** Open-source desktop (with Apple clients) app that turns sheet-music PDFs and images into MusicXML and MIDI, lets you refine the score and practise with MIDI or microphone feedback.
 - **Good at:** A polished end-user wrapper around OMR with practice features.
-- **Weak at:** Which recogniser it uses internally was not confirmed in this pass.
-- **Research note (no link, unverified):** One of the more starred new OMR apps; no outside forum read.
+- **Weak at:** Which recogniser it uses internally was not confirmed.
+- **Research note (no link, unverified):** One of the more starred new OMR apps.
 - **Links:** [Repo](https://github.com/Lucas0623z/NoteLite)
 - **Popularity:** 1,082 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “NoteLite builds on the Audiveris optical music recognition engine, keeping the original desktop editor and adding a separate practice mode.” [source](https://github.com/Lucas0623z/NoteLite)
@@ -160,7 +159,7 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Full-page OMR model from the paper 'Measure for Measure' (ISMIR 2026) trained on a heavily randomised render set built from PDMX; transcribes pages to kern or ABC. Code, training and evaluation pipeline are open.
 - **Good at:** Full-page reading with MIT code and weights.
 - **Weak at:** Very new, tiny community, research pipeline.
-- **Research note (no link, unverified):** No forum threads read; the README compares itself with LEGATO.
+- **Research note (no link, unverified):** The README compares itself with LEGATO.
 - **Links:** [Hugging Face](https://huggingface.co/tobiashornbogen/page-omr-a1-kern) · [Repo](https://github.com/tobiashornbogen/page-omr)
 - **Popularity:** 2 GitHub stars · 472 recent downloads · licence on record: mit
 
@@ -171,7 +170,7 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Reads one cropped system of printed music (single staff or grand staff, up to two voices per staff) and writes rokot-ABC, a canonical ABC profile that converts to MusicXML. Handles chord symbols, lyrics with several verses, repeats, ties and grace notes. GGUF Q8_0 plus a vision projector run in LM Studio or llama.cpp.
 - **Good at:** Lead sheets and piano music with chord symbols and lyrics, easy local serving.
 - **Weak at:** One system at a time (you need your own page segmentation), no orchestral multi-part scores, no percussion or TAB, handwriting not yet supported; the authors say 4-bit quantisation hurt output so only Q8_0 and f16 are published.
-- **Research note (no link, unverified):** Third-party GGUF quants exist and it is the most-downloaded recent VLM-style OMR model on the Hub; I found no independent forum reports.
+- **Research note (no link, unverified):** Third-party GGUF quants exist and it is the most-downloaded recent VLM-style OMR model on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/rokotmidi/rokot-omr-2b)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-VL-2B-Instruct](../documents-text/document-question-answering-legacy.md#qwen3-vl-2b-instruct)
 - **Popularity:** 5 Hugging Face likes · 1,108 recent downloads · licence on record: cc-by-nc-4.0
@@ -183,7 +182,7 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Two small Core ML networks for single-instrument pages: a U-Net finds each staff in a phone photo, a CTC transformer reads each straightened staff. Trained only on pages rendered in Blender from music with known scores.
 - **Good at:** Fully on-device iPhone and iPad reading with no server; the author says it reads real iPhone photos better than its synthetic test set.
 - **Weak at:** Single-instrument pages; the author is a non-musician asking for pointers; Apple-only packaging.
-- **Research note (no link, unverified):** Interesting example of the synthetic-only training trend; no outside reports.
+- **Research note (no link, unverified):** Interesting example of the synthetic-only training trend.
 - **Links:** [Hugging Face](https://huggingface.co/gregology/sheet-music-scanner)
 - **Popularity:** 132 recent downloads · licence on record: mit
 
@@ -257,7 +256,7 @@ No open model for handwritten full scores, orchestral scores with many parts, or
 - **What it does:** Donut-based image-to-text model that predicts simple monophonic notes in LilyPond format from artificial, handwritten and whiteboard images (built for a marimba-playing robot).
 - **Good at:** The one permissively licensed end-to-end model for handwritten simple notes; GGUF builds in Q4_K exist.
 - **Weak at:** Monophonic simple notes only, not full scores.
-- **Research note (no link, unverified):** No forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Flova/omr_transformer)
 - **Popularity:** 14 Hugging Face likes · 84 recent downloads · licence on record: apache-2.0
 

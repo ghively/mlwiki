@@ -19,7 +19,7 @@ No small open model that reads message content and beats Bayes on modern, LLM-wr
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [Apache SpamAssassin](#apache-spamassassin) | tool-app | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
-| [Bogofilter](#bogofilter) | classical-method | 50 MB | ≤16 GB | cpu | GPL-2.0 (per the project; the homepage I read does not state it) | maintained |
+| [Bogofilter](#bogofilter) | classical-method | 50 MB | ≤16 GB | cpu | GPL-2.0 (per the project; the homepage read does not state it) | maintained |
 | [phishing-email-detection-distilbert](#phishing-email-detection-distilbert) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | maintained |
 | [Rspamd](#rspamd) | tool-app | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | active |
 | [Stalwart spam and phishing filter](#stalwart-spam-and-phishing-filter) | tool-app | 0.5 GB | ≤16 GB | cpu | AGPL-3.0 (core); AI classifier requires Enterprise licence | active |
@@ -42,12 +42,12 @@ No small open model that reads message content and beats Bayes on modern, LLM-wr
 
 ### Bogofilter
 
-**classical-method** · by community · needs about 50 MB of memory (estimate) · runs on cpu · licence: GPL-2.0 (per the project; the homepage I read does not state it) · released 2002 · maintained
+**classical-method** · by community · needs about 50 MB of memory (estimate) · runs on cpu · licence: GPL-2.0 (per the project; the homepage read does not state it) · released 2002 · maintained
 
 - **What it does:** Small C Bayesian filter that classifies messages as spam or ham from a learned word database and plugs into procmail, maildrop and desktop mail clients.
 - **Good at:** Tiny, fast, scriptable; ideal for a single-user server.
 - **Weak at:** No network tests or modern authentication checks; relies entirely on your training.
-- **Research note (no link, unverified):** Homepage lists a 1.3.0 release candidate; I found no recent forum threads.
+- **Research note (no link, unverified):** Homepage lists a 1.3.0 release candidate.
 - **Links:** [Home](https://bogofilter.sourceforge.io/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9051586) · [2](https://news.ycombinator.com/item?id=9053089) · [3](https://news.ycombinator.com/item?id=46091034) · [4](https://news.ycombinator.com/item?id=38076368)
 

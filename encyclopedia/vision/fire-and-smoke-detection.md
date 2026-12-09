@@ -62,7 +62,7 @@ No small open detector with commercial-friendly weights (everything is Ultralyti
 - **What it does:** A Qwen3.5-2B vision-language model in OpenVINO INT4 prepared for fire and smoke alerting from prompts, intended for DL Streamer pipelines.
 - **Good at:** Describes what it sees and can be steered by prompt; runs on CPU or Intel GPU.
 - **Weak at:** Slow compared with a YOLO detector; no documented accuracy.
-- **Research note (no link, unverified):** Too new for community feedback.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/fire-and-smoke-detection)
 - **Popularity:** 2 Hugging Face likes · 125 recent downloads · licence on record: mit
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “This prompt-based demo is not a substitute for certified fire detection or emergency alerting.” [source](https://huggingface.co/Intel/fire-and-smoke-detection)

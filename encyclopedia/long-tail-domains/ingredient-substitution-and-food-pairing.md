@@ -8,11 +8,11 @@ Suggests what can replace an ingredient in a recipe, or which ingredients taste 
 
 ## State of play
 
-This is a thin area for open models. The research baselines are graph models: FlavorGraph learns ingredient embeddings from recipes plus flavour-compound chemistry, and GISMo learns substitutions from the Recipe1M corpus, but both are research code with old or archived repos (GISMo is archived and its code is non-commercial). Practical tooling is mostly the supporting pieces: ingredient-line parsers and recipe NER taggers, recipe-generation models fine-tuned on RecipeNLG, and plain general-purpose chat models asked for a swap. FlavorDB2 is a large web database of flavour molecules but the page I read offers browsing, not a bulk download, and is CC BY-NC-SA. Nothing here is a well-maintained, validated substitution model.
+This is a thin area for open models. The research baselines are graph models: FlavorGraph learns ingredient embeddings from recipes plus flavour-compound chemistry, and GISMo learns substitutions from the Recipe1M corpus, but both are research code with old or archived repos (GISMo is archived and its code is non-commercial). Practical tooling is mostly the supporting pieces: ingredient-line parsers and recipe NER taggers, recipe-generation models fine-tuned on RecipeNLG, and plain general-purpose chat models asked for a swap. FlavorDB2 is a large web database of flavour molecules but the page read offers browsing, not a bulk download, and is CC BY-NC-SA. Nothing here is a well-maintained, validated substitution model.
 
 ## What's still missing
 
-No maintained, openly licensed model trained to propose and rank ingredient substitutions with dietary constraints. The substitution research code is archived or non-commercial, and the flavour-chemistry database I found does not offer a bulk download.
+No maintained, openly licensed model trained to propose and rank ingredient substitutions with dietary constraints. The substitution research code is archived or non-commercial, and the flavour-chemistry database found does not offer a bulk download.
 
 ## At a glance
 
@@ -49,7 +49,7 @@ No maintained, openly licensed model trained to propose and rank ingredient subs
 - **What it does:** T5-small fine-tune that suggests recipe names from a comma-separated list of leftover ingredients.
 - **Good at:** Tiny and fast leftovers-to-ideas suggestions.
 - **Weak at:** Gated and non-commercial; outputs recipe names, not full recipes or swaps; coherence drops at high temperature.
-- **Research note (no link, unverified):** The author describes it as a leftovers helper; no outside discussion found.
+- **Research note (no link, unverified):** The author describes it as a leftovers helper.
 - **Links:** [Hugging Face](https://huggingface.co/AdamCodd/t5-small-recipes-ingredients)
 - **Family** (as declared on Hugging Face): fine-tuned from [google-t5/t5-small](https://huggingface.co/google-t5/t5-small)
 - **Popularity:** 2 Hugging Face likes · 47 recent downloads · licence on record: cc-by-nc-4.0
@@ -59,9 +59,9 @@ No maintained, openly licensed model trained to propose and rank ingredient subs
 **neural-model** · by community (Flax/JAX community week team) · 0.22B params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: unknown (not stated on the card) · released 2021 · stale
 
 - **What it does:** T5 model fine-tuned on RecipeNLG (about 2.2 million recipes) that writes a recipe from a list of ingredients.
-- **Good at:** Ingredient-list to recipe drafts; the most-liked recipe model I found on the Hub.
+- **Good at:** Ingredient-list to recipe drafts; the most-liked recipe model found on the Hub.
 - **Weak at:** Generates recipes, not substitutions; trained on one scraped dataset with no stated licence.
-- **Research note (no link, unverified):** Popular as a demo (a Space exists) but old; I did not read user threads.
+- **Research note (no link, unverified):** Popular as a demo (a Space exists) but old.
 - **Links:** [Hugging Face](https://huggingface.co/flax-community/t5-recipe-generation) · [Repo](https://github.com/Glorf/recipenlg)
 - **Popularity:** 629 GitHub stars · 77 Hugging Face likes · 632 recent downloads
 - **Discussions that name it:** [1](https://github.com/Glorf/recipenlg/issues/2)
@@ -85,7 +85,7 @@ No maintained, openly licensed model trained to propose and rank ingredient subs
 - **What it does:** Graph-based model that learns to propose ingredient substitutions from Recipe1M, with code to measure how substitutions change recipe likelihood and image-to-recipe output.
 - **Good at:** A published reference for data-driven substitution.
 - **Weak at:** Archived and read-only (Nov 2024); needs the registration-gated Recipe1M data; non-commercial code licence.
-- **Research note (no link, unverified):** No community threads found; the archived repo has few stars.
+- **Research note (no link, unverified):** The archived repo has few stars.
 - **Links:** [Repo](https://github.com/facebookresearch/gismo)
 - **Popularity:** 27 GitHub stars
 - **Discussions that name it:** [1](https://github.com/facebookresearch/gismo/issues/2) · [2](https://github.com/facebookresearch/gismo/issues/3)
@@ -97,7 +97,7 @@ No maintained, openly licensed model trained to propose and rank ingredient subs
 - **What it does:** Feature-extraction model whose name suggests SimCSE-style embeddings of recipe ingredients, which could be used for nearest-neighbour substitution.
 - **Good at:** Possible ingredient similarity search.
 - **Weak at:** The model card is empty, so training data, base model and intended use are undocumented.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Shengtao/simcse_recipe_ingredients)
 - **Popularity:** 108 recent downloads · licence on record: mit
 
@@ -108,7 +108,7 @@ No maintained, openly licensed model trained to propose and rank ingredient subs
 - **What it does:** XLM-RoBERTa tagger for ingredient strings: marks name, state, unit, quantity, size, temperature and dry/fresh.
 - **Good at:** Multilingual ingredient tagging (the card shows English and French examples).
 - **Weak at:** Only trained on ingredient strings; tags subtokens so you must propagate tags to whole words; needs symbols and numbers split first.
-- **Research note (no link, unverified):** The card says it is slightly above the CRF baseline from the source paper; no forum threads found.
+- **Research note (no link, unverified):** The card says it is slightly above the CRF baseline from the source paper.
 - **Links:** [Hugging Face](https://huggingface.co/edwardjross/xlm-roberta-base-finetuned-recipe-all)
 - **Popularity:** 14 Hugging Face likes · 507 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Predicts tag of each token in an ingredient string.” [source](https://huggingface.co/edwardjross/xlm-roberta-base-finetuned-recipe-all)

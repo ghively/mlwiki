@@ -142,7 +142,6 @@ Overlaps with the existing VLA category for ACT and Diffusion Policy; kept here 
 - **What it does:** An efficient transformer for multi-task policy learning with multi-sensory observation tokens and an action head.
 - **Good at:** Efficient multi-task training with few demonstrations per task.
 - **Weak at:** Last updated 2025-03; limited ecosystem.
-- **Research note (no link, unverified):** No community threads found.
 - **Links:** [Repo](https://github.com/siddhanthaldar/BAKU)
 - **Popularity:** 135 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/siddhanthaldar/BAKU/issues/12) · [2](https://github.com/siddhanthaldar/BAKU/issues/11) · [3](https://github.com/siddhanthaldar/BAKU/issues/10)

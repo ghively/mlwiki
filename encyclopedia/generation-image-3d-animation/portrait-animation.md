@@ -32,7 +32,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 | [MuseTalk 1.5](#musetalk-15) | neural-model | 4 GB | ≤16 GB | nvidia | MIT code; weights stated usable for any purpose including commercial, with a caveat to contact the HDTF dataset owner | active |
 | [OmniAvatar](#omniavatar) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [PersonaLive](#personalive) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 (academic-research use stated) | active |
-| [Rhubarb Lip Sync](#rhubarb-lip-sync) | classical-method | 0.1 GB | ≤16 GB | cpu | Licence file present, type not read in this pass | maintained |
+| [Rhubarb Lip Sync](#rhubarb-lip-sync) | classical-method | 0.1 GB | ≤16 GB | cpu | Licence file present, type not read | maintained |
 | [StableAvatar](#stableavatar) | neural-model | 3 GB | ≤16 GB | nvidia | MIT | active |
 | [AniPortrait](#aniportrait) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
 | [FLOAT](#float) | neural-model | ? | ? | nvidia | Non-commercial (CC BY-NC-ND 4.0 per README); research use only | stale |
@@ -50,7 +50,6 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 - **What it does:** ACM MM 2025 real-time talking-head synthesis: audio-driven diffusion in a motion space that drives a renderer; weights on Hugging Face in ONNX, TensorRT and PyTorch (July 2025).
 - **Good at:** Apache-2.0 and real-time oriented; training code released Nov 2025.
 - **Weak at:** Prebuilt TensorRT engines need Ampere or newer; tested only on an A100; no VRAM figures given.
-- **Research note (no link, unverified):** No independent reports read.
 - **Links:** [Hugging Face](https://huggingface.co/digital-avatar/ditto-talkinghead) · [Repo](https://github.com/antgroup/ditto-talkinghead)
 - **Popularity:** 943 GitHub stars · 42 Hugging Face likes · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/antgroup/ditto-talkinghead/pull/74) · [2](https://github.com/antgroup/ditto-talkinghead/issues/2)
@@ -97,7 +96,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 
 - **What it does:** Real-time LivePortrait using TensorRT or ONNX Runtime with webcam mode, Gradio UI, multi-face support, JoyVASA audio driving and Kokoro-82M text-to-video; author reports 30+ fps on an RTX 3090.
 - **Good at:** Real-time webcam avatars; Windows integrated package and Docker image.
-- **Weak at:** TensorRT 8.x only (10.x incompatible); custom grid_sample plugin; CPU impractical; macOS slow; RTX 50-series trouble. VRAM figure is my estimate.
+- **Weak at:** TensorRT 8.x only (10.x incompatible); custom grid_sample plugin; CPU impractical; macOS slow; RTX 50-series trouble. VRAM figure is an estimate.
 - **What people say:** Issues show RTX 50-series users unable to run it and ask for one-click packages and full-body driving; a commenter points to PersonaLive as the newer real-time option.
 - **Links:** [Repo](https://github.com/warmshao/FasterLivePortrait)
 - **Discussion:** [1](https://github.com/warmshao/FasterLivePortrait/issues/195)
@@ -111,7 +110,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 - **What it does:** Efficient audio- or video-driven talking face at 512x512 with head-pose and gaze inputs; authors report about 42 fps audio-driven on an RTX 4090.
 - **Good at:** Fast and small-footprint design, with Apache-2.0 weights on Hugging Face.
 - **Weak at:** Head-and-face only; mostly English training data; complex backgrounds cause jitter; no VRAM figure published.
-- **Research note (no link, unverified):** Brand-new project; no reports read.
+- **Research note (no link, unverified):** Brand-new project.
 - **Links:** [Repo](https://github.com/bigai-nlco/IMTalker) · [Paper](https://arxiv.org/abs/2511.22167)
 - **Popularity:** 202 GitHub stars · licence on record: Apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Since our model is explicitly trained on facial data, it does not support full-body video generation.” [source](https://github.com/bigai-nlco/IMTalker)
@@ -163,7 +162,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 
 - **What it does:** Efficient implicit-keypoint portrait animation with stitching and retargeting control: drives a source image or video from a driving video or motion template, with expression/pose editing, regional control and an animals mode for cats and dogs.
 - **Good at:** Very fast and small (per-module times under 8 ms on an RTX 4090), controllable, huge ecosystem of ComfyUI nodes, web UIs and real-time forks.
-- **Weak at:** No lip-sync from audio by itself; large head rotations deform faces; jaw-open often creates unwanted teeth; Apple Silicon is about 20x slower than an RTX 4090; animals mode is Linux/Windows NVIDIA only. Footprint figure is my estimate from the small module sizes, not published.
+- **Weak at:** No lip-sync from audio by itself; large head rotations deform faces; jaw-open often creates unwanted teeth; Apple Silicon is about 20x slower than an RTX 4090; animals mode is Linux/Windows NVIDIA only. Footprint figure is an estimate from the small module sizes, not published.
 - **What people say:** On Hacker News people called it fast and impressive, with caveats: slight head bobbing, deformation on large rotations and a licensing question about InsightFace that the author answered by pointing to MIT code and a swappable detector. Issues now cover fp16 overflow on CPU, memory leaks on long video and unwanted teeth.
 - **Links:** [Hugging Face](https://huggingface.co/KwaiVGI/LivePortrait) · [Repo](https://github.com/KlingAIResearch/LivePortrait) · [Paper](https://arxiv.org/abs/2407.03168)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=40876840) · [2](https://github.com/KlingAIResearch/LivePortrait/issues/565)
@@ -222,7 +221,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 
 ### Rhubarb Lip Sync
 
-**classical-method** · by Daniel Wolf · PocketSphinx speech recognition (not a generative model) params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: Licence file present, type not read in this pass · released unknown · maintained
+**classical-method** · by Daniel Wolf · PocketSphinx speech recognition (not a generative model) params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: Licence file present, type not read · released unknown · maintained
 
 - **What it does:** Command-line tool that derives 2D mouth-shape timing from a recording using speech recognition, outputting TSV, XML, JSON and Moho/OpenToonz data for After Effects, Spine, Vegas and others.
 - **Good at:** Not neural video generation: it drives 2D cartoon mouths deterministically on a CPU and is a standard in 2D indie animation.
@@ -253,7 +252,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 - **What it does:** Audio-driven, face-reenactment (vid2vid) and pose-driven portrait animation with an audio2pose model on SD1.5 and wav2vec2.
 - **Good at:** Three modes in one repo; Apache-2.0; 5,000 stars.
 - **Weak at:** Generation is slow without a frame-interpolation flag; head pose control needs a separate pose file; training needs preprocessing of VFHQ/CelebV-HQ.
-- **Research note (no link, unverified):** No fresh reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Zejun-Yang/AniPortrait)
 - **Popularity:** 5,010 GitHub stars · licence on record: Apache-2.0
 
@@ -298,7 +297,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 - **What it does:** Talking-head video from a reference portrait, audio and optional keypoint video, with balanced conditioning so audio is not drowned out by pose; peak about 8 GB on a V100 with --save_gpu_memory.
 - **Good at:** Works in three modes (fixed face, video-driven, retarget); training code released Oct 2024.
 - **Weak at:** Naive retargeting; slow on long audio (about 2,600 s for 31 s); English works best; checkpoints are research-only.
-- **Research note (no link, unverified):** No fresh community reports read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/tencent-ailab/V-Express)
 - **Popularity:** 2,355 GitHub stars
 

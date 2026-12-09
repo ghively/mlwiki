@@ -45,7 +45,7 @@ No widely adopted open tool or skill retriever with a stable licence, wide tool 
 - **What it does:** Windows desktop app that scans local SKILL.md files, indexes them with SQLite FTS5, and optionally reranks with Ollama embeddings (mxbai-embed-large by default).
 - **Good at:** Lexical-first search over your own skills with a semantic option and graceful fallback.
 - **Weak at:** Windows only, no licence stated, and a very small project.
-- **Research note (no link, unverified):** Three stars; no discussion.
+- **Research note (no link, unverified):** Three stars.
 - **Links:** [Repo](https://github.com/MaxLogic/AgentSkillSearch)
 - **Popularity:** 3 GitHub stars
 
@@ -67,7 +67,7 @@ No widely adopted open tool or skill retriever with a stable licence, wide tool 
 
 - **What it does:** Project for training and evaluating LLMs on function and tool calls, including retriever-aware API selection.
 - **Good at:** Reference datasets and models for API selection.
-- **Weak at:** Mostly an evaluation and model project rather than a drop-in retriever; I did not open its documentation in this pass.
+- **Weak at:** Mostly an evaluation and model project rather than a drop-in retriever; the research did not open its documentation.
 - **Research note (no link, unverified):** Common citation in tool-calling work.
 - **Links:** [Repo](https://github.com/ShishirPatil/gorilla)
 - **Popularity:** 13,091 GitHub stars · licence on record: Apache-2.0
@@ -117,7 +117,7 @@ No widely adopted open tool or skill retriever with a stable licence, wide tool 
 - **What it does:** A skill pack with an optional local indexer that embeds skill files with EmbeddingGemma-300M using Matryoshka truncation and searches them by task description on CPU.
 - **Good at:** Tiny, offline skill search using a general-purpose embedder.
 - **Weak at:** Small project, inconsistent skill counts, and the speed and RAM figures are unbacked author claims.
-- **Research note (no link, unverified):** Few reports.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Fandry96/k3-agentic-skills)
 - **Popularity:** 27 GitHub stars
 
@@ -128,7 +128,7 @@ No widely adopted open tool or skill retriever with a stable licence, wide tool 
 - **What it does:** Index tool names and descriptions with BM25 or an inverted index and inject only the top-K per turn, with no embeddings.
 - **Good at:** Free, deterministic, works when tool names are distinctive; one skill-pack repo uses a plain stdlib inverted index this way.
 - **Weak at:** Misses paraphrases and relies on descriptions sharing words with the request.
-- **Research note (no link, unverified):** A Towards Data Science article is titled as showing keyword search tying an 8B embedding model at picking agent tools, but I could not read its body to verify that claim.
+- **Research note (no link, unverified):** A Towards Data Science article is titled as showing keyword search tying an 8B embedding model at picking agent tools, but the research could not read its body to verify that claim.
 - **Links:** [Repo](https://github.com/moonlight-lupin/agent-skills) · [Home](https://towardsdatascience.com/keyword-search-tied-an-8b-embedding-model-at-picking-agent-tools/)
 - **Popularity:** 137 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/moonlight-lupin/agent-skills/pull/27) · [2](https://github.com/moonlight-lupin/agent-skills/issues/8) · [3](https://github.com/moonlight-lupin/agent-skills/issues/39)
@@ -188,7 +188,7 @@ No widely adopted open tool or skill retriever with a stable licence, wide tool 
 
 - **What it does:** Frames skill acquisition as information retrieval over roughly 35,000 SKILL.md files indexed from GitHub, arguing that loading many irrelevant skills hurts agents.
 - **Good at:** A clear case for retrieval over a skill corpus.
-- **Weak at:** I only saw the search listing, not the paper body, so details are limited.
+- **Weak at:** The research only saw the search listing, not the paper body, so details are limited.
 - **Research note (no link, unverified):** Cited by skill-search projects; a separate paper reports that hiding a skill's body and exposing only name and description degrades routing.
 - **Links:** [Paper](https://arxiv.org/pdf/2504.06188)
 

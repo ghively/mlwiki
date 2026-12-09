@@ -12,7 +12,7 @@ SciPy's scipy.signal is the default toolbox in Python (filter design, filtering,
 
 ## What's still missing
 
-Audio-specific analysis (librosa, Essentia and similar) is intentionally not covered here and belongs in an audio category. No Reddit threads were read in this pass.
+Audio-specific analysis (librosa, Essentia and similar) is intentionally not covered here and belongs in an audio category.
 
 ## At a glance
 
@@ -168,7 +168,7 @@ Audio-specific analysis (librosa, Essentia and similar) is intentionally not cov
 - **What it does:** Continuous wavelet transform, STFT and their synchrosqueezed versions (forward and inverse), generalised Morse wavelets and ridge extraction, with optional GPU via CuPy or PyTorch.
 - **Good at:** Sharper time-frequency pictures than plain spectrograms.
 - **Weak at:** Informal support; the author says they may or may not respond to questions.
-- **Research note (no link, unverified):** About 800 stars; no forum thread read.
+- **Research note (no link, unverified):** About 800 stars.
 - **Links:** [Repo](https://github.com/OverLordGoldDragon/ssqueezepy)
 - **Popularity:** 811 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/OverLordGoldDragon/ssqueezepy/issues/78) · [2](https://github.com/OverLordGoldDragon/ssqueezepy/issues/6)

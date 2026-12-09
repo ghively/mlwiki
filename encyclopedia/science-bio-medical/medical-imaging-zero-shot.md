@@ -70,7 +70,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Text-prompted segmentation, detection and recognition across nine biomedical modalities.
 - **Good at:** Segment by naming the structure rather than drawing a box.
 - **Weak at:** Non-commercial licence; gated.
-- **What people say:** No thread read; about 4.7 million Hub downloads. The issue tracker is dominated by installation failures (mpi4py and detectron2 builds on Linux), which fits its research-code origin.
+- **What people say:** About 4.7 million Hub downloads. The issue tracker is dominated by installation failures (mpi4py and detectron2 builds on Linux), which fits its research-code origin.
 - **Links:** [Hugging Face](https://hf.co/microsoft/BiomedParse)
 - **Discussion:** [1](https://github.com/microsoft/BiomedParse/issues/72) · [2](https://github.com/microsoft/BiomedParse/issues/34)
 
@@ -95,6 +95,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Chest X-ray vision-language model that answers questions and writes findings.
 - **Good at:** Small enough for a consumer GPU; MIT licence; used inside agent frameworks such as MedRAX.
 - **Weak at:** Custom code; chest X-ray only; can hallucinate.
+- **Research note (no link, unverified):** Many Hub spaces use it as the chest X-ray tool inside medical-agent demos.
 - **Links:** [Hugging Face](https://hf.co/StanfordAIMI/CheXagent-2-3b) · [Paper](https://arxiv.org/abs/2401.12208)
 
 ### CONCH, UNI2-h and Virchow2 (pathology foundation models)
@@ -104,7 +105,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Pathology slide-patch encoders (CONCH also reads text) used for zero-shot tissue classification and slide-level classifiers.
 - **Good at:** Strong feature extractors for whole-slide-image pipelines; CONCH supports text prompts.
 - **Weak at:** Non-commercial, no-derivatives and gated licences block redistribution and commercial products; a whole slide needs many patches so throughput is the limit, not memory.
-- **What people say:** No thread read; the Hub shows millions of downloads for each, so they are the default in research pipelines. A 2025 Hacker News thread on an article titled "Why Foundation Models in Pathology Are Failing" argues these models lose accuracy at other hospitals because of stain and scanner differences, still give confident answers, and that bigger is not reliably better; none of the FDA-cleared pathology AI tools are foundation models. Commenters there also questioned whether the article rehashed a preprint, so treat it as opinion.
+- **What people say:** The Hub shows millions of downloads for each, so they are the default in research pipelines. A 2025 Hacker News thread on an article titled "Why Foundation Models in Pathology Are Failing" argues these models lose accuracy at other hospitals because of stain and scanner differences, still give confident answers, and that bigger is not reliably better; none of the FDA-cleared pathology AI tools are foundation models. Commenters there also questioned whether the article rehashed a preprint, so treat it as opinion.
 - **Links:** [Hugging Face](https://hf.co/MahmoodLab/CONCH)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45753015) · [2](https://rewirebio.io/blog/why-foundation-models-in-pathology-are-failing-and-what-comes-next/)
 
@@ -115,6 +116,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Chest X-ray embedding and zero-shot text-conditioned model in TensorFlow format.
 - **Good at:** Strong embeddings for training small chest X-ray classifiers with little data.
 - **Weak at:** Gated; TF-Keras only; chest X-ray only.
+- **Research note (no link, unverified):** Modest download count for a gated model.
 - **Links:** [Hugging Face](https://hf.co/google/cxr-foundation)
 
 ### Derm Foundation
@@ -124,6 +126,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Skin-image embedding model for training dermatology classifiers on small datasets.
 - **Good at:** Data-efficient embeddings for skin images.
 - **Weak at:** Gated; embeddings only, no text zero-shot; TF-Keras.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://hf.co/google/derm-foundation)
 
 ### H-optimus-0 and H-optimus-1
@@ -133,7 +136,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Large histology tile encoders for pathology slide features.
 - **Good at:** H-optimus-0 is one of the few permissively licensed tile encoders at this scale.
 - **Weak at:** H-optimus-1 cannot be used commercially.
-- **Research note (no link, unverified):** Tens of thousands of downloads; no practitioner threads read.
+- **Research note (no link, unverified):** Tens of thousands of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/bioptimus/H-optimus-0)
 - **Popularity:** 135 Hugging Face likes · 74,185 recent downloads · licence on record: apache-2.0
 
@@ -144,6 +147,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** DINOv2-style pathology encoder with a permissive licence.
 - **Good at:** Apache licence is rare for pathology encoders; small.
 - **Weak at:** Image-only; gated download; fewer third-party evaluations.
+- **Research note (no link, unverified):** About 390K downloads.
 - **Links:** [Hugging Face](https://hf.co/histai/hibou-b) · [Paper](https://arxiv.org/abs/2406.05074)
 
 ### Hibou-L
@@ -153,6 +157,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Larger sibling of Hibou-B, a DINOv2-based histology tile encoder.
 - **Good at:** Apache-2.0 at a size that fits any consumer GPU.
 - **Weak at:** Gated; fewer public tests than UNI or Virchow.
+- **Research note (no link, unverified):** A few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/histai/hibou-L)
 - **Popularity:** 30 Hugging Face likes · 3,349 recent downloads · licence on record: apache-2.0
 
@@ -163,6 +168,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Qwen2.5-VL-32B-based generalist medical multimodal model.
 - **Good at:** Medical VQA and report generation across radiology, pathology and more; Q4_K_M 19.9 GB plus 0.7-1.4 GB mmproj.
 - **Weak at:** Q8 is 34.8 GB so only Q4-Q5 fit; general vision tasks are secondary.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B)
 - **Popularity:** 84 Hugging Face likes · 1,684 recent downloads · licence on record: mit
 
@@ -173,6 +179,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** General medical vision-language model for X-ray, CT, MRI, pathology and fundus images and report generation.
 - **Good at:** Broad modality coverage with a permissive licence; quantizes to fit 16 GB.
 - **Weak at:** Hallucination risk; not validated for clinical use.
+- **Research note (no link, unverified):** Around 440K Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/lingshu-medical-mllm/Lingshu-7B) · [Paper](https://arxiv.org/abs/2506.07044)
 
 ### MedGemma 27B multimodal (Q4_K_M + mmproj)
@@ -182,6 +189,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Gemma 3 27B tuned for medical images (X-ray, derm, ophthalmology, histopathology patches) plus text.
 - **Good at:** Image-grounded medical Q&A and report drafting; Q4_K_M 16.5 GB plus 0.9 GB mmproj (unsloth).
 - **Weak at:** Not validated for clinical use; 2D images only; gated licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/medgemma-27b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt)
 - **Popularity:** 516 Hugging Face likes · 34,773 recent downloads · licence on record: other
@@ -193,6 +201,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Gemma-3-based vision-language model fine-tuned on medical images and text for report drafting, image Q and A and triage-style prompts.
 - **Good at:** Fits consumer GPUs and runs quantized; works as a local assistant for radiology, dermatology and pathology images; 1.5 is the 2026 refresh.
 - **Weak at:** Gated; can hallucinate findings; Google states it is not for clinical decisions.
+- **Research note (no link, unverified):** The Hub shows seven million downloads for the 4B instruction model and many demo spaces. The discussions page was blocked (HTTP 403) so no thread was read.
 - **Links:** [Hugging Face](https://hf.co/google/medgemma-4b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/medgemma-4b-pt](https://huggingface.co/google/medgemma-4b-pt)
 
@@ -216,7 +225,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** SigLIP image-text encoder tuned on radiology, dermatology, pathology and ophthalmology data for zero-shot classification and retrieval at 448 px.
 - **Good at:** One encoder across several modalities; the vision tower of MedGemma.
 - **Weak at:** Gated licence; not for diagnostic use per Google terms; no 3D.
-- **What people say:** No thread read; the Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the Medium article itself was not readable from here).
+- **What people say:** The Hub shows hundreds of thousands of downloads despite gating. A developer who tried MedSigLIP for melanoma detection from phone-captured photos posted a lessons-learned write-up on Hacker News (the Medium article itself was not readable from here).
 - **Links:** [Hugging Face](https://hf.co/google/medsiglip-448) · [Paper](https://arxiv.org/abs/2507.05201)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47322140)
 
@@ -227,6 +236,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Qwen2-VL-2B fine-tuned with reinforcement learning to reason through medical image questions.
 - **Good at:** Small vision-language reasoning model for radiology-style questions.
 - **Weak at:** Research checkpoint, not for clinical use.
+- **Research note (no link, unverified):** About 1,000 downloads and 21 likes.
 - **Links:** [Hugging Face](https://huggingface.co/JZPeterPan/MedVLM-R1)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct)
 - **Popularity:** 21 Hugging Face likes · 1,023 recent downloads · licence on record: apache-2.0
@@ -251,6 +261,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Pathology tile encoder from kaiko with an ungated MIT-licensed release.
 - **Good at:** Permissive licence and open download.
 - **Weak at:** Moderate uptake; limited independent review.
+- **Research note (no link, unverified):** A few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/kaiko-ai/midnight)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/dinov2-giant](https://huggingface.co/facebook/dinov2-giant)
 - **Popularity:** 28 Hugging Face likes · 4,394 recent downloads · licence on record: mit
@@ -287,6 +298,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Chest-X-ray vision-language model that writes its reasoning before an answer.
 - **Good at:** Reasoned chest X-ray reads on one consumer GPU.
 - **Weak at:** Custom licence; chest X-rays only.
+- **Research note (no link, unverified):** Mid-thousands of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NV-Reason-CXR-3B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b)
 - **Popularity:** 33 Hugging Face likes · 2,568 recent downloads · licence on record: other
@@ -300,6 +312,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** DINOv2 ViT-L trained on public histology images (TCGA, CPTAC, GTEx) for biomarker-style slide tasks.
 - **Good at:** Trained only on public data; ungated download.
 - **Weak at:** Custom licence wording; research focus.
+- **Research note (no link, unverified):** Over 12,000 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/owkin/phikon-v2)
 - **Popularity:** 56 Hugging Face likes · 12,306 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Phikon-v2 is a Vision Transformer Large pre-trained with Dinov2 self-supervised method on PANCAN-XL, a dataset of 450M 20x magnification histology images sampled from 60K whole slide images.” [source](https://huggingface.co/owkin/phikon-v2)
@@ -326,6 +339,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** DINOv2 vision model trained on chest X-rays for image-only features and linear-probe or segmentation heads.
 - **Good at:** Small, strong image-only embeddings for chest X-ray tasks; plain transformers loading.
 - **Weak at:** No text side so no zero-shot prompts; chest X-ray only.
+- **Research note (no link, unverified):** Nearly 6 million Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/microsoft/rad-dino) · [Paper](https://arxiv.org/abs/2311.13668)
 
 ### StarDist
@@ -383,6 +397,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** CLIP models trained on pathology images and captions for zero-shot tissue classification and search.
 - **Good at:** Open, small pathology text-image models with straightforward loading.
 - **Weak at:** Surpassed by gated foundation models for most tasks; PLIP licence unclear.
+- **Research note (no link, unverified):** PLIP has about 6 million Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/wisdomik/QuiltNet-B-32)
 
 ### PubMedCLIP
@@ -392,6 +407,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** CLIP fine-tuned on medical figures and captions from PubMed.
 - **Good at:** Plain transformers CLIP loading; tiny.
 - **Weak at:** Older and weaker than BiomedCLIP or MedSigLIP.
+- **Research note (no link, unverified):** About 3 million Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/flaviagiammarino/pubmed-clip-vit-base-patch32) · [Paper](https://arxiv.org/abs/2112.13906)
 
 ## Where to watch

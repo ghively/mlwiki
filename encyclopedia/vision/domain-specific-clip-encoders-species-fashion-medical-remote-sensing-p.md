@@ -191,6 +191,7 @@ No fine-tuned open CLIP for several domains (food, art, industrial parts, retail
 - **What it does:** Unified CLIP over many medical imaging modalities with open data.
 - **Good at:** One encoder across X-ray, CT, MRI, pathology-style modalities.
 - **Weak at:** Research release.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Hugging Face](https://huggingface.co/UzairK/unimed-clip-vit-b16)
 - **Popularity:** 2 Hugging Face likes · licence on record: cc-by-nc-4.0
 

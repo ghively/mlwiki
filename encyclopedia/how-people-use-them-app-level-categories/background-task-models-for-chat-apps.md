@@ -23,7 +23,7 @@ There is no widely adopted open model trained specifically for chat titles, tags
 | [Granite 4.0 Micro and H-Tiny](#granite-40-micro-and-h-tiny) | neural-model | 2.2 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [LFM2.5 350M](#lfm25-350m) | neural-model | 0.3 GB | ≤16 GB | cpu, apple, phone, nvidia | LFM Open License v1.0 (not a plain OSI licence) | active |
 | [LFM3 1.7B](#lfm3-17b) | neural-model | 1.5 GB | ≤16 GB | cpu, phone, apple | LFM Open License (HF tag "other") | active |
-| [LibreChat titleModel](#librechat-titlemodel) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT (per project; not re-checked this pass) | active |
+| [LibreChat titleModel](#librechat-titlemodel) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT (per project; not re-checked) | active |
 | [Llama 3.2 1B Instruct](#llama-32-1b-instruct) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Llama 3.2 community licence (gated) | maintained |
 | [Open WebUI task model](#open-webui-task-model) | tool-app | ? | ? | cpu, nvidia, amd, apple | Open WebUI License (BSD-3-Clause based with a branding-preservation clause since 2025) | active |
 | [OpenCode small_model](#opencode-small_model) | tool-app | ? | ? | cpu, nvidia, amd, apple | open source (check repo) | active |
@@ -69,7 +69,7 @@ There is no widely adopted open model trained specifically for chat titles, tags
 - **What it does:** Enterprise-tuned small models with strong instruction following and tool calling used for background tasks.
 - **Good at:** Apache-2.0, structured output, long context in the hybrid versions.
 - **Weak at:** Larger than 0.6B-class task models so slower for per-message calls.
-- **Research note (no link, unverified):** No practitioner thread has been read yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-micro)
 - **Popularity:** 275 Hugging Face likes · 19,441 recent downloads · licence on record: apache-2.0
 
@@ -101,7 +101,7 @@ There is no widely adopted open model trained specifically for chat titles, tags
 
 ### LibreChat titleModel
 
-**tool-app** · by LibreChat (danny-avila) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT (per project; not re-checked this pass) · released 2023 · active
+**tool-app** · by LibreChat (danny-avila) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT (per project; not re-checked) · released 2023 · active
 
 - **What it does:** Per-endpoint titleConvo, titleModel, titleMethod (completion or structured) and titlePrompt settings so a cheap model writes conversation titles.
 - **Good at:** Explicit per-endpoint control with a custom prompt.
@@ -142,7 +142,7 @@ There is no widely adopted open model trained specifically for chat titles, tags
 
 - **What it does:** A separate small-model setting that a Hacker News user said routes session-title generation to their own local model instead of a default external one.
 - **Good at:** Keeps background calls on a local model.
-- **Weak at:** The config page I read did not document the option, so verify in the schema; without it titles may go to an external model.
+- **Weak at:** The config page read did not document the option, so verify in the schema; without it titles may go to an external model.
 - **What people say:** One commenter found chat titles still worked with their llama.cpp server off and traced it to an external default; setting small_model fixed it.
 - **Links:** [Home](https://opencode.ai/docs/config/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47467464)
@@ -195,7 +195,7 @@ There is no widely adopted open model trained specifically for chat titles, tags
 - **What it does:** A 4 MB distilled model that turns the first prompt into a 3 to 8 word title; v2 is a Llama GGUF run through a small engine with beam search and clean-up, English only.
 - **Good at:** Milliseconds on CPU with about 25 MB of memory; runs in WebAssembly; deterministic output.
 - **Weak at:** English only, reads about the first 1,000 characters, titles only; LM Studio and Ollama do not run the v1.5 T5 model correctly.
-- **Research note (no link, unverified):** Too new for practitioner threads; the author says v2 title wins about two-thirds of pairs against v1.5.
+- **Research note (no link, unverified):** The author says v2 title wins about two-thirds of pairs against v1.5.
 - **Links:** [Hugging Face](https://huggingface.co/Cyronius/titler) · [Repo](https://github.com/Cyronius/model-experiments/tree/main/titler)
 - **Popularity:** 4 GitHub stars · 3 Hugging Face likes · 1,261 recent downloads · licence on record: apache-2.0
 

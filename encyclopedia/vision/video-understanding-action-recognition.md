@@ -106,7 +106,7 @@ No small, permissively licensed, open-vocabulary action detector that gives star
 - **What it does:** Video-text embedding model (448p) with a variant fine-tuned for video anomaly detection.
 - **Good at:** Out-of-the-box anomaly scoring for camera feeds; embeddings for video search.
 - **Weak at:** NVIDIA licence rather than OSI; GPU oriented.
-- **Research note (no link, unverified):** No substantial community threads found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection)
 - **Popularity:** 17 Hugging Face likes · 1,230 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The model is not validated as an autonomous safety decision system.” [source](https://huggingface.co/nvidia/Cosmos-Embed1-448p-anomaly-detection)
@@ -157,7 +157,7 @@ No small, permissively licensed, open-vocabulary action detector that gives star
 - **What it does:** State-space-model video backbone for action recognition with linear cost in frame count.
 - **Good at:** Longer clips at modest memory; Kinetics and Something-Something style classification.
 - **Weak at:** Fewer ready-made fine-tunes and tooling than VideoMAE; research code.
-- **Research note (no link, unverified):** No practitioner threads read in this pass; it appears mainly as a research baseline.
+- **Research note (no link, unverified):** It appears mainly as a research baseline.
 - **Links:** [Hugging Face](https://huggingface.co/OpenGVLab/VideoMamba) · [Paper](https://arxiv.org/abs/2403.06977)
 - **Popularity:** 32 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “VideoMamba is a purely SSM-based model for video understanding.” [source](https://huggingface.co/OpenGVLab/VideoMamba)
@@ -196,7 +196,7 @@ No small, permissively licensed, open-vocabulary action detector that gives star
 - **What it does:** Simple hierarchical vision transformer with MAE-pretrained image and video (Kinetics) variants.
 - **Good at:** Fast and small; good fine-tuning base.
 - **Weak at:** Not updated since March 2024.
-- **Research note (no link, unverified):** Used as a backbone in other work (for example SAM 2); little direct discussion.
+- **Research note (no link, unverified):** Used as a backbone in other work (for example SAM 2).
 - **Links:** [Repo](https://github.com/facebookresearch/hiera)
 - **Popularity:** 1,078 GitHub stars · licence on record: Apache-2.0
 
@@ -230,7 +230,7 @@ No small, permissively licensed, open-vocabulary action detector that gives star
 - **What it does:** Shifts part of the channels across time inside a 2D CNN to get video modelling at 2D cost, suited to edge devices.
 - **Good at:** Very cheap online action recognition; MIT.
 - **Weak at:** 2019 accuracy; repo last updated mid-2024.
-- **Research note (no link, unverified):** Classic edge-video baseline; no recent threads.
+- **Research note (no link, unverified):** Classic edge-video baseline.
 - **Links:** [Repo](https://github.com/mit-han-lab/temporal-shift-module)
 - **Popularity:** 2,228 GitHub stars · licence on record: MIT
 
@@ -241,7 +241,7 @@ No small, permissively licensed, open-vocabulary action detector that gives star
 - **What it does:** Video Vision Transformer with Kinetics-400 classifier in transformers.
 - **Good at:** Permissive licence; easy to run.
 - **Weak at:** Superseded by self-supervised encoders; no recent updates.
-- **Research note (no link, unverified):** Tutorial-level model; no major threads.
+- **Research note (no link, unverified):** Tutorial-level model.
 - **Links:** [Hugging Face](https://huggingface.co/google/vivit-b-16x2-kinetics400)
 - **Popularity:** 41 Hugging Face likes · 22,543 recent downloads · licence on record: mit
 

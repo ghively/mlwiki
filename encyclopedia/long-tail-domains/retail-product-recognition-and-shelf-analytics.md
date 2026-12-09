@@ -8,7 +8,7 @@ Finds and counts products on store shelves, spots empty gaps, and reads price ta
 
 ## State of play
 
-Generic object detectors fine-tuned on shelf data are the working method. The SKU-110K dataset (densely packed products) is the common training set, and small detectors such as DETR, YOLO and RF-DETR fine-tunes exist on Hugging Face. Identifying the exact product usually needs a second step (embedding retrieval or a per-store classifier), and I did not find a ready open model for that. Open Food Facts publishes models for price tags, logos and nutrition tables, though several carry AGPL or non-commercial licences. Dataset terms matter: SKU-110K is academic and non-commercial.
+Generic object detectors fine-tuned on shelf data are the working method. The SKU-110K dataset (densely packed products) is the common training set, and small detectors such as DETR, YOLO and RF-DETR fine-tunes exist on Hugging Face. Identifying the exact product usually needs a second step (embedding retrieval or a per-store classifier), and the research did not find a ready open model for that. Open Food Facts publishes models for price tags, logos and nutrition tables, though several carry AGPL or non-commercial licences. Dataset terms matter: SKU-110K is academic and non-commercial.
 
 ## What's still missing
 
@@ -35,7 +35,7 @@ No open, permissively licensed model identifies specific SKUs across a store cat
 - **What it does:** DETR with a ResNet-50 backbone and 400 queries, trained on SKU110K in two stages for dense product detection.
 - **Good at:** A permissively licensed transformer baseline for dense shelves.
 - **Weak at:** PyTorch only; author says training code is not finalised; outputs generic labels, not product names; sample code points at a different repo id.
-- **Research note (no link, unverified):** Most-downloaded SKU-110K model on the Hub by my search.
+- **Research note (no link, unverified):** Most-downloaded SKU-110K model on the Hub in a search.
 - **Links:** [Hugging Face](https://huggingface.co/is36e/detr-resnet-50-sku110k)
 - **Popularity:** 5 Hugging Face likes · 923 recent downloads · licence on record: apache-2.0
 
@@ -57,6 +57,7 @@ No open, permissively licensed model identifies specific SKUs across a store cat
 - **What it does:** Dense vision-language model; 19.8 GB Q4_K_M file (vision projector extra).
 - **Good at:** Reading photos, labels, tables and documents; structured output.
 - **Weak at:** Heavy for 32 GB once image tokens are added.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -96,7 +97,7 @@ No open, permissively licensed model identifies specific SKUs across a store cat
 - **What it does:** YOLOv8 detector with two classes, empty shelves and products, aimed at inventory monitoring and restocking alerts.
 - **Good at:** Tiny, simple empty-shelf detection starting point.
 - **Weak at:** No dataset or licence documented; pinned to old ultralytics versions; the sample code loads a different repo id and uses an undefined camera object.
-- **Research note (no link, unverified):** Moderate likes; no forum threads found.
+- **Research note (no link, unverified):** Moderate likes.
 - **Links:** [Hugging Face](https://huggingface.co/foduucom/product-detection-in-shelf-yolov8)
 - **Popularity:** 20 Hugging Face likes · 194 recent downloads
 

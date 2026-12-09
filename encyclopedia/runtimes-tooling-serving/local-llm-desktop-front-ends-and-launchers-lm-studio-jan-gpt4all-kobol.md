@@ -8,7 +8,7 @@ Give a point-and-click or browser interface for downloading, loading and chattin
 
 ## State of play
 
-Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in LM Studio and a few others), so model support follows llama.cpp releases. LM Studio is the polished closed-source freeware default, Jan is the open-source (Apache-2.0) alternative, KoboldCpp is the single-file power-user and roleplay option that now bundles image, speech and music generation, and SillyTavern is a pure front end for character chat that needs a separate backend. GPT4All, once the beginner default, has had no release since 2024 on the page I read and users openly ask whether it is dead. Newer entrants (Unsloth Studio, Lemonade, Atomic Chat, the 'Llama' menu-bar app) are being listed alongside the older apps in the Hugging Face 'Use this model' menu. Open problems are model-template and KV-cache regressions after each new architecture lands, and the fact that most apps give little guidance on whether a model will actually fit.
+Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in LM Studio and a few others), so model support follows llama.cpp releases. LM Studio is the polished closed-source freeware default, Jan is the open-source (Apache-2.0) alternative, KoboldCpp is the single-file power-user and roleplay option that now bundles image, speech and music generation, and SillyTavern is a pure front end for character chat that needs a separate backend. GPT4All, once the beginner default, has had no release since 2024 on the page read and users openly ask whether it is dead. Newer entrants (Unsloth Studio, Lemonade, Atomic Chat, the 'Llama' menu-bar app) are being listed alongside the older apps in the Hugging Face 'Use this model' menu. Open problems are model-template and KV-cache regressions after each new architecture lands, and the fact that most apps give little guidance on whether a model will actually fit.
 
 ## At a glance
 
@@ -91,7 +91,7 @@ Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in
 - **What it does:** Packs model weights and a llama.cpp-based runtime into a single executable that runs on most operating systems via Cosmopolitan Libc; also ships whisperfile for speech-to-text.
 - **Good at:** Distribute one file to a non-technical user and it just runs; good for offline demos and USB-stick deployment.
 - **Weak at:** Windows refuses executables over 4 GB so big models need external weights; since 0.10 the build system was changed and some classic-edition features may be missing.
-- **Research note (no link, unverified):** Older issue threads are mostly about GPU detection (AMD HIP, LLaVA loading, embedded kernels) rather than the packaging idea itself. I did not read recent practitioner threads for the 0.10 line.
+- **Research note (no link, unverified):** Older issue threads are mostly about GPU detection (AMD HIP, LLaVA loading, embedded kernels) rather than the packaging idea itself.
 - **Links:** [Repo](https://github.com/mozilla-ai/llamafile)
 - **Popularity:** 26,767 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50265182) · [2](https://news.ycombinator.com/item?id=49501874) · [3](https://github.com/mozilla-ai/llamafile/issues/188) · [4](https://github.com/mozilla-ai/llamafile/issues/104)
@@ -116,7 +116,6 @@ Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in
 - **What it does:** Self-hosted drop-in OpenAI-style API engine that serves LLMs, vision, voice, image and video models on whatever hardware is available.
 - **Good at:** One server covering several modalities behind a familiar API.
 - **Weak at:** Broad scope means many backends of varying maturity.
-- **Research note (no link, unverified):** I did not read a specific practitioner thread for it in this pass.
 - **Links:** [Repo](https://github.com/mudler/LocalAI)
 - **Popularity:** 50,664 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “LocalAI runs open models for chat, images, speech and video on your own machines.” [source](https://github.com/mudler/LocalAI)
@@ -142,7 +141,7 @@ Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in
 - **What it does:** Self-hosted browser UI that talks to Ollama and any OpenAI-compatible server, with accounts, RAG, tools and agent support; Docker images come in main, slim, cuda and ollama-bundled variants.
 - **Good at:** Multi-user home or team chat front end for a local server; large feature set.
 - **Weak at:** Branding clause in the licence; the full image carries local embedding dependencies so it is heavier than a plain chat page.
-- **Research note (no link, unverified):** Very widely deployed in self-hosting circles; I did not read a specific thread this pass.
+- **Research note (no link, unverified):** Very widely deployed in self-hosting circles.
 - **Links:** [Repo](https://github.com/open-webui/open-webui)
 - **Popularity:** 160,100 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud models, or add agents through Agent Client Protocol (ACP) .” [source](https://github.com/open-webui/open-webui)
@@ -167,7 +166,7 @@ Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in
 - **What it does:** Now packaged as an offline desktop app with portable builds; switches between llama.cpp, ik_llama.cpp, Transformers, ExLlamaV3 and TensorRT-LLM backends without restarting and adds LoRA training and a diffusers image tab.
 - **Good at:** The one front end that exposes many backends and quant formats including EXL3 and Transformers loaders, plus LoRA training.
 - **Weak at:** Portable builds only cover GGUF; EXL3, Transformers and training need the full install of about 10 GB.
-- **Research note (no link, unverified):** Long-standing tinkerer favourite; I did not read a current thread for the renamed project.
+- **Research note (no link, unverified):** Long-standing tinkerer favourite.
 - **Links:** [Repo](https://github.com/oobabooga/textgen)
 - **Popularity:** 47,759 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49404999) · [2](https://github.com/oobabooga/textgen/issues/3759) · [3](https://github.com/oobabooga/textgen/issues/1456)
@@ -178,7 +177,7 @@ Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in
 
 - **What it does:** Local UI from the fine-tuning project to run and train LLMs and diffusion models; supports GGUF, MLX and Unsloth's own models and appears in the Hugging Face 'Use this model' menu.
 - **Good at:** Joins running and fine-tuning in one app and ships Unsloth's Dynamic GGUF quantisations.
-- **Weak at:** Young product; I did not verify packaging details beyond the repo and the Hub docs.
+- **Weak at:** Young product; the research did not verify packaging details beyond the repo and the Hub docs.
 - **What people say:** One user in the GPT4All thread says they are switching to it from GPT4All and LM Studio.
 - **Links:** [Repo](https://github.com/unslothai/unsloth) · [Home](https://unsloth.ai/docs)
 - **Discussion:** [1](https://github.com/nomic-ai/gpt4all/issues/3558)

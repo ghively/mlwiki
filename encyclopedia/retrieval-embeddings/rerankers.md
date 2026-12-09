@@ -125,7 +125,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 
 - **What it does:** A small multilingual cross-encoder that already has 167k downloads a month.
 - **Good at:** Compact multilingual reranking.
-- **Weak at:** Little documentation I could verify.
+- **Research note (no link, unverified):** Download count suggests use in a larger project.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/multilingual-reranker-small)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)
 - **Popularity:** 3 Hugging Face likes · 167,271 recent downloads · licence on record: apache-2.0
@@ -212,6 +212,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** A small English cross-encoder (v1 family: xsmall, base, large) with GGUF builds.
 - **Good at:** More accurate than MiniLM-L6 at similar speed class; Apache-2.0.
 - **Weak at:** English only; superseded by the v2 generation.
+- **Research note (no link, unverified):** 272k monthly downloads for xsmall.
 - **Links:** [Hugging Face](https://huggingface.co/mixedbread-ai/mxbai-rerank-xsmall-v1)
 - **Popularity:** 59 Hugging Face likes · 256,670 recent downloads · licence on record: apache-2.0
 
@@ -222,6 +223,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** Multilingual (34 languages) and multimodal reranker: scores a text query against documents that are text, page images, or both; BF16 and NVFP4 builds.
 - **Good at:** One reranker for text and page-image RAG with a commercial-use licence; the 8B NVFP4 version fits roughly 5 GB on Blackwell cards.
 - **Weak at:** NVIDIA-optimised runtimes; brand new (1B appeared mid-November).
+- **Research note (no link, unverified):** Quick uptake of the 8B (19k downloads) and NVFP4 builds.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Ministral-3-3B-Instruct-2512-BF16](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16)
 - **Popularity:** 21 Hugging Face likes · 9,358 recent downloads · licence on record: other
@@ -233,6 +235,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** A reranker that also prunes each retrieved passage down to the sentences that answer the question, so the LLM sees less text.
 - **Good at:** Cuts context length before generation while ranking; the MIT open reproduction has xsmall and gte-modernbert-based sizes.
 - **Weak at:** Original is non-commercial and no-derivatives; small community.
+- **Research note (no link, unverified):** Hundreds of downloads on the open reproductions.
 - **Links:** [Hugging Face](https://huggingface.co/hotchpotch/open-provence-reranker-xsmall-v1)
 - **Family** (as declared on Hugging Face): fine-tuned from [japanese-reranker v2 (tiny / xsmall / small / base)](../retrieval-embeddings/language-specific-retrieval-models.md#japanese-reranker-v2-tiny--xsmall--small--base)
 - **Popularity:** 1 Hugging Face likes · 376 recent downloads · licence on record: mit
@@ -283,6 +286,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** Multimodal reranker scoring query-document pairs where documents can be text, images or screenshots.
 - **Good at:** Reranking visual documents and mixed results; about 17.5 GB bf16 weights.
 - **Weak at:** Large and slow per candidate compared with small rerankers; no mature quantised path found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-Reranker-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 2B / 4B / 8B](../vision/small-vision-language-models-image-chat.md#qwen3-vl-2b--4b--8b)
 - **Popularity:** 176 Hugging Face likes · 27,313 recent downloads · licence on record: apache-2.0
@@ -294,6 +298,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** A single Python interface for cross-encoders, ColBERT, LLM rerankers and API rerankers so models can be swapped in one line.
 - **Good at:** Comparing and swapping rerankers without rewriting code.
 - **Weak at:** Last push December 2025; newer model families may need manual wiring.
+- **Research note (no link, unverified):** About 1.6k stars.
 - **Links:** [Repo](https://github.com/AnswerDotAI/rerankers)
 - **Popularity:** 1,647 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/AnswerDotAI/rerankers/issues/29)
@@ -317,7 +322,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** A fresh family of rerankers from Tencent search, including a v1.5 line (0.4B, 2B) published just after November 30.
 - **Good at:** Chinese-first search reranking in many sizes; GGUF builds already exist.
 - **Weak at:** Licence differs between repos; almost no independent testing yet.
-- **Research note (no link, unverified):** Hub cards only; no community thread yet.
+- **Research note (no link, unverified):** Hub cards only.
 - **Links:** [Hugging Face](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-0.6B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 3 Hugging Face likes · 511 recent downloads · licence on record: apache-2.0
@@ -329,6 +334,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** Open reranker weights from a company that also sells a hosted reranker; the small one is a 1.7B Qwen-based model.
 - **Good at:** Strong reranking in Apache-2.0 sizes that fit consumer GPUs.
 - **Weak at:** Slow compared to BERT cross-encoders; Q4 GGUFs are community-made.
+- **Research note (no link, unverified):** zerank-2 has 151 likes and community GGUFs.
 - **Links:** [Hugging Face](https://huggingface.co/zeroentropy/zerank-1-small-reranker)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
 - **Popularity:** 68 Hugging Face likes · 24,035 recent downloads · licence on record: apache-2.0

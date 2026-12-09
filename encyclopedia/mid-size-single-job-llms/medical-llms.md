@@ -45,7 +45,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Medical LLM trained from a base model with an RL-only recipe ('SeedRL') in one stage; thinking is on by default and it outputs a think block before the answer. English and Chinese.
 - **Good at:** Bilingual medical reasoning; a 9B vision variant exists.
 - **Weak at:** Thinking-by-default makes answers long; little community feedback yet.
-- **Research note (no link, unverified):** The GitHub repo has a single housekeeping issue; no real user reports found.
+- **Research note (no link, unverified):** The GitHub repo has a single housekeeping issue.
 - **Links:** [Hugging Face](https://huggingface.co/FreedomIntelligence/HuatuoGPT-3-8B) · [Repo](https://github.com/FreedomIntelligence/HuatuoGPT-3)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base)
 - **Popularity:** 35 GitHub stars · 10 Hugging Face likes · 2,483 recent downloads · licence on record: apache-2.0
@@ -69,6 +69,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Medical multimodal LLM on Qwen2.5-VL covering imaging and text QA; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Medical VQA and report generation.
 - **Weak at:** Research use only; larger than most local medical models.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B)
 - **Popularity:** 84 Hugging Face likes · 1,684 recent downloads · licence on record: mit
 
@@ -105,6 +106,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Image-and-text medical assistant, instruction-tuned for chat (inferred from name and tags; model card is empty)
 - **Good at:** Not stated in the card
 - **Weak at:** Not stated in the card
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/medgemma-2-26B-A4B-it)
 
 ### MedGemma 2 E4B (instruction-tuned) GGUF
@@ -114,6 +116,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Multimodal medical question answering and reasoning over text and images, with some medical audio support, in a compact instruction-tuned model built on Gemma 4 for local and edge use.
 - **Good at:** Medical text and image comprehension, clinical-style reasoning, and running on a laptop or phone-class device in quantised GGUF form with a long context window.
 - **Weak at:** Not for clinical use; outputs can be wrong or incomplete and need expert checking. Not a substitute for a clinician.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/medgemma-2-E4B-it](https://huggingface.co/google/medgemma-2-E4B-it)
 
@@ -124,6 +127,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Multimodal 27B built on Gemma 3 for medical text and images; Q4_K_M GGUF is 16.5 GB (the text-only variant is the same size).
 - **Good at:** Medical question answering and report-style reasoning.
 - **Weak at:** Not for clinical decisions; Gemma 3 base is older than Gemma 4.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/medgemma-27b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt)
 - **Popularity:** 516 Hugging Face likes · 34,773 recent downloads · licence on record: other
@@ -147,7 +151,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Text-only medical models post-trained from Qwen3-4B-Thinking-2507 (and a 1.7B sibling) with supervised then reinforcement learning, built for on-device use through Tether's QVAC SDK; there are official GGUFs.
 - **Good at:** Claims better medical answers than much larger models while using fewer reasoning tokens, aimed at private on-device use.
 - **Weak at:** Brand new (NeurIPS 2026 paper); vendor claims only, no independent checks found.
-- **Research note (no link, unverified):** No community threads yet; released early November 2026 and still unexamined.
+- **Research note (no link, unverified):** Released early November 2026 and still unexamined.
 - **Links:** [Hugging Face](https://huggingface.co/qvac/MedPsy-4B) · [Repo](https://github.com/tether-ai-research/qvac-medpsy) · [Paper](https://arxiv.org/abs/2611.02011)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B-Thinking-2507](../mid-size-single-job-llms/small-math-reasoners.md#qwen3-4b-thinking-2507)
 - **Popularity:** 17 Hugging Face likes · 1,444 recent downloads · licence on record: apache-2.0
@@ -159,7 +163,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Qwen3 models whose weights were edited by hand (three attention-head output projections in the 1.7B) with no training, so that medical exam multiple-choice questions come back in the requested answer format, following the MIT CSAIL 'weight-space programming' idea.
 - **Good at:** A curiosity that shows format-following can be fixed by weight edits, at tiny size.
 - **Weak at:** Edits fix answer formatting, not medical knowledge; it is a research artefact.
-- **Research note (no link, unverified):** No threads yet; the card itself reports the gain with a confidence interval over the unedited model.
+- **Research note (no link, unverified):** The card itself reports the gain with a confidence interval over the unedited model.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMed/Qwen3-1.7B-WSP-Clinical)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b)
 - **Popularity:** 2 Hugging Face likes · 1,030 recent downloads · licence on record: apache-2.0
@@ -184,7 +188,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Community medical fine-tune of Cohere Tiny Aya Global, published as LoRA, FP16 and a Q3_K_M GGUF for phone-class hardware.
 - **Good at:** Multilingual medical Q&A at a tiny footprint.
 - **Weak at:** Non-commercial licence inherited from Tiny Aya; no clinical validation; one-person project.
-- **Research note (no link, unverified):** Just published (Nov 2026), a handful of likes; no discussion yet.
+- **Research note (no link, unverified):** Just published (Nov 2026), a handful of likes.
 - **Links:** [Hugging Face](https://huggingface.co/SushiOrbit/tinyaya-global-medical-fp16)
 - **Family** (as declared on Hugging Face): fine-tuned from [Tiny Aya (global, earth, fire, water)](../mid-size-single-job-llms/multilingual-small-chat.md#tiny-aya-global-earth-fire-water)
 - **Popularity:** 2 Hugging Face likes · 254 recent downloads · licence on record: cc-by-nc-4.0
@@ -209,6 +213,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Medical reasoning 32B preview; Q4_K_M GGUF is 19.8 GB.
 - **Good at:** Clinical-style text reasoning.
 - **Weak at:** Preview; superseded by the 8B II-Medical line already listed.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intelligent-Internet/II-Medical-32B-Preview)
 - **Popularity:** 53 Hugging Face likes · 520 recent downloads · licence on record: apache-2.0
 
@@ -219,7 +224,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Clinically aligned Llama-3 8B (and 70B) instruct models; the card states they are not ready for real clinical use.
 - **Good at:** A 2024 open clinical-chat baseline.
 - **Weak at:** Aged; superseded by Qwen3-based medical models.
-- **Research note (no link, unverified):** Not discussed in 2026 threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/m42-health/Llama3-Med42-8B)
 - **Popularity:** 102 Hugging Face likes · 1,922 recent downloads · licence on record: llama3
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The Med42-v2 suite of models is not ready for real clinical use.” [source](https://huggingface.co/m42-health/Llama3-Med42-8B)
@@ -231,7 +236,7 @@ Open models that fit 16 GB and are cleared for anything beyond research and draf
 - **What it does:** Llama-3-8B biomedical instruct model tuned with DPO and distillation data; a GGUF exists.
 - **Good at:** Was a widely cited open biomedical baseline in 2024.
 - **Weak at:** Aged base (Llama 3), no updates since early 2025, Llama-licence restrictions.
-- **Research note (no link, unverified):** No usable threads (card pages restrict API access); now cited mostly as history.
+- **Research note (no link, unverified):** Now cited mostly as history.
 - **Links:** [Hugging Face](https://huggingface.co/aaditya/Llama3-OpenBioLLM-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Meta-Llama-3-8B](https://huggingface.co/meta-llama/Meta-Llama-3-8B)
 - **Popularity:** 255 Hugging Face likes · 1,963 recent downloads · licence on record: llama3

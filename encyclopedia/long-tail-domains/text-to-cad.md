@@ -48,6 +48,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Qwen3-32B fine-tuned to write CadQuery scripts from text prompts; community GGUF of the merged weights.
 - **Good at:** Generating parametric CadQuery code for simple parts.
 - **Weak at:** Single community fine-tune; no peer review; output needs checking by running the script.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/berkelium-qwen3-32b-cadquery-v1-merged-GGUF)
 - **Family** (as declared on Hugging Face): adapter on [Mhaquehaque/berkelium-qwen3-32b-cadquery-v1-merged](https://huggingface.co/Mhaquehaque/berkelium-qwen3-32b-cadquery-v1-merged)
 - **Popularity:** 320 recent downloads · licence on record: other
@@ -99,7 +100,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Qwen2-VL-2B fine-tune that converts multi-view CAD renders into runnable CadQuery, trained on the CADEvolve dataset.
 - **Good at:** Image-to-CadQuery with a permissive licence
 - **Weak at:** Card lists no limitations or evaluation details
-- **Research note (no link, unverified):** Small following (about 110 downloads); no threads.
+- **Research note (no link, unverified):** Small following (about 110 downloads).
 - **Links:** [Hugging Face](https://huggingface.co/kulibinai/cadevolve-rl1)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct)
 - **Popularity:** 6 Hugging Face likes · 112 recent downloads · licence on record: apache-2.0
@@ -151,7 +152,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Local-first web app that makes OpenSCAD models from prompts in a sandbox (Bubblewrap), with a Three.js viewer and 3MF/STL export. Can run entirely on Ollama or use cloud providers.
 - **Good at:** Genuinely offline option with sandboxed builds
 - **Weak at:** Linux/WSL2 only, no auth on the local server, tiny project
-- **Research note (no link, unverified):** No outside threads; the README example uses a 27B Ollama model, so hardware needs depend on your pick.
+- **Research note (no link, unverified):** The README example uses a 27B Ollama model, so hardware needs depend on your pick.
 - **Links:** [Repo](https://github.com/neuronaline/local-ai-cad-agent)
 - **Popularity:** 19 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A local-first web application for creating and refining parametric 3D CAD models through natural language.” “Chat-Driven Parametric CAD: Authors and edits clean, parametric OpenSCAD (model.scad) from text prompts and reference images, with bundled BOSL2 support for threads, gears, fasteners, joiners, and edge rounding.” [source](https://github.com/neuronaline/local-ai-cad-agent)
@@ -178,7 +179,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Qwen3.5-9B fine-tune that writes OpenSCAD for brackets, enclosures and similar parts from text. GGUF and NVFP4 builds are published.
 - **Good at:** Fresh, popular GGUF (over 2,500 downloads) for local OpenSCAD experiments
 - **Weak at:** Card calls it an under-training preview using only about 11k samples; geometric artifacts and syntax errors are expected, so always render and check
-- **Research note (no link, unverified):** No outside discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/prithivMLmods/OpenSCAD-Code-Qwen3.5-Preview)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507](../agents-safety/tool-function-calling-small-llms.md#qwen35-small-family-08b-2b-4b-9b-and-qwen3-4b-instruct-2507)
 - **Popularity:** 1 Hugging Face likes · 31 recent downloads · licence on record: apache-2.0
@@ -192,7 +193,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Qwen2.5-Coder-7B fine-tuned for CadQuery, with GGUF and MLX 4-bit builds.
 - **Good at:** Ready-made GGUF/MLX for Mac and CPU users
 - **Weak at:** Non-commercial licence; no published limits
-- **Research note (no link, unverified):** Most-downloaded CadQuery GGUF I found (about 1,500), but no threads.
+- **Research note (no link, unverified):** Most-downloaded CadQuery GGUF found (about 1,500).
 - **Links:** [Hugging Face](https://huggingface.co/yuvit-batra/qwen2.5-coder-7b-cadquery-gguf)
 - **Family** (as declared on Hugging Face): quantized from [Qwen2.5-Coder-7B-Instruct](../documents-text/table-question-answering-legacy.md#qwen25-coder-7b-instruct)
 - **Popularity:** 5 Hugging Face likes · 1,475 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -218,7 +219,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Merged-LoRA fine-tune tuned for edits: given an instruction and existing OpenSCAD code it returns the full updated program.
 - **Good at:** Edit-style tasks on code similar to its training set
 - **Weak at:** Trained on about 139 samples, so it is narrow
-- **Research note (no link, unverified):** A few likes only; no threads.
+- **Research note (no link, unverified):** A few likes only.
 - **Links:** [Hugging Face](https://huggingface.co/Max2475/Qwen3.5-9B-OpenSCAD-Instruct)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507](../agents-safety/tool-function-calling-small-llms.md#qwen35-small-family-08b-2b-4b-9b-and-qwen3-4b-instruct-2507)
 - **Popularity:** 8 Hugging Face likes · 454 recent downloads · licence on record: apache-2.0
@@ -230,7 +231,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Qwen3.5-9B fine-tune for OpenSCAD code, quantised by mradermacher (Q2_K about 4 GB up to Q8_0 9.9 GB).
 - **Good at:** Many quant choices for 8 GB cards
 - **Weak at:** Card gives no training details or limits
-- **Research note (no link, unverified):** About 1,000 downloads of the GGUF; no discussion found.
+- **Research note (no link, unverified):** About 1,000 downloads of the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/ATinyGreenCell/scadcoder-qwen3.5-9b) · [Home](https://huggingface.co/mradermacher/scadcoder-qwen3.5-9b-v11-GGUF)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507](../agents-safety/tool-function-calling-small-llms.md#qwen35-small-family-08b-2b-4b-9b-and-qwen3-4b-instruct-2507)
 - **Popularity:** 1 Hugging Face likes · 19 recent downloads · licence on record: apache-2.0
@@ -242,7 +243,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Skills and a cad tool that let coding agents write build123d, render and check parts, then export STEP, STL, 3MF, DXF, drawings, KiCad and URDF. Works with any agent that supports plugins or skills.
 - **Good at:** Broad export and checking tooling (manufacturability, stress analysis) around the model
 - **Weak at:** It is a harness: quality depends entirely on the model you plug in; sends anonymous usage stats by default
-- **Research note (no link, unverified):** Very popular on GitHub (about 28k stars) but I found no discussion of how small local models fare with it.
+- **Research note (no link, unverified):** Very popular on GitHub (about 28k stars).
 - **Links:** [Repo](https://github.com/earthtojake/text-to-cad)
 - **Popularity:** 28,025 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Manufacturing checks: Whether a part can be machined, cut and bent, molded or 3D printed, measured against the process's rules, and what to change where it cannot.” [source](https://github.com/earthtojake/text-to-cad)
@@ -269,7 +270,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Reads eight rendered views (four front, four rear, 256 by 256) of a shape and writes executable CadQuery that rebuilds it. Trained on one million synthetic samples with no real CAD files.
 - **Good at:** Clean multi-view-to-CadQuery reconstruction; GGUF builds exist; one of the most-liked CAD models on the Hub
 - **Weak at:** Only tested on clean 8-view renders; photoreal or noisy images and multi-part assemblies are out of range; 4,096-token output limit
-- **Research note (no link, unverified):** Highly liked (about 100 likes) and quantised by community uploaders, but I found no practitioner threads.
+- **Research note (no link, unverified):** Highly liked (about 100 likes) and quantised by community uploaders.
 - **Links:** [Hugging Face](https://huggingface.co/ADSKAILab/Zero-To-CAD-Qwen3-VL-2B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL-2B-Instruct](../documents-text/document-question-answering-legacy.md#qwen3-vl-2b-instruct)
 - **Popularity:** 100 Hugging Face likes · 760 recent downloads · licence on record: apache-2.0
@@ -282,7 +283,7 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - **What it does:** Experimental image-to-CadQuery fine-tune of the 256M SmolVLM base.
 - **Good at:** Shows that even a 256M vision-language model can be pointed at CadQuery
 - **Weak at:** Experimental, 5,000-step run, no evaluation
-- **Research note (no link, unverified):** No threads; a proof of concept.
+- **Research note (no link, unverified):** A proof of concept.
 - **Links:** [Hugging Face](https://huggingface.co/ThomasTheMaker/SmolVLM-256M-Base-cadquery-5000-merged)
 - **Popularity:** 43 recent downloads
 
@@ -302,4 +303,4 @@ No open small model that reliably makes complex multi-feature parts from text; n
 - huggingface.co tags cadquery / openscad
 - arxiv Text2CAD-Bench and ProCAD style papers
 - github.com/CadQuery/cadquery and gumyr/build123d
-- r/LocalLLaMA and r/3Dprinting (not searched this run)
+- r/LocalLLaMA and r/3Dprinting (not searched)

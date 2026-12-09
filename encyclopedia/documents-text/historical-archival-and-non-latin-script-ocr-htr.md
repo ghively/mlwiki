@@ -105,7 +105,7 @@ Open HTR still lags hosted services on polygon and layout quality, shared ground
 - **What it does:** Hub-hosted Kraken recognition and segmentation models for Yiddish, Avestan and a base layout model, showing how per-script models are shared.
 - **Good at:** Fill gaps for scripts with no commercial support.
 - **Weak at:** Training data size and licence differ per model; quality evidence is thin.
-- **Research note (no link, unverified):** Hundreds to thousands of downloads suggest real use, but no write-ups were found.
+- **Research note (no link, unverified):** Hundreds to thousands of downloads suggest real use.
 - **Links:** [Hugging Face](https://huggingface.co/wjbmattingly/kraken-yiddish)
 - **Popularity:** 831 recent downloads
 

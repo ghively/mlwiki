@@ -39,7 +39,7 @@ No open, pre-trained behavioural fraud or UEBA model that transfers across produ
 - **What it does:** Multilingual text classifier for fraud with continuous learning; typical of Hub fraud models that classify messages rather than score behaviour.
 - **Good at:** Small and updateable.
 - **Weak at:** Text only; does not look at account behaviour.
-- **Research note (no link, unverified):** 384 downloads; I did not read the card in full.
+- **Research note (no link, unverified):** 384 downloads; the research did not read the card in full.
 - **Links:** [Hugging Face](https://huggingface.co/adaptive-classifier/fraud-detection)
 - **Popularity:** 386 recent downloads · licence on record: apache-2.0
 
@@ -75,6 +75,7 @@ No open, pre-trained behavioural fraud or UEBA model that transfers across produ
 - **What it does:** Kubernetes-native open UEBA framework with Next.js frontend, FastAPI backend, PostgreSQL, Elasticsearch and Spark, plus a community model hub; labelled beta at v0.0.2.
 - **Good at:** Open models you can inspect and swap; model marketplace concept.
 - **Weak at:** Heavy stack (Docker, kind, kubectl, Spark); beta; small catalogue (seven models).
+- **Research note (no link, unverified):** 529 stars and 281 forks.
 - **Links:** [Repo](https://github.com/GACWR/OpenUBA)
 - **Popularity:** 529 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenUBA v0.0.2 is a Kubernetes-native platform with a modular, cloud-native architecture.” [source](https://github.com/GACWR/OpenUBA)
@@ -110,7 +111,8 @@ No open, pre-trained behavioural fraud or UEBA model that transfers across produ
 
 - **What it does:** Streaming machine learning library whose algorithm families include anomaly detection, useful for scoring events one at a time as they arrive.
 - **Good at:** Learns incrementally with small memory.
-- **Weak at:** The page I read names no specific detectors.
+- **Weak at:** The page read names no specific detectors.
+- **Research note (no link, unverified):** 6.2k stars.
 - **Links:** [Repo](https://github.com/online-ml/river)
 - **Popularity:** 6,164 GitHub stars · licence on record: BSD-3-Clause
 
@@ -147,7 +149,7 @@ No open, pre-trained behavioural fraud or UEBA model that transfers across produ
 - **What it does:** Unsupervised UEBA on HTTP logs with Extended Isolation Forests; trains on about 40,000 requests and scores new ones through a UDP server, with adjustable per-feature danger weights in YAML.
 - **Good at:** Finds odd-but-allowed requests that signature tools miss.
 - **Weak at:** Early research project (25 stars); last visible activity 2023.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Egida-Kassandra/kassandra)
 - **Popularity:** 25 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Kassandra analyzes user activity and detects anomalous behaviour in HTTP requests that could be identified as non-malicious by other systems.” “Kassandra allows designing of anomaly detection policies.” [source](https://github.com/Egida-Kassandra/kassandra)

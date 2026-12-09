@@ -43,7 +43,6 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **What it does:** Small CRNN chord recogniser uploaded to the Hub with a permissive licence.
 - **Good at:** Permissive weights for hobby apps.
 - **Weak at:** No card detail read; unproven versus BTC or ChordMini.
-- **What people say:** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/shawon/alberto-chord-crnn)
 - **Discussion:** [1](https://huggingface.co/shawon/alberto-chord-crnn)
 - **Popularity:** 1 Hugging Face likes · 28 recent downloads · licence on record: cc-by-4.0
@@ -55,7 +54,6 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **What it does:** GGUF conversion of the BTC chord model for ggml-based runtimes.
 - **Good at:** Dependency-light CPU inference.
 - **Weak at:** Non-commercial licence tag on the conversion, which also sheds light on the unstated BTC weights licence.
-- **What people say:** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/cstr/btc-chords-GGUF)
 - **Discussion:** [1](https://huggingface.co/cstr/btc-chords-GGUF)
 - **Popularity:** 987 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -67,7 +65,7 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **What it does:** Rust port of Adam Stark's real-time chord recognition algorithm from his PhD thesis (chromagram plus template matching).
 - **Good at:** Real-time, tiny, embeddable.
 - **Weak at:** Limited chord types; GPL.
-- **Research note (no link, unverified):** No forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/VannRR/chord_detector)
 - **Popularity:** 5 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A Rust crate for real-time audio analysis: compute 12-bin chromagrams and detect musical chords with minimal latency.” [source](https://github.com/VannRR/chord_detector)
@@ -92,7 +90,6 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **What it does:** ONNX export of the ChordMini chord classifier for use without PyTorch.
 - **Good at:** Runs on CPU or in a browser/Node app.
 - **Weak at:** Mirror only; accuracy tracks upstream ChordMini; no card prose.
-- **What people say:** No threads found.
 - **Links:** [Hugging Face](https://huggingface.co/musetric/chordmini-onnx)
 - **Discussion:** [1](https://huggingface.co/musetric/chordmini-onnx)
 - **Popularity:** 2,139 recent downloads · licence on record: mit
@@ -118,7 +115,7 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **What it does:** Implementation of the ISMIR 2019 large-vocabulary chord transcription via chord structure decomposition, packaged as a Python library you install from GitHub.
 - **Good at:** Complex chord vocabularies; maintained MIT packaging of an older research model.
 - **Weak at:** No longer published on PyPI; weight terms inherit from the research release.
-- **Research note (no link, unverified):** No forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/openmirlab/lv-chordia)
 - **Popularity:** 22 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A high-quality chord recognition system capable of transcribing complex chord progressions from audio recordings using deep learning.” [source](https://github.com/openmirlab/lv-chordia)
@@ -152,7 +149,7 @@ No open model with clear commercial-use weights that handles bass, inversions an
 
 ### Sheet Sage
 
-**neural-model** · by Chris Donahue et al. · not verified in this pass params · memory need unknown · runs on nvidia, cpu · licence: not detected by GitHub (check repo) · released 2022-06 · maintained
+**neural-model** · by Chris Donahue et al. · not verified params · memory need unknown · runs on nvidia, cpu · licence: not detected by GitHub (check repo) · released 2022-06 · maintained
 
 - **What it does:** Transcribes pop songs to lead sheets containing melody and chords; runs via Docker on Linux. SheetSage2 variants appeared on Hugging Face in 2026.
 - **Good at:** Full lead-sheet output, not just chord labels.
@@ -220,7 +217,7 @@ No open model with clear commercial-use weights that handles bass, inversions an
 - **What it does:** Convolutional and recurrent estimators for music analysis, including chord estimation.
 - **Good at:** Permissive, clean API from a librosa maintainer.
 - **Weak at:** Last push May 2024; TensorFlow-era stack.
-- **Research note (no link, unverified):** No forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bmcfee/crema)
 - **Popularity:** 99 GitHub stars · licence on record: BSD-2-Clause
 

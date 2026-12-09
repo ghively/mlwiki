@@ -12,7 +12,7 @@ Document-level language ID is mature (fastText, GlotLID, Lingua, langid.py). Tok
 
 ## What's still missing
 
-No maintained open token-level code-switch tagger package for common pairs (Hinglish, Spanglish, Arabizi) was verified; the supervised checkpoints I could not confirm in this pass (the Hub search was rate limited) and community discussion could not be searched.
+No maintained open token-level code-switch tagger package for common pairs (Hinglish, Spanglish, Arabizi) was verified.
 
 ## At a glance
 
@@ -34,6 +34,7 @@ No maintained open token-level code-switch tagger package for common pairs (Hing
 - **What it does:** Pretrained fastText language identifier for 176 languages, available in a full and a compressed form.
 - **Good at:** Extremely small and fast; the default document-level ID in many data pipelines.
 - **Weak at:** No span or token-level output; limited to 176 languages.
+- **Research note (no link, unverified):** GlotLID positions itself as the wider-coverage successor.
 
 ### GlotLID
 

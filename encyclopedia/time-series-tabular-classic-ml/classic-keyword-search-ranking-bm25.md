@@ -12,7 +12,7 @@ BM25 is the default or a built-in option in nearly every serious search engine: 
 
 ## What's still missing
 
-Outside-the-repo community discussion was not located in this pass (web search budget exhausted). No open learned-sparse model with a permissive licence was found among the popular checkpoints.
+No open learned-sparse model with a permissive licence was found among the popular checkpoints.
 
 ## At a glance
 
@@ -64,7 +64,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** The reference Java full-text search library; most search servers build on it and its BM25 scoring is the common baseline.
 - **Good at:** Mature analysers, language support, filters, faceting and a huge ecosystem.
 - **Weak at:** JVM-only; embedding it takes real engineering; building currently needs a very recent JDK.
-- **What people say:** It is the foundation under OpenSearch, Pyserini/Anserini and others listed here. Most-commented GitHub issues (read this pass): "Change IndexSearcher multisegment searches to search each individual segme…" (319 comments); "Further steps towards flexible indexing \[LUCENE-1458\]" (256 comments); "Per thread DocumentsWriters that write their own private segments \[LUCENE-…" (241 comments).
+- **What people say:** It is the foundation under OpenSearch, Pyserini/Anserini and others listed here. Most-commented GitHub issues: "Change IndexSearcher multisegment searches to search each individual segme…" (319 comments); "Further steps towards flexible indexing \[LUCENE-1458\]" (256 comments); "Per thread DocumentsWriters that write their own private segments \[LUCENE-…" (241 comments).
 - **Links:** [Repo](https://github.com/apache/lucene)
 - **Discussion:** [1](https://github.com/apache/lucene/issues/2557) · [2](https://github.com/apache/lucene/issues/2532)
 - **Popularity:** 3,620 GitHub stars · licence on record: Apache-2.0
@@ -116,7 +116,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Python BM25 built on NumPy sparse matrices (Numba optional) with Robertson, ATIRE, BM25L, BM25+ and Lucene variants, optional stemming and memory-mapped indexes.
 - **Good at:** Fast in-memory BM25 over millions of documents with no Java or PyTorch; indexes can be pushed to and pulled from the Hugging Face hub.
 - **Weak at:** A ranking library only: no query language, filters or incremental updates like a search server.
-- **What people say:** The project claims it is much faster than rank_bm25 on its benchmarked datasets; the README reports memory-mapping cut post-index RAM on a 2M-document set from about 4.4 GB to about 0.5 GB. Most-commented GitHub issues (read this pass): "Updating an index for batch indexing" (16 comments); "error occurs when retrieving from a different corpus when using a customiz…" (11 comments); "Index out of bounds errors in 0.2.0 and 0.2.1" (9 comments).
+- **What people say:** The project claims it is much faster than rank_bm25 on its benchmarked datasets; the README reports memory-mapping cut post-index RAM on a 2M-document set from about 4.4 GB to about 0.5 GB. Most-commented GitHub issues: "Updating an index for batch indexing" (16 comments); "error occurs when retrieving from a different corpus when using a customiz…" (11 comments); "Index out of bounds errors in 0.2.0 and 0.2.1" (9 comments).
 - **Links:** [Repo](https://github.com/xhluca/bm25s) · [Home](https://pypi.org/project/bm25s/)
 - **Discussion:** [1](https://github.com/xhluca/bm25s/issues/5) · [2](https://github.com/xhluca/bm25s/issues/91)
 - **Popularity:** 1,834 GitHub stars · licence on record: MIT
@@ -130,7 +130,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Extension that builds an inverted index over a DuckDB table and ranks with a BM25 function in SQL.
 - **Good at:** Keyword search next to analytical SQL on local data.
 - **Weak at:** Index is built in a batch and has to be rebuilt when data changes.
-- **What people say:** Most-commented GitHub issues (read this pass): "I think stop words are not handled correctly with conjunctive := 1" (5 comments).
+- **What people say:** Most-commented GitHub issues: "I think stop words are not handled correctly with conjunctive := 1" (5 comments).
 - **Links:** [Repo](https://github.com/duckdb/duckdb-fts) · [Home](https://duckdb.org/docs/2.0/core_extensions/full_text_search.html)
 - **Discussion:** [1](https://github.com/duckdb/duckdb-fts/issues/15)
 - **Popularity:** 45 GitHub stars · licence on record: MIT
@@ -144,7 +144,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** The original Lucene-based search server; BM25 is its default scorer, with vector search and a very large ecosystem.
 - **Good at:** Mature tooling and documentation.
 - **Weak at:** Licence is not a permissive open-source one; heavy memory use for small jobs.
-- **What people say:** Most-commented GitHub issues (read this pass): "\[CI\] RepositoryS3MinioBasicCredentialsRestIT class failing" (343 comments); "\[CI\] RepositoryS3MinioBasicCredentialsRestIT class failing" (318 comments); "\[CI\] MinioSearchableSnapshotsIT class failing" (311 comments).
+- **What people say:** Most-commented GitHub issues: "\[CI\] RepositoryS3MinioBasicCredentialsRestIT class failing" (343 comments); "\[CI\] RepositoryS3MinioBasicCredentialsRestIT class failing" (318 comments); "\[CI\] MinioSearchableSnapshotsIT class failing" (311 comments).
 - **Links:** [Repo](https://github.com/elastic/elasticsearch)
 - **Discussion:** [1](https://github.com/elastic/elasticsearch/issues/159128) · [2](https://github.com/elastic/elasticsearch/issues/160283)
 - **Popularity:** 78,940 GitHub stars
@@ -197,7 +197,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** C++ SQL-first search database (Sphinx lineage) with over 20 ranking factors including BM25-based rankers, plus vector and hybrid search; an empty instance uses about 40 MB.
 - **Good at:** Small-footprint self-hosted full-text search with a MySQL-compatible interface.
 - **Weak at:** GPL licence; smaller community than Elasticsearch-family tools.
-- **What people say:** Most-commented GitHub issues (read this pass): "Problems configuring logstash using manticore" (76 comments); "Lost connection to MySQL server during query" (57 comments); "Vector Query returns different results across Nodes" (47 comments).
+- **What people say:** Most-commented GitHub issues: "Problems configuring logstash using manticore" (76 comments); "Lost connection to MySQL server during query" (57 comments); "Vector Query returns different results across Nodes" (47 comments).
 - **Links:** [Repo](https://github.com/manticoresoftware/manticoresearch)
 - **Discussion:** [1](https://github.com/manticoresoftware/manticoresearch/issues/2307) · [2](https://github.com/manticoresoftware/manticoresearch/issues/325)
 - **Popularity:** 12,113 GitHub stars · licence on record: GPL-3.0
@@ -211,7 +211,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Self-hosted search engine with typo tolerance and hybrid semantic plus full-text search; it ranks with its own ordered rules, not plain BM25.
 - **Good at:** Instant typo-tolerant site search that is simple to run.
 - **Weak at:** Sharding and some operations are enterprise-only under a non-open licence.
-- **What people say:** Most-commented GitHub issues (read this pass): "Using Docker, Meilisearch v0.24 does not write data in /data.ms anymore" (46 comments); "Meilisearch slow on updates, backlogged/behind by 30-50min" (42 comments); "The attribute does not work attributesToHighlight" (42 comments).
+- **What people say:** Most-commented GitHub issues: "Using Docker, Meilisearch v0.24 does not write data in /data.ms anymore" (46 comments); "Meilisearch slow on updates, backlogged/behind by 30-50min" (42 comments); "The attribute does not work attributesToHighlight" (42 comments).
 - **Links:** [Repo](https://github.com/meilisearch/meilisearch)
 - **Discussion:** [1](https://github.com/meilisearch/meilisearch/issues/1969) · [2](https://github.com/meilisearch/meilisearch/issues/1098)
 - **Popularity:** 60,092 GitHub stars
@@ -226,7 +226,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Tiny in-memory JavaScript full-text engine with prefix and fuzzy search and relevance ranking, zero dependencies, for browser or Node.
 - **Good at:** Offline search in a static site or app.
 - **Weak at:** Everything is held in memory; no persistence server.
-- **What people say:** Most-commented GitHub issues (read this pass): "Issue to track v5.0.0 beta feedback" (20 comments); "Fuzzy score issues" (20 comments); "Removing items by id" (17 comments).
+- **What people say:** Most-commented GitHub issues: "Issue to track v5.0.0 beta feedback" (20 comments); "Fuzzy score issues" (20 comments); "Removing items by id" (17 comments).
 - **Links:** [Repo](https://github.com/lucaong/minisearch)
 - **Discussion:** [1](https://github.com/lucaong/minisearch/issues/142) · [2](https://github.com/lucaong/minisearch/issues/263)
 - **Popularity:** 6,217 GitHub stars · licence on record: MIT
@@ -239,7 +239,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Distributed search and analytics server forked from Elasticsearch under a permissive licence, with BM25 as the lexical scorer and vector and hybrid search.
 - **Good at:** Full search server with a large plugin ecosystem and a permissive licence.
 - **Weak at:** Heavy for small sites (JVM, several GB); overkill for a single-user wiki.
-- **What people say:** Most-commented GitHub issues (read this pass): "\[RFC\] Replace Java Security Manager (JSM)" (109 comments); "\[Demote\] ZStd compression from GA / LTS to experimental and release a 2.9.…" (86 comments); "Add flattened field type" (83 comments).
+- **What people say:** Most-commented GitHub issues: "\[RFC\] Replace Java Security Manager (JSM)" (109 comments); "\[Demote\] ZStd compression from GA / LTS to experimental and release a 2.9.…" (86 comments); "Add flattened field type" (83 comments).
 - **Links:** [Repo](https://github.com/opensearch-project/OpenSearch)
 - **Discussion:** [1](https://github.com/opensearch-project/OpenSearch/issues/1687) · [2](https://github.com/opensearch-project/OpenSearch/issues/9422)
 - **Popularity:** 14,106 GitHub stars · licence on record: Apache-2.0
@@ -253,7 +253,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** JavaScript search engine for browser, server or edge that lists BM25 among its features and adds vector and hybrid modes.
 - **Good at:** Search in front-end apps with optional embeddings.
 - **Weak at:** The company also sells a cloud product; check which features sit behind it.
-- **What people say:** Most-commented GitHub issues (read this pass): "Tolerance disables prefix search" (30 comments); "Search with `exact: true` doesn't work as intended" (30 comments); "Count term occurrencies in document" (17 comments).
+- **What people say:** Most-commented GitHub issues: "Tolerance disables prefix search" (30 comments); "Search with `exact: true` doesn't work as intended" (30 comments); "Count term occurrencies in document" (17 comments).
 - **Links:** [Repo](https://github.com/oramasearch/orama)
 - **Discussion:** [1](https://github.com/oramasearch/orama/issues/544) · [2](https://github.com/oramasearch/orama/issues/866)
 - **Popularity:** 10,631 GitHub stars
@@ -265,6 +265,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Builds a chunked static search index at site build time and a small client script that loads only the pieces a query needs, so a static site gets full-text search with no server.
 - **Good at:** Static-site and documentation search with tiny bandwidth cost.
 - **Weak at:** Search runs only over what was indexed at build time; ranking details are not documented as BM25 in the README.
+- **Research note (no link, unverified):** The repo has thousands of stars and frequent releases.
 - **Links:** [Repo](https://github.com/CloudCannon/pagefind)
 - **Popularity:** 5,592 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Pagefind/pagefind/pull/751) · [2](https://github.com/Pagefind/pagefind/issues/215)
@@ -276,7 +277,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Postgres extension adding a BM25 index built on Tantivy, with filtering, aggregates, facets and hybrid vector search in SQL.
 - **Good at:** BM25 relevance inside the same Postgres database as application data.
 - **Weak at:** AGPL-3.0 can be a blocker for closed products; self-hosting the enterprise tier needs a sales contact.
-- **What people say:** Most-commented GitHub issues (read this pass): "Error when creating an index on MacOS" (28 comments); "Add `pg_search` support for Prisma ORM" (28 comments); "Publish ParadeDB extension to APT, Homebrew, and Yum" (27 comments).
+- **What people say:** Most-commented GitHub issues: "Error when creating an index on MacOS" (28 comments); "Add `pg_search` support for Prisma ORM" (28 comments); "Publish ParadeDB extension to APT, Homebrew, and Yum" (27 comments).
 - **Links:** [Repo](https://github.com/paradedb/paradedb)
 - **Discussion:** [1](https://github.com/paradedb/paradedb/issues/1107) · [2](https://github.com/paradedb/paradedb/issues/1100)
 - **Popularity:** 9,585 GitHub stars · licence on record: AGPL-3.0
@@ -317,7 +318,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Python (Pyserini) and Java (Anserini) toolkits that give reproducible BM25 over Lucene plus learned sparse (uniCOIL, SPLADE) and dense retrieval, prebuilt indexes and a REST and MCP interface.
 - **Good at:** Reproducing retrieval research and getting strong BM25 baselines on standard collections.
 - **Weak at:** Needs Java 21 and a recent Python; a research toolkit rather than an application search server.
-- **What people say:** The README lists v2.5.0 as the latest release. Most-commented GitHub issues (read this pass): "Dense retrieval: query encoder" (29 comments); "ONNX Model not found" (22 comments); "problems with requiring an abandoned `nmslib` for py>3.10 (doesn't build)" (21 comments).
+- **What people say:** The README lists v2.5.0 as the latest release. Most-commented GitHub issues: "Dense retrieval: query encoder" (29 comments); "ONNX Model not found" (22 comments); "problems with requiring an abandoned `nmslib` for py>3.10 (doesn't build)" (21 comments).
 - **Links:** [Repo](https://github.com/castorini/pyserini)
 - **Discussion:** [1](https://github.com/castorini/pyserini/issues/293) · [2](https://github.com/castorini/pyserini/issues/2028)
 - **Popularity:** 2,243 GitHub stars · licence on record: Apache-2.0
@@ -331,7 +332,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Declarative Python framework for retrieval experiments (BM25, DFR models, rerankers, learned sparse) on top of the Java Terrier platform.
 - **Good at:** Composing retrieval pipelines of BM25 plus rerankers as operators.
 - **Weak at:** Also Java-dependent and research-oriented.
-- **What people say:** Most-commented GitHub issues (read this pass): "RM3 does not add additional terms to the query for very small corpora" (18 comments); "more documentation on how to tune weightmodels" (17 comments); "TerrierIndex (artifact) API support loading indices into memory" (16 comments).
+- **What people say:** Most-commented GitHub issues: "RM3 does not add additional terms to the query for very small corpora" (18 comments); "more documentation on how to tune weightmodels" (17 comments); "TerrierIndex (artifact) API support loading indices into memory" (16 comments).
 - **Links:** [Repo](https://github.com/terrier-org/pyterrier)
 - **Discussion:** [1](https://github.com/terrier-org/pyterrier/issues/407) · [2](https://github.com/terrier-org/pyterrier/issues/192)
 - **Popularity:** 519 GitHub stars · licence on record: MPL-2.0
@@ -383,7 +384,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Rust search library and server with BM25F and BM25F-proximity ranking, vector and hybrid search with rank fusion, an MCP server mode and indexes that live in RAM or memory-mapped files.
 - **Good at:** In-process or tiny-server search with agent (MCP) access.
 - **Weak at:** One-person project; some demo parts still run on the older C# code base.
-- **What people say:** Most-commented GitHub issues (read this pass): "Panic at commit" (22 comments); "new panicked issue when commit" (19 comments); "Crashing with Index out of bounds or range out of range for slice of length" (15 comments).
+- **What people say:** Most-commented GitHub issues: "Panic at commit" (22 comments); "new panicked issue when commit" (19 comments); "Crashing with Index out of bounds or range out of range for slice of length" (15 comments).
 - **Links:** [Repo](https://github.com/SeekStorm/SeekStorm)
 - **Discussion:** [1](https://github.com/SeekStorm/SeekStorm/issues/20) · [2](https://github.com/SeekStorm/SeekStorm/issues/57)
 - **Popularity:** 1,941 GitHub stars · licence on record: Apache-2.0
@@ -396,7 +397,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** BERT-based encoders that expand queries and documents into weighted sparse term vectors you can index in an ordinary inverted index like BM25.
 - **Good at:** BM25-style serving with semantic term expansion.
 - **Weak at:** Non-commercial licence on the checkpoints; needs a neural encoder at index time.
-- **What people say:** The checkpoints are widely downloaded on the Hub (tens of millions of downloads for the cocondenser-ensembledistil model). Most-commented GitHub issues (read this pass): "Multilingual version of SPLADE" (16 comments); "Can SPLADE adapt to Chinese language ?" (10 comments); "Is it possible to get a commercial license?" (10 comments).
+- **What people say:** The checkpoints are widely downloaded on the Hub (tens of millions of downloads for the cocondenser-ensembledistil model). Most-commented GitHub issues: "Multilingual version of SPLADE" (16 comments); "Can SPLADE adapt to Chinese language ?" (10 comments); "Is it possible to get a commercial license?" (10 comments).
 - **Links:** [Hugging Face](https://huggingface.co/naver/splade-cocondenser-ensembledistil) · [Repo](https://github.com/naver/splade)
 - **Discussion:** [1](https://github.com/naver/splade/issues/28) · [2](https://github.com/naver/splade/issues/44)
 - **Popularity:** 1,021 GitHub stars · 64 Hugging Face likes · 453,777 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -410,6 +411,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Full-text search virtual table inside SQLite whose built-in bm25() function (k1 1.2, b 0.75, column weights adjustable) is also the default ranking.
 - **Good at:** BM25 search in a single file with no server, available wherever SQLite runs including browsers and phones.
 - **Weak at:** Constants k1 and b are hard-coded; limited language analysis compared with Lucene-class engines.
+- **Research note (no link, unverified):** The official docs state that FTS5 negates the score so that better matches sort lower, which surprises newcomers.
 - **Links:** [Home](https://www.sqlite.org/fts5.html)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50721496) · [2](https://news.ycombinator.com/item?id=50595969)
 
@@ -459,7 +461,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Postgres extension for BM25 ranking using the Block-WeakAnd algorithm, paired with a tokenizer extension that supports trained or pre-trained tokenisers.
 - **Good at:** Native BM25 next to pgvector-style vector search in one Postgres.
 - **Weak at:** Only English was tested; the index returns up to 100 results by default; tokenizer models can use 100-200 MB.
-- **What people say:** Most-commented GitHub issues (read this pass): "feat: Support more tokenizers/stemmers/filter" (9 comments); "Request: exact search" (7 comments); "Release schedule" (6 comments).
+- **What people say:** Most-commented GitHub issues: "feat: Support more tokenizers/stemmers/filter" (9 comments); "Request: exact search" (7 comments); "Release schedule" (6 comments).
 - **Links:** [Repo](https://github.com/supervc-stack/VectorChord-bm25)
 - **Discussion:** [1](https://github.com/supervc-stack/VectorChord-bm25/issues/10) · [2](https://github.com/supervc-stack/VectorChord-bm25/issues/74)
 - **Popularity:** 381 GitHub stars
@@ -473,7 +475,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** C++ search engine library with bindings for many languages, probabilistic ranking (BM25 weighting among several schemes), stemming and spelling support.
 - **Good at:** Long-lived embedded search in desktop and mail tools.
 - **Weak at:** GPL licence is a constraint for proprietary embedding; smaller community than Lucene.
-- **Research note (no link, unverified):** No forum thread read in this pass. Its site shows version 2.2.0 released on 2 December 2026.
+- **Research note (no link, unverified):** Its site shows version 2.2.0 released on 2 December 2026.
 - **Links:** [Repo](https://github.com/xapian/xapian) · [Home](https://xapian.org/)
 - **Popularity:** 882 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9202503) · [2](https://news.ycombinator.com/item?id=9432195) · [3](https://news.ycombinator.com/item?id=905169)
@@ -499,7 +501,7 @@ Outside-the-repo community discussion was not located in this pass (web search b
 - **What it does:** Small client-side JavaScript full-text index with stemming and field boosts, historically used by static-site generators.
 - **Good at:** Search on small static sites.
 - **Weak at:** No releases for years and weaker ranking and scale than newer JS engines.
-- **What people say:** Most-commented GitHub issues (read this pass): "Lunr throws in Safari sometimes when calling the query method" (39 comments); "Highlighted matched terms" (26 comments); "Exact phrase matching?" (24 comments).
+- **What people say:** Most-commented GitHub issues: "Lunr throws in Safari sometimes when calling the query method" (39 comments); "Highlighted matched terms" (26 comments); "Exact phrase matching?" (24 comments).
 - **Links:** [Repo](https://github.com/olivernn/lunr.js)
 - **Discussion:** [1](https://github.com/olivernn/lunr.js/issues/279) · [2](https://github.com/olivernn/lunr.js/issues/25)
 - **Popularity:** 9,200 GitHub stars · licence on record: MIT

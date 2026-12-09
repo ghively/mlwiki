@@ -21,7 +21,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 | [Gemma 3 27B IT QAT (Q4_0 GGUF)](#gemma-3-27b-it-qat-q4_0-gguf) | neural-model | 17 GB | 32 GB class | nvidia, apple, amd, cpu | Gemma terms | active |
 | [Gemma 4 26B-A4B IT (UD-Q4_K_M GGUF)](#gemma-4-26b-a4b-it-ud-q4_k_m-gguf) | neural-model | 19 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
 | [Gemma 4 31B IT (Q4_K_M GGUF)](#gemma-4-31b-it-q4_k_m-gguf) | neural-model | 21 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
-| [Gemma 4 vision (E2B, E4B, 12B, 26B-A4B) with token budgets](#gemma-4-vision-e2b-e4b-12b-26b-a4b-with-token-budgets) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | see model card (not verified in this pass) | active |
+| [Gemma 4 vision (E2B, E4B, 12B, 26B-A4B) with token budgets](#gemma-4-vision-e2b-e4b-12b-26b-a4b-with-token-budgets) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | see model card (not verified) | active |
 | [KoboldCpp](#koboldcpp) | tool-app | ? | ? | cpu, nvidia, amd, apple, phone | AGPL-3.0 | active |
 | [LiteRT-LM](#litert-lm) | library | ? | ? | cpu, phone, npu, browser | Apache-2.0 | active |
 | [llama-cpp-python](#llama-cpp-python) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
@@ -46,6 +46,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Quantisation-aware-trained 27B VLM; Q4_0 GGUF is 15.6 GB, ~17 GB with mmproj and context.
 - **Good at:** QAT keeps quality at Q4; fits a 24 GB GPU with room.
 - **Weak at:** Gemma licence terms, not OSI open.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
@@ -57,6 +58,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** MoE Gemma 4; UD-Q4_K_M GGUF is 16.9 GB, ~19 GB with context.
 - **Good at:** Fast MoE on 24 GB GPUs; fits with long context.
 - **Weak at:** Quantising KV cache can disable MTP speculative decoding.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
@@ -68,13 +70,14 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Dense Gemma 4 multimodal model; 18.3 GB Q4_K_M GGUF.
 - **Good at:** Strong dense model for 24 GB GPUs and 32 GB Macs.
 - **Weak at:** Needs a runtime build that supports Gemma 4 and its MTP drafter correctly.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 vision (E2B, E4B, 12B, 26B-A4B) with token budgets
 
-**neural-model** · by Google · E2B / E4B / 12B / 26B-A4B / 31B params · needs about 5.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple, phone · licence: see model card (not verified in this pass) · released 2026 · active
+**neural-model** · by Google · E2B / E4B / 12B / 26B-A4B / 31B params · needs about 5.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple, phone · licence: see model card (not verified) · released 2026 · active
 
 - **What it does:** A family of multimodal models whose visual token budget per image is selectable (70, 140, 280, 560 or 1120); E2B, E4B and 12B also take audio. Run in llama.cpp with a separate mmproj file.
 - **Good at:** Low budgets suit captioning and video; 560 or 1120 suit OCR and document parsing. E4B at 4-bit is quoted at roughly 5.5 to 6 GB of total memory.
@@ -114,6 +117,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Python bindings and an OpenAI-compatible server for llama.cpp. Vision works through chat handlers (LLaVA, Moondream, MiniCPM-V 2.6, Qwen2.5-VL, Gemma 4) and a generic mtmd handler for projector GGUFs.
 - **Good at:** Embedding a local VLM in Python code with JSON mode and function calling.
 - **Weak at:** Each vision model needs its own handler or the generic mtmd one; it follows llama.cpp rather than leading it.
+- **Research note (no link, unverified):** The README now lists Gemma 4, CUDA 13 and ROCm 7.2 wheels, which suggests it still tracks llama.cpp releases.
 - **Links:** [Repo](https://github.com/abetlen/llama-cpp-python)
 - **Popularity:** 10,709 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Text completion is available through the call and create_completion methods of the Llama class.” “The high-level API also provides a simple interface for chat completion.” [source](https://github.com/abetlen/llama-cpp-python)
@@ -195,6 +199,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** A local model runner with a CLI and REST API and a model library; vision models such as MiniCPM-V are pulled from its library and bundle their projector.
 - **Good at:** Easiest one-command start; hides the mmproj file entirely.
 - **Weak at:** Hides the image-token knobs, so budgeting is harder than in llama-server; the repo page did not describe its own vision engine.
+- **Research note (no link, unverified):** MiniCPM-V's README lists Ollama as a supported deployment path.
 - **Links:** [Repo](https://github.com/ollama/ollama)
 - **Popularity:** 188,919 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50728617) · [2](https://news.ycombinator.com/item?id=50728838) · [3](https://news.ycombinator.com/item?id=50729994)
@@ -217,6 +222,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** MoE vision-language model; 18.6 GB Q4_K_M plus mmproj.
 - **Good at:** Fast VLM on 32 GB Macs.
 - **Weak at:** Less accurate than the dense 32B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
@@ -228,6 +234,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Dense vision-language model; 19.8 GB Q4_K_M plus the mmproj projector and image-token budget.
 - **Good at:** Document and screenshot understanding.
 - **Weak at:** Large image budgets push it past 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -239,6 +246,7 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** A GPU serving engine that bounds image cost with --limit-mm-per-prompt (for example 2 images, or 0 to switch vision off) and prunes video tokens with --video-pruning-rate.
 - **Good at:** Batched serving of VLMs to many clients on a single GPU.
 - **Weak at:** The docs page read does not document a direct per-image token cap; max_model_len often has to be lowered to fit smaller GPUs.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://docs.vllm.ai/en/latest/features/multimodal_inputs.html)
 
 ## Where to watch

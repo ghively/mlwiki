@@ -8,7 +8,7 @@ Detects coughs and classifies heart sounds and lung sounds from microphones or d
 
 ## State of play
 
-Open work splits into foundation models (Google's gated HeAR, trained on health sounds, and OPERA, trained on respiratory audio), fine-tuned general audio transformers (AST on the ICBHI lung-sound set) and classical pipelines (the PhysioNet 2016 heart-sound segmentation plus feature classifiers). Public datasets are small and licences vary, so results rarely carry over to new devices or clinics. Many GitHub and Hub uploads are student projects with a few downloads. None of the open models I found is a cleared clinical device, and none should be treated as one.
+Open work splits into foundation models (Google's gated HeAR, trained on health sounds, and OPERA, trained on respiratory audio), fine-tuned general audio transformers (AST on the ICBHI lung-sound set) and classical pipelines (the PhysioNet 2016 heart-sound segmentation plus feature classifiers). Public datasets are small and licences vary, so results rarely carry over to new devices or clinics. Many GitHub and Hub uploads are student projects with a few downloads. None of the open models found is a cleared clinical device, and none should be treated as one.
 
 ## What's still missing
 
@@ -36,6 +36,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 - **What it does:** Hugging Face uploads (for example Vladimirlv and ParasaPicha model repos) that fine-tune AST, wav2vec2 or HuBERT for normal-versus-abnormal heart sounds.
 - **Good at:** Quick starting points for experiments with the Hub audio-classification pipeline.
 - **Weak at:** Cards are sparse, downloads are in the tens, and training data and splits are often unclear.
+- **Research note (no link, unverified):** Treat as student-grade experiments.
 - **Links:** [Hugging Face](https://huggingface.co/Vladimirlv/ast-finetuned-audioset-10-10-0.4593-heart-sounds)
 - **Family** (as declared on Hugging Face): fine-tuned from [Audio Spectrogram Transformer (AudioSet)](../speech-audio/rich-transcription-emotion-events-dialects.md#audio-spectrogram-transformer-audioset)
 - **Popularity:** 2 Hugging Face likes · 26 recent downloads · licence on record: bsd-3-clause
@@ -59,8 +60,8 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 
 - **What it does:** Embedding model trained on more than 300 million 2-second clips of coughs, breathing, throat clearing, laughs and speech, meant for classifiers on small labelled sets such as TB, COPD or cough detection.
 - **Good at:** Starting point for health-sound classifiers when you have little labelled data; Google lists event detection (coughs, wheezes, snores) and respiratory severity as intended uses.
-- **Weak at:** Access must be requested, the terms are not a standard open licence, and I could not read the card to confirm limits or size.
-- **Research note (no link, unverified):** No forum threads found; the PyTorch port shows only about a thousand downloads, so practitioner experience is thin.
+- **Weak at:** Access must be requested, the terms are not a standard open licence, and the research could not read the card to confirm limits or size.
+- **Research note (no link, unverified):** The PyTorch port shows only about a thousand downloads, so practitioner experience is thin.
 - **Links:** [Hugging Face](https://huggingface.co/google/hear-pytorch) · [Home](https://developers.google.com/health-ai-developer-foundations/hear)
 - **Popularity:** 33 Hugging Face likes · 1,043 recent downloads · licence on record: other
 
@@ -97,6 +98,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 - **What it does:** Classical pipelines that turn lung or cough audio into wavelet or MFCC features and classify with an SVM or boosted trees, for example a stacked-autoencoder plus SVM lung-sound project.
 - **Good at:** Tiny models that run on microcontrollers and phones and are easy to inspect.
 - **Weak at:** Hand-built features struggle with new recording devices and noise.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/adnanhf/Lung-Sounds-Classification-SAE-SVM)
 - **Popularity:** 6 GitHub stars · licence on record: Unlicense
 
@@ -118,6 +120,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 - **What it does:** MATLAB (and Octave for the older variant) sample entry that segments heart sounds with Springer's hidden semi-Markov model, extracts 20 timing features and classifies with logistic regression, alongside 3,126 training recordings at 2 kHz.
 - **Good at:** A transparent, tiny, non-neural baseline and the standard public heart-sound dataset.
 - **Weak at:** Ten years old, MATLAB based, recordings from a handful of sources.
+- **Research note (no link, unverified):** Used as the reference baseline in many later papers and student repos.
 - **Links:** [Home](https://physionet.org/content/challenge-2016/1.0.0/)
 
 ## Where to watch

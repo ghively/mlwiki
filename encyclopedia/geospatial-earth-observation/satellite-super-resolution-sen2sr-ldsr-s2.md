@@ -152,6 +152,7 @@ No open super-resolution model is validated against real 2.5 m ground truth at g
 - **What it does:** Self-supervised single-image super-resolution for Sentinel-2 L1B imagery that exploits detector overlap and band parallax to avoid needing high-resolution ground truth.
 - **Good at:** A ground-truth-free approach for real Sentinel-2 data.
 - **Weak at:** Works on L1B products which few people have; not updated since 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/centreborelli/L1BSR)
 - **Popularity:** 42 GitHub stars · licence on record: GPL-3.0
 
@@ -162,6 +163,7 @@ No open super-resolution model is validated against real 2.5 m ground truth at g
 - **What it does:** A benchmark and metric toolkit for real-world Sentinel-2 super-resolution, built to check consistency and hallucination rather than just sharpness.
 - **Good at:** Checking whether a super-resolution model invents detail before trusting its output.
 - **Weak at:** Last updated in 2025; focuses on Sentinel-2.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ESAOpenSR/opensr-test)
 - **Popularity:** 58 GitHub stars · licence on record: MIT
 

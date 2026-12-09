@@ -75,7 +75,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Multi-direction biprojection abliteration (K=4) of Gemma 4 12B in BF16, FP8, NVFP4 and MLX 4-bit and 8-bit builds, aimed at DGX Spark and Blackwell serving with vLLM.
 - **Good at:** Capability-preserving, low-drift claims with serving recipes for new NVIDIA hardware.
 - **Weak at:** Build family is aimed at Blackwell and Mac more than at 16 GB GGUF users; the MLX FP4 is the realistic small build.
-- **Research note (no link, unverified):** Only download counts; no threads yet.
+- **Research note (no link, unverified):** Only download counts.
 - **Links:** [Hugging Face](https://huggingface.co/AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-BF16)
 - **Family** (as declared on Hugging Face): fine-tuned from [Gemma-4-12B-it](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-12b-it)
 - **Popularity:** 35 Hugging Face likes · 183,509 recent downloads · licence on record: gemma
@@ -87,6 +87,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Heretic-processed Gemma 4 31B; Q4_K_M GGUF is 18.7 GB.
 - **Good at:** Uncensored chat on a 32 GB machine.
 - **Weak at:** Community conversion; quality varies.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [llmfan46/gemma-4-31B-it-uncensored-heretic-v1](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1)
 - **Popularity:** 214 Hugging Face likes · 130,319 recent downloads · licence on record: apache-2.0
@@ -123,6 +124,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Refusal-direction-ablated Qwen3.5 27B; Q4_K_M GGUF is 16.5 GB.
 - **Good at:** Removes most refusals while keeping the base model's skills.
 - **Weak at:** Abliteration can reduce quality slightly.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
 - **Popularity:** 173 Hugging Face likes · 21,422 recent downloads · licence on record: apache-2.0
@@ -147,6 +149,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Abliterated Qwen3.6 MoE with an MTP head for speculative decoding; Q4 size near 22 GB (base is 22.7 GB).
 - **Good at:** Fast uncensored MoE on 32 GB.
 - **Weak at:** Footprint estimated from the base model's Q4.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
 - **Popularity:** 157 Hugging Face likes · 2,189,876 recent downloads · licence on record: apache-2.0
@@ -158,6 +161,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Uncensored builds of Thinking Machines' looped-core MoE (text and image input) as a LoRA adapter plus pre-merged GGUFs; IQ4_XS is 15.1 GB and IQ3_S 13.3 GB.
 - **Good at:** A very new, high-download build that fits 16 GB only at Q3 to IQ4_XS.
 - **Weak at:** Tight fit; new and lightly evaluated.
+- **Research note (no link, unverified):** It has over a million downloads in days, but no threads have been read.
 - **Links:** [Hugging Face](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF)
 - **Family** (as declared on Hugging Face): adapter on [Inkling 2 Mini](../ecosystems-hubs-catalogs/hugging-face-hub.md#inkling-2-mini)
 - **Popularity:** 1,076 Hugging Face likes · 2,029,583 recent downloads · licence on record: apache-2.0
@@ -219,6 +223,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** An uncensored chat and reasoning model made by abliterating a Qwen4-based MoE model with a tensor-transplant method, with the refusal-related dense writers and routed expert down projections re-encoded in Strata's quantised block format. Also offered as llama.cpp-compatible GGUF builds at several quantisation tiers.
 - **Good at:** General chat and reasoning with long context, with fewer refusals than the base model. Quantised GGUF tiers allow running on consumer GPUs and CPUs.
 - **Weak at:** The native .strata packs are slower at prompt processing and have some engine feature limits, so the GGUF releases are recommended. Output quality depends on the chosen quantisation tier.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata)
 
 ### Qwen4-35B-A3B-Heretic-GGUF
@@ -228,6 +233,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Runs a Heretic-abliterated Qwen 4 mixture-of-experts model in several GGUF quantisations, including two hardware-aware mixed-precision builds, plus an optional small dense-only LoRA that further reduces refusals.
 - **Good at:** General chat and reasoning with far fewer refusals than the stock model, usable locally through llama.cpp at a range of memory sizes.
 - **Weak at:** The card says the LoRA version is not lossless: unfinished thinking blocks, some repetition loops and a small drop on hard science questions. Early V1 refusal counts were underestimated.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF)
 
 ### Qwen4-35B-A3B-UNCENSORED-GGUF
@@ -237,6 +243,7 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Runs as an uncensored vision-language chat and reasoning model in llama.cpp, with image and video input, optional multi-token draft decoding and swappable memory tables. Offered in Q8_0, Q6_K, Q4_K_M and IQ2_XXS quants.
 - **Good at:** Long-context chat and reasoning with few refusals, image and short video understanding, and tool calling.
 - **Weak at:** Its memory footprint is large for its active size, and the full-precision and higher quants need more memory than the smallest quant.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF)
 
 ### Qwythos-9B (uncensored base, Claude traces)

@@ -12,7 +12,7 @@ The classic engines are alive but quiet: CLIPS is public-domain software from NA
 
 ## What's still missing
 
-No maintained, permissively licensed Python Rete engine comparable to Drools or CLIPS: Experta is a small LGPL fork and PyKnow is dormant. Outside-the-repo community discussion was not reachable in this pass.
+No maintained, permissively licensed Python Rete engine comparable to Drools or CLIPS: Experta is a small LGPL fork and PyKnow is dormant.
 
 ## At a glance
 
@@ -56,7 +56,6 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Command-line event-driven automation: rulebooks watch event streams and run playbooks when rules match.
 - **Good at:** If-this-event-then-run-this-playbook infrastructure automation.
 - **Weak at:** Tied to Ansible; not a general rule engine.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/ansible/ansible-rulebook)
 - **Popularity:** 226 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40496456) · [2](https://news.ycombinator.com/item?id=39514569)
@@ -96,7 +95,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Rust authorisation policy language and engine for RBAC and ABAC rules with schema validation and a symbolic compiler that can verify policy properties.
 - **Good at:** Fast, analysable permission policies in a Rust or WebAssembly app.
 - **Weak at:** Authorisation only, not general business rules.
-- **Research note (no link, unverified):** No forum thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cedar-policy/cedar)
 - **Popularity:** 1,918 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Cedar is a language for writing and enforcing authorization policies in your applications.” [source](https://github.com/cedar-policy/cedar)
@@ -123,7 +122,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Forward-chaining rules engine in Clojure and ClojureScript with Java interop and a developer-centric approach to expert systems.
 - **Good at:** Rules next to data transformations in the Clojure ecosystem.
 - **Weak at:** Moved from Cerner to an Oracle samples repository; no stated maintenance status.
-- **Research note (no link, unverified):** No forum thread read in this pass; the repo shows 78 open issues.
+- **Research note (no link, unverified):** The repo shows 78 open issues.
 - **Links:** [Repo](https://github.com/oracle-samples/clara-rules)
 - **Popularity:** 1,236 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Clara is a forward-chaining rules engine written in Clojure(Script) with Java interoperability.” [source](https://github.com/oracle-samples/clara-rules)
@@ -136,7 +135,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** C-language production-rule system, the classic expert-system shell, with forward chaining on a Rete network, objects and a LISP-like rule language that embeds into C and other languages.
 - **Good at:** Compact, portable, fast forward-chaining rules with no dependencies and a permissive public-domain status.
 - **Weak at:** Old-school syntax and tooling; little modern ecosystem.
-- **Research note (no link, unverified):** No forum thread read in this pass. Its site lists 6.4.2 as the download and states it has been public domain since 1996.
+- **Research note (no link, unverified):** Its site lists 6.4.2 as the download and states it has been public domain since 1996.
 - **Links:** [Home](https://www.clipsrules.net/)
 
 ### Drools (Apache KIE)
@@ -146,7 +145,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Java business rules, decision-model (DMN) and complex-event-processing engine with a rule language (DRL), Excel decision tables, forward and backward chaining.
 - **Good at:** Large rule sets in JVM applications and DMN decision models.
 - **Weak at:** Heavyweight for small projects; tied to the JVM; project is in Apache incubation, which the ASF says does not imply stability.
-- **Research note (no link, unverified):** No forum thread read in this pass; GitHub also shows a kiegroup/drools fork pointing users back to the Apache repository.
+- **Research note (no link, unverified):** GitHub also shows a kiegroup/drools fork pointing users back to the Apache repository.
 - **Links:** [Repo](https://github.com/apache/incubator-kie-drools)
 - **Popularity:** 6,343 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Drools — a rule engine, DMN engine, and complex event processing (CEP) engine for Java.” “The rule engine in Drools is a business rule management system with a forward-chaining and backward-chaining inference, allowing fast and reliable evaluation of business rules and complex event processing.” [source](https://github.com/apache/incubator-kie-drools)
@@ -160,7 +159,6 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Polyglot (Python, Node.js, Ruby) rules micro-framework with a C core doing Rete-style forward chaining, flowcharts and statecharts; Redis is optional in version 2.
 - **Good at:** Event-driven rules and state machines with durable state.
 - **Weak at:** No maintenance statement; small contributor base.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/jruizgit/rules)
 - **Popularity:** 1,303 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A full forward chaining implementation (Rete) is used to evaluate facts and events in real time.” [source](https://github.com/jruizgit/rules)
@@ -173,7 +171,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Rust business-rules engine that evaluates decisions stored as portable JSON (decision tables, expression graphs, switches), with bindings for Node, Python, Go, Java, Kotlin, .NET, Swift and Android.
 - **Good at:** Embedding readable decision tables in apps with microsecond-scale evaluation (per the project).
 - **Weak at:** The maintainers are not currently accepting code contributions beyond docs and tests; the visual editor and governance tooling sit in the commercial platform.
-- **Research note (no link, unverified):** No outside thread read; the README describes version 2.0 as the first stable release of the new engine line.
+- **Research note (no link, unverified):** The README describes version 2.0 as the first stable release of the new engine line.
 - **Links:** [Repo](https://github.com/gorules/zen)
 - **Popularity:** 2,171 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44729363) · [2](https://github.com/gorules/zen/issues/143)
@@ -185,7 +183,6 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Go rule engine with its own rule language (GRL) for forward-chaining on Go structs.
 - **Good at:** Rules embedded in Go services.
 - **Weak at:** Last release in 2025; modest community.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/hyperjumptech/grule-rule-engine)
 - **Popularity:** 2,540 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Grule is a Rule Engine library for the Go (Golang) programming language.” [source](https://github.com/hyperjumptech/grule-rule-engine)
@@ -198,7 +195,6 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Home-automation platforms whose trigger-condition-action automations, flow editors and rule engines are the everyday rule engines on local servers.
 - **Good at:** Local, readable rules for devices and events on a Raspberry Pi-class machine.
 - **Weak at:** General business-rule features such as large decision tables are not their focus.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://github.com/node-red/node-red)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/home-assistant/core/pull/156090) · [2](https://github.com/home-assistant/core/pull/176238)
@@ -210,7 +206,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Lightweight JavaScript rules engine where rules, conditions (nested all/any) and events are JSON, with async facts and no eval(); about 17 KB gzipped.
 - **Good at:** Rules stored in a database and evaluated in Node or the browser.
 - **Weak at:** Last tagged release in late 2023; no UI.
-- **Research note (no link, unverified):** No forum thread read in this pass; the repo has about 3.2k stars and 61 open issues.
+- **Research note (no link, unverified):** The repo has about 3.2k stars and 61 open issues.
 - **Links:** [Repo](https://github.com/CacheControl/json-rules-engine)
 - **Popularity:** 3,153 GitHub stars · licence on record: ISC
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This example demonstrates an engine for detecting whether a basketball player has fouled out (a player who commits five personal fouls over the course of a 40-minute game, or six in a 48-minute game, fouls out).” [source](https://github.com/CacheControl/json-rules-engine)
@@ -264,7 +260,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** General-purpose policy engine where services ask OPA for allow/deny or richer decisions evaluated from Rego rules; embeddable as a Go library, REST service or WebAssembly module.
 - **Good at:** Policy as code for Kubernetes, APIs and infrastructure with a graduated CNCF project behind it.
 - **Weak at:** Rego has its own learning curve.
-- **Research note (no link, unverified):** No forum thread read in this pass; the repo carries a published third-party security audit and about 260 open issues.
+- **Research note (no link, unverified):** The repo carries a published third-party security audit and about 260 open issues.
 - **Links:** [Repo](https://github.com/open-policy-agent/opa)
 - **Popularity:** 12,557 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49935247) · [2](https://news.ycombinator.com/item?id=49935467) · [3](https://news.ycombinator.com/item?id=48897592)
@@ -290,7 +286,6 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Probabilistic logic programming: Prolog-style rules whose facts carry probabilities, with exact inference by weighted model counting and learning from partial interpretations.
 - **Good at:** Uncertain-knowledge reasoning with readable rules.
 - **Weak at:** Inference cost grows with program complexity.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/ML-KULeuven/problog)
 - **Popularity:** 433 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The engine tackles several tasks such as computing the marginals given evidence and learning from (partial) interpretations.” [source](https://github.com/ML-KULeuven/problog)
@@ -303,7 +298,6 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Lightweight optionally typed expression language with a custom grammar for filtering and matching Python objects safely.
 - **Good at:** User-supplied filter expressions evaluated safely without eval.
 - **Weak at:** Expression filtering rather than a full inference engine.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/zeroSteiner/rule-engine)
 - **Popularity:** 605 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/zeroSteiner/rule-engine/pull/41) · [2](https://github.com/zeroSteiner/rule-engine/issues/38) · [3](https://github.com/zeroSteiner/rule-engine/pull/35) · [4](https://github.com/zeroSteiner/rule-engine/issues/32) · [5](https://github.com/zeroSteiner/rule-engine/issues/55)
@@ -315,7 +309,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Modern ISO-conformant Prolog implementations: Scryer is mostly Rust with built-in CLP(Z) and CLP(B), tabling and a basic WebAssembly build; Trealla is a compact interpreter in C.
 - **Good at:** Small, standards-focused Prolog runtimes you can embed or run in the browser.
 - **Weak at:** Younger than SWI-Prolog; Scryer is still finishing a compacting garbage collector.
-- **Research note (no link, unverified):** No forum thread read in this pass; the Scryer README lists a reasoning engine used by a Belgian company and a doc generator as applications.
+- **Research note (no link, unverified):** The Scryer README lists a reasoning engine used by a Belgian company and a doc generator as applications.
 - **Links:** [Repo](https://github.com/mthom/scryer-prolog) · [Home](https://github.com/trealla-prolog/trealla-prolog)
 - **Popularity:** 2,481 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/mthom/scryer-prolog/pull/1880) · [2](https://github.com/mthom/scryer-prolog/pull/2465) · [3](https://github.com/mthom/scryer-prolog/pull/3394)
@@ -327,7 +321,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Datalog variant that compiles logic specifications into parallel C++ programs, built for program-analysis and large relational reasoning, with provenance and profiling tools.
 - **Good at:** Fast bottom-up Datalog over millions of facts.
 - **Weak at:** A tool-designer's language with a C++ toolchain.
-- **Research note (no link, unverified):** No forum thread read in this pass; the repo shows 124 open issues and very active development.
+- **Research note (no link, unverified):** The repo shows 124 open issues and very active development.
 - **Links:** [Repo](https://github.com/souffle-lang/souffle)
 - **Popularity:** 1,200 GitHub stars · licence on record: UPL-1.0
 - **Discussions that name it:** [1](https://github.com/souffle-lang/souffle/pull/1133) · [2](https://github.com/souffle-lang/souffle/pull/1115) · [3](https://github.com/souffle-lang/souffle/pull/1440)
@@ -353,7 +347,6 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Full Prolog system with modules, threads, a debugger and tooling, and a WebAssembly build with an npm JavaScript API; the practical default for logic programming and knowledge-based rules.
 - **Good at:** Expert-system style backward chaining and symbolic reasoning, increasingly used to give LLMs a deterministic reasoning back end.
 - **Weak at:** Prolog's declarative style takes learning; performance tuning needs care.
-- **Research note (no link, unverified):** No forum thread read in this pass.
 - **Links:** [Repo](https://github.com/SWI-Prolog/swipl-devel) · [Home](https://github.com/SWI-Prolog/swipl-devel)
 - **Popularity:** 1,323 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9280640) · [2](https://news.ycombinator.com/item?id=9275314) · [3](https://news.ycombinator.com/item?id=9275040)
@@ -365,7 +358,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Python DSL where developers define variables and actions in code and rules are JSON structures that a UI can build for non-developers.
 - **Good at:** Letting business users configure simple rules stored as JSON.
 - **Weak at:** No bundled rule editor; evaluates objects one by one; last pushed in 2024.
-- **Research note (no link, unverified):** No forum thread read in this pass; the README notes float equality uses a small epsilon.
+- **Research note (no link, unverified):** The README notes float equality uses a small epsilon.
 - **Links:** [Repo](https://github.com/venmo/business-rules)
 - **Popularity:** 1,000 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/venmo/business-rules/pull/20) · [2](https://github.com/venmo/business-rules/pull/32) · [3](https://github.com/venmo/business-rules/issues/11)
@@ -377,7 +370,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Embeddable Datalog query engines: Cozo adds graph algorithms, HNSW vector indices and full-text search; DataScript is an immutable in-memory database for Clojure and JavaScript.
 - **Good at:** Rule-like recursive queries beside your data, in a library you can ship.
 - **Weak at:** Cozo is pre-1.0 with no API stability promise and its last push was December 2024.
-- **Research note (no link, unverified):** No forum thread read in this pass; the Cozo README says it is still very young and versions before 1.0 do not promise syntax or storage compatibility.
+- **Research note (no link, unverified):** The Cozo README says it is still very young and versions before 1.0 do not promise syntax or storage compatibility.
 - **Links:** [Repo](https://github.com/cozodb/cozo) · [Home](https://github.com/tonsky/datascript)
 - **Popularity:** 4,155 GitHub stars · licence on record: MPL-2.0
 - **Discussions that name it:** [1](https://github.com/cozodb/cozo/issues/71) · [2](https://github.com/cozodb/cozo/issues/213)
@@ -401,7 +394,7 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Python expert-system library strongly inspired by CLIPS; Experta is the maintained fork of PyKnow, and migrating means renaming imports.
 - **Good at:** CLIPS-style rules, facts and an agenda inside Python code.
 - **Weak at:** Small project (about 200 stars), last pushed early 2025; PyKnow has been dormant since 2020; LGPL-3.0.
-- **Research note (no link, unverified):** No outside thread read; the repository shows 23 open issues and a CLIPS-inspired design.
+- **Research note (no link, unverified):** The repository shows 23 open issues and a CLIPS-inspired design.
 - **Links:** [Repo](https://github.com/nilp0inter/experta) · [Home](https://github.com/buguroo/pyknow)
 - **Popularity:** 196 GitHub stars · licence on record: LGPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=18774400) · [2](https://github.com/nilp0inter/experta/issues/10) · [3](https://github.com/nilp0inter/experta/issues/14) · [4](https://github.com/nilp0inter/experta/issues/34)

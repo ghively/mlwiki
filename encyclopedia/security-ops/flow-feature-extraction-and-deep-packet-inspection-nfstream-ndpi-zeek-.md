@@ -26,7 +26,7 @@ No single agreed feature definition across CICFlowMeter forks, NFStream and othe
 | [NFStream](#nfstream) | library | 1 GB | ≤16 GB | cpu | LGPL-3.0 | maintained |
 | [ntopng](#ntopng) | tool-app | 2 GB | ≤16 GB | cpu | GPL-3.0 | active |
 | [Zeek](#zeek) | tool-app | 2 GB | ≤16 GB | cpu | BSD | active |
-| [CICFlowMeter](#cicflowmeter) | tool-app | 1 GB | ≤16 GB | cpu | licence file in repo (type not named on the page I read) | stale |
+| [CICFlowMeter](#cicflowmeter) | tool-app | 1 GB | ≤16 GB | cpu | licence file in repo (type not named on the page read) | stale |
 
 ## Entries
 
@@ -37,6 +37,7 @@ No single agreed feature definition across CICFlowMeter forks, NFStream and othe
 - **What it does:** Full-packet capture, indexing and search over standard PCAP with an OpenSearch or Elasticsearch backend and a web UI.
 - **Good at:** Packet-level forensics at scale; JA4 is listed as supported by FoxIO.
 - **Weak at:** Needs a search cluster; storage heavy.
+- **Research note (no link, unverified):** 7.6k stars.
 - **Links:** [Repo](https://github.com/arkime/arkime)
 - **Popularity:** 7,605 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Arkime augments your current security infrastructure to store and index network traffic in standard PCAP format, providing fast, indexed access.” “Arkime stores and exports all packets in standard PCAP format, allowing you to also use your favorite PCAP ingesting tools, such as Wireshark, during your analysis workflow.” [source](https://github.com/arkime/arkime)
@@ -77,7 +78,7 @@ No single agreed feature definition across CICFlowMeter forks, NFStream and othe
 - **What it does:** Daemon that classifies traffic with libnDPI and emits JSON events (new flow, detected, end and others) to a UNIX socket, UDP or TCP, with a separate distributor (nDPIsrvd) for consumers.
 - **Good at:** Event stream design with formal JSON schemas; good for feeding SIEM or ML pipelines.
 - **Weak at:** Small community (97 stars); depends on libnDPI 5.0 or dev branch.
-- **Research note (no link, unverified):** Posted on Hacker News as a tiny DPI daemon and toolkit with no discussion.
+- **Research note (no link, unverified):** Posted on Hacker News as a tiny DPI daemon and toolkit.
 - **Links:** [Repo](https://github.com/utoni/nDPId)
 - **Popularity:** 97 GitHub stars · licence on record: GPL-3.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The purpose of this software is not to spy on others, but to detect network anomalies and malicious traffic.” [source](https://github.com/utoni/nDPId)
@@ -114,7 +115,8 @@ No single agreed feature definition across CICFlowMeter forks, NFStream and othe
 
 - **What it does:** Web-based traffic and security monitoring (NetFlow, sFlow, IPFIX, eBPF) with packages for Debian, RHEL, Windows, Raspberry Pi and OPNsense or pfSense.
 - **Good at:** Quick visibility on a small network; runs on Pi-class boards.
-- **Weak at:** 364 open issues; some features sit behind paid editions (not detailed on the page I read).
+- **Weak at:** 364 open issues; some features sit behind paid editions (not detailed on the page read).
+- **Research note (no link, unverified):** Large community (8.4k stars).
 - **Links:** [Repo](https://github.com/ntop/ntopng)
 - **Popularity:** 8,382 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50015148) · [2](https://news.ycombinator.com/item?id=42914414) · [3](https://news.ycombinator.com/item?id=36734931)
@@ -134,12 +136,12 @@ No single agreed feature definition across CICFlowMeter forks, NFStream and othe
 
 ### CICFlowMeter
 
-**tool-app** · by Canadian Institute for Cybersecurity (UNB) · needs about 1 GB of memory (estimate) · runs on cpu · licence: licence file in repo (type not named on the page I read) · released 2017 · stale
+**tool-app** · by Canadian Institute for Cybersecurity (UNB) · needs about 1 GB of memory (estimate) · runs on cpu · licence: licence file in repo (type not named on the page read) · released 2017 · stale
 
 - **What it does:** Java bi-flow generator and analyser (formerly ISCXFlowMeter) that produced the feature CSVs behind CIC-IDS2017 and related datasets.
 - **Good at:** Reproduces the features of many published IDS datasets.
 - **Weak at:** Java, jnetpcap and Gradle build; 12 open pull requests; feature definitions are not stable across forks, so results are hard to compare.
-- **Research note (no link, unverified):** Has 719 stars and 305 forks, showing many people keep their own variants. I did not read forum threads about it.
+- **Research note (no link, unverified):** Has 719 stars and 305 forks, showing many people keep their own variants.
 - **Links:** [Repo](https://github.com/ahlashkari/CICFlowMeter)
 - **Popularity:** 719 GitHub stars
 - **Discussions that name it:** [1](https://github.com/ahlashkari/CICFlowMeter/issues/10) · [2](https://github.com/ahlashkari/CICFlowMeter/issues/13) · [3](https://github.com/ahlashkari/CICFlowMeter/issues/139) · [4](https://github.com/ahlashkari/CICFlowMeter/issues/92)

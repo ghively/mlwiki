@@ -12,7 +12,7 @@ Apple's SpeechAnalyzer and SpeechTranscriber (iOS 26 and macOS 26) put a system-
 
 ## What's still missing
 
-No OS-level offline speech recogniser ships on desktop Linux; Windows built-in dictation is cloud; the OS recognisers (Apple, Google) are closed models you cannot fine-tune; I did not find Windows or Android practitioner comparisons in the sources I could reach.
+No OS-level offline speech recogniser ships on desktop Linux; Windows built-in dictation is cloud; the OS recognisers (Apple, Google) are closed models you cannot fine-tune; the research did not find Windows or Android practitioner comparisons in the sources available.
 
 ## At a glance
 
@@ -34,7 +34,7 @@ No OS-level offline speech recogniser ships on desktop Linux; Windows built-in d
 | [Windows Live Captions and voice typing](#windows-live-captions-and-voice-typing) | library | ? | ? | cpu, npu | Windows feature (proprietary, free with the OS) | active |
 | [Coqui STT](#coqui-stt) | library | 0.2 GB | ≤16 GB | cpu, phone | MPL-2.0 | superseded |
 | [Mozilla DeepSpeech](#mozilla-deepspeech) | library | 0.2 GB | ≤16 GB | cpu, phone | MPL-2.0 | superseded |
-| [PocketSphinx](#pocketsphinx) | library | 50 MB | ≤16 GB | cpu, mcu, phone | BSD-like (repo says see LICENSE; I did not confirm the exact text) | stale |
+| [PocketSphinx](#pocketsphinx) | library | 50 MB | ≤16 GB | cpu, mcu, phone | BSD-like (repo says see LICENSE; the research did not confirm the exact text) | stale |
 
 ## Entries
 
@@ -105,7 +105,7 @@ No OS-level offline speech recogniser ships on desktop Linux; Windows built-in d
 - **What it does:** Android API with Basic mode (like the platform SpeechRecognizer, API 31+, 15 languages) and Advanced mode (Gemini Nano via AICore, 22 languages) for microphone, file or stream input, with word timing for streaming sources.
 - **Good at:** Broader language coverage in Advanced mode without separate language packs; decodes MP3, WAV, FLAC, M4A and OGG on device.
 - **Weak at:** Advanced mode only on Pixel 10 and 11 and selected Qualcomm, MediaTek and Exynos 2600 devices, not on unlocked bootloaders; most languages are beta; alpha API may break.
-- **Research note (no link, unverified):** Too new for practitioner threads this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://developers.google.com/ml-kit/genai/speech-recognition/android)
 
 ### Moonshine Voice
@@ -130,7 +130,6 @@ No OS-level offline speech recogniser ships on desktop Linux; Windows built-in d
 - **What it does:** On-device speech-to-text SDK for Linux, macOS, Windows, Android, iOS, browsers and Raspberry Pi in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.
 - **Good at:** Small commercial-grade SDK with broad platform coverage.
 - **Weak at:** Needs an AccessKey validated against Picovoice servers and has trial limits, so it is not freely redistributable.
-- **Research note (no link, unverified):** Not covered in a practitioner thread this pass.
 - **Links:** [Repo](https://github.com/Picovoice/leopard)
 - **Popularity:** 486 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=30618648) · [2](https://news.ycombinator.com/item?id=40275546)
@@ -169,7 +168,7 @@ No OS-level offline speech recogniser ships on desktop Linux; Windows built-in d
 - **What it does:** Browser speech recognition whose processLocally, available() and install() let a page require on-device recognition and install language packs; MDN marks it limited availability.
 - **Good at:** No extra library; can run offline when local processing is required.
 - **Weak at:** Per MDN, on some browsers audio goes to a web service by default and only works offline if on-device recognition is required.
-- **Research note (no link, unverified):** Not covered in a practitioner thread this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
 
 ### whisper.cpp
@@ -236,7 +235,7 @@ No OS-level offline speech recogniser ships on desktop Linux; Windows built-in d
 
 ### PocketSphinx
 
-**library** · by Carnegie Mellon University (maintained by David Huggins-Daines) · needs about 50 MB of memory (estimate) · runs on cpu, mcu, phone · licence: BSD-like (repo says see LICENSE; I did not confirm the exact text) · released unknown · stale
+**library** · by Carnegie Mellon University (maintained by David Huggins-Daines) · needs about 50 MB of memory (estimate) · runs on cpu, mcu, phone · licence: BSD-like (repo says see LICENSE; the research did not confirm the exact text) · released unknown · stale
 
 - **What it does:** Large-vocabulary speaker-independent continuous speech recognition engine in C with Python bindings; compact and old.
 - **Good at:** Tiny footprint, keyword spotting and fixed-grammar commands.

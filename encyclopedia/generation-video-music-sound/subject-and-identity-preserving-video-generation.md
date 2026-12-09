@@ -48,6 +48,7 @@ No open identity-video model with a first-party sub-16 GB build; all depend on c
 - **What it does:** High-fidelity personalised video from a single image using lightweight ID and reference adapters. Full and Lite variants; Lite drops the reference adapter and targets 24 fps 121-frame output.
 - **Good at:** Identity fidelity and spatial detail.
 - **Weak at:** Memory needs not documented; no GGUF builds found.
+- **Research note (no link, unverified):** Around 140 likes.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance/lynx) · [Repo](https://github.com/bytedance/lynx) · [Paper](https://arxiv.org/abs/2509.15496)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan-AI/Wan2.1-T2V-14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B)
 - **Popularity:** 341 GitHub stars · 141 Hugging Face likes · licence on record: apache-2.0
@@ -117,6 +118,7 @@ No open identity-video model with a first-party sub-16 GB build; all depend on c
 - **What it does:** Masked-guidance multi-reference video generation on Wan 2.1 I2V 14B, with a GGUF build by QuantStack. Footprint estimated from 14B Q4 sizes.
 - **Good at:** Several references of people and objects in one clip.
 - **Weak at:** Little documentation or community.
+- **Research note (no link, unverified):** Very low download counts.
 - **Links:** [Hugging Face](https://huggingface.co/MAGREF-Video/MAGREF)
 - **Popularity:** 14 Hugging Face likes · 685 recent downloads
 

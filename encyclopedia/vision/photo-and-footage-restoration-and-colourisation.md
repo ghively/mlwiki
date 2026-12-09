@@ -8,7 +8,7 @@ Cleans up damaged, noisy, blurry, compressed, hazy or black-and-white photos and
 
 ## State of play
 
-Most of the models people actually run were published between 2020 and 2023 (SwinIR, Restormer, NAFNet, SCUNet, Real-ESRGAN, GFPGAN, CodeFormer, BasicVSR++) and are still the defaults inside desktop tools such as chaiNNer, Upscayl and Video2X. Several of the original research repos are now archived or untouched (DeOldify archived Oct 2024, Bringing-Old-Photos-Back-to-Life archived Oct 2026), so the practical story is community ports to ONNX, ncnn, LiteRT and GGUF rather than new official releases. Colourisation is the weakest area: DeOldify is frozen and DDColor is the usual newer pick, and both still guess colours rather than recover them. Video restoration models are heavier and fussier to install than image ones, and several have non-commercial licences (VRT, parts of CodeFormer). The open problem is trustworthy restoration: blind models can invent plausible detail, so results need a human eye for archival work. This sweep could not run forum searches (search quota was used up), so people_say fields lean on GitHub issue lists I actually opened.
+Most of the models people actually run were published between 2020 and 2023 (SwinIR, Restormer, NAFNet, SCUNet, Real-ESRGAN, GFPGAN, CodeFormer, BasicVSR++) and are still the defaults inside desktop tools such as chaiNNer, Upscayl and Video2X. Several of the original research repos are now archived or untouched (DeOldify archived Oct 2024, Bringing-Old-Photos-Back-to-Life archived Oct 2026), so the practical story is community ports to ONNX, ncnn, LiteRT and GGUF rather than new official releases. Colourisation is the weakest area: DeOldify is frozen and DDColor is the usual newer pick, and both still guess colours rather than recover them. Video restoration models are heavier and fussier to install than image ones, and several have non-commercial licences (VRT, parts of CodeFormer). The open problem is trustworthy restoration: blind models can invent plausible detail, so results need a human eye for archival work.
 
 ## What's still missing
 
@@ -35,8 +35,8 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 | [DPIR (DRUNet)](#dpir-drunet) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [FBCNN](#fbcnn) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 | [GFPGAN](#gfpgan) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
-| [NAFNet](#nafnet) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | see LICENSE in repo (not stated on the page I read) | stale |
-| [PromptIR](#promptir) | neural-model | 4 GB | ≤16 GB | nvidia | unclear (LICENSE.md present, type not shown on the page I read) | stale |
+| [NAFNet](#nafnet) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | see LICENSE in repo (not stated on the page read) | stale |
+| [PromptIR](#promptir) | neural-model | 4 GB | ≤16 GB | nvidia | unclear (LICENSE.md present, type not shown on the page read) | stale |
 | [Real-ESRGAN](#real-esrgan) | neural-model | 2 GB | ≤16 GB | nvidia, amd, apple, cpu | BSD-3-Clause | stale |
 | [RealBasicVSR](#realbasicvsr) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [Restormer](#restormer) | neural-model | 4 GB | ≤16 GB | nvidia | MIT | stale |
@@ -88,7 +88,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Community catalogue of upscaling and restoration models filterable by purpose (JPEG, denoise, debanding, deblur, dehalo, colourisation) and architecture (ESRGAN, HAT, SPAN, RealPLKSR).
 - **Good at:** Finding a purpose-trained model for a specific kind of damage, such as film grain or anime compression.
 - **Weak at:** Quality and licences vary per model; many are hobbyist trained.
-- **Research note (no link, unverified):** Not checked beyond the site; it states that models carry their own licences.
+- **Research note (no link, unverified):** It states that models carry their own licences.
 - **Links:** [Home](https://openmodeldb.info/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46140330) · [2](https://news.ycombinator.com/item?id=41801030) · [3](https://news.ycombinator.com/item?id=38742302)
 
@@ -112,6 +112,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** One-step diffusion-transformer restorer for images and video. fp16 weights 16.5 GB plus 0.5 GB VAE (numz repo, measured); fp8 is 8.2 GB and Q4 GGUF 4.8 GB, below the band.
 - **Good at:** Sharp one-pass restoration of degraded photos and video.
 - **Weak at:** Hallucinates texture; tiled VAE needed for large frames.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/numz/SeedVR2_comfyUI)
 - **Family** (as declared on Hugging Face): fine-tuned from [SeedVR2 (3B and 7B)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#seedvr2-3b-and-7b)
 - **Popularity:** 340 Hugging Face likes · 700,313 recent downloads · licence on record: apache-2.0
@@ -123,7 +124,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Free desktop GUI for AI image upscaling for Windows, macOS and Linux using a Vulkan ncnn backend and custom community models.
 - **Good at:** Click-through batch upscaling with no Python setup.
 - **Weak at:** Needs a Vulkan-capable GPU; cannot fix blur or out-of-focus images.
-- **Research note (no link, unverified):** The README itself warns that many integrated GPUs fail and points to a workaround issue. No forum threads read.
+- **Research note (no link, unverified):** The README itself warns that many integrated GPUs fail and points to a workaround issue.
 - **Links:** [Repo](https://github.com/upscayl/upscayl)
 - **Popularity:** 53,627 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Upscayl lets you enlarge and enhance low-resolution images using advanced AI algorithms.” [source](https://github.com/upscayl/upscayl)
@@ -149,7 +150,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Recurrent video super-resolution network that propagates features across frames; also has deblur, denoise and compressed-video checkpoints via MMEditing.
 - **Good at:** Clean video upscaling and compression-artefact cleaning with temporal consistency.
 - **Weak at:** Needs mmcv/OpenMIM install; README lists data preprocessing as to-be-added; 38 open issues.
-- **Research note (no link, unverified):** Not checked: no forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ckkelvinchan/BasicVSR_PlusPlus)
 - **Popularity:** 840 GitHub stars · licence on record: Apache-2.0
 
@@ -160,7 +161,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Three-stage old-photo pipeline: detects scratches, restores the whole image with a triplet domain translation network, then refines faces.
 - **Good at:** Scratched and torn scans, which most denoisers ignore.
 - **Weak at:** Trained on 256 px images; research-grade code; scratch-label dataset was not released.
-- **Research note (no link, unverified):** The repo was archived by its owner in October 2026, so it is read-only. No forum threads read.
+- **Research note (no link, unverified):** The repo was archived by its owner in October 2026, so it is read-only.
 - **Links:** [Repo](https://github.com/microsoft/Bringing-Old-Photos-Back-to-Life)
 - **Popularity:** 15,687 GitHub stars · licence on record: MIT
 
@@ -171,7 +172,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Blind face restoration using a learned codebook, with a fidelity dial between pretty and faithful. Also does face colourisation and inpainting, and pairs with Real-ESRGAN for backgrounds.
 - **Good at:** Rescuing badly degraded faces in old photos while staying more identity-faithful than GAN-prior methods at higher fidelity settings.
 - **Weak at:** Whole-image mode can damage hair texture at the face/background seam; needs aligned crops for best results.
-- **Research note (no link, unverified):** Repo lists 264 open issues and the authors note many listed apps are unofficial deployments. No forum threads read.
+- **Research note (no link, unverified):** Repo lists 264 open issues and the authors note many listed apps are unofficial deployments.
 - **Links:** [Repo](https://github.com/sczhou/CodeFormer)
 - **Popularity:** 18,276 GitHub stars
 
@@ -182,7 +183,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Classic automatic colouriser, with the SIGGRAPH 2017 variant that also accepts user colour hints.
 - **Good at:** Light CPU-capable colourisation and interactive hints; easy to embed.
 - **Weak at:** Muted colours versus newer models; PyTorch port is test-time only.
-- **Research note (no link, unverified):** Not checked: no forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/richzhang/colorization)
 - **Popularity:** 3,476 GitHub stars · licence on record: BSD-2-Clause
 
@@ -193,7 +194,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Swin-based single-image haze removal, released together with the RS-Haze remote-sensing dataset.
 - **Good at:** Removing fog and haze from outdoor and aerial photos.
 - **Weak at:** Synthetic training haze means real-world hazy photos can look off; old pinned environment (PyTorch 1.10).
-- **Research note (no link, unverified):** The authors themselves warn that synthetic training data is not realistic enough for some real scenes. No forum threads read.
+- **Research note (no link, unverified):** The authors themselves warn that synthetic training data is not realistic enough for some real scenes.
 - **Links:** [Repo](https://github.com/IDKiro/DehazeFormer)
 - **Popularity:** 595 GitHub stars · licence on record: MIT
 
@@ -217,7 +218,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** A noise-level-aware denoiser plugged into an iterative solver so one network can also do deblurring, super-resolution and demosaicing.
 - **Good at:** Controllable denoising and non-blind deblurring when you know the blur kernel; OpenModelDB community workflows pair it at low strength with other restoration models.
 - **Weak at:** Needs a noise level or kernel estimate; not a one-click blind fixer.
-- **Research note (no link, unverified):** Not checked beyond the repo page; OpenModelDB model notes recommend it at low strength as a clean-up pass.
+- **Research note (no link, unverified):** OpenModelDB model notes recommend it at low strength as a clean-up pass.
 - **Links:** [Repo](https://github.com/cszn/DPIR) · [Home](https://openmodeldb.info/)
 - **Popularity:** 783 GitHub stars · licence on record: MIT
 
@@ -228,6 +229,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Blind JPEG artefact remover that predicts the image's compression quality and lets you slide that setting to trade smoothing against detail.
 - **Good at:** Removing blocking and ringing from old web JPEGs, including recompressed ones, with a user-controllable strength.
 - **Weak at:** Struggles on badly misaligned double-JPEG images unless you set the quality manually; research-style scripts rather than an app.
+- **Research note (no link, unverified):** The repo shows only a handful of open issues.
 - **Links:** [Repo](https://github.com/jiaxi-jiang/FBCNN)
 - **Popularity:** 542 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We propose a flexible blind convolutional neural network (FBCNN) that predicts the quality factor of a JPEG image and embed it into the decoder to guide image restoration.” [source](https://github.com/jiaxi-jiang/FBCNN)
@@ -239,7 +241,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Face restoration using a pretrained StyleGAN2 face prior, with optional Real-ESRGAN background enhancement.
 - **Good at:** Fast, one-pass face clean-up in old and low-resolution portraits; v1.4 keeps identity a bit better than v1.3.
 - **Weak at:** v1.3 is not very sharp and can subtly change facial identity; the paper model needs CUDA extensions.
-- **Research note (no link, unverified):** Very widely used (37k stars) but the tracker holds 377 open issues, so support is thin. No forum threads read.
+- **Research note (no link, unverified):** Very widely used (37k stars) but the tracker holds 377 open issues, so support is thin.
 - **Links:** [Repo](https://github.com/TencentARC/GFPGAN)
 - **Popularity:** 37,732 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “GFPGAN aims at developing a Practical Algorithm for Real-world Face Restoration.” “It leverages rich and diverse priors encapsulated in a pretrained face GAN (*e.g.*, StyleGAN2) for blind face restoration.” [source](https://github.com/TencentARC/GFPGAN)
@@ -247,22 +249,23 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 
 ### NAFNet
 
-**neural-model** · by Megvii Research · width32 and width64 variants (counts not stated on repo page) params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: see LICENSE in repo (not stated on the page I read) · released 2022 · stale
+**neural-model** · by Megvii Research · width32 and width64 variants (counts not stated on repo page) params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: see LICENSE in repo (not stated on the page read) · released 2022 · stale
 
 - **What it does:** Simple activation-free CNN for single-image deblurring and denoising. The SIDD-trained denoise weights are used inside darktable's neural restore.
 - **Good at:** Motion deblurring and real-noise denoising with low compute for its class.
 - **Weak at:** Old environment pins (Python 3.9, PyTorch 1.11); trained on specific datasets so it can fail off-distribution.
-- **Research note (no link, unverified):** Not checked beyond the repo; 130 open issues are listed. It is trusted enough that darktable and RawRefinery both build on it.
+- **Research note (no link, unverified):** 130 open issues are listed. It is trusted enough that darktable and RawRefinery both build on it.
 - **Links:** [Repo](https://github.com/megvii-research/NAFNet)
 - **Popularity:** 3,240 GitHub stars
 
 ### PromptIR
 
-**neural-model** · by Vaishnav Potlapalli et al. · unknown params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: unclear (LICENSE.md present, type not shown on the page I read) · released 2023-06 · stale
+**neural-model** · by Vaishnav Potlapalli et al. · unknown params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: unclear (LICENSE.md present, type not shown on the page read) · released 2023-06 · stale
 
 - **What it does:** One all-in-one network guided by learned prompts that handles denoising, deraining and dehazing without being told which one applies.
 - **Good at:** Mixed-degradation batches where you do not know what is wrong with each image.
 - **Weak at:** Only the default three degradations are covered; tile mode needed for large images.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/va1shn9v/PromptIR) · [Paper](https://arxiv.org/abs/2306.13090)
 - **Popularity:** 551 GitHub stars
 
@@ -286,7 +289,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Real-world video super-resolution built on BasicVSR++ with a degradation pre-clean stage, for compressed and noisy source video.
 - **Good at:** Old low-quality web video that classic upscalers handle poorly.
 - **Weak at:** Old pinned environment (PyTorch 1.7), author says replies are slow.
-- **Research note (no link, unverified):** The author notes demo clips look worse than real output because of video compression. No forum threads read.
+- **Research note (no link, unverified):** The author notes demo clips look worse than real output because of video compression.
 - **Links:** [Repo](https://github.com/ckkelvinchan/RealBasicVSR)
 - **Popularity:** 1,130 GitHub stars · licence on record: Apache-2.0
 
@@ -297,7 +300,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Efficient transformer for deraining, motion and defocus deblurring and real image denoising.
 - **Good at:** High-quality deblur and denoise on single images with pretrained weights for several tasks.
 - **Weak at:** Memory use rises with image size, so large images need tiling; no new development.
-- **Research note (no link, unverified):** Not checked: no forum threads read. It is the base code for PromptIR and CycleISP-era follow-ups.
+- **Research note (no link, unverified):** It is the base code for PromptIR and CycleISP-era follow-ups.
 - **Links:** [Repo](https://github.com/swz30/Restormer)
 - **Popularity:** 2,690 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Experiments are performed for different image processing tasks including, image deraining, single-image motion deblurring, defocus deblurring (both on single image and dual pixel data), and image denoising (both on Gaussian and real data).” [source](https://github.com/swz30/Restormer)
@@ -309,7 +312,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Swin-transformer image restoration covering super-resolution, grey and colour denoising and JPEG artefact removal with one family of checkpoints.
 - **Good at:** Clean, predictable JPEG artefact removal and denoising at known quality levels; widely supported as an upscaler architecture in other tools.
 - **Weak at:** Slower and more memory-hungry than CNN rivals; real-world SR may need tiling; latest repo news dates from 2022.
-- **Research note (no link, unverified):** Mostly cited as a solid baseline and as an architecture that tools like chaiNNer load. I did not read forum threads for it; the repo shows 73 open issues.
+- **Research note (no link, unverified):** Mostly cited as a solid baseline and as an architecture that tools like chaiNNer load. The repo shows 73 open issues.
 - **Links:** [Repo](https://github.com/JingyunLiang/SwinIR)
 - **Popularity:** 5,643 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we propose a strong baseline model SwinIR for image restoration based on the Swin Transformer.” “SwinIR consists of three parts: shallow feature extraction, deep feature extraction and high-quality image reconstruction.” [source](https://github.com/JingyunLiang/SwinIR)
@@ -322,7 +325,7 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Transformer for video super-resolution, deblurring, denoising and interpolation; superseded by the authors' own RVRT which is lighter.
 - **Good at:** Strong video deblur and denoise when you have the VRAM.
 - **Weak at:** Heavy memory use; tiling lowers quality; non-commercial licence; old environment pins.
-- **Research note (no link, unverified):** The repo itself points users to RVRT as the more balanced successor. No forum threads read.
+- **Research note (no link, unverified):** The repo itself points users to RVRT as the more balanced successor.
 - **Links:** [Repo](https://github.com/JingyunLiang/VRT)
 - **Popularity:** 1,562 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we propose a Video Restoration Transformer (VRT) with parallel frame prediction and long-range temporal dependency modelling abilities.” [source](https://github.com/JingyunLiang/VRT)

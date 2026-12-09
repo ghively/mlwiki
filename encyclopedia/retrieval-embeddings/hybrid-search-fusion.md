@@ -81,7 +81,7 @@ Nothing learns fusion weights automatically for small local corpora without labe
 
 - **What it does:** Embedded hybrid queries that merge full-text and vector results with reciprocal rank fusion by default, with a separate reranking page for model-based rerankers.
 - **Good at:** Hybrid search with no server, using the same table for both indexes.
-- **Weak at:** Docs page names RRF only; other rerankers are on a separate page I did not verify.
+- **Weak at:** Docs page names RRF only.
 - **What people say:** Kiln and haiku.rag are built on LanceDB and expose vector, BM25 and hybrid options.
 - **Links:** [Home](https://docs.lancedb.com/search/hybrid-search)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46616529)
@@ -240,7 +240,7 @@ Nothing learns fusion weights automatically for small local corpora without labe
 
 - **What it does:** Server-side hybrid query combining BM25 and vector search with an alpha weight and a choice of ranked fusion or relative-score fusion (default since v1.24).
 - **Good at:** Explicit control over fusion type and weighting, with score-based fusion that also supports cutting results by score.
-- **Weak at:** A heavier service than an embedded library, and I did not verify its licence text in this pass.
+- **Weak at:** A heavier service than an embedded library, and the research did not verify its licence text.
 - **What people say:** Users value Weaviate's built-in hybrid search with adjustable keyword-versus-vector weights, since running BM25 and vector search as separate systems is hard to keep in sync. One user reported they could not get the LangChain hybrid retriever to work asynchronously.
 - **Links:** [Repo](https://github.com/weaviate/weaviate) · [Home](https://docs.weaviate.io/weaviate/search/hybrid)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=35054487) · [2](https://news.ycombinator.com/item?id=36017768) · [3](https://news.ycombinator.com/item?id=37313463)

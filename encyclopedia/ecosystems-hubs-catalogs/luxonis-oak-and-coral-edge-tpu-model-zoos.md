@@ -31,6 +31,7 @@ Coral toolchain unmaintained.
 - **What it does:** Catalog of pre-trained vision models converted for OAK cameras covering detection, keypoints, segmentation, classification, OCR, depth, embeddings and low-light enhancement.
 - **Good at:** Models ready for DepthAI V3 on OAK devices.
 - **Weak at:** Per-model licences not shown on the index; tied to Luxonis hardware.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://models.luxonis.com/)
 
 ### depthai-model-zoo (legacy)

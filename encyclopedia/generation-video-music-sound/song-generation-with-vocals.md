@@ -86,7 +86,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 - **What it does:** First open latent-diffusion model to write full-length songs with vocals; v1.2 refreshed the weights in 2025-09.
 - **Good at:** Very fast full-length generation; permissive licence.
 - **Weak at:** Superseded in ambition by DiffRhythm 2; no fine control over structure.
-- **What people say:** Frequently mentioned as the fast Apache option; no fresh community reports found.
+- **What people say:** Frequently mentioned as the fast Apache option.
 - **Links:** [Hugging Face](https://huggingface.co/ASLP-lab/DiffRhythm-base) · [Repo](https://github.com/ASLP-lab/DiffRhythm) · [Paper](https://arxiv.org/abs/2503.01183)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=43255467)
 - **Popularity:** 2,380 GitHub stars · 171 Hugging Face likes · 158 recent downloads · licence on record: apache-2.0
@@ -99,7 +99,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 - **What it does:** Semi-autoregressive block flow-matching song generator with strong lyric alignment and long-form structure.
 - **Good at:** Permissive licence; efficient full-length songs; ONNX conversion exists.
 - **Weak at:** Instrumental mode, song extension and Gradio support are still listed as TODO.
-- **What people say:** Not much hands-on feedback found; the Hacker News thread on v1 was mostly about AI displacing creatives.
+- **What people say:** The Hacker News thread on v1 was mostly about AI displacing creatives.
 - **Links:** [Hugging Face](https://huggingface.co/ASLP-lab/DiffRhythm2) · [Paper](https://arxiv.org/abs/2510.22950)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=43255467)
 - **Popularity:** 54 Hugging Face likes · 1,199 recent downloads · licence on record: apache-2.0
@@ -139,7 +139,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 - **What it does:** Cover and remix generator: takes reference music plus lyrics and a structured style prompt, or melody/chord MIDI, and renders a new version.
 - **Good at:** Cover and remix of an existing track; also generates from MIDI.
 - **Weak at:** Non-commercial; large for its job; little independent testing yet.
-- **Research note (no link, unverified):** Not much discussion found yet (about 900 downloads); audio.cpp lists a GGUF 16-bit/Q8 port.
+- **Research note (no link, unverified):** audio.cpp lists a GGUF 16-bit/Q8 port.
 - **Links:** [Hugging Face](https://huggingface.co/HeartMuLa/MuLaCover) · [Repo](https://github.com/HeartMuLa/MuLaCover)
 - **Popularity:** 139 GitHub stars · 51 Hugging Face likes · 931 recent downloads · licence on record: cc-by-nc-4.0
 - **Discussions that name it:** [1](https://github.com/HeartMuLa/MuLaCover/issues/1)
@@ -190,7 +190,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 - **What it does:** Language-model-plus-diffusion song generator with separate vocal and accompaniment tracks, released in base, large and v2 medium/large sizes.
 - **Good at:** Two-track vocals plus backing; Q6/Q8 GGUF and 4/8-bit MLX conversions exist.
 - **Weak at:** Licence is unclear from the mirrors; the mirror model cards are empty, so setup depends on the official repo; the MLX route still needs the PyTorch decoder.
-- **Research note (no link, unverified):** Little community discussion found; the ports come from individual contributors.
+- **Research note (no link, unverified):** The ports come from individual contributors.
 - **Links:** [Hugging Face](https://huggingface.co/lglg666/SongGeneration-v2-large)
 - **Popularity:** 29 Hugging Face likes · 415 recent downloads · licence on record: unknown
 
@@ -238,7 +238,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 - **What it does:** Tiny rectified-flow song generator with word- and phoneme-level timing control, so you can place each sung word.
 - **Good at:** Precise vocal timing; small model; 8 GB+ GPU recommended.
 - **Weak at:** Licence restricts commercial use; older and less capable than the 2026 models.
-- **Research note (no link, unverified):** No community threads found beyond the model page and demo.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/declare-lab/JAM-0.5) · [Repo](https://github.com/declare-lab/jamify) · [Paper](https://arxiv.org/abs/2507.20880)
 - **Popularity:** 174 GitHub stars · 35 Hugging Face likes · 507 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “JAM is a rectified flow-based model for lyrics-to-song generation that addresses the lack of fine-grained word-level controllability in existing lyrics-to-song models.” “Unlike previous models, JAM provides word and phoneme-level timing control, allowing musicians to specify the exact placement of each vocal sound for improved rhythmic flexibility and expressive timing.” [source](https://huggingface.co/declare-lab/JAM-0.5)
@@ -263,5 +263,4 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 - audio.cpp releases (ports of new song models)
 - acestep.cpp and HOT-Step CPP
 - Hugging Face text-to-audio sorted by recent
-- r/StableDiffusion and r/LocalLLaMA music threads (not reachable by this research run)
 - ACE-Step Discord

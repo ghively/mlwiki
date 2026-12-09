@@ -59,7 +59,6 @@ No open model trained to pick the keeper from a burst with photographers' own ch
 - **What it does:** Local-first photo library for Mac and Windows to browse, cull and search thousands of photos and RAWs, find people and places on-device, and edit with LUTs and text.
 - **Good at:** Culling inside a full local library workflow.
 - **Weak at:** Culling AI is less central than in the dedicated tools above.
-- **Research note (no link, unverified):** No outside forum thread read.
 - **Links:** [Repo](https://github.com/YIWANG3/AfterFrame) · [Home](https://yiwang3.github.io/AfterFrame/)
 - **Popularity:** 320 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A local-first photo workspace for browsing, editing, and managing large photography libraries.” “The core of AfterFrame — a catalog-based workflow that keeps your originals on disk and everything else indexed and fast.” [source](https://github.com/YIWANG3/AfterFrame)
@@ -83,7 +82,7 @@ No open model trained to pick the keeper from a burst with photographers' own ch
 - **What it does:** Local photo scoring, culling and gallery: scores each image on 9 dimensions (aesthetic, composition, face quality, eye sharpness, technical sharpness, colour, exposure, saliency, dynamic range), detects bursts, flags blinks per face, groups similar photos and protects exposure brackets and panoramas. Optional VLM captions and critique need 12 to 24 GB VRAM.
 - **Good at:** Most complete open culling engine: burst winners chosen by sharpness, quality and blink checks, web gallery, face grouping.
 - **Weak at:** Heavier stack; the AI critique tier needs a bigger GPU; licence labelling is inconsistent.
-- **Research note (no link, unverified):** No outside forum thread read; the README says it runs CPU-only or with up to 24 GB VRAM and hides blinks and non-lead bursts by default.
+- **Research note (no link, unverified):** The README says it runs CPU-only or with up to 24 GB VRAM and hides blinks and non-lead bursts by default.
 - **Links:** [Repo](https://github.com/ncoevoet/facet) · [Home](https://ncoevoet.github.io/facet/)
 - **Popularity:** 418 GitHub stars
 - **Discussions that name it:** [1](https://github.com/ncoevoet/facet/issues/4) · [2](https://github.com/ncoevoet/facet/pull/2)
@@ -167,7 +166,7 @@ No open model trained to pick the keeper from a burst with photographers' own ch
 - **What it does:** Local-first culling for working photographers: sorts a shoot into keep, maybe and cull, scores each frame on six axes and writes a plain-language reason; exports XMP and IPTC for Lightroom and Capture One.
 - **Good at:** Explains why a frame was culled, which helps with clients.
 - **Weak at:** A changelog note says releases before 3.94.1 silently lost the aesthetic axis on fresh installs with newer setuptools.
-- **Research note (no link, unverified):** Its own README documents that scoring bug fix; no outside thread read.
+- **Research note (no link, unverified):** Its own README documents that scoring bug fix.
 - **Links:** [Repo](https://github.com/ChrisChen667788/pixcull)
 - **Popularity:** 143 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/ChrisChen667788/pixcull/issues/3) · [2](https://github.com/ChrisChen667788/pixcull/pull/4) · [3](https://github.com/ChrisChen667788/pixcull/issues/5)
@@ -216,7 +215,7 @@ No open model trained to pick the keeper from a burst with photographers' own ch
 - **What it does:** Bird-photo culling for Mac and Windows: finds the bird, checks head sharpness, aesthetics and where the camera focus point landed, identifies the species in batch, groups bursts, tags flight shots and writes 1 to 3 star ratings into the files.
 - **Good at:** Specialised for bird shooters; results land in Lightroom through XMP.
 - **Weak at:** Birds only.
-- **Research note (no link, unverified):** No outside forum thread read; the author reports about a quarter second per photo on an M3 Max.
+- **Research note (no link, unverified):** The author reports about a quarter second per photo on an M3 Max.
 - **Links:** [Repo](https://github.com/jamesphotography/SuperPicky) · [Home](https://superpicky.app/)
 - **Popularity:** 179 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/jamesphotography/SuperPicky/issues/118) · [2](https://github.com/jamesphotography/SuperPicky/issues/9) · [3](https://github.com/jamesphotography/SuperPicky/issues/20) · [4](https://github.com/jamesphotography/SuperPicky/issues/26)

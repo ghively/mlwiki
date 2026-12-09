@@ -28,7 +28,7 @@ No open tiny model is trained for security-camera scenes with a false-alarm yes/
 | [MiniCPM-V 4.7 1B](#minicpm-v-47-1b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple, amd, npu | Apache-2.0 | active |
 | [Qwen3-VL 4B Instruct](#qwen3-vl-4b-instruct) | neural-model | 3 GB | ≤16 GB | nvidia, apple, amd, cpu | Apache-2.0 | active |
 | [Qwen3.5 9B (for Frigate GenAI)](#qwen35-9b-for-frigate-genai) | neural-model | 6 GB | ≤16 GB | nvidia, apple, amd, cpu | Apache-2.0 | active |
-| [Scrypted](#scrypted) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, apple | see repository LICENSE (not named on the page I read) | active |
+| [Scrypted](#scrypted) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, apple | see repository LICENSE (not named on the page read) | active |
 | [SmolVLM2 (256M, 500M, 2.2B)](#smolvlm2-256m-500m-22b) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, phone, browser | Apache-2.0 | active |
 | [Viseron](#viseron) | tool-app | 2 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Moondream 2](#moondream-2) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | superseded |
@@ -42,6 +42,7 @@ No open tiny model is trained for security-camera scenes with a false-alarm yes/
 - **What it does:** Frigate docs name embeddinggemma-2 and qwen3-vl-embedding for the embeddings role; using a chat model there returns vectors but poor matches with no error.
 - **Good at:** Small multilingual embeddings for text search over event descriptions.
 - **Weak at:** Wrong model type silently degrades search.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/embeddinggemma-300m) · [Home](https://docs.frigate.video/configuration/genai/genai_config)
 - **Family** (as declared on Hugging Face): others here built on it: [Sony Interactive grooming-risk-classifier](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#sony-interactive-grooming-risk-classifier)
 - **Popularity:** 2,110 Hugging Face likes · 854,433 recent downloads · licence on record: gemma
@@ -161,9 +162,9 @@ No open tiny model is trained for security-camera scenes with a false-alarm yes/
 
 ### Scrypted
 
-**tool-app** · by community (Koushik Dutta) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: see repository LICENSE (not named on the page I read) · released 2019 · active
+**tool-app** · by community (Koushik Dutta) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: see repository LICENSE (not named on the page read) · released 2019 · active
 
-- **What it does:** Home video integration platform and NVR that streams to HomeKit, Google Home and Alexa with smart detections and a plugin SDK; I found no local LLM description feature on the README.
+- **What it does:** Home video integration platform and NVR that streams to HomeKit, Google Home and Alexa with smart detections and a plugin SDK; the research found no local LLM description feature on the README.
 - **Good at:** Camera-ecosystem bridge.
 - **Weak at:** Licence and AI plugin details not confirmed.
 - **What people say:** Users run it on a home computer to bridge ONVIF or cheap cameras into HomeKit and Apple TV, and to proxy camera streams. One user reported that a Hikvision doorbell's button and call state did not show up in HomeKit.
@@ -210,7 +211,7 @@ No open tiny model is trained for security-camera scenes with a false-alarm yes/
 - **What it does:** Small vision-language model for captions, queries and pointing; the card says the newer Moondream 3 Preview is the latest generation.
 - **Good at:** Captioning and simple visual questions at small size.
 - **Weak at:** Previous generation; not in Frigate's recommended list.
-- **Research note (no link, unverified):** Not mentioned in the camera threads I read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/vikhyatk/moondream2)
 - **Family** (as declared on Hugging Face): superseded by [moondream/moondream3-preview](https://huggingface.co/moondream/moondream3-preview)
 - **Popularity:** 1,442 Hugging Face likes · 2,261,981 recent downloads · licence on record: apache-2.0

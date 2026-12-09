@@ -71,6 +71,7 @@ No tool removes the need to check assumptions; results can change with sample si
 - **What it does:** A Python research library from Intel Labs with causal discovery algorithms (PC, RAI, B-RAI, FCI, ICD, OrdICD, TS-ICD) and the CLEANN causal-explanation method for attention. It also offers building blocks for developing new algorithms: graph classes, conditional independence tests, synthetic data simulation and accuracy metrics.
 - **Good at:** Covers both causal sufficiency and settings with latent confounders and selection bias, and supports time-series data. Its framework makes it easy to build and evaluate new structure-learning algorithms, with graph classes (DAG, CPDAG, PAG), a perfect d-separation oracle, CI-test counters and structural accuracy measures.
 - **Weak at:** It is research code and baselines rather than a polished production package, and it is installed from GitHub rather than a package index. The learners reach the data only through the provided CI tests (conditional mutual information, partial correlation), so users needing other test types must implement them themselves.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/IntelLabs/causality-lab)
 - **Popularity:** 256 GitHub stars · licence on record: Apache-2.0
 

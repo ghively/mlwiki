@@ -219,8 +219,8 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 
 - **What it does:** Open TTS series with stable, expressive, streaming generation; used by newer ebook converters such as lalo for EPUB to audiobook.
 - **Good at:** More expressive than Kokoro-class engines.
-- **Weak at:** Needs a GPU; smaller sizes were not checked in this pass.
-- **Research note (no link, unverified):** Seen in new audiobook tools; no forum thread read.
+- **Weak at:** Needs a GPU; smaller sizes were not checked.
+- **Research note (no link, unverified):** Seen in new audiobook tools.
 - **Links:** [Repo](https://github.com/QwenLM/Qwen3-TTS)
 - **Popularity:** 14,841 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Extreme Low-Latency Streaming Generation: Based on the innovative Dual-Track hybrid streaming generation architecture, a single model supports both streaming and non-streaming generation.” [source](https://github.com/QwenLM/Qwen3-TTS)
@@ -234,6 +234,7 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **What it does:** Long-form speech synthesis with multiple speakers in one pass.
 - **Good at:** Podcast-style or chaptered narration with consistent voices.
 - **Weak at:** Heavy for its output; the original Microsoft release was restricted, so rely on mirrors; CUDA-centric.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/vibevoice/VibeVoice-7B)
 - **Popularity:** 218 Hugging Face likes · 19,073 recent downloads · licence on record: mit
 

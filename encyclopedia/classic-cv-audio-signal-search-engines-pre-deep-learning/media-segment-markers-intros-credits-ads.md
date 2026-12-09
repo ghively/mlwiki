@@ -45,7 +45,6 @@ No open model detects credits and recaps inside a single movie or one-off episod
 - **What it does:** A browser extension that skips anime openings and endings using a crowdsourced timestamp database.
 - **Good at:** Anime-specific coverage where audio matching across episodes is awkward.
 - **Weak at:** Streaming sites only; depends on community submissions.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/aniskip/aniskip-extension)
 - **Popularity:** 94 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/aniskip/aniskip-extension/pull/1167) · [2](https://github.com/aniskip/aniskip-extension/issues/370)
@@ -185,7 +184,7 @@ No open model detects credits and recaps inside a single movie or one-off episod
 - **What it does:** A shot boundary detection network and short-video dataset from a CVPR workshop paper.
 - **Good at:** Research reference for short-form video cuts.
 - **Weak at:** No code push since April 2023.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/wentaozhu/AutoShot)
 - **Popularity:** 269 GitHub stars · licence on record: MIT
 
@@ -196,7 +195,6 @@ No open model detects credits and recaps inside a single movie or one-off episod
 - **What it does:** Shell scripts that run Comskip and write the result as chapters (comchap) or cut the commercials out (comcut) with FFmpeg.
 - **Good at:** Simple post-processing for Plex DVR and similar recorders.
 - **Weak at:** No code since 2023.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/BrettSheleski/comchap)
 - **Popularity:** 156 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/BrettSheleski/comchap/issues/15) · [2](https://github.com/BrettSheleski/comchap/issues/7) · [3](https://github.com/BrettSheleski/comchap/issues/36) · [4](https://github.com/BrettSheleski/comchap/issues/9) · [5](https://github.com/BrettSheleski/comchap/issues/5)
@@ -208,7 +206,6 @@ No open model detects credits and recaps inside a single movie or one-off episod
 - **What it does:** An earlier Jellyfin plugin fork that fingerprinted audio to find intros and outros, adding black-frame based credits detection; archived in November 2024.
 - **Good at:** Historical bridge between the original Intro Skipper and the current community plugin.
 - **Weak at:** Archived; replaced by the intro-skipper organisation's plugin.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/endrl/jellyfin-plugin-media-analyzer)
 - **Popularity:** 185 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Analyzes Movies and TV Shows to detect Intros and Outros.” [source](https://github.com/endrl/jellyfin-plugin-media-analyzer)
@@ -234,7 +231,7 @@ No open model detects credits and recaps inside a single movie or one-off episod
 - **What it does:** A small 3D-convolutional network that outputs the probability of a shot boundary for each frame, including gradual transitions.
 - **Good at:** Handles dissolves and fades better than threshold methods; community PyTorch and ONNX ports exist.
 - **Weak at:** Original code last pushed December 2023 and in TensorFlow; weights live in community mirrors.
-- **Research note (no link, unverified):** No forum thread read for this entry; Hugging Face hosts several unofficial copies and ports with low download counts.
+- **Research note (no link, unverified):** Hugging Face hosts several unofficial copies and ports with low download counts.
 - **Links:** [Hugging Face](https://huggingface.co/MiaoshouAI/transnetv2-pytorch-weights) · [Repo](https://github.com/soCzech/TransNetV2)
 - **Popularity:** 1,084 GitHub stars · 2 Hugging Face likes · licence on record: MIT
 
@@ -245,7 +242,7 @@ No open model detects credits and recaps inside a single movie or one-off episod
 - **What it does:** BERT-style text classifiers that label transcript snippets as sponsor, self-promotion or interaction reminder, an experiment in predicting SponsorBlock segments from captions.
 - **Good at:** Shows how transcripts can propose candidate segments for human review.
 - **Weak at:** 2022 experiments with low downloads and no maintained pipeline.
-- **Research note (no link, unverified):** No forum thread read; the model-card widget examples show the three labels it predicts.
+- **Research note (no link, unverified):** The model-card widget examples show the three labels it predicts.
 - **Links:** [Hugging Face](https://huggingface.co/Xenova/sponsorblock-classifier-v2)
 - **Popularity:** 150 recent downloads
 

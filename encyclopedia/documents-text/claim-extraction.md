@@ -12,7 +12,7 @@ Claim extraction mostly lives as a first stage inside larger factuality pipeline
 
 ## What's still missing
 
-No small open model with a clear permissive licence, a real model card and reproducible training data for decontextualised atomic claim extraction; Claimify-style extractors are described in papers without released weights. Reddit and fact-checker community threads could not be read in this run.
+No small open model with a clear permissive licence, a real model card and reproducible training data for decontextualised atomic claim extraction; Claimify-style extractors are described in papers without released weights.
 
 ## At a glance
 
@@ -89,7 +89,7 @@ No small open model with a clear permissive licence, a real model card and repro
 - **What it does:** Single model that extracts claims and checks them against retrieved evidence in one pass, built to remove the multi-minute multi-stage cost of FActScore-style pipelines.
 - **Good at:** Fast factuality scoring of long answers when you already have evidence snippets.
 - **Weak at:** Research code, small user base; still needs an evidence source; 8B model needs 4-bit quantisation to be comfortable on 8 GB cards.
-- **Research note (no link, unverified):** Presented in the paper as a speed fix for pipelines that can take on the order of 100 seconds per response; no independent practitioner threads read.
+- **Research note (no link, unverified):** Presented in the paper as a speed fix for pipelines that can take on the order of 100 seconds per response.
 - **Links:** [Hugging Face](https://huggingface.co/rishanthrajendhran/VeriFastScore) · [Repo](https://github.com/RishanthRajendhran/VeriFastScore) · [Paper](https://arxiv.org/html/2505.16973v1)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - **Popularity:** 3 GitHub stars · 1 Hugging Face likes · 86 recent downloads · licence on record: apache-2.0
@@ -116,7 +116,7 @@ No small open model with a clear permissive licence, a real model card and repro
 - **What it does:** Sentence classifiers trained on ClaimBuster and CLEF CheckThat style labels that say whether a sentence is a check-worthy factual claim.
 - **Good at:** Cheap first filter before running an extractor or verifier; TinyBERT version is CPU-trivial.
 - **Weak at:** Only a yes or no per sentence, no claim rewriting; domain shifts between political speech and other text.
-- **Research note (no link, unverified):** The mDeBERTa claim-detection checkpoint is the most downloaded in this niche, showing it is used as a stock filter; no forum threads read.
+- **Research note (no link, unverified):** The mDeBERTa claim-detection checkpoint is the most downloaded in this niche, showing it is used as a stock filter.
 - **Links:** [Hugging Face](https://huggingface.co/Nithiwat/mdeberta-v3-base_claim-detection)
 - **Popularity:** 1 Hugging Face likes · 9,647 recent downloads · licence on record: mit
 
@@ -127,7 +127,7 @@ No small open model with a clear permissive licence, a real model card and repro
 - **What it does:** Rewrites a sentence so it stands alone by resolving references and adding missing context from the paragraph, a key step for making claims verifiable.
 - **Good at:** Decontextualisation as a separate, reusable step.
 - **Weak at:** Undeclared licence, tiny download count, 3B for a single rewrite step.
-- **Research note (no link, unverified):** No practitioner thread read; a 7B Llama version from another author also exists on the Hub.
+- **Research note (no link, unverified):** A 7B Llama version from another author also exists on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/gaotianyu1350/decontextualizer-t5-3b)
 - **Popularity:** 1 Hugging Face likes · 16 recent downloads
 
@@ -149,7 +149,7 @@ No small open model with a clear permissive licence, a real model card and repro
 - **What it does:** Qwen3 fine-tunes that extract claims or stance targets from social-media-style text, trained on stance datasets.
 - **Good at:** Shows a 0.6B model can be tuned to a narrow claim-extraction task.
 - **Weak at:** Narrow training data, no model card detail, small download counts.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bendavidsteel/Qwen3-0.6B-claim-extraction-ezstance)
 - **Family** (as declared on Hugging Face): adapter on [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 62 recent downloads
@@ -161,7 +161,7 @@ No small open model with a clear permissive licence, a real model card and repro
 - **What it does:** Multilingual claim-detection classifier built for German-language political and media text.
 - **Good at:** Permissive licence and multilingual encoder for claim spotting.
 - **Weak at:** Large for a classifier; narrow domain; little documentation.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Sami92/XLM-R-Large-ClaimDetection)
 - **Popularity:** 2 Hugging Face likes · 92 recent downloads · licence on record: cc-by-4.0
 

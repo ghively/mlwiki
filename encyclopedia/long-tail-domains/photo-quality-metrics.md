@@ -74,7 +74,7 @@ No actively maintained, permissively licensed general-purpose IQA toolbox with c
 - **What it does:** Uses a CLIP model and antonym prompts such as 'good photo' versus 'bad photo' to rate the look and feel of an image with little or no training; the plus version adds a small learned prompt.
 - **Good at:** Cheap zero-shot-style scoring; can be pointed at other attributes with different prompts.
 - **Weak at:** Less precise on subtle technical defects; the original repo has not been updated since 2023.
-- **What people say:** Mentioned in practitioner shortlists as the CLIP-based entry next to MUSIQ and MANIQA. No substantial fresh community discussion found.
+- **What people say:** Mentioned in practitioner shortlists as the CLIP-based entry next to MUSIQ and MANIQA.
 - **Links:** [Repo](https://github.com/IceClear/CLIP-IQA)
 - **Discussion:** [1](https://github.com/chaofengc/IQA-PyTorch/issues/247)
 - **Popularity:** 503 GitHub stars
@@ -137,7 +137,7 @@ No actively maintained, permissively licensed general-purpose IQA toolbox with c
 - **What it does:** A ConvNeXt V2 regression model that outputs a single aesthetic score, with an ONNX export published by another user for CPU use.
 - **Good at:** Permissively licensed scoring that runs without CLIP or a vision-language model.
 - **Weak at:** Card is thin and the scoring scale is the author's own, so scores should be calibrated on your own images before use.
-- **Research note (no link, unverified):** Very new with under a hundred monthly downloads; no discussion found, listed because it is one of few Apache-2.0 aesthetic scorers.
+- **Research note (no link, unverified):** Very new with under a hundred monthly downloads.
 - **Links:** [Hugging Face](https://huggingface.co/kawaimasa/kawai-aesthetic-scorer-convnextv2)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/convnextv2-large-22k-384](https://huggingface.co/facebook/convnextv2-large-22k-384)
 - **Popularity:** 5 Hugging Face likes · 74 recent downloads · licence on record: apache-2.0
@@ -259,7 +259,7 @@ No actively maintained, permissively licensed general-purpose IQA toolbox with c
 - **What it does:** A multi-scale vision transformer that scores an image at its native resolution instead of resizing it, so it does not hide blur or compression artefacts.
 - **Good at:** Quality scoring on full-size or odd-aspect photos; variants for KonIQ, SPAQ, PaQ-2-PiQ and AVA aesthetic.
 - **Weak at:** Original release is TensorFlow and no longer actively developed; most people use the pyiqa port.
-- **What people say:** Still one of the metrics people pick for a short list of no-reference metrics, usually alongside MANIQA and TOPIQ. No substantial fresh community discussion found.
+- **What people say:** Still one of the metrics people pick for a short list of no-reference metrics, usually alongside MANIQA and TOPIQ.
 - **Links:** [Repo](https://github.com/google-research/google-research) · [Home](https://github.com/chaofengc/IQA-PyTorch)
 - **Discussion:** [1](https://github.com/chaofengc/IQA-PyTorch/issues/247)
 - **Popularity:** 39,634 GitHub stars · licence on record: Apache-2.0
@@ -283,7 +283,7 @@ No actively maintained, permissively licensed general-purpose IQA toolbox with c
 - **What it does:** Preference scorers trained on human choices between AI-generated images for the same prompt, used to rank or filter text-to-image outputs.
 - **Good at:** Picking the best of several generations for a prompt; widely used as a reward signal.
 - **Weak at:** Only meaningful for generated images against a prompt; not a general photo quality score.
-- **Research note (no link, unverified):** Very high download counts on Hugging Face (PickScore is in the hundreds of thousands) show wide use as a ranking tool; no maintained discussion found.
+- **Research note (no link, unverified):** Very high download counts on Hugging Face (PickScore is in the hundreds of thousands) show wide use as a ranking tool.
 - **Links:** [Hugging Face](https://huggingface.co/yuvalkirstain/PickScore_v1) · [Repo](https://github.com/zai-org/ImageReward)
 - **Popularity:** 1,712 GitHub stars · 53 Hugging Face likes · 311,628 recent downloads · licence on record: Apache-2.0
 

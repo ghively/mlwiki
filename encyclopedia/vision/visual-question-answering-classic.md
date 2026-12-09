@@ -111,7 +111,7 @@ Nothing new is built as a standalone classic VQA model; a trustworthy small mode
 - **What it does:** Region-feature (Faster R-CNN) based VQA transformers from the pre-CLIP era.
 - **Good at:** Historic baselines only.
 - **Weak at:** Need an external detector for region features; essentially unused.
-- **Research note (no link, unverified):** No active discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/uclanlp/visualbert-vqa)
 - **Popularity:** 4 Hugging Face likes · 154 recent downloads
 
@@ -134,7 +134,7 @@ Nothing new is built as a standalone classic VQA model; a trustworthy small mode
 - **What it does:** Small multimodal models for captioning and VQA from the UForm library.
 - **Good at:** Tiny VQA and captions; paired with fast UForm3 embeddings.
 - **Weak at:** Little maintenance since 2024.
-- **Research note (no link, unverified):** No community thread found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unum-cloud/uform-gen2-dpo)
 - **Popularity:** 46 Hugging Face likes · 5,133 recent downloads · licence on record: apache-2.0
 

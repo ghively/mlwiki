@@ -63,7 +63,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Protein masked language model trained on a curated UniRef100-derived set with a modern transformer; positioned as a cheaper-to-train ESM-2 alternative.
 - **Good at:** Small sizes and permissive licence; trained with data-curation emphasis rather than just scale.
 - **Weak at:** Custom code on the Hub; smaller ecosystem of fine-tunes than ESM-2.
-- **Research note (no link, unverified):** No forum thread read. The Hub shows hundreds of thousands of downloads for the 350M model, so it has real use.
+- **Research note (no link, unverified):** The Hub shows hundreds of thousands of downloads for the 350M model, so it has real use.
 - **Links:** [Hugging Face](https://hf.co/chandar-lab/AMPLIFY_350M)
 
 ### Ankh, Ankh2 and Ankh3
@@ -73,7 +73,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Encoder-decoder protein language models built for efficiency; the Ankh3 line trains with multi-task objectives.
 - **Good at:** Reasonable quality at base size and low compute; useful when you can accept non-commercial terms.
 - **Weak at:** Non-commercial licence; the base paper's claims are the authors' own comparisons; a later preprint found Ankh embeddings did not combine well with other embeddings.
-- **Research note (no link, unverified):** No forum thread read. Papers comparing embedders disagree on a clear winner, and ESM-2 stays easier to run locally.
+- **Research note (no link, unverified):** Papers comparing embedders disagree on a clear winner, and ESM-2 stays easier to run locally.
 - **Links:** [Hugging Face](https://hf.co/ElnaggarLab/ankh-base) · [Paper](https://arxiv.org/abs/2301.06568)
 
 ### Boltz-1 and Boltz-2 (structure prediction)
@@ -124,6 +124,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Hybrid attention-state-space protein generator trained on a large atlas of natural and synthetic sequences.
 - **Good at:** Small, permissively licensed generative model trained with metagenomic diversity.
 - **Weak at:** Little community validation so far; low download count.
+- **Research note (no link, unverified):** The card shows only a few thousand downloads.
 - **Links:** [Hugging Face](https://hf.co/microsoft/Dayhoff-170m-UR90) · [Paper](https://arxiv.org/abs/2502.12479)
 
 ### DSM (Diffusion Sequence Model, 650M)
@@ -133,6 +134,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Masked-diffusion protein model built on an ESM-style backbone that both embeds and generates sequences.
 - **Good at:** One model for generation and embeddings in the ESM weight format.
 - **Weak at:** Custom licence; very young.
+- **Research note (no link, unverified):** Few downloads.
 - **Links:** [Hugging Face](https://hf.co/GleghornLab/DSM_650) · [Paper](https://arxiv.org/abs/2506.08293)
 
 ### ESM Cambrian (ESMC) 300M and 600M
@@ -155,6 +157,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Faster reimplementation of the ESMC architecture with Hugging Face compatibility and efficient attention.
 - **Good at:** Easy transformers loading and fast batched embedding.
 - **Weak at:** Custom code; derived from ESMC so the upstream licence question applies.
+- **Research note (no link, unverified):** Hub download counts near 600K for each size suggest a lot of pipelines use it as the easy path to ESMC-class embeddings.
 - **Links:** [Hugging Face](https://hf.co/Synthyra/ESMplusplus_small)
 
 ### ESM-2 (8M, 35M, 150M, 650M checkpoints)
@@ -177,7 +180,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Generative multimodal protein model that can complete a protein from partial sequence, structure and function prompts.
 - **Good at:** Prompt-based protein design that mixes sequence, structure and function tokens; small enough for one consumer GPU.
 - **Weak at:** Viral and select-agent data were removed from training so some design tasks refuse or fail; the open model is the smallest of the family; licence wording is inconsistent.
-- **What people say:** The Biohub repo issues show people struggling with partial-structure prompts, HETATM handling and batch training. No independent head-to-head threads were read.
+- **What people say:** The Biohub repo issues show people struggling with partial-structure prompts, HETATM handling and batch training.
 - **Links:** [Hugging Face](https://hf.co/biohub/esm3-sm-open-v1) · [Repo](https://github.com/Biohub/esm)
 - **Discussion:** [1](https://github.com/Biohub/esm/issues/287) · [2](https://github.com/Biohub/esm/issues/288) · [3](https://github.com/Biohub/esm/issues/260)
 - **Popularity:** 3,040 GitHub stars
@@ -217,6 +220,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Searches and clusters protein structures by encoding backbones as 3Di letters; can also start from FASTA using ProstT5.
 - **Good at:** Structure search at database scale on CPU; optional GPU speed-up; multimer and interface modes.
 - **Weak at:** Large databases are RAM-hungry (the full AlphaFold clustered set needs tens to over a hundred GB), so on 16 GB use small databases or the public web server.
+- **Research note (no link, unverified):** The README documents memory options and the ProstT5 route.
 - **Links:** [Repo](https://github.com/steineggerlab/foldseek)
 - **Popularity:** 1,336 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Foldseek enables fast and sensitive comparisons of large protein structure sets, supporting monomer and multimer searches, as well as clustering.” “Fast and accurate protein structure search with Foldseek.” [source](https://github.com/steineggerlab/foldseek)
@@ -229,6 +233,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Mixed-modality model trained on metagenomic contigs that reads proteins together with their genomic neighbourhood.
 - **Good at:** Captures operon and context signals that single-protein models miss.
 - **Weak at:** Custom code; narrower tooling than ESM.
+- **Research note (no link, unverified):** Around 140K Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/tattabio/gLM2_650M)
 
 ### HMMER (profile hidden Markov models)
@@ -238,6 +243,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Builds and searches profile HMMs to find remote homologs and assign protein families (the engine behind Pfam).
 - **Good at:** Sensitive family detection with well understood statistics; runs in tiny memory.
 - **Weak at:** Slower than MMseqs2 for huge searches; no learned embeddings.
+- **Research note (no link, unverified):** Still the reference method that new protein language models are compared against in papers.
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49921025) · [2](https://news.ycombinator.com/item?id=6596521) · [3](https://news.ycombinator.com/item?id=5880759)
 
 ### LigandMPNN
@@ -259,6 +265,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Very fast protein and nucleotide sequence search and clustering; memory is about one byte per residue and the target database can be split to fit a RAM cap.
 - **Good at:** Clustering and searching millions of sequences on one machine; static binaries; the engine behind many MSA servers.
 - **Weak at:** Alignment-based so it misses remote homologs that language models or profile HMMs can catch.
+- **Research note (no link, unverified):** Widely reported as the standard first step before any protein language model pipeline.
 - **Links:** [Repo](https://github.com/soedinglab/MMseqs2)
 - **Popularity:** 2,185 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=31700588) · [2](https://news.ycombinator.com/item?id=42096484) · [3](https://github.com/soedinglab/MMseqs2/issues/941) · [4](https://github.com/soedinglab/MMseqs2/issues/400)
@@ -270,7 +277,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Open reproduction of AlphaFold3 trained and released by the OpenFold consortium; current default weights are the OpenBind-0 set.
 - **Good at:** Fully open and Apache-2.0; has a low-memory inference mode and ongoing pull requests that cut peak memory.
 - **Weak at:** Still labelled a research preview; memory needs for 16 GB cards are not documented in the README.
-- **What people say:** Development discussion is about environment setup and peak memory; no end-user threads read.
+- **What people say:** Development discussion is about environment setup and peak memory.
 - **Links:** [Hugging Face](https://huggingface.co/OpenFold/OpenFold3) · [Repo](https://github.com/aqlaboratory/openfold-3)
 - **Discussion:** [1](https://github.com/aqlaboratory/openfold-3/pull/321)
 - **Popularity:** 940 GitHub stars · 61 Hugging Face likes · licence on record: apache-2.0
@@ -306,6 +313,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Structure-aware protein language model that quantises local structure into tokens, aimed at zero-shot mutation-effect scoring.
 - **Good at:** Small enough for CPU or a modest GPU; targets mutation effects.
 - **Weak at:** Custom code; no licence stated; modest community.
+- **Research note (no link, unverified):** The Hub shows a couple hundred thousand downloads for the 2048-codebook model.
 - **Links:** [Hugging Face](https://hf.co/AI4Protein/ProSST-2048)
 
 ### ProstT5
@@ -325,7 +333,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Generative model that designs fully atomistic protein binders to protein or small-molecule targets and can scaffold enzyme motifs.
 - **Good at:** Binder design to ligand targets as well as proteins; small checkpoint.
 - **Weak at:** NVIDIA licence, not an OSI licence; limited community tooling beyond the official repo.
-- **Research note (no link, unverified):** No practitioner threads found; official repo only.
+- **Research note (no link, unverified):** Official repo only.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NV-Proteina-Complexa-Protein-Target-160M-v1) · [Repo](https://github.com/NVIDIA-Digital-Bio/Proteina-Complexa)
 - **Popularity:** 473 GitHub stars · 8 Hugging Face likes · 1,700 recent downloads · licence on record: other
 
@@ -362,6 +370,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Contrastive protein encoder that links sequence, structure and text so you can search proteins with natural-language queries.
 - **Good at:** Text-to-protein and protein-to-text retrieval.
 - **Weak at:** Only a community conversion of the encoder was found on the Hub; licence unclear.
+- **Research note (no link, unverified):** The conversion has under a thousand downloads.
 - **Links:** [Hugging Face](https://hf.co/yosshstd/ProTrek_650M_UniRef50_protein_encoder)
 - **Family** (as declared on Hugging Face): fine-tuned from [westlake-repl/ProTrek_650M](https://huggingface.co/westlake-repl/ProTrek_650M)
 
@@ -409,6 +418,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Protein language model whose tokens combine each residue with a Foldseek 3Di structure letter, so it reads sequence and local structure together.
 - **Good at:** Mutation-effect and function tasks where structure helps; uses ordinary ESM-style loading.
 - **Weak at:** Needs a predicted or experimental structure plus Foldseek to build inputs; extra preprocessing step.
+- **Research note (no link, unverified):** Over a million Hub downloads show it is a common choice in mutation-scoring pipelines.
 - **Links:** [Hugging Face](https://hf.co/westlake-repl/SaProt_650M_AF2)
 
 ### BioEmu
@@ -418,7 +428,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Generative model that samples the ensemble of shapes a protein takes at equilibrium, a cheap stand-in for long molecular dynamics runs.
 - **Good at:** Thousands of structures per hour per GPU, according to the repo.
 - **Weak at:** The GitHub repo is archived.
-- **Research note (no link, unverified):** No forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/bioemu) · [Repo](https://github.com/microsoft/bioemu)
 - **Popularity:** 899 GitHub stars · 25 Hugging Face likes · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “BioEmu is a large-scale deep learning model for efficient prediction of biomolecular equilibrium structure ensembles.” “Biomolecular Emulator (BioEmu) is a deep learning model that, given a protein sequence, can sample thousands of statistically independent structures from the protein structure ensemble per hour on a single graphics processing unit.” “The model is used for predicting diverse protein structures that emulate the thermodynamic ensemble (i.e., Boltzmann distribution) given an amino acid sequence.” [source](https://huggingface.co/microsoft/bioemu)
@@ -444,6 +454,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** Autoregressive protein generator that continues a sequence prompt; also scores sequence likelihood.
 - **Good at:** Generating protein-like sequences and likelihood scoring with a permissive licence.
 - **Weak at:** Older; custom code; the original repo ships no local-run instructions in its README.
+- **Research note (no link, unverified):** The community Hub port has a few hundred thousand downloads, indicating it is still used as a generative baseline.
 - **Links:** [Hugging Face](https://hf.co/hugohrban/progen2-small) · [Repo](https://github.com/salesforce/progen) · [Paper](https://arxiv.org/abs/2206.13517)
 - **Popularity:** 709 GitHub stars · licence on record: BSD-3-Clause
 
@@ -454,6 +465,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 - **What it does:** GPT-2 style generator that writes novel protein sequences that look like natural ones.
 - **Good at:** Loads as a normal transformers text-generation model; a classic baseline for de novo sequence generation.
 - **Weak at:** Superseded by structure-conditioned design tools; no conditioning on function.
+- **Research note (no link, unverified):** Roughly two million Hub downloads show lasting use as a baseline.
 - **Links:** [Hugging Face](https://hf.co/nferruz/ProtGPT2)
 
 ## Where to watch

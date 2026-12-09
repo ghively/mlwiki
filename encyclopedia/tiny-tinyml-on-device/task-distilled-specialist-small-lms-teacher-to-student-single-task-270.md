@@ -70,7 +70,7 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **What it does:** FunctionGemma fine-tuned by distillation from a 120B teacher to turn multi-turn smart-home commands into tool calls (lights, thermostat, locks, scenes, 'intent unclear'). A worked example of the whole teacher-student recipe on a 270M model.
 - **Good at:** Narrow, fixed smart-home tool schema with slot extraction and asking for missing values.
 - **Weak at:** Anything outside its six-ish tool schema; you must retrain for your own devices.
-- **What people say:** No dedicated practitioner thread was read for this checkpoint; the nearest discussion is the FunctionGemma launch thread where users ask how to get synthetic data for home-assistant fine-tunes.
+- **What people say:** The nearest discussion is the FunctionGemma launch thread where users ask how to get synthetic data for home-assistant fine-tunes.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/distil-home-assistant-functiongemma)
 - **Family** (as declared on Hugging Face): quantized from [FunctionGemma 270M](../agents-safety/tool-function-calling-small-llms.md#functiongemma-270m)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46316533)
@@ -83,7 +83,7 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **What it does:** A set of per-character dialogue models for non-playable characters in games, produced by distilling a larger teacher into small local students. A companion Distil-PII family targets redaction of personal data.
 - **Good at:** Staying in character on a fixed persona and setting at low latency.
 - **Weak at:** Characters or worlds outside the training persona; long memory.
-- **Research note (no link, unverified):** Posted as a Show HN with little discussion; no substantive practitioner feedback found.
+- **Research note (no link, unverified):** Posted as a Show HN.
 - **Links:** [Repo](https://github.com/distil-labs/Distil-NPCs)
 - **Popularity:** 9 GitHub stars
 
@@ -136,7 +136,7 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **What it does:** A hybrid-architecture 350M model tuned to pull fields out of unstructured text (emails, filings, tickets) into JSON, XML or YAML following a schema in the system prompt. One of several single-task 'Liquid Nanos'.
 - **Good at:** Schema-driven extraction in nine languages with greedy decoding; tiny enough for phones.
 - **Weak at:** Free-form generation, long reasoning; the card says to use temperature 0 and give an explicit schema.
-- **Research note (no link, unverified):** No forum thread was read for this model; a later LFM2.5-350M release post exists on Hacker News with almost no discussion.
+- **Research note (no link, unverified):** A later LFM2.5-350M release post exists on Hacker News with almost no discussion.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-350M-Extract)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2-350M / LFM2-700M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#lfm2-350m--lfm2-700m)
 - **Popularity:** 92 Hugging Face likes · 2,478 recent downloads · licence on record: other
@@ -188,7 +188,7 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **What it does:** A fine-tuning and local-run toolkit (now with a local UI) that makes LoRA/QLoRA and full tuning of 270M-4B models fit on consumer GPUs; publishes quantized GGUF/MLX builds of the small bases above.
 - **Good at:** Getting a small student trained on a single consumer GPU with low memory use.
 - **Weak at:** It is a trainer, not a teacher-data pipeline; you still need to generate the synthetic task data.
-- **Research note (no link, unverified):** No forum thread read for this entry; the repo is among the most-starred in this category.
+- **Research note (no link, unverified):** The repo is among the most-starred in this category.
 - **Links:** [Repo](https://github.com/unslothai/unsloth)
 - **Popularity:** 80,694 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50724576) · [2](https://news.ycombinator.com/item?id=50736824)
@@ -200,7 +200,7 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **What it does:** A 0.5B function-calling model from a family trained with masking tricks to reduce wrong-argument calls; non-commercial licence limits use.
 - **Good at:** Small-footprint tool calling for hobby and research use.
 - **Weak at:** Non-commercial licence; low adoption.
-- **Research note (no link, unverified):** No practitioner thread found; very low download count.
+- **Research note (no link, unverified):** Very low download count.
 - **Links:** [Hugging Face](https://huggingface.co/MadeAgents/Hammer2.1-0.5b)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
 - **Popularity:** 6 Hugging Face likes · 576 recent downloads · licence on record: cc-by-nc-4.0
@@ -212,7 +212,7 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **What it does:** A function-calling recipe and small models for on-device agents (originally a Mac-apps assistant) using a tool-retrieval step to keep prompts short. Repo has not been updated since September 2024.
 - **Good at:** Showing the end-to-end recipe: synthetic tool-use data, fine-tuning, tool retrieval, quantized deployment.
 - **Weak at:** Superseded by newer tool-calling small models (FunctionGemma, Qwen3 tunes).
-- **Research note (no link, unverified):** Hacker News posted it in 2024 with no discussion; no practitioner feedback read.
+- **Research note (no link, unverified):** Hacker News posted it in 2024.
 - **Links:** [Repo](https://github.com/SqueezeAILab/TinyAgent)
 - **Popularity:** 503 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “As a driving application, TinyAgent can interact with various MacOS applications, assisting users with day-to-day tasks such as composing emails, managing contacts, scheduling calendar events, and organizing Zoom meetings.” [source](https://github.com/SqueezeAILab/TinyAgent)

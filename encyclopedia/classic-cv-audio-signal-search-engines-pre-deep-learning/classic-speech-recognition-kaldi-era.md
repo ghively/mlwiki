@@ -12,7 +12,7 @@ The practical centre of gravity is Vosk, which packages Kaldi-trained models beh
 
 ## What's still missing
 
-No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Community discussion (Reddit, Hacker News) was not searched this session because the web-search quota ran out. Second pass: web search quota was also exhausted, so only GitHub primary data (licences, dates, issues) was checked.
+No maintained, permissively licensed, modern Kaldi-style recipes for most languages; Vosk's best models are server-sized or restrictively licensed; keyword spotting and constrained-grammar recognisers with a friendly toolchain are mostly archived (voice2json). Second pass: web search quota was also exhausted, so only GitHub primary data (licences, dates, issues) was checked.
 
 ## At a glance
 
@@ -20,7 +20,7 @@ No maintained, permissively licensed, modern Kaldi-style recipes for most langua
 |---|---|---|---|---|---|---|
 | [Dragonfly2 (and Caster)](#dragonfly2-and-caster) | library | 0.2 GB | ≤16 GB | cpu | LGPL-3.0 (Dragonfly); Caster licence not detected by GitHub | maintained |
 | [Gentle](#gentle) | tool-app | 2 GB | ≤16 GB | cpu | MIT | maintained |
-| [HTK (Hidden Markov Model Toolkit)](#htk-hidden-markov-model-toolkit) | library | 0.2 GB | ≤16 GB | cpu | Cambridge HTK licence: source is free to download after registration, but redistribution and commercial terms are restricted; not an OSI open-source licence. Not verified this session (the HTK site returned 503). | maintained |
+| [HTK (Hidden Markov Model Toolkit)](#htk-hidden-markov-model-toolkit) | library | 0.2 GB | ≤16 GB | cpu | Cambridge HTK licence: source is free to download after registration, but redistribution and commercial terms are restricted; not an OSI open-source licence. Not verified (the HTK site returned 503). | maintained |
 | [icefall and k2 (next-gen Kaldi)](#icefall-and-k2-next-gen-kaldi) | library | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Julius](#julius) | library | 0.5 GB | ≤16 GB | cpu, phone | BSD-3-Clause | maintained |
 | [Kaldi](#kaldi) | library | 0.5 GB | ≤16 GB | cpu, nvidia, amd, phone, browser | Apache-2.0 (per COPYING) | maintained |
@@ -77,11 +77,12 @@ No maintained, permissively licensed, modern Kaldi-style recipes for most langua
 
 ### HTK (Hidden Markov Model Toolkit)
 
-**library** · by Cambridge University Engineering Department · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: Cambridge HTK licence: source is free to download after registration, but redistribution and commercial terms are restricted; not an OSI open-source licence. Not verified this session (the HTK site returned 503). · released unknown · maintained
+**library** · by Cambridge University Engineering Department · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: Cambridge HTK licence: source is free to download after registration, but redistribution and commercial terms are restricted; not an OSI open-source licence. Not verified (the HTK site returned 503). · released unknown · maintained
 
 - **What it does:** The classic toolkit for building HMM-based speech recognisers that defined the pre-Kaldi era; Julius and many models and file formats descend from it.
 - **Good at:** Textbook-style training of HMM-GMM systems; large legacy of tutorials and compatible model formats.
 - **Weak at:** Restrictive licence and a dated toolchain; superseded in practice by Kaldi.
+- **Research note (no link, unverified):** Julius's README still lists HTK model compatibility as a feature.
 - **Links:** [Home](https://htk.eng.cam.ac.uk/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9025289) · [2](https://news.ycombinator.com/item?id=7788303)
 
@@ -370,7 +371,7 @@ No maintained, permissively licensed, modern Kaldi-style recipes for most langua
 - **What it does:** Pure-Java speech recognition library from the same CMUSphinx family, useful when you need a JVM-only recogniser.
 - **Good at:** No native dependencies; embeddable in Java applications.
 - **Weak at:** Last commit October 2022; open-vocabulary accuracy is far behind current options.
-- **Research note (no link, unverified):** Mentioned in older toolkit roundups as the Java option; no recent community activity was found this session.
+- **Research note (no link, unverified):** Mentioned in older toolkit roundups as the Java option.
 - **Links:** [Repo](https://github.com/cmusphinx/sphinx4)
 - **Popularity:** 1,438 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=7548960) · [2](https://news.ycombinator.com/item?id=50012981) · [3](https://github.com/cmusphinx/sphinx4/issues/26) · [4](https://github.com/cmusphinx/sphinx4/pull/47) · [5](https://github.com/cmusphinx/sphinx4/issues/43)

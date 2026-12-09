@@ -195,7 +195,7 @@ No open model combines a commercial-friendly licence, more than eight speakers, 
 - **What it does:** Pyannote-3.0-based diarization fine-tuned on a large human-labelled set from Rev, released alongside Reverb ASR; ONNX conversions exist for sherpa-onnx.
 - **Good at:** Fine-tuned for conversational and business audio; easy to swap into pyannote pipelines.
 - **Weak at:** Restrictive licence; little development since 2025; now outpaced by community-1 and Nemotron.
-- **Research note (no link, unverified):** Mostly encountered through sherpa-onnx and community ONNX mirrors; few practitioner write-ups.
+- **Research note (no link, unverified):** Mostly encountered through sherpa-onnx and community ONNX mirrors.
 - **Links:** [Hugging Face](https://huggingface.co/Revai/reverb-diarization-v2) · [Repo](https://github.com/revdotcom/reverb)
 - **Popularity:** 443 GitHub stars · 51 Hugging Face likes · 195 recent downloads · licence on record: other
 

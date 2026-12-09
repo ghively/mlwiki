@@ -72,6 +72,7 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** Compiles TOSA or TensorFlow Lite/LiteRT networks into command streams for Ethos-U55, U65 and U85 microcontroller-class NPUs; version 5.3.0 appeared on 2026-11-30.
 - **Good at:** The standard open path to Ethos-U microNPUs.
 - **Weak at:** Only quantized networks in supported formats; microcontroller-sized models only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://pypi.org/project/ethos-u-vela/)
 
 ### Axelera Metis and Voyager SDK
@@ -126,7 +127,7 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** Int8 vision accelerators (13 TOPS Hailo-8L, 26 TOPS Hailo-8) sold as Raspberry Pi 5 AI HAT+ boards and M.2 cards, using the host's RAM on the Pi.
 - **Good at:** Detection, pose and segmentation on a Pi 5 or x86 box; Frigate defaults to YOLOv6n and quotes about 7 ms (8) and 11 ms (8L) for it.
 - **Weak at:** No LLM or VLM support (that needs the Hailo-10H); you need supported models or Hailo's compiler for custom ones; needs cooling for sustained load.
-- **What people say:** Raspberry Pi's docs and Frigate present it as the current recommended accelerator for Pi-class and small servers; no independent forum thread read in this pass.
+- **What people say:** Raspberry Pi's docs and Frigate present it as the current recommended accelerator for Pi-class and small servers.
 - **Links:** [Home](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html)
 - **Discussion:** [1](https://docs.frigate.video/frigate/hardware) · [2](https://docs.frigate.video/configuration/object_detectors)
 
@@ -148,6 +149,7 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** Open runtime with C++, Python, CLI and GStreamer element for running compiled HEF models on Hailo devices, plus the kernel PCIe driver.
 - **Good at:** Open runtime and driver on Linux and Windows, x86 and ARM.
 - **Weak at:** Master supports only Hailo-10 and Hailo-15; Hailo-8 families need the hailo8 branch.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/hailo-ai/hailort) · [Home](https://github.com/hailo-ai/hailort-drivers)
 - **Popularity:** 236 GitHub stars · licence on record: GPL-2.0
 
@@ -254,6 +256,7 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** Quantization and compression for PyTorch and Keras models (post-training, gradient-based, QAT, pruning), tested against the IMX500 converter versions and used as the first step of the IMX500 flow.
 - **Good at:** The open front end for getting a model onto the IMX500.
 - **Weak at:** Some converter and target-profile version combinations are not supported; the repo page does not explain IMX500 targeting beyond a test matrix.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/sony/model_optimization)
 - **Popularity:** 452 GitHub stars · licence on record: Apache-2.0
 

@@ -168,7 +168,7 @@ No small (under 3B) end-to-end model that does speaker-attributed transcription 
 - **What it does:** Local-first speaker diarization app with a browser UI that turns live or replayed media into speaker-labelled transcripts; has a CPU-only profile.
 - **Good at:** Runs entirely locally on CPU; live use.
 - **Weak at:** Small project with limited public evaluation.
-- **What people say:** One of several PyPI packages found when searching for local diarization tools; few independent reports.
+- **What people say:** One of several PyPI packages found when searching for local diarization tools.
 - **Links:** [Home](https://pypi.org/project/whospeaks/)
 - **Discussion:** [1](https://pypi.org/project/whospeaks/)
 

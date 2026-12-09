@@ -8,7 +8,7 @@ Generates short video clips from a text prompt or a still image.
 
 ## State of play
 
-Open video models now run on consumer cards: Wan 2.1 1.3B and Wan 2.2 TI2V-5B are the practical 8 GB choices, LTX-Video is the fast option, and the 13B-19B models (Wan 2.2 A14B, LTX-2) only fit 16 GB through GGUF or fp8 quantization and offload. Guides stress system RAM (24-32 GB) as much as VRAM when offloading. Older models like CogVideoX, Mochi and Pyramid Flow are mostly superseded. Clips remain a few seconds long at modest resolution. Second pass: added from Hub model cards and vendor-neutral guides; community-thread reading was limited because search quota ran out.
+Open video models now run on consumer cards: Wan 2.1 1.3B and Wan 2.2 TI2V-5B are the practical 8 GB choices, LTX-Video is the fast option, and the 13B-19B models (Wan 2.2 A14B, LTX-2) only fit 16 GB through GGUF or fp8 quantization and offload. Guides stress system RAM (24-32 GB) as much as VRAM when offloading. Older models like CogVideoX, Mochi and Pyramid Flow are mostly superseded. Clips remain a few seconds long at modest resolution. Second pass: added from Hub model cards and vendor-neutral guides.
 
 ## What's still missing
 
@@ -149,7 +149,7 @@ Long, coherent clips and fine audio sync under 8 GB; few open models below 2B.
 - **What it does:** A 13B distilled LTX model that makes video in a few steps; quantized builds target 16 GB cards.
 - **Good at:** Few-step generation, good quality for the speed.
 - **Weak at:** Borderline on 16 GB without fp8; superseded by LTX-2.
-- **What people say:** Little first-hand discussion read; quantized community builds are the way it is run on consumer cards.
+- **What people say:** Quantized community builds are the way it is run on consumer cards.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-Video-0.9.8-13B-distilled)
 - **Discussion:** [1](https://insiderllm.com/guides/local-ai-video-generation/)
 - **Popularity:** 43 Hugging Face likes · 2,953 recent downloads · licence on record: other
@@ -174,7 +174,7 @@ Long, coherent clips and fine audio sync under 8 GB; few open models below 2B.
 - **What it does:** Autoregressive pyramidal flow-matching video model that generates up to about 10 seconds with image-to-video.
 - **Good at:** Efficient training and long clips for its size.
 - **Weak at:** Older, lower fidelity than Wan.
-- **Research note (no link, unverified):** Little current discussion read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/rain1011/pyramid-flow-miniflux) · [Paper](https://arxiv.org/abs/2410.05954)
 - **Popularity:** 178 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is the model repository for Pyramid Flow, a training-efficient Autoregressive Video Generation method based on Flow Matching.” [source](https://huggingface.co/rain1011/pyramid-flow-miniflux)

@@ -62,7 +62,7 @@ No small open multilingual coreference model that is both maintained and commerc
 - **What it does:** Qwen3.5 fine-tunes that rewrite text with coreferent mentions marked or resolved inline, so a generic LLM runtime does the task.
 - **Good at:** No special library; small variants run in llama.cpp.
 - **Weak at:** Little documentation read; low usage so far; hallucination risk like any generative approach.
-- **Research note (no link, unverified):** Only dozens of downloads; too new for community feedback.
+- **Research note (no link, unverified):** Only dozens of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/lattice-nlp/Qwen3.5-0.8B_inline_coreference_resolution)
 - **Family** (as declared on Hugging Face): adapter on [unsloth/Qwen3.5-0.8B](https://huggingface.co/unsloth/Qwen3.5-0.8B)
 - **Popularity:** 67 recent downloads · licence on record: cc-by-4.0
@@ -74,7 +74,7 @@ No small open multilingual coreference model that is both maintained and commerc
 - **What it does:** Hub checkpoints for Thai (han-coref-v1.0), Ukrainian (coref-ua) and English literary text (bert-base-cased-literary-coref).
 - **Good at:** Languages and genres the English newswire models miss.
 - **Weak at:** Low use and thin documentation.
-- **Research note (no link, unverified):** Hundreds of downloads at most; no forum feedback found.
+- **Research note (no link, unverified):** Hundreds of downloads at most.
 - **Links:** [Hugging Face](https://huggingface.co/pythainlp/han-coref-v1.0)
 - **Popularity:** 1 Hugging Face likes · 983 recent downloads · licence on record: apache-2.0
 
@@ -110,6 +110,7 @@ No small open multilingual coreference model that is both maintained and commerc
 - **What it does:** Experimental spaCy components for trainable coreference and span resolution, with an example pipeline in explosion/projects.
 - **Good at:** Train your own coref on your data inside spaCy.
 - **Weak at:** README says components may change or vanish in any release; no pretrained general model shipped.
+- **Research note (no link, unverified):** The README warns users to pin versions.
 - **Links:** [Repo](https://github.com/explosion/spacy-experimental)
 - **Popularity:** 104 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/explosion/spacy-experimental/pull/17)

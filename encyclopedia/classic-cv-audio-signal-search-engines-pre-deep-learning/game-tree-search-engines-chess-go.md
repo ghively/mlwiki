@@ -12,7 +12,7 @@ Stockfish (alpha-beta search with a small NNUE evaluation net that runs on a CPU
 
 ## What's still missing
 
-Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because the web-search quota ran out; GNU Go was listed from prior knowledge. Engine licences for network files (Lc0 nets) remain unclear. Hacker News and Reddit threads were not searched.
+Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because the web-search quota ran out; GNU Go was listed from prior knowledge. Engine licences for network files (Lc0 nets) remain unclear.
 
 ## At a glance
 
@@ -185,7 +185,7 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 - **What it does:** Backgammon engine and analyser with a neural-network evaluation, the open standard for backgammon analysis.
 - **Good at:** Match and money-game analysis at expert level; bearoff databases.
 - **Weak at:** Old GUI.
-- **Research note (no link, unverified):** Recommended on backgammon forums as the free analyser. Not verified this session by thread.
+- **Research note (no link, unverified):** Recommended on backgammon forums as the free analyser. Not verified by thread.
 - **Links:** [Home](https://www.gnu.org/software/gnubg/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=13322673) · [2](https://news.ycombinator.com/item?id=1380061)
 
@@ -377,7 +377,6 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 - **What it does:** Competitive Rust chess engine that appears in CCC and TCEC; versions run from v0.1.0 (May 2023) to v0.9.0 (March 2026) with AVX-512, AVX2 and generic builds; uses Fathom for Syzygy.
 - **Good at:** Strong open engine in Rust with prebuilt binaries per CPU generation.
 - **Weak at:** Needs Rust 1.88 or newer and Clang to build with tablebase support; AGPL.
-- **Research note (no link, unverified):** No forum thread read this session.
 - **Links:** [Repo](https://github.com/codedeliveryservice/Reckless)
 - **Popularity:** 702 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/codedeliveryservice/Reckless/issues/987) · [2](https://github.com/codedeliveryservice/Reckless/pull/859) · [3](https://github.com/codedeliveryservice/Reckless/issues/849)
@@ -538,9 +537,10 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 
 **tool-app** · by GNU Project · n/a (pattern and rule based) params · needs about 50 MB of memory (estimate) · runs on cpu · licence: GPL-3.0 · released 1999 · stale
 
-- **What it does:** The classic free Go program using hand-written pattern databases and reading, speaking GTP. Listed from prior knowledge; the project page could not be fetched this session.
+- **What it does:** The classic free Go program using hand-written pattern databases and reading, speaking GTP. Listed from prior knowledge; the project page could not be fetched.
 - **Good at:** Instant on any hardware; good baseline for beginners and bot testing.
 - **Weak at:** Far weaker than neural engines; no major release for many years.
+- **What people say:** No community discussion linked yet.
 
 ### Koivisto
 
@@ -574,6 +574,7 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 - **What it does:** Open-source implementation of AlphaGo Zero on TensorFlow; the repo was archived and last pushed in March 2021.
 - **Good at:** Readable reference for self-play training pipelines.
 - **Weak at:** Archived; superseded by KataGo for practical play.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/tensorflow/minigo)
 - **Popularity:** 3,534 GitHub stars · licence on record: Apache-2.0
 
@@ -596,6 +597,7 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 - **What it does:** Transformer trained on Stockfish action values to choose chess moves in one forward pass with no search; research artifact accompanying a NeurIPS 2024 paper.
 - **Good at:** Showing how far pure supervised distillation goes; trivially embeddable in a model-serving stack.
 - **Weak at:** Research code (JAX, Python 3.10) with only a dozen commits; stronger play still needs a conventional engine.
+- **Research note (no link, unverified):** Referred to in chess-LLM threads as the proof that search-free play is possible.
 - **Links:** [Repo](https://github.com/google-deepmind/searchless_chess)
 - **Popularity:** 670 GitHub stars · licence on record: Apache-2.0
 

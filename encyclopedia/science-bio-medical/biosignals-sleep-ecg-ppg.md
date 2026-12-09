@@ -83,6 +83,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** ECG foundation model trained on more than 10 million recordings with a 150-class classification head and fine-tuning examples.
 - **Good at:** Permissive licence; checkpoint on Hugging Face.
 - **Weak at:** Lead configuration and size not stated in the README.
+- **Research note (no link, unverified):** The Hub shows only a few thousand downloads.
 - **Links:** [Hugging Face](https://hf.co/PKUDigitalHealth/ECGFounder) · [Repo](https://github.com/PKUDigitalHealth/ECGFounder) · [Paper](https://arxiv.org/abs/2410.04133)
 - **Popularity:** 173 GitHub stars · licence on record: MIT
 
@@ -104,6 +105,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** HuBERT-style self-supervised ECG encoder with transformers loading and fine-tuned CardioLearning variants.
 - **Good at:** Plain transformers loading; base and small sizes.
 - **Weak at:** Non-commercial licence; custom code.
+- **Research note (no link, unverified):** About 30K downloads for the base model.
 - **Links:** [Hugging Face](https://hf.co/Edoardo-Coppola/hubert-ecg-base)
 
 ### LaBraM
@@ -138,6 +140,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** General time-series foundation model for forecasting, classification, anomaly detection and imputation, often tried on ECG and other biosignals.
 - **Good at:** One model for several time-series tasks; works on any sensor signal without signal-specific setup.
 - **Weak at:** Not trained specifically on physiology; specialised ECG and PPG models are usually better.
+- **Research note (no link, unverified):** Over 3 million Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/AutonLab/MOMENT-1-large) · [Paper](https://arxiv.org/abs/2402.03885)
 
 ### NeuroKit2
@@ -176,6 +179,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** Open PPG foundation model pretrained on about 20 million public PPG segments; outputs 512-dimension embeddings for cardiovascular, sleep and wellbeing tasks.
 - **Good at:** Tiny and open; runs on CPU for inference.
 - **Weak at:** Weights are on Zenodo, not the Hub; weights licence unspecified.
+- **Research note (no link, unverified):** The makers claim it beats larger time-series foundation models.
 - **Links:** [Repo](https://github.com/Nokia-Bell-Labs/papagei-foundation-model)
 - **Popularity:** 180 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/Nokia-Bell-Labs/papagei-foundation-model/issues/9)
@@ -211,6 +215,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** Multimodal sleep foundation model trained on polysomnography with checkpoints for sleep staging and disease-risk prediction.
 - **Good at:** Reads multiple PSG montages; staging and diagnosis checkpoints released.
 - **Weak at:** README recommends 32 GB RAM and 8 CPU cores for the pipeline; whether inference fits in 16 GB with small batches is not stated.
+- **Research note (no link, unverified):** The README says smaller GPUs can work by reducing batch size.
 - **Links:** [Repo](https://github.com/zou-group/sleepfm-clinical)
 - **Popularity:** 745 GitHub stars
 - **Discussions that name it:** [1](https://github.com/zou-group/sleepfm-clinical/issues/11) · [2](https://github.com/zou-group/sleepfm-clinical/issues/10)
@@ -257,6 +262,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 - **What it does:** Heart rate and HRV analysis for PPG and ECG with time and frequency measures, built for noisy field recordings.
 - **Good at:** Simple and aimed at noisy wearable data.
 - **Weak at:** The to-do list calls PPG morphology unstable; no automatic NaN handling; little recent activity.
+- **Research note (no link, unverified):** The author's own to-do list flags PPG as unstable.
 - **Links:** [Repo](https://github.com/paulvangentcom/heartrate_analysis_python)
 - **Popularity:** 1,156 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/paulvangentcom/heartrate_analysis_python/issues/7) · [2](https://github.com/paulvangentcom/heartrate_analysis_python/issues/63) · [3](https://github.com/paulvangentcom/heartrate_analysis_python/issues/2) · [4](https://github.com/paulvangentcom/heartrate_analysis_python/issues/33) · [5](https://github.com/paulvangentcom/heartrate_analysis_python/issues/19)

@@ -105,7 +105,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** A quantized U-Net exported to ONNX that runs in the browser or Node through the GeoAI.js library, taking a GeoJSON polygon and returning building footprints as a FeatureCollection.
 - **Good at:** Zero-backend: footprints extracted in a web page; tiny download.
 - **Weak at:** Single small CNN derived from a community Space; licence unstated; low user numbers.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/geobase/building-footprint-segmentation)
 - **Popularity:** 4 Hugging Face likes · 551 recent downloads
 
@@ -116,7 +116,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Dataset, not a model: 1.8 billion building detections over Africa, South Asia, South-East Asia and Latin America with footprint, confidence and Plus Code, filtered above 0.65 confidence.
 - **Good at:** Dual licence usable for OpenStreetMap; per-tile precision thresholds supplied.
 - **Weak at:** Omissions and false detections (rocks, vegetation); stale imagery in places; the publisher advises human review before OSM import.
-- **Research note (no link, unverified):** No forum thread read for this entry; the publisher's own caveats are the main source.
+- **Research note (no link, unverified):** The publisher's own caveats are the main source.
 - **Links:** [Home](https://sites.research.google/gr/open-buildings/)
 
 ### HOT fAIr
@@ -138,7 +138,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** A Swin-based Mask2Former fine-tuned on OpenEarthMap to label every pixel as one of nine land-cover classes (bareland, grass, pavement, road, tree, water, cropland, building, background).
 - **Good at:** Whole-scene land-cover and building masks from one model in the transformers library.
 - **Weak at:** Single-author checkpoint, trained on one dataset; the building class is one of nine so footprints are rough.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mfaytin/mask2former-satellite)
 - **Popularity:** 10 Hugging Face likes · 999 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model is a fine-tuned version of Mask2Former for semantic segmentation of satellite/aerial imagery.” [source](https://huggingface.co/mfaytin/mask2former-satellite)
@@ -177,7 +177,6 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Dataset, not a model: a conflated global buildings layer that prefers OpenStreetMap and fills gaps with Esri Community Maps, national datasets and the Microsoft and Google ML footprints; published as monthly cloud releases.
 - **Good at:** One query-able source that already merges the ML datasets; monthly releases.
 - **Weak at:** ODbL share-alike obligations; mixed provenance per feature.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/OvertureMaps/data) · [Home](https://docs.overturemaps.org/guides/buildings/)
 - **Popularity:** 1,183 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46220114) · [2](https://news.ycombinator.com/item?id=36881210) · [3](https://news.ycombinator.com/item?id=45108550) · [4](https://github.com/OvertureMaps/data/issues/224)
@@ -189,7 +188,6 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Framework for training and deploying chip classification, object detection and segmentation on satellite, aerial and drone imagery with reproducible pipelines.
 - **Good at:** Mature pipeline abstractions and cloud batch support.
 - **Weak at:** Heavier than a notebook; less fashionable than SAM-based tools.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/azavea/raster-vision)
 - **Popularity:** 2,247 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Raster Vision is an open source Python library and framework for building computer vision models on satellite, aerial, and other large imagery sets (including oblique drone imagery).” “As a library, Raster Vision provides a full suite of utilities for dealing with all aspects of a geospatial deep learning workflow: reading geo-referenced data, training models, making predictions, and writing out predictions in geo-referenced formats.” [source](https://github.com/azavea/raster-vision)
@@ -202,7 +200,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** RT-DETR (R101) fine-tuned on the keremberke satellite-building set to put boxes around roofs in satellite imagery; one of the most downloaded roof models on the Hub.
 - **Good at:** Quick roof detection with a transformers-compatible detector.
 - **Weak at:** Boxes only, not roof outlines or planes.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Yifeng-Liu/rt-detr-finetuned-for-satellite-image-roofs-detection)
 - **Family** (as declared on Hugging Face): fine-tuned from [PekingU/rtdetr_r101vd_coco_o365](https://huggingface.co/PekingU/rtdetr_r101vd_coco_o365)
 - **Popularity:** 20 Hugging Face likes · 4,564 recent downloads · licence on record: mit
@@ -242,7 +240,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Segment Anything adapted to extract large-scale vectorised road networks (a road graph, not just a mask) from satellite imagery.
 - **Good at:** Directly outputs a graph of road segments; far lighter than older graph-extraction pipelines.
 - **Weak at:** Trained on US and city benchmark datasets; behaviour on other regions and on small roads is untested here.
-- **Research note (no link, unverified):** GitHub shows about 300 stars; I did not read an independent field report.
+- **Research note (no link, unverified):** GitHub shows about 300 stars.
 - **Links:** [Repo](https://github.com/htcr/sam_road)
 - **Popularity:** 303 GitHub stars · licence on record: MIT
 
@@ -279,7 +277,6 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** The standard PyTorch library for assembling U-Net, UNet++, DeepLab, FPN and SegFormer-style segmenters from hundreds of pretrained backbones.
 - **Good at:** Fastest route to a custom aerial segmentation model; underlies many Hub checkpoints.
 - **Weak at:** You still need labelled data and a training loop.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/qubvel-org/segmentation_models.pytorch)
 - **Popularity:** 11,822 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/qubvel-org/segmentation_models.pytorch/pull/757) · [2](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1079) · [3](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1095) · [4](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1057) · [5](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1004)
@@ -291,7 +288,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** A segmentation_models_pytorch UNet++ trained on the WHU building dataset, usable from geoai.
 - **Good at:** Small, permissive and plain; a sane CNN baseline for aerial buildings.
 - **Weak at:** Trained on one dataset (WHU); expect domain shift on your imagery.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/giswqs/whu-building-unetplusplus-efficientnet-b4)
 - **Popularity:** 7 Hugging Face likes · 1,462 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “A semantic segmentation model for building detection in high-resolution aerial imagery, trained on the WHU Building Dataset.” [source](https://huggingface.co/giswqs/whu-building-unetplusplus-efficientnet-b4)
@@ -303,7 +300,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** LinkNet with dilated convolutions and a pretrained encoder, the classic DeepGlobe road-mask winner.
 - **Good at:** Small, simple, well understood; still a common baseline for road masks.
 - **Weak at:** Mask only (no topology); trained on 2018 DeepGlobe imagery; repo unmaintained since 2020.
-- **Research note (no link, unverified):** Repo has about 680 stars and is the standard citation baseline; no recent threads read.
+- **Research note (no link, unverified):** Repo has about 680 stars and is the standard citation baseline.
 - **Links:** [Repo](https://github.com/zlckanata/DeepGlobe-Road-Extraction-Challenge)
 - **Popularity:** 680 GitHub stars · licence on record: MIT
 
@@ -314,7 +311,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** A SAM distilled with masked image pretraining to run faster with a lighter encoder.
 - **Good at:** Lighter than SAM 1 with the same prompting.
 - **Weak at:** Repository untouched since December 2024.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/yformer/EfficientSAM)
 - **Popularity:** 2,503 GitHub stars · licence on record: Apache-2.0
 
@@ -325,7 +322,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Segment-everything model built on a YOLOv8 segmenter; much faster than SAM 1 but AGPL-licensed.
 - **Good at:** Speed on modest GPUs; supported as an optional integration in samgeo.
 - **Weak at:** AGPL licence; no updates since mid-2024.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/CASIA-LMC-Lab/FastSAM)
 - **Popularity:** 8,452 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Fast Segment Anything Model(FastSAM) is a CNN Segment Anything Model trained using only 2% of the SA-1B dataset published by SAM authors.” [source](https://github.com/CASIA-LMC-Lab/FastSAM)
@@ -337,7 +334,6 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Toolkit and archived winning solutions from the SpaceNet building-detection challenges that defined the first generation of aerial footprint models.
 - **Good at:** Reference implementations and dataset converters.
 - **Weak at:** Frozen in the 2017 to 2020 era; newer libraries replace it.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/CosmiQ/solaris)
 - **Popularity:** 442 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/CosmiQ/solaris/pull/331) · [2](https://github.com/CosmiQ/solaris/pull/294) · [3](https://github.com/CosmiQ/solaris/pull/446) · [4](https://github.com/CosmiQ/solaris/issues/332) · [5](https://github.com/CosmiQ/solaris/issues/392)
@@ -349,7 +345,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Tiny Ultralytics YOLOv8 instance segmenters for buildings and for solar panels in aerial imagery.
 - **Good at:** CPU-friendly; the solar-panel model has tens of thousands of downloads.
 - **Weak at:** Trained on one small public satellite-building set (keremberke/satellite-building-segmentation); Ultralytics AGPL applies when you ship it; not updated since 2023.
-- **Research note (no link, unverified):** No forum thread read for this entry; the Hub download counts show the solar-panel model is the one people actually pull.
+- **Research note (no link, unverified):** The Hub download counts show the solar-panel model is the one people actually pull.
 - **Links:** [Hugging Face](https://huggingface.co/finloop/yolov8s-seg-solar-panels)
 - **Popularity:** 8 Hugging Face likes · 25,283 recent downloads · licence on record: mit
 

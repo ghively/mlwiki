@@ -66,7 +66,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 - **What it does:** Feed-forward Gaussian splatting from sparse (two or more) posed views, using multi-view depth (DepthSplat) or cost volumes (MVSplat).
 - **Good at:** Fast two-view novel-view synthesis; both MIT licensed and actively cited.
 - **Weak at:** Need known camera poses; research code.
-- **Research note (no link, unverified):** Standard comparison baselines in later papers; no practitioner threads read.
+- **Research note (no link, unverified):** Standard comparison baselines in later papers.
 - **Links:** [Repo](https://github.com/cvg/depthsplat)
 - **Popularity:** 1,287 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/cvg/depthsplat/issues/66) · [2](https://github.com/cvg/depthsplat/issues/63) · [3](https://github.com/cvg/depthsplat/issues/52) · [4](https://github.com/cvg/depthsplat/issues/80) · [5](https://github.com/cvg/depthsplat/issues/76)
@@ -117,7 +117,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 - **What it does:** Open reimplementation of DiffusionGS: a single-stage diffusion denoiser that bakes Gaussian splats into the denoising step for image-to-3D.
 - **Good at:** Single-stage image-to-3D with splat output; updated in late November 2026.
 - **Weak at:** Research code; hardware needs not verified.
-- **Research note (no link, unverified):** About 870 stars; no practitioner discussion read.
+- **Research note (no link, unverified):** About 870 stars.
 - **Links:** [Repo](https://github.com/caiyuanhao1998/Open-DiffusionGS)
 - **Popularity:** 873 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/caiyuanhao1998/Open-DiffusionGS/issues/6) · [2](https://github.com/caiyuanhao1998/Open-DiffusionGS/issues/13) · [3](https://github.com/caiyuanhao1998/Open-DiffusionGS/issues/22)
@@ -142,7 +142,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 - **What it does:** Predicts metric-scale Gaussians from a calibrated stereo pair in one pass and renders novel views and depth (NeurIPS 2026).
 - **Good at:** Stereo cameras and robotics; metric scale.
 - **Weak at:** Non-commercial; needs a stereo pair, not a single image.
-- **Research note (no link, unverified):** Brand new; no community discussion.
+- **Research note (no link, unverified):** Brand new.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/stereo-splat)
 - **Popularity:** 1 Hugging Face likes · licence on record: cc-by-nc-4.0
 

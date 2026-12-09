@@ -12,7 +12,7 @@ Classic optimisation-based style transfer (Gatys) and the feed-forward successor
 
 ## What's still missing
 
-No actively maintained, permissively licensed tiny arbitrary-style model for phones (Magenta and pytorch-AdaIN are both archived). Video style transfer with temporal consistency has no small open model found in this sweep. Best-quality diffusion methods need an 8 to 16 GB GPU or more; StyleID needs over 20 GB.
+No actively maintained, permissively licensed tiny arbitrary-style model for phones (Magenta and pytorch-AdaIN are both archived). Video style transfer with temporal consistency has no small open model found. Best-quality diffusion methods need an 8 to 16 GB GPU or more; StyleID needs over 20 GB.
 
 ## At a glance
 
@@ -66,6 +66,7 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - **What it does:** One-step diffusion image translation on SD-Turbo for paired tasks (edges or sketch to image) and unpaired ones (day to night, clear to rainy). You can train your own domain translator.
 - **Good at:** One-step speed (about 0.1 to 0.3 seconds per 512 px image on data-centre GPUs per the README) and quality beyond older GAN translators.
 - **Weak at:** Only a handful of released tasks; no published memory figure; 112 open issues.
+- **Research note (no link, unverified):** Referred to by the CycleGAN repo as the better route.
 - **Links:** [Repo](https://github.com/GaParmar/img2img-turbo) · [Paper](https://arxiv.org/abs/2403.12036)
 - **Popularity:** 2,503 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Our one-step conditional models CycleGAN-Turbo and pix2pix-turbo can perform various image-to-image translation tasks for both unpaired and paired settings.” [source](https://github.com/GaParmar/img2img-turbo)
@@ -103,6 +104,7 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - **What it does:** Takes a source image and a reference style image (cartoon, line art, illustration) and re-renders the source in that style while keeping structure, using the prompt 'turn image 1 into the style of image 2'. Trained on about 400 pairs at 1024 px.
 - **Good at:** True reference-image style transfer from an instruction-edit model, no separate encoder; the LoRA strength can be set between 0.6 and 1.0.
 - **Weak at:** Labelled alpha, works well only on some styles; the 20B base needs quantisation for 16 GB (no tested figure on the card).
+- **Research note (no link, unverified):** Fairly popular for a community LoRA (about 5.7k downloads).
 - **Links:** [Hugging Face](https://huggingface.co/zooeyy/Style-Transfer)
 - **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
 - **Popularity:** 24 Hugging Face likes · 5,794 recent downloads · licence on record: apache-2.0
@@ -138,6 +140,7 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - **What it does:** Trained on a purpose-built 210k-triplet content-style-stylized dataset so one model handles image-driven style transfer, text-driven style synthesis and text-editing-driven style synthesis.
 - **Good at:** Apache licence and one model for several style tasks, from the team behind InstantStyle.
 - **Weak at:** SDXL-class memory with no published figure; model card still says 'actively updating'.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/InstantX/CSGO) · [Paper](https://arxiv.org/abs/2408.16766) · [Home](https://csgo-gen.github.io/)
 - **Popularity:** 38 Hugging Face likes · 2,730 recent downloads · licence on record: apache-2.0
 
@@ -162,6 +165,7 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - **What it does:** Ghiasi et al. fast arbitrary style transfer: a style-prediction network feeds a style-transform network. Ships TensorFlow Hub models and TFLite builds (float32 and int8) with an Android sample app; supports style interpolation.
 - **Good at:** Phone-friendly TFLite models with int8 variants; style-strength blending.
 - **Weak at:** Repository archived 2026-01-06 and read-only; TensorFlow-era tooling.
+- **Research note (no link, unverified):** The archive notice is the main fact: do not expect updates.
 - **Links:** [Repo](https://github.com/tensorflow/magenta/tree/main/magenta/models/arbitrary_image_stylization) · [Paper](https://arxiv.org/abs/1705.06830)
 - **Popularity:** 19,775 GitHub stars · licence on record: Apache-2.0
 
@@ -192,4 +196,4 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - Hugging Face tags 'style-transfer' and edit-model LoRAs (Qwen-Image-Edit, FLUX Kontext, FLUX.2 klein)
 - github.com/instantX-research, tencent-ailab and open-mmlab for adapter-style methods
 - software-mansion and ExecuTorch for phone-ready tiny style networks
-- r/StableDiffusion and r/comfyui for workflow-level reports (not read in this sweep)
+- r/StableDiffusion and r/comfyui for workflow-level reports (not read)

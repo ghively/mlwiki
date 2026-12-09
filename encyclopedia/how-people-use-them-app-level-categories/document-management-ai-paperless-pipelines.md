@@ -12,7 +12,7 @@ Paperless-ngx 3.x now has native AI suggestions and a retrieval index (open thre
 
 ## What's still missing
 
-There is no small open model that outputs paperless metadata (title, tags, correspondent, date) with a controlled vocabulary in a single pass without a general LLM; a benchmark of local OCR VLMs on real scans (receipts, German letters) does not exist in the sources I could read.
+There is no small open model that outputs paperless metadata (title, tags, correspondent, date) with a controlled vocabulary in a single pass without a general LLM; a benchmark of local OCR VLMs on real scans (receipts, German letters) does not exist in the sources available.
 
 ## At a glance
 
@@ -27,7 +27,7 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 | [Granite-Docling v2 (500M and 2B)](#granite-docling-v2-500m-and-2b) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | active |
 | [LightOnOCR-2 1B](#lightonocr-2-1b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [MiniCPM-OCR 1.0 and MiniCPM-V](#minicpm-ocr-10-and-minicpm-v) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
-| [Nanonets-OCR2 3B](#nanonets-ocr2-3b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | not declared in the card tags I saw; the Qwen2.5-VL-3B base is under a research licence, so check before commercial use | active |
+| [Nanonets-OCR2 3B](#nanonets-ocr2-3b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | not declared in the card tags seen; the Qwen2.5-VL-3B base is under a research licence, so check before commercial use | active |
 | [olmOCR](#olmocr) | tool-app | 12 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [PaddleOCR-VL](#paddleocr-vl) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, npu | Apache-2.0 | active |
 | [paperless-ai](#paperless-ai) | tool-app | 4 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
@@ -99,8 +99,8 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 
 - **What it does:** Single VLM that does OCR, layout detection, reading order, tables and formulas in many languages.
 - **Good at:** One model for the whole parsing stage.
-- **Weak at:** 3B; I did not read user bug reports.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Weak at:** 3B; the research did not read user bug reports.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/dots-studio/dots.ocr)
 - **Popularity:** 1,337 Hugging Face likes · 182,411 recent downloads · licence on record: mit
 
@@ -124,7 +124,7 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **What it does:** Successor to Granite-Docling 258M: outputs DocLang with element type, box, reading order and full table cells; better multilingual and handwriting, picture captioning and task prompts; 500M is a 2026-07 release and 2B followed 2026-11.
 - **Good at:** Structure-preserving conversion at under 1 GB.
 - **Weak at:** Printed text still more accurate than handwriting.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-docling-v2-500m)
 - **Family** (as declared on Hugging Face): fine-tuned from [Granite 4.0 (350M, H-Micro 3B)](../documents-text/summarization.md#granite-40-350m-h-micro-3b)
 - **Popularity:** 173 Hugging Face likes · 4,700 recent downloads · licence on record: apache-2.0
@@ -158,7 +158,7 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 
 ### Nanonets-OCR2 3B
 
-**neural-model** · by Nanonets · 3.8B (Qwen2.5-VL-3B base) params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: not declared in the card tags I saw; the Qwen2.5-VL-3B base is under a research licence, so check before commercial use · released 2025-10 · active
+**neural-model** · by Nanonets · 3.8B (Qwen2.5-VL-3B base) params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: not declared in the card tags seen; the Qwen2.5-VL-3B base is under a research licence, so check before commercial use · released 2025-10 · active
 
 - **What it does:** Vision-language model fine-tuned to turn document pages into Markdown including tables, equations, checkboxes and signatures; a community Ollama build exists.
 - **Good at:** Clean Markdown on German and mixed office documents; users found it far better than Qwen2.5-VL 7B.
@@ -244,7 +244,7 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **What it does:** Minimal document archive with OCR, full-text search, tags and rule-based Tagging Rules; the README lists AI tagging as coming maybe one day.
 - **Good at:** Light, clean, email ingestion.
 - **Weak at:** No AI yet.
-- **What people say:** A pull request adds in-browser preview for Word, Excel and PowerPoint files, including OpenDocument formats. Nothing in these comments is about AI tagging.
+- **What people say:** A pull request adds in-browser preview for Word, Excel and PowerPoint files, including OpenDocument formats.
 - **Links:** [Repo](https://github.com/papra-hq/papra)
 - **Discussion:** [1](https://github.com/papra-hq/papra/pull/787)
 - **Popularity:** 5,792 GitHub stars · licence on record: AGPL-3.0
@@ -269,8 +269,8 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 
 - **What it does:** Baidu multilingual OCR vision-language model; the first has about 5M downloads and a GGUF build exists; version 2 followed 2026-10.
 - **Good at:** Very high adoption; GGUF available.
-- **Weak at:** Card has no written description; I could not read capability claims.
-- **Research note (no link, unverified):** No forum thread read this pass; listing and model card only.
+- **Weak at:** Card has no written description; the research could not read capability claims.
+- **Research note (no link, unverified):** Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/baidu/Unlimited-OCR)
 - **Popularity:** 4,941 Hugging Face likes · 5,007,649 recent downloads · licence on record: mit
 
@@ -281,7 +281,7 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **What it does:** Tiny vision-language model that converts a page image into structured Docling markup covering layout, tables, equations, code and charts; MLX and WebGPU demos exist and v2 in 500M and 2B sizes now supersedes it.
 - **Good at:** Smallest end-to-end document converter, runs on CPU or in a browser.
 - **Weak at:** English-focused; lower quality than 3B+ OCR VLMs on hard scans.
-- **Research note (no link, unverified):** Hub downloads are high; I did not read a paperless thread using it.
+- **Research note (no link, unverified):** Hub downloads are high.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-docling-258M)
 - **Family** (as declared on Hugging Face): others here built on it: [chart-to-table-multilingual-small](../documents-text/chart-and-figure-to-data-table.md#chart-to-table-multilingual-small)
 - **Popularity:** 1,304 Hugging Face likes · 626,831 recent downloads · licence on record: apache-2.0

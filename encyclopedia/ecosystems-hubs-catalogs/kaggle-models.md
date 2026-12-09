@@ -56,7 +56,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** Catalog of models grouped as owner/model/framework/variation, with frameworks such as TensorFlow 2, TFLite, TF.js, Keras, PyTorch, JAX, GGUF, ONNX and Transformers.
 - **Good at:** Canonical home for Google research models and for TF Hub's legacy assets; easy attachment to Kaggle notebooks.
 - **Weak at:** Search is JavaScript-only in the browser; most new uploads are mirrors; framework and variation naming is awkward compared with the Hub.
-- **Research note (no link, unverified):** The practical complaint is the inherited tfhub.dev break: unmigrated assets (including NVIDIA industrial U-Nets and Silero STT models) were deleted after 2024-03-18. No other practitioner thread read.
+- **Research note (no link, unverified):** The practical complaint is the inherited tfhub.dev break: unmigrated assets (including NVIDIA industrial U-Nets and Silero STT models) were deleted after 2024-03-18.
 - **Links:** [Repo](https://github.com/tensorflow/tfhub.dev) · [Home](https://www.kaggle.com/models)
 - **Popularity:** 84 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/tensorflow/tfhub.dev/pull/58) · [2](https://github.com/tensorflow/tfhub.dev/pull/67) · [3](https://github.com/tensorflow/tfhub.dev/pull/66) · [4](https://github.com/tensorflow/tfhub.dev/pull/61) · [5](https://github.com/tensorflow/tfhub.dev/pull/115)
@@ -105,6 +105,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** ImageNet classification and feature-vector models (MobileNet v1-v3, EfficientNet, EfficientNet V2) in TF2, TFLite and TF.js, from 2 MB to a few tens of MB; MobileNet v2 alone has 135 variations.
 - **Good at:** Transfer-learning backbones that run on microcontrollers and phones.
 - **Weak at:** Old ImageNet-1k features; modern backbones (DINO, SigLIP) transfer better.
+- **Research note (no link, unverified):** MobileNet v2 has 559 votes, second only to LLM families.
 - **Links:** [Home](https://www.kaggle.com/models/google/mobilenet-v3)
 
 ### ModernBERT
@@ -137,6 +138,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** A bioacoustics model that classifies nearly 15,000 species and produces audio embeddings for downstream tasks such as individual identification or coral-reef health; v2 is the current variation.
 - **Good at:** 5-second window bird and wildlife audio embeddings on a laptop.
 - **Weak at:** The card says v1 logits are uncalibrated and the embedding is the real goal; TensorFlow packaging.
+- **Research note (no link, unverified):** About 440 votes on Kaggle, which is the highest of any non-LLM research model there.
 - **Links:** [Home](https://www.kaggle.com/models/google/bird-vocalization-classifier)
 
 ### SpeciesNet
@@ -168,6 +170,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** A lightweight single-shot face detector made for mobile GPUs and the browser.
 - **Good at:** Real-time face boxes with almost no cost; it is the single most downloaded model in the Kaggle list.
 - **Weak at:** Face detection only; not updated since 2023.
+- **Research note (no link, unverified):** Top of the downloads list by a long way, yet the model has barely changed since 2020.
 - **Links:** [Paper](https://arxiv.org/abs/1907.05047) · [Home](https://www.kaggle.com/models/tensorflow/blazeface)
 
 ### MiDaS depth (TFLite)
@@ -177,6 +180,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** Monocular depth estimation from one RGB image in TFLite form (v2.1 small and small-lite).
 - **Good at:** Cheap relative depth on a phone.
 - **Weak at:** Newer depth models are sharper and metric.
+- **Research note (no link, unverified):** 33 votes.
 - **Links:** [Home](https://www.kaggle.com/models/intel/midas)
 
 ### Segment Anything (SAM 1)
@@ -186,6 +190,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** The original promptable segmentation model; checkpoints are attached on Kaggle for notebooks.
 - **Good at:** Point or box prompted masks; widespread tooling.
 - **Weak at:** Superseded by SAM 2 and SAM 3 (SAM 3 on the Hub is manual-gated); no text prompts.
+- **Research note (no link, unverified):** 484 Kaggle votes.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/sam3) · [Home](https://www.kaggle.com/models/metaresearch/segment-anything)
 - **Family** (as declared on Hugging Face): others here built on it: [SAM3-CPU and ONNX/MLX/GGUF ports of SAM 3](../vision/promptable-segmentation-cut-out-by-click-or-text.md#sam3-cpu-and-onnxmlxgguf-ports-of-sam-3)
 - **Popularity:** 7,706 Hugging Face likes · 1,595,408 recent downloads · licence on record: other
@@ -197,6 +202,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** A browser-side classifier for threatening, insulting, obscene and identity-hate text, trained on the Civil Comments dataset.
 - **Good at:** Zero-server toxicity flagging in a web page.
 - **Weak at:** Old model with known bias toward identity terms; not updated since 2023.
+- **Research note (no link, unverified):** 298 votes, which is high for a 2020 model.
 - **Links:** [Home](https://www.kaggle.com/models/tensorflow/toxicity)
 
 ### Universal Sentence Encoder
@@ -206,6 +212,7 @@ The catalog is thin for non-Google small specialist models; discoverability by t
 - **What it does:** Sentence encoders (English, lite, multilingual, CMLM) for similarity and classification.
 - **Good at:** Still easy to load in TF.js and TF2.
 - **Weak at:** Superseded by transformer embedders such as MiniLM, BGE and EmbeddingGemma.
+- **Research note (no link, unverified):** Kept alive by TF.js demos.
 - **Links:** [Home](https://www.kaggle.com/models/google/universal-sentence-encoder)
 
 ## Where to watch

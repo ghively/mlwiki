@@ -12,7 +12,7 @@ Open 7B models trained with execution feedback (Arctic-Text2SQL-R1, SQL-R1, Omni
 
 ## What's still missing
 
-No small open model reliably handles large enterprise schemas or non-SQLite dialects without a retrieval layer. The 32B OmniSQL and XiYan variants do not fit in 16 GB even quantised. Reddit threads could not be read in this run.
+No small open model reliably handles large enterprise schemas or non-SQLite dialects without a retrieval layer. The 32B OmniSQL and XiYan variants do not fit in 16 GB even quantised.
 
 ## At a glance
 
@@ -80,7 +80,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Very small text-to-SQL models tuned on BIRD, with a companion 0.6B schema reranker (GRAST-SQL).
 - **Good at:** Smallest dedicated SQL models with research backing; the 0.5B runs on a phone or CPU.
 - **Weak at:** Tuned on BIRD-style questions, so general schemas may need more tuning; licence unclear.
-- **Research note (no link, unverified):** A few hundred monthly downloads; no forum thread read.
+- **Research note (no link, unverified):** A few hundred monthly downloads.
 - **Links:** [Hugging Face](https://huggingface.co/griffith-bigdata/FINER-SQL-3B-BIRD)
 - **Popularity:** 2 Hugging Face likes · 687 recent downloads
 
@@ -91,7 +91,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Phone-targeted text-to-SQL fine-tunes: a Gemma 3 1B LiteRT build and a 0.3B model tuned on Gretel synthetic SQL for the MNN runtime.
 - **Good at:** On-device SQL generation under a gigabyte.
 - **Weak at:** Simple SQLite-style queries only; the Gemma build is gated.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/gemma3-1b-ft-text-to-sql)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-1b-pt](https://huggingface.co/google/gemma-3-1b-pt)
 - **Popularity:** 12 Hugging Face likes · licence on record: gemma
@@ -116,6 +116,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Qwen2.5-Coder-based model trained specifically for text-to-SQL.
 - **Good at:** Complex multi-table SQL generation.
 - **Weak at:** Single-purpose; GGUF community-made (mradermacher).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/seeklhy/OmniSQL-32B)
 - **Popularity:** 15 Hugging Face likes · 144 recent downloads · licence on record: apache-2.0
 
@@ -178,7 +179,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Reinforcement-learning trained text-to-SQL models in three sizes that reason before writing SQL.
 - **Good at:** Small RL-tuned options down to 3B with community GGUF quants.
 - **Weak at:** Mirror repos only; sparse documentation; slower because of reasoning traces.
-- **Research note (no link, unverified):** GGUF quants by mradermacher exist for all three sizes; no forum thread read.
+- **Research note (no link, unverified):** GGUF quants by mradermacher exist for all three sizes.
 - **Links:** [Hugging Face](https://huggingface.co/MPX0222forHF/SQL-R1-7B)
 - **Popularity:** 7 Hugging Face likes · 51 recent downloads · licence on record: apache-2.0
 
@@ -204,7 +205,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Qwen-based models trained to reason about schema and question before emitting SQL, with versions refreshed in 2026-02.
 - **Good at:** Open research code and several small sizes.
 - **Weak at:** Licence inconsistent across checkpoints; small user base.
-- **Research note (no link, unverified):** Community GGUF builds exist for 3B, 4B, 8B and 14B; no forum thread read.
+- **Research note (no link, unverified):** Community GGUF builds exist for 3B, 4B, 8B and 14B.
 - **Links:** [Hugging Face](https://huggingface.co/simone-papicchio/Think2SQL-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-7B-Instruct](../documents-text/table-question-answering-legacy.md#qwen25-coder-7b-instruct)
 - **Popularity:** 10 Hugging Face likes · 39 recent downloads
@@ -242,7 +243,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** 7B multi-dialect SQL model from the Chat2DB database client project.
 - **Good at:** Multi-dialect training for MySQL, PostgreSQL and similar.
 - **Weak at:** No updates since 2024.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)
 - **Popularity:** 56 Hugging Face likes · 62 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Chat2DB-GLM is a part of the open-source project Chat2DB, aimed at providing an efficient way to convert natural language queries into structured SQL statements.” [source](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)
@@ -255,7 +256,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** StarCoder-based incrementally pretrained SQL models with Spider and BIRD fine-tunes (SIGMOD 2024).
 - **Good at:** Historical small-model baseline with open code and schema-filtering pipeline.
 - **Weak at:** Superseded by OmniSQL from the same lab; repo last pushed 2024-11.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/seeklhy/codes-3b) · [Repo](https://github.com/RUCKBReasoning/codes)
 - **Popularity:** 196 GitHub stars · 1 Hugging Face likes · 113 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “CodeS is a series of Code LLMs specifically optimized for SQL generation.” [source](https://huggingface.co/seeklhy/codes-3b)
@@ -294,7 +295,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Early open text-to-SQL family; the 350M CodeGen-based model is among the smallest dedicated SQL generators.
 - **Good at:** Tiny size for experiments and CPU-only boxes.
 - **Weak at:** 2023 quality; limited to simple queries.
-- **Research note (no link, unverified):** No recent thread read; DuckDB-NSQL grew out of this line.
+- **Research note (no link, unverified):** DuckDB-NSQL grew out of this line.
 - **Links:** [Hugging Face](https://huggingface.co/NumbersStation/nsql-350M)
 - **Popularity:** 33 Hugging Face likes · 101 recent downloads · licence on record: bsd-3-clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “NSQL is a family of autoregressive open-source large foundation models (FMs) designed specifically for SQL generation tasks.” [source](https://huggingface.co/NumbersStation/nsql-350M)
@@ -307,7 +308,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Constrained decoding that rejects invalid SQL tokens while a T5 model generates, producing valid SQL by construction.
 - **Good at:** Historical proof of grammar-constrained SQL decoding.
 - **Weak at:** Spider-era only; repo last pushed 2023-10; replaced by instruction-tuned code LLMs and library-based constrained decoding.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ServiceNow/picard)
 - **Popularity:** 377 GitHub stars · licence on record: Apache-2.0
 
@@ -318,7 +319,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** Two 1.3B text-to-SQL models for edge use: pip-sql on a DeepSeek-Coder base and Prem-1B-SQL tuned with execution-guided data.
 - **Good at:** Small enough for CPU, phones and browsers while staying plain Apache-2.0.
 - **Weak at:** Weaker than 3B and above on joins; one-schema-at-a-time prompts.
-- **Research note (no link, unverified):** Both carry dozens of likes; community GGUFs exist; no forum thread read.
+- **Research note (no link, unverified):** Both carry dozens of likes; community GGUFs exist.
 - **Links:** [Hugging Face](https://huggingface.co/PipableAI/pip-sql-1.3b)
 - **Popularity:** 91 Hugging Face likes · 954 recent downloads · licence on record: apache-2.0
 
@@ -329,6 +330,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** CodeLlama-34B fine-tuned for text-to-SQL.
 - **Good at:** Legacy SQL generation.
 - **Weak at:** Old; superseded by OmniSQL.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/TheBloke/sqlcoder-34b-alpha-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [defog/sqlcoder-34b-alpha](https://huggingface.co/defog/sqlcoder-34b-alpha)
 - **Popularity:** 12 Hugging Face likes · 805 recent downloads · licence on record: cc-by-4.0
@@ -364,5 +366,5 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - BIRD and Spider leaderboards (for new submissions only, not scores)
 - github.com/RUCKBReasoning
 - motherduck.com blog
-- r/LocalLLaMA and r/SQL (not directly readable by this run)
+- r/LocalLLaMA and r/SQL (not directly readable by)
 - Ollama library sqlcoder and duckdb-nsql

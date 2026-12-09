@@ -71,7 +71,7 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - **What it does:** Finds the ingredient list span in OCR text from a product photo; v1.1 treats 'organic' suffixes as part of the list.
 - **Good at:** Handles multilingual packaging text
 - **Weak at:** Needs OCR first
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/openfoodfacts/ingredient-detection)
 - **Popularity:** 1 Hugging Face likes · 16 recent downloads · licence on record: agpl-3.0
 
@@ -96,7 +96,7 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - **What it does:** Detects the nutrition table region on packaging at 640 px so it can be cropped for OCR.
 - **Good at:** Small and fast
 - **Weak at:** Only finds the box
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/openfoodfacts/nutrition-table-yolo)
 - **Popularity:** 3 Hugging Face likes · licence on record: agpl-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This object detection model was trained on images from the Open Food Facts database to detect Nutri-score labels on food packaging.” [source](https://huggingface.co/openfoodfacts/nutrition-table-yolo)
@@ -109,7 +109,7 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - **What it does:** Tiny image classifier that decides whether a crop is a usable price tag.
 - **Good at:** Filters junk crops before extraction
 - **Weak at:** Only a gate, not an extractor
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/openfoodfacts/price-tag-classification)
 - **Popularity:** 8 recent downloads · licence on record: agpl-3.0
 
@@ -198,6 +198,7 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - **What it does:** Dense vision-language model; 19.8 GB Q4_K_M file (vision projector extra).
 - **Good at:** Reading photos, labels, tables and documents; structured output.
 - **Weak at:** Heavy for 32 GB once image tokens are added.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -236,7 +237,7 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - **What it does:** Find products and empty slots on retail shelf photos; a base for share-of-shelf and stock checks.
 - **Good at:** Quick detection of empty shelves
 - **Weak at:** Two generic classes; does not read prices or products
-- **Research note (no link, unverified):** No threads found; the model card is promotional.
+- **Research note (no link, unverified):** The model card is promotional.
 - **Links:** [Hugging Face](https://huggingface.co/foduucom/product-detection-in-shelf-yolov8)
 - **Popularity:** 20 Hugging Face likes · 194 recent downloads
 
@@ -245,4 +246,4 @@ Nutrition extraction still leans on OCR plus a non-commercial LayoutLM model; no
 - huggingface.co/openfoodfacts
 - github.com/openfoodfacts/open-prices
 - github.com/openfoodfacts/openfoodfacts-ai reports folder
-- r/selfhosted and r/mealie (not searched this run)
+- r/selfhosted and r/mealie (not searched)

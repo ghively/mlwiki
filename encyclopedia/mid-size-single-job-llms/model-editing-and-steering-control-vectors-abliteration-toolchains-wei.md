@@ -213,7 +213,7 @@ No standard, independent way to compare edit quality (published comparisons come
 - **What it does:** Loads a small KV-cache graft that changes refusal behaviour without editing weights or using projection; the graft can be hot-swapped or unloaded to restore the original model.
 - **Good at:** Fully reversible, megabytes not gigabytes.
 - **Weak at:** Experimental.
-- **Research note (no link, unverified):** No outside discussion read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/lordx64/phantom-kv)
 - **Popularity:** 284 GitHub stars · licence on record: MIT
 
@@ -326,7 +326,7 @@ No standard, independent way to compare edit quality (published comparisons come
 - **What it does:** A PyTorch/Hugging Face steering-vector library, and a text-generation-webui extension that adds steering vectors to a local chat UI.
 - **Good at:** GUI-friendly steering for tinkerers.
 - **Weak at:** Both were last pushed in 2024 and 2025.
-- **What people say:** Shared on Hacker News in March 2024; no ongoing community.
+- **What people say:** Shared on Hacker News in March 2024.
 - **Links:** [Repo](https://github.com/steering-vectors/steering-vectors)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=39832062)
 - **Popularity:** 168 GitHub stars · licence on record: MIT

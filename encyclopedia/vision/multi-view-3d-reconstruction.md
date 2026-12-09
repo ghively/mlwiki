@@ -58,6 +58,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Feed-forward 4D reconstruction from video: builds a canonical set of 3D Gaussians plus per-frame deformation so a scene can be replayed over time, using a fine-tuned SAM 3D Objects video backbone with sparse-structure, structured-latent and decoder stages.
 - **Good at:** Turning in-the-wild video into a time-varying 3D Gaussian representation without per-scene optimisation.
 - **Weak at:** Requires gated SAM 3D Objects access and its weights are unpublished in size; the card gives no hardware figures.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ncc2/4DAnything)
 
 ### COLMAP
@@ -79,6 +80,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Continuous 3D perception model with a persistent state that updates as new frames arrive.
 - **Good at:** Online reconstruction of video streams.
 - **Weak at:** Non-commercial.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/CUT3R/CUT3R)
 - **Popularity:** 1,526 GitHub stars
 
@@ -116,6 +118,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Toolbox that swaps learned features and matchers (SuperPoint, LightGlue and others) into COLMAP-style SfM and visual localisation.
 - **Good at:** Best route to more robust SfM on hard image sets while staying in the COLMAP ecosystem.
 - **Weak at:** Several third-party model licences to check.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cvg/Hierarchical-Localization)
 - **Popularity:** 4,280 GitHub stars · licence on record: Apache-2.0
 
@@ -152,7 +155,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Second generation geometric streaming base model released the first days of December 2026.
 - **Good at:** Newest streaming reconstruction model with a Space.
 - **Weak at:** Non-commercial; brand new.
-- **Research note (no link, unverified):** Too new for threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/robbyant/lingbot-map-v2-base-streaming) · [Repo](https://github.com/Robbyant/lingbot-map-v2)
 - **Popularity:** 643 GitHub stars · 14 Hugging Face likes · 15,203 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -163,6 +166,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Long-context geometric reconstruction with hybrid memory for long videos.
 - **Good at:** Targets very long sequences.
 - **Weak at:** Reimplementation; licence and memory undocumented.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Junyi42/LoGeR) · [Repo](https://github.com/Junyi42/LoGeR) · [Paper](https://arxiv.org/abs/2603.03269)
 - **Popularity:** 633 GitHub stars · 10 Hugging Face likes
 - **How it works, from the project's page** (picked by a model, not rewritten): “LoGeR processes long video streams in chunks with a hybrid memory design to improve large-scale geometric reconstruction quality and consistency.” [source](https://huggingface.co/Junyi42/LoGeR)
@@ -200,6 +204,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Free node-based photogrammetry application built on the AliceVision framework, producing textured meshes from photos.
 - **Good at:** Graphical pipeline with no coding; actively updated.
 - **Weak at:** Dense stage wants an NVIDIA GPU with CUDA; slower than feed-forward approaches.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/alicevision/Meshroom)
 - **Popularity:** 13,131 GitHub stars
 
@@ -210,6 +215,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** OpenMVG provides SfM and multiple-view geometry; OpenMVS creates dense point clouds, meshes and textures from it.
 - **Good at:** Modular C++ libraries used inside many products.
 - **Weak at:** OpenMVS's AGPL licence affects closed-source use.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cdcseacave/openMVS)
 - **Popularity:** 4,334 GitHub stars · licence on record: AGPL-3.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “OpenMVS (Multi-View Stereo) is a library for computer-vision scientists and especially targeted to the Multi-View Stereo reconstruction community.” [source](https://github.com/cdcseacave/openMVS)
@@ -221,6 +227,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Python/C++ SfM pipeline used for street-level and drone imagery (basis of OpenDroneMap's pipeline).
 - **Good at:** Handles GPS-tagged large collections; BSD.
 - **Weak at:** Less accurate and polished than COLMAP in difficult scenes.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mapillary/OpenSfM)
 - **Popularity:** 3,831 GitHub stars · licence on record: BSD-2-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenSfM is a Structure from Motion library written in Python.” “The library serves as a processing pipeline for reconstructing camera poses and 3D scenes from multiple images.” “It consists of basic modules for Structure from Motion (feature detection/matching, minimal solvers) with a focus on building a robust and scalable reconstruction pipeline.” [source](https://github.com/mapillary/OpenSfM)
@@ -257,7 +264,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Foundation model for 4D scene geometry and motion with point-tracking output from video.
 - **Good at:** Handles moving scenes, not just static geometry.
 - **Weak at:** Very new, non-commercial.
-- **Research note (no link, unverified):** Too new for threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/yyfz233/Pi4) · [Repo](https://github.com/yyfz/Pi4)
 - **Popularity:** 574 GitHub stars · 12 Hugging Face likes · licence on record: cc-by-nc-4.0
 
@@ -268,7 +275,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Feed-forward multi-view structure-from-motion model producing camera poses and point clouds with a Gradio demo.
 - **Good at:** Recent entry with weights and demo on the Hub.
 - **Weak at:** Very little documentation was read.
-- **Research note (no link, unverified):** Too new for threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/jgkwak/solv3r) · [Paper](https://arxiv.org/abs/2611.02857)
 - **Popularity:** 25 Hugging Face likes · 5,160 recent downloads · licence on record: other
 
@@ -306,6 +313,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** VGGT variant whose cost grows linearly with the number of images, for large photo sets and long videos.
 - **Good at:** Scales to many images where quadratic memory kills VGGT.
 - **Weak at:** Non-commercial; research release.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/vgg-ttt) · [Repo](https://github.com/nv-dvl/vgg-ttt) · [Paper](https://arxiv.org/abs/2602.23361)
 - **Family** (as declared on Hugging Face): fine-tuned from [VGGT (Visual Geometry Grounded Transformer)](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#vggt-visual-geometry-grounded-transformer)
 - **Popularity:** 214 GitHub stars · 32 Hugging Face likes · 348 recent downloads · licence on record: other
@@ -344,6 +352,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Successor to VGGT announced in May 2026; community GGUF and MLX bf16 conversions already exist.
 - **Good at:** Official next step of VGGT with a project page; Apple-silicon MLX builds.
 - **Weak at:** Gated non-commercial; limited public detail read.
+- **Research note (no link, unverified):** GGUF and MLX conversions show community effort to run it on consumer hardware.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/VGGT-Omega) · [Repo](https://github.com/facebookresearch/vggt) · [Home](https://vggt-omega.github.io/)
 - **Popularity:** 14,713 GitHub stars · 967 Hugging Face likes · licence on record: other
 
@@ -354,6 +363,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Feed-forward Gaussian-splat reconstruction and novel view synthesis from image sets.
 - **Good at:** Direct splats without per-scene optimisation; strong HF download volume (over 40k).
 - **Weak at:** Non-commercial.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/veichta/zipsplat) · [Paper](https://arxiv.org/abs/2606.05102)
 - **Popularity:** 8 Hugging Face likes · 41,385 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -364,6 +374,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Pairwise pointmap regression plus global alignment that started the feed-forward reconstruction wave.
 - **Good at:** Still the base for many SLAM and mapping systems.
 - **Weak at:** Pairwise only; slower and less accurate than VGGT-style models; non-commercial.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/naver/DUSt3R_ViTLarge_BaseDecoder_512_dpt) · [Repo](https://github.com/naver/dust3r)
 - **Popularity:** 7,398 GitHub stars · 18 Hugging Face likes · 12,447 recent downloads
 
@@ -374,6 +385,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Reconstructs a thousand or more images in one forward pass.
 - **Good at:** Large image counts.
 - **Weak at:** Repository archived in May 2025.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/facebookresearch/fast3r)
 - **Popularity:** 1,590 GitHub stars
 
@@ -395,6 +407,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Feature-based real-time visual, visual-inertial and multi-map SLAM.
 - **Good at:** Runs on CPU in real time and gives sparse maps and poses.
 - **Weak at:** Sparse output only; last push mid 2024; GPL.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/UZ-SLAMLab/ORB_SLAM3)
 - **Popularity:** 9,284 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ORB-SLAM3 is the first real-time SLAM library able to perform Visual, Visual-Inertial and Multi-Map SLAM with monocular, stereo and RGB-D cameras, using pin-hole and fisheye lens models.” [source](https://github.com/UZ-SLAMLab/ORB_SLAM3)

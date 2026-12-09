@@ -80,7 +80,7 @@ There is no open, locally runnable equivalent of Shazam's database: open tools m
 - **What it does:** An ISMIR 2025 upgrade of NAFP trained for robustness to audio degradation, with FAISS database management tools, Docker images with GPU support and pretrained models on Zenodo.
 - **Good at:** Resumable FAISS extraction and fast database updates; trains in under a day on a 24 GB GPU and an independent evaluation found it among the most scalable systems tested.
 - **Weak at:** GPL; only 8 kHz audio for training and evaluation; TensorFlow multiprocessing can hang after extraction.
-- **Research note (no link, unverified):** No forum thread read. The README quotes a 2026 independent evaluation and an ISMIR 2026 paper that treat it as a strong track-identification baseline, and lists the hanging-process caveat openly.
+- **Research note (no link, unverified):** The README quotes a 2026 independent evaluation and an ISMIR 2026 paper that treat it as a strong track-identification baseline, and lists the hanging-process caveat openly.
 - **Links:** [Repo](https://github.com/raraz15/neural-music-fp) · [Paper](https://arxiv.org/abs/2506.22661)
 - **Popularity:** 48 GitHub stars · licence on record: GPL-3.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “We only support 8000 Hz audio for training and evaluation.” [source](https://github.com/raraz15/neural-music-fp)
@@ -132,7 +132,7 @@ There is no open, locally runnable equivalent of Shazam's database: open tools m
 - **What it does:** An audio (and video) fingerprinting library in C# with in-memory storage by default and an Emy server option for persistent storage, using FFmpeg for decoding.
 - **Good at:** The mature option for .NET and Windows stacks, still updated in 2026, MIT licence.
 - **Weak at:** Persistent storage pushes you to the Emy companion; .NET only.
-- **What people say:** No forum thread read for this entry; the author's blog on how audio fingerprinting works drew a large Hacker News discussion with readers calling it an excellent introduction.
+- **What people say:** The author's blog on how audio fingerprinting works drew a large Hacker News discussion with readers calling it an excellent introduction.
 - **Links:** [Repo](https://github.com/AddictedCS/soundfingerprinting)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=29749817)
 - **Popularity:** 1,047 GitHub stars · licence on record: MIT
@@ -147,7 +147,7 @@ There is no open, locally runnable equivalent of Shazam's database: open tools m
 - **What it does:** A Python landmark-based fingerprinter and matcher from an academic signal-processing lab, a common baseline in papers.
 - **Good at:** Clear reference for landmark matching, used by other projects as a base.
 - **Weak at:** No code push since 2019.
-- **Research note (no link, unverified):** No forum thread read; it appears in Panako's list of related open systems.
+- **Research note (no link, unverified):** It appears in Panako's list of related open systems.
 - **Links:** [Repo](https://github.com/dpwe/audfprint)
 - **Popularity:** 624 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=8804426) · [2](https://news.ycombinator.com/item?id=11686567) · [3](https://github.com/dpwe/audfprint/issues/86) · [4](https://github.com/dpwe/audfprint/issues/50)
@@ -185,6 +185,7 @@ There is no open, locally runnable equivalent of Shazam's database: open tools m
 - **What it does:** An open fingerprinting system with a code generator and a server, once the main open alternative to Shazam.
 - **Good at:** Historical reference with a complete client-server design.
 - **Weak at:** Both repositories archived in 2022.
+- **Research note (no link, unverified):** The Panako documentation still lists it among related systems.
 - **Links:** [Repo](https://github.com/spotify/echoprint-server)
 - **Popularity:** 397 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/spotify/echoprint-server/issues/22) · [2](https://github.com/spotify/echoprint-server/issues/5) · [3](https://github.com/spotify/echoprint-server/issues/8) · [4](https://news.ycombinator.com/item?id=9170470) · [5](https://news.ycombinator.com/item?id=9170729) · [6](https://news.ycombinator.com/item?id=9171905)

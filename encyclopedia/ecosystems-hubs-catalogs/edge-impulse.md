@@ -101,7 +101,7 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 - **What it does:** Learns what normal images look like from good samples only and scores each grid cell of a new image, so defects show up as hot cells. Gaussian-mixture scoring is the default for low-power targets and PatchCore for stronger hardware.
 - **Good at:** Factory-style defect finding when defect examples are scarce; gives a location, not just a yes/no.
 - **Weak at:** Treats any change in lighting, fixtures or orientation as anomalous unless that variation is in the training set; thresholds must be tuned per project.
-- **Research note (no link, unverified):** No forum threads about it were read in this pass; the docs themselves warn about background and orientation sensitivity and show a project where the suggested threshold had to be lowered by hand.
+- **Research note (no link, unverified):** The docs themselves warn about background and orientation sensitivity and show a project where the suggested threshold had to be lowered by hand.
 - **Links:** [Home](https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/visual-anomaly-detection-fomo-ad.md)
 
 ### Image transfer learning block (MobileNetV1/V2, EfficientNet)
@@ -131,6 +131,7 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 - **What it does:** Applies image-style transfer learning (ImageNet MobileNets) to audio spectrograms for custom keyword models; the docs say it can beat the plain classification block on small keyword datasets.
 - **Good at:** Custom wake or command words from small recorded datasets.
 - **Weak at:** Docs give no sample counts or memory figures; keywords are fixed at training time.
+- **Research note (no link, unverified):** Most hobbyist wake-word work in Home Assistant has moved to microWakeWord and openWakeWord instead.
 - **Links:** [Home](https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/transfer-learning-keyword.md)
 
 ### MFCC / MFE audio DSP blocks
@@ -163,7 +164,7 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 - **What it does:** Post-processing layer that turns per-frame detections into persistent object IDs. The September 2025 version targeted conveyor belts; a general-purpose algorithm was announced in the forum in November 2026.
 - **Good at:** Counting objects that pass a fixed camera at steady speed and direction.
 - **Weak at:** The first version assumed steady linear motion; details of the new general-purpose tracker were not available beyond the forum stub.
-- **What people say:** Only the announcement stub was readable; no user feedback found yet.
+- **What people say:** Only the announcement stub was readable.
 - **Links:** [Home](https://forum.edgeimpulse.com/t/new-in-studio-a-general-purpose-object-tracking-algorithm/18920)
 - **Discussion:** [1](https://forum.edgeimpulse.com/t/new-in-studio-a-general-purpose-object-tracking-algorithm/18920)
 
@@ -174,7 +175,7 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 - **What it does:** Edge Impulse's own YOLO-style box detector family, created because standard YOLO licences are awkward for commercial products. Six sizes from pico to xlarge, with an attention-free ReLU variant for hardware that handles attention or SiLU poorly.
 - **Good at:** Bounding-box detection on edge targets from high-end MCUs to GPUs, with an auto-configure button that picks a size from the target's memory.
 - **Weak at:** Described as an initial release; no published benchmarks or example projects in the docs; docs say it does better at int8 than float32.
-- **What people say:** Edge Impulse's own 2025 year-in-review presents it as the answer to YOLO licensing headaches; no independent practitioner write-ups were found yet.
+- **What people say:** Edge Impulse's own 2025 year-in-review presents it as the answer to YOLO licensing headaches.
 - **Links:** [Home](https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/object-detection/yolo-pro.md)
 - **Discussion:** [1](https://edgeimpulse.com/blog/edge-impulse-2025-in-review/)
 

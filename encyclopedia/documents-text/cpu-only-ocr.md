@@ -60,7 +60,7 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** Early-fusion vision-language model where one Transformer handles image patches and text tokens together, producing plain text, LaTeX formulas or HTML tables by prompt.
 - **Good at:** Smallest learned page-level OCR with prompt-selected outputs; runs on CPU or small GPUs.
 - **Weak at:** Not the accuracy leader; little independent testing.
-- **Research note (no link, unverified):** A 2026 guide uses it to argue useful document OCR does not need billions of parameters; no forum thread found.
+- **Research note (no link, unverified):** A 2026 guide uses it to argue useful document OCR does not need billions of parameters.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-OCR)
 - **Popularity:** 180 Hugging Face likes · 5,250 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Falcon OCR is a 270M parameter early-fusion vision-language model for document OCR.” “Falcon OCR takes a different approach: a single Transformer processes image patches and text tokens in a shared parameter space from the first layer, using a hybrid attention mask where image tokens attend bidirectionally and text tokens decode causally conditioned on the image.” [source](https://huggingface.co/tiiuae/Falcon-OCR)
@@ -84,7 +84,7 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** Small from-scratch page-to-Markdown model for printed Spanish and English documents: detects 11 region classes and reads each by type (text, table, LaTeX formula), with optional JSON of boxes and confidence.
 - **Good at:** Fully CPU-runnable at 530 MB with no GPU; own tokenizer and weights.
 - **Weak at:** About 20-30 s per page on 6 threads, no handwriting, no Cyrillic/CJK/Arabic, drops paragraphs on newspapers and colour textbooks, sometimes reads logos as text. Preview, weights may change.
-- **Research note (no link, unverified):** Brand new (published 2026-12-02); no community discussion yet.
+- **Research note (no link, unverified):** Brand new (published 2026-12-02).
 - **Links:** [Hugging Face](https://huggingface.co/Kervyn-AI/Kervyn-OCR-130M-Preview)
 - **Popularity:** 27 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Idiomas: español e inglés, en documento impreso o digital (no manuscrito).” [source](https://huggingface.co/Kervyn-AI/Kervyn-OCR-130M-Preview)
@@ -255,7 +255,6 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** Packaged CRAFT detector and Keras CRNN recogniser for scene text.
 - **Good at:** Simple API for scene text in TensorFlow projects.
 - **Weak at:** Last push September 2025; TensorFlow-bound.
-- **Research note (no link, unverified):** No recent discussion found.
 - **Links:** [Repo](https://github.com/faustomorales/keras-ocr)
 - **Popularity:** 1,471 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “It provides a high level API for training a text detection and OCR pipeline.” [source](https://github.com/faustomorales/keras-ocr)
@@ -268,7 +267,6 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** OpenMMLab toolbox for text detection, recognition and key-information extraction research.
 - **Good at:** Reference implementations of many academic OCR models.
 - **Weak at:** No code push since November 2024; superseded by newer toolkits.
-- **Research note (no link, unverified):** No recent discussion found.
 - **Links:** [Repo](https://github.com/open-mmlab/mmocr)
 - **Popularity:** 4,737 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MMOCR is an open-source toolbox based on PyTorch and mmdetection for text detection, text recognition, and the corresponding downstream tasks including key information extraction.” “The modular design of MMOCR enables users to define their own optimizers, data preprocessors, and model components such as backbones, necks and heads as well as losses.” [source](https://github.com/open-mmlab/mmocr)

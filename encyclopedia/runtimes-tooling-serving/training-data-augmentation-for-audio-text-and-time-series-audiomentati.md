@@ -34,6 +34,7 @@ No maintained, general time-series augmentation library remains now that tsaug i
 - **What it does:** Python library of about 40 waveform and spectrogram transforms (noise, filters, pitch shift, time stretch, room simulation, MP3 compression and more) with an Albumentations-style API, for mono or multichannel audio.
 - **Good at:** Easy drop-in augmentation for speech, keyword-spotting and sound-event training in PyTorch or TensorFlow pipelines; broad set of realistic degradations.
 - **Weak at:** CPU only (the project points to torch-audiomentations for GPU); last release 0.43.1 was in September 2025.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/iver56/audiomentations)
 
 ### nlpaug
@@ -43,6 +44,7 @@ No maintained, general time-series augmentation library remains now that tsaug i
 - **What it does:** Text, audio and spectrogram augmentation: character-level typo and OCR noise, word-level synonym, embedding and BERT-style contextual substitution, back-translation and sentence generation, chained with Flow pipelines.
 - **Good at:** Many text augmentation styles in one API; cheap rule-based augmenters run on a CPU, model-based ones use Hugging Face models.
 - **Weak at:** The revived 2.0 line (October 2026, Python 3.12+) is on GitHub while PyPI still serves 1.1.11 from 2022; contextual and back-translation augmenters need large downloads and a GPU to be fast.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/makcedward/nlpaug)
 
 ### TextAttack (augmentation)
@@ -52,6 +54,7 @@ No maintained, general time-series augmentation library remains now that tsaug i
 - **What it does:** NLP framework for adversarial attacks, data augmentation and training; its Augmenter combines a transformation with constraints, and the textattack augment CLI rewrites a CSV column with recipes such as EDA, WordNet, embedding, CharSwap, CheckList, CLARE and back-translation.
 - **Good at:** Constraint-checked augmentation (keeps changes small and grammatical); simple CSV-in, CSV-out command line; also useful for robustness testing of small classifiers.
 - **Weak at:** Heavy dependency stack; model-based recipes are slow without a GPU; aimed at English.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/QData/TextAttack)
 - **How it works, from the project's page** (picked by a model, not rewritten): “TextAttack is a Python framework for adversarial attacks, data augmentation, and model training in NLP.” [source](https://github.com/QData/TextAttack)
 
@@ -62,6 +65,7 @@ No maintained, general time-series augmentation library remains now that tsaug i
 - **What it does:** PyTorch audio augmentation inspired by audiomentations; transforms are nn.Modules that work on batches on CPU or CUDA, mostly differentiable, with per-batch, per-example or per-channel modes.
 - **Good at:** Fast batched augmentation on the GPU inside the training loop.
 - **Weak at:** README says the API is early-stage and may change; known issues include memory leaks with multiprocessing, no official multi-GPU support and weak small pitch shifts; last release January 2025.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/asteroid-team/torch-audiomentations)
 
 ### AugLy

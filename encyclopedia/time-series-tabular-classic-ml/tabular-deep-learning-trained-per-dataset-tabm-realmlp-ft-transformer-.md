@@ -105,6 +105,7 @@ No single polished, pretrained or turnkey open model; every entry is trained per
 - **What it does:** Drop-in PyTorch modules that turn each numeric column into a richer vector (piecewise-linear encoding, periodic embeddings) before the network. TabM and many recent tabular nets rely on these.
 - **Good at:** Often lifts a plain MLP a long way; small and easy to add to your own model.
 - **Weak at:** Only a building block, not a full pipeline; needs numeric-column preprocessing and binning choices.
+- **Research note (no link, unverified):** It is mainly discussed through the papers that adopt it (TabM, TabR, RealMLP).
 - **Links:** [Repo](https://github.com/yandex-research/rtdl-num-embeddings) · [Paper](https://arxiv.org/abs/2203.05556)
 - **Popularity:** 424 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/yandex-research/rtdl-num-embeddings/issues/9) · [2](https://github.com/yandex-research/rtdl-num-embeddings/issues/10) · [3](https://github.com/yandex-research/rtdl-num-embeddings/issues/24) · [4](https://github.com/yandex-research/rtdl-num-embeddings/issues/14) · [5](https://github.com/yandex-research/rtdl-num-embeddings/issues/13)
@@ -153,6 +154,7 @@ No single polished, pretrained or turnkey open model; every entry is trained per
 - **What it does:** Neural Oblivious Decision Ensembles: a differentiable version of tree ensembles trained end to end.
 - **Good at:** Historically a strong neural rival to boosted trees, and the basis of later GAM-style variants.
 - **Weak at:** Large and slow; the original repo has had no push since January 2021, and newer MLP ensembles are simpler.
+- **Research note (no link, unverified):** It now mostly lives on inside PyTorch Tabular as one of its model choices.
 - **Links:** [Repo](https://github.com/Qwicen/node) · [Paper](https://arxiv.org/abs/1909.06312)
 - **Popularity:** 535 GitHub stars · licence on record: MIT
 

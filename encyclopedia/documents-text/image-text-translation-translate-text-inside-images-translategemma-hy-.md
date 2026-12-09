@@ -40,6 +40,7 @@ No open model that reads an image, translates it and re-renders the translated t
 - **What it does:** Desktop comic translation editor: automatic detection, OCR, inpainting and translation plus manual editing tools. It can use offline M2M100 or the local Sakura-13B model, and any OpenAI-compatible service, with page summaries, a glossary and history as context.
 - **Good at:** Human-in-the-loop editing on top of automatic results; broad choice of detectors and OCR engines; a low-VRAM mode for the local LLM.
 - **Weak at:** Local-LLM history can use a lot of memory; many engines are cloud-based; the docs do not spell out local endpoint setup.
+- **Research note (no link, unverified):** The repo has about 5k stars and 220 open issues.
 - **Links:** [Repo](https://github.com/dmMaze/BallonsTranslator)
 - **Popularity:** 5,336 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/dmMaze/BallonsTranslator/issues/554) · [2](https://github.com/dmMaze/BallonsTranslator/issues/861) · [3](https://github.com/dmMaze/BallonsTranslator/issues/8) · [4](https://github.com/dmMaze/BallonsTranslator/issues/187)
@@ -78,7 +79,6 @@ No open model that reads an image, translates it and re-renders the translated t
 - **What it does:** The middle size of Hy-MT3 with FP8 and GGUF builds. Same OCR-error tolerance as the 1.8B size and a better translator for hard pairs. The 30B-A3B mixture-of-experts sibling does not fit in 16 GB and is left out.
 - **Good at:** Higher-quality back end for OCR cascades while a 4-bit build stays near 5 GB.
 - **Weak at:** No direct image input; Hugging Face metadata shows 8B parameters while the card says 7B.
-- **What people say:** No usage threads yet beyond a Spaces demo request.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hy-MT3-7B)
 - **Family** (as declared on Hugging Face): others here built on it: [Hy-MT3-7B](../long-tail-domains/subtitle-translation-and-matching.md#hy-mt3-7b)
 - **Discussion:** [1](https://huggingface.co/tencent/Hy-MT3-7B/discussions)
@@ -118,7 +118,7 @@ No open model that reads an image, translates it and re-renders the translated t
 - **What it does:** Community vision-language model aimed at translating manga pages, shipped as GGUF; Q4_K_M is about 5.7 GB plus a 0.7 GB image projector.
 - **Good at:** One local model that looks at the page instead of a multi-stage pipeline.
 - **Weak at:** No licence, language pairs or training details on the card; very few downloads.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/Manga-Translator-9B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Oxygavz/Manga-Translator-9B](https://huggingface.co/Oxygavz/Manga-Translator-9B)
 - **Popularity:** 457 recent downloads
@@ -142,6 +142,7 @@ No open model that reads an image, translates it and re-renders the translated t
 - **What it does:** General vision-language model that reads scanned pages, tables, charts and screenshots and answers in text or Markdown.
 - **Good at:** Dense-layout page reading, multi-language OCR, chart questions, following extraction instructions.
 - **Weak at:** Slow on CPU; Q4_K_M weights 19.8 GB plus image tokens leave little headroom on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 23 Hugging Face likes · 65,107 recent downloads · licence on record: apache-2.0
@@ -165,6 +166,7 @@ No open model that reads an image, translates it and re-renders the translated t
 - **What it does:** Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.
 - **Good at:** Highest-quality open translation that fits 24 GB; image text translation.
 - **Weak at:** Needs its specific prompt format; larger than Hy-MT2 7B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/translategemma-27b-it)
 - **Family** (as declared on Hugging Face): others here built on it: [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m)
 - **Popularity:** 415 Hugging Face likes · 4,724 recent downloads · licence on record: gemma

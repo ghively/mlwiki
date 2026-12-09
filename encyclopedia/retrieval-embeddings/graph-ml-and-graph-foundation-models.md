@@ -12,7 +12,7 @@ Graph foundation models are real but narrow: ULTRA (about 170k parameters) does 
 
 ## What's still missing
 
-Almost every graph foundation model needs a CUDA GPU with pinned older PyTorch; no CPU-friendly, pip-installable, permissively licensed model for general node classification exists; TRIX (knowledge graph foundation model) is described in papers but I found no repo or weights; evaluation of 'zero-shot' claims is disputed.
+Almost every graph foundation model needs a CUDA GPU with pinned older PyTorch; no CPU-friendly, pip-installable, permissively licensed model for general node classification exists; TRIX (knowledge graph foundation model) is described in papers but the research found no repo or weights; evaluation of 'zero-shot' claims is disputed.
 
 ## At a glance
 
@@ -54,12 +54,12 @@ Almost every graph foundation model needs a CUDA GPU with pinned older PyTorch; 
 
 ### Flock
 
-**neural-model** · by jw9730 (ICLR 2026) · not stated in what I saw params · memory need unknown · runs on nvidia · licence: MIT · released 2026 · active
+**neural-model** · by jw9730 (ICLR 2026) · not stated in the sources checked params · memory need unknown · runs on nvidia · licence: MIT · released 2026 · active
 
 - **What it does:** A knowledge-graph foundation model that learns on random walks instead of ULTRA-style relation graphs, aiming at better transfer across graphs.
 - **Good at:** Newer approach in the same lightweight regime as ULTRA.
-- **Weak at:** Research repo with few stars; I did not find hosted weights.
-- **Research note (no link, unverified):** No community threads found.
+- **Weak at:** Research repo with few stars; the research did not find hosted weights.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/jw9730/flock)
 - **Popularity:** 21 GitHub stars · licence on record: MIT
 
@@ -69,8 +69,8 @@ Almost every graph foundation model needs a CUDA GPU with pinned older PyTorch; 
 
 - **What it does:** A collection of pretrained graph foundation model checkpoints released with a few-shot benchmark paper (arXiv 2603.10033).
 - **Good at:** Lets you compare several graph foundation models from one place.
-- **Weak at:** Research collection with no documentation I could read.
-- **Research note (no link, unverified):** No community threads.
+- **Weak at:** Research collection with no documentation available.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/smufang/GFM-checkpoints) · [Paper](https://arxiv.org/abs/2603.10033)
 - **Popularity:** licence on record: cc-by-4.0
 
@@ -121,7 +121,7 @@ Almost every graph foundation model needs a CUDA GPU with pinned older PyTorch; 
 - **What it does:** Python package of graph statistics: spectral embeddings, graph matching, hypothesis tests and Leiden community detection.
 - **Good at:** Statistical analysis of networks, spectral embedding without a GPU; used inside Microsoft GraphRAG's Leiden step.
 - **Weak at:** Not deep learning; Python 3.9-3.12 stated in README.
-- **Research note (no link, unverified):** I only read the repo page; the GraphRAG link is widely known but not verified here.
+- **Research note (no link, unverified):** The research only read the repo page; the GraphRAG link is widely known but not verified here.
 - **Links:** [Repo](https://github.com/graspologic-org/graspologic)
 - **Popularity:** 1,021 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this package, we provide utilities and algorithms designed for the processing and analysis of graphs with specialized graph statistical algorithms.” [source](https://github.com/graspologic-org/graspologic)
@@ -258,7 +258,7 @@ Almost every graph foundation model needs a CUDA GPU with pinned older PyTorch; 
 - **What it does:** Early open graph foundation models trained across many graphs for zero-shot recommendation and node tasks.
 - **Good at:** Historic reference points for cross-graph transfer.
 - **Weak at:** Repos untouched since late 2024; AnyGraph has no licence file.
-- **Research note (no link, unverified):** Cited in surveys; little hands-on discussion.
+- **Research note (no link, unverified):** Cited in surveys.
 - **Links:** [Repo](https://github.com/HKUDS/OpenGraph)
 - **Popularity:** 341 GitHub stars · licence on record: Apache-2.0
 

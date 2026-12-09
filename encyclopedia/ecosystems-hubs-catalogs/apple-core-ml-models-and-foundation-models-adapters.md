@@ -58,7 +58,7 @@ No open-weights or adapter-capable Apple on-device LLM; adapters are deprecated 
 - **What it does:** Apple's own model gallery of ready .mlmodel files: classifiers, segmentation, a YOLOv3 80-class detector with Tiny and int8 lookup-table variants, and a 395 KB MNIST digit classifier.
 - **Good at:** Tiny starter models that open in Xcode with no conversion step.
 - **Weak at:** Gallery has only ten entries and has not kept pace with modern detectors.
-- **Research note (no link, unverified):** Developers use these mainly as tutorial and testing models; no community praise or complaint threads found.
+- **Research note (no link, unverified):** Developers use these mainly as tutorial and testing models.
 - **Links:** [Home](https://developer.apple.com/machine-learning/models/)
 
 ### Core AI and coreai-torch, coreai-optimization
@@ -118,7 +118,7 @@ No open-weights or adapter-capable Apple on-device LLM; adapters are deprecated 
 - **What it does:** Sharp, temporally consistent metric depth from a single camera for photos and video, with a separate field-of-view estimator for cameras that do not report focal length; Core ML packages from 51 MB (S) to 1.6 GB (H) with a 4-frame temporal window.
 - **Good at:** Video-stable metric depth on a Mac; Apple says the S model needs about 1.5 GB at 854x480 and L about 4 GB, so a 16 GB Mac should use S or B.
 - **Weak at:** Research-only licence blocks products; memory grows fast with resolution (L needs about 18 GB at 1280x720); Apple silicon and macOS 15 required for Core ML.
-- **Research note (no link, unverified):** Depth Pro 2 (all sizes) was released in November 2026 and the umbrella repo has 584 likes; the first Depth Pro had 569, so interest carries over. Too new for sustained forum feedback.
+- **Research note (no link, unverified):** Depth Pro 2 (all sizes) was released in November 2026 and the umbrella repo has 584 likes; the first Depth Pro had 569, so interest carries over.
 - **Links:** [Hugging Face](https://huggingface.co/apple/DepthPro2-coreml) · [Repo](https://github.com/apple-aiml-research/ml-depth-pro-2)
 - **Popularity:** 924 GitHub stars · 16 Hugging Face likes · 1,052 recent downloads · licence on record: other
 
@@ -154,7 +154,6 @@ No open-weights or adapter-capable Apple on-device LLM; adapters are deprecated 
 - **What it does:** Python bindings that let you run batch inference, guided generation and transcript analysis against the same on-device model, mostly for evaluating Swift app features.
 - **Good at:** Evaluating prompts and outputs of a Foundation Models feature in a notebook.
 - **Weak at:** Needs macOS 26 and an Apple Intelligence-enabled Mac; not taking contributions yet.
-- **Research note (no link, unverified):** No notable forum threads found.
 - **Links:** [Repo](https://github.com/apple/python-apple-fm-sdk)
 - **Popularity:** 1,398 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Foundation Models SDK for Python provides a Pythonic interface to Apple's Foundation Models framework.” [source](https://github.com/apple/python-apple-fm-sdk)

@@ -79,6 +79,7 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** Common spatial patterns find channel mixes that separate two mental states, then a linear discriminant classifies; the long-standing motor-imagery baseline.
 - **Good at:** Tiny, explainable, runs on a microcontroller-class device.
 - **Weak at:** Mostly binary tasks; sensitive to artifacts and subject differences.
+- **What people say:** No community discussion linked yet.
 
 ### EEGNet
 
@@ -100,6 +101,7 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** Pretrained transformer for EEG using masked, self-distilled pretraining; available as a Braindecode checkpoint.
 - **Good at:** Moderate size; loads through Braindecode with a standard API.
 - **Weak at:** Less visible than LaBraM; port dates are new.
+- **Research note (no link, unverified):** Thousands of Hub downloads of the Braindecode port.
 - **Links:** [Hugging Face](https://huggingface.co/braindecode/eegpt-pretrained)
 - **Popularity:** 3 Hugging Face likes · 5,984 recent downloads · licence on record: bsd-3-clause
 
@@ -136,6 +138,7 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** The standard Python toolbox for EEG and MEG: I/O, filtering, epoching, ICA artifact removal, source estimation and decoding (CSP, scikit-learn pipelines).
 - **Good at:** Reads almost every format; classical decoding included; excellent docs; the base for most EEG ML projects.
 - **Weak at:** Not a deep-learning framework; steep learning curve for newcomers.
+- **Research note (no link, unverified):** Most EEG models on the Hub assume MNE-style data.
 - **Links:** [Repo](https://github.com/mne-tools/mne-python)
 - **Popularity:** 3,624 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46111573) · [2](https://news.ycombinator.com/item?id=45801799) · [3](https://github.com/mne-tools/mne-python/pull/3310) · [4](https://github.com/mne-tools/mne-python/pull/2710) · [5](https://github.com/mne-tools/mne-python/pull/2154) · [6](https://github.com/mne-tools/mne-python/pull/3728)
@@ -160,6 +163,7 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** A fast-growing set of EEG and intracranial foundation checkpoints that Braindecode now serves through one interface so they can be compared.
 - **Good at:** Easy side-by-side trials; small models.
 - **Weak at:** Very new; licences and training data must be checked per card; limited independent testing.
+- **Research note (no link, unverified):** DuIN and the DIVER-1 checkpoint have tens of thousands of Hub downloads, showing interest.
 - **Links:** [Hugging Face](https://huggingface.co/braindecode/duin-pretrained)
 - **Popularity:** 154,964 recent downloads · licence on record: cc-by-4.0
 
@@ -170,6 +174,7 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** Machine learning on covariance matrices using Riemannian geometry (tangent-space classifiers, minimum distance to mean) that is a strong, non-neural BCI decoder.
 - **Good at:** Fast CPU decoding; robust across subjects with little data; scikit-learn compatible.
 - **Weak at:** Needs clean epochs and enough channels; less flexible than deep models for complex tasks.
+- **Research note (no link, unverified):** Widely used as a baseline in MOABB comparisons.
 - **Links:** [Repo](https://github.com/pyRiemann/pyRiemann)
 - **Popularity:** 786 GitHub stars · licence on record: BSD-3-Clause
 

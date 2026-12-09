@@ -46,7 +46,6 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Cross-platform quantisation toolkit for PyTorch and ONNX models covering INT4, INT8, OCP FP8, MXFP4/6/8 and block-floating-point formats with AWQ, GPTQ and Qronos algorithms; can export ONNX, safetensors or a GGUF Q4_1.
 - **Good at:** Quantising for AMD GPUs and OCP microscaling formats; FP8 KV-cache quantisation.
 - **Weak at:** Project says it is not yet set up to take community issues or pull requests; ROCm builds are Linux-only.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/amd/Quark)
 - **Popularity:** 193 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “AMD Quark is a comprehensive cross-platform toolkit designed to simplify and enhance the quantization of deep learning models.” [source](https://github.com/amd/Quark)
@@ -98,7 +97,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** PyTorch-native quantisation backends: bitsandbytes gives 8-bit and 4-bit (NF4) loading and QLoRA; HQQ is calibration-free; TorchAO provides PyTorch-native quantisation for training and inference; optimum-quanto is the Hugging Face backend used by diffusers and the transformers quantised KV cache.
 - **Good at:** Load-time quantisation with no separate conversion step; QLoRA fine-tuning on one 16-24 GB GPU.
 - **Weak at:** Generally slower or less portable than purpose-built formats such as GGUF or EXL3 for pure inference.
-- **Research note (no link, unverified):** I did not read a practitioner thread for these four in this pass; kvpress's docs name optimum-quanto as the way to quantise the cache.
+- **Research note (no link, unverified):** kvpress's docs name optimum-quanto as the way to quantise the cache.
 - **Links:** [Repo](https://github.com/bitsandbytes-foundation/bitsandbytes)
 - **Popularity:** 8,563 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/bitsandbytes-foundation/bitsandbytes/issues/252) · [2](https://github.com/bitsandbytes-foundation/bitsandbytes/issues/112)
@@ -109,7 +108,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 
 - **What it does:** Inference and conversion library for the EXL3 format, a streamlined variant of QTIP trellis quantisation that can hit fractional bits-per-weight targets and supports 2-8 bit KV cache quantisation.
 - **Good at:** High quality at very low bit rates on one or several consumer NVIDIA GPUs; MoE expert offload to CPU RAM.
-- **Weak at:** NVIDIA-only with a CUDA build step; conversion of 70B-class models takes hours; some architectures unsupported (for example Gemma 4 small models at the time I read).
+- **Weak at:** NVIDIA-only with a CUDA build step; conversion of 70B-class models takes hours; some architectures unsupported (for example Gemma 4 small models at the time of checking).
 - **What people say:** A multi-GPU user running a flash MoE model reported VRAM use creeping up between minor releases and having to lower context or experts offloaded.
 - **Links:** [Repo](https://github.com/turboderp-org/exllamav3) · [Paper](https://arxiv.org/abs/2406.11235)
 - **Discussion:** [1](https://github.com/turboderp-org/exllamav3/issues/388)
@@ -136,7 +135,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** GPTQ is the classic second-order post-training weight quantiser; GPTQModel is the actively maintained toolkit covering GPTQ, AWQ, QQQ, GGUF and EoRA accuracy-recovery adapters, with Marlin kernels on Ampere or newer.
 - **Good at:** Broadest hardware list (CUDA, ROCm, Intel XPU, Ascend, Apple silicon via MLX, CPU) and very large format coverage.
 - **Weak at:** The reference GPTQ repo was last pushed in March 2024; GPTQModel releases carry breaking changes and strict Transformers and PyTorch version pins.
-- **Research note (no link, unverified):** I did not read a practitioner thread in this pass; the README itself notes that external engines accept only specific method and format combinations.
+- **Research note (no link, unverified):** The README itself notes that external engines accept only specific method and format combinations.
 - **Links:** [Repo](https://github.com/ModelCloud/GPTQModel) · [Paper](https://arxiv.org/abs/2210.17323)
 - **Popularity:** 1,298 GitHub stars
 - **Discussions that name it:** [1](https://github.com/ModelCloud/GPTQModel/pull/2235) · [2](https://github.com/ModelCloud/GPTQModel/issues/1977)
@@ -175,7 +174,6 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Neural Network Compression Framework whose weight-compression path produces INT4 and INT8 LLMs for OpenVINO and is the backend for Hugging Face Optimum Intel exports such as --weight-format int4.
 - **Good at:** Best route to small LLMs on Intel CPUs, integrated GPUs and NPUs.
 - **Weak at:** Some paths (TorchFX, activation sparsity) are experimental; telemetry is on by default.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/openvinotoolkit/nncf)
 - **Popularity:** 1,224 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/openvinotoolkit/nncf/pull/2197) · [2](https://github.com/openvinotoolkit/nncf/pull/542) · [3](https://github.com/openvinotoolkit/nncf/pull/682) · [4](https://github.com/openvinotoolkit/nncf/pull/2117)
@@ -187,7 +185,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Library for PTQ and quantisation-aware training or distillation, FP8 and NVFP4 checkpoints, pruning, distillation, sparsity and speculative-decoding draft training, for deployment on TensorRT-LLM, vLLM and SGLang.
 - **Good at:** Blackwell-class NVFP4 and FP8 workflows with an official pipeline to NVIDIA runtimes.
 - **Weak at:** Pre-1.0 so breaking changes land in minor releases; few pre-quantised checkpoints published.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/NVIDIA/Model-Optimizer)
 - **Popularity:** 5,715 GitHub stars · licence on record: Apache-2.0
 
@@ -210,6 +208,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Dense 32B LLM; the 19.8 GB Q4_K_M GGUF is the standard 32 GB-class quantised build (plus ~1-2 GB context).
 - **Good at:** Reasoning and general chat on a 24 GB GPU or 32 GB Mac.
 - **Weak at:** Little headroom for long context on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
@@ -233,6 +232,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Provides GGUF quantised builds of the Qwen4-35B-A3B image-and-text model, a mixture-of-experts language model with a vision encoder and a 1 million token context window, for local use with llama.cpp or Unsloth Desktop.
 - **Good at:** Running a large sparse model locally at reduced memory cost, with optional multi-token prediction for faster generation and long-context work.
 - **Weak at:** Benchmark results were not yet published on the card, so its quality versus other models is unverified; the card's memory claim comes from the vendor.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
@@ -269,6 +269,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Compact mixed-precision GGUF quantisation of Swift Inkling 2 Mini, a reasoning model trained to use fewer thinking tokens while keeping accuracy close to its base model.
 - **Good at:** Producing shorter reasoning traces with less overthinking, running locally in llama.cpp-compatible tools.
 - **Weak at:** Card reports benchmark results only for the BF16 model; the card gives no detailed quality figures for this quantised build.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF)
 
 ### Tess-4.5-26B-A3B-GGUF
@@ -278,6 +279,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Runs the Tess-4.5 agentic coding model locally in llama.cpp, with optional vision projector and speculative-decoding draft. Built for working in a terminal, reading the working directory and the tools it is given, and keeping reasoning across agent turns.
 - **Good at:** Agentic coding with declared tools, multi-turn agent loops that preserve reasoning, and long-context work.
 - **Weak at:** Needs careful sandboxing when given command-running tools; the card notes no model is a guarantee against wrong actions.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/migtissera/Tess-4.5-26B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Tess-4.5-26B-A3B](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#tess-45-26b-a3b)
 - **Popularity:** 40 Hugging Face likes · 13,517 recent downloads · licence on record: apache-2.0

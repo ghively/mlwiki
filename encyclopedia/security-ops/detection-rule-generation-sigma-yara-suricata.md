@@ -52,6 +52,7 @@ No validated open model that generates correct, low-false-positive rules; existi
 - **What it does:** Gemma 4 26B-A4B fine-tuned to write Sigma detection rules; Q4_K_M GGUF is 16.8 GB, Q6_K 22.6 GB.
 - **Good at:** Drafting Sigma YAML from threat descriptions.
 - **Weak at:** Small community project; rules need validation against a Sigma linter and real logs.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/SASVAAI/Gemma-4-26B-A4B-sigma-rules)
 - **Family** (as declared on Hugging Face): merged from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
 - **Popularity:** 2 Hugging Face likes · 42 recent downloads · licence on record: apache-2.0
@@ -75,7 +76,7 @@ No validated open model that generates correct, low-false-positive rules; existi
 - **What it does:** LoRA on Qwen2.5-Coder-1.5B-Instruct that drafts Sigma YAML from a description, sample events or a broken rule, then compiles to Splunk, Elastic and Sentinel queries downstream.
 - **Good at:** Tiny model that fits anywhere; designed around Sigma schema checks.
 - **Weak at:** ATT&CK tag mapping is weak on its own report; very new with almost no uptake.
-- **Research note (no link, unverified):** Under twenty downloads; no discussion.
+- **Research note (no link, unverified):** Under twenty downloads.
 - **Links:** [Hugging Face](https://huggingface.co/alirezaaminzadeh/sigmaforge-rule-generator)
 - **Family** (as declared on Hugging Face): adapter on [Qwen/Qwen2.5-Coder-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct)
 - **Popularity:** 19 recent downloads · licence on record: mit
@@ -87,7 +88,7 @@ No validated open model that generates correct, low-false-positive rules; existi
 - **What it does:** Mistral-7B fine-tune that writes Suricata rules and Zeek scripts from a CVE or threat description, with a GGUF and an Ollama modelfile.
 - **Good at:** The only open Suricata-rule LLM found, small enough for a laptop.
 - **Weak at:** Author tested on 20 held-out CVEs with a custom structural score; no outside validation; almost no downloads.
-- **Research note (no link, unverified):** Single-digit downloads; no discussion.
+- **Research note (no link, unverified):** Single-digit downloads.
 - **Links:** [Hugging Face](https://huggingface.co/wagonbomb/sigmashift-suricata-v1)
 - **Family** (as declared on Hugging Face): quantized from [mistralai/Mistral-7B-Instruct-v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3)
 - **Popularity:** 8 recent downloads · licence on record: apache-2.0
@@ -110,6 +111,7 @@ No validated open model that generates correct, low-false-positive rules; existi
 - **What it does:** YARA-compatible rule language that adds semantic rules matched with embeddings, classifiers and LLMs for natural-language content.
 - **Good at:** Lets you write intent rules in plain language instead of regexes, still next to normal YARA.
 - **Weak at:** Very new and small; matching needs a model at scan time.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/nabeelxy/syara)
 - **Popularity:** 21 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “SYARA helps to write rules in natural language so that they can match similar intents semantically.” [source](https://github.com/nabeelxy/syara)

@@ -95,6 +95,7 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** Florence-2 vision foundation model fine-tuned on DocVQA; many community variants exist for forms, OCR and invoices.
 - **Good at:** Small encoder-decoder VLM that is easy to fine-tune.
 - **Weak at:** Short-answer style; many fine-tunes are unmaintained.
+- **Research note (no link, unverified):** Mostly used as a starting point for custom invoice and receipt tuning.
 - **Links:** [Hugging Face](https://huggingface.co/HuggingFaceM4/Florence-2-DocVQA)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/Florence-2-base-ft](https://huggingface.co/microsoft/Florence-2-base-ft)
 - **Popularity:** 65 Hugging Face likes · 3,031 recent downloads
@@ -106,7 +107,7 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** LayoutLM fine-tuned for extractive document QA; takes OCR words and boxes (usually from Tesseract) and returns an answer span, and is the default model behind the transformers document-question-answering pipeline.
 - **Good at:** Tiny, CPU-capable and permissive; still very widely downloaded.
 - **Weak at:** Needs a separate OCR pass; English documents; extractive only; no reasoning.
-- **Research note (no link, unverified):** No recent forum discussion found; it survives because it is the pipeline default and a quick baseline.
+- **Research note (no link, unverified):** It survives because it is the pipeline default and a quick baseline.
 - **Links:** [Hugging Face](https://huggingface.co/impira/layoutlm-document-qa)
 - **Popularity:** 1,211 Hugging Face likes · 360,755 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on documents.” [source](https://huggingface.co/impira/layoutlm-document-qa)
@@ -119,7 +120,7 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** LayoutLM tuned on invoices for question-based field extraction.
 - **Good at:** Invoice fields from OCR output in a very small model.
 - **Weak at:** Non-commercial licence; English invoices only.
-- **Research note (no link, unverified):** No recent forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/impira/layoutlm-invoices)
 - **Popularity:** 229 Hugging Face likes · 2,610 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on invoices and other documents.” [source](https://huggingface.co/impira/layoutlm-invoices)
@@ -131,6 +132,7 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** PaliGemma fine-tuned for document QA at 896 pixel input.
 - **Good at:** Higher-resolution reading than Donut-class models.
 - **Weak at:** Gated licence, replaced by Gemma 3 and newer VLMs.
+- **Research note (no link, unverified):** Very low download counts.
 - **Links:** [Hugging Face](https://huggingface.co/google/paligemma-3b-ft-docvqa-896)
 - **Popularity:** 9 Hugging Face likes · 92 recent downloads · licence on record: gemma
 
@@ -141,7 +143,6 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** Screenshot-parsing pre-trained model fine-tuned for DocVQA, ChartQA, AI2D and screen tasks, using variable-resolution input patches.
 - **Good at:** Handles screenshots, charts and UI as well as documents; permissive licence.
 - **Weak at:** Old; low downloads; replaced by general VLMs.
-- **Research note (no link, unverified):** No recent forum discussion found.
 - **Links:** [Hugging Face](https://huggingface.co/google/pix2struct-docvqa-base)
 - **Popularity:** 43 Hugging Face likes · 955 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35341739) · [2](https://news.ycombinator.com/item?id=33169126) · [3](https://news.ycombinator.com/item?id=43591823)
@@ -153,7 +154,6 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** Unified document transformer that uses text, image and layout for classification, extraction and QA through one T5-style model.
 - **Good at:** Unified task interface and permissive licence compared with other Microsoft document models.
 - **Weak at:** Needs OCR input; replaced by VLMs.
-- **Research note (no link, unverified):** No recent forum discussion found.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/udop-large) · [Repo](https://github.com/microsoft/unilm)
 - **Popularity:** 22,254 GitHub stars · 126 Hugging Face likes · 3,049 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “UDOP adopts an encoder-decoder Transformer architecture based on T5 for document AI tasks like document image classification, document parsing and document visual question answering.” [source](https://huggingface.co/microsoft/udop-large)

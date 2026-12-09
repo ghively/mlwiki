@@ -94,7 +94,7 @@ Vocoders are a solved commodity: BigVGAN v2, Vocos and HiFi-GAN are MIT-licensed
 - **What it does:** The audio codec shipped with HeartMuLa music models, with an encoder-only release for extracting tokens.
 - **Good at:** Apache licence; matched to HeartMuLa.
 - **Weak at:** Large for a codec; used almost only with HeartMuLa.
-- **What people say:** The only relevant comment is from the HeartMuLa team itself, who describe HeartCodec as a new 12.5 Hz codec that achieves higher compression without losing musicality. No independent practitioner feedback on it appears in these comments.
+- **What people say:** The only relevant comment is from the HeartMuLa team itself, who describe HeartCodec as a new 12.5 Hz codec that achieves higher compression without losing musicality.
 - **Links:** [Hugging Face](https://huggingface.co/HeartMuLa/HeartCodec-oss-20260123)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46955725)
 - **Popularity:** 14 Hugging Face likes · 4,571 recent downloads · licence on record: apache-2.0

@@ -12,7 +12,7 @@ The University of Toronto CSSLab's Maia line is the centre: Maia-1 (nine Lc0 net
 
 ## What's still missing
 
-No open human-like engine for Go beyond KataGo's human SL net; no open human-like shogi, xiangqi or backgammon models found; Maia weights carry no explicit model licence. Reddit and Hacker News reaction to Maia-3 and Allie was not searched.
+No open human-like engine for Go beyond KataGo's human SL net; no open human-like shogi, xiangqi or backgammon models found; Maia weights carry no explicit model licence.
 
 ## At a glance
 
@@ -39,7 +39,7 @@ No open human-like engine for Go beyond KataGo's human SL net; no open human-lik
 - **What it does:** Predicts the next human move plus think time and how the game ends from the game so far, both ratings, time control and clocks; play(elo=1200) samples a move as a 1200 player would. Original Allie pairs this with a time-adaptive MCTS to calibrate skill.
 - **Good at:** Models human timing and resignation as well as moves; CPU int8 uses about 6.4 GB for 2.0 with a few ms per move on a big server CPU; Lichess bot package included.
 - **Weak at:** Billions of parameters, far larger than Maia; custom code with trust_remote_code; the cards say research and code were produced by AI agents under the author's direction.
-- **Research note (no link, unverified):** A 2B Allie 1.0 GGUF conversion has been downloaded a few hundred times; no forum thread read.
+- **Research note (no link, unverified):** A 2B Allie 1.0 GGUF conversion has been downloaded a few hundred times.
 - **Links:** [Hugging Face](https://huggingface.co/yimingzhang/allie-2.1) · [Repo](https://github.com/y0mingzhang/allie) · [Paper](https://arxiv.org/abs/2410.03893)
 - **Popularity:** 13 GitHub stars · 522 recent downloads · licence on record: mit
 
@@ -50,7 +50,7 @@ No open human-like engine for Go beyond KataGo's human SL net; no open human-lik
 - **What it does:** Supervised network (b18c384nbt-humanv0.bin.gz, from the v1.15.0 release) that KataGo loads alongside a normal net to imitate human play at a chosen rank; the 5-kyu example config shows the setup.
 - **Good at:** Human-style play and analysis in Go, including imitating a given rank or playing in a human style while staying strong.
 - **Weak at:** Needs both nets and config tweaks; documented mostly through the config file and the Analysis Engine guide.
-- **Research note (no link, unverified):** KaTrain exposes it as 'Human-like' and 'Simple Style' opponents; no forum thread read here.
+- **Research note (no link, unverified):** KaTrain exposes it as 'Human-like' and 'Simple Style' opponents.
 - **Links:** [Repo](https://github.com/lightvector/KataGo)
 - **Popularity:** 5,326 GitHub stars
 
@@ -61,7 +61,7 @@ No open human-like engine for Go beyond KataGo's human SL net; no open human-lik
 - **What it does:** A 230M language model fine-tuned by Stockfish distillation to play chess: every move is a single token, the position is an 80-token prompt, the model predicts its own win probability then a move token, and the host masks logits to legal moves so it never plays illegally. ONNX and demo-Space versions exist.
 - **Good at:** A tiny chess opponent that runs in a browser; legal by construction.
 - **Weak at:** Not human-calibrated; it is a distilled engine, not a human-behaviour model; non-OSI licence.
-- **Research note (no link, unverified):** The author's write-up and demo are the main discussion; no independent thread read.
+- **Research note (no link, unverified):** The author's write-up and demo are the main discussion.
 - **Links:** [Hugging Face](https://huggingface.co/mlabonne/LFM2.5-230M-Chess)
 - **Family** (as declared on Hugging Face): fine-tuned from [LiquidAI/LFM2.5-230M-Base](https://huggingface.co/LiquidAI/LFM2.5-230M-Base)
 - **Popularity:** 34 Hugging Face likes · 275 recent downloads · licence on record: other
@@ -135,7 +135,7 @@ No open human-like engine for Go beyond KataGo's human SL net; no open human-lik
 
 **classical-method** · by Stockfish community · needs about 0.2 GB of memory (estimate) · runs on cpu, phone, browser · licence: GPL-3.0 · released unknown · maintained
 
-- **What it does:** Built-in options in Stockfish that weaken it to a target rating or skill level by adding controlled randomness and shallower search, the cheap alternative to a learned human-like model. Option details could not be opened this session (the wiki page failed), so listed from prior knowledge.
+- **What it does:** Built-in options in Stockfish that weaken it to a target rating or skill level by adding controlled randomness and shallower search, the cheap alternative to a learned human-like model. Option details could not be opened (the wiki page failed), so listed from prior knowledge.
 - **Good at:** Zero extra download; works anywhere Stockfish does.
 - **Weak at:** Mistakes are random-looking rather than human-looking; a 'Better strength limiting' discussion shows contributors want it improved.
 - **What people say:** The open Stockfish discussion suggests the limiter is considered weak; Maia-style models exist because of this gap.
@@ -150,7 +150,7 @@ No open human-like engine for Go beyond KataGo's human SL net; no open human-lik
 - **What it does:** UCI engine that predicts the move humans of a given rating and time control will play and each move's win/draw/loss chance, by combining a Leela-derived network fine-tuned on over-the-board games with Stockfish 19 to keep blunder rates realistic.
 - **Good at:** Rating- and time-control-aware human moves and WDL; works as a UCI engine in ChessBase, Nibbler or Siby.
 - **Weak at:** Accurate mode needs an NVIDIA GPU (only some cards on Linux); no official macOS package; the author notes WDL estimates are a little optimistic for the side to move at high ratings and too many draws are predicted in online rapid and blitz; very new, 12 stars.
-- **Research note (no link, unverified):** No outside discussion found; the README compares itself favourably with Maia-3 on held-out classical games.
+- **Research note (no link, unverified):** The README compares itself favourably with Maia-3 on held-out classical games.
 - **Links:** [Repo](https://github.com/Yosha87/Toby)
 - **Popularity:** 12 GitHub stars · licence on record: AGPL-3.0
 

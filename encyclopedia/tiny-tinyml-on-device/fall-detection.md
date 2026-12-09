@@ -12,7 +12,7 @@ There is no validated, permissively licensed, ready-to-flash fall model; what ex
 
 ## What's still missing
 
-No open, validated fall model that is permissively licensed and tested on real older adults. No pretrained IMU fall model with a clean licence on Hugging Face (the downloaded ones are camera YOLO fine-tunes under AGPL). No ST or Edge Impulse reference fall model I could verify. No shared field benchmark for false alarms.
+No open, validated fall model that is permissively licensed and tested on real older adults. No pretrained IMU fall model with a clean licence on Hugging Face (the downloaded ones are camera YOLO fine-tunes under AGPL). No shared field benchmark for false alarms.
 
 ## At a glance
 
@@ -57,7 +57,7 @@ No open, validated fall model that is permissively licensed and tested on real o
 - **What it does:** Two ESP32-S3 boards stream about 100 Hz Wi-Fi CSI; a signal-processing chain and a three-phase state machine decide fall or not, with an optional YOLO11n-pose tool to auto-label training data.
 - **Good at:** Fully open pipeline from firmware to kiosk, rule-based so easy to inspect.
 - **Weak at:** Student science-fair project; no external validation.
-- **Research note (no link, unverified):** No community discussion yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/TonyBucket/wifi-csi-falldetect)
 - **Popularity:** 6 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Hệ thống phát hiện té ngã và giám sát hiện diện thụ động dùng sóng Wi-Fi 2,4 GHz trên hai vi điều khiển ESP32-S3.” [source](https://github.com/TonyBucket/wifi-csi-falldetect)
@@ -69,7 +69,7 @@ No open, validated fall model that is permissively licensed and tested on real o
 - **What it does:** An Ultralytics YOLO11 detector fine-tuned to label people as fallen, sitting or standing at 640 by 640 input.
 - **Good at:** One-file download and three clear classes; the most-downloaded fall model on Hugging Face (hundreds of downloads).
 - **Weak at:** AGPL terms; per-frame detection with no temporal logic, so a person lying down on purpose looks like a fall.
-- **Research note (no link, unverified):** No discussion threads exist on the model page; downloads suggest hobbyist use.
+- **Research note (no link, unverified):** Downloads suggest hobbyist use.
 - **Links:** [Hugging Face](https://huggingface.co/melihuzunoglu/human-fall-detection)
 - **Popularity:** 11 Hugging Face likes · 521 recent downloads · licence on record: agpl-3.0
 
@@ -104,7 +104,7 @@ No open, validated fall model that is permissively licensed and tested on real o
 - **What it does:** A lightweight fusion network that does 12-class activity recognition and binary fall detection from radar point clouds, IMU, or both, with one checkpoint that tolerates a missing sensor.
 - **Good at:** Graceful degradation when one modality drops out, small design.
 - **Weak at:** Repo has model definition and evaluation only; training code and baselines are not included.
-- **Research note (no link, unverified):** Too new for community discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bursonz/MAFN)
 - **Popularity:** 1 GitHub stars · licence on record: MIT
 
@@ -179,7 +179,7 @@ No open, validated fall model that is permissively licensed and tested on real o
 - **What it does:** Feature-based classifiers trained on public wearable fall datasets (SisFall; a wrist heart-rate plus IMU dataset called HIFD with 19 scenarios including falls, near-falls and daily activities).
 - **Good at:** Small and interpretable; good for prototyping a wearable and for comparing against deep models.
 - **Weak at:** Datasets are young-adult actors simulating falls, so real elderly performance is unknown; repos are unlicensed student projects.
-- **Research note (no link, unverified):** Repos mostly report results on the dataset they were trained on; I found no independent field validation.
+- **Research note (no link, unverified):** Repos mostly report results on the dataset they were trained on; the research found no independent field validation.
 - **Links:** [Repo](https://github.com/MelihCan9/Fall_Detection-Sisfall) · [Home](https://github.com/nhoyh/HR_IMU_falldetection_dataset)
 - **Popularity:** 9 GitHub stars
 
@@ -214,7 +214,7 @@ No open, validated fall model that is permissively licensed and tested on real o
 - **What it does:** Treats a fall as an anomaly in radar point-cloud motion: a hybrid variational RNN autoencoder scores how unlike normal movement the current body motion is.
 - **Good at:** Trains on normal motion only, which avoids collecting scarce real fall data.
 - **Weak at:** Research code last updated in 2022 and tied to a specific TI radar.
-- **Research note (no link, unverified):** No forum threads read; the repo is mainly a paper companion.
+- **Research note (no link, unverified):** The repo is mainly a paper companion.
 - **Links:** [Repo](https://github.com/radar-lab/mmfall) · [Paper](https://arxiv.org/abs/2003.02386)
 - **Popularity:** 156 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we propose mmFall - a novel fall detection system, which comprises of (i) the emerging millimeter-wave (mmWave) radar sensor to collect the human body’s point cloud along with the body centroid, and (ii) a Hybrid Variational RNN AutoEncoder (HVRAE) to compute the anomaly level of the body motion based on the acquired point cloud.” [source](https://github.com/radar-lab/mmfall)

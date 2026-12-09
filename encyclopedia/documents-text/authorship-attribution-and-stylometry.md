@@ -96,7 +96,7 @@ Open small models for authorship across many languages are scarce; most neural c
 - **What it does:** Pair or embedding models trained on PAN authorship-verification data.
 - **Good at:** Quick same-author checks.
 - **Weak at:** Little documentation; narrow training data.
-- **Research note (no link, unverified):** A few thousand downloads for the BERT model; no feedback found.
+- **Research note (no link, unverified):** A few thousand downloads for the BERT model.
 - **Links:** [Hugging Face](https://huggingface.co/swan07/bert-authorship-verification)
 - **Popularity:** 3,153 recent downloads · licence on record: mit
 

@@ -42,7 +42,7 @@ There is no open detector that reliably catches state-of-the-art voice clones in
 - **What it does:** A logistic-regression classifier on spectral fakeprints (regular peaks left by transposed-convolution upsampling) that flags Suno up to version 5 and Udio up to 1.5; exported to ONNX.
 - **Good at:** Tiny, interpretable, no GPU, runs anywhere.
 - **Weak at:** Specific to named generators and versions, easily defeated by re-encoding or a changed upsampler.
-- **Research note (no link, unverified):** No forum discussion found; the card is explicit that it targets specific generator versions.
+- **Research note (no link, unverified):** The card is explicit that it targets specific generator versions.
 - **Links:** [Hugging Face](https://huggingface.co/lofcz/ai-music-detector)
 - **Popularity:** 1 Hugging Face likes · 441 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46606342) · [2](https://news.ycombinator.com/item?id=46419222)
@@ -93,7 +93,7 @@ There is no open detector that reliably catches state-of-the-art voice clones in
 - **What it does:** A nested Res2Net back end over WavLM or XLS-R features; checkpoints exist for speech, partial-spoof and singing (CtrSVDD) tasks, plus a TFLite export for devices.
 - **Good at:** Compact back end that works with several SSL front ends; deployable on the edge.
 - **Weak at:** Mixed licences by checkpoint.
-- **Research note (no link, unverified):** Few threads; appears in arena leaderboards.
+- **Research note (no link, unverified):** Appears in arena leaderboards.
 - **Links:** [Hugging Face](https://huggingface.co/SpeechAntiSpoofingBenchmarks/Nes2Net)
 - **Popularity:** 102 recent downloads · licence on record: mit
 
@@ -103,7 +103,7 @@ There is no open detector that reliably catches state-of-the-art voice clones in
 
 - **What it does:** Recent community anti-spoofing classifiers with a gradio and MCP demo Space.
 - **Good at:** MIT licence, actively updated, easy to try.
-- **Weak at:** No paper or training-data description on the card that I could confirm.
+- **Weak at:** No paper or training-data description on the card available.
 - **Research note (no link, unverified):** Fresh and rising in downloads, but unvetted.
 - **Links:** [Hugging Face](https://huggingface.co/Sadanie/pellav3-audio-deepfake-detector)
 - **Popularity:** 8 Hugging Face likes · 6,965 recent downloads · licence on record: mit

@@ -43,7 +43,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **What it does:** Salamandra-7B continued-pretrained on Spanish legal and administrative text and instruction-tuned on synthetic data; a Spanish legal embeddings model from the same group exists.
 - **Good at:** Spanish legal and administrative questions under Apache-2.0.
 - **Weak at:** Provided for research and education; may be legally inaccurate; verify against official sources.
-- **Research note (no link, unverified):** No threads yet; the card carries a clear disclaimer that it is not legal advice.
+- **Research note (no link, unverified):** The card carries a clear disclaimer that it is not legal advice.
 - **Links:** [Hugging Face](https://huggingface.co/SINAI/ALIA-es-legal-administrative-7B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [SINAI/ALIA-es-legal-administrative-7B-Base](https://huggingface.co/SINAI/ALIA-es-legal-administrative-7B-Base)
 - **Popularity:** 5 Hugging Face likes · 257 recent downloads · licence on record: apache-2.0
@@ -68,6 +68,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **What it does:** Embedding model tuned for legal retrieval, listed with MTEB results, multilingual.
 - **Good at:** Legal-document search and RAG where general embeddings fall short.
 - **Weak at:** 8B embedder is heavy for CPU-only search; single-author project.
+- **Research note (no link, unverified):** 17 likes and several thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Mira190/Euler-Legal-Embedding-V1)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-Embedding-8B](../retrieval-embeddings/text-embeddings.md#qwen3-embedding-8b)
 - **Popularity:** 17 Hugging Face likes · 799 recent downloads · licence on record: apache-2.0
@@ -105,7 +106,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **What it does:** Qwen3-8B trained for agentic Chinese criminal legal judgment prediction (law article, charge, prison-term category) with retrieval of legal evidence and rubric-guided self-evolution.
 - **Good at:** Structured judgment prediction with retrieval, a research-grade agentic pipeline.
 - **Weak at:** Narrow task and language; no licence declared; research artefact.
-- **Research note (no link, unverified):** Too new for threads; GGUFs were uploaded by mradermacher within days.
+- **Research note (no link, unverified):** GGUFs were uploaded by mradermacher within days.
 - **Links:** [Hugging Face](https://huggingface.co/yxy919/LegalEvolver-Qwen3-8B) · [Repo](https://github.com/yxy-919/LegalEvolver)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 3 GitHub stars · 512 recent downloads
@@ -142,6 +143,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **What it does:** Qwen 32B legal fine-tune; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Legal-text question answering.
 - **Weak at:** Low download count, unclear training data and no published evaluation.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Nina2811aw/qwen-32B-legal)
 - **Popularity:** 23 recent downloads · licence on record: apache-2.0
 
@@ -164,7 +166,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **What it does:** Llama-3-8B-Instruct fine-tuned on 260 legal classification tasks from Supreme Court and Courts of Appeals databases (over 2B tokens), plus tiny variants.
 - **Good at:** Labelling court documents against fixed schemas; the authors found it clearly ahead of prompting general chat models and of SaulLM-7B on those tasks.
 - **Weak at:** A classifier, not a general legal assistant; US-court-specific.
-- **Research note (no link, unverified):** Few community threads; the paper's argument is that fine-tuning a small open model beats prompting a commercial one for legal classification.
+- **Research note (no link, unverified):** The paper's argument is that fine-tuning a small open model beats prompting a commercial one for legal classification.
 - **Links:** [Hugging Face](https://huggingface.co/ricdomolm/lawma-8b) · [Repo](https://github.com/socialfoundations/lawma) · [Paper](https://arxiv.org/abs/2407.16615)
 - **Popularity:** 36 GitHub stars · 18 Hugging Face likes · 464 recent downloads · licence on record: mit
 
@@ -175,7 +177,6 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **What it does:** Python library of rule-based and statistical extractors for contracts and legal documents: dates, amounts, parties, citations, definitions.
 - **Good at:** Deterministic contract field extraction.
 - **Weak at:** Last pushed May 2024; AGPL.
-- **Research note (no link, unverified):** No fresh community activity found.
 - **Links:** [Repo](https://github.com/LexPredict/lexpredict-lexnlp)
 - **Popularity:** 802 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A sentence parser that is aware of common legal abbreviations like LLC. or F.3d.” [source](https://github.com/LexPredict/lexpredict-lexnlp)

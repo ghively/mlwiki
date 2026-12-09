@@ -73,6 +73,7 @@ Serving a finished model is usually done with a separate runtime, listed under r
 - **What it does:** JAX is a Python library for accelerator-oriented array computation that applies composable transformations to NumPy-style functions: automatic differentiation, JIT compilation through XLA, and auto-vectorization. It targets CPUs, GPUs and TPUs and can scale across many devices.
 - **Good at:** Differentiates native Python and NumPy code to any order, including through loops, branches and recursion. Grad, jit and vmap compose freely, which makes things like fast per-example gradients easy, and it offers automatic, explicit and manual parallelism for multi-device scaling.
 - **Weak at:** It is a research project with known sharp edges, and jit restricts the Python control flow a function can use. It has no native Windows GPU support, and Apple, AMD and Intel GPU support is experimental or limited. Neural-network layers and training loops need separate libraries, so a higher-level framework may suit beginners better.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/jax-ml/jax) · [Home](https://docs.jax.dev)
 - **Popularity:** 36,716 GitHub stars · licence on record: Apache-2.0
 

@@ -162,7 +162,7 @@ Few HACS projects ship real trained models with clear licences; most ML items ar
 - **What it does:** HACS integration that learns each solar plant from its own recorder history plus Open-Meteo weather, issues P10/P50/P90 forecasts for the next 72 hours, corrects itself from live output and only swaps in a retrained model when it measurably beats the old one.
 - **Good at:** Forecasts that capture shading and odd panel layouts without entering tilt or azimuth.
 - **Weak at:** Small project; depends on Open-Meteo data and years of history for best results.
-- **Research note (no link, unverified):** No forum thread read; it is in the HACS default list.
+- **Research note (no link, unverified):** It is in the HACS default list.
 - **Links:** [Repo](https://github.com/dominikamann/ha-machine-learning-based-pv-forecast)
 - **Popularity:** 12 GitHub stars · licence on record: MIT
 
@@ -238,7 +238,7 @@ Few HACS projects ship real trained models with clear licences; most ML items ar
 - **What it does:** HACS integration that reviews what voice devices heard, trains a better microWakeWord model at home and rolls it out, English and German, no YAML.
 - **Good at:** Custom wake words for ESPHome voice devices inside Home Assistant.
 - **Weak at:** Very new (single-digit stars); two languages.
-- **Research note (no link, unverified):** No forum thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Wadim-dev/WakeWordStudio_ha)
 - **Popularity:** 4 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Wake Word Studio was built first and foremost for Echo devices running TECHO5 – HuskerMinion's open firmware that turns an Echo Show, Echo Dot, Echo Spot or Echo 2nd gen into a local Home Assistant voice device.” [source](https://github.com/Wadim-dev/WakeWordStudio_ha)
@@ -275,7 +275,6 @@ Few HACS projects ship real trained models with clear licences; most ML items ar
 - **What it does:** Self-contained AI server with object, face and plate modules, used by Blue Iris and some Home Assistant setups.
 - **Good at:** Drop-in detection service for Windows NVR users.
 - **Weak at:** No push since July 2025.
-- **Research note (no link, unverified):** No fresh threads read.
 - **Links:** [Repo](https://github.com/codeproject/CodeProject.AI-Server)
 - **Popularity:** 990 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “The server listens for requests from other apps, passes them to the backend analysis services for processing, and then passes the results back to the caller.” [source](https://github.com/codeproject/CodeProject.AI-Server)
@@ -288,7 +287,6 @@ Few HACS projects ship real trained models with clear licences; most ML items ar
 - **What it does:** Unified UI and API that sends NVR snapshots to face-recognition back ends and publishes results over MQTT.
 - **Good at:** Combining several face engines behind one interface.
 - **Weak at:** No push since August 2025; the engines it fronted (Deepstack, CompreFace) have faded; Frigate now does face recognition natively.
-- **Research note (no link, unverified):** No fresh threads read.
 - **Links:** [Repo](https://github.com/jakowenko/double-take)
 - **Popularity:** 1,448 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Unified UI and API for processing and training images for facial recognition.” [source](https://github.com/jakowenko/double-take)

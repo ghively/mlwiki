@@ -159,7 +159,6 @@ No standard way to know in advance whether a given embedding model survives bina
 - **What it does:** vector_quantize() builds a compact copy (uint8, int8, 1-bit or 2 to 4-bit TURBO modes) that scans read instead of raw vectors, with exact search still available.
 - **Good at:** Compression without an index structure, on phones and in the browser too.
 - **Weak at:** Scan cost still grows with row count; benchmark data is random vectors.
-- **Research note (no link, unverified):** Few independent reports.
 - **Links:** [Repo](https://github.com/sqliteai/sqlite-vector)
 - **Popularity:** 1,230 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “SQLite Vector is a cross-platform, ultra-efficient SQLite extension that brings vector search capabilities to your embedded database.” [source](https://github.com/sqliteai/sqlite-vector)

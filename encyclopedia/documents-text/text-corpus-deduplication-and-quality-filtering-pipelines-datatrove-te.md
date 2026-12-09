@@ -81,7 +81,7 @@ There is no easy single-machine path for terabyte-scale fuzzy dedup: users hit m
 - **What it does:** GPU-accelerated curation toolkit for text, image, video and audio: exact, fuzzy and substring dedup, quality filtering and classifiers, plus synthetic data generation through an OpenAI-compatible inference server and Data Designer.
 - **Good at:** Fast fuzzy dedup and classifier filtering on NVIDIA GPUs (RAPIDS plus Ray); the pipeline behind Nemotron-CC; covers both curation and synthetic data in one toolkit.
 - **Weak at:** The GPU text path needs Linux x86_64, CUDA 13 and about 16 GB of GPU memory; the CPU path (text_cpu extra) is smaller. Dependency pins can clash, for example text_cpu pulling transformers 5.
-- **What people say:** An open issue reports that the CPU text install resolves to transformers 5, which breaks tokenizer stages, and that capping it conflicts with the synthetic-data extra. No maintainer comment yet.
+- **What people say:** An open issue reports that the CPU text install resolves to transformers 5, which breaks tokenizer stages, and that capping it conflicts with the synthetic-data extra.
 - **Links:** [Repo](https://github.com/NVIDIA-NeMo/Curator) · [Home](https://docs.nvidia.com/nemo/curator/curate-text/synthetic/inference-server.md)
 - **Discussion:** [1](https://github.com/NVIDIA-NeMo/Curator/issues/2551)
 - **Popularity:** 1,882 GitHub stars · licence on record: Apache-2.0
@@ -105,6 +105,7 @@ There is no easy single-machine path for terabyte-scale fuzzy dedup: users hit m
 - **What it does:** Toolkit used to build the Dolma pretraining corpus for OLMo: taggers (Gopher, C4, OpenWebText rules) mark documents for filtering, and a Rust Bloom filter removes duplicates.
 - **Good at:** Fast, parallel Bloom-filter dedup and rule taggers over billions of documents on one machine or a cluster; supports custom taggers and S3-compatible storage.
 - **Weak at:** Bloom-filter dedup finds exact duplicates, not fuzzy near-duplicates. Little activity since September 2025.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/allenai/dolma)
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository houses the Dolma Toolkit, which enables curation of large datasets for (pre)-training ML models.” [source](https://github.com/allenai/dolma)
 

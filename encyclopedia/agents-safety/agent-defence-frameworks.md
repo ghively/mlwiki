@@ -122,7 +122,7 @@ No by-design defence (CaMeL, FIDES, Progent) is packaged and supported for produ
 - **What it does:** A 140M-parameter prompt-injection classifier on the same mmBERT-small base as NeuralTrust's model.
 - **Good at:** Permissive licence and CPU speed.
 - **Weak at:** Brand new, only self-reported numbers, almost no users.
-- **Research note (no link, unverified):** No independent reports yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/usezn/Galvanize-3)
 - **Family** (as declared on Hugging Face): fine-tuned from [Horizon-Labs prompt-injection-guard (small 141M / base)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#horizon-labs-prompt-injection-guard-small-141m--base)
 - **Popularity:** 3 Hugging Face likes · 221 recent downloads · licence on record: apache-2.0
@@ -308,7 +308,7 @@ No by-design defence (CaMeL, FIDES, Progent) is packaged and supported for produ
 - **What it does:** A guardrail agent that checks an agent's action trajectory against safety rules written as verifiable policies, on a Qwen2.5-7B base.
 - **Good at:** Early open example of policy-reasoning guardrails for agents; MIT.
 - **Weak at:** No updates since February 2025; superseded in attention by AgentDoG-style models.
-- **Research note (no link, unverified):** A few thousand downloads; little forum discussion.
+- **Research note (no link, unverified):** A few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/thu-coai/ShieldAgent)
 - **Popularity:** 5 Hugging Face likes · 2,541 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository provides the ShieldAgent model, a fine-tuned safety judgment model for assessing behavioral safety of LLM agents and generating detailed explanations, applied in Agent-SafetyBench.” [source](https://huggingface.co/thu-coai/ShieldAgent)

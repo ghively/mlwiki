@@ -71,6 +71,7 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.
 - **Good at:** Long context, multilingual text, image input, strong instruction following.
 - **Weak at:** Needs 20+ GB with context; slower than MoE options.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
@@ -108,7 +109,7 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** A LoRA adapter on Qwen3-8B reproducing the PedagogicalRL tutoring method as the baseline for the Sherpa adaptive-teaching paper; replies are structured reasoning plus a student-facing output or an end signal.
 - **Good at:** Newest open tutoring adapter with a permissive licence and a clean serving recipe.
 - **Weak at:** Needs the prompts from the Sherpa code repository and an SGLang or similar LoRA-capable server.
-- **Research note (no link, unverified):** Too new for community discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/SALT-NLP/PedagogicalRL-Qwen3-8B) · [Repo](https://github.com/SALT-NLP/Sherpa)
 - **Family** (as declared on Hugging Face): adapter on [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 13 GitHub stars · 61 recent downloads · licence on record: apache-2.0
@@ -147,7 +148,7 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** A text classifier that scores whether a tutor reply is pedagogically good, useful for evaluating or training tutors.
 - **Good at:** A small judge for tutoring replies.
 - **Weak at:** Narrow, tied to the TutorRL research setting.
-- **Research note (no link, unverified):** Small adoption (hundreds of downloads); no discussion found.
+- **Research note (no link, unverified):** Small adoption (hundreds of downloads).
 - **Links:** [Hugging Face](https://huggingface.co/eth-nlped/Qwen2.5-1.5B-pedagogical-rewardmodel)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
 - **Popularity:** 5 Hugging Face likes · 961 recent downloads · licence on record: cc-by-4.0
@@ -222,7 +223,7 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Maths tutors trained on Socratic teaching dialogues that respond to student mistakes with guiding questions.
 - **Good at:** Socratic style maths dialogue, with GGUF builds of the Qwen2.5-Math version.
 - **Weak at:** Custom gated licence; maths only; low download counts.
-- **Research note (no link, unverified):** Small adoption; hobbyist adapters and GGUFs exist but no discussion found.
+- **Research note (no link, unverified):** Small adoption; hobbyist adapters and GGUFs exist.
 - **Links:** [Hugging Face](https://huggingface.co/CogBase-USTC/SocraticLM)
 - **Popularity:** 16 Hugging Face likes · 43 recent downloads · licence on record: other
 

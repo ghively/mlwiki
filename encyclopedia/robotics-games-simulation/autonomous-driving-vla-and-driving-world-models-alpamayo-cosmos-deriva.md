@@ -53,7 +53,7 @@ Driving world models that fit 16 GB are rare: Cosmos-Drive-Dreams and large Cosm
 - **What it does:** A compact reasoning VLA that uses adaptive reasoning to generate trajectories and causal explanations, designed for in-vehicle deployment on NVIDIA DRIVE Thor and supports direct fine-tuning.
 - **Good at:** Small enough for a single consumer GPU; the first Alpamayo meant to run on the car's own computer.
 - **Weak at:** Very recent, little independent testing; the 34B Super sibling is too large for this catalog.
-- **Research note (no link, unverified):** No sizeable community threads yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Alpamayo2-Edge) · [Repo](https://github.com/NVlabs/alpamayo2-edge)
 - **Family** (as declared on Hugging Face): fine-tuned from [nvidia/Cosmos3-Edge](https://huggingface.co/nvidia/Cosmos3-Edge)
 - **Popularity:** 111 GitHub stars · 134 Hugging Face likes · 5,955 recent downloads · licence on record: openmdw-1.1
@@ -94,7 +94,7 @@ Driving world models that fit 16 GB are rare: Cosmos-Drive-Dreams and large Cosm
 - **What it does:** Block-diffusion speculative-decoding draft models that speed up the chain-of-causation reasoning step of Alpamayo 1 and 1.5; GGUF builds exist for a llama.cpp fork.
 - **Good at:** Cutting reasoning latency of the big Alpamayo models without changing outputs.
 - **Weak at:** Only useful together with an Alpamayo base model; needs a llama.cpp fork or the FlashDrive code.
-- **Research note (no link, unverified):** Interest shows up as community GGUF conversions, but no discussion threads were found.
+- **Research note (no link, unverified):** Interest shows up as community GGUF conversions.
 - **Links:** [Hugging Face](https://huggingface.co/z-lab/Alpamayo-1.5-10B-DFlash) · [Repo](https://github.com/z-lab/flashdrive) · [Paper](https://arxiv.org/abs/2602.06036)
 - **Family** (as declared on Hugging Face): fine-tuned from [z-lab/Alpamayo-1.5-10B](https://huggingface.co/z-lab/Alpamayo-1.5-10B)
 - **Popularity:** 102 GitHub stars · 5 Hugging Face likes · 3,325 recent downloads · licence on record: other
@@ -106,7 +106,7 @@ Driving world models that fit 16 GB are rare: Cosmos-Drive-Dreams and large Cosm
 - **What it does:** A small end-to-end driving VLA with hierarchical vision-language alignment that outputs trajectories.
 - **Good at:** Very small, so it is among the cheapest driving VLAs to run or fine-tune.
 - **Weak at:** Gated weights; little documentation of real-world behaviour.
-- **Research note (no link, unverified):** No sizeable community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B)
 - **Popularity:** 25 Hugging Face likes · 104 recent downloads · licence on record: apache-2.0
 

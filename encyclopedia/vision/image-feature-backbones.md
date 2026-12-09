@@ -227,7 +227,7 @@ A small, permissively licensed (Apache/MIT) successor to DINOv2 with DINOv3-grad
 - **What it does:** DINOv2-architecture models trained on billions of web images to study scaling of visual self-supervision.
 - **Good at:** Research baseline for web-scale SSL.
 - **Weak at:** Non-commercial.
-- **Research note (no link, unverified):** Little practical discussion; mostly cited in papers.
+- **Research note (no link, unverified):** Mostly cited in papers.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/webssl-dino300m-full2b-224) · [Paper](https://arxiv.org/abs/2504.01017)
 - **Popularity:** 14 Hugging Face likes · 44,061 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A 300 million parameter Vision Transformer (ViT) trained with DINOv2 self-supervised learning on web-scale image data without language supervision.” “Web-SSL DINO 300M is a 300 million parameter Vision Transformer model trained using self-supervised learning on 2 billion web images without language supervision.” [source](https://huggingface.co/facebook/webssl-dino300m-full2b-224)

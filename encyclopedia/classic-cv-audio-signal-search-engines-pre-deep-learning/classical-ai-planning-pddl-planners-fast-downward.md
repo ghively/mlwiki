@@ -12,7 +12,7 @@ Fast Downward (GPL-3.0) is the reference open planner, with release 26.6 out in 
 
 ## What's still missing
 
-No Fast Downward issue discussion could be read in this pass. Neural planners (for example learned heuristics) have no easily installed open release in this sweep; LLM-plus-planner code such as LLM+P depends on a closed API and is left out.
+No Fast Downward issue discussion could be read. Neural planners (for example learned heuristics) have no easily installed open release; LLM-plus-planner code such as LLM+P depends on a closed API and is left out.
 
 ## At a glance
 
@@ -53,7 +53,7 @@ No Fast Downward issue discussion could be read in this pass. Neural planners (f
 - **What it does:** Domain-independent classical planning system that reads PDDL and runs heuristic search with many configurations. Tested on Ubuntu, macOS and Windows; LP-based heuristics need CPLEX or SoPlex. Release 26.6 was tagged on 10 September.
 - **Good at:** The reference open planner; huge range of search algorithms and heuristics; also the base for other planners.
 - **Weak at:** Windows lacks time and memory limits and portfolios; GPL licence for embedding; classical (non-numeric, non-temporal) PDDL only.
-- **Research note (no link, unverified):** I could not read the issue list (the page loaded empty), so there is no first-hand community note here.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/aibasel/downward) · [Home](https://www.fast-downward.org/latest/)
 - **Popularity:** 412 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Fast Downward is a domain-independent classical planning system.” [source](https://github.com/aibasel/downward)
@@ -65,6 +65,7 @@ No Fast Downward issue discussion could be read in this pass. Neural planners (f
 - **What it does:** A satisficing planner configuration built on Fast Downward that combines landmark heuristics with the FF heuristic and iteratively improves plan quality. The Fast Downward README says the current codebase merges the original planner, LAMA and FD-Tech.
 - **Good at:** Fast first plans and then better ones; the default choice when you just want a plan.
 - **Weak at:** Not optimal; classical PDDL only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/aibasel/downward)
 - **Popularity:** 412 GitHub stars · licence on record: GPL-3.0
 
@@ -203,7 +204,7 @@ No Fast Downward issue discussion could be read in this pass. Neural planners (f
 - **What it does:** Task-planning and dispatch framework for ROS 1 (Kinetic and Melodic on Ubuntu 16.04/18.04).
 - **Good at:** Historic reference for robot PDDL planning.
 - **Weak at:** ROS 1 only; PlanSys2 is its ROS 2 successor.
-- **Research note (no link, unverified):** 52 open issues on the repo page; no forum thread read.
+- **Research note (no link, unverified):** 52 open issues on the repo page.
 - **Links:** [Repo](https://github.com/KCL-Planning/ROSPlan)
 - **Popularity:** 391 GitHub stars · licence on record: BSD-2-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “The ROSPlan framework provides a generic method for task planning in a ROS system.” “ROSPlan encapsulates both planning and dispatch.” [source](https://github.com/KCL-Planning/ROSPlan)

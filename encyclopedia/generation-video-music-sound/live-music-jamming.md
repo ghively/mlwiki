@@ -38,7 +38,7 @@ No open model both listens to a live instrument and plays a stylistically matche
 - **What it does:** Llama-3.2-style model trained on about 60k hours of transcribed solo-piano MIDI; the repo includes a real-time piano continuation demo.
 - **Good at:** Realistic continuations of piano performances; Apache licence; embedding variant for search.
 - **Weak at:** Best at continuing existing MIDI, not generating from scratch; memorises well-known pieces; mostly solo piano.
-- **Research note (no link, unverified):** Introduced at ISMIR 2025; adopted by hobbyists as the open piano-continuation model; no heavy discussion yet.
+- **Research note (no link, unverified):** Introduced at ISMIR 2025; adopted by hobbyists as the open piano-continuation model.
 - **Links:** [Hugging Face](https://huggingface.co/loubb/aria-medium-base) · [Repo](https://github.com/EleutherAI/aria) · [Paper](https://arxiv.org/abs/2506.23869)
 - **Popularity:** 125 GitHub stars · 13 Hugging Face likes · 1,216 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Aria is a pretrained autoregressive generative model for symbolic music based on the LLaMA 3.2 (1B) architecture.” [source](https://huggingface.co/loubb/aria-medium-base)
@@ -116,7 +116,7 @@ No open model both listens to a live instrument and plays a stylistically matche
 - **What it does:** Neural model of MIDI performances that predicts the next note, time, instrument and velocity, with interactive apps (for example 'homunculus') for jamming with a MIDI controller.
 - **Good at:** Fine-grained per-note control and real-time MIDI interaction; installable with uv.
 - **Weak at:** MIDI only (no audio); research-lab maintenance pace.
-- **Research note (no link, unverified):** Not much community discussion found; mostly used in artistic research.
+- **Research note (no link, unverified):** Mostly used in artistic research.
 - **Links:** [Repo](https://github.com/Intelligent-Instruments-Lab/notochord)
 - **Popularity:** 38 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Notochord is a neural network model for MIDI performances.” [source](https://github.com/Intelligent-Instruments-Lab/notochord)
@@ -140,8 +140,8 @@ No open model both listens to a live instrument and plays a stylistically matche
 
 - **What it does:** Library of differentiable synthesisers and filters so small neural networks can drive harmonic synthesis for real-time instrument timbre transfer.
 - **Good at:** Tiny models; interpretable controls; real-time capable.
-- **Weak at:** TensorFlow-era project; last activity was not re-checked in this run.
-- **Research note (no link, unverified):** Cited as the origin of lightweight neural instruments; no recent threads read in this run.
+- **Weak at:** TensorFlow-era project; last activity was not re-checked.
+- **Research note (no link, unverified):** Cited as the origin of lightweight neural instruments.
 - **Links:** [Repo](https://github.com/magenta/ddsp)
 - **Popularity:** 3,408 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/magenta/ddsp/issues/127) · [2](https://github.com/magenta/ddsp/pull/181) · [3](https://news.ycombinator.com/item?id=45660804)

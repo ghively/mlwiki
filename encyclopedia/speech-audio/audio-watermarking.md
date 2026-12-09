@@ -102,7 +102,7 @@ No open audio watermark is shown to survive neural-codec re-synthesis or voice c
 - **What it does:** Hub models that detect whether audio was produced by a watermarked vocoder.
 - **Good at:** Tiny detector checkpoints.
 - **Weak at:** Almost no documentation or usage.
-- **Research note (no link, unverified):** Not discussed anywhere I found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mlr2000/vocoder-small-watermark-detector)
 - **Popularity:** 16 recent downloads · licence on record: cc-by-4.0
 

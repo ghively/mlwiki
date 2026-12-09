@@ -157,7 +157,6 @@ scikit-learn is the default Python choice and is still shipping regular releases
 - **What it does:** A JVM library (Java, Scala, Kotlin) covering classification, regression, clustering, manifold learning, NLP and some deep learning with a shell and notebook interface.
 - **Good at:** In-process learning inside JVM applications with a broad algorithm catalogue.
 - **Weak at:** GPL licence is awkward for closed-source embedding; small community compared with Python tools.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/haifengl/smile)
 - **Popularity:** 6,439 GitHub stars
 - **Discussions that name it:** [1](https://github.com/haifengl/smile/pull/277) · [2](https://github.com/haifengl/smile/pull/524) · [3](https://github.com/haifengl/smile/pull/349)
@@ -231,7 +230,7 @@ scikit-learn is the default Python choice and is still shipping regular releases
 - **What it does:** .NET machine learning, statistics and image processing library.
 - **Good at:** Was the main full-featured ML library for C# and F#.
 - **Weak at:** Repository archived since 2020; .NET users now look at ML.NET or call Python.
-- **Research note (no link, unverified):** Appears in old tutorials; archived status is the main thing to know. (Based on repository state.)
+- **Research note (no link, unverified):** Appears in old tutorials; archived status is the main thing to know. (Based on repository state.).
 - **Links:** [Repo](https://github.com/accord-net/framework)
 - **Popularity:** 4,531 GitHub stars · licence on record: LGPL-2.1
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Accord.NET project provides machine learning, statistics, artificial intelligence, computer vision and image processing methods to .NET.” [source](https://github.com/accord-net/framework)
@@ -244,7 +243,7 @@ scikit-learn is the default Python choice and is still shipping regular releases
 - **What it does:** A long-running C++ machine learning toolbox with kernel methods, structured output learning and many language bindings.
 - **Good at:** Historically broad kernel-method coverage and multi-language bindings.
 - **Weak at:** No pushes since late 2023; hard to build and largely overtaken by scikit-learn and mlpack.
-- **Research note (no link, unverified):** Mentioned mostly as a historical alternative today. (Based on repository activity, not a thread.)
+- **Research note (no link, unverified):** Mentioned mostly as a historical alternative today. (Based on repository activity, not a thread.).
 - **Links:** [Repo](https://github.com/shogun-toolbox/shogun)
 - **Popularity:** 3,083 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/shogun-toolbox/shogun/pull/5006) · [2](https://github.com/shogun-toolbox/shogun/pull/5010) · [3](https://github.com/shogun-toolbox/shogun/pull/3221) · [4](https://github.com/shogun-toolbox/shogun/pull/4206)
@@ -256,7 +255,6 @@ scikit-learn is the default Python choice and is still shipping regular releases
 - **What it does:** GPU- and multicore-accelerated SVM training with a LIBSVM-compatible interface.
 - **Good at:** Speeding up kernel SVMs on mid-size data when you have a CUDA GPU.
 - **Weak at:** No pushes since early 2024; CUDA build issues are likely on current toolchains.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/Xtra-Computing/thundersvm)
 - **Popularity:** 1,627 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=25325071) · [2](https://github.com/Xtra-Computing/thundersvm/issues/93) · [3](https://github.com/Xtra-Computing/thundersvm/issues/168) · [4](https://github.com/Xtra-Computing/thundersvm/issues/157) · [5](https://github.com/Xtra-Computing/thundersvm/issues/159)

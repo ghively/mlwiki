@@ -42,7 +42,7 @@ No open small model reliably checks claims needing world knowledge with no sourc
 - **What it does:** A Llama 3.1 7B grounded-fact-checker built on the MiniCheck recipe that takes a document and a sentence and returns supported or not, with up to 32K tokens of document.
 - **Good at:** Long documents without chunking; also served through Ollama.
 - **Weak at:** Heavier than the encoder checkers; licence unclear from the metadata.
-- **Research note (no link, unverified):** Fairly popular on the Hub for its size; no detailed forum threads found.
+- **Research note (no link, unverified):** Fairly popular on the Hub for its size.
 - **Links:** [Hugging Face](https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B)
 - **Popularity:** 94 Hugging Face likes · 2,207 recent downloads
 
@@ -53,7 +53,7 @@ No open small model reliably checks claims needing world knowledge with no sourc
 - **What it does:** A series of per-language token classifiers (Danish, German, Czech, Spanish, English, Bosnian and more) trained on synthetic wiki-QA hallucinations plus RAGTruth.
 - **Good at:** Small language-specific detectors for European languages.
 - **Weak at:** Evaluation tooling rather than production models; licences unstated.
-- **Research note (no link, unverified):** No forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/EuroEval/mmBERT-small-multi-wiki-qa-synthetic-hallucinations-with-ragtruth-en)
 - **Popularity:** 630 recent downloads
 
@@ -91,7 +91,7 @@ No open small model reliably checks claims needing world knowledge with no sourc
 - **What it does:** mmBERT-based hallucination classifiers from the same lab as its prompt-injection guards, for multilingual grounding checks.
 - **Good at:** Permissive licence and long context from the mmBERT backbone.
 - **Weak at:** Brand new with little independent testing.
-- **Research note (no link, unverified):** No substantive discussion yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/hallucination-guard-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 2 Hugging Face likes · 970 recent downloads · licence on record: apache-2.0
@@ -152,7 +152,7 @@ No open small model reliably checks claims needing world knowledge with no sourc
 - **What it does:** Token-classification groundedness detectors in three sizes for checking answers against source passages.
 - **Good at:** Size ladder from tiny to base for CPU budgets.
 - **Weak at:** Weeks old; no documentation beyond the cards and no independent review.
-- **Research note (no link, unverified):** Too new for community comment.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Tamarillo/groundedness-guard-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 81 recent downloads · licence on record: apache-2.0
@@ -164,7 +164,7 @@ No open small model reliably checks claims needing world knowledge with no sourc
 - **What it does:** A 32K-context mmBERT classifier that decides whether a prompt needs fact-checking, feeding a three-stage HaluGate pipeline that finishes with LettuceDetect v2.
 - **Good at:** Fits into a router that already runs safety and intent signals on the same ONNX runtime.
 - **Weak at:** Designed as a router component, not a standalone verifier.
-- **What people say:** The router project's own blog describes the pipeline; the fact-check checkpoint has high download counts but little discussion.
+- **What people say:** The router project's own blog describes the pipeline; the fact-check checkpoint has high download counts.
 - **Links:** [Hugging Face](https://huggingface.co/vllm-sr/mmbert32k-factcheck-classifier-merged) · [Repo](https://github.com/vllm-project/semantic-router)
 - **Family** (as declared on Hugging Face): quantized from [vllm-sr/mmbert-32k-yarn](https://huggingface.co/vllm-sr/mmbert-32k-yarn)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49201431)
@@ -188,7 +188,7 @@ No open small model reliably checks claims needing world knowledge with no sourc
 - **What it does:** Llama-3-based hallucination judge (Lynx) and a 3.8B small judge (Glider) that return a reasoned verdict on whether an answer is faithful to the supplied context.
 - **Good at:** Reasoned judgments with explanations; Glider is a rare small judge; GGUF builds exist.
 - **Weak at:** Non-commercial licence; not updated since 2024; the 70B Lynx does not fit.
-- **Research note (no link, unverified):** Mostly appears in comparisons and in third-party GGUF uploads; little hands-on discussion.
+- **Research note (no link, unverified):** Mostly appears in comparisons and in third-party GGUF uploads.
 - **Links:** [Hugging Face](https://huggingface.co/PatronusAI/glider)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/Phi-3.5-mini-instruct](https://huggingface.co/microsoft/Phi-3.5-mini-instruct)
 - **Popularity:** 47 Hugging Face likes · 116 recent downloads · licence on record: cc-by-nc-4.0

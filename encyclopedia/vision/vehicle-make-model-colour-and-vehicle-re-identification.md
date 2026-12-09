@@ -95,7 +95,7 @@ No maintained open model for modern make, model and year recognition across regi
 - **What it does:** ONNX vehicle re-identification embeddings built on SigLIP2 (and a CLIP-ReID ViT export) published by individual developers.
 - **Good at:** Drop-in ONNX embeddings without the academic training stack.
 - **Weak at:** Unknown training data, no documented evaluation, zero download history.
-- **Research note (no link, unverified):** Too new for community feedback; shown to illustrate the shift from CNN ReID to foundation-model embeddings.
+- **Research note (no link, unverified):** Shown to illustrate the shift from CNN ReID to foundation-model embeddings.
 - **Links:** [Hugging Face](https://huggingface.co/occurra/vehicle_reid_siglip2_naflex_512d)
 - **Popularity:** licence on record: apache-2.0
 

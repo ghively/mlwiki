@@ -45,6 +45,7 @@ No vendor zoo in this set publishes genuinely open-weight LLMs/VLMs trained or f
 - **What it does:** 318+ models republished and compiled for AXERA's Pulsar2/PPQ-XS toolchains targeting AX650N/AX8860, AX630C/AX620Q, AX615 and AX637/AX520/AX513 NPUs, spanning small LLMs (Qwen2.5/3/3.5, MiniCPM, DeepSeek-R1-Distill, SmolLM), VLMs (Qwen2.5/3-VL, InternVL3.5, FastVLM, Janus-Pro), vision (YOLO, Depth-Anything-V2, Real-ESRGAN, LivePortrait) and audio (Whisper, SenseVoice, CosyVoice2, Kokoro).
 - **Good at:** one of the most actively updated vendor zoos for running real chat-capable LLMs/VLMs on sub-$50 NPU boards; wide breadth across modalities
 - **Weak at:** chip-to-model mapping is not documented on the org page itself; naming (AX8860 etc.) tracks very recent silicon that has little independent community documentation yet
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/AXERA-TECH)
 
 ### CoralNPU
@@ -104,6 +105,7 @@ No vendor zoo in this set publishes genuinely open-weight LLMs/VLMs trained or f
 - **What it does:** A reference model collection for benchmarking CPU/GPU/NPU performance on MediaTek Genio SoCs (360/420/520/700/720/1200/350 and GenioPro 5100), covering TFLite analytical-AI models (MobileNet/SSD/YOLOv5s pre-converted and Neuron-compiled) and pointers to generative-AI capability data; also documents an ONNX Runtime path that avoids the proprietary NeuroPilot toolchain.
 - **Good at:** comparing TFLite-delegate vs. ONNX Runtime performance on a given Genio chip without first obtaining the NeuroPilot SDK
 - **Weak at:** explicitly a benchmarking/capability resource, not a production model source ("model accuracy is not addressed"); the Neuron SDK/NP Converter needed for real NPU acceleration is NDA-gated, and GenAI model deployment requires a MediaTek NDA entirely
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://genio.mediatek.com/doc/iot-aihub/ai_hub/model_zoo/overview.html)
 
 ### NXP eIQ Model Zoo + GenAI Flow

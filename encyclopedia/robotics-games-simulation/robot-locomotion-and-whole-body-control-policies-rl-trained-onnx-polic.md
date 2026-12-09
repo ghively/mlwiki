@@ -183,7 +183,7 @@ The runtime artifact is tiny: a policy is usually an MLP or small transformer ex
 - **What it does:** A trained Unitree G1 29-DoF flat-terrain velocity policy exported to ONNX at 50 Hz with metadata describing joint order and gains, an example of the shareable-checkpoint style that the mjlab/Unitree toolchain now supports.
 - **Good at:** Dropping into a sim2sim or deployment pipeline to test deployment code without training anything.
 - **Weak at:** A single community checkpoint for flat ground; not a general controller.
-- **Research note (no link, unverified):** No discussion found; it is a model card only.
+- **Research note (no link, unverified):** It is a model card only.
 - **Links:** [Hugging Face](https://huggingface.co/kramp/unitree-g1-29dof-velocity-mjlab)
 - **Popularity:** 90 recent downloads · licence on record: apache-2.0
 

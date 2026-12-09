@@ -39,7 +39,7 @@ No independently validated open model for breathing, fall detection or pose; no 
 - **What it does:** A BERT-style model for Wi-Fi CSI sequences hosted on Hugging Face with a linked arXiv paper; one of the few CSI checkpoints on the Hub.
 - **Good at:** Pretrained sequence representation experiments on CSI data.
 - **Weak at:** Very low downloads and little documentation; research artefact.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/RS2002/CSI-BERT2) · [Paper](https://arxiv.org/abs/2412.06861)
 - **Popularity:** 1 Hugging Face likes · 71 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “CSI-BERT2 is an upgraded BERT-inspired transformer model for Channel State Information (CSI) prediction and classification in wireless communication and sensing.” “The model processes CSI amplitude data and supports adversarial training with a GAN-based discriminator.” [source](https://huggingface.co/RS2002/CSI-BERT2)

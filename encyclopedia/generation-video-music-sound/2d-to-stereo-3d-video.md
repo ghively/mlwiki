@@ -39,7 +39,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 - **What it does:** Predicts a 3D Gaussian splat from one photograph in a single pass so small head-movement stereo views can be rendered; ComfyUI nodes add a stereo viewer.
 - **Good at:** Fast monocular 3D view synthesis with a stereo preview in ComfyUI, FP16 default.
 - **Weak at:** Only small viewpoint changes, single frames not video, research-only licence.
-- **Research note (no link, unverified):** ComfyUI-SHARP-Gaussian-Stereo packages it with a Parallel/Toe-in stereo viewer; few user reports.
+- **Research note (no link, unverified):** ComfyUI-SHARP-Gaussian-Stereo packages it with a Parallel/Toe-in stereo viewer.
 - **Links:** [Hugging Face](https://huggingface.co/apple/Sharp) · [Repo](https://github.com/Well-Made/ComfyUI-SHARP-Gaussian-Stereo)
 - **Popularity:** 22 GitHub stars · 434 Hugging Face likes · 20,312 recent downloads · licence on record: apple-amlr
 - **How it works, from the project's page** (picked by a model, not rewritten): “We present SHARP, an approach to photorealistic view synthesis from a single image.” “Given a single photograph, SHARP regresses the parameters of a 3D Gaussian representation of the depicted scene.” [source](https://huggingface.co/apple/Sharp)
@@ -98,6 +98,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 - **What it does:** Format conversion filters that pack and unpack stereo video (side-by-side, over-under, anaglyph, frame-sequential) and reproject 180/360 video; the glue used after any neural stereo converter.
 - **Good at:** Handles every container layout and VR projection, scriptable, CPU only.
 - **Weak at:** Does not create depth or a second view; only repackages existing stereo content.
+- **Research note (no link, unverified):** Standard tooling for repackaging stereo files after conversion.
 
 ### iw3 (nunif)
 
@@ -134,7 +135,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 - **What it does:** A feed-forward stereo conversion model that uses a pretrained video DiT to synthesise the second view directly (no depth-warp-inpaint chain), with a domain switcher for parallel and converged formats and the UniStereo dataset.
 - **Good at:** Avoids depth-warp-inpaint artefacts; MIT licence; small base model.
 - **Weak at:** README tests ran on an A800 at roughly 23 GB, so 16 GB fit is unproven; 480p/16 fps, 81-frame clips.
-- **Research note (no link, unverified):** No community threads found yet; included because it is the first small feed-forward video stereo converter.
+- **Research note (no link, unverified):** Included because it is the first small feed-forward video stereo converter.
 - **Links:** [Hugging Face](https://huggingface.co/KlingTeam/StereoPilot) · [Repo](https://github.com/KlingTeam/StereoPilot)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.1 T2V-1.3B](../generation-video-music-sound/text-to-video.md#wan21-t2v-13b)
 - **Popularity:** 119 GitHub stars · 20 Hugging Face likes · licence on record: mit
@@ -147,6 +148,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 - **What it does:** Depth-free single-image stereo view generation from a canonical space with a controllable baseline, by fine-tuning Stable Diffusion 2.
 - **Good at:** Avoids explicit depth estimation and handles transparency or reflections better than depth-warp approaches in the authors' framing.
 - **Weak at:** Single images only (not video), research code, SD2-class memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/prs-eth/stereospace-v1-0)
 - **Family** (as declared on Hugging Face): fine-tuned from [stabilityai/stable-diffusion-2](https://huggingface.co/stabilityai/stable-diffusion-2)
 - **Popularity:** 13 Hugging Face likes · licence on record: creativeml-openrail-m

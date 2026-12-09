@@ -40,7 +40,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 - **What it does:** A baseline toolkit for energy disaggregation with preprocessed REFIT, UK-DALE, REDD, AMPds2 and ECO data, hyper-parameter search and a Streamlit GUI.
 - **Good at:** Easy comparison of classical, machine-learning and deep baselines; own data in csv, xlsx, mat or pkl.
 - **Weak at:** Still under development; PyTorch models less reviewed than TensorFlow; limited nilmtk h5 support.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/pascme05/BaseNILM)
 - **Popularity:** 31 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “BaseNILM is a tool for solving the energy disaggregation problem.” [source](https://github.com/pascme05/BaseNILM)
@@ -65,7 +65,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 - **What it does:** Interactive Streamlit app that detects and localises appliance patterns in smart-meter series, trained only from knowing whether an appliance exists in a home (weak supervision).
 - **Good at:** Needs far less labelling than sequence-to-point; hosted demo plus local run.
 - **Weak at:** Research demo; conda Python 3.8 environment; models and data not described on the page.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/adrienpetralia/DeviceScope)
 - **Popularity:** 2 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “DeviceScope is a Python web interactive application that facilitates the understanding of aggregate smart meter data (i.e., time series of electricity consumption).” “It enables the detection and localization of individual appliance patterns within a given time period using a weakly supervised approach: the solutions used inside our system required only the knowledge of the existence of an appliance in a household to be trained.” [source](https://github.com/adrienpetralia/DeviceScope)
@@ -77,7 +77,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 - **What it does:** Home Assistant integration that estimates which large appliances are running from one whole-house meter (Linky, Shelly EM, clamp, Zigbee or Modbus) by flagging power rises above about 350 W, grouping similar events into 'discoveries' you name, and learning with a confidence percentage; fully local.
 - **Good at:** True whole-house disaggregation with no cloud; learns from labels; stores to a single SQLite file.
 - **Weak at:** Very new (a handful of stars); ignores loads under about 350 W and events under about 30 seconds; needs several uses per device; similar simultaneous loads hard to separate.
-- **Research note (no link, unverified):** No forum thread read for this entry; the README lists its own limits plainly.
+- **Research note (no link, unverified):** The README lists its own limits plainly.
 - **Links:** [Repo](https://github.com/nodyxstudio/empreinte-nilm-home-assistant)
 - **Popularity:** 5 GitHub stars · licence on record: MIT
 
@@ -154,7 +154,7 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 - **What it does:** PyTorch bidirectional-transformer NILM (SenSys NILM workshop) predicting appliance state and power from aggregate readings.
 - **Good at:** Compact; reimplemented in nilmtk-contrib.
 - **Weak at:** Not updated since 2020.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Yueeeeeeee/BERT4NILM)
 - **Popularity:** 81 GitHub stars
 
@@ -165,7 +165,6 @@ No open, pretrained NILM model that works on an unseen home without local fine-t
 - **What it does:** The original deep-learning NILM code from the UK-DALE author, Theano and Lasagne based.
 - **Good at:** Historical reference.
 - **Weak at:** Abandoned in 2019 on a dead framework.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/JackKelly/neuralnilm)
 - **Popularity:** 162 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/JackKelly/neuralnilm/issues/7) · [2](https://github.com/JackKelly/neuralnilm/issues/3) · [3](https://github.com/JackKelly/neuralnilm/issues/1) · [4](https://github.com/JackKelly/neuralnilm/issues/2)

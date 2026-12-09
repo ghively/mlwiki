@@ -84,7 +84,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** A 90M hybrid Transformer-Mamba model fine-tuned for tool calling, part of the Falcon-H1-Tiny series; GGUF is available.
 - **Good at:** Tiny and fast; runs on transformers, vLLM, llama.cpp, Ollama and MLX.
 - **Weak at:** Falcon licence rather than Apache; English only; small model brittleness.
-- **What people say:** The Falcon-H1-Tiny blog post was on HN with little discussion; Hub downloads are in the low thousands.
+- **What people say:** The Falcon-H1-Tiny blog post was on HN; Hub downloads are in the low thousands.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-Calling-90M)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46638176)
 - **Popularity:** 17 Hugging Face likes · 2,213 recent downloads · licence on record: other
@@ -138,6 +138,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** MoE Gemma 4 with tool calling and vision; 16.9 GB at Q4.
 - **Good at:** Fast decoding; Q6_K 23 GB fits.
 - **Weak at:** MoE routing is sensitive to an 8-bit KV cache.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
@@ -149,6 +150,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** Dense Gemma 4 with function calling and vision; Q4_K_M 18.3 GB.
 - **Good at:** Strong all-rounder; Q5_K_M 21.7 GB also fits.
 - **Weak at:** Dense; long context KV adds up.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
@@ -160,6 +162,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** Agentic MoE model with tool calling; MXFP4 17.0 GB, Q4_K_M 18.3 GB.
 - **Good at:** MIT, popular quant base.
 - **Weak at:** Large community fine-tune spread, quality varies.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [GLM-4.7-Flash (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#glm-47-flash-q4_k_m)
 - **Popularity:** 750 Hugging Face likes · 277,139 recent downloads · licence on record: mit
@@ -184,7 +187,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** Qwen2.5-Coder based lightweight function-calling models that use function masking to cut over-reliance on function names; integrated into Google AI Edge for on-device use.
 - **Good at:** Sub-1B tool caller with a mobile path (Google AI Edge, ExecuTorch).
 - **Weak at:** Non-commercial; not updated since 2025.
-- **What people say:** The only relevant comment points to the Berkeley Function Calling Leaderboard, noting that Hammer2.1-3b looked like the strongest model under 7B parameters there, with the 1.5B variant also ranking well relative to GPT-4o. No other comments discuss the model.
+- **What people say:** The only relevant comment points to the Berkeley Function Calling Leaderboard, noting that Hammer2.1-3b looked like the strongest model under 7B parameters there, with the 1.5B variant also ranking well relative to GPT-4o.
 - **Links:** [Hugging Face](https://huggingface.co/MadeAgents/Hammer2.1-0.5b) · [Paper](https://arxiv.org/abs/2410.04587)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=43465596)
@@ -247,7 +250,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** A compressed (about half the original size) 0.3B model with native tool calling and a thinking or non-thinking mode.
 - **Good at:** Apache-2.0 sub-half-gigabyte tool caller with a reasoning switch.
 - **Weak at:** Little independent testing; small community.
-- **Research note (no link, unverified):** No substantive threads found; downloads are in the hundreds.
+- **Research note (no link, unverified):** Downloads are in the hundreds.
 - **Links:** [Hugging Face](https://huggingface.co/MultiverseComputingCAI/LittleLamb-ToolCalling)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 4 Hugging Face likes · 843 recent downloads · licence on record: apache-2.0

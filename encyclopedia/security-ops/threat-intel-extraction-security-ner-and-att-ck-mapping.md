@@ -53,6 +53,7 @@ No maintained open ATT&CK mapper that covers the full technique set; TRAM covers
 - **What it does:** Rule-based extraction of indicators of compromise (IPs, domains, hashes, URLs, defanged forms) from text.
 - **Good at:** Reliable and deterministic for indicators; handles defanging such as hxxp and \[.\].
 - **Weak at:** Does not understand context or entity roles; no ATT&CK mapping.
+- **Research note (no link, unverified):** The usual first step before any model.
 - **Links:** [Repo](https://github.com/fhightower/ioc-finder)
 - **Popularity:** 182 GitHub stars · licence on record: LGPL-3.0
 - **Discussions that name it:** [1](https://github.com/fhightower/ioc-finder/issues/89) · [2](https://github.com/fhightower/ioc-finder/issues/267) · [3](https://github.com/fhightower/ioc-finder/pull/370)
@@ -64,7 +65,7 @@ No maintained open ATT&CK mapper that covers the full technique set; TRAM covers
 - **What it does:** ModernBERT-base further pretrained on cybersecurity text and code; the encoder for the family's NER, retrieval and vulnerability tasks.
 - **Good at:** Embeddings and fine-tuning on security text with long inputs; permissive licence.
 - **Weak at:** English only; needs fine-tuning for most tasks; modest adoption so far.
-- **Research note (no link, unverified):** A couple thousand downloads; no discussion found.
+- **Research note (no link, unverified):** A couple thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/cisco-ai/SecureBERT2.0-base) · [Paper](https://arxiv.org/abs/2510.00240)
 - **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large); others here built on it: [SecureBERT 2.0 NER](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-ner), [SecureBERT 2.0 bi-encoder](../retrieval-embeddings/command-line-embeddings.md#securebert-20-bi-encoder), [SecureBERT 2.0 code vulnerability detector](../security-ops/source-code-vulnerability-detection.md#securebert-20-code-vulnerability-detector)
 - **Popularity:** 34 Hugging Face likes · 2,343 recent downloads · licence on record: apache-2.0
@@ -104,7 +105,7 @@ No maintained open ATT&CK mapper that covers the full technique set; TRAM covers
 - **What it does:** SecureBERT fine-tuned for security entity recognition, used in the Institute's own cyber-incident work.
 - **Good at:** MIT-licensed NER you can use commercially.
 - **Weak at:** Based on SecureBERT 1.x; entity schema is the Institute's.
-- **Research note (no link, unverified):** Tens of likes; no discussion found.
+- **Research note (no link, unverified):** Tens of likes.
 - **Links:** [Hugging Face](https://huggingface.co/CyberPeace-Institute/SecureBERT-NER)
 - **Popularity:** 19 Hugging Face likes · 219 recent downloads · licence on record: mit
 

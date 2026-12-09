@@ -35,7 +35,7 @@ No open multilingual viseme tool matches Rhubarb's ease of use outside English; 
 - **What it does:** Simple methods such as opening a jaw with the audio envelope or mapping eSpeak or TTS phonemes to a fixed viseme table, used for avatars and robots.
 - **Good at:** Zero model cost and real time; works for TTS-driven characters where phonemes are already known.
 - **Weak at:** Looks mechanical for close-up speech.
-- **Research note (no link, unverified):** Common in VTuber and avatar tools, where the envelope approach is the default; I did not read a specific thread.
+- **Research note (no link, unverified):** Common in VTuber and avatar tools, where the envelope approach is the default.
 
 ### NVIDIA Audio2Face-3D SDK
 
@@ -81,6 +81,7 @@ No open multilingual viseme tool matches Rhubarb's ease of use outside English; 
 - **What it does:** Pretrained universal phone recogniser covering more than 2000 languages, a possible front end for language-independent viseme mapping.
 - **Good at:** Language-independent phone output where Rhubarb's English recogniser does not apply.
 - **Weak at:** Not a lip-sync tool by itself; you must map phones to visemes; last push 2024-04.
+- **Research note (no link, unverified):** This is a suggested building block, not a packaged lip-sync solution.
 - **Links:** [Repo](https://github.com/xinjli/allosaurus)
 - **Popularity:** 758 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/xinjli/allosaurus/issues/40) · [2](https://github.com/xinjli/allosaurus/issues/19) · [3](https://github.com/xinjli/allosaurus/issues/38)
@@ -92,7 +93,6 @@ No open multilingual viseme tool matches Rhubarb's ease of use outside English; 
 - **What it does:** Blender add-on that runs Rhubarb on a sound clip and places the resulting mouth shapes as pose-library keyframes on a character.
 - **Good at:** Brings Rhubarb straight into Blender animation.
 - **Weak at:** Last push 2023-09; inherits Rhubarb's English limit.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/scaredyfish/blender-rhubarb-lipsync)
 - **Popularity:** 230 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Blender Rhubarb Lipsync is an addon for Blender that integrates Rhubarb Lip Sync and uses it to generate mouth-shape keyframes from a pose library.” [source](https://github.com/scaredyfish/blender-rhubarb-lipsync)

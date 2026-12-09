@@ -62,6 +62,7 @@ Neural provers are tied to specific Lean and Mathlib versions, and there is no o
 - **What it does:** An equational theorem prover for first-order logic with equality, with an optional monomorphic higher-order build. Has automatic modes, strategy scheduling over multiple cores, and proof objects that can be checked.
 - **Good at:** Equational reasoning and dependable proof output; often combined with other provers.
 - **Weak at:** Copyleft licence; interface is aimed at specialists.
+- **Research note (no link, unverified):** The README describes version 3.5 and a single main maintainer.
 - **Links:** [Repo](https://github.com/eprover/eprover) · [Home](https://eprover.org)
 - **Popularity:** 176 GitHub stars
 - **Discussions that name it:** [1](https://github.com/eprover/eprover/pull/25)
@@ -146,7 +147,7 @@ Neural provers are tied to specific Lean and Mathlib versions, and there is no o
 - **What it does:** An SMT solver taking SMT-LIB2 with bindings for Python, C/C++, .NET, Java, Go, OCaml and WebAssembly. Widely embedded in verification and testing tools.
 - **Good at:** Quickly deciding satisfiability of mixed arithmetic, bit-vector and array constraints; easy pip install.
 - **Weak at:** Quantified problems can be unpredictable; not a proof assistant.
-- **Research note (no link, unverified):** Active repo with many CI badges; no forum threads read.
+- **Research note (no link, unverified):** Active repo with many CI badges.
 - **Links:** [Repo](https://github.com/Z3Prover/z3)
 - **Popularity:** 13,038 GitHub stars
 

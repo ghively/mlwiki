@@ -204,7 +204,7 @@ A clearly commercial-safe, top-accuracy face recogniser with clean training data
 - **What it does:** Qualcomm-designed face detector trained on a proprietary face dataset; pre-exported for Snapdragon NPUs.
 - **Good at:** Permissive licence and ready NPU assets.
 - **Weak at:** Proprietary training data; little third-party testing.
-- **Research note (no link, unverified):** No notable forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/Lightweight-Face-Detection)
 - **Popularity:** 8 Hugging Face likes · 265 recent downloads · licence on record: bsd-3-clause
 

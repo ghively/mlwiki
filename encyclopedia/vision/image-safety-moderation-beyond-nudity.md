@@ -77,7 +77,7 @@ No open dedicated model for self-harm imagery and few for weapons beyond small c
 - **What it does:** OpenVINO INT4 builds of Qwen3.5-2B packaged as natural-language alert detectors for violence and fighting (and a sibling for fire and smoke), run through DL Streamer on CPU or Intel GPU.
 - **Good at:** Prompt-defined classes on Intel hardware without training a detector.
 - **Weak at:** General VLM rather than a tuned safety model; Intel hardware oriented; no documented accuracy for policy edge cases.
-- **Research note (no link, unverified):** Too new for community feedback.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/fight-and-violence-detection)
 - **Popularity:** 1 Hugging Face likes · 121 recent downloads · licence on record: mit
 
@@ -99,7 +99,7 @@ No open dedicated model for self-harm imagery and few for weapons beyond small c
 - **What it does:** Tiny vision-language safety model that rates an image Safe or Unsafe against a nine-category taxonomy (hate, violence, sexual content, nudity, criminal planning, weapons and substance abuse, self-harm, animal cruelty, disasters) and writes a JSON rationale.
 - **Good at:** Smallest open guard with rationale output and customizable policy; a 1.8 GB download.
 - **Weak at:** Smaller models are less reliable on subtle cases; only inference through Hugging Face transformers is supported; no tuning support.
-- **What people say:** Little forum discussion; the 7B sibling has more traction.
+- **What people say:** The 7B sibling has more traction.
 - **Links:** [Hugging Face](https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-0.5B-OV-hf) · [Repo](https://github.com/ml-research/LlavaGuard)
 - **Family** (as declared on Hugging Face): fine-tuned from [lmms-lab/llava-onevision-qwen2-0.5b-ov](https://huggingface.co/lmms-lab/llava-onevision-qwen2-0.5b-ov)
 - **Discussion:** [1](https://github.com/ml-research/LlavaGuard/issues/9)

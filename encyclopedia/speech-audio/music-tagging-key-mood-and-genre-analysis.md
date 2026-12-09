@@ -55,7 +55,7 @@ No permissively licensed (commercial-safe) open mood and genre tagger matches th
 - **What it does:** Ten-genre classifiers fine-tuned from speech encoders on GTZAN-style data; some have ONNX builds for in-browser use.
 - **Good at:** Quick demos and teaching examples; ONNX packages run in a web page.
 - **Weak at:** Trained on a small and well-known dataset with only ten coarse genres, so they generalise poorly to real libraries.
-- **Research note (no link, unverified):** Highly downloaded as example models rather than recommended tools; no practitioner thread read.
+- **Research note (no link, unverified):** Highly downloaded as example models rather than recommended tools.
 - **Links:** [Hugging Face](https://huggingface.co/dima806/music_genres_classification)
 - **Family** (as declared on Hugging Face): fine-tuned from [wav2vec 2.0 base 960h](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#wav2vec-20-base-960h)
 - **Popularity:** 41 Hugging Face likes · 1,671 recent downloads · licence on record: apache-2.0
@@ -118,7 +118,7 @@ No permissively licensed (commercial-safe) open mood and genre tagger matches th
 - **What it does:** Transformer family built on PaSST for music analysis, trained to predict Discogs style tags with several clip lengths; available in Essentia and on the Hub.
 - **Good at:** Rich music embeddings and a 400 or 519-class style tagger.
 - **Weak at:** Needs trust_remote_code in Transformers; non-commercial licence; AGPL training repo.
-- **Research note (no link, unverified):** The model card steers commercial users to a separate licence. No forum thread read.
+- **Research note (no link, unverified):** The model card steers commercial users to a separate licence.
 - **Links:** [Hugging Face](https://huggingface.co/mtg-upf/discogs-maest-30s-pw-129e) · [Repo](https://github.com/palonso/MAEST)
 - **Popularity:** 75 GitHub stars · 6 Hugging Face likes · 3,659 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The MAEST models can make predictions for a taxonomy of 400 music styles derived from the public metadata of Discogs.” [source](https://huggingface.co/mtg-upf/discogs-maest-30s-pw-129e)
@@ -167,6 +167,7 @@ No permissively licensed (commercial-safe) open mood and genre tagger matches th
 - **What it does:** Convolutional models that estimate the global musical key of a track.
 - **Good at:** A neural alternative to profile-matching key estimators.
 - **Weak at:** AGPL; little maintenance (last push 2023-03).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/hendriks73/key-cnn)
 - **Popularity:** 32 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “First and foremost, Key-CNN is a key estimator.” [source](https://github.com/hendriks73/key-cnn)

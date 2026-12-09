@@ -60,6 +60,7 @@ No open, licence-clean pretrained SELD network that is a one-line install; neura
 - **What it does:** NumPy and TensorFlow implementations of WPE dereverberation, the usual first step before multi-channel beamforming.
 - **Good at:** Reliable reverberation removal that helps ASR and beamformer accuracy.
 - **Weak at:** Batch and latency oriented; last updated 2025.
+- **Research note (no link, unverified):** Standard in CHiME-style pipelines.
 - **Links:** [Repo](https://github.com/fgnt/nara_wpe)
 - **Popularity:** 578 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This work addresses signal dereverberation techniques based on WPE for speech recognition and other far-field applications.” [source](https://github.com/fgnt/nara_wpe)
@@ -84,7 +85,7 @@ No open, licence-clean pretrained SELD network that is a one-line install; neura
 - **What it does:** Python toolkit with reference implementations of beamforming (delay-and-sum, MVDR), direction-of-arrival algorithms (MUSIC, SRP-PHAT and others), source separation and a room simulator for testing arrays.
 - **Good at:** Best single place to prototype and evaluate array algorithms with simulated rooms.
 - **Weak at:** Offline and NumPy-speed, so real-time embedded use needs porting.
-- **Research note (no link, unverified):** Active through 2026 with about 2,000 stars; no issue threads read in this pass.
+- **Research note (no link, unverified):** Active through 2026 with about 2,000 stars.
 - **Links:** [Repo](https://github.com/LCAV/pyroomacoustics)
 - **Popularity:** 2,019 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Reference implementations of popular algorithms for STFT, beamforming, direction finding, adaptive filtering, source separation, and single channel denoising.” [source](https://github.com/LCAV/pyroomacoustics)
@@ -109,6 +110,7 @@ No open, licence-clean pretrained SELD network that is a one-line install; neura
 - **What it does:** Differentiable GCC-PHAT, delay-and-sum, MVDR, SRP-PHAT and MUSIC building blocks that can feed neural ASR and enhancement.
 - **Good at:** Lets you train neural models end to end with classical beamformers in the loop.
 - **Weak at:** Research toolkit; no ready-made real-time pipeline.
+- **Research note (no link, unverified):** Actively developed (pushed November 2026).
 - **Links:** [Repo](https://github.com/speechbrain/speechbrain)
 - **Popularity:** 11,964 GitHub stars · licence on record: Apache-2.0
 

@@ -12,7 +12,7 @@ There is no widely recognised small specialist model for this job. The common se
 
 ## What's still missing
 
-No actively maintained open small model trained on real review comments, no evaluation people trust, and no open model for PR-description generation; the one code-review fine-tune I found (Qwen2.5-Coder-32B) is too large.
+No actively maintained open small model trained on real review comments, no evaluation people trust, and no open model for PR-description generation; the one code-review fine-tune found (Qwen2.5-Coder-32B) is too large.
 
 ## At a glance
 
@@ -69,6 +69,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** CodeBERT-based classifier that rates the quality of commit messages, useful for filtering training data or linting messages.
 - **Good at:** Tiny and fast; a rare quality judge for commit messages.
 - **Weak at:** Classifier only; does not generate text.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/saridormi/commit-message-quality-codebert)
 - **Popularity:** 2 Hugging Face likes · 61 recent downloads · licence on record: apache-2.0
 
@@ -79,6 +80,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Rule-based tooling for the conventional-commit convention: lint messages, guide authors with prompts, and build changelogs from commit history.
 - **Good at:** Deterministic, instant and free; the standard baseline any model must beat.
 - **Weak at:** Cannot write messages from a diff.
+- **Research note (no link, unverified):** The biggest repos here have about 19k (commitlint) and 12k (git-cliff) stars.
 - **Links:** [Repo](https://github.com/conventional-changelog/commitlint)
 - **Popularity:** 18,855 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/conventional-changelog/commitlint/issues/613) · [2](https://github.com/conventional-changelog/commitlint/pull/4629) · [3](https://github.com/conventional-changelog/commitlint/pull/3850)
@@ -90,6 +92,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Liquid AI d1-3B tuned for JavaScript and TypeScript review. It reads a snippet and the task once and outputs probabilities for 13 typed questions: which of 10 review flaws are present, whether any flaw exists, the most important one and mergeability. Does not generate text.
 - **Good at:** A different design: fast structured verdicts instead of free-text comments.
 - **Weak at:** JS/TS only; trained on a synthetic dataset; no free-text review.
+- **Research note (no link, unverified):** Few downloads.
 - **Links:** [Hugging Face](https://huggingface.co/yannelli/d1-3b-code-review-decisions)
 - **Family** (as declared on Hugging Face): fine-tuned from [LiquidAI/d1-3B](https://huggingface.co/LiquidAI/d1-3B)
 - **Popularity:** 2 Hugging Face likes · 38 recent downloads · licence on record: other
@@ -101,6 +104,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** A 0.6B model distilled to write commit messages for TypeScript repositories, run locally with Ollama and a small watcher script.
 - **Good at:** Tiny and private; designed to watch a repo and propose messages.
 - **Weak at:** TypeScript only; small context; distilled from larger models.
+- **Research note (no link, unverified):** Low download counts.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/distil-commit-bot-ts-Qwen3-0.6B)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 3 Hugging Face likes · 91 recent downloads · licence on record: apache-2.0
@@ -112,6 +116,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Qwen2.5-Coder-3B-Instruct fine-tuned on the CommitBench dataset to write commit messages from diffs, with a long system prompt about describing why and how.
 - **Good at:** Uses a public benchmark dataset so results can be reproduced.
 - **Weak at:** Non-commercial licence; no independent evaluation.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/CyrusCheungkf/git-commit-3B)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen2.5-Coder-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct)
 - **Popularity:** 3 Hugging Face likes · 157 recent downloads
@@ -123,7 +128,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Unsloth fine-tunes of Qwen3-4B-Instruct-2507 and Qwen3-14B that, per their name, split changes into separate commits; community GGUFs exist.
 - **Good at:** Small enough for any laptop at 4B.
 - **Weak at:** Model cards are only Unsloth boilerplate, so the exact task format is undocumented.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Tavernari/git-commit-message-splitter-Qwen3-4B)
 - **Popularity:** 2 Hugging Face likes · 17 recent downloads · licence on record: apache-2.0
 
@@ -134,6 +139,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Gemma-3-270M-it LoRA tuned with MLX on macOS to turn a unified git diff into a short English commit message.
 - **Good at:** Extremely small and fast on Apple silicon.
 - **Weak at:** Diffs are truncated to about 3,000 characters and a 2,048-token window; English only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/hks350d/git-diff-to-commit-gemma-3-270m)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 3 270M and T5Gemma 2](../documents-text/summarization.md#gemma-3-270m-and-t5gemma-2)
 - **Popularity:** 1 Hugging Face likes · 25 recent downloads · licence on record: gemma
@@ -157,6 +163,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Small GitHub Actions that run a review of a pull request through a local Ollama model on a self-hosted runner.
 - **Good at:** No API keys or cloud dependency.
 - **Weak at:** Tiny projects with few stars; quality depends on the local model.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/xCaptaiN09/gitfox)
 - **Popularity:** 1 GitHub stars · licence on record: MIT
 
@@ -216,6 +223,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Turns a diff into a commit message and shows its reasoning first. Beta; also published through the Ollama library.
 - **Good at:** Explains why it chose a message, in a fixed structured format.
 - **Weak at:** Beta, unclear size and licence on the card.
+- **Research note (no link, unverified):** Dozens of likes on HF.
 - **Links:** [Hugging Face](https://huggingface.co/Tavernari/git-commit-message)
 - **Popularity:** 26 Hugging Face likes · 975 recent downloads
 
@@ -226,7 +234,7 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Research commit-message-generation models built on CodeReviewer, with and without commit history, from JetBrains Research's work on commit message generation.
 - **Good at:** Compact research baselines with a documented method.
 - **Weak at:** Quality well behind current small LLMs; older training data.
-- **Research note (no link, unverified):** A few HF likes; no discussion.
+- **Research note (no link, unverified):** A few HF likes.
 - **Links:** [Hugging Face](https://huggingface.co/JetBrains-Research/cmg-codereviewer-with-history)
 - **Popularity:** 3 Hugging Face likes · 120 recent downloads · licence on record: apache-2.0
 

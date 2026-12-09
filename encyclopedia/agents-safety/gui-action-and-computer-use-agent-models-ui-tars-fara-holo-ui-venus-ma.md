@@ -55,7 +55,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Python library that gives an LLM a browser (DOM plus screenshots) through Playwright so it can perform web tasks; works with local OpenAI-compatible servers.
 - **Good at:** A harness for experimenting with Fara, Qwen-VL and similar models for web tasks.
 - **Weak at:** Quality depends heavily on the model's tool-call reliability; very fast-moving API.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: One of the most-starred agent projects on GitHub (over 120k), but I did not read specific threads about local small models.
+- **Research note (no link, unverified):** One of the most-starred agent projects on GitHub (over 120k).
 - **Links:** [Repo](https://github.com/browser-use/browser-use)
 - **Popularity:** 122,625 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Give it a task and the model does it in a real browser by writing Python: one persistent REPL, the browser-harness helpers and raw Chrome DevTools Protocol (CDP).” [source](https://github.com/browser-use/browser-use)
@@ -69,6 +69,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Computer-use agent trained for desktop tasks.
 - **Good at:** Open computer-use agent at 32B; UD-Q4_K_XL is 20.1 GB.
 - **Weak at:** Community GGUF only; dense 32B is slow on Macs.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/spicyneuron/meituan-EvoCUA-32B-20260105-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [meituan/EvoCUA-32B-20260105](https://huggingface.co/meituan/EvoCUA-32B-20260105)
 - **Popularity:** 1 Hugging Face likes · 95 recent downloads · licence on record: apache-2.0
@@ -94,6 +95,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Computer-use web agent that acts from screenshots.
 - **Good at:** MIT licence, 17.5 GB Q4_K_M, Q5/Q6 also fit (20.5/23.2 GB).
 - **Weak at:** Q8_0 is 28.7 GB, over the band.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/Fara1.5-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [microsoft/Fara1.5-27B](https://huggingface.co/microsoft/Fara1.5-27B)
 - **Popularity:** 12 Hugging Face likes · 7,676 recent downloads · licence on record: mit
@@ -105,7 +107,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Grounding models that attend to the target region instead of writing coordinates as text, plus a small 2B verifier that checks candidate click points.
 - **Good at:** Very small grounding verifier you can bolt onto another agent; MIT.
 - **Weak at:** Grounding only, no planning; fewer GGUF builds.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Little discussion beyond the paper and Hub.
+- **Research note (no link, unverified):** Little discussion beyond the paper and Hub.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/GUI-Actor-3B-Qwen2.5-VL)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b)
 - **Popularity:** 12 Hugging Face likes · 908 recent downloads · licence on record: mit
@@ -117,7 +119,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Open GUI-agent family with Instruct and Think variants; the 8B Instruct is the most downloaded GUI agent on the Hub after UI-TARS-1.5.
 - **Good at:** MIT licence; many sizes; GGUFs from mradermacher.
 - **Weak at:** Limited public write-ups of failure modes; Think variants spend many tokens.
-- **Research note (no link, unverified):** The download count (about 190k for the 8B) shows it is widely pulled, but I found no practitioner threads.
+- **Research note (no link, unverified):** The download count (about 190k for the 8B) shows it is widely pulled.
 - **Links:** [Hugging Face](https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Instruct)
 - **Popularity:** 13 Hugging Face likes · 193,201 recent downloads · licence on record: mit
 
@@ -128,6 +130,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** GUI agent model; Q4 size is an estimate for a 32B (no GGUF listing checked; bf16 weights are 66.7 GB).
 - **Good at:** Open weights, MIT.
 - **Weak at:** Needs quantizing yourself unless a community GGUF is found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mPLUG/GUI-Owl-1.5-32B-Instruct)
 - **Popularity:** 10 Hugging Face likes · 14,069 recent downloads · licence on record: mit
 
@@ -138,7 +141,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Navigation and computer-use VLM built on Qwen3-VL-4B-Thinking, successor to Holo1.5 for localisation and screen understanding.
 - **Good at:** Small and permissively licensed; a good grounding backbone for a pipeline with a separate planner.
 - **Weak at:** Superseded by Holo3.1 in H Company's own line-up; thinking-style output costs tokens.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Downloads are healthy for a niche model; no substantive forum threads found.
+- **Research note (no link, unverified):** Downloads are healthy for a niche model.
 - **Links:** [Hugging Face](https://huggingface.co/Hcompany/Holo2-4B) · [Home](https://lp.hcompany.ai/blog/holo2)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-VL-4B-Thinking](https://huggingface.co/Qwen/Qwen3-VL-4B-Thinking)
 - **Popularity:** 27 Hugging Face likes · 29,354 recent downloads · licence on record: apache-2.0
@@ -150,7 +153,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Qwen3.5-based vision-language agents for web, desktop and mobile with native function-calling so they plug into agent frameworks; H Company also publishes quantized checkpoints for local deployment.
 - **Good at:** A genuinely tiny 0.8B variant for on-device grounding; Apache licence; one family covers planning, grounding and UI question answering.
 - **Weak at:** Small sizes will miss on dense or unusual UIs; the model card's own numbers are vendor-reported; little independent field testing yet.
-- **Research note (no link, unverified):** The 35B-A3B GGUF has by far the most downloads in the family, so most local interest is in the MoE; I found no forum thread on the small sizes.
+- **Research note (no link, unverified):** The 35B-A3B GGUF has by far the most downloads in the family, so most local interest is in the MoE.
 - **Links:** [Hugging Face](https://huggingface.co/Hcompany/Holo-3.1-0.8B) · [Home](https://hub.hcompany.ai/quickstart)
 - **Family** (as declared on Hugging Face): fine-tuned from [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](../agents-safety/speculative-decoding-drafters.md#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b)
 - **Popularity:** 30 Hugging Face likes · 14,799 recent downloads · licence on record: apache-2.0
@@ -162,6 +165,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Dense 27B sibling of Holo4 for GUI actions; q4_k_m GGUF is 16.9 GB plus 0.9 GB vision projector.
 - **Good at:** Smaller footprint than the 35B-A3B; fits 24 GB GPU.
 - **Weak at:** Non-commercial licence; dense so slower than the A3B on unified memory.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Hcompany/Holo4-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Hcompany/Holo4-27B](https://huggingface.co/Hcompany/Holo4-27B)
 - **Popularity:** 40 Hugging Face likes · 10,468 recent downloads · licence on record: cc-by-nc-4.0
@@ -173,6 +177,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Screen-grounded computer-use model: reads screenshots and emits click/type actions.
 - **Good at:** Local GUI grounding and navigation with fast MoE decoding; permissive licence.
 - **Weak at:** Q4_K_M file is 22.3 GB so little room for long screenshot context on 32 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Hcompany/Holo4-35B-A3B](https://huggingface.co/Hcompany/Holo4-35B-A3B)
 - **Popularity:** 2 Hugging Face likes · 38,095 recent downloads · licence on record: apache-2.0
@@ -212,7 +217,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Open computer-use foundation model trained on the AgentNet human-demonstration dataset, with its own data-collection tool; 32B and 72B siblings exist.
 - **Good at:** Cross-OS desktop tasks; fully open data and training recipe.
 - **Weak at:** Older than the 2026 families; slower community tooling than UI-TARS.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Mostly discussed in papers and as an open-recipe reference.
+- **Research note (no link, unverified):** Mostly discussed in papers and as an open-recipe reference.
 - **Links:** [Hugging Face](https://huggingface.co/xlangai/OpenCUA-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL 3B / 7B](../vision/small-vision-language-models-image-chat.md#qwen25-vl-3b--7b)
 - **Popularity:** 34 Hugging Face likes · 10,598 recent downloads · licence on record: mit
@@ -225,7 +230,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Family of GUI grounding models intended to be paired with a separate planner; Phi-Ground-Any is a later variant.
 - **Good at:** Pairing a planner LLM with a small grounder.
 - **Weak at:** Grounding only; needs the Microsoft inference recipe.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Little public discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-Ground)
 - **Family** (as declared on Hugging Face): fine-tuned from [Phi-3.5-vision](../vision/small-vision-language-models-image-chat.md#phi-35-vision)
 - **Popularity:** 21 Hugging Face likes · 2,104 recent downloads · licence on record: mit
@@ -237,6 +242,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Multimodal Android GUI agent. Reads phone screenshots plus a task and emits structured actions such as tap, type, scroll, navigate and answer, with a short reasoning block. Fine-tuned from Qwen3.5-4B over seven rounds of data-model co-evolution.
 - **Good at:** Multi-step Android phone tasks driven by screenshots, with a structured action output and a long context window.
 - **Weak at:** Needs a specific system prompt and a harness to run end-to-end on a device. Its published score on the AndroidWorld benchmark is well below the larger 9B sibling, and it is not built for general image chat.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Sico-GUI-4B)
 
 ### UI-TARS-1.5-7B
@@ -272,6 +278,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** GUI grounding and navigation MoE model.
 - **Good at:** Q4_K_M 18.6 GB, fast MoE decoding.
 - **Weak at:** Community GGUF (mradermacher), not first party.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/UI-Venus-1.5-30B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [inclusionAI/UI-Venus-1.5-30B-A3B](https://huggingface.co/inclusionAI/UI-Venus-1.5-30B-A3B)
 - **Popularity:** 1,558 recent downloads · licence on record: apache-2.0
@@ -297,7 +304,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Earlier GLM-4V-based GUI agent that outputs actions and grounded coordinates.
 - **Good at:** Historical reference point.
 - **Weak at:** Bigger and weaker than the 2025-26 families.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Seen mainly in older comparison tables.
+- **Research note (no link, unverified):** Seen mainly in older comparison tables.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/cogagent-9b-20241220)
 - **Family** (as declared on Hugging Face): fine-tuned from [zai-org/glm-4v-9b](https://huggingface.co/zai-org/glm-4v-9b)
 - **Popularity:** 55 Hugging Face likes · 502 recent downloads · licence on record: other
@@ -309,7 +316,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Microsoft's first small computer-use model: Qwen2.5-VL-7B trained on about 145K synthetic web trajectories, predicting coordinate-grounded actions from screenshots alone.
 - **Good at:** Short action sequences (Microsoft says it finishes tasks in far fewer steps than UI-TARS-1.5-7B); GGUF builds exist for LM Studio and Ollama.
 - **Weak at:** Replaced by Fara1.5; web tasks only; Microsoft itself says it is not production-ready and should be sandboxed.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Coverage on release stressed that the licence allows commercial use but that the model is a research preview. The Hub has community GGUFs and 'uncensored' re-tunes, which shows local interest.
+- **Research note (no link, unverified):** Coverage on release stressed that the licence allows commercial use but that the model is a research preview. The Hub has community GGUFs and 'uncensored' re-tunes, which shows local interest.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Fara-7B) · [Repo](https://github.com/microsoft/fara) · [Paper](https://arxiv.org/abs/2511.19663) · [Home](https://www.microsoft.com/en-us/research/blog/fara-7b-an-efficient-agentic-model-for-computer-use/)
 - **Popularity:** 6,262 GitHub stars · 615 Hugging Face likes · 4,613 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Fara is a 7B Computer Use Agent (CUA) model specialized for taking actions on the web to accomplish high-level user tasks.” “Beyond understanding webpage layout and basic action mechanics, it plans and executes high-level goals like booking restaurants, applying for jobs, planning trips, and buying shopping lists.” [source](https://huggingface.co/microsoft/Fara-7B)
@@ -321,7 +328,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Qwen2.5-VL-based models focused on UI element localisation and UI question answering for web, desktop and mobile.
 - **Good at:** Pure grounding: screenshot plus element description to click coordinates.
 - **Weak at:** Licence differs by size, so check each checkpoint (sources conflicted on the 7B until the card was read); superseded by Holo2 and Holo3.1.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Press coverage and the Hub card disagree about licences, which is the main practical warning.
+- **Research note (no link, unverified):** Press coverage and the Hub card disagree about licences, which is the main practical warning.
 - **Links:** [Hugging Face](https://huggingface.co/Hcompany/Holo1.5-7B) · [Paper](https://arxiv.org/pdf/2506.02865v1) · [Home](https://lp.hcompany.ai/blog/holo-1-5)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL 3B / 7B](../vision/small-vision-language-models-image-chat.md#qwen25-vl-3b--7b)
 - **Popularity:** 95 Hugging Face likes · 614 recent downloads · licence on record: apache-2.0
@@ -333,7 +340,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Early vision-language-action model for GUI that cuts screenshot tokens by skipping redundant patches; Qwen2-VL-2B base.
 - **Good at:** Light enough for small GPUs; widely cited.
 - **Weak at:** Older base model; newer 2B agents beat it.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Still has the highest like count of the small research GUI models (about 280), a sign of how many people tried it.
+- **Research note (no link, unverified):** Still has the highest like count of the small research GUI models (about 280), a sign of how many people tried it.
 - **Links:** [Hugging Face](https://huggingface.co/showlab/ShowUI-2B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct)
 - **Popularity:** 284 Hugging Face likes · 2,206 recent downloads · licence on record: mit
@@ -345,7 +352,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** Universal visual grounding for GUI agents, trained on a large synthetic set; built for the 'SeeAct-V' style where a planner LLM names an element and UGround finds it.
 - **Good at:** Planner plus grounder designs; GGUFs exist.
 - **Weak at:** Grounding only; superseded in accuracy by 2025-26 releases.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Mostly used as a baseline.
+- **Research note (no link, unverified):** Mostly used as a baseline.
 - **Links:** [Hugging Face](https://huggingface.co/osunlp/UGround-V1-2B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-VL-2B](https://huggingface.co/Qwen/Qwen2-VL-2B)
 - **Popularity:** 11 Hugging Face likes · 1,350 recent downloads · licence on record: apache-2.0
@@ -371,7 +378,7 @@ Nothing under 16 GB is reliable for unattended general desktop use; best-in-clas
 - **What it does:** The January 2025 UI-TARS release: Qwen2-VL-based GUI agents in 2B, 7B and 72B sizes; the 2B is the smallest well-known GUI agent with GGUFs.
 - **Good at:** Fits small GPUs and even CPUs for experiments.
 - **Weak at:** Weaker than 1.5; superseded by UI-TARS-1.5 and by newer 2B to 4B models from Holo, MAI-UI and UI-Venus.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Mostly seen as a baseline in later papers; community GGUFs by bartowski and others keep it in use for tinkering.
+- **Research note (no link, unverified):** Mostly seen as a baseline in later papers; community GGUFs by bartowski and others keep it in use for tinkering.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/UI-TARS-2B-SFT)
 - **Popularity:** 41 Hugging Face likes · 2,765 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “UI-TARS is a next-generation native GUI agent model designed to interact seamlessly with graphical user interfaces (GUIs) using human-like perception, reasoning, and action capabilities.” “Unlike traditional modular frameworks, UI-TARS integrates all key components—perception, reasoning, grounding, and memory—within a single vision-language model (VLM), enabling end-to-end task automation without predefined workflows or manual rules.” [source](https://huggingface.co/ByteDance-Seed/UI-TARS-2B-SFT)

@@ -88,7 +88,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 - **What it does:** Tiny prompt-injection and harmful-request classifier shipped as INT8 ONNX; the model inside the open-source Mobius Guard LLM firewall.
 - **Good at:** Very small, CPU-only, low latency.
 - **Weak at:** Licence not verified here; limited independent testing.
-- **Research note (no link, unverified):** Little community discussion found; listed in search results only.
+- **Research note (no link, unverified):** Listed in search results only.
 - **Links:** [Hugging Face](https://huggingface.co/gantrly/fortress-xs)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/deberta-v3-xsmall](https://huggingface.co/microsoft/deberta-v3-xsmall)
 - **Popularity:** 124 recent downloads · licence on record: apache-2.0
@@ -125,7 +125,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 - **What it does:** Multilingual mmBERT classifiers trained on realistic documents (45 document types) with planted injections plus clean counterparts, so they look for instructions aimed at an AI rather than scary words. 8k context, ONNX files included.
 - **Good at:** Indirect injection in emails, web pages, RAG chunks and tool output; ungated, permissively licensed training data; low false alarms on look-alike benign text per its card.
 - **Weak at:** Brand new, little independent evaluation; the 8k window still needs chunking for longer documents.
-- **Research note (no link, unverified):** Too new for much forum discussion; the card itself pitches it as the open, ungated answer to the gated Meta model.
+- **Research note (no link, unverified):** The card itself pitches it as the open, ungated answer to the gated Meta model.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/prompt-injection-guard-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 13 Hugging Face likes · 8,235 recent downloads · licence on record: apache-2.0
@@ -200,7 +200,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 - **What it does:** A ModernBERT-style multilingual binary classifier for prompt injection and jailbreaks that also targets injected content inside data, built on an mmBERT backbone.
 - **Good at:** Latency (the card claims tens of milliseconds) and very broad language coverage.
 - **Weak at:** Licence and training data are not clearly stated; vendor-reported results only.
-- **Research note (no link, unverified):** No substantial independent threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/guardion/ModernGuard-1)
 - **Family** (as declared on Hugging Face): fine-tuned from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 7 Hugging Face likes · 4,204 recent downloads
@@ -212,7 +212,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 - **What it does:** A random-forest classifier over text embeddings from a companion embedding model that outputs a jailbreak probability; it plugs into NeMo Guardrails.
 - **Good at:** Runs on plain x86 CPU with no deep-learning runtime beyond the embedding step; commercial use allowed.
 - **Weak at:** Needs the matching embedding model; detects jailbreak phrasing, not indirect injection in documents.
-- **Research note (no link, unverified):** Few threads; seen mostly as part of the NeMo Guardrails stack.
+- **Research note (no link, unverified):** Seen mostly as part of the NeMo Guardrails stack.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NemoGuard-JailbreakDetect) · [Repo](https://github.com/NVIDIA-NeMo/Guardrails)
 - **Popularity:** 7,628 GitHub stars · 29 Hugging Face likes · 304 recent downloads
 
@@ -261,7 +261,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 - **What it does:** A 2.5B generative classifier that screens adversarial prompts and returns a binary confidence, released as a pair with a harmful-content filter.
 - **Good at:** Wider jailbreak-technique coverage than the tiny encoders and tunable false-positive handling per the card; GGUF builds exist.
 - **Weak at:** Larger and slower than encoder classifiers; little community feedback.
-- **Research note (no link, unverified):** Download counts are modest and I found no substantive threads.
+- **Research note (no link, unverified):** Download counts are modest.
 - **Links:** [Hugging Face](https://huggingface.co/SamsungSDS-Research/SGuard-JailbreakFilter-2B-v1)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-3.3-2b-instruct](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct)
 - **Popularity:** 17 Hugging Face likes · 673 recent downloads · licence on record: apache-2.0
@@ -273,6 +273,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 - **What it does:** Prompt-injection classifier run from int8 ONNX weights on CPU.
 - **Good at:** CPU-friendly.
 - **Weak at:** Non-commercial licence blocks most production use.
+- **Research note (no link, unverified):** Note the licence before adopting.
 - **Links:** [Hugging Face](https://huggingface.co/ZeroLeaks/shield-small)
 - **Family** (as declared on Hugging Face): fine-tuned from [multilingual-e5 (small / base / large)](../retrieval-embeddings/text-embeddings.md#multilingual-e5-small--base--large)
 - **Popularity:** 2 Hugging Face likes · 192 recent downloads · licence on record: cc-by-nc-4.0

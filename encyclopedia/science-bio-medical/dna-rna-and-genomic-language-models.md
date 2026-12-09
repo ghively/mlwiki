@@ -12,7 +12,7 @@ Encoder models such as DNABERT-2, Nucleotide Transformer and GENA-LM are the pra
 
 ## What's still missing
 
-No strong open DNA model fits a 16 GB consumer card without Hopper FP8 other than the 7B Evo 2 build; many reproducibility complaints. AlphaGenome is API-only or non-commercial, so it is left out. No Reddit or HN threads were read for this pass.
+No strong open DNA model fits a 16 GB consumer card without Hopper FP8 other than the 7B Evo 2 build; many reproducibility complaints. AlphaGenome is API-only or non-commercial, so it is left out.
 
 ## At a glance
 

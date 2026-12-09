@@ -42,7 +42,7 @@ No general multilingual open post-correction model with trustworthy validation; 
 - **What it does:** Small causal language model fine-tuned to fix Arabic OCR errors.
 - **Good at:** Fills a language gap with a model small enough for CPU.
 - **Weak at:** New with unknown validation.
-- **Research note (no link, unverified):** No community feedback found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Sheeda/arabic-ocr-post-correction-0.5b)
 - **Family** (as declared on Hugging Face): adapter on [Qwen2.5-0.5B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen25-05b-instruct)
 - **Popularity:** 2 Hugging Face likes · 69 recent downloads · licence on record: mit
@@ -186,7 +186,6 @@ No general multilingual open post-correction model with trustworthy validation; 
 - **What it does:** Two-step approach to OCR post-correction (error detection then correction) for German historical texts.
 - **Good at:** Fits into the OCR-D workflow.
 - **Weak at:** Not updated since 2024; German only.
-- **Research note (no link, unverified):** No community threads found.
 - **Links:** [Repo](https://github.com/qurator-spk/sbb_ocr_postcorrection)
 - **Popularity:** 14 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/qurator-spk/sbb_ocr_postcorrection/issues/7) · [2](https://github.com/qurator-spk/sbb_ocr_postcorrection/issues/4) · [3](https://github.com/qurator-spk/sbb_ocr_postcorrection/issues/2)

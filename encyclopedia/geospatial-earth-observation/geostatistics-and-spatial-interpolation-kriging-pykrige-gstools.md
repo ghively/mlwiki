@@ -44,6 +44,7 @@ Core kriging is well served; what is missing is a maintained, scalable (local-ne
 - **What it does:** R package that automates variogram fitting and kriging on top of gstat.
 - **Good at:** One-line automatic interpolation.
 - **Weak at:** Automation hides modelling choices.
+- **Research note (no link, unverified):** GitHub copy is a read-only CRAN mirror.
 - **Links:** [Repo](https://github.com/cran/automap)
 - **Popularity:** 6 GitHub stars
 
@@ -107,7 +108,7 @@ Core kriging is well served; what is missing is a maintained, scalable (local-ne
 - **What it does:** C++ geostatistics and machine-learning library with Python and R bindings, from the group behind RGeostats.
 - **Good at:** Industrial-strength modelling including non-stationary and spatio-temporal cases.
 - **Weak at:** Smaller community (about 47 stars); custom licence.
-- **Research note (no link, unverified):** Pushed Dec 2026. No forum thread read.
+- **Research note (no link, unverified):** Pushed Dec 2026.
 - **Links:** [Repo](https://github.com/gstlearn/gstlearn)
 - **Popularity:** 47 GitHub stars
 - **Discussions that name it:** [1](https://github.com/gstlearn/gstlearn/pull/970)
@@ -145,7 +146,7 @@ Core kriging is well served; what is missing is a maintained, scalable (local-ne
 - **What it does:** Fast and memory-efficient radial basis function interpolation library.
 - **Good at:** Aimed at large point sets.
 - **Weak at:** Small and new; no ecosystem.
-- **Research note (no link, unverified):** ~196 stars. No forum thread read.
+- **Research note (no link, unverified):** ~196 stars.
 - **Links:** [Repo](https://github.com/unageek/jizai)
 - **Popularity:** 196 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/unageek/jizai/issues/108) · [2](https://github.com/unageek/jizai/issues/41) · [3](https://github.com/unageek/jizai/pull/137)
@@ -212,6 +213,7 @@ Core kriging is well served; what is missing is a maintained, scalable (local-ne
 - **What it does:** Radial-basis-function interpolation of scattered N-D data with smoothing and optional local neighbours.
 - **Good at:** No extra dependency; handles large data with neighbour limits.
 - **Weak at:** No uncertainty estimate or variogram.
+- **Research note (no link, unverified):** Standard part of SciPy.
 - **Links:** [Repo](https://github.com/scipy/scipy)
 - **Popularity:** 15,280 GitHub stars · licence on record: BSD-3-Clause
 

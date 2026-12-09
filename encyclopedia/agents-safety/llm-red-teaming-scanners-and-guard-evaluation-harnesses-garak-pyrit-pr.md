@@ -55,7 +55,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Dynamic environment of tools and tasks for measuring prompt-injection attacks and defences against LLM agents.
 - **Good at:** Realistic multi-tool agent tasks with injected content; standard benchmark for defences.
 - **Weak at:** Needs an agent harness; updates slower in 2026.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used as the reference benchmark in most agent-defence papers.
+- **Research note (no link, unverified):** Used as the reference benchmark in most agent-defence papers.
 - **Links:** [Repo](https://github.com/ethz-spylab/agentdojo)
 - **Popularity:** 1,095 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43377971) · [2](https://github.com/ethz-spylab/agentdojo/issues/135)
@@ -67,7 +67,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Agentic LLM vulnerability scanner and fuzzer with a simple UI and datasets of jailbreak prompts.
 - **Good at:** Quick start with a browser UI.
 - **Weak at:** Smaller project than garak or PyRIT.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used for quick hobbyist scans.
+- **Research note (no link, unverified):** Used for quick hobbyist scans.
 - **Links:** [Repo](https://github.com/msoedov/agentic_security)
 - **Popularity:** 2,062 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/msoedov/agentic_security/issues/103) · [2](https://github.com/msoedov/agentic_security/issues/119) · [3](https://github.com/msoedov/agentic_security/pull/291) · [4](https://github.com/msoedov/agentic_security/pull/125) · [5](https://github.com/msoedov/agentic_security/pull/91)
@@ -92,7 +92,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Automated fuzzing for jailbreaks: many attack strategies run against local (Ollama) and hosted models.
 - **Good at:** Quick sweep of many attack types.
 - **Weak at:** Less active since early 2026.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used for hobbyist red teaming of local models.
+- **Research note (no link, unverified):** Used for hobbyist red teaming of local models.
 - **Links:** [Repo](https://github.com/cyberark/FuzzyAI)
 - **Popularity:** 1,620 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It is designed to help developers and security researchers identify jailbreaks and mitigate potential security vulnerabilities in their LLM APIs.” [source](https://github.com/cyberark/FuzzyAI)
@@ -118,7 +118,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Open-source evaluation and testing library for LLM agents, generating test cases for hallucination, injection and bias.
 - **Good at:** Good reports for RAG and agent testing.
 - **Weak at:** Heavier setup than a scanner.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Popular in European enterprise circles.
+- **Research note (no link, unverified):** Popular in European enterprise circles.
 - **Links:** [Repo](https://github.com/Giskard-AI/giskard-oss)
 - **Popularity:** 5,983 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Giskard is an open-source Python library for testing and evaluating agentic systems.” [source](https://github.com/Giskard-AI/giskard-oss)
@@ -131,7 +131,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Evaluation framework with solvers, scorers, sandboxed tool use and many ready-made safety and agent evals; accepts local models through vLLM, Ollama and others.
 - **Good at:** Clean eval abstractions, strong sandboxing for agent evals.
 - **Weak at:** Evaluation-first rather than a push-button red-teamer.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: A common choice when you want reproducible agent evals.
+- **Research note (no link, unverified):** A common choice when you want reproducible agent evals.
 - **Links:** [Repo](https://github.com/UKGovernmentBEIS/inspect_ai)
 - **Popularity:** 3,404 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50736749) · [2](https://news.ycombinator.com/item?id=50387713) · [3](https://github.com/UKGovernmentBEIS/inspect_ai/pull/3053)
@@ -143,7 +143,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Python red-teaming framework for chatbots and GenAI apps with several attack suites.
 - **Good at:** Includes non-English test sets.
 - **Weak at:** Small ecosystem.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Niche.
+- **Research note (no link, unverified):** Niche.
 - **Links:** [Repo](https://github.com/LLAMATOR-Core/llamator)
 - **Popularity:** 231 GitHub stars
 - **Discussions that name it:** [1](https://github.com/LLAMATOR-Core/llamator/pull/55) · [2](https://github.com/LLAMATOR-Core/llamator/pull/22) · [3](https://github.com/LLAMATOR-Core/llamator/pull/60)
@@ -155,7 +155,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** CLI and library for declarative evals and red teaming: YAML configs define providers, tests and assertions, with plugins that generate attacks and compare models; works in CI.
 - **Good at:** Easy start; excellent for regression-testing prompts and guards; supports Ollama and OpenAI-compatible servers.
 - **Weak at:** Some red-team generators lean on a strong LLM; there have been reports of options not passed to Ollama and of reasoning settings dropped for unrecognised local models.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Very widely used (28k stars); local-provider option bugs recur in the tracker.
+- **Research note (no link, unverified):** Very widely used (28k stars); local-provider option bugs recur in the tracker.
 - **Links:** [Repo](https://github.com/promptfoo/promptfoo)
 - **Popularity:** 27,947 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50706906) · [2](https://news.ycombinator.com/item?id=50518800) · [3](https://news.ycombinator.com/item?id=49574889) · [4](https://news.ycombinator.com/item?id=49523815)
@@ -167,7 +167,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Meta's security evaluation suite for insecure code generation, cyberattack helpfulness and prompt injection, alongside the Llama Guard and LlamaFirewall tools.
 - **Good at:** Standard cybersecurity evals for coding models.
 - **Weak at:** Licence is per-component, not a single SPDX.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used as part of model release evaluations.
+- **Research note (no link, unverified):** Used as part of model release evaluations.
 - **Links:** [Repo](https://github.com/meta-llama/PurpleLlama)
 - **Popularity:** 4,500 GitHub stars
 - **Discussions that name it:** [1](https://github.com/meta-llama/PurpleLlama/pull/83) · [2](https://github.com/meta-llama/PurpleLlama/issues/7)
@@ -190,7 +190,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Simple Prompt Injection Kit for Evaluation and Exploitation: generates datasets of injection payloads embedded in realistic documents and tests apps and guardrails.
 - **Good at:** Practical focus on application-level injection and guardrail testing.
 - **Weak at:** Small community.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Recommended in security circles for testing RAG and email-assistant style apps.
+- **Research note (no link, unverified):** Recommended in security circles for testing RAG and email-assistant style apps.
 - **Links:** [Repo](https://github.com/ReversecLabs/spikee)
 - **Popularity:** 282 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Developed by Reversec Labs, spikee is a toolkit for assessing the resilience of LLMs, guardrails, and applications against prompt injection and jailbreaking.” “Spikee operates in two stages: generating a test dataset, and executing tests against a target using the dataset.” [source](https://github.com/ReversecLabs/spikee)
@@ -203,7 +203,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Standardised framework for automated red teaming and refusal evaluation with attack methods and a classifier for judging harmful completions.
 - **Good at:** Comparable attack implementations.
 - **Weak at:** Not updated since August 2024; some attacks target older models.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Cited widely, but practitioners increasingly use newer harnesses.
+- **Research note (no link, unverified):** Cited widely, but practitioners increasingly use newer harnesses.
 - **Links:** [Repo](https://github.com/centerforaisafety/HarmBench)
 - **Popularity:** 1,140 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50161565) · [2](https://news.ycombinator.com/item?id=44836234) · [3](https://github.com/centerforaisafety/HarmBench/issues/1) · [4](https://github.com/centerforaisafety/HarmBench/issues/10)
@@ -215,7 +215,7 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** Open robustness benchmark with a curated set of jailbreak behaviours, artefacts and a leaderboard-style evaluation pipeline.
 - **Good at:** Standard behaviours and artefacts.
 - **Weak at:** Last push April 2025.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used as a fixed dataset for guard evaluation.
+- **Research note (no link, unverified):** Used as a fixed dataset for guard evaluation.
 - **Links:** [Repo](https://github.com/JailbreakBench/jailbreakbench)
 - **Popularity:** 712 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47651217) · [2](https://github.com/JailbreakBench/jailbreakbench/issues/50) · [3](https://github.com/JailbreakBench/jailbreakbench/issues/32)

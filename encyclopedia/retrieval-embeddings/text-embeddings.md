@@ -115,6 +115,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Gemma-2-9B-based multilingual dense text embedder.
 - **Good at:** Multilingual and cross-lingual retrieval; fits a 24 GB GPU at bf16 (about 18.5 GB weights).
 - **Weak at:** Heavy for an embedder; slow indexing; Gemma licence terms; older than Qwen3-Embedding. The hub copy is stored in fp32 (37 GB download).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/BAAI/bge-multilingual-gemma2)
 - **Popularity:** 204 Hugging Face likes · 63,189 recent downloads · licence on record: gemma
 
@@ -165,7 +166,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Long-context (16k and 32k) embedders for English, Indic and Southeast Asian languages built on the NandiBERT encoders.
 - **Good at:** Indic and SEA-language retrieval that mainstream English-first models handle poorly.
 - **Weak at:** Brand new (Nov 2026) with almost no outside testing.
-- **Research note (no link, unverified):** Launch blog and cards only; no community thread yet.
+- **Research note (no link, unverified):** Launch blog and cards only.
 - **Links:** [Hugging Face](https://huggingface.co/FrontiersMind/EmbeddingNandi-150M)
 - **Family** (as declared on Hugging Face): fine-tuned from [FrontiersMind/NandiBERT-150M](https://huggingface.co/FrontiersMind/NandiBERT-150M)
 - **Popularity:** 14 Hugging Face likes · 277 recent downloads · licence on record: apache-2.0
@@ -177,6 +178,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** A full size ladder of embedding models from 80M up, intended to let people choose the exact size they can afford.
 - **Good at:** Fine-grained size choice, including a very small 80M member.
 - **Weak at:** Less community discussion than Qwen3 or Harrier.
+- **Research note (no link, unverified):** A community Model2Vec distillation of the 330M model already exists.
 - **Links:** [Hugging Face](https://huggingface.co/codefuse-ai/F2LLM-v2-80M)
 - **Family** (as declared on Hugging Face): fine-tuned from [codefuse-ai/F2LLM-v2-0.6B-Preview-Pruned-80M](https://huggingface.co/codefuse-ai/F2LLM-v2-0.6B-Preview-Pruned-80M)
 - **Popularity:** 23 Hugging Face likes · 23,745 recent downloads · licence on record: apache-2.0
@@ -370,7 +372,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** English 1024-dimension embedder with 2D-Matryoshka sibling; an xsmall (24M) version exists for edge use.
 - **Good at:** Strong English retrieval at BERT-large size, truncatable vectors, available as GGUF for llama.cpp / Ollama.
 - **Weak at:** English only, 512 tokens; Mixedbread's own newer work has moved to ColBERT and rerankers.
-- **Research note (no link, unverified):** Used as the teacher for community static-model distillations (NIFE) and in many Ollama-based local RAG guides; no direct thread read.
+- **Research note (no link, unverified):** Used as the teacher for community static-model distillations (NIFE) and in many Ollama-based local RAG guides.
 - **Links:** [Hugging Face](https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1)
 - **Popularity:** 834 Hugging Face likes · 1,879,667 recent downloads · licence on record: apache-2.0
 
@@ -408,6 +410,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** A multilingual mixture-of-experts embedding model with Matryoshka output and an official GGUF release.
 - **Good at:** Multilingual retrieval with open training data; MoE keeps compute per token lower than the parameter count suggests.
 - **Weak at:** 512-token context, larger download than the small models, and the MoE routing is less supported by some inference servers.
+- **Research note (no link, unverified):** Has an official GGUF repo and a distilled community variant, which suggests local-runner demand.
 - **Links:** [Hugging Face](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe)
 - **Family** (as declared on Hugging Face): fine-tuned from [nomic-ai/nomic-embed-text-v2-moe-unsupervised](https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe-unsupervised)
 - **Popularity:** 505 Hugging Face likes · 529,175 recent downloads · licence on record: apache-2.0
@@ -419,6 +422,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Qwen3-based embedders fine-tuned for web and search-agent retrieval, from the same company that publishes small web-grounded reasoning models.
 - **Good at:** Search-style queries; the 4B has 226k downloads, suggesting production use.
 - **Weak at:** Little public documentation outside the cards; 8B only fits 16 GB when quantized.
+- **Research note (no link, unverified):** Octen-Embedding-8B has 161 likes and a community static-distillation series (octen-8b-static) exists.
 - **Links:** [Hugging Face](https://huggingface.co/Octen/Octen-Embedding-0.6B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Embedding model plus logistic regression (linear probe)](../documents-text/zero-shot-and-few-shot-text-classification.md#embedding-model-plus-logistic-regression-linear-probe)
 - **Popularity:** 55 Hugging Face likes · 11,978 recent downloads · licence on record: apache-2.0
@@ -431,6 +435,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** A Qwen3-based 0.6B embedder (also 4B, plus 'context' variants for chunk-in-document embedding) open-sourced by a search company.
 - **Good at:** MIT-licensed, web-search-tuned embedding with a contextual-chunk variant and an int8 ONNX community build.
 - **Weak at:** Little independent testing; the larger context-9B is outside the envelope.
+- **Research note (no link, unverified):** Moderate adoption (43k downloads, 241 likes).
 - **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b)
 - **Popularity:** 241 Hugging Face likes · 40,788 recent downloads · licence on record: mit
 
@@ -481,6 +486,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Vision-language embedding model that maps text, images and screenshots into one vector space.
 - **Good at:** Multimodal and visual-document retrieval from a single model; about 16.3 GB of bf16 weights.
 - **Weak at:** Weights alone exceed 16 GB at bf16; quantised GGUF support for the multimodal path is less mature than for text-only embedders.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 2B / 4B / 8B](../vision/small-vision-language-models-image-chat.md#qwen3-vl-2b--4b--8b)
 - **Popularity:** 501 Hugging Face likes · 196,993 recent downloads · licence on record: apache-2.0
@@ -504,7 +510,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** An embedder fine-tuned to let agents search large libraries of agent skills (tool and skill descriptions) by intent.
 - **Good at:** Agent skill and tool retrieval, with released training data.
 - **Weak at:** Narrow domain; not a general-purpose embedder.
-- **Research note (no link, unverified):** Brand new; no community thread yet.
+- **Research note (no link, unverified):** Brand new.
 - **Links:** [Hugging Face](https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B) · [Repo](https://github.com/inclusionAI/Skill-Venus) · [Paper](https://arxiv.org/abs/2611.38132)
 - **Family** (as declared on Hugging Face): fine-tuned from [Embedding model plus logistic regression (linear probe)](../documents-text/zero-shot-and-few-shot-text-classification.md#embedding-model-plus-logistic-regression-linear-probe)
 - **Popularity:** 18 GitHub stars · 16 Hugging Face likes · 1,885 recent downloads · licence on record: apache-2.0
@@ -574,6 +580,7 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** The larger, higher-quality sibling of MiniLM in the same family: 768-dimension English sentence embeddings.
 - **Good at:** Solid general English similarity and clustering, extremely well supported.
 - **Weak at:** Old; 384-token limit, no multilingual support, superseded by BGE, GTE, Nomic and Qwen3-class models for retrieval.
+- **Research note (no link, unverified):** Seen on the Hub download charts as a high-volume legacy choice (17M+ monthly downloads).
 - **Links:** [Hugging Face](https://huggingface.co/sentence-transformers/all-mpnet-base-v2)
 - **Popularity:** 1,322 Hugging Face likes · 17,654,256 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a sentence-transformers model: It maps sentences & paragraphs to a 768 dimensional dense vector space and can be used for tasks like clustering or semantic search.” [source](https://huggingface.co/sentence-transformers/all-mpnet-base-v2)

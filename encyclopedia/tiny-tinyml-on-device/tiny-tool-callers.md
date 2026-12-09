@@ -99,7 +99,7 @@ No open tiny tool caller is trustworthy beyond about ten tools or on vague phras
 - **What it does:** A 90M hybrid transformer/Mamba model fine-tuned for tool calling, part of the Falcon-H1-Tiny family; GGUF builds exist.
 - **Good at:** One of the smallest general tool-calling models with a standard LM runtime (llama.cpp, vLLM, MLX).
 - **Weak at:** Custom licence; little independent testing or discussion.
-- **Research note (no link, unverified):** No community reports found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-Calling-90M)
 - **Popularity:** 17 Hugging Face likes · 2,213 recent downloads · licence on record: other
 
@@ -166,6 +166,7 @@ No open tiny tool caller is trustworthy beyond about ten tools or on vague phras
 - **What it does:** A fine-tune of LFM2-350M specialised for pulling structured data out of text, usable as a tiny extraction endpoint.
 - **Good at:** Structured extraction on CPU or phone at under half a gigabyte.
 - **Weak at:** Custom licence; narrow task.
+- **Research note (no link, unverified):** About 32K Hub downloads and 92 likes.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-350M-Extract)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2-350M / LFM2-700M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#lfm2-350m--lfm2-700m)
 - **Popularity:** 92 Hugging Face likes · 2,478 recent downloads · licence on record: other
@@ -250,7 +251,7 @@ No open tiny tool caller is trustworthy beyond about ten tools or on vague phras
 - **What it does:** Qwen2.5-based small agent models tuned for function calling and agentic use, from Dria.
 - **Good at:** Permissively licensed small function-callers at 0.5B and 1.5B.
 - **Weak at:** Little maintenance since early 2025.
-- **Research note (no link, unverified):** Low adoption; no discussion found.
+- **Research note (no link, unverified):** Low adoption.
 - **Links:** [Hugging Face](https://huggingface.co/driaforall/Tiny-Agent-a-0.5B)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
 - **Popularity:** 11 Hugging Face likes · 577 recent downloads · licence on record: apache-2.0

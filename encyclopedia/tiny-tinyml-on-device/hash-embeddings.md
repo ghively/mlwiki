@@ -85,7 +85,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 - **What it does:** Biomedical-domain versions of the hash-nano encoder with embeddings, ColBERT and LiteRT variants.
 - **Good at:** Domain-specific tiny retrieval for biomedical text.
 - **Weak at:** Domain-narrow; very small user base.
-- **Research note (no link, unverified):** No forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/NeuML/biomedbert-hash-nano-embeddings)
 - **Family** (as declared on Hugging Face): fine-tuned from [NeuML/biomedbert-hash-nano](https://huggingface.co/NeuML/biomedbert-hash-nano)
 - **Popularity:** 4 Hugging Face likes · 1,360 recent downloads · licence on record: apache-2.0
@@ -203,7 +203,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 - **What it does:** Hash-based classical tools: Vowpal Wabbit hashes features straight into model weights for online learning; MinHash, SimHash and locality-sensitive hashing build compact set signatures for near-duplicate detection and approximate nearest neighbours.
 - **Good at:** Fuzzy dedup of huge text collections and online learning in tiny memory.
 - **Weak at:** Surface similarity only, not meaning.
-- **Research note (no link, unverified):** Standard fare in data-pipeline work; no single thread read.
+- **Research note (no link, unverified):** Standard fare in data-pipeline work.
 
 ### WordLlama
 
@@ -227,7 +227,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 - **What it does:** A paper that computes token embeddings on the fly from hash functions instead of storing a table, yielding BERT models with no embedding layer to ship.
 - **Good at:** The original argument for hash-style embeddings in on-device BERT.
 - **Weak at:** No public weights found; remains a paper.
-- **What people say:** Posted to HN in 2023 with little discussion; cited by later hash-embedding work.
+- **What people say:** Posted to HN in 2023; cited by later hash-embedding work.
 - **Links:** [Paper](https://arxiv.org/abs/2310.20144)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=38767863)
 

@@ -99,7 +99,7 @@ No single embedded engine does filtered approximate search, incremental updates 
 
 - **What it does:** DuckDB extension that adds HNSW indexes (via USearch) over array columns so vector search can sit beside analytical SQL.
 - **Good at:** Vector search in the same engine as columnar analytics and Parquet files.
-- **Weak at:** I did not open its documentation; from general knowledge, index persistence has been marked experimental.
+- **Weak at:** The research did not open its documentation; from general knowledge, index persistence has been marked experimental.
 - **What people say:** Users describe the DuckDB VSS extension as fine for quick approximate-nearest-neighbour work inside DuckDB, with one reporting single-digit millisecond lookups thanks to the columnar store. Another notes its HNSW index is managed by DuckDB and is not designed to be shared as a standalone file.
 - **Links:** [Repo](https://github.com/duckdb/duckdb-vss)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45232956) · [2](https://news.ycombinator.com/item?id=46500539) · [3](https://news.ycombinator.com/item?id=49383467)
@@ -196,7 +196,7 @@ No single embedded engine does filtered approximate search, incremental updates 
 - **What it does:** C++ text search engine for large collections built for efficiency research, with many index-compression methods (such as partitioned Elias-Fano) and dynamic-pruning query processors.
 - **Good at:** Fast, compact inverted-index retrieval used as the baseline engine for BM25 and learned-sparse efficiency studies.
 - **Weak at:** A research tool: command-line pipeline, little packaging for application developers, and its page does not mention learned-sparse support explicitly.
-- **Research note (no link, unverified):** Cited in efficiency papers; no practitioner threads found in this pass.
+- **Research note (no link, unverified):** Cited in efficiency papers.
 - **Links:** [Repo](https://github.com/pisa-engine/pisa)
 - **Popularity:** 1,064 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “PISA is a text search engine able to run on large-scale collections of documents.” [source](https://github.com/pisa-engine/pisa)
@@ -222,7 +222,7 @@ No single embedded engine does filtered approximate search, incremental updates 
 
 - **What it does:** Approximate nearest-neighbour search library using anisotropic vector quantisation with partitioning and re-scoring, shipped inside the google-research repository.
 - **Good at:** Fast CPU maximum-inner-product search with compact codes.
-- **Weak at:** Lives inside a very large research monorepo with fewer ecosystem integrations than FAISS or hnswlib, and I did not open its page, so details are from general knowledge.
+- **Weak at:** Lives inside a very large research monorepo with fewer ecosystem integrations than FAISS or hnswlib, and the research did not open its page, so details are from general knowledge.
 - **Research note (no link, unverified):** Usually cited in benchmark and comparison lists rather than in hands-on local-RAG threads.
 - **Links:** [Repo](https://github.com/google-research/google-research)
 - **Popularity:** 39,634 GitHub stars · licence on record: Apache-2.0
@@ -235,7 +235,7 @@ No single embedded engine does filtered approximate search, incremental updates 
 - **What it does:** Rust search engine with Python bindings for learned sparse embeddings (SPLADE-style), organising inverted lists into geometric blocks with summary vectors and checking candidates against a forward index.
 - **Good at:** Approximate retrieval over learned sparse vectors at very low latency on one CPU thread, with a packed variant to save memory.
 - **Weak at:** Approximate by design, small user base, and the PyPI package name differs from the project name (pyseismic-lsr).
-- **Research note (no link, unverified):** Referenced in the research literature and by sparse-retrieval practitioners; no forum threads found in this pass.
+- **Research note (no link, unverified):** Referenced in the research literature and by sparse-retrieval practitioners.
 - **Links:** [Repo](https://github.com/TusKANNy/seismic) · [Paper](https://arxiv.org/abs/2404.18812v1)
 - **Popularity:** 144 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Seismic is a fast and lightweight search engine for learned sparse embeddings, written in Rust with Python bindings.” “Seismic is an approximate algorithm designed for high-performance retrieval over learned sparse representations.” [source](https://github.com/TusKANNy/seismic)
@@ -288,8 +288,8 @@ No single embedded engine does filtered approximate search, incremental updates 
 
 - **What it does:** A vector-search module documented on sqlite.org that, per its description, uses an inverted-file index with asymmetric distance computation and optimised product quantisation.
 - **Good at:** Official home and the SQLite team's stability record; a compressed approximate index rather than a brute-force scan.
-- **Weak at:** Very new, thinly documented outside sqlite.org, and I could only see a search-result summary of the page, so treat the details as unverified.
-- **Research note (no link, unverified):** Appeared next to sqlite-vec and sqlite-vector in search results for SQLite vector search; no practitioner threads found yet.
+- **Weak at:** Very new, thinly documented outside sqlite.org, and the research could only see a search-result summary of the page, so treat the details as unverified.
+- **Research note (no link, unverified):** Appeared next to sqlite-vec and sqlite-vector in search results for SQLite vector search.
 - **Links:** [Home](https://sqlite.org/vec1/doc/trunk/doc/vec1.md)
 
 ### Voyager
@@ -299,7 +299,7 @@ No single embedded engine does filtered approximate search, incremental updates 
 - **What it does:** HNSW nearest-neighbour library derived from hnswlib with Python and Java bindings that share an index format; used in production at Spotify.
 - **Good at:** Easy install (pip), cross-language index compatibility, battle-tested at music-recommendation scale.
 - **Weak at:** In-memory only, Windows support is x86-64 only, and free-threaded Python builds are not supported yet.
-- **Research note (no link, unverified):** Mentioned as the hnswlib descendant with a friendlier API; few independent threads found.
+- **Research note (no link, unverified):** Mentioned as the hnswlib descendant with a friendlier API.
 - **Links:** [Repo](https://github.com/spotify/voyager)
 - **Popularity:** 1,612 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/spotify/voyager/pull/61) · [2](https://github.com/spotify/voyager/issues/106)

@@ -149,7 +149,6 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 - **What it does:** Approximate and phonetic string matching: Jaro-Winkler, Soundex, Metaphone, NYSIIS.
 - **Good at:** Phonetic encodings for name matching.
 - **Weak at:** English-centric phonetics.
-- **Research note (no link, unverified):** No specific thread read.
 - **Links:** [Repo](https://github.com/jamesturk/jellyfish)
 - **Popularity:** 2,234 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/jamesturk/jellyfish/pull/62) · [2](https://github.com/jamesturk/jellyfish/pull/137) · [3](https://github.com/jamesturk/jellyfish/pull/76) · [4](https://github.com/jamesturk/jellyfish/pull/110)
@@ -161,7 +160,6 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 - **What it does:** Edit-distance and string-similarity functions built on RapidFuzz's C++ core, the maintained successor to the old python-Levenshtein.
 - **Good at:** Fast Levenshtein, Jaro and edit operations.
 - **Weak at:** GPL licence can block commercial use; RapidFuzz exposes similar metrics under MIT.
-- **Research note (no link, unverified):** No specific thread read.
 - **Links:** [Repo](https://github.com/rapidfuzz/Levenshtein)
 - **Popularity:** 400 GitHub stars
 - **Discussions that name it:** [1](https://github.com/rapidfuzz/Levenshtein/issues/39) · [2](https://github.com/rapidfuzz/Levenshtein/issues/22) · [3](https://news.ycombinator.com/item?id=9915654)
@@ -199,7 +197,7 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 - **What it does:** Drop-in superset of Python's re module with approximate (fuzzy) matching, Unicode properties and nested sets.
 - **Good at:** Fuzzy substring matching with error limits inside a regex.
 - **Weak at:** Slower than RapidFuzz for scoring many candidates.
-- **Research note (no link, unverified):** No specific thread read.
+- **What people say:** No community discussion linked yet.
 
 ### TheFuzz
 
@@ -246,7 +244,6 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 - **What it does:** Pure-Python collection of more than thirty string-distance algorithms behind a uniform API.
 - **Good at:** Trying many metrics quickly.
 - **Weak at:** Slow unless optional backends are installed; no release since spring 2025.
-- **Research note (no link, unverified):** No specific thread read.
 - **Links:** [Repo](https://github.com/life4/textdistance)
 - **Popularity:** 3,543 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “TextDistance -- python library for comparing distance between two or more sequences by many algorithms.” [source](https://github.com/life4/textdistance)

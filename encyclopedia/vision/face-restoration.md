@@ -136,7 +136,7 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 - **What it does:** Transformer that uses cross-attention between degraded features and a learned face dictionary; ++ adds a multi-scale dictionary. MLX, OpenVINO, CoreML and web ports exist.
 - **Good at:** Permissive licence and strong in its own evaluation; ports to Apple and Intel runtimes.
 - **Weak at:** Later comparison papers note it can introduce obvious artefacts under heavy degradation; repos untouched since 2024.
-- **Research note (no link, unverified):** Offered as an alternative face model in FaceFusion/ComfyUI chains; no substantial forum threads found.
+- **Research note (no link, unverified):** Offered as an alternative face model in FaceFusion/ComfyUI chains.
 - **Links:** [Repo](https://github.com/wzhouxiff/RestoreFormerPlusPlus) · [Paper](https://arxiv.org/pdf/2201.06374)
 - **Popularity:** 293 GitHub stars · licence on record: Apache-2.0
 
@@ -147,7 +147,7 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 - **What it does:** Vector-quantised dictionary face restorer (ECCV 2022 oral) that keeps more high-frequency detail than GFPGAN.
 - **Good at:** Sharper detail than earlier GAN-prior models on mild degradation.
 - **Weak at:** Artefacts under heavy degradation per later comparisons; not updated since December 2022.
-- **Research note (no link, unverified):** No substantial community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/TencentARC/VQFR)
 - **Popularity:** 355 GitHub stars
 

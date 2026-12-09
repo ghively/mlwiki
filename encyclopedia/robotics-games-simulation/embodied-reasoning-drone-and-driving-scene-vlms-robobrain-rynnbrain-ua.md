@@ -54,6 +54,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **What it does:** Physical-AI reasoning VLM for video and image understanding, embodied planning and data curation.
 - **Good at:** Physical common sense, spatio-temporal reasoning over video, robot task planning.
 - **Weak at:** Needs a 24 GB+ card or 32 GB Mac with little headroom; Q4_K_M file is 19.8 GB before context.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Cosmos-Reason2-32B) · [Repo](https://huggingface.co/mradermacher/Cosmos-Reason2-32B-GGUF)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 18 Hugging Face likes · 71,232 recent downloads · licence on record: other
@@ -91,7 +92,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **What it does:** An aerial vision-language model: give it an overhead drone image and a plain-English question and it returns machine-readable JSON, one of a scene caption, an answer, a landing or delivery location, or a point on a target.
 - **Good at:** Structured, software-friendly outputs from aerial imagery; ships bnb 4/8-bit, MLX and GGUF builds for edge deployment.
 - **Weak at:** Civilian research model, explicitly not a flight-safety component; very new with little outside testing.
-- **Research note (no link, unverified):** No community discussion found; the model card itself says the typed output should go to an operator interface or separately validated application.
+- **Research note (no link, unverified):** The model card itself says the typed output should go to an operator interface or separately validated application.
 - **Links:** [Hugging Face](https://huggingface.co/MirilAI/Miril-DroneVLM-2B-2) · [Home](https://miril.ai)
 - **Family** (as declared on Hugging Face): fine-tuned from [Gemma 4 E2B / E4B (audio input)](../speech-audio/small-audio-llms-and-speech-to-speech.md#gemma-4-e2b--e4b-audio-input)
 - **Popularity:** 2 Hugging Face likes · 153 recent downloads · licence on record: apache-2.0
@@ -118,6 +119,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **What it does:** Embodied-brain VLM for pointing, affordance, trajectory and multi-step task planning.
 - **Good at:** Spatial grounding, affordance and trajectory prediction for manipulation.
 - **Weak at:** Older Qwen2.5-VL base; Q4_K_M is 19.9 GB, Q5_K_M 23.3 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/BAAI/RoboBrain2.0-32B) · [Repo](https://huggingface.co/mradermacher/RoboBrain2.0-32B-GGUF)
 - **Popularity:** 45 Hugging Face likes · 14 recent downloads · licence on record: apache-2.0
 
@@ -157,6 +159,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **What it does:** MoE embodied-perception and reasoning VLM based on Qwen3-VL-30B-A3B.
 - **Good at:** Fast generation thanks to 3B active params; embodied QA and grounding.
 - **Weak at:** Full 31B weights must be resident; bf16 is about 62 GB so use a quant (footprint is an estimate from the base Qwen3-VL-30B-A3B quants).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-30B-A3B)
 - **Popularity:** 19 Hugging Face likes · 116 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “RynnBrain aims to serve as a physics-aware embodied brain: it observes egocentric scenes, grounds language to physical space and time, and supports downstream robotic systems with reliable localization and planning outputs.” [source](https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain-30B-A3B)
@@ -169,7 +172,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **What it does:** An embodied-reasoning VLM from the humanoid vendor, trained on millions of samples of point prediction, object and 3D detection, trajectory prediction and spatial question answering.
 - **Good at:** Spatial pointing and trajectory prediction aimed at Unitree robot stacks; part of a family with UnifoLM-VLA and UnifoLM-WMA models.
 - **Weak at:** No quantized builds seen yet, so full bf16 is about 9 GB.
-- **Research note (no link, unverified):** No community threads found yet; it is recent.
+- **Research note (no link, unverified):** It is recent.
 - **Links:** [Hugging Face](https://huggingface.co/unitreerobotics/UnifoLM-ER-1)
 - **Popularity:** 12 Hugging Face likes · 253 recent downloads · licence on record: apache-2.0
 
@@ -192,7 +195,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **What it does:** A multimodal model that unifies perception, reasoning and robot control by casting control as text-based tasks on keypoints, targeting legged robots and robot arms.
 - **Good at:** Joint 'see, think, control' formulation for several robot types.
 - **Weak at:** Repo last updated 2025-06; 8-bit loading is needed to fit comfortably in 16 GB and no community quantized builds were found.
-- **Research note (no link, unverified):** No community threads found; usage is mostly through the HF download count.
+- **Research note (no link, unverified):** Usage is mostly through the HF download count.
 - **Links:** [Hugging Face](https://huggingface.co/OpenGVLab/VeBrain) · [Repo](https://github.com/OpenGVLab/VeBrain)
 - **Popularity:** 87 GitHub stars · 2,068 recent downloads · licence on record: apache-2.0
 

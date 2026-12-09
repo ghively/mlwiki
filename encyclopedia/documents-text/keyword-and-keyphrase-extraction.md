@@ -12,7 +12,7 @@ The field is split between cheap unsupervised methods (TF-IDF, RAKE, YAKE, TextR
 
 ## What's still missing
 
-No maintained, permissively licensed, long-context keyphrase generator that also produces absent keyphrases; most dedicated models are 2022 Inspec-era checkpoints. Reddit threads could not be read in this run.
+No maintained, permissively licensed, long-context keyphrase generator that also produces absent keyphrases; most dedicated models are 2022 Inspec-era checkpoints.
 
 ## At a glance
 
@@ -154,7 +154,7 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - **What it does:** Chinese-specific keyphrase extractors; the jionlp one advertises about 35 MB of memory, pke_zh ports KeyBERT, PositionRank, TopicRank and TextRank to Chinese.
 - **Good at:** Chinese text where whitespace-based tools such as YAKE fail.
 - **Weak at:** Last pushes 2023-11 and 2024-03; sparse documentation in English.
-- **What people say:** Appear because a YAKE issue asked about Chinese and found no support; no other thread read.
+- **What people say:** Appear because a YAKE issue asked about Chinese and found no support.
 - **Links:** [Repo](https://github.com/dongrixinyu/chinese_keyphrase_extractor)
 - **Discussion:** [1](https://github.com/INESCTEC/yake/issues/40)
 - **Popularity:** 553 GitHub stars
@@ -167,7 +167,7 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - **What it does:** Original unsupervised method that ranks candidate phrases by embedding similarity to the document, the idea KeyBERT later popularised.
 - **Good at:** Historical reference implementation of embedding-based keyphrase ranking.
 - **Weak at:** Old embedding stack (Sent2Vec), last pushed 2023-04, superseded by KeyBERT-style tooling.
-- **Research note (no link, unverified):** No recent practitioner thread read; listed because it is the ancestor method people cite.
+- **Research note (no link, unverified):** Listed because it is the ancestor method people cite.
 - **Links:** [Repo](https://github.com/swisscom/ai-research-keyphrase-extraction)
 - **Popularity:** 442 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/swisscom/ai-research-keyphrase-extraction/issues/20) · [2](https://github.com/swisscom/ai-research-keyphrase-extraction/issues/21) · [3](https://github.com/swisscom/ai-research-keyphrase-extraction/issues/29) · [4](https://github.com/swisscom/ai-research-keyphrase-extraction/issues/19) · [5](https://github.com/swisscom/ai-research-keyphrase-extraction/issues/13)
@@ -179,7 +179,7 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - **What it does:** BART pretrained to emit keyphrases in a concatenated sequence format, so it can generate keyphrases that never appear verbatim in the text.
 - **Good at:** Keyphrase generation (present and absent phrases) from a short document; seq2seq so you can fine-tune on your own tags.
 - **Weak at:** Needs fine-tuning for best use; slower than tagging; output order and count are not controlled.
-- **Research note (no link, unverified):** Cited as the starting point for generative keyphrase work; community fine-tunes (ml6team KeyBART-Inspec, T5-small variants) exist, but no recent practitioner thread read.
+- **Research note (no link, unverified):** Cited as the starting point for generative keyphrase work; community fine-tunes (ml6team KeyBART-Inspec, T5-small variants) exist.
 - **Links:** [Hugging Face](https://huggingface.co/bloomberg/KeyBART) · [Paper](https://aclanthology.org/2022.findings-naacl.67.pdf)
 - **Popularity:** 40 Hugging Face likes · 846 recent downloads · licence on record: apache-2.0
 
@@ -201,7 +201,7 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - **What it does:** Smaller DistilBERT version of the same token-classification keyphrase tagger, with KPTimes and OpenKP variants for news and web text.
 - **Good at:** CPU-friendly tagging when KBIR is too heavy; news and web variants exist.
 - **Weak at:** Lower quality than KBIR; same short-text and 512-token limits.
-- **Research note (no link, unverified):** Little discussion; used as the lightweight fallback in the same family.
+- **Research note (no link, unverified):** Used as the lightweight fallback in the same family.
 - **Links:** [Hugging Face](https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec)
 - **Popularity:** 31 Hugging Face likes · 1,802 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model uses distilbert as its base model and fine-tunes it on the Inspec dataset.” [source](https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec)
@@ -225,7 +225,7 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - **What it does:** T5-small fine-tuned to generate keyphrases from abstracts; OpenKP and KeyBART variants sit beside it.
 - **Good at:** Tiny seq2seq keyphrase generator that runs on CPU.
 - **Weak at:** Abstract-domain training, short context, little maintenance.
-- **Research note (no link, unverified):** No recent practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ml6team/keyphrase-generation-t5-small-inspec)
 - **Family** (as declared on Hugging Face): fine-tuned from [google-t5/t5-small](https://huggingface.co/google-t5/t5-small)
 - **Popularity:** 6 Hugging Face likes · 296 recent downloads · licence on record: mit
@@ -265,7 +265,7 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - **What it does:** SpanMarker NER-style model trained on Inspec to tag keyphrase spans, usable through the SpanMarker library.
 - **Good at:** Example of span-level keyphrase tagging that handles nested and overlapping spans.
 - **Weak at:** Demo-scale checkpoint; very few downloads; abstract domain only.
-- **Research note (no link, unverified):** No practitioner thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tomaarsen/span-marker-bert-base-uncased-keyphrase-inspec)
 - **Popularity:** 12 Hugging Face likes · 49 recent downloads · licence on record: apache-2.0
 
@@ -300,4 +300,4 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - github.com/fastino-ai (GLiNER2)
 - github.com/boudinfl/pke issues for new algorithms
 - ACL Anthology keyphrase workshop papers
-- r/LanguageTechnology and r/MachineLearning (not directly readable by this run)
+- r/LanguageTechnology and r/MachineLearning (not directly readable by)

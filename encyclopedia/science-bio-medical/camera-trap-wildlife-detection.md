@@ -37,6 +37,7 @@ No open model handles regional species well out of the box without fine-tuning; 
 - **What it does:** Free desktop app for AI-assisted camera trap analysis: detection, species recognition, verification, dashboards and exports.
 - **Good at:** No coding needed; Windows, macOS and Linux; exports for downstream tools.
 - **Weak at:** README does not list models or say whether it works fully offline.
+- **Research note (no link, unverified):** The MegaDetector README lists it as the recommended GUI.
 - **Links:** [Repo](https://github.com/PetervanLunteren/AddaxAI)
 - **Popularity:** 211 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “AddaxAI is an application designed to streamline the work of ecologists dealing with camera trap images.” “It’s an AI platform that allows you to analyse images with machine learning models for automatic detection, offering ecologists a way to save time and focus on conservation efforts.” [source](https://github.com/PetervanLunteren/AddaxAI)
@@ -49,7 +50,7 @@ No open model handles regional species well out of the box without fine-tuning; 
 
 - **What it does:** Free software and models that classify European mammals and birds in camera-trap photos and videos.
 - **Good at:** Regional specialisation for European fauna.
-- **Weak at:** Facts here come from general knowledge: I could not read the project page, so size, licence and species list are unverified.
+- **Weak at:** Facts here come from general knowledge: the research could not read the project page, so size, licence and species list are unverified.
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=37841232)
 
 ### MegaDetector (MDv5 and the MDv1000 family)
@@ -84,6 +85,7 @@ No open model handles regional species well out of the box without fine-tuning; 
 - **What it does:** Frame differencing and background subtraction that decide when something moved so a heavier detector only runs on those frames.
 - **Good at:** Runs on an ESP32-class board or Raspberry Pi; free power saving before a neural step.
 - **Weak at:** Wind, shadows and sun spots cause false triggers; cannot say what moved.
+- **Research note (no link, unverified):** Mentioned here as the standard first stage in cheap trail-camera builds.
 
 ### SpeciesNet
 
@@ -105,7 +107,8 @@ No open model handles regional species well out of the box without fine-tuning; 
 
 - **What it does:** Hub repos holding ONNX conversions and regional fine-tunes of SpeciesNet.
 - **Good at:** ONNX deployment outside PyTorch; local retraining for a region.
-- **Weak at:** Unreviewed community uploads; I only saw listings, not model cards.
+- **Weak at:** Unreviewed community uploads; the research only saw listings, not model cards.
+- **Research note (no link, unverified):** Most listings have zero to a few hundred downloads.
 - **Links:** [Hugging Face](https://hf.co/Addax-Data-Science/SPECIESNET-v4-0-2-A)
 
 ### Zamba
@@ -115,6 +118,7 @@ No open model handles regional species well out of the box without fine-tuning; 
 - **What it does:** Python package for identifying hundreds of kinds of animals in camera-trap video, training custom models and estimating distance.
 - **Good at:** Video clips of African and European wildlife.
 - **Weak at:** Video-first; images need other tools.
+- **Research note (no link, unverified):** Repo still gets pushes.
 - **Links:** [Repo](https://github.com/drivendataorg/zamba)
 - **Popularity:** 165 GitHub stars · licence on record: MIT
 
@@ -125,6 +129,7 @@ No open model handles regional species well out of the box without fine-tuning; 
 - **What it does:** Framework hosting MegaDetector and classification models; now archived, with SPARROW Playground and Sparrow Engine as the successor.
 - **Good at:** Historical: one place to load detection and classification models.
 - **Weak at:** Discontinued: version 1.3.1 is the final release and needs extra packages the release does not declare.
+- **Research note (no link, unverified):** The README itself announces the discontinuation and tells users to move to SPARROW.
 - **Links:** [Repo](https://github.com/microsoft/CameraTraps)
 - **Popularity:** 1,094 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/microsoft/Biodiversity/issues/490)

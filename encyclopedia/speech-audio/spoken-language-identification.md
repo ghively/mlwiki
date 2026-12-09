@@ -34,6 +34,7 @@ No small, permissively licensed audio LID covering more than about 100 languages
 - **What it does:** Wav2Vec2-based classifiers fine-tuned from the MMS 1B model to name the language among 126, 256 or 4017 classes.
 - **Good at:** By far the widest language coverage of any open audio LID, including many low-resource languages.
 - **Weak at:** Non-commercial licence; one billion parameters for a classification task; confusions between close languages grow with the class count.
+- **Research note (no link, unverified):** Used mostly as a research and preprocessing tool.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/mms-lid-4017) · [Repo](https://github.com/facebookresearch/fairseq)
 - **Popularity:** 32,207 GitHub stars · 19 Hugging Face likes · 38,046 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -44,7 +45,7 @@ No small, permissively licensed audio LID covering more than about 100 languages
 - **What it does:** Classifies a clip into one of 107 languages using an ECAPA-TDNN speaker-style embedding network trained on VoxLingua107 (YouTube-derived speech).
 - **Good at:** Fast, tiny, runs on CPU, easy to embed; broad European, Asian and African language coverage for its size.
 - **Weak at:** Short or noisy clips and closely related languages are harder; only 107 languages; trained on web video so domain shift to telephone audio is likely.
-- **Research note (no link, unverified):** The Hub shows many third-party GGUF, MLX and ONNX re-exports of this model (the GGUF port has roughly 96k downloads), which suggests it is the go-to tiny LID for local dictation tools. No forum threads were read in this pass.
+- **Research note (no link, unverified):** The Hub shows many third-party GGUF, MLX and ONNX re-exports of this model (the GGUF port has roughly 96k downloads), which suggests it is the go-to tiny LID for local dictation tools.
 - **Links:** [Hugging Face](https://huggingface.co/speechbrain/lang-id-voxlingua107-ecapa) · [Repo](https://github.com/speechbrain/speechbrain) · [Home](https://cs.taltech.ee/staff/tanel.alumae/data/voxlingua107/)
 - **Popularity:** 11,964 GitHub stars · 168 Hugging Face likes · 103,676 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The model can classify a speech utterance according to the language spoken.” [source](https://huggingface.co/speechbrain/lang-id-voxlingua107-ecapa)
@@ -70,6 +71,7 @@ No small, permissively licensed audio LID covering more than about 100 languages
 - **What it does:** Pre-neural spoken LID: acoustic features plus GMM-UBM i-vectors or phone-recogniser output (PRLM) scored with simple classifiers; Kaldi ships recipes.
 - **Good at:** Runs on a CPU with tiny models and no GPU; interpretable pipeline for research.
 - **Weak at:** Clearly behind neural ECAPA and wav2vec2 models; recipes need Kaldi build skills.
+- **Research note (no link, unverified):** Kept alive mostly for teaching and for embedded legacy systems.
 - **Links:** [Repo](https://github.com/kaldi-asr/kaldi)
 - **Popularity:** 15,518 GitHub stars
 

@@ -103,6 +103,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** GLiNER-medium fine-tuned on synthetic AskNews-NER data for long-context news entity extraction.
 - **Good at:** News text and light production use.
 - **Weak at:** Dataset biased toward western languages and countries, inherits Llama biases.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1)
 - **Popularity:** 85 Hugging Face likes · 16,479 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Although the goal of the dataset is to reduce bias, and improve diversity, it is still biased to western languages and countries.” [source](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1)
@@ -114,6 +115,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** One GLiNER2 encoder doing safety classification, 32-type PII extraction, 15 attack categories, harmful-content, intent and tone labels without an LLM.
 - **Good at:** Cheap multi-task guardrail pass on an encoder.
 - **Weak at:** English and Russian only; out-of-taxonomy labels unverified; no hosted inference.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/hivetrace/gliner-guard-omni)
 - **Family** (as declared on Hugging Face): fine-tuned from [fastino/gliner2-multi-v1](https://huggingface.co/fastino/gliner2-multi-v1)
 - **Popularity:** 25 Hugging Face likes · 6,765 recent downloads · licence on record: apache-2.0
@@ -178,6 +180,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** 40 PII types across 11 domains in 16 languages from a fine-tuned small encoder.
 - **Good at:** Wide type taxonomy and multilingual coverage in a small model.
 - **Weak at:** Needs custom decode helper code and trust_remote_code; exact-type labelling is weaker than detection alone; LFM licence terms.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m)
 - **Popularity:** 48 Hugging Face likes · 4,050 recent downloads · licence on record: other
@@ -191,7 +194,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Zero-shot NER encoders trained on LLM-annotated data, compatible with the GLiNER interface; token-classification NuNER v2 and BERT variants also exist.
 - **Good at:** MIT licence, GLiNER-compatible, multilingual NuNER variant.
 - **Weak at:** Older than GLiNER2.5; the largest of the small zero-shot options.
-- **Research note (no link, unverified):** No forum thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/numind/NuNER_Zero)
 - **Popularity:** 118 Hugging Face likes · 14,043 recent downloads · licence on record: mit
 
@@ -202,6 +205,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** GLiNER fine-tune detecting 55+ PII and PHI types, trained on NVIDIA Nemotron-PII.
 - **Good at:** Broad zero-shot-style PII label set, US and international formats.
 - **Weak at:** English only; the card advises threshold tuning and human review for high-stakes use.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/gliner-PII)
 - **Popularity:** 172 Hugging Face likes · 15,598 recent downloads · licence on record: other
 
@@ -212,6 +216,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Large set of biomedical taggers (disease, chemical, anatomy, DNA, species, oncology and more) in sizes from 65M TinyMed to 568M MultiMed.
 - **Good at:** Free, small clinical and biomedical entity tagging with size choices.
 - **Weak at:** Per-entity-type models, not a single general tagger; scarcely discussed.
+- **Research note (no link, unverified):** Hundreds of thousands of downloads per model show wide pipeline use.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMed/OpenMed-NER-DiseaseDetect-TinyMed-65M)
 - **Popularity:** 95,368 recent downloads · licence on record: apache-2.0
 
@@ -222,6 +227,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Bidirectional Qwen3 encoder that tags nine PII categories in conversational text with a constrained decoder and adds a conversation-level sensitivity score.
 - **Good at:** Chat and prompt text, with a sensitivity head.
 - **Weak at:** Needs transformers 5.2+ and trust_remote_code; 4,096-token limit; no MLX loader.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/PII-Tracer)
 - **Popularity:** 98 Hugging Face likes · 8,236 recent downloads · licence on record: mit
 
@@ -295,6 +301,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Multilingual NER taggers for 10 high-resource languages (Davlan) and nine languages (WikiNEuRal).
 - **Good at:** Multilingual supervised NER without prompts.
 - **Weak at:** WikiNEuRal weights are non-commercial; large for CPU.
+- **Research note (no link, unverified):** Heavily downloaded as defaults for multilingual pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/Davlan/xlm-roberta-large-ner-hrl)
 - **Popularity:** 17 Hugging Face likes · 180,324 recent downloads · licence on record: afl-3.0
 
@@ -305,7 +312,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Open-source toolkit for neural relation extraction with sentence-level and bag-level models.
 - **Good at:** Reference implementations and datasets for relation classification.
 - **Weak at:** No code push since January 2024.
-- **Research note (no link, unverified):** No forum thread read; 4.4K GitHub stars from earlier years.
+- **Research note (no link, unverified):** 4.4K GitHub stars from earlier years.
 - **Links:** [Repo](https://github.com/thunlp/OpenNRE)
 - **Popularity:** 4,464 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenNRE is an open-source and extensible toolkit that provides a unified framework to implement relation extraction models.” [source](https://github.com/thunlp/OpenNRE)
@@ -318,6 +325,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Token classifier for 17 PII types across English, Spanish, French, German, Italian and Dutch.
 - **Good at:** Popular, easy drop-in redaction model.
 - **Weak at:** Licence blocks commercial use and derivatives; 256-token window; confuses first and last names.
+- **Research note (no link, unverified):** Its 230k downloads show wide use.
 - **Links:** [Hugging Face](https://huggingface.co/iiiorg/piiranha-v1-detect-personal-information)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/mdeberta-v3-base](https://huggingface.co/microsoft/mdeberta-v3-base)
 - **Popularity:** 251 Hugging Face likes · 231,784 recent downloads · licence on record: cc-by-nc-nd-4.0
@@ -330,6 +338,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** BART-large seq2seq model that outputs relation triples (subject, relation, object) from raw text.
 - **Good at:** End-to-end triples without a separate NER step; long-time baseline for knowledge-graph building.
 - **Weak at:** Non-commercial, last push November 2023, fixed Wikidata-style relation set.
+- **Research note (no link, unverified):** Frequently cited baseline.
 - **Links:** [Hugging Face](https://huggingface.co/Babelscape/rebel-large) · [Repo](https://github.com/Babelscape/rebel)
 - **Popularity:** 580 GitHub stars · 241 Hugging Face likes · 5,227 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we show how Relation Extraction can be simplified by expressing triplets as a sequence of text and we present REBEL, a seq2seq model based on BART that performs end-to-end relation extraction for more than 200 different relation types.” [source](https://huggingface.co/Babelscape/rebel-large)
@@ -342,7 +351,7 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** LLaMA-based instruction-tuned model that extracts any entity type via prompts, distilled from ChatGPT annotations.
 - **Good at:** Open-vocabulary NER without a custom encoder.
 - **Weak at:** Non-commercial, 7B size and slow versus GLiNER-style encoders at similar accuracy.
-- **Research note (no link, unverified):** No forum thread read; GLiNER papers position the encoders as the lighter alternative.
+- **Research note (no link, unverified):** GLiNER papers position the encoders as the lighter alternative.
 - **Links:** [Hugging Face](https://huggingface.co/Universal-NER/UniNER-7B-all)
 - **Popularity:** 94 Hugging Face likes · 2,660 recent downloads · licence on record: cc-by-nc-4.0
 

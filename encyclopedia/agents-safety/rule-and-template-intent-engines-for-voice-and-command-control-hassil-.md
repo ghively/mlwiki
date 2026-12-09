@@ -40,7 +40,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 - **What it does:** Keyword and entity-based intent parser: you declare required and optional vocabulary and it scores matches.
 - **Good at:** Deterministic and explainable.
 - **Weak at:** Needs careful vocabulary design; weaker on free phrasing.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Still shipped inside OpenVoiceOS.
+- **Research note (no link, unverified):** Still shipped inside OpenVoiceOS.
 - **Links:** [Repo](https://github.com/MycroftAI/adapt)
 - **Popularity:** 720 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=13315217) · [2](https://github.com/MycroftAI/adapt/pull/122) · [3](https://github.com/MycroftAI/adapt/pull/52)
@@ -90,7 +90,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 - **What it does:** Dependency-light regex-based intent parser that reads the same intent files as Padatious (alternation, \[optional\], {entity} capture with type hints, fuzzy fallback) and acts as a drop-in replacement.
 - **Good at:** No neural net or heavy dependencies; deterministic; good on tiny hardware.
 - **Weak at:** Exact-ish matching; fuzzy fallback only; very small project.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used inside the OpenVoiceOS pipeline.
+- **Research note (no link, unverified):** Used inside the OpenVoiceOS pipeline.
 - **Links:** [Repo](https://github.com/OpenVoiceOS/padacioso)
 - **Popularity:** 1 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Padacioso is a dependency-light intent parser for OpenVoiceOS.” [source](https://github.com/OpenVoiceOS/padacioso)
@@ -103,7 +103,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 - **What it does:** Goes straight from audio to intent and slots within a grammar you design in Picovoice Console (the 'context'), without producing a transcript; runs from Arm Cortex-M to browsers.
 - **Good at:** True on-device operation on microcontrollers; low latency; no ASR to tune.
 - **Weak at:** Contexts are built with Picovoice's online console and need an AccessKey; extra languages are for commercial customers; not open weights.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Common recommendation for fixed-vocabulary embedded products, with the caveat that it is a vendor service for building contexts.
+- **Research note (no link, unverified):** Common recommendation for fixed-vocabulary embedded products, with the caveat that it is a vendor service for building contexts.
 - **Links:** [Repo](https://github.com/Picovoice/rhino) · [Home](https://picovoice.ai)
 - **Popularity:** 720 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Rhino is the right choice if the domain of voice interactions is specific (limited).” [source](https://github.com/Picovoice/rhino)
@@ -153,7 +153,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 - **What it does:** Neural-network intent parser that learns from example sentences with {entity} slots; a Mycroft staple.
 - **Good at:** Works from a handful of examples; no GPU.
 - **Weak at:** Unmaintained upstream since 2021 (OpenVoiceOS continues a fork); needs build tools.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Historic Mycroft user favourite, now largely replaced by templates.
+- **Research note (no link, unverified):** Historic Mycroft user favourite, now largely replaced by templates.
 - **Links:** [Repo](https://github.com/MycroftAI/padatious)
 - **Popularity:** 161 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=31930007) · [2](https://github.com/MycroftAI/padatious/pull/27) · [3](https://github.com/MycroftAI/padatious/pull/12) · [4](https://github.com/MycroftAI/padatious/pull/24) · [5](https://github.com/MycroftAI/padatious/pull/18)
@@ -165,7 +165,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 - **What it does:** Offline voice assistant toolkits with a JSGF-like template language (sentences.ini) compiled to a fast intent grammar plus matching speech decoding; the ideas fed into Home Assistant's Assist and HassIL.
 - **Good at:** Elegant template syntax; fully offline.
 - **Weak at:** All three repositories are archived.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Historic reference; the same author now works on HassIL and Speech-to-Phrase.
+- **Research note (no link, unverified):** Historic reference; the same author now works on HassIL and Speech-to-Phrase.
 - **Links:** [Repo](https://github.com/rhasspy/rhasspy)
 - **Popularity:** 2,751 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/rhasspy/rhasspy/issues/183) · [2](https://github.com/rhasspy/rhasspy/issues/113) · [3](https://github.com/rhasspy/rhasspy/issues/265) · [4](https://github.com/rhasspy/rhasspy/issues/209) · [5](https://github.com/rhasspy/rhasspy/issues/35)
@@ -177,7 +177,7 @@ Nothing open combines Rhino-style audio-to-intent on microcontrollers with open 
 - **What it does:** Python library that trains an intent classifier and slot tagger from a small annotated dataset; once the standard offline NLU.
 - **Good at:** Works from few examples; offline.
 - **Weak at:** Not updated since 2023; supports few languages' resources.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Mentioned mainly as a legacy option when migrating to template engines.
+- **Research note (no link, unverified):** Mentioned mainly as a legacy option when migrating to template engines.
 - **Links:** [Repo](https://github.com/snipsco/snips-nlu)
 - **Popularity:** 3,971 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=18553298) · [2](https://news.ycombinator.com/item?id=17883568) · [3](https://news.ycombinator.com/item?id=17704628) · [4](https://news.ycombinator.com/item?id=17180223) · [5](https://news.ycombinator.com/item?id=16696090) · [6](https://github.com/snipsco/snips-nlu/pull/13)

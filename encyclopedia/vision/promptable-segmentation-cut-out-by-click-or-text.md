@@ -85,7 +85,7 @@ An officially supported SAM 3 export (ONNX/TensorRT/CoreML) and a SAM 3-class te
 - **What it does:** Universal segmentation transformer for instance, semantic and panoptic masks; used as a closed-set baseline and available on Qualcomm AI Hub.
 - **Good at:** Closed-set instance masks without prompts.
 - **Weak at:** Closed vocabulary; ambiguous licence label.
-- **Research note (no link, unverified):** About 5M Hub downloads for the Swin-tiny COCO model; no forum thread read in this pass.
+- **Research note (no link, unverified):** About 5M Hub downloads for the Swin-tiny COCO model.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/mask2former-swin-tiny-coco-instance) · [Paper](https://arxiv.org/abs/2112.01527)
 - **Popularity:** 19 Hugging Face likes · 203,064 recent downloads · licence on record: other
 

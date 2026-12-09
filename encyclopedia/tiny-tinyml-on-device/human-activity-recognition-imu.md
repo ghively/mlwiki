@@ -8,7 +8,7 @@ Classifies what a person is doing (walking, sitting, running, stairs, cycling an
 
 ## State of play
 
-There are two practical camps. The first is microcontroller-ready tiny CNNs such as ST's GMP and IGN models (about 1.5K and 3K parameters, pretrained on WISDM and an ST dataset) plus vendor AutoML tools (Edge Impulse, NanoEdge) that turn your own labelled windows into a C library. The second is the open time-series classification stack (aeon and sktime with ROCKET-style kernels, tsai, tsfresh plus a random forest), which many practitioners treat as the strong default for small labelled datasets. Pretrained wearable foundation models exist but are few and often licence-limited: Oxford's HARNet/ssl-wearables and stepcount are academic-use only, LIMU-BERT is MIT, and general time-series models (MOMENT, Mantis) are permissive but not IMU-specific. Smartwatch-vendor models are closed, and Google's SensorLM paper had no downloadable weights that I could find. The open problems are domain shift between devices, wear positions and sampling rates, scarce labels, and old pinned environments that make pretrained checkpoints hard to load.
+There are two practical camps. The first is microcontroller-ready tiny CNNs such as ST's GMP and IGN models (about 1.5K and 3K parameters, pretrained on WISDM and an ST dataset) plus vendor AutoML tools (Edge Impulse, NanoEdge) that turn your own labelled windows into a C library. The second is the open time-series classification stack (aeon and sktime with ROCKET-style kernels, tsai, tsfresh plus a random forest), which many practitioners treat as the strong default for small labelled datasets. Pretrained wearable foundation models exist but are few and often licence-limited: Oxford's HARNet/ssl-wearables and stepcount are academic-use only, LIMU-BERT is MIT, and general time-series models (MOMENT, Mantis) are permissive but not IMU-specific. The open problems are domain shift between devices, wear positions and sampling rates, scarce labels, and old pinned environments that make pretrained checkpoints hard to load.
 
 ## What's still missing
 
@@ -44,7 +44,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 - **What it does:** Scikit-learn-style library covering time-series classification, regression, clustering, forecasting and anomaly detection, with contributions from the researchers behind the algorithms (including the convolution-kernel ROCKET family and deep models).
 - **Good at:** Quick, strong baselines for HAR windows on a plain CPU; maintained by algorithm authors.
 - **Weak at:** Desktop Python only; the fastest classifiers are not trivially portable to a microcontroller.
-- **Research note (no link, unverified):** No forum threads read; commit activity was within a day of this research.
+- **Research note (no link, unverified):** Commit activity was within a day of this research.
 - **Links:** [Repo](https://github.com/aeon-toolkit/aeon) · [Home](https://www.aeon-toolkit.org/)
 - **Popularity:** 1,486 GitHub stars · licence on record: BSD-3-Clause
 
@@ -67,7 +67,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 - **What it does:** R package that processes raw multi-day accelerometer files into sleep, physical-activity and non-wear metrics using rules and signal processing rather than a neural network.
 - **Good at:** The standard open, transparent pipeline for research-grade accelerometer data; very active (commits within days of this research).
 - **Weak at:** R-only and file-oriented; it outputs summary metrics rather than a per-window activity label you can run on a device.
-- **Research note (no link, unverified):** No forum threads read this pass; documentation and the CRAN package page are its main presence.
+- **Research note (no link, unverified):** Documentation and the CRAN package page are its main presence.
 - **Links:** [Repo](https://github.com/wadpac/GGIR) · [Home](https://wadpac.github.io/GGIR/)
 - **Popularity:** 151 GitHub stars · licence on record: Apache-2.0
 
@@ -139,7 +139,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 
 - **What it does:** Desktop AutoML tool that benchmarks many small classical and neural models on your sensor data and emits a compact library for an STM32 or other MCU, with anomaly detection, classification and regression modes.
 - **Good at:** Very small generated libraries and no-code workflow for vibration, motion and current signals.
-- **Weak at:** Closed tool; I could not open ST's product page this pass, so licence details here come from general knowledge and should be checked.
+- **Weak at:** Closed tool; the research could not open ST's product page, so licence details here come from general knowledge and should be checked.
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39026247) · [2](https://news.ycombinator.com/item?id=22412951)
 
 ### Scikit Digital Health (SKDH)
@@ -149,6 +149,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 - **What it does:** Python package for reading wearable IMU files and running ready-made algorithms for gait, sit-to-stand, sleep and activity.
 - **Good at:** Clinically oriented, interpretable algorithms with file readers for Axivity and GeneActiv.
 - **Weak at:** Not a general activity classifier and not built for microcontrollers.
+- **Research note (no link, unverified):** Used mainly in digital-health research.
 - **Links:** [Repo](https://github.com/PfizerRD/scikit-digital-health) · [Home](https://scikit-digital-health.readthedocs.io/en/latest/)
 - **Popularity:** 113 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Scikit Digital Health (SKDH) is a Python package with methods for ingesting and analyzing wearable inertial sensor data.” [source](https://github.com/PfizerRD/scikit-digital-health)
@@ -160,6 +161,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 - **What it does:** Unified Python interface to time-series classification, clustering, forecasting and anomaly or change-point detection, compatible with scikit-learn tools.
 - **Good at:** Pipelines, tuning and validation across many time-series estimators.
 - **Weak at:** Breadth over speed; not an embedded runtime.
+- **Research note (no link, unverified):** Version 1.3.0 was current.
 - **Links:** [Repo](https://github.com/sktime/sktime) · [Home](https://www.sktime.net/en/stable/users.html)
 - **Popularity:** 10,115 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “It provides a unified interface for multiple time series learning tasks.” “It comes with time series algorithms and \[scikit-learn\] compatible tools to build, tune, and validate time series models.” “Our objective is to enhance the interoperability and usability of the time series analysis ecosystem in its entirety. sktime provides a unified interface for distinct but related time series learning tasks.” [source](https://github.com/sktime/sktime)
@@ -173,7 +175,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 - **What it does:** A very small CNN that classifies activity from 3-axis accelerometer windows (24 or 48 samples) after gravity rotation and suppression filtering. Pretrained on the public WISDM dataset and an ST-collected 'mobility' dataset, aimed at STM32L4 and STM32U5 boards.
 - **Good at:** Tiny flash and RAM use, a ready path through ST's STM32Cube AI toolchain, and a model you can retrain on your own windows from the same repo.
 - **Weak at:** Accelerometer only, a fixed small set of classes, and tied to ST's toolchain and licence; no gyroscope or heart-rate fusion.
-- **What people say:** I found no practitioner threads about this specific model; the ST model card and zoo docs are the main voice. The wider TinyML discussion on Hacker News says deployed TinyML mostly hides inside products rather than getting talked about.
+- **What people say:** The ST model card and zoo docs are the main voice. The wider TinyML discussion on Hacker News says deployed TinyML mostly hides inside products rather than getting talked about.
 - **Links:** [Hugging Face](https://huggingface.co/STMicroelectronics/GMP-HAR-model) · [Repo](https://github.com/STMicroelectronics/stm32ai-modelzoo-services) · [Home](https://edgeai.st.com/model-explorer/models)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=39014866)
 - **Popularity:** 174 GitHub stars · licence on record: other
@@ -186,7 +188,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 - **What it does:** A slightly larger convolutional HAR model than GMP (3,064 parameters) based on a published accelerometer CNN design, trained on WISDM and ST's mobility data with 24 or 48 sample windows.
 - **Good at:** Small footprint with a bit more capacity than GMP; same ST deployment path and retraining workflow.
 - **Weak at:** Same limits as GMP: 3-axis accelerometer, few classes, ST-specific tooling.
-- **Research note (no link, unverified):** No dedicated forum discussion found; documentation and model cards are the only voice.
+- **Research note (no link, unverified):** Documentation and model cards are the only voice.
 - **Links:** [Hugging Face](https://huggingface.co/STMicroelectronics/IGN-HAR-model) · [Repo](https://github.com/STMicroelectronics/stm32ai-modelzoo-services) · [Home](https://edgeai.st.com/model-explorer/models)
 - **Popularity:** 174 GitHub stars · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “IGN is acronym of Ignatov, and is a convolutional neural network (CNN) based model for performing the human activity recognition (HAR) task based on the 3D accelerometer data.” [source](https://huggingface.co/STMicroelectronics/IGN-HAR-model)
@@ -211,6 +213,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 - **What it does:** A PyTorch and fastai library of time-series deep-learning models (InceptionTime, ROCKET variants, transformers, PatchTST) for classification, regression and forecasting.
 - **Good at:** Fast experiments with many architectures on sensor windows using one API.
 - **Weak at:** Training-side only; you still have to export and shrink the result for a device.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/timeseriesAI/tsai)
 - **Popularity:** 6,159 GitHub stars · licence on record: Apache-2.0
 

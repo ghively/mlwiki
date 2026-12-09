@@ -41,6 +41,7 @@ No stable permanent archive: removed models survive only as community mirrors; l
 - **What it does:** Detection and segmentation weights (eyes, hands, anime faces, mouths, speech bubbles, teeth) that tell ADetailer or ComfyUI nodes which region to re-draw.
 - **Good at:** Automatic fix-ups of small faces and hands in generated images at almost no cost.
 - **Weak at:** Licence is murky for commercial use because of AGPL lineage; each file is single purpose.
+- **Research note (no link, unverified):** The Eyeful and Eyes-detection uploads have 40 to 60 thousand downloads each.
 - **Links:** [Home](https://civitai.com/models/178518)
 
 ### Anima (CircleStone Labs x Comfy Org)
@@ -76,6 +77,7 @@ No stable permanent archive: removed models survive only as community mirrors; l
 - **What it does:** A single static binary that browses and downloads models, images and articles from the public API and scaffolds and validates Civitai Apps (submission is invite-only beta).
 - **Good at:** Scripted model downloads without the web UI; anonymous reads, token for most downloads.
 - **Weak at:** Apps submission is gated; project is only a few weeks old.
+- **Research note (no link, unverified):** It ships an agent-onboarding prompt and an agent skill for image generation.
 - **Links:** [Repo](https://github.com/civitai/cli)
 - **Popularity:** 16 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/civitai/cli/pull/663) · [2](https://github.com/civitai/cli/pull/777) · [3](https://github.com/civitai/cli/pull/791)
@@ -168,6 +170,7 @@ No stable permanent archive: removed models survive only as community mirrors; l
 - **What it does:** A negative-prompt embedding for SD 1.5 that suppresses common defects; about 764 thousand downloads.
 - **Good at:** One-token fix for SD 1.5 artefacts.
 - **Weak at:** Only for SD 1.5 family; newer bases do not use it.
+- **Research note (no link, unverified):** Its 51 thousand likes show how embedded it is in older prompt recipes.
 - **Links:** [Home](https://civitai.com/models/7808)
 
 ### SD 1.5 realism checkpoints (Realistic Vision, DreamShaper, majicMIX, epiCRealism)

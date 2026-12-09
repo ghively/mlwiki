@@ -40,6 +40,7 @@ No general open bpy coder under 16 GB that is both current for Blender 4.x/5.x A
 - **What it does:** Independent distribution of Blender Lab MCP with standalone bpy, runtime API documentation lookup and benchmarks, plus similar servers such as blenderwright (MIT, hundreds of tools).
 - **Good at:** API-doc lookup helps small models avoid outdated bpy calls.
 - **Weak at:** Fast-moving and fragmented; check which Blender version each supports.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bpy-dev/blender-mcp)
 - **Popularity:** 102 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It keeps the upstream live Blender add-on/server model and adds saved-file/headless execution, selectable command-line backends, runtime Blender Python API lookup, subprocess/capture hardening, and benchmark tooling.” [source](https://github.com/bpy-dev/blender-mcp)
@@ -87,6 +88,7 @@ No general open bpy coder under 16 GB that is both current for Blender 4.x/5.x A
 - **What it does:** Qwen3.5-9B experimental fine-tune for turning ideas into OpenSCAD code, trained on a 50K code-to-3D set; GGUF and NVFP4 builds.
 - **Good at:** Text-to-parametric-3D with a mainstream base.
 - **Weak at:** Preview quality; no engine check stated.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/prithivMLmods/OpenSCAD-Code-Qwen3.5-Preview)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507](../agents-safety/tool-function-calling-small-llms.md#qwen35-small-family-08b-2b-4b-9b-and-qwen3-4b-instruct-2507)
 - **Popularity:** 1 Hugging Face likes · 31 recent downloads · licence on record: apache-2.0
@@ -100,7 +102,7 @@ No general open bpy coder under 16 GB that is both current for Blender 4.x/5.x A
 - **What it does:** Qwen2.5-Coder-7B LoRA tuned on an Apple M4 Max to turn part descriptions into executable CadQuery scripts that build valid solids for STEP/STL export; MLX 4-bit and GGUF builds.
 - **Good at:** Parametric CAD output that opens in standard CAD tools; strict prompt contract.
 - **Weak at:** Non-commercial licence; mechanical parts, not artistic Blender scenes.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/yuvit-batra/qwen2.5-coder-7b-cadquery-gguf)
 - **Family** (as declared on Hugging Face): quantized from [Qwen2.5-Coder-7B-Instruct](../documents-text/table-question-answering-legacy.md#qwen25-coder-7b-instruct)
 - **Popularity:** 5 Hugging Face likes · 1,475 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -125,7 +127,7 @@ No general open bpy coder under 16 GB that is both current for Blender 4.x/5.x A
 - **What it does:** SmolLM2-360M fine-tune that runs in the browser (transformers.js) and writes a short build description which the course's Violet add-on compiles into Blender Python and runs as one undo step.
 - **Good at:** Private, in-browser model for simple scene building from a sentence.
 - **Weak at:** Built for one course's compiler; not a general bpy generator.
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/researchase/rs-blender-build-smollm2-360m)
 - **Family** (as declared on Hugging Face): quantized from [SmolLM2 135M / 360M / 1.7B Instruct (as distillation bases)](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#smollm2-135m--360m--17b-instruct-as-distillation-bases)
 - **Popularity:** 745 recent downloads · licence on record: apache-2.0
@@ -137,7 +139,7 @@ No general open bpy coder under 16 GB that is both current for Blender 4.x/5.x A
 - **What it does:** Full fine-tune of a 4B base that writes Blender 5.x Python scripts for clean quad-dominant meshes: hard-surface props, furniture, products and organic base meshes. Training scripts were executed headless in Blender and kept only if they ran and produced geometry, and RL reward mixes run success, topology and fidelity.
 - **Good at:** Engine-verified training (real Blender runs) and attention to mesh quality, not just runnable scripts; GGUF available.
 - **Weak at:** Author-run evaluation only; weaker on prompts unlike its training distribution (the card shows a much lower success rate on one outside test set).
-- **Research note (no link, unverified):** No community threads yet; a few GGUF downloads in the first weeks.
+- **Research note (no link, unverified):** A few GGUF downloads in the first weeks.
 - **Links:** [Hugging Face](https://huggingface.co/IIAJIbICH/Spark-X2.6-4B-Blender)
 - **Family** (as declared on Hugging Face): fine-tuned from [XHToken/Spark-X2.6-4B-Base](https://huggingface.co/XHToken/Spark-X2.6-4B-Base)
 - **Popularity:** 254 recent downloads · licence on record: apache-2.0
@@ -160,6 +162,7 @@ No general open bpy coder under 16 GB that is both current for Blender 4.x/5.x A
 - **What it does:** A 5-million-parameter language model trained from scratch that predicts scene instructions from a plain description; a bundled builder script turns them into editable animated Blender scenes with geometry, materials, keyframes, lighting and camera. 21 MB checkpoint.
 - **Good at:** Extremely small and fast; supports follow-up edits to an existing scene; demo renders are real Blender output.
 - **Weak at:** Fixed vocabulary of scene instructions, not free-form bpy; no licence stated.
+- **Research note (no link, unverified):** Gathered over 50 likes in its first weeks.
 - **Links:** [Hugging Face](https://huggingface.co/StarpowerTechnology/WVY-Blender-5m)
 - **Popularity:** 57 Hugging Face likes · 2,062 recent downloads
 

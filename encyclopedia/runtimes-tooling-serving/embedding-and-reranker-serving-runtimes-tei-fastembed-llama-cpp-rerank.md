@@ -85,7 +85,7 @@ Hugging Face's Text Embeddings Inference is a Rust server with dynamic batching 
 - **What it does:** llama-server --embedding serves /v1/embeddings with selectable normalisation, and with a reranker GGUF serves /rerank and /v1/rerank accepting TEI-style texts or Jina-style documents with top_n.
 - **Good at:** Same GGUF stack and quantisation for chat, embedding and rerank; Jina format also supports multimodal inputs.
 - **Weak at:** Bidirectional encoder rerankers must fit the entire prompt in the micro-batch size; multimodal support is experimental.
-- **Research note (no link, unverified):** No practitioner thread read on this feature in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ggml-org/llama.cpp) · [Home](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - **Popularity:** 137,067 GitHub stars · licence on record: MIT
 
@@ -96,7 +96,6 @@ Hugging Face's Text Embeddings Inference is a Rust server with dynamic batching 
 - **What it does:** One Python API over cross-encoders, FlashRank (ONNX), ColBERT, T5 and LLM pointwise and listwise rerankers, and several hosted APIs.
 - **Good at:** Swap rerankers with one line; FlashRank is fast on CPU.
 - **Weak at:** README calls it beta; last push December 2025.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
 - **Links:** [Repo](https://github.com/AnswerDotAI/rerankers)
 - **Popularity:** 1,647 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50245760) · [2](https://github.com/AnswerDotAI/rerankers/issues/29)

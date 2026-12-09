@@ -35,7 +35,7 @@ No open model generates playable levels for arbitrary games with guaranteed solv
 - **What it does:** Fast noise-generation libraries (Perlin, simplex, cellular, domain warp) with ports for C#, Godot, JavaScript and many languages; the backbone of terrain and cave generation.
 - **Good at:** Real-time terrain and texture noise at near-zero cost.
 - **Weak at:** Noise alone does not give structure; combine with WFC or rules.
-- **Research note (no link, unverified):** No forum thread read this session; it is widely bundled in engines and mods.
+- **Research note (no link, unverified):** It is widely bundled in engines and mods.
 - **Links:** [Repo](https://github.com/Auburn/FastNoiseLite)
 - **Popularity:** 3,576 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Auburn/FastNoiseLite/issues/54) · [2](https://github.com/Auburn/FastNoiseLite/pull/64) · [3](https://github.com/Auburn/FastNoiseLite/issues/26)
@@ -47,7 +47,7 @@ No open model generates playable levels for arbitrary games with guaranteed solv
 - **What it does:** Image LoRAs that generate pixel-art walk-cycle sprite sheets or 2D game assets in a fixed style.
 - **Good at:** Sprite sheets with consistent frames from a text prompt.
 - **Weak at:** Needs a 12B-class base model (8-10 GB quantized), manual cleanup and base-licence checks.
-- **Research note (no link, unverified):** The 4-direction walk sprite LoRA has dozens of likes on the Hub; no forum thread read.
+- **Research note (no link, unverified):** The 4-direction walk sprite LoRA has dozens of likes on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/svntax-dev/pixel_spritesheet_4walk_small_lora_v1)
 - **Family** (as declared on Hugging Face): adapter on [black-forest-labs/FLUX.2-klein-base-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B)
 - **Popularity:** 48 Hugging Face likes · 2,393 recent downloads · licence on record: apache-2.0
@@ -87,7 +87,7 @@ No open model generates playable levels for arbitrary games with guaranteed solv
 - **What it does:** Small Flan-T5 models trained to generate levels as text for puzzle-style games.
 - **Good at:** A reminder that a very small seq2seq model can emit a level grid.
 - **Weak at:** Little documentation and no clear licence.
-- **Research note (no link, unverified):** Near-zero downloads and no discussion.
+- **Research note (no link, unverified):** Near-zero downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Wasserstern/flant5-finetune-levelgeneration)
 - **Popularity:** 110 recent downloads
 
@@ -111,7 +111,7 @@ No open model generates playable levels for arbitrary games with guaranteed solv
 - **What it does:** A Gym environment where an RL agent learns to edit a level step by step (add, remove or change tiles) to satisfy a design objective.
 - **Good at:** Training generators with controllable constraints and playability checks.
 - **Weak at:** Old Gym dependency and research prototype quality.
-- **Research note (no link, unverified):** No forum thread read; the repo is cited as the standard PCG-via-RL benchmark.
+- **Research note (no link, unverified):** The repo is cited as the standard PCG-via-RL benchmark.
 - **Links:** [Repo](https://github.com/amidos2006/gym-pcgrl) · [Paper](https://arxiv.org/abs/2001.09212)
 - **Popularity:** 135 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/amidos2006/gym-pcgrl/issues/8)

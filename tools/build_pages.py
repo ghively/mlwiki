@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "agent"))
 import links  # noqa: E402
 import safety  # noqa: E402
 import signals  # noqa: E402
+import tidy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "research" / "raw"
@@ -117,9 +118,23 @@ def load():
     return fams, dropped
 
 
-# notes a research agent left about its own session are not something a reader needs
-NOTHING_READ = re.compile(r"no (?:threads?|community (?:threads?|discussion)|discussion)[^.]{0,20}\b(?:read|searched|checked)|not researched|"
-                          r"(?:web )?search (?:was )?unavailable|not searched", re.I)
+def tidy_text(fams):
+    """Notes the research passes left about their own work (placeholders, first person) are reworded or dropped (tools/tidy.py)."""
+    for cats in fams.values():
+        for c in cats.values():
+            for k in ("does", "state_of_play", "gap"):
+                c[k] = tidy.text(c[k], category=True)
+            c["uses"] = [u for u in (tidy.text(u, category=True) for u in c["uses"]) if u]
+            c["watch"] = [w for w in (w if safety.safe_url(w) else tidy.text(w, category=True) for w in c["watch"]) if w]
+            for e in c["entries"].values():
+                for k in ("does", "good_at", "weak_at", "licence", "params"):
+                    if isinstance(e.get(k), str):
+                        e[k] = tidy.text(e[k])
+                if "people_say" in e:
+                    e["people_say"] = tidy.people_say(e["people_say"])
+
+
+NO_DISCUSSION = "No community discussion linked yet."
 
 
 HOW = {"finetune": "fine-tuned from", "quantized": "quantized from", "adapter": "adapter on", "merge": "merged from",
@@ -159,10 +174,14 @@ def entry_block(e, where=None):
     lines.append(" · ".join(facts))
     lines.append("")
     cited = any(safety.safe_url(u) for u in e.get("community_links") or [])
-    said = "What people say" if cited else "Research note (no link, unverified)"
-    for label, k in (("What it does", "does"), ("Good at", "good_at"), ("Weak at", "weak_at"), (said, "people_say")):
-        if e.get(k) and not (k == "people_say" and not cited and NOTHING_READ.search(str(e[k]))):
-            lines.append(f"- **{label}:** {md(e[k])}")
+    for label, k in (("What it does", "does"), ("Good at", "good_at"), ("Weak at", "weak_at")):
+        if e.get(k):
+            lines.append(f"- **{label}:** {md(tidy.text(str(e[k])))}")
+    said = tidy.people_say(e.get("people_say"))
+    if said:
+        lines.append(f"- **{'What people say' if cited else 'Research note (no link, unverified)'}:** {md(said)}")
+    elif not linked(e):   # the same words on every entry with nothing to show, whatever the research wrote
+        lines.append(f"- **What people say:** {NO_DISCUSSION}")
     if lk:
         lines.append(f"- **Links:** {lk}")
     family = family_line(e, where or {})
@@ -331,6 +350,7 @@ def enrich(fams):
 
 def main():
     fams, dropped = load()
+    tidy_text(fams)
     enrich(fams)
     where = lineage(fams)
     ENC.mkdir(exist_ok=True)

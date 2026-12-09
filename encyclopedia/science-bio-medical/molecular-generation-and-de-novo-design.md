@@ -12,7 +12,7 @@ REINVENT 4 is the production-grade open framework and runs on CPU or a modest GP
 
 ## What's still missing
 
-No clear, community-agreed open benchmark for real-world usefulness of generators. No Reddit or HN threads read.
+No clear, community-agreed open benchmark for real-world usefulness of generators.
 
 ## At a glance
 

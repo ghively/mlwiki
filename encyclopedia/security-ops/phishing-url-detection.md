@@ -98,7 +98,7 @@ No open URL classifier whose reported behaviour is independent of its training d
 - **What it does:** A quantized ONNX copy of DunnBC22's CodeBERT classifier for malicious URLs, for fast CPU inference.
 - **Good at:** ONNX makes it easy to run without PyTorch.
 - **Weak at:** No licence stated; derived from a community fine-tune on one dataset.
-- **Research note (no link, unverified):** No Hub discussions.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/protectai/codebert-base-Malicious_URLs-onnx)
 - **Family** (as declared on Hugging Face): quantized from [DunnBC22/codebert-base-Malicious_URLs](https://huggingface.co/DunnBC22/codebert-base-Malicious_URLs)
 - **Popularity:** 5 Hugging Face likes · 2,546 recent downloads
@@ -111,7 +111,7 @@ No open URL classifier whose reported behaviour is independent of its training d
 - **What it does:** The multi-class sibling of the phishing model: labels URLs as phishing, malware or defacement versus benign.
 - **Good at:** Same tiny footprint, more than a yes/no answer.
 - **Weak at:** Same single-source training caveats.
-- **Research note (no link, unverified):** No Hub discussions.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/CrabInHoney/urlbert-tiny-v4-malicious-url-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [CrabInHoney/urlbert-tiny-base-v4](https://huggingface.co/CrabInHoney/urlbert-tiny-base-v4); superseded by [CrabInHoney/urlbert-tiny-v5](https://huggingface.co/CrabInHoney/urlbert-tiny-v5)
 - **Popularity:** 5 Hugging Face likes · 205 recent downloads · licence on record: apache-2.0
@@ -124,7 +124,7 @@ No open URL classifier whose reported behaviour is independent of its training d
 - **What it does:** A very small BERT that labels a URL string as phishing or not; trained on the ealvaradob phishing dataset (URLs only); the card points to newer v5/v6 successors.
 - **Good at:** Millisecond inference on CPU and fits in a few MB; easy to put into an extension or gateway.
 - **Weak at:** Looks at the URL text only; self-reported scores on one dataset do not transfer; the author already has newer versions.
-- **Research note (no link, unverified):** No Hub discussions; the repository has tens of thousands of downloads in total.
+- **Research note (no link, unverified):** The repository has tens of thousands of downloads in total.
 - **Links:** [Hugging Face](https://huggingface.co/CrabInHoney/urlbert-tiny-v4-phishing-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [CrabInHoney/urlbert-tiny-base-v4](https://huggingface.co/CrabInHoney/urlbert-tiny-base-v4); superseded by [CrabInHoney/urlbert-tiny-v5](https://huggingface.co/CrabInHoney/urlbert-tiny-v5)
 - **Popularity:** 3 Hugging Face likes · 1,855 recent downloads · licence on record: apache-2.0
@@ -136,7 +136,7 @@ No open URL classifier whose reported behaviour is independent of its training d
 - **What it does:** A ModernBERT-based URL encoder (hidden size 128, 6 layers, 256-token context, about 7.8 MB in FP32) distilled from several teacher models, shipped with ten classification heads trained on public malicious-URL and phishing datasets; also produces URL embeddings.
 - **Good at:** Smallest of the Hub URL models, usable for clustering and retrieval of similar URLs as well as classification; evaluated with site-aware folds to avoid leakage per its card.
 - **Weak at:** URL strings only; brand-new; the benchmark on the card was run by the author.
-- **Research note (no link, unverified):** No community discussion yet; a few hundred downloads.
+- **Research note (no link, unverified):** A few hundred downloads.
 - **Links:** [Hugging Face](https://huggingface.co/CrabInHoney/urlbert-tiny-v6)
 - **Popularity:** 2 Hugging Face likes · 237 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “CrabInHoney/urlbert-tiny-v6 is a lightweight URL encoder based on the ModernBERT architecture, designed for malicious URL detection, phishing classification, and URL feature extraction.” [source](https://huggingface.co/CrabInHoney/urlbert-tiny-v6)
@@ -196,6 +196,7 @@ No open URL classifier whose reported behaviour is independent of its training d
 - **What it does:** A PyTorch and Hugging Face implementation of URLTran: transformers for phishing URL detection.
 - **Good at:** Shows the transformer approach end to end.
 - **Weak at:** No licence, last pushed in 2022.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bfilar/URLTran)
 - **Popularity:** 37 GitHub stars
 

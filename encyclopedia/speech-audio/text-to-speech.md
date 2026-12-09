@@ -68,7 +68,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A prompt-controlled TTS for 21 Indian languages where a text description sets voice and style.
 - **Good at:** Indian-language TTS with voice description control.
 - **Weak at:** Gated; heavier than Kokoro-class models.
-- **Research note (no link, unverified):** 208k downloads; no forum threads read.
+- **Research note (no link, unverified):** 208k downloads.
 - **Links:** [Hugging Face](https://huggingface.co/ai4bharat/indic-parler-tts)
 - **Popularity:** 699 Hugging Face likes · 204,585 recent downloads · licence on record: apache-2.0
 
@@ -79,7 +79,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A 400M LLM-plus-FSQ-codec English TTS with frame-level position encodings tuned for realtime conversation; Portuguese and other language variants exist.
 - **Good at:** Low latency for voice agents; small enough for a laptop GPU.
 - **Weak at:** Custom licence needs reading for commercial use; English-first.
-- **Research note (no link, unverified):** Appears in 2026 local-TTS roundups as an emerging small option, with no long thread read.
+- **Research note (no link, unverified):** Appears in 2026 local-TTS roundups as an emerging small option.
 - **Links:** [Hugging Face](https://huggingface.co/nineninesix/kani-tts-2-en)
 - **Family** (as declared on Hugging Face): fine-tuned from [nineninesix/kani-tts-2-pt](https://huggingface.co/nineninesix/kani-tts-2-pt)
 - **Popularity:** 183 Hugging Face likes · 718 recent downloads · licence on record: other
@@ -207,7 +207,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A family of microscopic Piper-distilled voices, including a roughly 200k-parameter English voice that runs real-time on an ESP32-S3 and covers 17 languages.
 - **Good at:** Speech on a $3 microcontroller or in WASM with no cloud.
 - **Weak at:** Robotic compared with larger models; GPL-3.0.
-- **Research note (no link, unverified):** 1.6 million downloads suggest heavy use in embedded demos; no forum discussion read.
+- **Research note (no link, unverified):** 1.6 million downloads suggest heavy use in embedded demos.
 - **Links:** [Hugging Face](https://huggingface.co/ampixa/sanoTTS)
 - **Popularity:** 90 Hugging Face likes · 559,535 recent downloads · licence on record: gpl-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49818772)
@@ -219,7 +219,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** An 80M English TTS built for instant on-device output with an ultra-light decoder; version 1.1 cut hallucinated or skipped words sharply and Soprano-Factory lets you fine-tune.
 - **Good at:** Very fast on CPU and GPU; small; Apache licence; trainable.
 - **Weak at:** English only; single voice by default; less expressive than the 0.5B-1.7B models.
-- **What people say:** A CPU benchmark roundup lists it at roughly seven times real time on CPU; no practitioner thread read.
+- **What people say:** A CPU benchmark roundup lists it at roughly seven times real time on CPU.
 - **Links:** [Hugging Face](https://huggingface.co/ekwek/Soprano-1.1-80M) · [Repo](https://github.com/ekwek1/soprano)
 - **Discussion:** [1](https://github.com/ekwek1/soprano)
 - **Popularity:** 1,638 GitHub stars · 225 Hugging Face likes · 2,842 recent downloads · licence on record: apache-2.0
@@ -232,6 +232,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** Generates English speech from text, with two voices (spero-f1 and spero-m1) and a streaming inference stack.
 - **Good at:** Natural-sounding English narration, support calls, emails and numbers or dates in short prompts, with low latency streaming.
 - **Weak at:** English only; training data and code are not released, and the card reports results mainly from its own samples and vendor claims.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/cloud0day3/spero-1)
 
 ### tiny-voca
@@ -253,6 +254,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** Long-form, multi-speaker conversational speech synthesis (podcast-style) up to roughly an hour.
 - **Good at:** Natural multi-speaker long-form dialogue.
 - **Weak at:** Large for TTS; risk of misuse led to repo takedowns and mirrors; verify provenance.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/vibevoice/VibeVoice-7B)
 - **Popularity:** 218 Hugging Face likes · 19,073 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “VibeVoice employs a next-token diffusion framework, leveraging a Large Language Model (LLM) to understand textual context and dialogue flow, and a diffusion head to generate high-fidelity acoustic details.” [source](https://huggingface.co/vibevoice/VibeVoice-7B)
@@ -265,7 +267,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A streaming-text-input English TTS built on Qwen2.5-0.5B for long-form speech with low first-audio latency.
 - **Good at:** Speaking text as an LLM produces it; long-form narration.
 - **Weak at:** English only; the larger VibeVoice models were withdrawn by Microsoft.
-- **What people say:** 6 million downloads; mentioned on HN when released but no deep threads.
+- **What people say:** 6 million downloads; mentioned on HN when released.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B) · [Paper](https://arxiv.org/abs/2508.19205)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B)
 - **Discussion:** [1](https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B)
@@ -280,7 +282,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A Vietnamese TTS available as a 0.3B Q4 GGUF and a v3 Turbo variant.
 - **Good at:** Vietnamese speech on CPU; v3 Turbo has 2.4 million downloads.
 - **Weak at:** One language; licence needs checking.
-- **Research note (no link, unverified):** No forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo)
 - **Popularity:** 110 Hugging Face likes · 2,390,801 recent downloads · licence on record: apache-2.0
 
@@ -291,7 +293,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** An open-weight 4B TTS built on Ministral 3B with 20 preset voices and fast adaptation to new voices in nine languages, with streaming output.
 - **Good at:** Expressive multilingual speech with low time-to-first-audio.
 - **Weak at:** Non-commercial licence; 4B is heavy next to Kokoro-class models; vLLM-oriented serving.
-- **Research note (no link, unverified):** Discussed as the open sibling of Voxtral realtime ASR; no practitioner thread read.
+- **Research note (no link, unverified):** Discussed as the open sibling of Voxtral realtime ASR.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Voxtral-4B-TTS-2603) · [Paper](https://arxiv.org/abs/2603.25551)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Ministral-3-3B-Base-2512](https://huggingface.co/mistralai/Ministral-3-3B-Base-2512)
 - **Popularity:** 955 Hugging Face likes · 2,541 recent downloads · licence on record: cc-by-nc-4.0
@@ -315,7 +317,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A dialogue TTS that generates two-speaker conversations with laughs and coughs in one pass; Dia2 followed in late 2025.
 - **Good at:** Natural multi-speaker dialogue with nonverbal sounds.
 - **Weak at:** English only; voice varies run to run without a prompt; needs a GPU.
-- **Research note (no link, unverified):** No new threads read; both repos show low activity since late 2025.
+- **Research note (no link, unverified):** Both repos show low activity since late 2025.
 - **Links:** [Repo](https://github.com/nari-labs/dia)
 - **Popularity:** 19,433 GitHub stars · licence on record: Apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The model only supports English generation at the moment.” [source](https://github.com/nari-labs/dia)
@@ -327,7 +329,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** VITS-based single-voice models for about 1100 languages.
 - **Good at:** Rare-language coverage that nothing else offers.
 - **Weak at:** Non-commercial; robotic single voices; fairseq repo archived.
-- **Research note (no link, unverified):** Still downloaded hundreds of thousands of times for obscure languages; no recent discussion.
+- **Research note (no link, unverified):** Still downloaded hundreds of thousands of times for obscure languages.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/mms-tts-hat) · [Repo](https://github.com/facebookresearch/fairseq)
 - **Popularity:** 32,207 GitHub stars · 4 Hugging Face likes · 445,159 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The model is trained end-to-end with a combination of losses derived from variational lower bound and adversarial training.” [source](https://huggingface.co/facebook/mms-tts-hat)

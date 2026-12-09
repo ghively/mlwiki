@@ -68,7 +68,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 - **What it does:** Residual diffusion model for nowcasting: a deterministic predictor handles the large-scale motion and diffusion adds the chaotic small-scale detail (CVPR 2024).
 - **Good at:** Fine detail and uncertainty on top of any backbone nowcaster.
 - **Weak at:** Research code; copyleft GPL-3.0 limits reuse in closed products.
-- **Research note (no link, unverified):** No forum thread read; roughly 150 stars.
+- **Research note (no link, unverified):** Roughly 150 stars.
 - **Links:** [Repo](https://github.com/DeminYu98/DiffCast)
 - **Popularity:** 148 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/DeminYu98/DiffCast/issues/8) · [2](https://github.com/DeminYu98/DiffCast/issues/10) · [3](https://github.com/DeminYu98/DiffCast/issues/4) · [4](https://github.com/DeminYu98/DiffCast/issues/13)
@@ -93,7 +93,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 - **What it does:** Fine-tune of the Prithvi WxC weather model that wraps convolutional up-sampling around the transformer layers to downscale fields such as 2 m temperature (MERRA-2) and wind (ECCC, EURO-CORDEX).
 - **Good at:** One recipe across several data sources; MERRA-2 weights included; permissive licence.
 - **Weak at:** Parent Prithvi WxC is a multi-billion-parameter model, so memory needs are probably above 16 GB; no hardware guidance; paper listed as to appear.
-- **Research note (no link, unverified):** 37 Hub likes and 124 downloads; there are community re-uploads of related checkpoints. No forum thread read.
+- **Research note (no link, unverified):** 37 Hub likes and 124 downloads; there are community re-uploads of related checkpoints.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-geospatial-wxc-downscaling)
 - **Popularity:** 37 Hugging Face likes · 143 recent downloads · licence on record: cdla-permissive-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It is based on the Prithvi WxC foundation model. granite-geospatial-downscaling has been used to downscale both MERRA-2 data, ECCC data as well as EURO-CORDEX climate simulations.” [source](https://huggingface.co/ibm-granite/granite-geospatial-wxc-downscaling)
@@ -105,7 +105,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 - **What it does:** PyTorch re-implementation of Google Research's MetNet and MetNet-2 satellite/radar nowcasting networks; code to train your own, without published weights.
 - **Good at:** A starting point if you have your own radar or satellite archive and want a MetNet-style model.
 - **Weak at:** No pretrained weights; original MetNet inputs and scale are far beyond a single home GPU.
-- **Research note (no link, unverified):** Pushed in Nov 2026 alongside the DGMR port; no forum thread read.
+- **Research note (no link, unverified):** Pushed in Nov 2026 alongside the DGMR port.
 - **Links:** [Repo](https://github.com/openclimatefix/metnet)
 - **Popularity:** 306 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/openclimatefix/metnet/pull/72) · [2](https://github.com/openclimatefix/metnet/pull/76) · [3](https://github.com/openclimatefix/metnet/issues/19) · [4](https://github.com/openclimatefix/metnet/issues/66) · [5](https://github.com/openclimatefix/metnet/issues/54)
@@ -143,7 +143,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 - **What it does:** Open framework for training and deploying physics-AI models; the home of the CorrDiff training recipes.
 - **Good at:** Reproducible training recipes for diffusion downscaling.
 - **Weak at:** Heavy framework aimed at multi-GPU training.
-- **Research note (no link, unverified):** ~3,500 stars and pushed daily. No forum thread read.
+- **Research note (no link, unverified):** ~3,500 stars and pushed daily.
 - **Links:** [Repo](https://github.com/NVIDIA/physicsnemo) · [Home](https://developer.nvidia.com/physicsnemo)
 - **Popularity:** 3,503 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49222329) · [2](https://github.com/NVIDIA/physicsnemo/pull/1401) · [3](https://github.com/NVIDIA/physicsnemo/pull/1186) · [4](https://github.com/NVIDIA/physicsnemo/pull/1690) · [5](https://github.com/NVIDIA/physicsnemo/pull/1149)
@@ -155,7 +155,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 - **What it does:** Latent diffusion nowcaster built on Earthformer that adds a 'knowledge alignment' step so predictions respect physical constraints.
 - **Good at:** Sharper, less blurry rain forecasts than regression models; NeurIPS 2023 reference.
 - **Weak at:** Heavier than regression nowcasters; trained for SEVIR; no consumer-ready weights beyond the paper checkpoints.
-- **Research note (no link, unverified):** No forum thread read; repo last pushed Oct 2025.
+- **Research note (no link, unverified):** Repo last pushed Oct 2025.
 - **Links:** [Repo](https://github.com/gaozhihan/PreDiff)
 - **Popularity:** 161 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We develop PreDiff, a conditional latent diffusion model capable of probabilistic forecasts.” [source](https://github.com/gaozhihan/PreDiff)
@@ -182,7 +182,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 - **What it does:** First widely used weather-and-climate foundation transformer; fine-tuning recipes cover forecasting and downscaling.
 - **Good at:** Historical reference for pretrain-then-fine-tune climate models.
 - **Weak at:** No pushes since Sep 2023; overtaken by newer weather foundation models.
-- **Research note (no link, unverified):** About 700 stars; repo dormant. No forum thread read.
+- **Research note (no link, unverified):** About 700 stars; repo dormant.
 - **Links:** [Repo](https://github.com/microsoft/ClimaX)
 - **Popularity:** 704 GitHub stars · licence on record: MIT
 
@@ -218,7 +218,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 - **What it does:** Python library for radar-based nowcasting with classic optical flow (Sparse, Dense, DenseRotation, Persistence); a simple, readable alternative to pysteps.
 - **Good at:** Tiny and easy to read; good as a baseline against which to compare a neural model.
 - **Weak at:** No updates since 2019; no ensembles or uncertainty; superseded by pysteps for production use.
-- **Research note (no link, unverified):** Last push October 2019, so treat it as a reference implementation rather than a living tool. No forum thread read.
+- **Research note (no link, unverified):** Last push October 2019, so treat it as a reference implementation rather than a living tool.
 - **Links:** [Repo](https://github.com/hydrogo/rainymotion)
 - **Popularity:** 197 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The main idea of the rainymotion library is to provide an open baseline solution for radar-based precipitation nowcasting.” [source](https://github.com/hydrogo/rainymotion)

@@ -129,6 +129,7 @@ No single open tool maps arbitrary rigs semantically (bone names, proportions, f
 - **What it does:** A motion-retargeting pipeline from SMPL-X or source robots to target humanoid robots.
 - **Good at:** Direct SMPL-X input.
 - **Weak at:** No licence stated; small community.
+- **Research note (no link, unverified):** About 390 stars.
 - **Links:** [Repo](https://github.com/ccrpRepo/robot_retargeter)
 - **Popularity:** 394 GitHub stars
 - **Discussions that name it:** [1](https://github.com/ccrpRepo/robot_retargeter/issues/1) · [2](https://github.com/ccrpRepo/robot_retargeter/issues/2) · [3](https://github.com/ccrpRepo/robot_retargeter/issues/5)

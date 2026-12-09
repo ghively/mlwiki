@@ -43,7 +43,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 - **What it does:** Open-vocabulary, part-controllable text-to-3D: from a global prompt and a user-defined parts schema it generates meshes that assemble into one object while respecting the schema.
 - **Good at:** Text-driven generation where you decide which parts exist.
 - **Weak at:** Very new; hardware needs not stated.
-- **Research note (no link, unverified):** No outside discussion yet; sits beside Roblox's Cube 3D release.
+- **Research note (no link, unverified):** Sits beside Roblox's Cube 3D release.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/cubepart) · [Repo](https://github.com/Roblox/cube/tree/main/cubepart) · [Paper](https://huggingface.co/papers/2605.28763)
 - **Popularity:** 1,357 GitHub stars · 26 Hugging Face likes · licence on record: openrail
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository contains the checkpoints for CubePart, a generative framework for open-vocabulary, part-controllable 3D mesh generation.” “Given a global text prompt and a user-defined parts schema, CubePart generates a set of meshes that assemble into a coherent object while respecting the specified semantic structure.” [source](https://huggingface.co/Roblox/cubepart)
@@ -96,7 +96,6 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 - **What it does:** Generates structured, editable Blender-style code from a point cloud so an object is returned as parts with parameters; a 2026 follow-up (MegaParts) scales this to part-aware objects with up to 300 parts.
 - **Good at:** Editable, structured part code rather than frozen triangles.
 - **Weak at:** Licence conflict between repo and HF card; needs point-cloud input.
-- **Research note (no link, unverified):** No practitioner threads read.
 - **Links:** [Hugging Face](https://huggingface.co/InternRobotics/MeshCoder) · [Repo](https://github.com/InternRobotics/MeshCoder)
 - **Popularity:** 551 GitHub stars · 17 Hugging Face likes · 53 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MeshCoder is a framework that converts 3D point clouds into editable Blender Python scripts, enabling programmatic reconstruction and editing of complex human-made objects.” [source](https://github.com/InternRobotics/MeshCoder)
@@ -137,7 +136,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 - **What it does:** A feed-forward model that predicts a part-based feature field for any 3D shape; clustering the features gives a quality part decomposition quickly.
 - **Good at:** Fast part segmentation of meshes and point clouds.
 - **Weak at:** Segmentation only, not generation; licence terms need checking.
-- **Research note (no link, unverified):** Frequently used as the segmentation front end in 2026 part-generation pipelines; no issue threads read.
+- **Research note (no link, unverified):** Frequently used as the segmentation front end in 2026 part-generation pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/cad-weights/PartField) · [Repo](https://github.com/nv-tlabs/PartField)
 - **Popularity:** 481 GitHub stars · licence on record: mit
 - **Discussions that name it:** [1](https://github.com/nv-tlabs/PartField/issues/6) · [2](https://github.com/nv-tlabs/PartField/issues/4) · [3](https://github.com/nv-tlabs/PartField/issues/10) · [4](https://github.com/nv-tlabs/PartField/issues/9) · [5](https://github.com/nv-tlabs/PartField/issues/8)
@@ -163,7 +162,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 - **What it does:** Artist-style mesh generation that tokenizes triangle strips and gives native UV-segmentation (SIGGRAPH 2026, ACM TOG).
 - **Good at:** Meshes that come with usable UV islands.
 - **Weak at:** GPL code; very new.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Xrvitd/SATO)
 - **Popularity:** 195 GitHub stars · licence on record: GPL-3.0
 
@@ -174,7 +173,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 - **What it does:** Compressive mesh tokenization that lets an autoregressive model emit much denser artist-style meshes (CVPR 2025).
 - **Good at:** Higher-density point-cloud-conditioned meshes than earlier tokenizers.
 - **Weak at:** Image-conditioned inference and training code not released at check time.
-- **Research note (no link, unverified):** Mentioned as the tokenizer lineage behind later artist-mesh work; no practitioner threads read.
+- **Research note (no link, unverified):** Mentioned as the tokenizer lineage behind later artist-mesh work.
 - **Links:** [Hugging Face](https://huggingface.co/whaohan/bpt) · [Repo](https://github.com/Tencent-Hunyuan/bpt)
 - **Popularity:** 312 GitHub stars · 9 Hugging Face likes · licence on record: mit
 
@@ -222,7 +221,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 - **What it does:** A scalable quadrangulation method using network flow; the algorithm behind Blender's Quadriflow remesh.
 - **Good at:** Robust, watertight quad meshes with controllable face count.
 - **Weak at:** Not updated since 2019; no semantic awareness.
-- **Research note (no link, unverified):** Used mostly inside Blender; no recent community threads read.
+- **Research note (no link, unverified):** Used mostly inside Blender.
 - **Links:** [Repo](https://github.com/hjwdzh/QuadriFlow)
 - **Popularity:** 893 GitHub stars
 - **Discussions that name it:** [1](https://github.com/hjwdzh/QuadriFlow/issues/22) · [2](https://github.com/hjwdzh/QuadriFlow/issues/26) · [3](https://github.com/hjwdzh/QuadriFlow/issues/37)

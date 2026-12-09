@@ -12,7 +12,7 @@ Two worlds coexist. PySceneDetect (histogram and content-difference detectors, C
 
 ## What's still missing
 
-Thin category: only one maintained neural detector (TransNet V2) is easy to install; AutoShot weights are on Baidu Cloud, and PySceneDetect has no learned detector yet. No Reddit or Hacker News threads were read in this pass.
+Thin category: only one maintained neural detector (TransNet V2) is easy to install; AutoShot weights are on Baidu Cloud, and PySceneDetect has no learned detector yet.
 
 ## At a glance
 
@@ -98,7 +98,7 @@ Thin category: only one maintained neural detector (TransNet V2) is easy to inst
 - **What it does:** Pip-installable PyTorch port of TransNet V2 for inference, with a CLI and Python API. It is stated to give identical results to the TensorFlow original.
 - **Good at:** Using TransNet V2 without TensorFlow.
 - **Weak at:** Inference only; the README warns that Apple MPS gives inconsistent results (66 scenes on MPS versus 108 on CPU in its example).
-- **Research note (no link, unverified):** Package description itself warns about MPS inconsistency; no forum thread read.
+- **Research note (no link, unverified):** Package description itself warns about MPS inconsistency.
 - **Links:** [Home](https://pypi.org/project/transnetv2-pytorch/)
 
 ### AutoShot

@@ -42,6 +42,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Open example that records radar data, trains a small classifier in a notebook and runs it in real time; the companion Python exploration tool streams and visualises the pulsed coherent radar.
 - **Good at:** A complete open record-train-deploy gesture example with a permissive licence.
 - **Weak at:** Acconeer sensors only; the gesture repo has not changed since April 2023.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/acconeer/acconeer-a121-gesture-control) · [Home](https://github.com/acconeer/acconeer-python-exploration)
 - **Popularity:** 11 GitHub stars
 
@@ -65,7 +66,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Replaces the Aqara FP2's firmware with ESPHome over Wi-Fi to unlock per-zone people counting, live maps, heat-map history and sleep tracking with no cloud, and can restore stock firmware.
 - **Good at:** Turns a consumer mmWave presence sensor into an open local sensor without opening the case.
 - **Weak at:** Linux-only migration tool; only three units reported migrated at the time of writing.
-- **Research note (no link, unverified):** No outside threads read; the project page invites trying it with a one-command rollback.
+- **Research note (no link, unverified):** The project page invites trying it with a one-command rollback.
 - **Links:** [Repo](https://github.com/JameZUK/esphome_fp2_ng)
 - **Popularity:** 18 GitHub stars · licence on record: MIT
 
@@ -89,6 +90,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Open drivers for the BGT60TR13C 60 GHz radar (ModusToolbox, Arduino, MicroPython) and a signal-processing library of FFT and filter primitives for building your own radar pipelines.
 - **Good at:** Lets hobbyists pull raw radar frames and train their own models.
 - **Weak at:** Raw access only; the finished gesture and presence logic is in the closed libraries.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Infineon/sensor-xensiv-bgt60trxx) · [Home](https://github.com/Infineon/micropython-radar-bgt60)
 - **Popularity:** 37 GitHub stars · licence on record: Apache-2.0
 
@@ -99,7 +101,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Ready-made static library that detects push and four swipe directions from a XENSIV 60 GHz FMCW radar at 0.2 to 1.0 m using neural networks plus DSP, in under a second.
 - **Good at:** Production-grade gestures with three simple API calls on a PSoC or similar MCU.
 - **Weak at:** Closed binary, five fixed gestures, Infineon radar only, vendor licence.
-- **Research note (no link, unverified):** No forum threads read; the Infineon README and code examples are the only voice.
+- **Research note (no link, unverified):** The Infineon README and code examples are the only voice.
 - **Links:** [Repo](https://github.com/Infineon/xensiv-radar-gestures) · [Home](https://github.com/Infineon/mtb-example-psoc6-radar-gestures)
 - **Popularity:** 2 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “The XENSIV™ Radar Gestures library is designed to detect human hand gestures using XENSIV™ FMCW radar sensor.” [source](https://github.com/Infineon/xensiv-radar-gestures)
@@ -111,6 +113,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Detects macro (walking) and micro (breathing-scale) movement in a configurable range band from the radar's FMCW data, with selectable modes and sensitivity thresholds.
 - **Good at:** Handles still people through micro-motion, runs on small MCUs.
 - **Weak at:** Classical DSP not a learned model; closed licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Infineon/xensiv-radar-presence)
 - **Popularity:** 4 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “The XENSIV™ Radar Presence Detection library detects both macro and micro movements in a configurable range using the data acquired by XENSIV™ FMCW radar sensor.” [source](https://github.com/Infineon/xensiv-radar-presence)
@@ -122,6 +125,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Real-time raw radar data capture, multi-dimensional processing and gesture recognition for TI MIMO mmWave radars, with a visual dashboard.
 - **Good at:** An integrated capture-to-gesture tool that was updated in 2026.
 - **Weak at:** Non-commercial licence; TI hardware.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Tkwer/RadarStream)
 - **Popularity:** 75 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “RadarStream is a real-time RAWDATA acquisition, processing, and visualization system for TI MIMO mmWave radar series.” [source](https://github.com/Tkwer/RadarStream)
@@ -133,7 +137,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** KiCad board and C firmware for a camera-free ceiling sensor using the BGT60TR13C that counts people, reports posture and falls, finds still people by their breathing, and speaks Matter over Thread to Home Assistant.
 - **Good at:** A fully open radar presence and fall design with local processing.
 - **Weak at:** Hand-built hobby hardware; no independent validation yet.
-- **Research note (no link, unverified):** Too new for community threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/techmiguel/stillpoint)
 - **Popularity:** 29 GitHub stars · licence on record: CERN-OHL-S-2.0
 
@@ -167,6 +171,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Python implementation of TI's mmWave DSP stack (raw ADC reading, range-Doppler processing, tracking, clustering) plus demos.
 - **Good at:** A transparent open version of the usual TI radar processing chain.
 - **Weak at:** Last commit March 2020; older TI hardware.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/PreSenseRadar/OpenRadar) · [Home](https://openradar.readthedocs.io/en/latest/)
 - **Popularity:** 966 GitHub stars · licence on record: Apache-2.0
 
@@ -177,6 +182,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Code and data for classifying human activities from voxelised mmWave radar point clouds, from a 2019 MobiCom-affiliated workshop paper.
 - **Good at:** A reference baseline for radar point-cloud HAR.
 - **Weak at:** Old research code; last commit 2024 but model recipes predate current practice.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/nesl/RadHAR)
 - **Popularity:** 244 GitHub stars · licence on record: BSD-3-Clause
 
@@ -187,7 +193,7 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What it does:** Data collection scripts and models for gesture recognition on a Texas Instruments mmWave radar, aimed at running small models on microcontrollers.
 - **Good at:** Shows a full TI radar to TinyML flow including firmware flashing.
 - **Weak at:** Needs TI mmWave SDK 2.01 and a specific board; stale since early 2023.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/gigwegbe/gesture-recognition-with-mmwave-radar-tinyml)
 - **Popularity:** 6 GitHub stars · licence on record: LGPL-2.1
 

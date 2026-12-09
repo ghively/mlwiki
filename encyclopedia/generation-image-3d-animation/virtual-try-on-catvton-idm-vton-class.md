@@ -67,7 +67,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 - **What it does:** Multi-reference try-on: dress one person in several items (tops, bottoms, dresses, shoes, bags) at once, with a reference KV cache so garment features are computed once and reused across denoising steps. Comes with the 28K-sample DressCode-MR dataset and a ComfyUI workflow.
 - **Good at:** Several garments and accessories in one pass; the cache makes repeated outfits cheaper.
 - **Weak at:** Non-commercial licence; SD1.5 resolution ceiling; no VRAM guidance in the README.
-- **Research note (no link, unverified):** Too new for much commentary; the repo lists three open issues and its main audience is people already using CatVTON by the same author.
+- **Research note (no link, unverified):** The repo lists three open issues and its main audience is people already using CatVTON by the same author.
 - **Links:** [Hugging Face](https://huggingface.co/zhengchong/FastFit-MR-1024) · [Repo](https://github.com/Zheng-Chong/FastFit) · [Paper](https://arxiv.org/abs/2508.20586)
 - **Family** (as declared on Hugging Face): fine-tuned from [runwayml/stable-diffusion-inpainting](https://huggingface.co/runwayml/stable-diffusion-inpainting)
 - **Popularity:** 75 GitHub stars · 4 Hugging Face likes · licence on record: other
@@ -94,7 +94,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 - **What it does:** A distilled teacher-student try-on pipeline (TeacherNet, GarmentNet, TryonNet) that the authors say runs fully offline on commodity phones so personal photos never leave the device, at 1024x768.
 - **Good at:** The only entry here aimed at on-device use; privacy-preserving by design.
 - **Weak at:** Phone memory and speed requirements are not given in the paper abstract or card; non-commercial licence; new, with no independent reproductions found.
-- **Research note (no link, unverified):** No community discussion found yet; the Hugging Face card just points to the repo for scripts.
+- **Research note (no link, unverified):** The Hugging Face card just points to the repo for scripts.
 - **Links:** [Hugging Face](https://huggingface.co/AndrewChoyCS/Mobile-VTON) · [Repo](https://github.com/tmllab/2026_CVPR_Mobile-VTON) · [Paper](https://arxiv.org/abs/2603.00947) · [Home](https://zhenchenwan.github.io/Mobile-VTON/)
 - **Popularity:** 89 GitHub stars · 7 Hugging Face likes · licence on record: cc-by-nc-sa-4.0
 - **Discussions that name it:** [1](https://github.com/tmllab/2026_CVPR_Mobile-VTON/issues/1)
@@ -106,6 +106,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 - **What it does:** Applies the CatVTON concatenation idea to FLUX.1 Fill inpainting, trained on DressCode. A community MFlux build exists for Macs, where the Q4 conversion of the Fill base is listed at 9.6 GB.
 - **Good at:** Higher-capacity base than the SD1.5 originals; quantised MFlux builds make it feasible on a Mac.
 - **Weak at:** Non-commercial on two levels; needs a person mask; the model card says 'More Information Needed' for evaluation.
+- **Research note (no link, unverified):** It appears mainly as the example that a FLUX Fill base can be swapped into the CatVTON recipe.
 - **Links:** [Hugging Face](https://huggingface.co/xiaozaa/catvton-flux-beta)
 - **Family** (as declared on Hugging Face): fine-tuned from [FLUX.1 Fill dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-fill-dev)
 - **Popularity:** 19 Hugging Face likes · 836 recent downloads · licence on record: cc-by-nc-2.0
@@ -174,6 +175,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 - **What it does:** Multi-reference try-on: one subject image on top and several garment images below, with the prompt 'style the woman in the top of the image with every article of clothing on the bottom'. Runs through a provided ComfyUI workflow at 30 steps.
 - **Good at:** Several garments in one pass, no mask, runs from a ComfyUI workflow.
 - **Weak at:** The 4-step and 8-step lightning LoRAs did not work with it; struggles with five or more garments; the 20B base means a quantised build is needed to fit 16 GB, and no card here gives a tested footprint.
+- **Research note (no link, unverified):** Marked alpha by its author, who is raising funds for a V2.
 - **Links:** [Hugging Face](https://huggingface.co/FoxBaze/Try_On_Qwen_Edit_Lora_Alpha)
 - **Family** (as declared on Hugging Face): adapter on [Qwen/Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit)
 - **Popularity:** 75 Hugging Face likes · 844 recent downloads · licence on record: apache-2.0
@@ -185,6 +187,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 - **What it does:** CVPR 2024 try-on built on a latent diffusion model with a zero-cross-attention block to learn garment-to-body correspondence; trained on VITON-HD with released training code.
 - **Good at:** One of the few older models that ships training code; a useful starting point for research.
 - **Weak at:** Pins old library versions (torch 2.0, diffusers 0.20); VITON-HD only; later models beat it on texture.
+- **Research note (no link, unverified):** Mentioned mostly as a baseline in later papers.
 - **Links:** [Hugging Face](https://huggingface.co/rlawjdghek/StableVITON) · [Paper](https://arxiv.org/abs/2312.01725) · [Home](https://rlawjdghek.github.io/StableVITON/)
 - **Popularity:** 14 Hugging Face likes
 
@@ -193,4 +196,4 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 - Zheng-Chong/Awesome-Try-On-Models (running list of papers with code and weights flags)
 - github.com/Zheng-Chong, fashn-AI, Kunbyte-AI and franciszzj
 - Hugging Face tag 'virtual-try-on' and the FLUX.2 klein / Qwen-Image-Edit LoRA listings
-- r/StableDiffusion and r/comfyui for workflow threads (not read in this sweep)
+- r/StableDiffusion and r/comfyui for workflow threads (not read)

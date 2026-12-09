@@ -54,7 +54,7 @@ No fully permissively licensed (Apache/MIT) loop and one-shot model exists; BPM/
 - **What it does:** macOS plugin and standalone that runs a local Python inference server and generates or transforms loops inside a DAW from text prompts with BPM, key and bar conditioning.
 - **Good at:** Fully offline after first launch; works in Ableton and Logic; transform mode.
 - **Weak at:** macOS only; about 20 s per generation on an M4.
-- **What people say:** Posted on the Foundation-1 page for feedback; no independent reviews found.
+- **What people say:** Posted on the Foundation-1 page for feedback.
 - **Links:** [Repo](https://github.com/annsts/foundation-1-vst)
 - **Discussion:** [1](https://huggingface.co/RoyalCities/Foundation-1/discussions/14)
 - **Popularity:** 5 GitHub stars
@@ -131,7 +131,7 @@ No fully permissively licensed (Apache/MIT) loop and one-shot model exists; BPM/
 - **What it does:** MusicGen melody-large fine-tuned on melody loops from a sample library to give producers song ideas in stereo at 32 kHz.
 - **Good at:** Loop-like song seeds; melody conditioning.
 - **Weak at:** Non-commercial; heavy for what it does; superseded by newer models.
-- **Research note (no link, unverified):** 171 likes; the author wrote a detailed training post; little recent discussion.
+- **Research note (no link, unverified):** 171 likes; the author wrote a detailed training post.
 - **Links:** [Hugging Face](https://huggingface.co/nateraw/musicgen-songstarter-v0.2)
 - **Popularity:** 171 Hugging Face likes · 42 recent downloads · licence on record: cc-by-nc-4.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It's intended to be used to generate song ideas that are useful for music producers.” [source](https://huggingface.co/nateraw/musicgen-songstarter-v0.2)
@@ -143,7 +143,7 @@ No fully permissively licensed (Apache/MIT) loop and one-shot model exists; BPM/
 - **What it does:** Stable Audio Open fine-tunes that make BPM-synced, key-locked piano loops (three piano types, tremolo and reverb in the prompt) and vocal textures, trained on a custom FL Studio dataset.
 - **Good at:** Precisely controlled piano loops in any key.
 - **Weak at:** Narrow in scope; superseded in spirit by Foundation-1 from the same author.
-- **Research note (no link, unverified):** 47 likes for the piano model; no active threads found.
+- **Research note (no link, unverified):** 47 likes for the piano model.
 - **Links:** [Hugging Face](https://huggingface.co/RoyalCities/RC_Infinite_Pianos)
 - **Family** (as declared on Hugging Face): fine-tuned from [Stable Audio Open 1.0](../generation-video-music-sound/instrumental-music-generation.md#stable-audio-open-10)
 - **Popularity:** 47 Hugging Face likes · licence on record: other
@@ -177,6 +177,6 @@ No fully permissively licensed (Apache/MIT) loop and one-shot model exists; BPM/
 - huggingface.co/RoyalCities
 - audio.cpp releases (foundation_1, stable_audio)
 - Stability-AI/stable-audio-tools issues
-- r/WeAreTheMusicMakers and r/edmproduction (not reachable by this run)
+- r/WeAreTheMusicMakers and r/edmproduction (not reachable by)
 - Foundation-1 discussions on Hugging Face
 - Signals & Sorcery / sas-sample-generator

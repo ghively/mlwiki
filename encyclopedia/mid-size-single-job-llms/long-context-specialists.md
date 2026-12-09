@@ -54,6 +54,7 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** A text model for maths, code and reasoning, designed to stay efficient over long inputs (up to about 64K tokens). It mixes Mamba-2 state-space layers, sparse mixture-of-experts layers and attention.
 - **Good at:** Efficient handling of long contexts, with speed advantages that grow as the input gets longer. Its tokenizer suits morphologically rich Indian and other Global South languages.
 - **Weak at:** The reinforcement learning phase is not yet done. Native vLLM support is still in progress, so it needs a patch to run there. Quantized it still needs a fair amount of memory for its size.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/soketlabs/EKA-1)
 
 ### Falcon-H1 (0.5B to 7B instruct)
@@ -113,7 +114,7 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Hybrid Mamba-2/attention 9B reasoning chat model from NVIDIA with a long context window (the card describes up to 128K); BF16, FP8 and NVFP4 builds and community GGUFs exist, plus a Japanese variant.
 - **Good at:** Long inputs at a small KV-cache cost because most layers are state-space; toggleable reasoning; English plus several European languages and Japanese.
 - **Weak at:** Needs hybrid-model support in the runtime (custom code in transformers; llama.cpp support depends on build); licence is NVIDIA-specific rather than Apache.
-- **Research note (no link, unverified):** Very high download count (millions) on the Hub shows heavy pipeline and quant use; the bartowski GGUF has tens of thousands of downloads. No hand-read thread.
+- **Research note (no link, unverified):** Very high download count (millions) on the Hub shows heavy pipeline and quant use; the bartowski GGUF has tens of thousands of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2) · [Paper](https://arxiv.org/abs/2508.14444) · [Home](https://huggingface.co/bartowski/nvidia_NVIDIA-Nemotron-Nano-9B-v2-GGUF)
 - **Family** (as declared on Hugging Face): fine-tuned from [nvidia/NVIDIA-Nemotron-Nano-12B-v2](https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-12B-v2); others here built on it: [NVIDIA Nemotron-3 Nano 4B](../agents-safety/tool-function-calling-small-llms.md#nvidia-nemotron-3-nano-4b), [NVIDIA-Nemotron-Nano-9B-v2-Japanese](../mid-size-single-job-llms/multilingual-small-chat.md#nvidia-nemotron-nano-9b-v2-japanese)
 - **Popularity:** 527 Hugging Face likes · 298,585 recent downloads · licence on record: other
@@ -166,6 +167,7 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Constant-state recurrent language model (no growing KV cache) covering 12 languages. The 13.3B G1m sibling is configured for 65,536 tokens, needs a CUDA GPU of compute 8.0 or newer and bf16 weights (about 27 GB), so it is out of scope.
 - **Good at:** Memory that does not grow with sequence length; tiny deployments.
 - **Weak at:** Custom runtime stack (pinned Transformers fork, FlashRWKV2); small model size limits quality.
+- **Research note (no link, unverified):** The README itself warns not to use stock Transformers or older rwkv7 runtimes.
 - **Links:** [Hugging Face](https://huggingface.co/RWKV/RWKV7-G1k-1.5B-20260930)
 - **Popularity:** 7 Hugging Face likes · 623 recent downloads · licence on record: apache-2.0
 
@@ -176,6 +178,7 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Dense 36B model advertised with very long native context; Q4_K_M GGUF is 21.8 GB.
 - **Good at:** Long-context reasoning with a thinking budget.
 - **Weak at:** Leaves little room for KV cache on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
 - **Popularity:** 506 Hugging Face likes · 51,085 recent downloads · licence on record: apache-2.0
 
@@ -186,7 +189,7 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Llama-3.1-8B-Instruct extended by continued pretraining on about 1B tokens and instruction tuning to context windows of 1M, 2M or 4M tokens.
 - **Good at:** Research-grade ultra-long context in an 8B body.
 - **Weak at:** Non-commercial licence; at millions of tokens the KV cache needs far more than 16 GB; limited community activity.
-- **Research note (no link, unverified):** No real community threads (only two housekeeping discussions); mentioned mainly in surveys of long-context models.
+- **Research note (no link, unverified):** Mentioned mainly in surveys of long-context models.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct)
 - **Popularity:** 61 Hugging Face likes · 3,262 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We introduce Nemotron-UltraLong-8B, a series of ultra-long context language models designed to process extensive sequences of text (up to 1M, 2M, and 4M tokens) while maintaining competitive performance on standard benchmarks.” “Built on the Llama-3.1, UltraLong-8B leverages a systematic training recipe that combines efficient continued pretraining with instruction tuning to enhance long-context understanding and instruction-following capabilities.” [source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-8B-UltraLong-1M-Instruct)
@@ -198,6 +201,7 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** A GLM-4-9B variant trained on the LongWriter-6k dataset to produce very long single-pass outputs (thousands of words), not just read long inputs.
 - **Good at:** Long single-shot drafts such as reports and chapters.
 - **Weak at:** Dated; modern hybrids read longer; abliterated community GGUFs exist.
+- **Research note (no link, unverified):** Its main trace today is quantised and abliterated community uploads.
 - **Links:** [Hugging Face](https://huggingface.co/QuantFactory/LongWriter-glm4-9b-GGUF) · [Paper](https://arxiv.org/abs/2408.07055)
 - **Popularity:** 10 Hugging Face likes · 3,846 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “LongWriter-glm4-9b is trained based on glm-4-9b, and is capable of generating 10,000+ words at once.” [source](https://huggingface.co/QuantFactory/LongWriter-glm4-9b-GGUF)

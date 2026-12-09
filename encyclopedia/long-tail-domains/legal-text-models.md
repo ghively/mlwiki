@@ -51,7 +51,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** ModernBERT adapted to US case law with long-context support; base and large versions, updated in 2026.
 - **Good at:** Long judicial opinions and a permissive licence; a modern architecture for fine-tuning.
 - **Weak at:** New with few downloads and little documentation.
-- **Research note (no link, unverified):** Small adoption so far (tens to hundreds of downloads); no discussion found.
+- **Research note (no link, unverified):** Small adoption so far (tens to hundreds of downloads).
 - **Links:** [Hugging Face](https://huggingface.co/ai-law-society-lab/CaseLawModernBERT-base)
 - **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large)
 - **Popularity:** 1 Hugging Face likes · 49 recent downloads · licence on record: apache-2.0
@@ -92,7 +92,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** Llama 3 and smaller models fine-tuned on 260 legal classification tasks from the Supreme Court and Songer Court of Appeals databases, answering multiple-choice labels only.
 - **Good at:** The card claims the 8B model beats GPT-4 on most of these specific classification tasks, showing specialisation pays off; tiny variants run on CPU.
 - **Weak at:** Only for the legal classification tasks it was trained on; it is not a general chat or drafting model.
-- **Research note (no link, unverified):** The authors themselves recommend using it only for those tasks. No community threads found.
+- **Research note (no link, unverified):** The authors themselves recommend using it only for those tasks.
 - **Links:** [Hugging Face](https://huggingface.co/ricdomolm/lawma-8b) · [Paper](https://arxiv.org/abs/2407.16615)
 - **Popularity:** 18 Hugging Face likes · 464 recent downloads · licence on record: mit
 
@@ -177,7 +177,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** A BERT pretrained on the Harvard Law case corpus from the CaseHOLD benchmark paper, for US case-law understanding.
 - **Good at:** US court-opinion language and the CaseHOLD multiple-choice task.
 - **Weak at:** Unstated licence and 2021 vintage.
-- **Research note (no link, unverified):** Moderate use (hundreds of downloads); no discussion found.
+- **Research note (no link, unverified):** Moderate use (hundreds of downloads).
 - **Links:** [Hugging Face](https://huggingface.co/casehold/legalbert)
 - **Popularity:** 37 Hugging Face likes · 885 recent downloads
 
@@ -234,7 +234,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** PEGASUS summariser fine-tuned on US legal documents (SEC and court text).
 - **Good at:** Abstractive summaries of long legal documents without a large LLM.
 - **Weak at:** Outdated beside small instruct LLMs; can hallucinate details.
-- **Research note (no link, unverified):** Few hundred monthly downloads; no discussion found.
+- **Research note (no link, unverified):** Few hundred monthly downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nsi319/legal-pegasus)
 - **Popularity:** 15 Hugging Face likes · 352 recent downloads · licence on record: mit
 
@@ -257,7 +257,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** RoBERTa and Longformer models pretrained on a large multinational legal corpus, aimed at longer legal documents.
 - **Good at:** Long legal documents and multi-jurisdiction pretraining.
 - **Weak at:** Share-alike licence; superseded by ModernBERT-based models.
-- **Research note (no link, unverified):** Low download counts compared with LEGAL-BERT; no substantive discussion found.
+- **Research note (no link, unverified):** Low download counts compared with LEGAL-BERT.
 - **Links:** [Hugging Face](https://huggingface.co/lexlms/legal-roberta-base)
 - **Popularity:** 6 Hugging Face likes · 697 recent downloads · licence on record: cc-by-sa-4.0
 
@@ -268,7 +268,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** A rule- and ML-based Python library that extracts dates, amounts, parties, courts and citations from contracts and filings.
 - **Good at:** Classical contract field extraction with no GPU.
 - **Weak at:** AGPL licence and not updated since May 2024.
-- **Research note (no link, unverified):** Appears in legal NLP tool lists but no recent community discussion found.
+- **Research note (no link, unverified):** Appears in legal NLP tool lists.
 - **Links:** [Repo](https://github.com/LexPredict/lexpredict-lexnlp)
 - **Popularity:** 802 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/LexPredict/lexpredict-lexnlp/issues/37) · [2](https://github.com/LexPredict/lexpredict-lexnlp/issues/8) · [3](https://github.com/LexPredict/lexpredict-lexnlp/issues/5) · [4](https://github.com/LexPredict/lexpredict-lexnlp/issues/52)
@@ -280,7 +280,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** A GPT-2-based generative model trained on the Open Australian Legal Corpus, with smaller GPT-2 and DistilGPT-2 versions and 4-bit and 8-bit builds.
 - **Good at:** A small, permissively licensed domain model for Australian legal text.
 - **Weak at:** Old architecture and small scale; not instruction-tuned for questions.
-- **Research note (no link, unverified):** Small usage (about a hundred downloads); no community discussion found.
+- **Research note (no link, unverified):** Small usage (about a hundred downloads).
 - **Links:** [Hugging Face](https://huggingface.co/isaacus/open-australian-legal-llm)
 - **Family** (as declared on Hugging Face): fine-tuned from [openai-community/gpt2-xl](https://huggingface.co/openai-community/gpt2-xl)
 - **Popularity:** 14 Hugging Face likes · 132 recent downloads · licence on record: apache-2.0

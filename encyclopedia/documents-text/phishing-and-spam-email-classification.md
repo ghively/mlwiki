@@ -75,7 +75,7 @@ No open phishing-email model looks at headers, links, attachments and sender rep
 - **What it does:** A handful of English and Russian email or message spam classifiers; RUSpam targets Russian spam with a DeBERTa model.
 - **Good at:** Quick starting points and language-specific coverage (Russian).
 - **Weak at:** Little documentation of data or limits; English models trained on classic public corpora.
-- **Research note (no link, unverified):** No threads found; usage visible only through downloads.
+- **Research note (no link, unverified):** Usage visible only through downloads.
 - **Links:** [Hugging Face](https://huggingface.co/RUSpam/spam_deberta_v4)
 - **Popularity:** 9 Hugging Face likes · 394 recent downloads · licence on record: mit
 
@@ -99,7 +99,7 @@ No open phishing-email model looks at headers, links, attachments and sender rep
 - **What it does:** A multilingual three-way classifier (fraud, spam, legitimate) for emails, SMS, chat and social messages in about 37 tagged languages, distilled from a larger LLM teacher; ONNX builds for CPU and Transformers.js.
 - **Good at:** Multilingual, includes a spam-versus-fraud split; ships a threshold recipe and a sibling model for Turkish SMS (bulwark-scam-detector).
 - **Weak at:** Text only; truncates emails at 384 tokens; flags genuine automated notifications as scams in a real Turkish inbox; trained on synthetic data; weaker on rare languages and new scam types.
-- **Research note (no link, unverified):** No third-party threads yet; the card openly reports its false-positive behaviour on real notifications and advises raising the threshold.
+- **Research note (no link, unverified):** The card openly reports its false-positive behaviour on real notifications and advises raising the threshold.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/phishing-scam-detector-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 1 Hugging Face likes · 999 recent downloads · licence on record: apache-2.0
@@ -151,7 +151,7 @@ No open phishing-email model looks at headers, links, attachments and sender rep
 - **What it does:** A tiny BERT that classifies a URL string as phishing or benign; see the separate Phishing URL detection category for the wider field.
 - **Good at:** Link-level signal at almost no cost, which text-only email models lack.
 - **Weak at:** Looks only at the URL string, not page content or reputation.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/CrabInHoney/urlbert-tiny-v4-phishing-classifier)
 - **Family** (as declared on Hugging Face): fine-tuned from [CrabInHoney/urlbert-tiny-base-v4](https://huggingface.co/CrabInHoney/urlbert-tiny-base-v4); superseded by [CrabInHoney/urlbert-tiny-v5](https://huggingface.co/CrabInHoney/urlbert-tiny-v5)
 - **Popularity:** 3 Hugging Face likes · 1,855 recent downloads · licence on record: apache-2.0
@@ -163,7 +163,7 @@ No open phishing-email model looks at headers, links, attachments and sender rep
 - **What it does:** Tiny BERT fine-tunes for SMS spam and Enron email spam; among the smallest transformer spam filters.
 - **Good at:** Runs anywhere; useful as a toy or a first-stage filter.
 - **Weak at:** Old public corpora that do not reflect modern spam; short context.
-- **Research note (no link, unverified):** Popular as a tutorial example; no discussion of real-world use found.
+- **Research note (no link, unverified):** Popular as a tutorial example.
 - **Links:** [Hugging Face](https://huggingface.co/mrm8488/bert-tiny-finetuned-sms-spam-detection)
 - **Popularity:** 58 Hugging Face likes · 85,083 recent downloads
 

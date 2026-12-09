@@ -47,7 +47,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A growing pile of GGUF and MLX fine-tunes of small LLMs specialised for grammar correction or proofreading, with sizes down to 135M.
 - **Good at:** Fit existing llama.cpp or MLX tooling; fast on CPU.
 - **Weak at:** Little documentation or evaluation; one-author projects; prone to the same over-editing as prompted LLMs.
-- **Research note (no link, unverified):** No community threads; usage is visible only through modest download counts.
+- **Research note (no link, unverified):** Usage is visible only through modest download counts.
 - **Links:** [Hugging Face](https://huggingface.co/thangalin/Qwen3.6-Grammar-Distill-GGUF)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
 - **Popularity:** 3 Hugging Face likes · 539 recent downloads · licence on record: apache-2.0
@@ -59,6 +59,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A FLAN-T5 fine-tune on an expanded JFLEG set that rewrites text with many errors (for example ASR transcripts) in one pass, leaving correct text unchanged; ONNX and GGUF builds exist.
 - **Good at:** Cleaning noisy transcripts and heavily broken text; runs on CPU; small and base variants for speed.
 - **Weak at:** Author says it is a work in progress and outputs should be checked; best on 2-3 sentence chunks; domain terminology may not be corrected; dataset licence is non-commercial.
+- **Research note (no link, unverified):** Hub shows about 2.8M downloads and 95 likes, many Spaces wrap it.
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/flan-t5-large-grammar-synthesis)
 - **Popularity:** 95 Hugging Face likes · 1,204 recent downloads · licence on record: cc-by-nc-sa-4.0
 
@@ -69,7 +70,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A privacy-first, offline English grammar checker with a language server (harper-ls), a WASM library (harper.js), an Obsidian plugin and editor integrations; its README claims millisecond linting and a small fraction of LanguageTool's memory.
 - **Good at:** Instant feedback in editors, tiny memory, runs in a browser, no data leaves the machine.
 - **Weak at:** English only; much narrower rule coverage than LanguageTool; its speed and memory claims are the author's own.
-- **What people say:** A comparison roundup repeats that Harper suits fast private English checking while LanguageTool is the multilingual option; the repo has grown very popular (18k+ GitHub stars) but I found no deep community thread comparing accuracy.
+- **What people say:** A comparison roundup repeats that Harper suits fast private English checking while LanguageTool is the multilingual option; the repo has grown very popular (18k+ GitHub stars).
 - **Links:** [Repo](https://github.com/Automattic/harper) · [Home](https://writewithharper.com/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41754724) · [2](https://typlx.com/blog/best-open-source-grammar-checkers.html)
 - **Popularity:** 18,134 GitHub stars · licence on record: Apache-2.0
@@ -146,7 +147,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A toolkit for Russian and English spelling correction with pretrained correctors, synthetic error generators (SBSC and Augmentex) and evaluation metrics; accepted to EACL 2024.
 - **Good at:** The best-documented open spelling corrector for Russian, with a small distilled option.
 - **Weak at:** Only Russian and English; zero-shot results are far weaker than fine-tuned ones; large models can exhaust Colab memory.
-- **Research note (no link, unverified):** Used as the reference for Russian spelling work; no forum threads found.
+- **Research note (no link, unverified):** Used as the reference for Russian spelling work.
 - **Links:** [Hugging Face](https://huggingface.co/ai-forever/sage-fredt5-large) · [Repo](https://github.com/ai-forever/sage)
 - **Popularity:** 170 GitHub stars · 19 Hugging Face likes · 1,869 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “The model corrects spelling and punctuation errors and typos by bringing all the words in the text to the norm of the Russian language.” [source](https://huggingface.co/ai-forever/sage-fredt5-large)
@@ -187,6 +188,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** An offline command-line prose linter that applies your own or published style guides (Microsoft, Google and others) through YAML rules, parsing Markdown, HTML and code comments, with editor and CI integration.
 - **Good at:** House-style enforcement in docs-as-code and CI; deterministic and fast; ignores code blocks.
 - **Weak at:** Ships no style opinions: you must configure and sync styles; not a grammar corrector; one-maintainer project.
+- **Research note (no link, unverified):** The README notes it is led by a single developer seeking sponsorship.
 - **Links:** [Repo](https://github.com/errata-ai/vale)
 - **Popularity:** 6,465 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/vale-cli/vale/issues/10) · [2](https://github.com/vale-cli/vale/issues/778)
@@ -198,7 +200,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** Instruction-tuned T5 editors that follow commands like 'fix grammar', 'make coherent' or 'paraphrase'; a quantised Candle build exists for CPU.
 - **Good at:** Text editing instructions beyond grammar, small enough for a laptop.
 - **Weak at:** Non-commercial licence on the official weights; not updated since 2024; English only.
-- **Research note (no link, unverified):** Appears in editing-model comparisons; I found no recent practitioner threads.
+- **Research note (no link, unverified):** Appears in editing-model comparisons.
 - **Links:** [Hugging Face](https://huggingface.co/grammarly/coedit-large)
 - **Popularity:** 163 Hugging Face likes · 2,530 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -221,7 +223,6 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A context-aware spell checker that ranks candidate corrections with a trigram language model, with Python, Java and Swig bindings.
 - **Good at:** Uses surrounding words to choose among candidates; trains on your own corpus.
 - **Weak at:** Last pushed 2024; model files are large; not neural.
-- **Research note (no link, unverified):** No recent community discussion found.
 - **Links:** [Repo](https://github.com/bakwc/JamSpell)
 - **Popularity:** 666 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/bakwc/JamSpell/issues/133) · [2](https://github.com/bakwc/JamSpell/issues/65) · [3](https://github.com/bakwc/JamSpell/issues/24) · [4](https://github.com/bakwc/JamSpell/issues/53) · [5](https://github.com/bakwc/JamSpell/issues/6)
@@ -233,7 +234,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A neural spelling-correction toolkit combining several architectures (BERT, ELMo, CNN-LSTM) and training recipes for English.
 - **Good at:** Research-grade comparison of neural spell checkers in one API.
 - **Weak at:** Last pushed 2023; English only; heavy dependencies.
-- **Research note (no link, unverified):** Mentioned in spell-checking surveys; no recent community discussion.
+- **Research note (no link, unverified):** Mentioned in spell-checking surveys.
 - **Links:** [Repo](https://github.com/neuspell/neuspell)
 - **Popularity:** 717 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “NeuSpell is an open-source toolkit for context sensitive spelling correction in English.” [source](https://github.com/neuspell/neuspell)
@@ -258,7 +259,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** Seq2seq spelling correctors trained on synthetic typos, with an ONNX build for English.
 - **Good at:** Spelling mistakes in context, such as real-word errors.
 - **Weak at:** Not updated since 2023; can paraphrase.
-- **Research note (no link, unverified):** Modest downloads and likes; no discussion found.
+- **Research note (no link, unverified):** Modest downloads and likes.
 - **Links:** [Hugging Face](https://huggingface.co/oliverguhr/spelling-correction-english-base)
 - **Popularity:** 77 Hugging Face likes · 917 recent downloads · licence on record: mit
 

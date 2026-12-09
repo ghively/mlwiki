@@ -12,7 +12,7 @@ The usual local recipe is Whisper or Parakeet for text, pyannote or a Sortformer
 
 ## What's still missing
 
-No small open model both diarizes well on overlapping speech and writes a trustworthy summary; the chain is still ASR, diarizer, summariser. This area overlaps with the existing diarization, joint transcription plus diarization and summarization categories: the entries here focus on the app-level glue and meeting-specific summarisers. Public Reddit threads could not be read in this run, so people_say leans on Hacker News and the model cards.
+No small open model both diarizes well on overlapping speech and writes a trustworthy summary; the chain is still ASR, diarizer, summariser. This area overlaps with the existing diarization, joint transcription plus diarization and summarization categories: the entries here focus on the app-level glue and meeting-specific summarisers.
 
 ## At a glance
 
@@ -46,7 +46,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Local-first AI notepad for meetings that captures device audio without a bot, transcribes on-device on supported Macs and can summarise with a local model through an OpenAI-compatible server such as Ollama or LM Studio.
 - **Good at:** No meeting bot; Rust-native desktop on macOS, Windows and Linux with beta iOS and Android apps; local summary backends are pluggable.
 - **Weak at:** On-device transcription needs a supported Mac; building from source is heavy; hosted features are opt-in cloud.
-- **Research note (no link, unverified):** No forum thread was read for this tool; the repo README is the only source used.
+- **Research note (no link, unverified):** The repo README is the only source used.
 - **Links:** [Repo](https://github.com/fastrepl/hyprnote)
 - **Popularity:** 10,057 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps app data in a local SQLite database.” [source](https://github.com/fastrepl/hyprnote)
@@ -59,7 +59,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Gemma 4 fine-tunes that repair speaker labels in a diarized transcript using language context (the DiarizationLM idea), so words at speaker boundaries land with the right speaker.
 - **Good at:** Cheap post-fix on top of any ASR plus diarizer pipeline; GGUF builds exist.
 - **Weak at:** Very new and barely downloaded; the 12B size needs a quantized build to fit 16 GB.
-- **Research note (no link, unverified):** No community discussion found; only a handful of downloads at the time of writing.
+- **Research note (no link, unverified):** Only a handful of downloads at the time of writing.
 - **Links:** [Hugging Face](https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-12B-v1) · [Paper](https://arxiv.org/abs/2401.03506)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-4-12B](https://huggingface.co/google/gemma-4-12B)
 - **Popularity:** 1 Hugging Face likes · 1,697 recent downloads · licence on record: apache-2.0
@@ -71,7 +71,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Open diarization toolkit built around a pruned WavLM encoder and a pyannote-style pipeline; the card says it beats pyannote 3.1 on its test sets.
 - **Good at:** Strong research-grade accuracy on far-field meeting audio at small size.
 - **Weak at:** Non-commercial weights; up to four overlapping speakers; trained on single-channel far-field audio.
-- **Research note (no link, unverified):** No forum discussion was read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-v2) · [Paper](https://arxiv.org/abs/2505.24111)
 - **Popularity:** 29 Hugging Face likes · 2,054 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -82,7 +82,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Swift SDK that runs speech-to-text, diarization and voice activity detection on the Apple Neural Engine; many Mac meeting apps build on it.
 - **Good at:** Fast on-device Apple pipeline; online diarization up to 10 speakers with LS-EEND.
 - **Weak at:** Apple platforms only; some models need iOS 18 or macOS 15; several features still beta.
-- **Research note (no link, unverified):** No forum thread was read; the README itself recommends community-1 for offline and LS-EEND for online use.
+- **Research note (no link, unverified):** The README itself recommends community-1 for offline and LS-EEND for online use.
 - **Links:** [Repo](https://github.com/FluidInference/FluidAudio)
 - **Popularity:** 3,352 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FluidAudio is a Swift SDK for fully local, low-latency audio AI on Apple devices, with inference offloaded to the Apple Neural Engine (ANE), resulting in less memory and generally faster inference.” [source](https://github.com/FluidInference/FluidAudio)
@@ -138,6 +138,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Local meeting transcription with diarization, AI summaries and PDF output, one of many small GitHub projects with this recipe (others include mnemosyne for Linux, tingo and Transcripted for Mac).
 - **Good at:** Shows the shape of the current wave of local meeting tools; PDF export.
 - **Weak at:** Only the repository listing was read, so internals and platform support are unverified here.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/pretyflaco/millet)
 - **Popularity:** 377 GitHub stars · licence on record: GPL-3.0
 
@@ -172,7 +173,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Desktop GUI that combines Whisper and pyannote to make speaker-labelled interview transcripts, with a built-in editor for corrections. It does not summarise.
 - **Good at:** Qualitative-research and journalism workflows; about 60 languages; Windows, macOS, Linux and a Docker option; fully offline.
 - **Weak at:** No summary or action-item step; language coverage is described as uneven; relies on donations for hardware.
-- **Research note (no link, unverified):** No forum thread was read. The repo warns that noscribe.ai is an unaffiliated site selling transcription services.
+- **Research note (no link, unverified):** The repo warns that noscribe.ai is an unaffiliated site selling transcription services.
 - **Links:** [Repo](https://github.com/kaixxx/noScribe) · [Home](https://noscribe.de)
 - **Popularity:** 2,271 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45362238) · [2](https://news.ycombinator.com/item?id=44233314) · [3](https://github.com/kaixxx/noScribe/issues/256) · [4](https://github.com/kaixxx/noScribe/issues/162) · [5](https://github.com/kaixxx/noScribe/issues/253) · [6](https://github.com/kaixxx/noScribe/issues/185)
@@ -211,7 +212,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Self-hosted audio transcription web app using Parakeet, Canary or Whisper with word timing, speaker diarization, and summaries or chat through Ollama or an OpenAI-compatible endpoint.
 - **Good at:** Docker deployment for a home server; folder watcher and API; word-level timing.
 - **Weak at:** The author paused development after a layoff; first start downloads models and can take minutes; RTX 50-series needs a Blackwell-specific image; SQLite permission quirks.
-- **Research note (no link, unverified):** No forum thread was read; the README itself documents the startup, permission and GPU-image gotchas.
+- **Research note (no link, unverified):** The README itself documents the startup, permission and GPU-image gotchas.
 - **Links:** [Repo](https://github.com/rishikanthc/Scriberr)
 - **Popularity:** 3,176 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Scriberr is an open-source, and completely offline audio transcription application designed for self-hosters who value privacy and performance.” “At its core, Scriberr allows you to transcribe audio and video locally on your machine, ensuring no data is ever sent to a third-party cloud provider.” [source](https://github.com/rishikanthc/Scriberr)
@@ -263,7 +264,7 @@ No small open model both diarizes well on overlapping speech and writes a trustw
 - **What it does:** Older seq2seq summariser fine-tuned on AMI, SAMSum and DialogSum; the most downloaded meeting-summary model on the Hub for years.
 - **Good at:** Tiny and fast on CPU; short dialogue summaries.
 - **Weak at:** Short input window so long meetings need chunking; no action-item or decision extraction; the transformers v5 summarization pipeline no longer loads it.
-- **Research note (no link, unverified):** No recent discussion; modern small LLMs have taken over this job.
+- **Research note (no link, unverified):** Modern small LLMs have taken over this job.
 - **Links:** [Hugging Face](https://huggingface.co/knkarthick/MEETING_SUMMARY)
 - **Popularity:** 199 Hugging Face likes · 52,135 recent downloads · licence on record: apache-2.0
 

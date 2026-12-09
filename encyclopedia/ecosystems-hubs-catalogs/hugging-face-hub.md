@@ -113,6 +113,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **What it does:** A command-line estimator that reads Safetensors, GGUF and ONNX metadata with HTTP range requests and tells you how much memory a Hub model needs, with an optional KV-cache estimate and a --gpu-memory fit check; no weights are downloaded.
 - **Good at:** Answering 'will this fit in 16 GB' before a multi-gigabyte download (uvx hf-mem --model-id &lt;id>).
 - **Weak at:** Marked experimental by its author with flags that may change before 1.0; the KV-cache estimate is an experimental option.
+- **Research note (no link, unverified):** The PyPI page itself warns it is experimental.
 - **Links:** [Repo](https://github.com/Napuh/hf-mem) · [Home](https://pypi.org/project/hf-mem/)
 - **Popularity:** licence on record: MIT
 
@@ -123,7 +124,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **What it does:** Lets you build compute kernels and load prebuilt ones from the Hub at run time instead of compiling them locally.
 - **Good at:** Avoids long source builds of attention and quantization kernels when trying a new model.
 - **Weak at:** Young project; coverage depends on which kernels publishers ship for your GPU and torch version.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/huggingface/kernels)
 - **Popularity:** 799 GitHub stars · licence on record: Apache-2.0
 
@@ -158,7 +159,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **What it does:** The official Python client and the 'hf' command line tool: login, download, upload, cache management, repo and bucket handling, jobs and an agent skill. Versions 1.2.0 and later read the RateLimit header and wait exactly the reset time on a 429.
 - **Good at:** Resumable, deduplicated (Xet-backed) downloads with a local cache, --dry-run and cache prune/verify, machine-readable output for scripts and agents.
 - **Weak at:** Still needs HF_TOKEN to avoid anonymous rate limits; the old huggingface-cli name is replaced by hf, so older tutorials are out of date.
-- **Research note (no link, unverified):** Hugging Face's own rate-limit guidance says the number one cause of being throttled is not passing HF_TOKEN to downstream libraries and apps, and that programmatic users should go through huggingface_hub for its retry logic. No separate practitioner thread was read for the CLI itself.
+- **Research note (no link, unverified):** Hugging Face's own rate-limit guidance says the number one cause of being throttled is not passing HF_TOKEN to downstream libraries and apps, and that programmatic users should go through huggingface_hub for its retry logic.
 - **Links:** [Repo](https://github.com/huggingface/huggingface_hub) · [Home](https://huggingface.co/docs/huggingface_hub/guides/cli)
 - **Popularity:** 4,101 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/huggingface/huggingface_hub/pull/678) · [2](https://github.com/huggingface/huggingface_hub/pull/888)
@@ -197,7 +198,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **What it does:** A native macOS menu-bar and Windows tray app (Windows build released 2026-10-13) that installs a GGUF from the Hub in one click, picks settings for your machine and serves an OpenAI-compatible endpoint; Linux gets a command-line tool only.
 - **Good at:** No terminal, no build step, no admin rights; recommends models that suit the PC; plugs into agents such as Pi, Hermes Agent and OpenClaw.
 - **Weak at:** Very new; reports mention Windows Smart App Control blocking the unsigned llama.exe server and no published privacy policy as of late October 2026; Windows NPU (Snapdragon) is not supported.
-- **What people say:** Paul Thurrott's write-up frames it as the Windows counterpart of the Mac app and quotes Hugging Face on 'no terminal, no build step, no admin rights'. No long practitioner thread was read yet.
+- **What people say:** Paul Thurrott's write-up frames it as the Windows counterpart of the Mac app and quotes Hugging Face on 'no terminal, no build step, no admin rights'.
 - **Links:** [Repo](https://github.com/ggml-org/Llama-Windows) · [Home](https://llama.app)
 - **Discussion:** [1](https://www.thurrott.com/a-i/local-ai/342899/hugging-face-releases-llama-windows)
 - **Popularity:** 572 GitHub stars · licence on record: MIT
@@ -223,7 +224,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **What it does:** A large organisation of Apple-silicon (MLX) conversions: 4-bit LLMs, Whisper and Parakeet speech models and more, runnable with MLX LM or LM Studio's MLX engine.
 - **Good at:** Day-one Mac builds; Parakeet TDT 0.6B v3 and Whisper turbo conversions each have hundreds of thousands to millions of downloads.
 - **Weak at:** Apple-only; quality and naming vary between uploaders.
-- **Research note (no link, unverified):** No dedicated thread read; download counts on the org page show speech models (Parakeet, Whisper) sitting beside Qwen3.8-27B-4bit.
+- **Research note (no link, unverified):** Download counts on the org page show speech models (Parakeet, Whisper) sitting beside Qwen3.8-27B-4bit.
 - **Links:** [Hugging Face](https://huggingface.co/mlx-community) · [Repo](https://github.com/ml-explore/mlx-lm)
 - **Popularity:** 7,819 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50074285) · [2](https://news.ycombinator.com/item?id=49387167) · [3](https://news.ycombinator.com/item?id=49383808)
@@ -235,6 +236,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **What it does:** A small cross-encoder that scores how relevant a passage is to a query, used as a cheap second-stage reranker.
 - **Good at:** Reranking the top 20-100 hits from any retriever on CPU; about 52 million downloads.
 - **Weak at:** English, trained on web-search style queries; short max length.
+- **Research note (no link, unverified):** The download count shows it is the default lightweight reranker.
 - **Links:** [Hugging Face](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2)
 - **Family** (as declared on Hugging Face): quantized from [cross-encoder/ms-marco-MiniLM-L12-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L12-v2)
 - **Popularity:** 328 Hugging Face likes · 51,689,216 recent downloads · licence on record: apache-2.0
@@ -259,7 +261,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **What it does:** Hardware-optimization wrappers that export and run Transformers, Diffusers, TIMM and Sentence-Transformers models through ONNX Runtime, OpenVINO and other back ends; it is how most Transformers.js ONNX models are produced.
 - **Good at:** Converting a Hub model to ONNX with quantization for CPU, browser or NPU use.
 - **Weak at:** Per-architecture export gaps; each back end has its own sub-package and version pins.
-- **Research note (no link, unverified):** No practitioner thread read in this pass; the Transformers.js docs name Optimum as the supported route for converting custom PyTorch, TensorFlow or JAX models to ONNX.
+- **Research note (no link, unverified):** The Transformers.js docs name Optimum as the supported route for converting custom PyTorch, TensorFlow or JAX models to ONNX.
 - **Links:** [Repo](https://github.com/huggingface/optimum)
 - **Popularity:** 3,541 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It is possible to export Transformers, Diffusers, Sentence Transformers and Timm models to the ONNX format and perform graph optimization as well as quantization easily.” [source](https://github.com/huggingface/optimum)

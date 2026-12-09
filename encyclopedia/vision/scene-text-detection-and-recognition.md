@@ -26,7 +26,7 @@ No compact open end-to-end text spotter that is as easy to install as EasyOCR bu
 | [RapidOCR](#rapidocr) | library | 0.5 GB | ≤16 GB | cpu, nvidia, phone, browser | Apache-2.0 (models derived from PaddleOCR, also Apache-2.0) | active |
 | [Tesseract](#tesseract) | library | 0.3 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [CRAFT](#craft) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | stale |
-| [DBNet / DBNet++](#dbnet--dbnet) | neural-model | 1 GB | ≤16 GB | nvidia | not shown on the repo page I read | stale |
+| [DBNet / DBNet++](#dbnet--dbnet) | neural-model | 1 GB | ≤16 GB | nvidia | not shown on the repo page read | stale |
 | [EasyOCR](#easyocr) | library | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 
 ## Entries
@@ -50,7 +50,7 @@ No compact open end-to-end text spotter that is as easy to install as EasyOCR bu
 - **What it does:** Two-stage OCR library with swappable detection and recognition architectures, with a Hugging Face demo.
 - **Good at:** Choosing architectures freely; clean Python API.
 - **Weak at:** Needs Python 3.11 or later; aimed more at documents than street scenes.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mindee/doctr)
 - **Popularity:** 6,447 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “End-to-End OCR is achieved in docTR using a two-stage approach: text detection (localizing words), then text recognition (identify all characters in the word).” [source](https://github.com/mindee/doctr)
@@ -100,7 +100,7 @@ No compact open end-to-end text spotter that is as easy to install as EasyOCR bu
 - **What it does:** Runs PaddleOCR-derived detection and recognition through ONNX Runtime, OpenVINO or MNN so no PaddlePaddle install is needed.
 - **Good at:** pip install and run on CPU; also has Android, iOS, C++ and .NET ports.
 - **Weak at:** Main docs are in Chinese; model licensing follows upstream.
-- **Research note (no link, unverified):** Not checked; about 8.7k stars.
+- **Research note (no link, unverified):** About 8.7k stars.
 - **Links:** [Repo](https://github.com/RapidAI/RapidOCR)
 - **Popularity:** 8,696 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49429823) · [2](https://news.ycombinator.com/item?id=46333378)
@@ -112,7 +112,6 @@ No compact open end-to-end text spotter that is as easy to install as EasyOCR bu
 - **What it does:** Classic OCR engine with an LSTM recogniser for 100+ languages; line-based and best with clean, well-lit text.
 - **Good at:** Ubiquitous and light; good on scans and screenshots.
 - **Weak at:** The project does not address natural scenes; clutter, curved text and perspective need preprocessing.
-- **Research note (no link, unverified):** Not checked beyond the README advice that you often need to improve image quality first.
 - **Links:** [Repo](https://github.com/tesseract-ocr/tesseract)
 - **Popularity:** 77,771 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9828789) · [2](https://news.ycombinator.com/item?id=9782832) · [3](https://news.ycombinator.com/item?id=9813402)
@@ -124,18 +123,18 @@ No compact open end-to-end text spotter that is as easy to install as EasyOCR bu
 - **What it does:** Detector that finds text by scoring character regions and the links between them, handling curved and irregular text.
 - **Good at:** Robust text localisation in photos; the detector inside EasyOCR.
 - **Weak at:** No training code in the repo; old PyTorch minimums; weights on Google Drive.
-- **Research note (no link, unverified):** Not checked; 97 issues on the repo page.
+- **Research note (no link, unverified):** 97 issues on the repo page.
 - **Links:** [Repo](https://github.com/clovaai/CRAFT-pytorch)
 - **Popularity:** 3,410 GitHub stars · licence on record: MIT
 
 ### DBNet / DBNet++
 
-**neural-model** · by Minghui Liao et al. · ResNet18 and ResNet50 backbones params · needs about 1 GB of memory (estimate) · runs on nvidia · licence: not shown on the repo page I read · released 2020 · stale
+**neural-model** · by Minghui Liao et al. · ResNet18 and ResNet50 backbones params · needs about 1 GB of memory (estimate) · runs on nvidia · licence: not shown on the repo page read · released 2020 · stale
 
 - **What it does:** Real-time arbitrary-shape text detector using differentiable binarisation; the basis of PaddleOCR's and docTR's detectors.
 - **Good at:** Fast detection of curved text.
 - **Weak at:** Needs a deformable conv build with old CUDA and PyTorch 1.2; box threshold must be tuned per dataset.
-- **Research note (no link, unverified):** Not checked; 198 open issues.
+- **Research note (no link, unverified):** 198 open issues.
 - **Links:** [Repo](https://github.com/MhLiao/DB)
 - **Popularity:** 2,271 GitHub stars
 

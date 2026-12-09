@@ -51,7 +51,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **What it does:** Object-detection model for screen elements uploaded in late November 2026.
 - **Good at:** Another open detector option.
 - **Weak at:** No documented training data or evaluation was read; AGPL; zero downloads at time of research.
-- **Research note (no link, unverified):** Brand new; no discussion.
+- **Research note (no link, unverified):** Brand new.
 - **Links:** [Hugging Face](https://huggingface.co/arthuryeti/advnt-screen-parser)
 - **Family** (as declared on Hugging Face): quantized from [Ultralytics/YOLO11](https://huggingface.co/Ultralytics/YOLO11)
 - **Popularity:** 5 Hugging Face likes · licence on record: agpl-3.0
@@ -102,7 +102,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **What it does:** Coordinate-free GUI grounding: instead of generating pixel numbers, an attention head points at the target region; a 2B verifier model re-checks candidates.
 - **Good at:** Avoids the pixel-coordinate errors that plague generic VLMs; MIT; sizes from 2B.
 - **Weak at:** Grounding only (no agent loop); needs Qwen2-VL/2.5-VL runtime.
-- **What people say:** A 2026 grounding paper lists it as a coordinate-free specialist compared with UI-TARS-1.5-7B; no practitioner threads read.
+- **What people say:** A 2026 grounding paper lists it as a coordinate-free specialist compared with UI-TARS-1.5-7B.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/GUI-Actor-3B-Qwen2.5-VL) · [Repo](https://github.com/microsoft/GUI-Actor)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b)
 - **Discussion:** [1](https://arxiv.org/pdf/2610.05185)
@@ -165,6 +165,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **What it does:** Computer-use agent that reads screenshots and emits actions. Official weights are bf16 (about 64 GB); the 20 GB figure assumes a community Q4 build, none seen by me.
 - **Good at:** Open GUI agent at 32B.
 - **Weak at:** No official quant; Q4 estimate unverified.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/xlangai/OpenCUA-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct)
 - **Popularity:** 29 Hugging Face likes · 258 recent downloads · licence on record: mit
@@ -177,7 +178,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **What it does:** Open computer-use agent and GUI grounding model fine-tuned from Qwen2.5-VL-7B on the AgentNet dataset.
 - **Good at:** Open data and recipe; grounding plus action planning.
 - **Weak at:** Needs quantising for 16 GB; custom code.
-- **Research note (no link, unverified):** About 460K downloads; no forum thread read.
+- **Research note (no link, unverified):** About 460K downloads.
 - **Links:** [Hugging Face](https://huggingface.co/xlangai/OpenCUA-7B) · [Paper](https://arxiv.org/abs/2508.09123)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL 3B / 7B](../vision/small-vision-language-models-image-chat.md#qwen25-vl-3b--7b)
 - **Popularity:** 34 Hugging Face likes · 10,598 recent downloads · licence on record: mit
@@ -225,6 +226,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **What it does:** General VLM with trained GUI-agent and screen-reading skills.
 - **Good at:** Screen understanding plus grounding.
 - **Weak at:** Not a dedicated action model.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
@@ -236,7 +238,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **What it does:** YOLO11-L detector with 55 UI element classes (button, navigation bar, table, chart, text input and more) trained at 1280 px on over a million web screenshots (ScreenParse v2).
 - **Good at:** Dense, many-class element detection for web pages with an open dataset behind it.
 - **Weak at:** Web-centric, not mobile or desktop apps; licence statement versus YOLO11 base needs checking.
-- **Research note (no link, unverified):** Small adoption so far (about a thousand downloads); no community threads found.
+- **Research note (no link, unverified):** Small adoption so far (about a thousand downloads).
 - **Links:** [Hugging Face](https://huggingface.co/docling-project/ScreenParser) · [Paper](https://arxiv.org/abs/2602.14276)
 - **Popularity:** 16 Hugging Face likes · 3,620 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ScreenParser is a YOLO-based UI element detector fine-tuned on ScreenParse, a large-scale dataset of web page screenshots with dense UI annotations across 55 UI element classes.” “ScreenParser is a YOLO11-Large model fine-tuned at 1280px resolution on ScreenParse v2.” [source](https://huggingface.co/docling-project/ScreenParser)
@@ -309,6 +311,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **What it does:** Universal visual grounding model that converts a text description of a screen element into its coordinates, used with a separate planner LLM.
 - **Good at:** Pairs with any planner model; GGUF builds exist.
 - **Weak at:** Grounding only; older.
+- **Research note (no link, unverified):** Referenced in agent papers.
 - **Links:** [Hugging Face](https://huggingface.co/osunlp/UGround-V1-2B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2-VL-2B](https://huggingface.co/Qwen/Qwen2-VL-2B)
 - **Popularity:** 11 Hugging Face likes · 1,350 recent downloads · licence on record: apache-2.0

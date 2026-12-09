@@ -80,7 +80,7 @@ Hosted personalisation services (Azure Personalizer, retired 25 August 2026) are
 - **What it does:** The three families people actually deploy: LinUCB uses a linear model per arm with an optimism bonus, Thompson sampling draws from a posterior, epsilon-greedy explores at random a fixed fraction of the time.
 - **Good at:** Simple, interpretable exploration with a few lines of code.
 - **Weak at:** Linear assumptions (LinUCB) and sensitivity to reward delay and logging mistakes.
-- **Research note (no link, unverified):** Typical advice is to start with Thompson sampling or epsilon-greedy and only add context once the baseline is logging properly. (General view; not a sampled thread.)
+- **Research note (no link, unverified):** Typical advice is to start with Thompson sampling or epsilon-greedy and only add context once the baseline is logging properly. (General view; not a sampled thread.).
 - **Links:** [Repo](https://github.com/fidelity/mabwiser)
 - **Popularity:** 300 GitHub stars · licence on record: Apache-2.0
 
@@ -91,7 +91,6 @@ Hosted personalisation services (Azure Personalizer, retired 25 August 2026) are
 - **What it does:** Builds recommender systems from multi-armed bandits on top of MABWiser, with training, scoring and evaluation tools.
 - **Good at:** Bandit-based recommenders with cold-start handling.
 - **Weak at:** Small project; licence not clearly flagged in repo metadata.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/fidelity/mab2rec)
 - **Popularity:** 162 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Mab2Rec (AAAI'24) is a Python framework for building bandit-based recommendation algorithms.” [source](https://github.com/fidelity/mab2rec)
@@ -104,7 +103,7 @@ Hosted personalisation services (Azure Personalizer, retired 25 August 2026) are
 - **What it does:** A Python library of parallel multi-armed and contextual bandits (UCB, Thompson sampling, LinUCB, epsilon-greedy and more) with a scikit-learn-style fit and predict interface.
 - **Good at:** A friendly API for classic bandit policies with simulators and tests.
 - **Weak at:** No pushes since September 2024; not a streaming engine.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/fidelity/mabwiser)
 - **Popularity:** 300 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It supports context-free, parametric and non-parametric contextual bandit models and provides built-in parallelization for both training and testing components.” [source](https://github.com/fidelity/mabwiser)
@@ -180,7 +179,7 @@ Hosted personalisation services (Azure Personalizer, retired 25 August 2026) are
 - **What it does:** An earlier Python streaming-ML package whose maintainers merged it with creme to form River.
 - **Good at:** Historical tutorials and papers.
 - **Weak at:** No pushes since late 2023.
-- **Research note (no link, unverified):** Its own repo describes it as one of the two ancestors of River, so new work goes to River. (From the repo description.)
+- **Research note (no link, unverified):** Its own repo describes it as one of the two ancestors of River, so new work goes to River. (From the repo description.).
 - **Links:** [Repo](https://github.com/scikit-multiflow/scikit-multiflow)
 - **Popularity:** 801 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/scikit-multiflow/scikit-multiflow/pull/149) · [2](https://github.com/scikit-multiflow/scikit-multiflow/pull/222) · [3](https://github.com/scikit-multiflow/scikit-multiflow/pull/122) · [4](https://github.com/scikit-multiflow/scikit-multiflow/pull/145)

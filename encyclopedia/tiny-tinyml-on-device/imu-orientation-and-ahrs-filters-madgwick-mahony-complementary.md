@@ -40,7 +40,7 @@ The filters are not missing; what is missing is an honest, shared, open comparis
 - **What it does:** Arduino AHRS library bundling Madgwick, Mahony and a Kalman option for Adafruit's IMU breakouts.
 - **Good at:** Matches Adafruit sensor drivers directly.
 - **Weak at:** Units documentation and licence were raised as issues.
-- **Research note (no link, unverified):** Issue titles ask about wrong unit documentation and a missing licence; I did not read the threads.
+- **Research note (no link, unverified):** Issue titles ask about wrong unit documentation and a missing licence.
 - **Links:** [Repo](https://github.com/adafruit/Adafruit_AHRS)
 - **Popularity:** 263 GitHub stars
 - **Discussions that name it:** [1](https://github.com/adafruit/Adafruit_AHRS/issues/21) · [2](https://github.com/adafruit/Adafruit_AHRS/issues/25)
@@ -168,7 +168,7 @@ The filters are not missing; what is missing is an honest, shared, open comparis
 - **What it does:** A newer orientation filter with gyro bias estimation and magnetic disturbance rejection, in Python, C++ and Matlab, supporting 6D and 9D fusion and an offline mode.
 - **Good at:** Long-run accuracy against gyro bias and magnetic disturbance.
 - **Weak at:** Heavier than Mahony/Madgwick; double-precision defaults cause friction on single-precision-only MCUs.
-- **Research note (no link, unverified):** Issues ask about float-only builds and implicit double promotions on embedded targets; no head-to-head thread read.
+- **Research note (no link, unverified):** Issues ask about float-only builds and implicit double promotions on embedded targets.
 - **Links:** [Repo](https://github.com/dlaidig/vqf) · [Paper](https://arxiv.org/abs/2203.17024)
 - **Popularity:** 329 GitHub stars
 - **Discussions that name it:** [1](https://github.com/dlaidig/vqf/issues/32) · [2](https://github.com/dlaidig/vqf/issues/9) · [3](https://github.com/dlaidig/vqf/issues/29) · [4](https://github.com/dlaidig/vqf/issues/12)

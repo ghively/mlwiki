@@ -94,7 +94,7 @@ No open recipe for training WakeNet models locally and no permissively licensed 
 - **What it does:** Frame-differencing motion detection and colour-threshold object tracking that run on all ESP32 chips including the ones with no AI acceleration.
 - **Good at:** Cheap triggers (is something moving, track the red ball) before spending cycles on a neural model.
 - **Weak at:** Sensitive to lighting and camera noise; no object identity.
-- **Research note (no link, unverified):** No community threads found; ESP-WHO's refactor note says its old colour-detection example is not available in the new branch.
+- **Research note (no link, unverified):** ESP-WHO's refactor note says its old colour-detection example is not available in the new branch.
 - **Links:** [Repo](https://github.com/espressif/esp-dl/tree/master/models/motion_detect)
 - **Popularity:** 1,248 GitHub stars · licence on record: MIT
 
@@ -117,7 +117,6 @@ No open recipe for training WakeNet models locally and no permissively licensed 
 - **What it does:** ESP-NN supplies optimised neural-network kernels, esp-tflite-micro is TensorFlow Lite for Microcontrollers for ESP chips, and ESP-DSP gives FFT, filters and other classical signal-processing blocks.
 - **Good at:** TFLite Micro compatibility for existing models and classical DSP (FFT, filters) before or instead of a neural net.
 - **Weak at:** ESP-DSP was last pushed in May 2026.
-- **Research note (no link, unverified):** No dedicated threads found.
 - **Links:** [Repo](https://github.com/espressif/esp-tflite-micro)
 - **Popularity:** 725 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/espressif/esp-tflite-micro/issues/30) · [2](https://github.com/espressif/esp-tflite-micro/issues/27) · [3](https://github.com/espressif/esp-tflite-micro/issues/108) · [4](https://github.com/espressif/esp-tflite-micro/pull/107)
@@ -129,7 +128,6 @@ No open recipe for training WakeNet models locally and no permissively licensed 
 - **What it does:** Example projects that combine wake word, command recognition and AFE for ESP32-S3 boards such as the Korvo family.
 - **Good at:** Starting point for building a voice-controlled device.
 - **Weak at:** README claim of up to 200 commands is older than ESP-SR's 300; ESP32-S3 recommended.
-- **Research note (no link, unverified):** No notable threads found.
 - **Links:** [Repo](https://github.com/espressif/esp-skainet)
 - **Popularity:** 1,009 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “ESP-Skainet is Espressif's intelligent voice assistant, which currently supports the Wake Word Engine and Speech Commands Recognition.” “ESP-Skainet enables convenient development of wake word detection and speech command recognition applications based on Espressif's ESP32 series chips.” [source](https://github.com/espressif/esp-skainet)
@@ -192,8 +190,8 @@ No open recipe for training WakeNet models locally and no permissively licensed 
 
 - **What it does:** A TensorFlow wake word training framework using synthetic sample generation, aimed at microcontrollers; an open alternative to Espressif's closed wake word training.
 - **Good at:** Training your own wake word with open code and running it as a TFLite Micro model on ESP32-S3 devices.
-- **Weak at:** I did not verify device support or accuracy claims beyond the repo description.
-- **What people say:** A Show HN in February 2024 introduced it as a TensorFlow Lite for microcontrollers model; I found no deeper discussion.
+- **Weak at:** The research did not verify device support or accuracy claims beyond the repo description.
+- **What people say:** A Show HN in February 2024 introduced it as a TensorFlow Lite for microcontrollers model.
 - **Links:** [Repo](https://github.com/kahrendt/microWakeWord)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=39462845)
 - **Popularity:** 46 GitHub stars · licence on record: Apache-2.0
@@ -206,7 +204,7 @@ No open recipe for training WakeNet models locally and no permissively licensed 
 - **What it does:** Recognises up to 300 Chinese or English spoken commands you add at run time as text, with no retraining; mn7 is the newest and the only version on ESP32-P4 and ESP32-S31, while ESP32-S3 also supports mn5q8 and mn6.
 - **Good at:** Smart-home style commands (turn on the bedroom light) completely offline on a microcontroller.
 - **Weak at:** Chinese and English only; limited command count; no free-form speech (use a cloud or larger ASR for that).
-- **Research note (no link, unverified):** ESP-Skainet ships WakeNet plus MultiNet examples; no threads found comparing it with other open command recognisers.
+- **Research note (no link, unverified):** ESP-Skainet ships WakeNet plus MultiNet examples.
 - **Links:** [Repo](https://github.com/espressif/esp-sr) · [Home](https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/speech_command_recognition/README.html)
 - **Popularity:** 1,599 GitHub stars
 - **Discussions that name it:** [1](https://github.com/espressif/esp-sr/issues/102) · [2](https://github.com/espressif/esp-sr/issues/100)
@@ -218,7 +216,7 @@ No open recipe for training WakeNet models locally and no permissively licensed 
 - **What it does:** On-device recognition of Chinese, English and 46 Latin-script languages from camera frames on an ESP32-P4.
 - **Good at:** Reading labels, meters and signs without a network.
 - **Weak at:** ESP32-P4 only.
-- **Research note (no link, unverified):** New in July 2026, with an ESP-WHO example; no forum threads yet.
+- **Research note (no link, unverified):** New in July 2026, with an ESP-WHO example.
 - **Links:** [Repo](https://github.com/espressif/esp-dl/tree/master/models/pp_ocr_v6)
 - **Popularity:** 1,248 GitHub stars · licence on record: MIT
 

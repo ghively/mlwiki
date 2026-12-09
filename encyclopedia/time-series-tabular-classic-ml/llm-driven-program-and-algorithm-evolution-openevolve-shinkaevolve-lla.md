@@ -35,6 +35,7 @@ No small local model has been shown to be the right mutation engine; frameworks 
 - **What it does:** Co-evolves natural-language thoughts and code with an LLM to design heuristics, with 33 example tasks including TSP construction and bin packing. A local mode lets you point at your own inference server.
 - **Good at:** Automatic heuristic design for classic combinatorial problems.
 - **Weak at:** Remote OpenAI-compatible APIs are the recommended path; the local server must follow a specific POST format.
+- **Research note (no link, unverified):** News in the README mentions an ICML 2024 oral and a 2026 competition result.
 - **Links:** [Repo](https://github.com/FeiLiu36/EoH)
 - **Popularity:** 384 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “EOH introduces a novel paradigm that leverages the synergy between Large Language Models (LLMs) and Evolutionary Computation (EC) for Automatic Heuristic Design (AHD).” [source](https://github.com/FeiLiu36/EoH)
@@ -47,6 +48,7 @@ No small local model has been shown to be the right mutation engine; frameworks 
 - **What it does:** Genetic-Pareto reflective evolution of any text artifact (prompts, code, agent architectures) using an LLM to read execution traces and propose improvements, with an optimize_anything API.
 - **Good at:** Prompt and config optimisation with few evaluations; also ships as an agent skill.
 - **Weak at:** No dedicated local-model guide on the repo page; mostly shown with API models and some open models in case studies.
+- **Research note (no link, unverified):** About 7.7k stars with active Discord and Slack communities.
 - **Links:** [Repo](https://github.com/gepa-ai/gepa)
 - **Popularity:** 7,680 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “GEPA (Genetic-Pareto) is a framework for optimizing any system with textual parameters against any evaluation metric.” “Unlike RL or gradient-based methods that collapse execution traces into a single scalar reward, GEPA uses LLMs to *read* full execution traces — error messages, profiling data, reasoning logs — to diagnose *why* a candidate failed and propose targeted fixes.” [source](https://github.com/gepa-ai/gepa)
@@ -114,6 +116,7 @@ No small local model has been shown to be the right mutation engine; frameworks 
 - **What it does:** Evolution Through Large Models: quality-diversity search (MAP-Elites variants) with LLM mutation and crossover for code and text, with local Hugging Face Transformers support.
 - **Good at:** Reference implementation of LLM-mutation quality-diversity ideas.
 - **Weak at:** Small, quiet repo (about 124 commits, no releases) compared with newer AlphaEvolve-style frameworks.
+- **Research note (no link, unverified):** Superseded in practice by newer frameworks.
 - **Links:** [Repo](https://github.com/CarperAI/OpenELM)
 - **Popularity:** 748 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/CarperAI/OpenELM/pull/12) · [2](https://github.com/CarperAI/OpenELM/pull/43)

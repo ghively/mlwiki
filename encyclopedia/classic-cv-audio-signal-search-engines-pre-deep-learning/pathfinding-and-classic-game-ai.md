@@ -125,6 +125,7 @@ A Unity GOAP library (crashkonijn/GOAP) and Godot behaviour trees (LimboAI) were
 - **What it does:** Godot's built-in grid A* (AStarGrid2D with Euclidean, Manhattan, Octile and Chebyshev heuristics and four diagonal modes) and NavigationServer2D/3D with navmeshes (NavigationRegion, NavigationLink) plus agent avoidance via NavigationAgent and NavigationObstacle.
 - **Good at:** Zero-dependency navigation inside Godot for tile maps or navmeshes.
 - **Weak at:** Only inside Godot; links need custom movement scripts; obstacles influence avoidance, not pathfinding.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html)
 
 ### GraphHopper

@@ -12,7 +12,7 @@ The cleanest public example is Firefox's AI tab-group labeller: a flan-t5-base f
 
 ## What's still missing
 
-Few dedicated chat-title models and no shared evaluation; most are one-person fine-tunes. Multilingual coverage is thin. Reddit threads could not be read in this run.
+Few dedicated chat-title models and no shared evaluation; most are one-person fine-tunes. Multilingual coverage is thin.
 
 ## At a glance
 
@@ -40,6 +40,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 - **What it does:** LFM2.5-230M fine-tuned on a chat-titles dataset to give short chat titles; GGUF build available.
 - **Good at:** Drop-in small model for local chat UIs, with training script on GitHub.
 - **Weak at:** Base model licence needs checking; small user base.
+- **Research note (no link, unverified):** A couple of hundred downloads of the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/OleFranz/Chat-Titles-230M) · [Repo](https://github.com/OleFranz/Chat-Titles-230M)
 - **Family** (as declared on Hugging Face): fine-tuned from [unsloth/LFM2.5-230M](https://huggingface.co/unsloth/LFM2.5-230M)
 - **Popularity:** 2 Hugging Face likes · 32 recent downloads · licence on record: apache-2.0
@@ -64,7 +65,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 - **What it does:** 230M Liquid LFM2.5 fine-tune for generating session titles in the OpenCode coding agent, with GGUF builds.
 - **Good at:** Tiny task-specific title writer.
 - **Weak at:** Tuned for coding sessions.
-- **Research note (no link, unverified):** Seen only as GGUF uploads; no thread found.
+- **Research note (no link, unverified):** Seen only as GGUF uploads.
 - **Links:** [Hugging Face](https://huggingface.co/kth8/LFM2.5-230M-OpenCode-Title-Generator-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [kth8/LFM2.5-230M-OpenCode-Title-Generator](https://huggingface.co/kth8/LFM2.5-230M-OpenCode-Title-Generator)
 - **Popularity:** 2 Hugging Face likes · 140 recent downloads · licence on record: other
@@ -129,7 +130,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 - **What it does:** A 4.1 MB quantised model that turns a prompt into a 3 to 8 word Title Case title in tens of milliseconds, with engines for Rust, C, Python, Wasm and a CLI.
 - **Good at:** Extremely small and deterministic; around 25 MB of memory; runs in a browser tab.
 - **Weak at:** English only; reads only about the first thousand characters; quality judged only by the author against his own earlier version.
-- **Research note (no link, unverified):** Author reports v2 wins about two thirds of decided pairs against v1.5; early, little outside feedback.
+- **Research note (no link, unverified):** Author reports v2 wins about two thirds of decided pairs against v1.5.
 - **Links:** [Hugging Face](https://huggingface.co/Cyronius/titler) · [Repo](https://github.com/Cyronius/model-experiments) · [Home](https://cyronius.github.io/model-experiments/titler/)
 - **Popularity:** 4 GitHub stars · 3 Hugging Face likes · 1,261 recent downloads · licence on record: apache-2.0
 
@@ -140,6 +141,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 - **What it does:** flan-t5-small fine-tuned on 10,000 examples for short chat titles using a 'short title:' prefix.
 - **Good at:** Easy CPU deployment through Transformers.
 - **Weak at:** Small training set; short-conversation focus.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Dafilab/chat-title-generator)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/flan-t5-small](https://huggingface.co/google/flan-t5-small)
 - **Popularity:** 3 Hugging Face likes · 15 recent downloads · licence on record: apache-2.0
@@ -152,6 +154,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 - **What it does:** Title and headline generation for Japanese, Italian, Arabic and other languages.
 - **Good at:** Language-specific options where English models fail.
 - **Weak at:** 2022 vintage and uneven maintenance.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/sonoisa/t5-base-japanese-title-generation)
 - **Popularity:** 4 Hugging Face likes · 388 recent downloads · licence on record: cc-by-sa-4.0
 
@@ -183,4 +186,4 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 - github.com/mozilla/smart-tab-grouping
 - Open WebUI and LibreChat title settings (issues)
 - huggingface.co/LiquidAI and google gemma small models
-- r/LocalLLaMA and r/OpenWebUI (not directly readable by this run)
+- r/LocalLLaMA and r/OpenWebUI (not directly readable by)

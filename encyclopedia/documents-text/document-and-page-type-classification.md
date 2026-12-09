@@ -48,7 +48,7 @@ No open model covers modern business document types (contracts, utility bills, b
 - **What it does:** Small image classifier that tells chart types apart from other images.
 - **Good at:** Quick filter in front of chart-to-table extraction.
 - **Weak at:** Limited classes; narrow training data.
-- **Research note (no link, unverified):** Few downloads and no discussions; the Docling classifier covers similar ground.
+- **Research note (no link, unverified):** Few downloads; the Docling classifier covers similar ground.
 - **Links:** [Hugging Face](https://huggingface.co/StephanAkkerman/chart-recognizer)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/efficientnet_b0.ra_in1k](https://huggingface.co/timm/efficientnet_b0.ra_in1k)
 - **Popularity:** 10 Hugging Face likes · 562 recent downloads · licence on record: mit
@@ -71,7 +71,7 @@ No open model covers modern business document types (contracts, utility bills, b
 - **What it does:** Large DiT variant fine-tuned on RVL-CDIP page types.
 - **Good at:** Higher capacity than the base model for fine-grained page types.
 - **Weak at:** Slower; fewer downloads suggests most people choose the base model.
-- **Research note (no link, unverified):** Little separate discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/dit-large-finetuned-rvlcdip) · [Repo](https://github.com/microsoft/unilm)
 - **Popularity:** 22,254 GitHub stars · 10 Hugging Face likes · 775 recent downloads · licence on record: mit
 

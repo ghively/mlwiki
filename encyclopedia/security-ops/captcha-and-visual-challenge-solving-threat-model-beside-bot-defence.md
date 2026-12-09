@@ -8,11 +8,11 @@ Models and tools that read, click or drag their way through text, image-grid, sl
 
 ## State of play
 
-Classic text CAPTCHAs are solved by small OCR models: fine-tuned TrOCR checkpoints, CRNNs and the popular ddddocr library run on CPU through ONNX. Image-grid and click challenges are now handled by open vision-language models; the CaptchaKraken family fine-tunes small Qwen3.5 models (0.8B to 9B) that run locally through llama.cpp. A 2024 paper reported that YOLO-style models could pass Google's reCAPTCHAv2 image challenges and that the system leans heavily on cookies and browser history. Defenders have moved toward proof-of-work and behavioural checks (Cap, ALTCHA, Anubis), and away from pure image puzzles. This is a dual-use area: I list only openly published tools and describe what they are, without setup recipes.
+Classic text CAPTCHAs are solved by small OCR models: fine-tuned TrOCR checkpoints, CRNNs and the popular ddddocr library run on CPU through ONNX. Image-grid and click challenges are now handled by open vision-language models; the CaptchaKraken family fine-tunes small Qwen3.5 models (0.8B to 9B) that run locally through llama.cpp. A 2024 paper reported that YOLO-style models could pass Google's reCAPTCHAv2 image challenges and that the system leans heavily on cookies and browser history. Defenders have moved toward proof-of-work and behavioural checks (Cap, ALTCHA, Anubis), and away from pure image puzzles. This is a dual-use area: the research lists only openly published tools and describe what they are, without setup recipes.
 
 ## What's still missing
 
-There is no open, independent measure of how well current defences hold up against local VLM solvers; claims come from the tool authors. Not covered: commercial solving services (cloud), which are out of scope. I did not find Reddit or Hacker News threads in this pass because web search was unavailable; community voice is from issue trackers.
+There is no open, independent measure of how well current defences hold up against local VLM solvers; claims come from the tool authors. Not covered: commercial solving services (cloud), which are out of scope. The research did not find Reddit or Hacker News threads because web search was unavailable; community voice is from issue trackers.
 
 ## At a glance
 
@@ -133,7 +133,7 @@ There is no open, independent measure of how well current defences hold up again
 - **What it does:** A Hub-hosted vision-language model for CAPTCHA tasks with a community GGUF quantisation from mradermacher; the card is empty.
 - **Good at:** Permissive licence; quantised builds fit a 16 GB machine.
 - **Weak at:** No documentation, challenge types or evaluation; the base model is not named on the card.
-- **What people say:** Modest downloads. Treat the 6 GB footprint as my estimate for a Q4 GGUF.
+- **What people say:** Modest downloads. Treat the 6 GB footprint as an estimate for a Q4 GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/ATH-MaaS/CaptchaMind-7B)
 - **Discussion:** [1](https://huggingface.co/ATH-MaaS/CaptchaMind-7B)
 - **Popularity:** 7 Hugging Face likes · 148 recent downloads · licence on record: apache-2.0
@@ -195,7 +195,7 @@ There is no open, independent measure of how well current defences hold up again
 - **What it does:** TrOCR-base-printed fine-tuned on a Kaggle text-CAPTCHA dataset.
 - **Good at:** Reading that dataset's style; an example of how cheap fine-tuning is.
 - **Weak at:** The author calls it a demonstration; the training data has its own licence terms.
-- **What people say:** Used mostly as a tutorial starting point; no notable threads.
+- **What people say:** Used mostly as a tutorial starting point.
 - **Links:** [Hugging Face](https://huggingface.co/DunnBC22/trocr-base-printed_captcha_ocr)
 - **Discussion:** [1](https://huggingface.co/DunnBC22/trocr-base-printed_captcha_ocr)
 - **Popularity:** 9 Hugging Face likes · 483 recent downloads · licence on record: mit

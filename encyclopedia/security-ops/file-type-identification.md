@@ -63,6 +63,7 @@ No model reliably says 'unknown' on formats it has not seen or resists adversari
 - **What it does:** Identifies file formats and detects compilers, linkers, packers and protectors using a signature database and DiE-JS scripts, with an optional PE heuristic engine; GUI (die), CLI (diec) and scanner-only (diel) on Windows, Linux and macOS.
 - **Good at:** The standard for 'what packed or built this executable'; scriptable.
 - **Weak at:** Signatures lag new protectors; static only.
+- **Research note (no link, unverified):** The repository has about 12,000 stars and was updated this week.
 - **Links:** [Repo](https://github.com/horsicq/Detect-It-Easy)
 - **Popularity:** 12,059 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Detect It Easy (DiE) is a cross-platform tool for file identification and static inspection, used by malware analysts, cybersecurity experts, and reverse engineers.” “It combines native format parsers with an extensible DiE-JS analysis layer, supporting both compact signatures and multi-stage static analysis across Windows, Linux, and MacOS.” [source](https://github.com/horsicq/Detect-It-Easy)
@@ -166,6 +167,7 @@ No model reliably says 'unknown' on formats it has not seen or resists adversari
 - **What it does:** Identifies files by matching against a database of user-trained binary definitions (22,881 types per its site in January 2026), with a Python 3 version and a Windows installer; definitions update separately.
 - **Good at:** Very wide coverage of obscure formats, with a probability list rather than a single guess.
 - **Weak at:** Not for commercial use; the definition pack is the value and it is separate from the tool.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://mark0.net/soft-trid-e.html)
 
 ## Where to watch

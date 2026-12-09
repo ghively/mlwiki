@@ -63,7 +63,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Visual or visual-inertial SLAM that uses a CNN for keypoints and structural lines, built to survive lighting change, with TensorRT acceleration and a relocalisation pipeline.
 - **Good at:** Robust to short- and long-term illumination change; reported real-time on PC and embedded.
 - **Weak at:** GPL-3.0; Jetson deployment is involved because of ROS and custom operators; needs CUDA 12.1 and TensorRT.
-- **Research note (no link, unverified):** No forum thread read. Page notes a Jetson port needs a third-party guide.
+- **Research note (no link, unverified):** Page notes a Jetson port needs a third-party guide.
 - **Links:** [Repo](https://github.com/sair-lab/AirSLAM)
 - **Popularity:** 1,226 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Our system adopts a hybrid approach that combines deep learning techniques for feature detection and matching with traditional backend optimization methods.” “Specifically, we propose a unified convolutional neural network (CNN) that simultaneously extracts keypoints and structural lines.” [source](https://github.com/sair-lab/AirSLAM)
@@ -75,7 +75,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Visual-inertial odometry and mapping built on non-linear factor recovery, with camera and IMU calibration tools; GitHub is a mirror and development issues go to GitLab.
 - **Good at:** Efficient, accurate VIO with good calibration tooling and a permissive licence.
 - **Weak at:** Smaller community, research-style code.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/VladyslavUsenko/basalt)
 - **Popularity:** 1,045 GitHub stars · licence on record: BSD-3-Clause
 
@@ -113,7 +113,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** A lighter deep visual odometry that tracks sparse image patches instead of dense depth, with a SLAM extension adding loop closure.
 - **Good at:** Far lighter on GPU memory than DROID-SLAM, MIT licence.
 - **Weak at:** Still GPU-bound; sparse output only.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/princeton-vl/DPVO)
 - **Popularity:** 1,154 GitHub stars · licence on record: MIT
 
@@ -214,7 +214,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** A lidar odometry pipeline that aims to work on most sensors without parameter tuning, with Python and ROS 2 wrappers.
 - **Good at:** Genuinely low-config: point it at a lidar dataset and get a trajectory; MIT licence.
 - **Weak at:** Odometry, not a full loop-closing SLAM system.
-- **Research note (no link, unverified):** No forum thread read for this entry; its README advertises that it works in most cases without tuning any parameter.
+- **Research note (no link, unverified):** Its README advertises that it works in most cases without tuning any parameter.
 - **Links:** [Repo](https://github.com/PRBonn/kiss-icp)
 - **Popularity:** 2,397 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/PRBonn/kiss-icp/pull/252) · [2](https://github.com/PRBonn/kiss-icp/pull/318)
@@ -240,7 +240,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Real-time dense monocular SLAM that uses MASt3R two-view priors for matching and pointmaps, producing consistent dense reconstructions from plain video without known intrinsics.
 - **Good at:** Dense maps from a webcam-style video stream, handles unknown cameras.
 - **Weak at:** Non-commercial; needs a real GPU and the README documents shared-memory multiprocessing problems.
-- **Research note (no link, unverified):** No forum thread read for this entry. The README points users to a GitHub issue about a shared-memory problem and tells them to disable multiprocessing as a workaround.
+- **Research note (no link, unverified):** The README points users to a GitHub issue about a shared-memory problem and tells them to disable multiprocessing as a workaround.
 - **Links:** [Repo](https://github.com/rmurai0610/MASt3R-SLAM)
 - **Popularity:** 3,265 GitHub stars
 
@@ -318,7 +318,6 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** C++ library for point cloud filtering, registration, segmentation and surface reconstruction.
 - **Good at:** Long-standing non-neural point cloud toolbox, commercial use allowed.
 - **Weak at:** Large API; C++ build effort.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/PointCloudLibrary/pcl)
 - **Popularity:** 11,242 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Point Cloud Library (PCL) is a standalone, large scale, open project for 2D/3D image and point cloud processing.” [source](https://github.com/PointCloudLibrary/pcl)
@@ -434,7 +433,6 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Direct SLAM methods that use image intensities instead of feature descriptors: LSD-SLAM builds semi-dense maps from monocular video and DSO is a sparse direct visual odometry.
 - **Good at:** Work in low-texture scenes where feature detectors fail, and were influential for later learned systems.
 - **Weak at:** No code push since 2023 and 2024; need photometric calibration, GPL.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/JakobEngel/dso)
 - **Popularity:** 2,459 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=12947309) · [2](https://github.com/JakobEngel/dso/issues/55) · [3](https://github.com/JakobEngel/dso/issues/22)
@@ -458,7 +456,6 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Classic 2D laser SLAM: GMapping uses a Rao-Blackwellised particle filter with odometry, Hector SLAM scan-matches without odometry.
 - **Good at:** Run on tiny computers, beginner-friendly ROS tutorials.
 - **Weak at:** Superseded by slam_toolbox for new ROS 2 work.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/tu-darmstadt-ros-pkg/hector_slam)
 - **Popularity:** 747 GitHub stars
 - **Discussions that name it:** [1](https://github.com/tu-darmstadt-ros-pkg/hector_slam/issues/62) · [2](https://github.com/tu-darmstadt-ros-pkg/hector_slam/issues/33) · [3](https://github.com/tu-darmstadt-ros-pkg/hector_slam/pull/86) · [4](https://github.com/tu-darmstadt-ros-pkg/hector_slam/pull/87) · [5](https://github.com/tu-darmstadt-ros-pkg/hector_slam/pull/45)
@@ -470,7 +467,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Calibration toolbox for multi-camera, camera-IMU, multi-IMU and rolling-shutter parameters, used to feed SLAM systems such as Basalt and OpenVINS.
 - **Good at:** Spatial and temporal camera-IMU calibration.
 - **Weak at:** ROS1 only; last news entry on the page is November 2022.
-- **Research note (no link, unverified):** No forum thread read. Page shows 119 open issues.
+- **Research note (no link, unverified):** Page shows 119 open issues.
 - **Links:** [Repo](https://github.com/ethz-asl/kalibr)
 - **Popularity:** 5,849 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Rolling Shutter Camera Calibration: Full intrinsic calibration (projection, distortion and shutter parameters) of rolling shutter cameras.” [source](https://github.com/ethz-asl/kalibr)
@@ -495,7 +492,6 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Optimisation-based visual-inertial estimators for monocular and stereo cameras, with loop closure and GPS fusion in VINS-Fusion.
 - **Good at:** Popular drone-research baselines with ROS packages.
 - **Weak at:** No code pushes since 2024; ROS 1 era, GPL.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion)
 - **Popularity:** 4,803 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “VINS-Fusion is an optimization-based multi-sensor state estimator, which achieves accurate self-localization for autonomous applications (drones, cars, and AR/VR).” [source](https://github.com/HKUST-Aerial-Robotics/VINS-Fusion)

@@ -84,7 +84,7 @@ No independent, neutral benchmark across heuristic extractors and the new small-
 - **What it does:** Service that converts a URL into LLM-friendly Markdown; the open repo is the stateless branch of the codebase behind r.jina.ai and can run locally with optional bucket caching.
 - **Good at:** Quick URL-to-Markdown for agents, including search wrapper.
 - **Weak at:** The convenient path is the hosted API, which is not local; the open branch strips the SaaS storage layer.
-- **Research note (no link, unverified):** Very popular repository; no specific self-hosting thread was read.
+- **Research note (no link, unverified):** Very popular repository.
 - **Links:** [Repo](https://github.com/jina-ai/reader)
 - **Popularity:** 12,302 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47048097) · [2](https://news.ycombinator.com/item?id=45410473) · [3](https://news.ycombinator.com/item?id=45329347) · [4](https://news.ycombinator.com/item?id=45066472) · [5](https://github.com/jina-ai/reader/issues/1237)
@@ -213,7 +213,6 @@ No independent, neutral benchmark across heuristic extractors and the new small-
 - **What it does:** Python port of the Java Boilerpipe boilerplate-removal algorithms with several extractor presets.
 - **Good at:** Simple, fast block classification.
 - **Weak at:** No release activity since 2024; weaker than newer extractors.
-- **Research note (no link, unverified):** No specific thread read.
 - **Links:** [Repo](https://github.com/jmriebold/BoilerPy3)
 - **Popularity:** 96 GitHub stars
 - **Discussions that name it:** [1](https://github.com/jmriebold/BoilerPy3/pull/8) · [2](https://github.com/jmriebold/BoilerPy3/issues/2) · [3](https://github.com/jmriebold/BoilerPy3/issues/4) · [4](https://github.com/jmriebold/BoilerPy3/pull/5)
@@ -225,7 +224,6 @@ No independent, neutral benchmark across heuristic extractors and the new small-
 - **What it does:** Machine-learning (scikit-learn) block classifier for main-content extraction from a research line before neural methods.
 - **Good at:** Trainable on your own labelled pages.
 - **Weak at:** Dated Python dependencies and little recent activity.
-- **Research note (no link, unverified):** No specific thread read.
 - **Links:** [Repo](https://github.com/dragnet-org/dragnet)
 - **Popularity:** 1,275 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/dragnet-org/dragnet/issues/33) · [2](https://github.com/dragnet-org/dragnet/issues/60) · [3](https://github.com/dragnet-org/dragnet/pull/52)

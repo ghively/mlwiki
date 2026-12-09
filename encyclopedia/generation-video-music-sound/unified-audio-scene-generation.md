@@ -33,6 +33,7 @@ Almost no practical open unified generator: current options are 16 kHz or short-
 - **What it does:** Anything-to-audio and music generation: takes text, video, image, music or audio prompts and produces general audio or music in one diffusion transformer. Newer MAF and Turbo variants exist.
 - **Good at:** Video-to-music and video-to-audio, plus text prompts, in one model.
 - **Weak at:** Non-commercial; does not synthesize speech from a transcript as a main feature; setup uses stable-audio-tools on old Python.
+- **Research note (no link, unverified):** Cited at ICLR 2026.
 - **Links:** [Hugging Face](https://huggingface.co/HKUSTAudio/AudioX) · [Repo](https://github.com/ZeyueT/AudioX) · [Paper](https://arxiv.org/abs/2503.10522) · [Home](https://zeyuet.github.io/AudioX/)
 - **Popularity:** 1,558 GitHub stars · 138 Hugging Face likes · licence on record: cc-by-nc-4.0
 - **Discussions that name it:** [1](https://github.com/ZeyueT/AudioX/issues/6) · [2](https://github.com/ZeyueT/AudioX/issues/34)
@@ -58,6 +59,7 @@ Almost no practical open unified generator: current options are 16 kHz or short-
 - **What it does:** Generates synchronized sound effects from video, text or both. Not a unified speech and music model, but included as the closest widely used neighbour; the XL release added offload inference to cut memory and an 8-bit MLX port exists.
 - **Good at:** Video-synced sound effects and ambience.
 - **Weak at:** Effects only (no speech or music); restrictive licence.
+- **Research note (no link, unverified):** Moderate use.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanVideo-Foley)
 - **Popularity:** 182 Hugging Face likes · 1,342 recent downloads · licence on record: other
 
@@ -68,7 +70,7 @@ Almost no practical open unified generator: current options are 16 kHz or short-
 - **What it does:** Generates 16 kHz mono audio scenes combining speech (with speaker, emotion and style tags), music, sound effects and environment from a structured multi-field caption; length is chosen by a learned stop head. Weights are 11.5 GB in fp32; footprint is an estimate for half precision.
 - **Good at:** One-prompt mixed scenes with controllable speech content and nine languages with emotion control.
 - **Weak at:** 16 kHz mono only; needs trust_remote_code and exact tags; quality claims are the authors' own; no hosted provider.
-- **What people say:** Only one community post so far, a Hugging Face demo built by a user; too new for detailed feedback.
+- **What people say:** Only one community post so far, a Hugging Face demo built by a user.
 - **Links:** [Hugging Face](https://huggingface.co/mispeech/midashenglm-gen) · [Repo](https://github.com/xiaomi-research/midashenglm-gen) · [Paper](https://arxiv.org/abs/2608.11804) · [Home](https://xingws.github.io/midashenglm-gen-demo/)
 - **Discussion:** [1](https://github.com/xiaomi-research/midashenglm-gen/issues/1)
 - **Popularity:** 103 GitHub stars · 48 Hugging Face likes · 475 recent downloads · licence on record: apache-2.0
@@ -82,7 +84,7 @@ Almost no practical open unified generator: current options are 16 kHz or short-
 - **What it does:** Latent diffusion text-to-audio that can produce sound effects, human speech and music from a text prompt, with a separate music-only checkpoint. Part of Hugging Face diffusers. Footprint is an estimate for the 1.1B model in fp16.
 - **Good at:** Easy to run, supported in diffusers, covers all three kinds of audio in one model.
 - **Weak at:** Speech is far less intelligible than dedicated TTS; short clips; non-commercial; 2023 technology.
-- **Research note (no link, unverified):** Used as a baseline; remains the most downloaded unified generator by a margin but no current threads read.
+- **Research note (no link, unverified):** Used as a baseline; remains the most downloaded unified generator by a margin.
 - **Links:** [Hugging Face](https://huggingface.co/cvssp/audioldm2) · [Paper](https://arxiv.org/abs/2308.05734)
 - **Popularity:** 71 Hugging Face likes · 11,729 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “AudioLDM 2 is a latent text-to-audio diffusion model capable of generating realistic audio samples given any text input.” “AudioLDM takes a text prompt as input and predicts the corresponding audio.” [source](https://huggingface.co/cvssp/audioldm2)

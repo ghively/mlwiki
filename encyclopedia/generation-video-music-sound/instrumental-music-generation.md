@@ -69,7 +69,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **What it does:** MusicGen-architecture model trained from scratch on instrumentals on a single RTX 4060 8 GB; 20 s mono at 32 kHz.
 - **Good at:** Shows how small a from-scratch instrumental model can be; Apache licence.
 - **Weak at:** 20 s limit; mono; tempo and key prompts only loosely followed.
-- **Research note (no link, unverified):** Brand new (about 30 downloads); no discussion yet.
+- **Research note (no link, unverified):** Brand new (about 30 downloads).
 - **Links:** [Hugging Face](https://huggingface.co/Maxilicious20/Instrumenta-2)
 - **Popularity:** 34 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Built on the MusicGen architecture (MusicgenForConditionalGeneration) and trained from scratch (~126M decoder parameters; using frozen google-t5/t5-base text encoder and facebook/encodec_32khz audio tokenizer components).” “Architecture: Autoregressive 4-codebook Transformer decoder (~126M parameters) with T5-base cross-attention conditioning and a 32 kHz EnCodec audio tokenizer.” [source](https://huggingface.co/Maxilicious20/Instrumenta-2)
@@ -131,6 +131,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **What it does:** Generates full songs from style lines and lyrics in several languages, growing YuE2-3B by adding ten new layers to 28 original ones.
 - **Good at:** Lyrics-to-song generation with sung vocals across many musical styles and languages, from a model that runs locally.
 - **Weak at:** Non-commercial licence only; the card gives no independent evaluation, and its listening samples are the authors' own selections.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B)
 - **Family** (as declared on Hugging Face): fine-tuned from [YuE2-3B](../generation-video-music-sound/song-generation-with-vocals.md#yue2-3b)
 - **Popularity:** 17 Hugging Face likes · 4,878 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -142,7 +143,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **What it does:** Latent diffusion with a language-of-audio intermediate, with speech, sound and music checkpoints.
 - **Good at:** Still in diffusers; handles a range of audio types.
 - **Weak at:** Short clips, dated quality, share-alike non-commercial licence.
-- **Research note (no link, unverified):** No fresh community reports found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/cvssp/audioldm2-music)
 - **Popularity:** 29 Hugging Face likes · 577 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “AudioLDM 2 is a latent text-to-audio diffusion model capable of generating realistic audio samples given any text input.” [source](https://huggingface.co/cvssp/audioldm2-music)
@@ -154,7 +155,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **What it does:** Flow-matching music model that follows chord progressions, a drum track and optionally a melody while following a text prompt.
 - **Good at:** Control by chords and drums, unusual for open models.
 - **Weak at:** Non-commercial; low usage; AudioCraft-era tooling.
-- **Research note (no link, unverified):** Almost no downloads and no recent discussion found.
+- **Research note (no link, unverified):** Almost no downloads.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/jasco-chords-drums-melody-400M)
 - **Popularity:** 3 Hugging Face likes · licence on record: cc-by-nc-4.0
 
@@ -178,7 +179,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **What it does:** A cluster of 2023 to 2024 research models: MusicLDM (beat-synchronous mixup), MAGNeT (masked non-autoregressive, 10 to 30 s) and QA-MDT (quality-aware masked diffusion).
 - **Good at:** Useful as baselines or for studying other architectures.
 - **Weak at:** None are competitive with 2026 releases; mostly non-commercial.
-- **Research note (no link, unverified):** Low download counts and no recent threads found.
+- **Research note (no link, unverified):** Low download counts.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/magnet-small-10secs)
 - **Popularity:** 26 Hugging Face likes · 151 recent downloads · licence on record: cc-by-nc-4.0
 

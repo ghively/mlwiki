@@ -53,6 +53,7 @@ No open, purpose-built small 'verifier' model with calibrated confidence; this i
 - **What it does:** Lets a local VLM be forced to output only 'yes' or 'no' or a JSON enum with a grammar or schema.
 - **Good at:** Guarantees parseable answers.
 - **Weak at:** Does not make the answer more correct.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/ggml-org/llama.cpp)
 - **Popularity:** 137,067 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The llama.cpp project is built on top of the ggml library.” [source](https://github.com/ggml-org/llama.cpp)
@@ -91,6 +92,7 @@ No open, purpose-built small 'verifier' model with calibrated confidence; this i
 - **What it does:** Answers yes/no and multiple-choice questions about a page image and an optional OCR or PDF text transcription in one forward pass, without generating text. Used for pre-OCR page triage, checking embedded PDF text layers, and flagging hallucinated text, omissions and repetition loops in OCR output.
 - **Good at:** Fast routing decisions on pages (blank, tables, equations, script, handwriting) and checking whether an existing transcription matches the page, with low per-page latency that allows many checks per page.
 - **Weak at:** Catching omissions of only one or two lines on dense pages; default threshold is miscalibrated on dense prose, so users must set thresholds on their own validation sample.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/davanstrien/ocr-decision-0.8b)
 - **Family** (as declared on Hugging Face): fine-tuned from [OmniJev/OneJev1.6-0.8B](https://huggingface.co/OmniJev/OneJev1.6-0.8B)
 - **Popularity:** 36 Hugging Face likes · 369 recent downloads · licence on record: apache-2.0
@@ -103,6 +105,7 @@ No open, purpose-built small 'verifier' model with calibrated confidence; this i
 - **What it does:** Local model runner that supports JSON-schema constrained responses with vision models.
 - **Good at:** Easy local VLM serving for Frigate or LLM Vision.
 - **Weak at:** Model-specific vision support and quantisation quirks.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/ollama/ollama)
 - **Popularity:** 188,919 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49628636) · [2](https://news.ycombinator.com/item?id=44871641) · [3](https://news.ycombinator.com/item?id=44651850) · [4](https://news.ycombinator.com/item?id=43111708)
@@ -114,6 +117,7 @@ No open, purpose-built small 'verifier' model with calibrated confidence; this i
 - **What it does:** Structured-generation library (schemas, regex, choice) that constrains a model to typed answers.
 - **Good at:** Typed outputs such as bool, enum and numeric values from Transformers or vLLM VLMs.
 - **Weak at:** Adds integration work.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/dottxt-ai/outlines)
 - **Popularity:** 16,032 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Outlines guarantees structured outputs during generation — directly from any LLM.” [source](https://github.com/dottxt-ai/outlines)
@@ -176,6 +180,7 @@ No open, purpose-built small 'verifier' model with calibrated confidence; this i
 - **What it does:** Self-hosted local NVR with object detection, image classification and face recognition components that can be chained.
 - **Good at:** Fully local pipelines where a second classifier can confirm or reject a detection.
 - **Weak at:** Smaller community than Frigate.
+- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/roflcoopter/viseron)
 - **Popularity:** 3,749 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Self-hosted, local only NVR and AI Computer Vision software.” [source](https://github.com/roflcoopter/viseron)

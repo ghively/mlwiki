@@ -36,7 +36,7 @@ No open streaming generator keeps scenes coherent beyond seconds on a 16 GB card
 - **What it does:** Two-step autoregressive video diffusion models distilled from Wan2.1 that reach interactive latency at 480p, plus an optimised LingBot 1.3B for camera-controlled interaction.
 - **Good at:** Interactive-latency T2V and camera control from a small 1.3B model; training recipe published (arXiv 2611.23226).
 - **Weak at:** Research licence (Apple AMLR; code under Apple Sample Code License, LingBot parts CC BY-NC-SA 4.0), CUDA-only; the 14B FastFrames-L is shown on 8 GPUs and is too large for 16 GB.
-- **Research note (no link, unverified):** Very new; downloads are minimal but it has hundreds of likes; no forum threads found.
+- **Research note (no link, unverified):** Downloads are minimal but it has hundreds of likes.
 - **Links:** [Hugging Face](https://huggingface.co/apple/FastFrames-L) · [Paper](https://arxiv.org/abs/2611.23226) · [Home](https://huggingface.co/apple/FastFrames-S)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan-AI/Wan2.1-T2V-14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B)
 - **Popularity:** 439 Hugging Face likes · licence on record: apple-amlr

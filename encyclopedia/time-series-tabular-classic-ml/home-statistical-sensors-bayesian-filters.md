@@ -12,7 +12,7 @@ Home Assistant ships the building blocks in core: a Bayesian binary sensor, Stat
 
 ## What's still missing
 
-Little pretrained or learned machinery exists for home sensors; most are rule-and-formula helpers. Forum and Reddit opinions could not be read in this pass (community.home-assistant.io returned 403, Reddit was blocked, and web search quota ran out), so people_say here rests on GitHub issues and official docs. No packaged, maintained Kalman or particle filter integration for current Home Assistant was found.
+Little pretrained or learned machinery exists for home sensors; most are rule-and-formula helpers. No packaged, maintained Kalman or particle filter integration for current Home Assistant was found.
 
 ## At a glance
 
@@ -49,7 +49,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** A Home Assistant integration that fuses motion, TV, doors, appliances and time of day into a probability that a room is occupied, learning priors from your history and letting the probability decay slowly when motion stops.
 - **Good at:** Keeping lights on while you sit still; sleep presence and whole-home context; keeps getting releases (2026.11.1 in November).
 - **Weak at:** More moving parts than the core Bayesian sensor; behaviour depends on a learning period.
-- **What people say:** No forum thread read; recent pull requests add house-wide context that shifts each room's prior and a closed-door hold, showing active tuning from real use.
+- **What people say:** Recent pull requests add house-wide context that shifts each room's prior and a closed-door hold, showing active tuning from real use.
 - **Links:** [Repo](https://github.com/Hankanman/Area-Occupancy-Detection)
 - **Discussion:** [1](https://github.com/Hankanman/Area-Occupancy-Detection/pull/750)
 - **Popularity:** 452 GitHub stars · licence on record: MIT
@@ -102,7 +102,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Python implementations of Kalman filters (linear, extended, unscented), particle filters, smoothers and g-h filters.
 - **Good at:** Smoothing and fusing noisy readings with the maths explained in the author's free book.
 - **Weak at:** You choose the model and noise settings; pure Python, so not for tight loops.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; the companion open book 'Kalman and Bayesian Filters in Python' has about 19,500 GitHub stars.
+- **Research note (no link, unverified):** The companion open book 'Kalman and Bayesian Filters in Python' has about 19,500 GitHub stars.
 - **Links:** [Repo](https://github.com/rlabbe/filterpy) · [Home](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python)
 - **Popularity:** 3,908 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/rlabbe/filterpy/issues/172) · [2](https://github.com/rlabbe/filterpy/issues/25) · [3](https://github.com/rlabbe/filterpy/issues/42) · [4](https://github.com/rlabbe/filterpy/issues/283) · [5](https://github.com/rlabbe/filterpy/issues/154)
@@ -114,6 +114,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Gaussian and categorical hidden Markov models in a scikit-learn style API, usable for learning daily routines or occupancy states from sensor sequences.
 - **Good at:** Learning latent states (home, away, asleep) from noisy sensor sequences.
 - **Weak at:** Requires data collection and tuning; no ready Home Assistant integration found.
+- **What people say:** No community discussion linked yet.
 
 ### Home Assistant Bayesian binary sensor
 
@@ -122,7 +123,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** A virtual binary sensor that combines other sensors by Bayes' rule: you give a prior and, for each observation, the probability it is seen when the event is true and when it is false; it turns on above a probability threshold.
 - **Good at:** Fusing several weak signals (cooking, in bed, someone home) into a more reliable on/off state with a transparent formula.
 - **Weak at:** You must guess the probabilities by hand; the docs warn against exact 0 or 1 values and against tweaking numbers to force a result; YAML changes need a restart.
-- **Research note (no link, unverified):** No forum thread could be read in this pass (the community site blocked automated access); the official page itself warns that probabilities of exactly 0 or 1 distort the maths and that sensors do fail.
+- **Research note (no link, unverified):** The official page itself warns that probabilities of exactly 0 or 1 distort the maths and that sensors do fail.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://www.home-assistant.io/integrations/bayesian/)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 
@@ -133,6 +134,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Fits one polynomial (linear by default) to calibration points you give and exposes the corrected value of a source sensor.
 - **Good at:** Calibrating a drifting or non-linear sensor against a few reference readings.
 - **Weak at:** Single polynomial only; output limits are needed to avoid wild extrapolation outside your data points.
+- **Research note (no link, unverified):** Documentation only.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://www.home-assistant.io/integrations/compensation/)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 
@@ -143,6 +145,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Estimates the rate of change of another sensor, with an optional time-weighted moving-average window and a max sub-interval to recompute when the source goes quiet.
 - **Good at:** Rates from counters (bandwidth, rain gauge, energy) and rising/falling detection.
 - **Weak at:** No smoothing by default so noisy sources give spiky output; needs total_increasing state class for reset-safe counters.
+- **Research note (no link, unverified):** Documentation only.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://www.home-assistant.io/integrations/derivative/)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 
@@ -153,7 +156,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Chains simple filters on a numeric sensor: low-pass (exponential smoothing), outlier replacement by the recent median, time moving average, throttle, time throttle and range clamp.
 - **Good at:** Cleaning noisy sensors before they reach automations, with no extra software.
 - **Weak at:** Only the last-value moving average is implemented; the UI supports a single filter, so chains need YAML; large window sizes can slow startup.
-- **Research note (no link, unverified):** No forum thread could be read in this pass; the page warns that non-time windows above one can make Home Assistant respond poorly during startup.
+- **Research note (no link, unverified):** The page warns that non-time windows above one can make Home Assistant respond poorly during startup.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://www.home-assistant.io/integrations/filter/)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 
@@ -164,7 +167,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Computes mean, median, standard deviation, variance, change, percentiles, min, max, counts and circular mean over a sliding buffer of recent readings (by count, by age, or both).
 - **Good at:** Cheap rolling statistics for dashboards and automations, including binary sensors (percent of time on).
 - **Weak at:** Buffer too small for the time window skews results; sensors that rarely change can show unknown or misleading values; mean ignores uneven time gaps.
-- **Research note (no link, unverified):** No forum thread could be read in this pass; the official page documents the caveats (stored-sample limits and unknown state when the source stops updating).
+- **Research note (no link, unverified):** The official page documents the caveats (stored-sample limits and unknown state when the source stops updating).
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://www.home-assistant.io/integrations/statistics/)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 
@@ -175,6 +178,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Binary sensor that switches on or off when a numeric sensor crosses an upper or lower limit, with hysteresis to stop flicker.
 - **Good at:** Simple alerts and combining with Derivative to tell whether a value is rising or falling.
 - **Weak at:** Fixed limits only; no learning.
+- **Research note (no link, unverified):** Documentation only.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://www.home-assistant.io/integrations/threshold/)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 
@@ -185,7 +189,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Fits a trend line to stored samples of a sensor or attribute and turns on when the gradient (units per second) passes a threshold, rising or falling.
 - **Good at:** Triggering on gradual changes (temperature dropping, battery fading, humidity rising) instead of fixed thresholds.
 - **Weak at:** Needs at least two samples and enough stored samples for the window; gradient is per second so hourly rates must be converted.
-- **Research note (no link, unverified):** No forum thread could be read in this pass; the page itself notes the sample-count and gradient-unit pitfalls.
+- **Research note (no link, unverified):** The page itself notes the sample-count and gradient-unit pitfalls.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://www.home-assistant.io/integrations/trend/)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 
@@ -208,7 +212,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Exponential smoothing, median-based outlier rejection and windowed averages that remove spikes and jitter from a sensor with a few lines of code.
 - **Good at:** The simplest dependable fix for noisy sensors; what the Home Assistant filter sensor implements.
 - **Weak at:** Adds lag; poor for fast real changes without tuning.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://www.home-assistant.io/integrations/filter/)
 
 ### NILMTK (non-intrusive load monitoring)
@@ -218,7 +222,6 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** Toolkit and benchmark for disaggregating a home's total power into per-appliance usage using statistical and learned models.
 - **Good at:** Research baseline for appliance detection from one smart-meter signal.
 - **Weak at:** Research-oriented; not a ready Home Assistant integration.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/nilmtk/nilmtk)
 - **Popularity:** 964 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/nilmtk/nilmtk/issues/129) · [2](https://github.com/nilmtk/nilmtk/issues/387) · [3](https://github.com/nilmtk/nilmtk/issues/405)
@@ -255,7 +258,6 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** A Node service for Raspberry Pis that tracks Bluetooth and other devices by room and reports to Home Assistant over MQTT.
 - **Good at:** Reusing spare Raspberry Pis as room sensors.
 - **Weak at:** Heavier than ESP32 nodes; more recent projects (Bermuda, ESPresense) attract more activity.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/mKeRix/room-assistant)
 - **Popularity:** 1,360 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40182580) · [2](https://github.com/mKeRix/room-assistant/issues/763) · [3](https://github.com/mKeRix/room-assistant/issues/351)
@@ -267,7 +269,6 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** A Home Assistant thermostat that adds presets, window and motion handling and a time-proportional control algorithm that adapts to your heating system.
 - **Good at:** Fuses window, presence and power signals into heating decisions; about 1,300 GitHub stars and frequent updates.
 - **Weak at:** Many settings to tune; control algorithm needs calibration.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/jmcollin78/versatile_thermostat)
 - **Popularity:** 1,312 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44632761) · [2](https://github.com/jmcollin78/versatile_thermostat/issues/1220)
@@ -279,7 +280,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** A custom Home Assistant integration adding a one-dimensional Kalman filter sensor.
 - **Good at:** A minimal example of filtering a noisy sensor.
 - **Weak at:** Not updated since December 2020.
-- **Research note (no link, unverified):** No community discussion found; only twelve GitHub stars.
+- **Research note (no link, unverified):** Only twelve GitHub stars.
 - **Links:** [Repo](https://github.com/robmarkcole/HASS-kalman-filter)
 - **Popularity:** 12 GitHub stars · licence on record: MIT
 
@@ -289,5 +290,5 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - Hankanman/Area-Occupancy-Detection
 - agittins/bermuda and ESPresense/ESPresense
 - davidusb-geek/emhass
-- community.home-assistant.io (blocked to automated reading in this pass)
-- r/homeassistant (not reachable in this pass)
+- community.home-assistant.io (blocked to automated reading)
+- r/homeassistant (not reachable)

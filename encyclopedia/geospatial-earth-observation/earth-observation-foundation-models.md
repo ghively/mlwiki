@@ -12,7 +12,7 @@ The field now has several open families that fit a single consumer GPU or even a
 
 ## What's still missing
 
-AlphaEarth Foundations weights are not released; only the Earth Engine embedding layer exists (not verified in this run) and a community emulator called beta-earth has appeared on GitHub. There is no trusted, independent comparison of which small model suits which task, and almost none of these models ship quantized or ONNX builds for phones or browsers.
+AlphaEarth Foundations weights are not released; only the Earth Engine embedding layer exists (not verified) and a community emulator called beta-earth has appeared on GitHub. There is no trusted, independent comparison of which small model suits which task, and almost none of these models ship quantized or ONNX builds for phones or browsers.
 
 ## At a glance
 
@@ -91,7 +91,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** Self-supervised image backbones pretrained on about 493 million Maxar satellite images; the ViT-L distilled model gives dense features for segmentation, canopy or land-cover probes.
 - **Good at:** Strong frozen features for high-resolution RGB satellite and aerial work with a small linear or light head; the ViT-L fits easily on a laptop GPU.
 - **Weak at:** RGB only, so no multispectral or radar bands; gated custom licence rather than a standard open one; the 7B variant needs about 14 GB in bf16.
-- **Research note (no link, unverified):** The Hub model pages show the gated manual-approval flow and the custom licence tag; I did not find a practitioner thread comparing it to TerraMind or Prithvi.
+- **Research note (no link, unverified):** The Hub model pages show the gated manual-approval flow and the custom licence tag.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/dinov3-vitl16-pretrain-sat493m) · [Home](https://huggingface.co/facebook/dinov3-vit7b16-pretrain-sat493m)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/dinov3-vit7b16-pretrain-sat493m](https://huggingface.co/facebook/dinov3-vit7b16-pretrain-sat493m)
 - **Popularity:** 151 Hugging Face likes · 12,807 recent downloads · licence on record: other
@@ -141,7 +141,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** Prithvi-based fine-tune that predicts land-surface temperature from Harmonized Landsat Sentinel inputs; one of several IBM downstream checkpoints.
 - **Good at:** Ready-made task checkpoint that shows how to fine-tune the Prithvi backbone with TerraTorch.
 - **Weak at:** Narrow, region-tied task; low download count; not a general model.
-- **Research note (no link, unverified):** Hub shows a few hundred downloads; no practitioner discussion found.
+- **Research note (no link, unverified):** Hub shows a few hundred downloads.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-geospatial-land-surface-temperature)
 - **Popularity:** 21 Hugging Face likes · 279 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The granite-geospatial-land-surface-temperature model is a fine-tuned geospatial foundation model for predicting the land surface temperature (LST) using satellite imagery along with climate statistics.” [source](https://huggingface.co/ibm-granite/granite-geospatial-land-surface-temperature)
@@ -204,7 +204,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** CLIP models re-trained on remote sensing image-caption pairs so you can search aerial and satellite tiles with text or classify scenes zero-shot.
 - **Good at:** Text search over tile collections; zero-shot scene classification; small enough for a laptop.
 - **Weak at:** Scene-level only; tile captions are generic; licence statements are thin.
-- **Research note (no link, unverified):** No forum thread read for this entry; the Hub shows the RemoteCLIP ViT-B/32 mirror has the most downloads.
+- **Research note (no link, unverified):** The Hub shows the RemoteCLIP ViT-B/32 mirror has the most downloads.
 - **Links:** [Hugging Face](https://huggingface.co/MVRL/remote-clip-vit-base-patch32)
 - **Popularity:** 1,802 recent downloads
 
@@ -215,7 +215,6 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** A wrapper that gets embeddings from many remote sensing foundation models for any place and time in one call.
 - **Good at:** Comparing several embedding models without learning each API.
 - **Weak at:** Young project; only the repo description was read here.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/cybergis/rs-embed)
 - **Popularity:** 170 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/cybergis/rs-embed/pull/85) · [2](https://github.com/cybergis/rs-embed/pull/28) · [3](https://github.com/cybergis/rs-embed/issues/44)
@@ -254,7 +253,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** Small ResNet and ViT backbones pre-trained with MoCo, DINO, MAE or data2vec on a global multi-season Sentinel-1/2 and Landsat corpus.
 - **Good at:** Tiny CNN backbones that fine-tune on a CPU or laptop GPU; easiest EO weights to drop into a normal PyTorch pipeline.
 - **Weak at:** Plain 2023-era self-supervised features; no time dimension or multi-sensor flexibility.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/torchgeo/resnet50_sentinel2_all_moco)
 - **Popularity:** 1 Hugging Face likes · 599 recent downloads · licence on record: cc-by-4.0
 
@@ -292,7 +291,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** A foundation model that compresses a full year of Sentinel-1 and Sentinel-2 time series into a 128-channel, 10 m embedding map. The GeoTessera library downloads precomputed global tiles for 2017 to 2025 on demand, so most users never run the model.
 - **Good at:** Wall-to-wall global embeddings you can just download; Zarr and browser explorers for land-cover classification with a few labels.
 - **Weak at:** Running the model yourself needs heavy Sentinel preprocessing and lots of disk; v2 embeddings are being produced slowly; embeddings from different versions or variants do not mix.
-- **Research note (no link, unverified):** No forum thread read for this entry; the maintainers' own README warns that v2 has no guaranteed turnaround and that v1.1 tiles exist only for one variant.
+- **Research note (no link, unverified):** The maintainers' own README warns that v2 has no guaranteed turnaround and that v1.1 tiles exist only for one variant.
 - **Links:** [Repo](https://github.com/ucam-eo/tessera) · [Home](https://github.com/ucam-eo/geotessera)
 - **Popularity:** 834 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/ucam-eo/tessera/issues/11)
@@ -304,7 +303,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** PyTorch library of geospatial datasets, samplers, transforms and a hub of pretrained weights (DOFA, CROMA, SatlasPretrain, SSL4EO, Copernicus-FM, FTW and more).
 - **Good at:** The standard way to load EO weights and datasets; huge ecosystem; very active.
 - **Weak at:** Not a model itself; large dependency stack (GDAL, rasterio).
-- **Research note (no link, unverified):** No forum thread read for this entry; it is the base layer for TerraTorch and several other toolkits.
+- **Research note (no link, unverified):** It is the base layer for TerraTorch and several other toolkits.
 - **Links:** [Repo](https://github.com/torchgeo/torchgeo)
 - **Popularity:** 4,261 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “TorchGeo is a PyTorch domain library, similar to torchvision, providing datasets, samplers, transforms, and pre-trained models specific to geospatial data.” [source](https://github.com/torchgeo/torchgeo)
@@ -317,7 +316,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** Contrastive radar-optical masked autoencoder that jointly learns from Sentinel-1 and Sentinel-2; weights also hosted in TorchGeo.
 - **Good at:** Radar plus optical fusion with a permissive licence.
 - **Weak at:** Repository has seen no updates since early 2024; newer models cover the same ground.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/torchgeo/croma) · [Repo](https://github.com/antofuller/CROMA)
 - **Popularity:** 60 GitHub stars · 513 recent downloads · licence on record: mit
 
@@ -328,7 +327,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** Remote-sensing vision-language chat models: ask questions about an aerial image, ground objects by region, describe scenes. EarthDial adds multispectral and multi-temporal inputs.
 - **Good at:** Natural-language questions about aerial scenes; community GGUF builds of GeoChat exist so it fits in about 5 GB quantized.
 - **Weak at:** Based on older LLaVA-class stacks; GeoChat's last update was March 2024; quantized builds are community-made.
-- **Research note (no link, unverified):** No forum thread read for this entry; the Hub shows GeoChat-7B at several thousand downloads and a community GGUF conversion, so people do run it locally.
+- **Research note (no link, unverified):** The Hub shows GeoChat-7B at several thousand downloads and a community GGUF conversion, so people do run it locally.
 - **Links:** [Hugging Face](https://huggingface.co/MBZUAI/geochat-7B)
 - **Popularity:** 28 Hugging Face likes · 6,681 recent downloads · licence on record: apache-2.0
 
@@ -339,7 +338,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 - **What it does:** The first Prithvi: a ViT trained on HLS imagery over the contiguous US, used for flood, burn-scar and crop fine-tunes.
 - **Good at:** Many published fine-tuned checkpoints and tutorials; small enough for laptops.
 - **Weak at:** Superseded by Prithvi-EO-2.0; US-centred training data.
-- **Research note (no link, unverified):** No forum thread read for this entry; the Hub shows it still has hundreds of likes, and community fine-tunes such as flood-foundation models are built on the 2.0 line now.
+- **Research note (no link, unverified):** The Hub shows it still has hundreds of likes, and community fine-tunes such as flood-foundation models are built on the 2.0 line now.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M)
 - **Popularity:** 295 Hugging Face likes · 1,298 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Prithvi-EO-1.0 is a first-of-its-kind temporal Vision transformer pre-trained by the IBM and NASA team on contiguous US Harmonised Landsat Sentinel 2 (HLS) data.” “The model adopts a self-supervised encoder developed with a ViT architecture and Masked AutoEncoder (MAE) learning strategy, with an MSE loss function.” [source](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M)

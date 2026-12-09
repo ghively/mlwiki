@@ -81,6 +81,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** DINOv2-style pathology tile encoders with permissive licence and small enough for modest hardware.
 - **Good at:** Apache-2.0 licence; B size runs happily on CPU; drop-in for pathology pipelines.
 - **Weak at:** Less visibility than UNI/Virchow2; no slide-level head.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/histai/hibou-L)
 - **Popularity:** 30 Hugging Face likes · 3,349 recent downloads · licence on record: apache-2.0
 
@@ -104,7 +105,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** Pathology tile encoder trained on a modest number of slides; notable for being a billion-parameter model released under MIT without a gate.
 - **Good at:** Permissive, ungated download; works with timm-style loading and the kaiko eva evaluation framework.
 - **Weak at:** Large for its class; smaller community than UNI or Virchow2.
-- **Research note (no link, unverified):** No specific thread read; its main appeal in model listings is the MIT licence versus the NC-ND norm.
+- **Research note (no link, unverified):** Its main appeal in model listings is the MIT licence versus the NC-ND norm.
 - **Links:** [Hugging Face](https://huggingface.co/kaiko-ai/midnight) · [Repo](https://github.com/kaiko-ai/eva)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/dinov2-giant](https://huggingface.co/facebook/dinov2-giant)
 - **Popularity:** 176 GitHub stars · 28 Hugging Face likes · 4,394 recent downloads · licence on record: mit
@@ -117,6 +118,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** C library (with Python bindings) for reading virtual-slide formats from many scanners; the standard first step of any pathology pipeline.
 - **Good at:** Reads most vendor slide formats; stable and lightweight.
 - **Weak at:** Read-only; no models; some newer formats need other readers.
+- **Research note (no link, unverified):** Treated as infrastructure.
 - **Links:** [Repo](https://github.com/openslide/openslide)
 - **Popularity:** 526 GitHub stars · licence on record: LGPL-2.1
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46657131) · [2](https://news.ycombinator.com/item?id=45317235) · [3](https://github.com/openslide/openslide/pull/437)
@@ -128,6 +130,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** Small self-supervised pathology encoders. Phikon is a ViT-B trained with iBOT on TCGA; Phikon-v2 is a DINOv2 ViT-L trained on far more slides.
 - **Good at:** Light enough to run on CPU; ungated download; Hub contains community distilled students (tiny ViT, MobileNetV2) of Phikon for edge use.
 - **Weak at:** Smaller training sets and capacity than UNI/Virchow2 class models; licence is not an SPDX standard so read the card.
+- **Research note (no link, unverified):** Community students such as distilled Phikon MobileNetV2 and tiny-ViT classifiers exist on the Hub, which shows people use it as a teacher for edge models.
 - **Links:** [Hugging Face](https://huggingface.co/owkin/phikon-v2)
 - **Popularity:** 56 Hugging Face likes · 12,306 recent downloads · licence on record: other
 
@@ -161,6 +164,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** Free open-source desktop app for whole-slide viewing, annotation and cell detection, with extensions for StarDist, Cellpose and other deep models.
 - **Good at:** Pathologist-friendly GUI; scripting; extension ecosystem that wraps the deep nuclei models.
 - **Weak at:** Not a foundation model itself; GPU use depends on extensions.
+- **Research note (no link, unverified):** The repository is actively maintained.
 - **Links:** [Repo](https://github.com/qupath/qupath)
 - **Popularity:** 1,484 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “QuPath is open source software for bioimage analysis.” [source](https://github.com/qupath/qupath)
@@ -173,6 +177,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** Slide-level multimodal model that turns a bag of CONCH 1.5 tile features into one slide embedding and aligns it with pathology reports.
 - **Good at:** Slide embeddings for retrieval and zero-shot slide classification without training a MIL head.
 - **Weak at:** Depends on CONCH 1.5 tile features first; same non-commercial gated licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/MahmoodLab/TITAN)
 - **Popularity:** 143 Hugging Face likes · 76,703 recent downloads · licence on record: cc-by-nc-nd-4.0
 
@@ -208,6 +213,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** CLIP model trained on Quilt-1M, a set of histopathology images with captions drawn from educational YouTube videos.
 - **Good at:** MIT-licensed, ungated vision-language pathology model; OpenCLIP compatible.
 - **Weak at:** Older and smaller than current pathology encoders; no recent updates.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/wisdomik/QuiltNet-B-32)
 - **Popularity:** 29 Hugging Face likes · 5,752 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It can perform various vision-language processing (VLP) tasks such as cross-modal retrieval, image classification, and visual question answering.” [source](https://huggingface.co/wisdomik/QuiltNet-B-32)
@@ -219,7 +225,7 @@ No strong fully open (permissive, ungated) pathology encoder at the UNI/Virchow2
 - **What it does:** First Virchow pathology encoder; superseded by Virchow2 which was trained on more varied data.
 - **Good at:** Still usable as a general tile encoder; comparable size to Virchow2.
 - **Weak at:** Superseded; same gated access flow.
-- **Research note (no link, unverified):** No dedicated community thread read; most discussion has moved to Virchow2.
+- **Research note (no link, unverified):** Most discussion has moved to Virchow2.
 - **Links:** [Hugging Face](https://huggingface.co/paige-ai/Virchow)
 - **Popularity:** 87 Hugging Face likes · 9,347 recent downloads · licence on record: apache-2.0
 

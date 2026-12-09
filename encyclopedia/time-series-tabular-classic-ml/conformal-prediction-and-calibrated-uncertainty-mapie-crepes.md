@@ -40,6 +40,7 @@ Little for time-series under distribution shift, and nothing pretrained on Huggi
 - **What it does:** Short, self-contained notebooks that implement conformal methods on real data (images, text, time series, regression), as a learning companion to the well-known gentle introduction.
 - **Good at:** Learning the methods and copying a minimal implementation into your own code.
 - **Weak at:** Not a pip package; no maintained API.
+- **Research note (no link, unverified):** It is mostly used as teaching material.
 - **Links:** [Repo](https://github.com/aangelopoulos/conformal-prediction)
 - **Popularity:** 1,122 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/aangelopoulos/conformal-prediction/issues/8) · [2](https://github.com/aangelopoulos/conformal-prediction/issues/13)
@@ -115,7 +116,7 @@ Little for time-series under distribution shift, and nothing pretrained on Huggi
 - **What it does:** Predictive uncertainty quantification with conformal methods for regression, classification, anomaly detection and object detection, working with scikit-learn, Keras or PyTorch models.
 - **Good at:** Covers object detection and anomaly detection as well as plain tables; clear documentation.
 - **Weak at:** Fewer users than MAPIE; some methods have had correction issues reported.
-- **What people say:** Issues are narrow technical ones (a quantile correction missing in a CV method, a locally adaptive method complaining about the scale model's output). No wider community discussion was found.
+- **What people say:** Issues are narrow technical ones (a quantile correction missing in a CV method, a locally adaptive method complaining about the scale model's output).
 - **Links:** [Repo](https://github.com/deel-ai/puncc) · [Home](https://pypi.org/project/puncc/)
 - **Discussion:** [1](https://github.com/deel-ai/puncc/issues/5) · [2](https://github.com/deel-ai/puncc/issues/50)
 - **Popularity:** 415 GitHub stars
@@ -128,7 +129,7 @@ Little for time-series under distribution shift, and nothing pretrained on Huggi
 - **What it does:** A PyTorch toolbox of conformal methods for deep models, including classification, regression, graph neural networks and large language models, with GPU acceleration.
 - **Good at:** Conformal methods for deep nets on GPU, including graph and LLM settings that other libraries skip.
 - **Weak at:** The README calls the codebase under construction; LGPL licence.
-- **What people say:** Users ask how to apply it to multi-task and non-scalar output models; the maintainers answered with example pointers. No broader discussion was found.
+- **What people say:** Users ask how to apply it to multi-task and non-scalar output models; the maintainers answered with example pointers.
 - **Links:** [Repo](https://github.com/ml-stat-Sustech/TorchCP) · [Paper](https://arxiv.org/abs/2402.12683) · [Home](https://pypi.org/project/torchcp/)
 - **Discussion:** [1](https://github.com/ml-stat-Sustech/TorchCP/issues/25) · [2](https://github.com/ml-stat-Sustech/TorchCP/issues/26)
 - **Popularity:** 481 GitHub stars · licence on record: LGPL-3.0
@@ -154,6 +155,7 @@ Little for time-series under distribution shift, and nothing pretrained on Huggi
 - **What it does:** A JAX-based uncertainty library with Bayesian and conformal methods for deep networks.
 - **Good at:** Joined calibration, conformal and Bayesian approaches under one roof for JAX users.
 - **Weak at:** Archived on GitHub; last push April 2025.
+- **Research note (no link, unverified):** The archived flag is the main thing to know.
 - **Links:** [Repo](https://github.com/awslabs/fortuna)
 - **Popularity:** 929 GitHub stars · licence on record: Apache-2.0
 

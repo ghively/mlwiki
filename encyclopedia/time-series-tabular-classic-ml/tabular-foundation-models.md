@@ -47,7 +47,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A pretrained tabular model with scikit-learn interface and a light mode; defaults to using all eligible training rows as context.
 - **Good at:** Claims a top rank on the ScoringBench leaderboard (vendor-reported); light mode reduces cost.
 - **Weak at:** Non-commercial; context can be capped at 200,000 rows to save memory.
-- **Research note (no link, unverified):** No community discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nums-ai/causilo-1.5)
 - **Popularity:** 16 Hugging Face likes · 1,886 recent downloads · licence on record: other
 
@@ -70,7 +70,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A foundation model for zero-shot tabular outlier detection, trained on synthetic data so it scores outliers in a new table without training.
 - **Good at:** Training-free anomaly scoring on tables.
 - **Weak at:** Small community; unsupervised evaluation is hard.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/YuchenShen/FoMo-0D)
 - **Popularity:** 1 Hugging Face likes · 6,774 recent downloads · licence on record: mit
 
@@ -81,7 +81,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A family of in-context tabular predictors with separate classification and regression checkpoints and a scikit-learn API.
 - **Good at:** Small checkpoints; handles mixed types and missing values.
 - **Weak at:** Non-commercial weights; brand new.
-- **Research note (no link, unverified):** No community discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/hachure-ai/Lattice) · [Repo](https://github.com/hachure-ai/Lattice)
 - **Popularity:** 12 GitHub stars · 5 Hugging Face likes · 51,491 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -92,7 +92,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A structured-data foundation model that models joint distributions, covering classification, regression, missing-value imputation and tabular data generation with one network.
 - **Good at:** Tiny checkpoints (20 to 70 MB) for a multi-task tabular model.
 - **Weak at:** Licence wording differs between paper and model card; limited tooling.
-- **Research note (no link, unverified):** No community discussion found; the 16M checkpoint has 53 likes on Hugging Face.
+- **Research note (no link, unverified):** The 16M checkpoint has 53 likes on Hugging Face.
 - **Links:** [Hugging Face](https://huggingface.co/stable-ai/LimiX-16M) · [Paper](https://arxiv.org/abs/2509.03505)
 - **Popularity:** 53 Hugging Face likes · 108 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Focused on joint distribution modeling of variables and missing values, one single model covers the full suite of tabular tasks: classification, regression, missing value imputation and tabular generation, with no need for task-specific network design.” [source](https://huggingface.co/stable-ai/LimiX-16M)
@@ -104,7 +104,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A 12-layer two-dimensional transformer (attention across rows and columns) pretrained on synthetic tables including a hybrid structural-causal prior; v2 has ten times the context and three times the feature capacity.
 - **Good at:** Permissive licence; integrates into AutoGluon; hundreds of thousands of downloads.
 - **Weak at:** Needs the AutoGluon or mitra-finetune stack to use comfortably.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; downloads (about 280k for the classifier, 490k for the regressor) show heavy adoption through AutoGluon.
+- **Research note (no link, unverified):** Downloads (about 280k for the classifier, 490k for the regressor) show heavy adoption through AutoGluon.
 - **Links:** [Hugging Face](https://huggingface.co/autogluon/mitra-classifier-2) · [Repo](https://github.com/autogluon/autogluon)
 - **Popularity:** 10,856 GitHub stars · 11 Hugging Face likes · 278,577 recent downloads · licence on record: apache-2.0
 
@@ -115,7 +115,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** Regression-only in-context models trained entirely on synthetic data that return a predictive distribution, not just a mean.
 - **Good at:** Tiny sizes (5.9M base) that run on CPU; permissive licence; uncertainty output.
 - **Weak at:** Regression only; young project (about 80 GitHub stars).
-- **Research note (no link, unverified):** No community discussion found yet; downloads of 73k for the base model suggest early adoption.
+- **Research note (no link, unverified):** Downloads of 73k for the base model suggest early adoption.
 - **Links:** [Hugging Face](https://huggingface.co/Synthefy/Nori) · [Repo](https://github.com/Synthefy/synthefy-nori)
 - **Popularity:** 80 GitHub stars · 15 Hugging Face likes · 71,652 recent downloads · licence on record: apache-2.0
 
@@ -138,8 +138,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 
 - **What it does:** In-context tabular classification models offered in a full and a mini size, distributed behind a gated download.
 - **Good at:** A mini variant small enough for modest GPUs.
-- **Weak at:** Gated weights with terms I could not read without logging in.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Neuralk-AI/seldon)
 - **Popularity:** 13 Hugging Face likes · 10,657 recent downloads · licence on record: other
 
@@ -233,7 +232,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A tabular model that uses a pretrained text encoder so that column names and text cells carry semantic meaning, with classifier and regressor wrappers.
 - **Good at:** Tables with text columns and descriptive headers; open licence; 240k downloads.
 - **Weak at:** Needs fine-tuning rather than purely in-context use; mixed-modality only helps when text exists.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/alana89/TabSTAR)
 - **Family** (as declared on Hugging Face): fine-tuned from [intfloat/e5-small-v2](https://huggingface.co/intfloat/e5-small-v2)
 - **Popularity:** 32 Hugging Face likes · 241,796 recent downloads · licence on record: cc-by-4.0
@@ -245,7 +244,6 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** Toolkits that add fine-tuning, many-class handling, SHAP, outlier detection and other extras around tabular foundation models.
 - **Good at:** Fine-tuning and adapting these models to your table and extending them beyond plain prediction.
 - **Weak at:** Tied to the underlying model licences.
-- **Research note (no link, unverified):** No community discussion found.
 - **Links:** [Repo](https://github.com/PriorLabs/tabpfn-extensions)
 - **Popularity:** 346 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/PriorLabs/tabpfn-extensions/pull/152) · [2](https://github.com/PriorLabs/tabpfn-extensions/pull/118) · [3](https://github.com/PriorLabs/tabpfn-extensions/pull/231) · [4](https://github.com/PriorLabs/tabpfn-extensions/pull/143)
@@ -270,7 +268,7 @@ Open weights with a commercial-friendly licence are limited to TabPFN-2, TabICL,
 - **What it does:** A Llama-3-8B fine-tune on a large corpus of tables for few-shot and zero-shot tabular prediction by prompting with serialised rows.
 - **Good at:** Language-model-style tabular prediction with the ability to read text; community GGUF quantisations run in about 5 GB.
 - **Weak at:** Much heavier and slower than the in-context tabular transformers; no maintenance.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mlfoundations/tabula-8b)
 - **Popularity:** 29 Hugging Face likes · 79 recent downloads · licence on record: llama3
 

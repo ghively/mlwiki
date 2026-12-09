@@ -40,7 +40,7 @@ No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces wi
 - **What it does:** A free desktop rigging tool that auto-rigs humanoids, cartoon figures, avatars and some non-human figures (e.g. birds, minotaurs) and exports FBX or USD for Unreal, Unity, Blender and Maya.
 - **Good at:** No model setup for common character types; exports to engines.
 - **Weak at:** Closed; usage terms for generated rigs not stated on the page; platform details not confirmed.
-- **Research note (no link, unverified):** No forum threads read; included because it is the common free non-ML option next to open rigging models.
+- **Research note (no link, unverified):** Included because it is the common free non-ML option next to open rigging models.
 - **Links:** [Home](https://www.reallusion.com/auto-rig/accurig/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=34300594) · [2](https://news.ycombinator.com/item?id=34304415)
 

@@ -56,7 +56,7 @@ Few open models trained on real field photos: most disease models are PlantVilla
 - **What it does:** Tiny Vision Transformer fine-tuned on corn, potato, rice and wheat disease images (rust, blight, spot), with an ONNX build.
 - **Good at:** Staple-crop coverage with a very small model.
 - **Weak at:** Licence text is inconsistent; limited to the listed crops.
-- **Research note (no link, unverified):** Popular on the Hub with a dozen likes; no forum threads read.
+- **Research note (no link, unverified):** Popular on the Hub with a dozen likes.
 - **Links:** [Hugging Face](https://huggingface.co/wambugu71/crop_leaf_diseases_vit)
 - **Family** (as declared on Hugging Face): fine-tuned from [WinKawaks/vit-tiny-patch16-224](https://huggingface.co/WinKawaks/vit-tiny-patch16-224)
 - **Popularity:** 12 Hugging Face likes · 449 recent downloads · licence on record: mit
@@ -133,7 +133,7 @@ Few open models trained on real field photos: most disease models are PlantVilla
 - **What it does:** Qwen3-VL 2B fine-tuned for plant disease questions on leaf photos, available in GGUF quantisations for llama.cpp.
 - **Good at:** Free-text explanations from a phone-sized model.
 - **Weak at:** Card is a quantisation stub with no training data or limits described.
-- **Research note (no link, unverified):** Modest downloads; no discussion found.
+- **Research note (no link, unverified):** Modest downloads.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/Plant-Disease-Qwen3VL-2B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Rady10/Plant-Disease-Qwen3VL-2B](https://huggingface.co/Rady10/Plant-Disease-Qwen3VL-2B)
 - **Popularity:** 323 recent downloads · licence on record: apache-2.0
@@ -159,7 +159,7 @@ Few open models trained on real field photos: most disease models are PlantVilla
 - **What it does:** YOLOv8s trained on the CropAndWeed data to separate eight crop species from a weed superclass for laser or spot weeding.
 - **Good at:** Crop-versus-weed detection at 1280-pixel input for robotics prototypes.
 - **Weak at:** Weed class is a single superclass; CropAndWeed itself is for non-commercial use; AGPL weights.
-- **Research note (no link, unverified):** Author frames it as the vision backbone of a laser-weeding robot; no independent reports.
+- **Research note (no link, unverified):** Author frames it as the vision backbone of a laser-weeding robot.
 - **Links:** [Hugging Face](https://huggingface.co/NvMayMay/weedblaster-vision-yolov8s) · [Repo](https://github.com/cropandweed/cropandweed-dataset)
 - **Popularity:** 140 GitHub stars · 2 Hugging Face likes · 292 recent downloads · licence on record: agpl-3.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Identifies 8 individual crop species and a weed superclass in real time to enable precision laser ablation without chemicals.” “Precision laser weeding eliminates chemical use entirely by targeting individual weed plants at the stem — but only if the vision system can reliably distinguish crops from weeds in real time, across variable field conditions.” [source](https://huggingface.co/NvMayMay/weedblaster-vision-yolov8s)
@@ -206,6 +206,7 @@ Few open models trained on real field photos: most disease models are PlantVilla
 - **What it does:** MobileNetV2 fine-tuned on the Kaggle PlantVillage version (38 classes); an ONNX build exists for browsers.
 - **Good at:** One of the lightest and most downloaded leaf-disease classifiers.
 - **Weak at:** Same lab-image limit as all PlantVillage models; card says it is not a replacement for expert diagnosis; unclear licence.
+- **Research note (no link, unverified):** Highest downloads among plant-disease models I listed.
 - **Links:** [Hugging Face](https://huggingface.co/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification)
 - **Popularity:** 65 Hugging Face likes · 1,468 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “For identifying common diseases in crops and assessing plant health.” [source](https://huggingface.co/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification)

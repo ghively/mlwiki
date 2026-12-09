@@ -89,6 +89,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 - **What it does:** Zero-shot voice conversion, including singing, from a short reference clip with no per-voice training; an MLX port exists.
 - **Good at:** Quick voice swaps with no training.
 - **Weak at:** GPL licence limits reuse; quality below trained RVC voices in some cases.
+- **Research note (no link, unverified):** Common recommendation as the no-training alternative to RVC.
 - **Links:** [Hugging Face](https://huggingface.co/Plachta/Seed-VC)
 - **Popularity:** 104 Hugging Face likes · licence on record: gpl-3.0
 

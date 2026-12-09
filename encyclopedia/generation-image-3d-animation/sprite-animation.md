@@ -116,7 +116,7 @@ No open model produces consistent, commercially licensed multi-frame pixel anima
 - **What it does:** An autoregressive transformer that takes one 16/24/32 px sprite and draws it turned to another direction and doing an action (walk, run, punch, fly) frame by frame.
 - **Good at:** Direction changes and short action strips from a single sprite with a tiny model that runs on CPU.
 - **Weak at:** Tiny sprite sizes only and non-commercial licence.
-- **Research note (no link, unverified):** No threads yet (a few downloads at check time); pairs with canvas v3 as an author-designed text-to-sprite-to-animation chain.
+- **Research note (no link, unverified):** Pairs with canvas v3 as an author-designed text-to-sprite-to-animation chain.
 - **Links:** [Hugging Face](https://huggingface.co/ihor-umanets/pixelsprite-animgpt-v3)
 - **Popularity:** 4 Hugging Face likes · 135 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A small autoregressive transformer (39.2M parameters) that takes one pixel-art character sprite and draws it turned to another direction and performing an action (walk, run, punch, fly, ...), frame by frame.” [source](https://huggingface.co/ihor-umanets/pixelsprite-animgpt-v3)
@@ -128,6 +128,7 @@ No open model produces consistent, commercially licensed multi-frame pixel anima
 - **What it does:** Generates one pixel-art character in every direction with the same look by painting all views on one canvas with a pose lock, mirroring one side view, and downscaling to a 48 px sprite with palette voting.
 - **Good at:** Direction consistency, which plain text-to-image fails at.
 - **Weak at:** Single-frame turnarounds rather than animation; brand-new project.
+- **Research note (no link, unverified):** The README explains why per-direction generation produces different characters, a complaint common in sprite workflows.
 - **Links:** [Repo](https://github.com/ymc-crow/spritehatch)
 - **Popularity:** licence on record: MIT
 

@@ -114,7 +114,7 @@ No small open model offers drag-and-drop palette or box control with a local JSO
 - **What it does:** Instance-level control: each object gets its own prompt plus a box, point, scribble or mask.
 - **Good at:** Per-object prompts and shapes in crowded scenes.
 - **Weak at:** Research code on an older base model.
-- **Research note (no link, unverified):** Referred to in layout-to-image surveys; no active user community found.
+- **Research note (no link, unverified):** Referred to in layout-to-image surveys.
 - **Links:** [Repo](https://github.com/frank-xwang/InstanceDiffusion)
 - **Popularity:** 616 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We introduce InstanceDiffusion that adds precise instance-level control to text-to-image diffusion models.” “InstanceDiffusion enhances text-to-image models by providing additional instance-level control.” “In additon to a global text prompt, InstanceDiffusion allows for paired instance-level prompts and their locations (e.g. points, boxes, scribbles or instance masks) to be specified when generating images.” [source](https://github.com/frank-xwang/InstanceDiffusion)
@@ -128,7 +128,7 @@ No small open model offers drag-and-drop palette or box control with a local JSO
 - **What it does:** Multi-instance generation controller: each box-and-description pair is handled by a dedicated attention step so attributes do not leak between objects.
 - **Good at:** Keeping attributes (colour, class) attached to the right object when several are requested.
 - **Weak at:** Research release tied to SD1.x; unclear licence.
-- **Research note (no link, unverified):** Cited as a CVPR 2024 highlight; no practitioner threads found.
+- **Research note (no link, unverified):** Cited as a CVPR 2024 highlight.
 - **Links:** [Repo](https://github.com/limuloo/MIGC)
 - **Popularity:** 607 GitHub stars
 - **Discussions that name it:** [1](https://github.com/limuloo/MIGC/issues/1) · [2](https://github.com/limuloo/MIGC/issues/6) · [3](https://github.com/limuloo/MIGC/issues/16) · [4](https://github.com/limuloo/MIGC/issues/9) · [5](https://github.com/limuloo/MIGC/issues/4)

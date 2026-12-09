@@ -142,8 +142,8 @@ A permissively licensed, photography-trained (not AVA or stock-art) aesthetic an
 
 - **What it does:** Local-first culling app with six scoring axes, plain-language reasons, XMP/IPTC export and Lightroom/Capture One round trip.
 - **Good at:** Explains keep and cull decisions; metadata round-trip.
-- **Weak at:** Page reads like project marketing; I did not verify accuracy.
-- **Research note (no link, unverified):** No independent user reports found.
+- **Weak at:** Page reads like project marketing; the research did not verify accuracy.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ChrisChen667788/pixcull) · [Home](https://pypi.org/project/pixcull/)
 - **Popularity:** 143 GitHub stars · licence on record: MIT
 
@@ -178,7 +178,7 @@ A permissively licensed, photography-trained (not AVA or stock-art) aesthetic an
 - **What it does:** Desktop culling for bird photographers: finds the bird, checks head sharpness, aesthetics and focus, identifies species by region and writes ratings to metadata.
 - **Good at:** Wildlife and bird bursts; Mac and Windows builds.
 - **Weak at:** Tuned for birds; mixed licence statements; speed claim is the author's own.
-- **Research note (no link, unverified):** Marketing says about 0.25 s per photo on an M3 Max; I did not find independent tests.
+- **Research note (no link, unverified):** Marketing says about 0.25 s per photo on an M3 Max; the research did not find independent tests.
 - **Links:** [Repo](https://github.com/jamesphotography/SuperPicky)
 - **Popularity:** 179 GitHub stars · licence on record: AGPL-3.0
 

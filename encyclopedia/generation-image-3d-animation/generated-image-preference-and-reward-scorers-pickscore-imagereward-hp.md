@@ -168,6 +168,7 @@ No small (under 1B) VLM preference model with the quality of HPSv3 yet; reward h
 - **What it does:** CVPR 2024 preference model that scores images along several dimensions (aesthetics, alignment, detail and more, given as a condition string), but the released checkpoint covers overall preference only.
 - **Good at:** Multi-dimension design and MIT licence.
 - **Weak at:** Only the overall checkpoint is released; repo has two commits and 11 open issues.
+- **Research note (no link, unverified):** Mentioned in related-work lists.
 - **Links:** [Repo](https://github.com/Kwai-Kolors/MPS)
 - **Popularity:** 207 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/Kwai-Kolors/MPS/issues/2) · [2](https://github.com/Kwai-Kolors/MPS/issues/16) · [3](https://github.com/Kwai-Kolors/MPS/issues/7) · [4](https://github.com/Kwai-Kolors/MPS/issues/5)
@@ -177,4 +178,4 @@ No small (under 1B) VLM preference model with the quality of HPSv3 yet; reward h
 - github.com/MizzenAI (HPSv3), CodeGoat24 (UnifiedReward), zai-org (ImageReward, VisionReward)
 - Hugging Face 'reward-model' and 'human-preference' tags, and the Pick-a-Pic and HPDv3 datasets
 - Flow-GRPO and diffusion-RL papers, which publish which scorer they optimise against
-- r/StableDiffusion and r/MachineLearning threads on reward hacking (not read in this sweep)
+- r/StableDiffusion and r/MachineLearning threads on reward hacking (not read)

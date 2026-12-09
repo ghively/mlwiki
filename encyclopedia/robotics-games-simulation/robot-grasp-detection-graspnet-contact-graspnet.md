@@ -66,7 +66,7 @@ No permissively licensed, maintained 6-DoF grasp network with up-to-date depende
 - **What it does:** A language-conditioned, task-oriented grasping model: given an image and a task such as 'pour me some tea', it points to the right grasp location, which is then matched to the nearest stable grasp.
 - **Good at:** Open-vocabulary grasp selection by task, with an open dataset (PRISM).
 - **Weak at:** Gives a grasp point, not a full pose; needs a separate grasp generator.
-- **Research note (no link, unverified):** No discussion threads found; it is used in research pipelines.
+- **Research note (no link, unverified):** It is used in research pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/GraspMolmo) · [Paper](https://arxiv.org/abs/2505.13441) · [Home](https://abhaybd.github.io/GraspMolmo/)
 - **Family** (as declared on Hugging Face): fine-tuned from [Molmo 7B-D](../vision/small-vision-language-models-image-chat.md#molmo-7b-d)
 - **Popularity:** 12 Hugging Face likes · 2,831 recent downloads · licence on record: mit
@@ -79,7 +79,7 @@ No permissively licensed, maintained 6-DoF grasp network with up-to-date depende
 - **What it does:** Generates 6-DoF grasps for unknown objects from a point cloud using a variational auto-encoder followed by a grasp evaluator and refiner.
 - **Good at:** The original learned 6-DoF grasp generator and an MIT-licensed one.
 - **Weak at:** Python 2.7 era TensorFlow code, last updated 2024-12; superseded by Contact-GraspNet and GraspGen.
-- **Research note (no link, unverified):** Cited mainly as a baseline; no active community threads.
+- **Research note (no link, unverified):** Cited mainly as a baseline.
 - **Links:** [Repo](https://github.com/NVlabs/6dof-graspnet) · [Paper](https://arxiv.org/abs/1905.10520)
 - **Popularity:** 284 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/NVlabs/6dof-graspnet/issues/11) · [2](https://github.com/NVlabs/6dof-graspnet/issues/4) · [3](https://github.com/NVlabs/6dof-graspnet/issues/10) · [4](https://github.com/NVlabs/6dof-graspnet/issues/2) · [5](https://github.com/NVlabs/6dof-graspnet/issues/29)
@@ -156,7 +156,7 @@ No permissively licensed, maintained 6-DoF grasp network with up-to-date depende
 - **What it does:** A single transformer that predicts 6-DoF grasps and placement poses for objects in a scene from a point cloud.
 - **Good at:** One model for picking and placing.
 - **Weak at:** Last updated 2024-10.
-- **Research note (no link, unverified):** No community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/NVlabs/M2T2)
 - **Popularity:** 92 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “M2T2 pairs a transformer with a 3D point cloud encoder-decoder to predict contact points and gripper targets for pick and place primitives in complex, cluttered environments.” [source](https://github.com/NVlabs/M2T2)

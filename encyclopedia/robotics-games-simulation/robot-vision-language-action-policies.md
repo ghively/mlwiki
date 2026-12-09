@@ -78,6 +78,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Predicts eight body-frame waypoints for robot navigation from a short history of camera frames and a goal, either a natural-language instruction (indoor) or a point ahead on a path (offroad). It can also answer text questions about camera images.
 - **Good at:** Compact pretrained starting point for waypoint-based navigation from camera views, and for fine-tuning to a specific robot's camera setup and dynamics.
 - **Weak at:** Non-commercial research use only. Needs a separate motion controller to execute the waypoints. Its embodiment-specific fine-tuning is required for new robots, and the code repo uses only the front camera view.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics)
 - **Family** (as declared on Hugging Face): fine-tuned from [nvidia/Cosmos3-Edge](https://huggingface.co/nvidia/Cosmos3-Edge)
 - **How it works, from the project's page** (picked by a model, not rewritten): “NVIDIA Alpamayo 2 Edge for Robotics is a 2.6B-parameter vision-language-action model for embodied navigation across indoor and outdoor environments.” [source](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics)
@@ -89,7 +90,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A world-action model tagged for bimanual manipulation and model compression, with inference adapter and re-evaluation scripts.
 - **Good at:** Reproducible evaluation tooling is part of the release.
 - **Weak at:** Research-only licence and a brand new release with no community yet.
-- **Research note (no link, unverified):** Too new for community feedback; its sibling worlddit repository already has large download counts.
+- **Research note (no link, unverified):** Its sibling worlddit repository already has large download counts.
 - **Links:** [Hugging Face](https://huggingface.co/bageldotcom/Bagel-Robotics-1)
 - **Popularity:** 20 Hugging Face likes · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Bagel-Robotics-1 is Bagel Labs’ open-weight world-action model for bimanual robot manipulation.” [source](https://huggingface.co/bageldotcom/Bagel-Robotics-1)
@@ -102,6 +103,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** World-action models built on NVIDIA's Cosmos video backbone, with DROID and LIBERO policy checkpoints. The Edge variant is the one sized for local hardware; Nano is too large unless heavily quantized. Note: the 15.8B Nano variant is only feasible at 8-bit or lower and is borderline for 16 GB; only Edge is comfortable.
 - **Good at:** Video-prediction-backed policies from the Cosmos ecosystem.
 - **Weak at:** Heavy compared with SmolVLA; Nano (15.8B) does not fit 16 GB without aggressive quantization.
+- **Research note (no link, unverified):** LeRobot has added LIBERO checkpoints; community GGUF conversions have appeared.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID)
 - **Popularity:** 16 Hugging Face likes · 3,624 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Cosmos3 is an Omni-modal foundation model built on a Mixture-of-Transformers (MoT) architecture consisting of two complementary transformer towers: an autoregressive transformer for discrete token generation and a diffusion transformer for continuous multimodal generation.” [source](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID)
@@ -113,7 +115,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Policies that generate action sequences by denoising (Diffusion Policy) or by predicting discrete action tokens with behaviour transformers (VQ-BeT); trained per task from demonstrations.
 - **Good at:** Multimodal action distributions in contact-rich tasks like pushing; robust single-task baselines.
 - **Weak at:** Slow multi-step denoising at inference for the diffusion variant; no language input.
-- **Research note (no link, unverified):** Mostly encountered as the PushT reference checkpoints and in LeRobot tutorials; no recent head-to-head threads found.
+- **Research note (no link, unverified):** Mostly encountered as the PushT reference checkpoints and in LeRobot tutorials.
 - **Links:** [Hugging Face](https://huggingface.co/lerobot/diffusion_pusht)
 - **Popularity:** 67 Hugging Face likes · 4,633 recent downloads · licence on record: apache-2.0
 
@@ -135,7 +137,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A VLA built on a diffusion language model (Dream-VL-7B) instead of an autoregressive one, predicting action chunks by iterative denoising. Needs custom code to load.
 - **Good at:** A different backbone family from the usual PaliGemma/Qwen VLAs; a LoRA derivative (Jocasta-diff-VLA) exists for robosuite.
 - **Weak at:** Needs trust_remote_code; roughly 17 GB in bf16 so a quantized or 8-bit load is needed for 16 GB.
-- **Research note (no link, unverified):** No forum thread read in this pass. Hub page shows about 2.2K downloads and 24 likes.
+- **Research note (no link, unverified):** Hub page shows about 2.2K downloads and 24 likes.
 - **Links:** [Hugging Face](https://huggingface.co/Dream-org/Dream-VLA-7B) · [Paper](https://arxiv.org/abs/2512.22615)
 - **Family** (as declared on Hugging Face): fine-tuned from [Dream-org/Dream-VL-7B](https://huggingface.co/Dream-org/Dream-VL-7B)
 - **Popularity:** 24 Hugging Face likes · 85 recent downloads · licence on record: apache-2.0
@@ -148,7 +150,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A world-action model from an image-generation lab: base, SO-101 and DROID variants packaged for LeRobot.
 - **Good at:** Strong visual priors from video-model pre-training; SO-101 variant targets hobby arms.
 - **Weak at:** 7B parameters in bf16 is about 14 GB, so use 8-bit for a 16 GB card; gated licence.
-- **Research note (no link, unverified):** A lot of likes for a robotics release; no practitioner threads found yet.
+- **Research note (no link, unverified):** A lot of likes for a robotics release.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/flux-3-action-so101)
 - **Family** (as declared on Hugging Face): fine-tuned from [black-forest-labs/flux-3-action-base](https://huggingface.co/black-forest-labs/flux-3-action-base)
 - **Popularity:** 68 Hugging Face likes · 766 recent downloads · licence on record: other
@@ -160,7 +162,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Open embodied-AI models from GigaAI: a VLA base and a world-model-based policy that predicts future video alongside actions.
 - **Good at:** Permissive licence and a diffusers-compatible release.
 - **Weak at:** Giga-World-Policy at 6B needs 8-bit loading for 16 GB.
-- **Research note (no link, unverified):** Moderate download counts on the Hub; no substantive practitioner threads found.
+- **Research note (no link, unverified):** Moderate download counts on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/open-gigaai/GigaBrain-0.7-3.5B-Base)
 - **Popularity:** 12 Hugging Face likes · 4,836 recent downloads · licence on record: apache-2.0
 
@@ -185,7 +187,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** VLA checkpoints fine-tuned from Tencent's HY-Embodied-0.5 embodied model, one for bimanual UMI-style data and one for the RoboTwin sim benchmark.
 - **Good at:** Bimanual manipulation; Apache licence.
 - **Weak at:** Task-specific checkpoints rather than a general base policy.
-- **Research note (no link, unverified):** No forum thread read in this pass. Hub page shows about 1.3K downloads and 15 likes on the UMI checkpoint.
+- **Research note (no link, unverified):** Hub page shows about 1.3K downloads and 15 likes on the UMI checkpoint.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-UMI) · [Paper](https://arxiv.org/abs/2606.14409)
 - **Family** (as declared on Hugging Face): fine-tuned from [tencent/HY-Embodied-0.5](https://huggingface.co/tencent/HY-Embodied-0.5)
 - **Popularity:** 15 Hugging Face likes · 173 recent downloads · licence on record: apache-2.0
@@ -198,7 +200,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Qwen3-VL-2B based VLA that unifies scene understanding, future-frame generation and action prediction.
 - **Good at:** Joint prediction of video and actions in a 3B package.
 - **Weak at:** Non-commercial licence.
-- **Research note (no link, unverified):** No substantive practitioner discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/InternRobotics/InternVLA-A1-3B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL-2B-Instruct](../documents-text/document-question-answering-legacy.md#qwen3-vl-2b-instruct)
 - **Popularity:** 40 Hugging Face likes · 83 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -211,7 +213,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A VLA base model aimed at laboratory automation (pipetting, bench tasks), with a public demo Space.
 - **Good at:** A niche domain, wet-lab robotics, with an MIT licence.
 - **Weak at:** Very new; no independent reports found.
-- **Research note (no link, unverified):** No forum thread read in this pass. Hub page shows 527 downloads and 36 likes.
+- **Research note (no link, unverified):** Hub page shows 527 downloads and 36 likes.
 - **Links:** [Hugging Face](https://huggingface.co/zjunlp/LabVLA-5B-Base) · [Paper](https://arxiv.org/abs/2606.13578)
 - **Popularity:** 36 Hugging Face likes · 57 recent downloads · licence on record: mit
 
@@ -236,7 +238,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A Qwen3-VL-4B fine-tune for embodied navigation: vision-language navigation and visual tracking, outputting navigation actions.
 - **Good at:** Navigation and target-following, not arm manipulation; loads with standard transformers.
 - **Weak at:** Not a manipulation policy; real-robot reports not found.
-- **Research note (no link, unverified):** No forum thread read in this pass. Hub page shows about 6.2K downloads and 37 likes.
+- **Research note (no link, unverified):** Hub page shows about 6.2K downloads and 37 likes.
 - **Links:** [Hugging Face](https://huggingface.co/LightOriginsHQ/LightNav-0)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 4B Instruct](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#qwen3-vl-4b-instruct)
 - **Popularity:** 37 Hugging Face likes · 2,152 recent downloads · licence on record: apache-2.0
@@ -248,6 +250,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Navigation model that follows long language instructions, searches for open-vocabulary objects, tracks people, and outputs short chains of robot-local waypoints. It works across camera types (pinhole, fisheye, panorama, multi-camera rigs) and robot bodies.
 - **Good at:** Instruction-following navigation, object-goal search, person tracking, and adapting to different cameras and robot body sizes and speeds, all with one set of weights.
 - **Weak at:** Needs a robot-style setup with egocentric video at about 10 Hz and a body description; it is a navigation policy, not a general chat model. Needs the project's own inference code and vLLM serving.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LightOriginsHQ/LightNav-0.5)
 - **Popularity:** 20 Hugging Face likes · 49 recent downloads · licence on record: other
 
@@ -258,7 +261,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A VLA with a sparse mixture-of-experts action expert and future-prediction training using DINO-Video and depth cues, aimed at cross-embodiment real-world use. Packaged in LeRobot.
 - **Good at:** Cross-embodiment scaling in the maker's description and an LeRobot-native release.
 - **Weak at:** 6.4B total parameters means quantization for 16 GB.
-- **Research note (no link, unverified):** Interest is visible on the Hub but no forum threads were found.
+- **Research note (no link, unverified):** Interest is visible on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/lerobot/lingbot_vla_v2_base)
 - **Popularity:** 3 Hugging Face likes · 869 recent downloads · licence on record: apache-2.0
 
@@ -269,7 +272,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** MiniCPM-based edge VLAs: RobotManip for manipulation and RobotTrack for visual target tracking and following.
 - **Good at:** Small sizes with permissive licence from a lab known for on-device models.
 - **Weak at:** New, with few third-party fine-tuning reports.
-- **Research note (no link, unverified):** RobotManip gathered over a hundred likes on the Hub within weeks but no deep threads were found.
+- **Research note (no link, unverified):** RobotManip gathered over a hundred likes on the Hub within weeks.
 - **Links:** [Hugging Face](https://huggingface.co/openbmb/MiniCPM-RobotManip)
 - **Popularity:** 118 Hugging Face likes · 302 recent downloads · licence on record: apache-2.0
 
@@ -292,7 +295,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Classic sampling-based motion planning (OMPL), kinematics and dynamics (Pinocchio) and the MoveIt manipulation stack: collision-free trajectories with no learned model.
 - **Good at:** Guaranteed collision checks, repeatable trajectories and no training data; the standard in industry arms.
 - **Weak at:** Needs an accurate model of the robot and scene; cannot interpret an instruction or cope with unseen objects the way VLAs try to.
-- **Research note (no link, unverified):** Not discussed in the VLA threads read this session; the claim that classical planning stays the safer choice for fixed workcells comes from the maintainers' own framing of commercial use.
+- **Research note (no link, unverified):** The claim that classical planning stays the safer choice for fixed workcells comes from the maintainers' own framing of commercial use.
 - **Links:** [Repo](https://github.com/moveit/moveit2)
 - **Popularity:** 2,136 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/moveit/moveit2/pull/2224) · [2](https://github.com/moveit/moveit2/pull/1546) · [3](https://github.com/moveit/moveit2/pull/2594) · [4](https://github.com/moveit/moveit2/pull/488) · [5](https://github.com/moveit/moveit2/pull/46)
@@ -304,7 +307,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A community pi0-style policy with RL-from-experience (RECAP) training, shown on the ALOHA sim transfer-cube task.
 - **Good at:** An example of applying reinforcement learning on top of a VLA.
 - **Weak at:** Sim-only evidence from the model card tags; size not stated in Hub metadata.
-- **Research note (no link, unverified):** No forum thread read in this pass. Hub page shows 1.0K downloads and 40 likes.
+- **Research note (no link, unverified):** Hub page shows 1.0K downloads and 40 likes.
 - **Links:** [Hugging Face](https://huggingface.co/exla-ai/openpie-0.6)
 - **Popularity:** 40 Hugging Face likes · 138 recent downloads · licence on record: apache-2.0
 
@@ -411,7 +414,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Unitree's open VLA and world-model-action checkpoints for its own humanoid and arm hardware.
 - **Good at:** Tied to Unitree robots, the most common low-cost humanoid platform.
 - **Weak at:** Licence and size are not stated on the VLA page; WMA is gated.
-- **Research note (no link, unverified):** No forum thread read in this pass. Hub page shows about 1.2K downloads and 20 likes for VLA-Base, 68 likes for WMA-0.
+- **Research note (no link, unverified):** Hub page shows about 1.2K downloads and 20 likes for VLA-Base, 68 likes for WMA-0.
 - **Links:** [Hugging Face](https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base)
 - **Popularity:** 20 Hugging Face likes · 91 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “UnifoLM-VLA-0 is a Vision–Language–Action (VLA) large model in the UnifoLM series, designed for general-purpose humanoid robot manipulation.” [source](https://huggingface.co/unitreerobotics/UnifoLM-VLA-Base)
@@ -423,7 +426,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A VLA pretrained on human egocentric hand videos converted to action labels, then fine-tuned on robot data. A way to get manipulation priors from cheap human video rather than robot teleoperation.
 - **Good at:** Learning from human hand video; a small 3B size.
 - **Weak at:** Little third-party evidence outside the authors' own demos.
-- **Research note (no link, unverified):** No forum thread read in this pass. Hub page shows about 1.4K downloads and 16 likes.
+- **Research note (no link, unverified):** Hub page shows about 1.4K downloads and 16 likes.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/VITRA-VLA-3B) · [Paper](https://arxiv.org/abs/2510.21571)
 - **Popularity:** 16 Hugging Face likes · 117 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “VITRA is a novel approach for pretraining Vision-Language-Action (VLA) models for robotic manipulation using large-scale, unscripted, real-world videos of human hand activities.” [source](https://huggingface.co/microsoft/VITRA-VLA-3B)
@@ -458,7 +461,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** A VLA that uses a JEPA-style latent prediction objective, with pre-trained and LIBERO checkpoints in LeRobot.
 - **Good at:** Open weights with a latent-prediction recipe that is cheap to train.
 - **Weak at:** Little real-robot evidence.
-- **Research note (no link, unverified):** Moderate likes on the Hub; no substantive threads.
+- **Research note (no link, unverified):** Moderate likes on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/lerobot/VLA-JEPA-Pretrain)
 - **Popularity:** 12 Hugging Face likes · 627 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “VLA-JEPA is a Vision-Language-Action model that combines a Qwen3-VL language backbone with a self-supervised video world model (V-JEPA2) and a flow-matching DiT action head.” [source](https://huggingface.co/lerobot/VLA-JEPA-Pretrain)
@@ -470,7 +473,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **What it does:** Qwen2.5-VL-based embodied foundation model with flow and FAST action variants, now with a 0.5 release in LeRobot.
 - **Good at:** Keeps language and embodied reasoning in one model.
 - **Weak at:** Licence is unclear from the metadata and the model is larger than SmolVLA.
-- **Research note (no link, unverified):** No substantive practitioner discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/lerobot/wall-oss-0.5)
 - **Family** (as declared on Hugging Face): fine-tuned from [x-square-robot/wall-oss-0.5](https://huggingface.co/x-square-robot/wall-oss-0.5)
 - **Popularity:** 2 Hugging Face likes · 794 recent downloads

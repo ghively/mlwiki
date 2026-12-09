@@ -61,7 +61,7 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** Transformer that tracks any pixel or a grid of points through a video, in offline or sliding-window online mode.
 - **Good at:** Long-range point tracking through occlusion.
 - **Weak at:** Non-commercial licence; GPU strongly recommended; VRAM not stated.
-- **Research note (no link, unverified):** No forum thread read. Online mode is described as more memory-efficient for long clips.
+- **Research note (no link, unverified):** Online mode is described as more memory-efficient for long clips.
 - **Links:** [Repo](https://github.com/facebookresearch/co-tracker)
 - **Popularity:** 5,224 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “CoTracker is a fast transformer-based model that can track any point in a video.” [source](https://github.com/facebookresearch/co-tracker)
@@ -112,7 +112,7 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** Sparse (pyramidal Lucas-Kanade tracking of corners) and dense (Farneback polynomial expansion) estimates of how pixels move between two frames.
 - **Good at:** CPU-only motion vectors for tracking, stabilisation and speed estimation.
 - **Weak at:** Breaks under large motion, occlusion and textureless areas where learned flow does better.
-- **What people say:** No forum thread read for this entry. One commenter on the OpenCV 5 thread asked whether it can detect the speed of a car from video, a typical use motion vectors get pulled into.
+- **What people say:** One commenter on the OpenCV 5 thread asked whether it can detect the speed of a car from video, a typical use motion vectors get pulled into.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48421858)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
@@ -124,7 +124,7 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** A memory-efficient optical-flow network designed for Full HD video, with checkpoints trained for real-world footage.
 - **Good at:** Keeps VRAM low for high-resolution flow, permissive licence, one of the most downloaded flow models on the Hub.
 - **Weak at:** Needs a GPU; newer and less battle-tested.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/egorchistov/optical-flow-MEMFOF-Tartan-T-TSKH) · [Paper](https://arxiv.org/abs/2506.23151)
 - **Family** (as declared on Hugging Face): fine-tuned from [egorchistov/optical-flow-MEMFOF-Tartan-T](https://huggingface.co/egorchistov/optical-flow-MEMFOF-Tartan-T)
 - **Popularity:** 7 Hugging Face likes · 9,748 recent downloads · licence on record: bsd-3-clause
@@ -175,7 +175,7 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** Extra background-subtraction classes: MOG (original Gaussian mixture), GMG (Bayesian estimation), CNT (counting-based, designed to be fast on low-end hardware), GSOC (a Summer of Code design) and LSBP (local SVD binary pattern descriptors).
 - **Good at:** Alternatives to try when MOG2 fails; CNT is explicitly tuned for weak hardware.
 - **Weak at:** Contrib-only, sparse documentation, results vary by scene.
-- **Research note (no link, unverified):** No forum thread read for this entry; the header file itself describes CNT as fast on low-end hardware and GSOC as a non-paper algorithm that performs well on a public change-detection dataset.
+- **Research note (no link, unverified):** The header file itself describes CNT as fast on low-end hardware and GSOC as a non-paper algorithm that performs well on a public change-detection dataset.
 - **Links:** [Repo](https://github.com/opencv/opencv_contrib)
 - **Popularity:** 10,247 GitHub stars · licence on record: Apache-2.0
 
@@ -210,7 +210,7 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** A random-sample background model: each pixel keeps a small set of past values and new pixels are compared to it, with random replacement and neighbour propagation; included in BGSLibrary.
 - **Good at:** Fast, memory-light and simple, with good behaviour on many fixed-camera scenes.
 - **Weak at:** Patent and unclear licence for commercial use.
-- **Research note (no link, unverified):** No forum thread read. The authors' page states ViBe is covered by several patents and is used in a digital camera and other applications.
+- **Research note (no link, unverified):** The authors' page states ViBe is covered by several patents and is used in a digital camera and other applications.
 - **Links:** [Home](https://www.telecom.uliege.be/research/vibe/)
 
 ### Viseron
@@ -249,7 +249,7 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** A multi-scale CNN that segments moving foreground in fixed-camera videos from a few labelled frames per scene.
 - **Good at:** Higher quality than mixture models on its research benchmark videos when trained per scene.
 - **Weak at:** Needs labelled frames per camera, no code since 2020, not generalisable, so rarely used outside research.
-- **Research note (no link, unverified):** No forum thread read for this entry; practitioner tools in this area (Frigate, Viseron) rely on classical motion plus object detection instead.
+- **Research note (no link, unverified):** Practitioner tools in this area (Frigate, Viseron) rely on classical motion plus object detection instead.
 - **Links:** [Repo](https://github.com/lim-anggun/FgSegNet_v2)
 - **Popularity:** 154 GitHub stars
 
@@ -260,7 +260,7 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** A compact optical-flow network aimed at edge devices and embedded GPUs.
 - **Good at:** Small and permissively licensed, built for limited hardware.
 - **Weak at:** No code push since September 2024; fewer pretrained options.
-- **Research note (no link, unverified):** No forum thread read for this entry.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/neufieldrobotics/NeuFlow_v2)
 - **Popularity:** 224 GitHub stars · licence on record: Apache-2.0
 
@@ -271,7 +271,6 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** Pixel-level change detectors that combine colour and local binary similarity patterns with self-adjusting thresholds; strong pre-deep-learning references for tough scenes.
 - **Good at:** Handle illumination change and camouflage better than basic mixture models, available in BGSLibrary for OpenCV 4.
 - **Weak at:** Heavier on CPU than MOG2 and no longer developed.
-- **Research note (no link, unverified):** No forum thread read for this entry.
 - **Links:** [Repo](https://github.com/andrewssobral/bgslibrary)
 - **Popularity:** 2,279 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The BGSLibrary (Background Subtraction Library) is a comprehensive C++ framework designed for background subtraction in computer vision applications, particularly for detecting moving objects in video streams.” [source](https://github.com/andrewssobral/bgslibrary)

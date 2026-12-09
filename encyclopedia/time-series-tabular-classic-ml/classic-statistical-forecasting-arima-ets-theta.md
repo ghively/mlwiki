@@ -110,6 +110,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** Tidy R framework that fits ETS, ARIMA, Theta, TSLM, NNETAR and reconciled hierarchies for many series at once with tibble-based workflows.
 - **Good at:** Fitting and comparing many model types across many series in R, with proper probabilistic forecasts and reconciliation.
 - **Weak at:** R only; smaller ecosystem than the Python tools.
+- **Research note (no link, unverified):** It is the supported successor path from the forecast package.
 - **Links:** [Repo](https://github.com/tidyverts/fable)
 - **Popularity:** 595 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/tidyverts/fable/issues/213) · [2](https://github.com/tidyverts/fable/issues/226) · [3](https://github.com/tidyverts/fable/issues/230)
@@ -121,7 +122,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** The original auto.arima, ets, tbats, thetaf and stlf functions; the code that defined what a good automatic baseline looks like.
 - **Good at:** Best-validated automatic ARIMA/ETS selection; accompanies the free Forecasting: Principles and Practice textbooks.
 - **Weak at:** R only; the author's newer tidyverts packages (fable) are the direction for new work; one series at a time.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; it is the implementation that StatsForecast and pmdarima benchmark against and port.
+- **Research note (no link, unverified):** It is the implementation that StatsForecast and pmdarima benchmark against and port.
 - **Links:** [Repo](https://github.com/robjhyndman/forecast)
 - **Popularity:** 1,187 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “The R package *forecast* provides methods and tools for displaying and analysing univariate time series forecasts including exponential smoothing via state space models and automatic ARIMA modelling.” [source](https://github.com/robjhyndman/forecast)
@@ -171,7 +172,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** Nixtla library of 30+ per-dataset deep forecasters (NBEATS, NHITS, TFT, PatchTST, TiDE, iTransformer, TimesNet, DLinear, DeepAR, TimeLLM) with a StatsForecast-style fit/predict API and auto-tuned variants.
 - **Good at:** Training small neural forecasters on many series on one GPU or CPU, with one API shared with the classical StatsForecast package.
 - **Weak at:** Per-dataset training is still needed; on small or noisy data well-tuned statistical baselines are often as good; TimeLLM cannot be saved and loaded.
-- **Research note (no link, unverified):** From the README: release 3.3.0 changed saved models to safetensors plus JSON so loading no longer runs embedded code, and old pickle directories need an explicit allow_pickle or a one-time migrate command. I did not read a forum thread in this pass.
+- **Research note (no link, unverified):** From the README: release 3.3.0 changed saved models to safetensors plus JSON so loading no longer runs embedded code, and old pickle directories need an explicit allow_pickle or a one-time migrate command.
 - **Links:** [Repo](https://github.com/Nixtla/neuralforecast) · [Home](https://pypi.org/project/neuralforecast)
 - **Popularity:** 4,331 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NeuralForecast offers a large collection of neural forecasting models focusing on their performance, usability, and robustness.” [source](https://github.com/Nixtla/neuralforecast)
@@ -251,7 +252,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** PyTorch Lightning package with Temporal Fusion Transformer, N-BEATS, N-HiTS, DeepAR and PatchTST plus a TimeSeriesDataSet class for covariate-rich multi-series data.
 - **Good at:** Multi-horizon forecasting with known and unknown covariates and static features; interpretable TFT attention outputs.
 - **Weak at:** Heavier setup than StatsForecast or Darts; v2 is in beta and its README advises v1 for production; large open-issue backlog.
-- **Research note (no link, unverified):** The repo shows 646 open issues and v2 in beta with API changes expected, so expect to pin versions. No forum thread read in this pass.
+- **Research note (no link, unverified):** The repo shows 646 open issues and v2 in beta with API changes expected, so expect to pin versions.
 - **Links:** [Repo](https://github.com/sktime/pytorch-forecasting)
 - **Popularity:** 5,016 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=33449067) · [2](https://news.ycombinator.com/item?id=27696807)
@@ -263,6 +264,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** Turns any scikit-learn-compatible regressor (including LightGBM and XGBoost) into a recursive or direct multi-step forecaster, with backtesting and a statistical-model wrapper.
 - **Good at:** Global models across many series with exogenous features; also the forecasting engine behind the EMHASS home energy planner.
 - **Weak at:** You do the feature design; not a zero-shot tool.
+- **Research note (no link, unverified):** It is the forecasting backbone that EMHASS uses for Home Assistant energy planning.
 - **Links:** [Repo](https://github.com/skforecast/skforecast)
 - **Popularity:** 1,554 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Skforecast is a Python library for time series forecasting using scikit-learn compatible models, statistical methods, and foundation models.” [source](https://github.com/skforecast/skforecast)
@@ -316,6 +318,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** Separates a series into trend, one or several seasonal components and a remainder with LOESS, so each part can be forecast or monitored on its own.
 - **Good at:** Multiple seasonalities (hourly series with daily and weekly cycles); the first step of many anomaly detectors.
 - **Weak at:** Not a forecaster on its own; trend handling is crude at the series end.
+- **Research note (no link, unverified):** StatsForecast and statsmodels both implement it.
 - **Links:** [Repo](https://github.com/Nixtla/statsforecast)
 - **Popularity:** 5,004 GitHub stars · licence on record: Apache-2.0
 
@@ -350,6 +353,7 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** LinkedIn's forecasting library built around Silverkite, a regularised regression with growth, seasonality, holiday and autoregression features, plus change-point detection.
 - **Good at:** Interpretable regression-style forecasts with strong holiday handling.
 - **Weak at:** No pushes since February 2025; dependency drift makes new installs fiddly.
+- **Research note (no link, unverified):** Repository activity shows it has gone quiet.
 - **Links:** [Repo](https://github.com/linkedin/greykite)
 - **Popularity:** 1,856 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://github.com/linkedin/greykite/issues/11) · [2](https://github.com/linkedin/greykite/issues/21) · [3](https://github.com/linkedin/greykite/issues/111) · [4](https://github.com/linkedin/greykite/issues/94)

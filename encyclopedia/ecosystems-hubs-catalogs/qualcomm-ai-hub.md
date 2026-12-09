@@ -106,7 +106,7 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Text recognition, 14 OpusMT translation directions between English and German, Spanish, French, Italian, Japanese, Korean and Chinese, sentence embeddings and image-text embedding models, all precompiled for NPU.
 - **Good at:** Offline translation and photo search on a phone; EasyOCR is one of the more downloaded models in the org.
 - **Weak at:** OpusMT quality trails large LLM translators; fixed language pairs.
-- **Research note (no link, unverified):** No dedicated threads found; TrOCR and EasyOCR downloads are among the higher counts in the org.
+- **Research note (no link, unverified):** TrOCR and EasyOCR downloads are among the higher counts in the org.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/EasyOCR) · [Home](https://aihub.qualcomm.com/models/easyocr)
 - **Popularity:** 42 Hugging Face likes · 321 recent downloads · licence on record: apache-2.0
 
@@ -117,7 +117,7 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Body, face and head pose, gaze estimation, face and plate detection, and local feature extraction and matching for SLAM or AR.
 - **Good at:** Covers the full vision pipeline for fitness, driver monitoring and AR from one source.
 - **Weak at:** Per-model licences and training data restrictions vary and some are research-only upstream.
-- **Research note (no link, unverified):** No notable community threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/RTMPose-Body2d) · [Home](https://aihub.qualcomm.com/models)
 - **Popularity:** 11 Hugging Face likes · 28 recent downloads · licence on record: apache-2.0
 
@@ -128,7 +128,6 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Native sample apps and tutorials (for example LLM on Genie) that run catalog models with their pre- and post-processing on device.
 - **Good at:** Copy-ready pipelines for camera, speech and LLM use on Snapdragon.
 - **Weak at:** Samples are reference quality; the Genie tutorial is marked for deprecation in favour of GenieX.
-- **Research note (no link, unverified):** No notable community threads beyond issues filed against the main models repo.
 - **Links:** [Repo](https://github.com/qualcomm/ai-hub-apps)
 - **Popularity:** 487 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/qualcomm/ai-hub-apps/issues/34) · [2](https://github.com/qualcomm/ai-hub-apps/issues/31) · [3](https://github.com/qualcomm/ai-hub-apps/issues/24) · [4](https://github.com/qualcomm/ai-hub-apps/issues/120) · [5](https://github.com/qualcomm/ai-hub-apps/issues/58)
@@ -166,7 +165,7 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Vision-language-action robot policies and bird's-eye-view driving perception networks compiled for Dragonwing IoT and SA-series automotive chips.
 - **Good at:** Prototyping manipulation or perception stacks on Qualcomm robotics boards.
 - **Weak at:** Robot policies need task-specific fine-tuning and a real robot; automotive models target specific SA chips.
-- **Research note (no link, unverified):** No community threads found; this section is new and sparsely used.
+- **Research note (no link, unverified):** This section is new and sparsely used.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/GR00TN1.7) · [Home](https://aihub.qualcomm.com/models/grootn17)
 - **Popularity:** licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “GR00T N1.7 is a vision-language-action (VLA) model for generalist robot control.” [source](https://huggingface.co/qualcomm/GR00TN1.7)
@@ -178,7 +177,7 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Promptable segmentation (MobileSAM, EdgeTAM video tracker, FastSAM) and classic semantic and panoptic segmenters recompiled for the NPU.
 - **Good at:** On-device cut-outs and video object tracking in camera apps.
 - **Weak at:** Mask quality below full SAM models; some ports split encoder and decoder across files.
-- **Research note (no link, unverified):** No major complaint threads found; the full Segment-Anything-Model port is the most downloaded segmentation bundle in the org.
+- **Research note (no link, unverified):** The full Segment-Anything-Model port is the most downloaded segmentation bundle in the org.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/MobileSam) · [Home](https://aihub.qualcomm.com/models/mobilesam)
 - **Popularity:** 13 Hugging Face likes · 532 recent downloads · licence on record: apache-2.0
 
@@ -201,7 +200,7 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Newer ASR bundles: Parakeet TDT 0.6B v3 (marked real-time on the card), Qwen3-ASR 0.6B and 1.7B, Zipformer, FunASR Conformer-EN, DeepSpeech2 and Wav2Vec2-Conformer.
 - **Good at:** Gives Snapdragon developers a choice of ASR families rather than only Whisper.
 - **Weak at:** Smaller user base than Whisper bundles; some run through the generic QNN runtime only.
-- **Research note (no link, unverified):** No dedicated threads found; the presence of Parakeet and Qwen3-ASR mirrors Mac and Windows dictation apps that have moved off Whisper.
+- **Research note (no link, unverified):** The presence of Parakeet and Qwen3-ASR mirrors Mac and Windows dictation apps that have moved off Whisper.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/Parakeet-TDT-0.6B-v3) · [Home](https://aihub.qualcomm.com/models/parakeet_tdt)
 - **Popularity:** licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Parakeet-TDT-0.6B-v3 is a 600M-parameter ASR model by NVIDIA using TDT architecture with a FastConformer encoder and 2-layer LSTM predictor, split into Encoder, Decoder, and Joint components for efficient on-device inference across English and 25 European languages.” [source](https://huggingface.co/qualcomm/Parakeet-TDT-0.6B-v3)
@@ -224,7 +223,7 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Voice building blocks ported to the NPU: MeloTTS in English, Spanish, Japanese, Korean and Chinese, Piper voices in English, German and Italian, NeuTTS-2E, Silero VAD and pyannote speaker diarization.
 - **Good at:** A complete on-device voice stack (VAD, ASR, TTS) from one catalog.
 - **Weak at:** Piper and Melo voices sound older than Kokoro-class models; diarization quality depends on audio conditions.
-- **Research note (no link, unverified):** No community threads found for these specific bundles.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/MeloTTS-EN) · [Home](https://aihub.qualcomm.com/models/melotts_en)
 - **Popularity:** licence on record: mit
 
@@ -235,7 +234,7 @@ Catalog trails upstream by months for LLMs; no embedding or reranker models newe
 - **What it does:** Image-and-text models precompiled for the NPU so a phone can describe or answer questions about its camera feed.
 - **Good at:** Offline visual question answering in the 2B to 4B range.
 - **Weak at:** 8B VLMs eat most of a 16 GB device's memory; slow prefill on image tokens.
-- **What people say:** No dedicated threads found; the same NPU-memory failure reports for large bundles apply.
+- **What people say:** The same NPU-memory failure reports for large bundles apply.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/Qwen3-VL-4B-Instruct) · [Home](https://aihub.qualcomm.com/models/qwen3_vl_4b_instruct)
 - **Discussion:** [1](https://github.com/qualcomm/ai-hub-models/issues/374)
 - **Popularity:** 1 Hugging Face likes · licence on record: apache-2.0

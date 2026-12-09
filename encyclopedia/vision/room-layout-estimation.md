@@ -41,6 +41,7 @@ No maintained open small model turns a casual RGB video or a few photos directly
 - **What it does:** iOS/iPadOS framework and scan UI that detects walls, doors, windows and furniture from camera plus LiDAR and returns a parametric room model exportable as USDZ; multi-room scanning was added in 2023.
 - **Good at:** The practical working option for scanning rooms on a phone with parametric output.
 - **Weak at:** Closed, Apple devices with LiDAR only; no access to the model.
+- **Research note (no link, unverified):** Hacker News carried the WWDC announcement threads.
 - **Links:** [Home](https://developer.apple.com/augmented-reality/roomplan)
 
 ### DOPNet
@@ -86,7 +87,7 @@ No maintained open small model turns a casual RGB video or a few photos directly
 - **What it does:** Estimates multi-room Manhattan layouts as 3D polygons and refines them jointly across rooms from sparse point clouds.
 - **Good at:** Reported to work from low-density SLAM-style point clouds.
 - **Weak at:** No confirmed code or weights found.
-- **Research note (no link, unverified):** The paper positions SpatialLM as its closest related approach; no community discussion found.
+- **Research note (no link, unverified):** The paper positions SpatialLM as its closest related approach.
 - **Links:** [Paper](https://arxiv.org/abs/2608.03323)
 
 ### SceneScript
@@ -123,6 +124,7 @@ No maintained open small model turns a casual RGB video or a few photos directly
 - **What it does:** Infers 3D layout from a single 360 image under the Atlanta (non-Manhattan vertical-wall) assumption.
 - **Good at:** Handles non-Manhattan rooms.
 - **Weak at:** Dated; limited upkeep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/crs4/AtlantaNet)
 - **Popularity:** 84 GitHub stars · licence on record: MIT
 
@@ -133,6 +135,7 @@ No maintained open small model turns a casual RGB video or a few photos directly
 - **What it does:** Uses a dual projection (panorama and ceiling view) to estimate Manhattan room layouts.
 - **Good at:** Historical baseline.
 - **Weak at:** Demo code only, no licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/SunDaDenny/DuLa-Net) · [Paper](https://arxiv.org/abs/1811.11977)
 - **Popularity:** 110 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “By this repo you can estimate the 3D room layout from a single indoor RGB panorama.” [source](https://github.com/SunDaDenny/DuLa-Net)
@@ -166,6 +169,7 @@ No maintained open small model turns a casual RGB video or a few photos directly
 - **What it does:** Monocular 360 layout estimation with differentiable depth rendering of the layout.
 - **Good at:** Handles layout as depth so it also gives a room depth map.
 - **Weak at:** Repo quiet since early 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/fuenwang/LED2-Net)
 - **Popularity:** 115 GitHub stars · licence on record: MIT
 

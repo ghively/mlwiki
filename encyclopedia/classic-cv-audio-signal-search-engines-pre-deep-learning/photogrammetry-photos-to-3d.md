@@ -87,7 +87,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 - **What it does:** Continuous 3D perception model with a persistent state: it ingests frames online and updates the reconstruction, with linear memory growth in frame count.
 - **Good at:** Streaming, online reconstruction from video or image folders; viser viewer.
 - **Weak at:** Checkpoints on Google Drive; licence not stated on the page.
-- **Research note (no link, unverified):** No forum thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/CUT3R/CUT3R) · [Paper](https://arxiv.org/abs/2501.12387)
 - **Popularity:** 1,526 GitHub stars
 
@@ -124,7 +124,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 - **What it does:** Reconstructs a scene from many unposed images in one forward pass, returning a point map per view and PnP-estimated camera poses.
 - **Good at:** One-pass multi-view reconstruction with a Gradio demo.
 - **Weak at:** Non-commercial licence; VRAM limits for large image counts are not stated.
-- **Research note (no link, unverified):** No forum thread read. Title claims 1000+ images in one pass but the page gives no tested limit.
+- **Research note (no link, unverified):** Title claims 1000+ images in one pass but the page gives no tested limit.
 - **Links:** [Repo](https://github.com/facebookresearch/fast3r)
 - **Popularity:** 1,590 GitHub stars
 
@@ -227,7 +227,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 - **What it does:** A C++ multiple-view-geometry library and SfM pipelines (incremental and global) with clean, documented solvers, often paired with OpenMVS for dense output.
 - **Good at:** Readable, modular geometry code, permissive MPL licence, good as a library inside other products.
 - **Weak at:** Fewer new features than COLMAP, and lower-level to use for beginners.
-- **What people say:** No forum thread read. The OpenMVS roadmap issue shows OpenMVG's author advising on scalable clustering for large scenes.
+- **What people say:** The OpenMVS roadmap issue shows OpenMVG's author advising on scalable clustering for large scenes.
 - **Links:** [Repo](https://github.com/openMVG/openMVG)
 - **Discussion:** [1](https://github.com/cdcseacave/openMVS/issues/438)
 - **Popularity:** 6,615 GitHub stars · licence on record: MPL-2.0
@@ -268,7 +268,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 - **What it does:** A permutation-equivariant feed-forward reconstruction network that predicts poses and point maps without choosing a reference frame.
 - **Good at:** No reference-view dependency, and the base Pi3 weights carry a permissive licence.
 - **Weak at:** Same billion-parameter VRAM needs as VGGT; research code.
-- **Research note (no link, unverified):** No forum thread read for this entry; the Hub shows the base model with by far the most downloads of the pair.
+- **Research note (no link, unverified):** The Hub shows the base model with by far the most downloads of the pair.
 - **Links:** [Hugging Face](https://huggingface.co/yyfz233/Pi3) · [Repo](https://github.com/yyfz233/Pi3)
 - **Popularity:** 22 Hugging Face likes · 413,556 recent downloads · licence on record: bsd-2-clause
 
@@ -291,7 +291,7 @@ No open feed-forward reconstructor under a permissive licence scales past a few 
 - **What it does:** Causal-attention VGGT variant with cached memory tokens that updates a reconstruction incrementally as frames arrive.
 - **Good at:** Streaming 4D geometry without reprocessing past frames; FlashAttention-2 inference.
 - **Weak at:** Licence and memory figures not stated.
-- **Research note (no link, unverified):** No forum thread read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/wzzheng/StreamVGGT)
 - **Popularity:** 1,002 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “StreamVGGT, a causal transformer architecture for real-time streaming 4D visual geometry perception compatiable with LLM-targeted attention mechanism (e.g., FlashAttention), delivers both fast inference and high-quality 4D reconstruction.” [source](https://github.com/wzzheng/StreamVGGT)

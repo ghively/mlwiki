@@ -140,7 +140,7 @@ No open face-swap model with a commercial-friendly licence at usable quality; in
 - **What it does:** A one-shot face swap pipeline for images and video with an Apache-licensed code base.
 - **Good at:** Permissive licence on the code.
 - **Weak at:** Dated; weights may carry other terms.
-- **Research note (no link, unverified):** About 1.6k stars; few current user threads.
+- **Research note (no link, unverified):** About 1.6k stars.
 - **Links:** [Repo](https://github.com/ai-forever/ghost)
 - **Popularity:** 1,606 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/ai-forever/ghost/issues/11) · [2](https://github.com/ai-forever/ghost/issues/51)

@@ -8,11 +8,11 @@ Code models tuned for one engine, framework or DSL and trained or scored by actu
 
 ## State of play
 
-The only clearly engine-judged open small coder I found is Estragon-9B, a one-person Godot project that uses headless Godot as the reinforcement-learning reward and as the eval judge, and it publishes its harness. Other single-language specialists exist (Strand-Rust-Coder, Houdini VEX, Roblox Luau) but mostly verify by peer-model ranking or by author claims. In neighbouring categories the same pattern shows up with Blender (Spark-X2.6 and Maris3D) and Lean (Goedel-Code-Prover), where a real checker gates training. The practical middle path many people use is a general 9B coder plus an engine MCP server so the agent sees real errors. Larger Godot models such as Godoter-27B (16.5 GB at Q4) do not fit 16 GB and are left out.
+The only clearly engine-judged open small coder found is Estragon-9B, a one-person Godot project that uses headless Godot as the reinforcement-learning reward and as the eval judge, and it publishes its harness. Other single-language specialists exist (Strand-Rust-Coder, Houdini VEX, Roblox Luau) but mostly verify by peer-model ranking or by author claims. In neighbouring categories the same pattern shows up with Blender (Spark-X2.6 and Maris3D) and Lean (Goedel-Code-Prover), where a real checker gates training. The practical middle path many people use is a general 9B coder plus an engine MCP server so the agent sees real errors. Larger Godot models such as Godoter-27B (16.5 GB at Q4) do not fit 16 GB and are left out.
 
 ## What's still missing
 
-No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or game-engine DSLs beyond Godot with real engine-in-the-loop training; Verilog and Dafny/Verus specialists I found had broken or empty model cards.
+No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or game-engine DSLs beyond Godot with real engine-in-the-loop training; Verilog and Dafny/Verus specialists found had broken or empty model cards.
 
 ## At a glance
 
@@ -36,7 +36,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **What it does:** Qwen3.5-9B fine-tuned (about 20K parse-checked SFT pairs, then GRPO) as a Godot 4.7 / GDScript specialist. The reward is a headless Godot binary that must parse the file and pass runtime assertions in the engine. Non-thinking model: thinking must be switched off.
 - **Good at:** Writes current Godot 4 GDScript instead of mixing in Godot 3 syntax; the build, eval harness and task sets are all open.
 - **Weak at:** Single author; the benchmark is the author's own. 4-bit loses noticeable accuracy compared with Q5_K_M or Q8, so use 5-bit or higher (6.5 GB). Ollama cannot disable thinking at model level, so you must pass --think=false.
-- **Research note (no link, unverified):** No third-party forum threads found yet. The project README states the motivation plainly: small local models write confidently wrong GDScript, usually Godot 3 syntax with Godot 4 sprinkled in, because training data is contaminated with pre-4.0 code.
+- **Research note (no link, unverified):** The project README states the motivation plainly: small local models write confidently wrong GDScript, usually Godot 3 syntax with Godot 4 sprinkled in, because training data is contaminated with pre-4.0 code.
 - **Links:** [Hugging Face](https://huggingface.co/Blugart/estragon-9b) · [Repo](https://github.com/blugart-dev/estragon)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507](../agents-safety/tool-function-calling-small-llms.md#qwen35-small-family-08b-2b-4b-9b-and-qwen3-4b-instruct-2507)
 - **Popularity:** 4 GitHub stars · 2 Hugging Face likes · 34 recent downloads · licence on record: apache-2.0
@@ -59,7 +59,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **What it does:** Google Gemma-4-E4B-it fine-tuned for Godot and GDScript questions. Only an F16 GGUF and a multimodal projector are published, so quantize it yourself to fit modest cards.
 - **Good at:** Small effective size once quantized and keeps Gemma's image input.
 - **Weak at:** No stated engine check, thin card, and the only published file is the 16 GB F16 build.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bekoozkan/godot-gemma-4-e4b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 (E2B, E4B, 12B, 26B-A4B)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-e2b-e4b-12b-26b-a4b)
 - **Popularity:** 13 Hugging Face likes · 3,331 recent downloads · licence on record: apache-2.0
@@ -71,6 +71,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **What it does:** Run Godot without a window to parse scripts, execute assertions and use the exit code as a pass/fail judge. Estragon uses it as its reward and eval judge.
 - **Good at:** A free, exact verifier: either the GDScript runs and passes its assertions or it does not.
 - **Weak at:** You must write the assertions; slower per sample than a text metric.
+- **Research note (no link, unverified):** The pattern is documented in the Estragon repo.
 - **Links:** [Repo](https://github.com/godotengine/godot)
 - **Popularity:** 121,370 GitHub stars · licence on record: MIT
 
@@ -81,6 +82,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **What it does:** Model Context Protocol servers that let a coding agent launch the editor, run a project and read errors, giving any local model an engine feedback loop.
 - **Good at:** Turns a general small coder into an engine-checked one without fine-tuning.
 - **Weak at:** Needs an agent that handles MCP tools; small models may mis-call them.
+- **Research note (no link, unverified):** Star counts (about 6.9k and 3.8k) show broad use.
 - **Links:** [Repo](https://github.com/Coding-Solo/godot-mcp)
 - **Popularity:** 6,863 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Godot MCP enables AI agents to launch the Godot editor, run projects, capture debug output, and control project execution.” [source](https://github.com/Coding-Solo/godot-mcp)
@@ -93,7 +95,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **What it does:** Qwen3-8B fine-tuned for SideFX Houdini VEX, with a stated compiler-in-the-loop pass against SideFX's vcc compiler to remove syntax errors and invented function signatures. Has a direct mode and a thinking mode.
 - **Good at:** Rare coverage of a closed-engine DSL used in film and games; compiler checks reduce hallucinated functions.
 - **Weak at:** Marketing-heavy card with no independent evaluation; single author.
-- **Research note (no link, unverified):** No community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/anshulVashist/Qwen3-8B-Houdini-VEX-v11)
 - **Family** (as declared on Hugging Face): quantized from [unsloth/Qwen3-8B](https://huggingface.co/unsloth/Qwen3-8B)
 - **Popularity:** 5 Hugging Face likes · 465 recent downloads · licence on record: apache-2.0
@@ -105,7 +107,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **What it does:** Qwen2.5-Coder-14B fine-tuned on about 191K synthetic Rust examples produced and ranked by several models through the maker's peer-consensus 'swarm inference'. GGUF builds exist.
 - **Good at:** Rust-specific idioms such as Result/Option and ownership patterns, with a 4-bit build around 9 GB.
 - **Weak at:** The card describes peer validation by models, not a compiler run on every example, so it is only loosely engine-verified; older Qwen2.5 base.
-- **Research note (no link, unverified):** Over 200 likes on HF but no substantial threads read.
+- **Research note (no link, unverified):** Over 200 likes on HF.
 - **Links:** [Hugging Face](https://huggingface.co/Fortytwo-Network/Strand-Rust-Coder-14B-v1) · [Home](https://huggingface.co/blog/Fortytwo-Network/strand-rust-coder-tech-report)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Coder-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct)
 - **Popularity:** 214 Hugging Face likes · 660 recent downloads · licence on record: apache-2.0
@@ -118,6 +120,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **What it does:** DeepSeek-R1-Distill-Qwen-14B fine-tuned on a Roblox API dump and a large Luau code corpus. Smaller 1B and 0.5B Luau models also exist.
 - **Good at:** Domain knowledge of Roblox services and Luau idioms.
 - **Weak at:** No engine verification stated; reasoning base is older.
+- **Research note (no link, unverified):** Low download counts.
 - **Links:** [Hugging Face](https://huggingface.co/TorpedoSoftware/R1-Distill-Qwen-14B-Roblox-Luau)
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
 - **Popularity:** 4 Hugging Face likes · 161 recent downloads · licence on record: mit

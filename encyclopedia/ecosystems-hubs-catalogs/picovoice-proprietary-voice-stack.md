@@ -39,7 +39,7 @@ Open weights that match Porcupine's tiny footprint with clear commercial licence
 - **What it does:** Bat identifies the spoken language in real time (English, French, Spanish, Italian, German, Portuguese, Japanese, Korean); Zebra is on-device translation. Both are young repos with few stars.
 - **Good at:** Offline language ID and translation inside the same stack.
 - **Weak at:** Early; small user bases.
-- **Research note (no link, unverified):** No independent commentary read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Picovoice/bat)
 - **Popularity:** 2 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Bat is an on-device spoken language identification engine.” [source](https://github.com/Picovoice/bat)
@@ -63,7 +63,6 @@ Open weights that match Porcupine's tiny footprint with clear commercial licence
 - **What it does:** Detects speech presence in an audio stream; v3.0.0 released in December 2025.
 - **Good at:** Gating audio pipelines.
 - **Weak at:** Open VAD models exist that need no key.
-- **Research note (no link, unverified):** No independent commentary read.
 - **Links:** [Repo](https://github.com/Picovoice/cobra)
 - **Popularity:** 273 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/Picovoice/cobra/issues/210)
@@ -75,7 +74,7 @@ Open weights that match Porcupine's tiny footprint with clear commercial licence
 - **What it does:** Eagle enrols and identifies speakers by voice; Falcon works out who spoke when and works with any speech-to-text engine.
 - **Good at:** Offline speaker features without a cloud service.
 - **Weak at:** Closed engines; usage tied to AccessKey.
-- **Research note (no link, unverified):** No independent commentary read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Picovoice/eagle)
 - **Popularity:** 59 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Eagle is an on-device speaker recognition engine.” [source](https://github.com/Picovoice/eagle)
@@ -87,7 +86,7 @@ Open weights that match Porcupine's tiny footprint with clear commercial licence
 - **What it does:** Real-time on-device noise suppression for speech audio.
 - **Good at:** Cleaning microphone input ahead of recognition.
 - **Weak at:** Closed engine.
-- **Research note (no link, unverified):** No independent commentary read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Picovoice/koala)
 - **Popularity:** 95 GitHub stars · licence on record: Apache-2.0
 
@@ -98,7 +97,7 @@ Open weights that match Porcupine's tiny footprint with clear commercial licence
 - **What it does:** Offline transcription of recorded audio in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish; v3.0 was released in December 2025.
 - **Good at:** File transcription without a cloud.
 - **Weak at:** Same licensing constraints as the rest of the stack.
-- **Research note (no link, unverified):** No independent commentary read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Picovoice/leopard)
 - **Popularity:** 486 GitHub stars · licence on record: Apache-2.0
 
@@ -109,7 +108,7 @@ Open weights that match Porcupine's tiny footprint with clear commercial licence
 - **What it does:** Streaming text-to-speech designed for LLM output that starts speaking while tokens are still arriving; supports English, French, German, Japanese, Korean, Mandarin, Spanish, Italian and Portuguese; v3.2 was released in November 2026.
 - **Good at:** Low-latency voice for local LLM assistants.
 - **Weak at:** Not open weights; voices limited to Picovoice's set.
-- **Research note (no link, unverified):** No independent commentary read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Picovoice/orca)
 - **Popularity:** 151 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Orca is a streaming text-to-speech engine designed specifically for LLMs.” [source](https://github.com/Picovoice/orca)
@@ -121,7 +120,6 @@ Open weights that match Porcupine's tiny footprint with clear commercial licence
 - **What it does:** Runs Picovoice's X-bit quantised versions of open-weight LLMs and OCR models on desktops, Raspberry Pi, phones and browsers; inference is offline but AccessKey validation needs internet.
 - **Good at:** Compressed models that run on phones and browsers.
 - **Weak at:** Closed engine and compression; llama.cpp and MLX are the open alternatives; no memory figures published on the README.
-- **Research note (no link, unverified):** No independent commentary read.
 - **Links:** [Repo](https://github.com/Picovoice/picollm)
 - **Popularity:** 320 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40512152) · [2](https://github.com/Picovoice/picollm/pull/12) · [3](https://github.com/Picovoice/picollm/pull/14)

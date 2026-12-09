@@ -68,7 +68,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** YOLO11m fine-tuned on CarDD with undamaged negatives from Carparts-Seg to cut false alarms on intact glass and lights.
 - **Good at:** Reports a large drop in false alarms on undamaged cars compared with the base model
 - **Weak at:** Weights licence follows the CarDD agreement
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/shanexf/car-damage-yolo11m-ft)
 - **Popularity:** 295 recent downloads
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Detects 6 damage types on car photos: dent, scratch, crack, shattered_glass, broken_lamp, flat_tire.” [source](https://huggingface.co/shanexf/car-damage-yolo11m-ft)
@@ -80,7 +80,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** Hobby YOLO detectors that name warning icons in a dashboard photo (the Telltale demo, a CNN transfer-learning project and a YOLOv8 plus EasyOCR project).
 - **Good at:** Quick icon lookup for owners
 - **Weak at:** Brand-specific icons and no standard dataset; tiny projects
-- **Research note (no link, unverified):** All under ten stars; no threads.
+- **Research note (no link, unverified):** All under ten stars.
 - **Links:** [Repo](https://github.com/Dyaus2/dashboard-warning-light-detector)
 
 ### Gradient boosting and anomaly detection on OBD data
@@ -101,7 +101,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** Instance segmentation of seven damage types (dent, paint scratch, tear, missing part, puncture, broken lamp, broken glass) with pixel masks, boxes and scores via the cardamage package.
 - **Good at:** Masks, not just boxes; labels in Vietnamese and English
 - **Weak at:** Proprietary weights; a visible bonnet dent was missed at the default threshold and found at a lower one
-- **Research note (no link, unverified):** No outside threads.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Naiscorp/car-damage-detection)
 - **Popularity:** 201 recent downloads · licence on record: other
 
@@ -149,7 +149,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** Detects 14 damage categories (windscreen, lights, mirrors, dents on bonnet, doors, fenders, bumpers, roof and more) at 640 px, trained on about 6,900 images from a Roboflow Universe set.
 - **Good at:** Fine-grained panel-level classes in a 6 MB model
 - **Weak at:** Boot dents are rare in the data; degrades on small, dark or low-contrast images
-- **Research note (no link, unverified):** Seven likes and a few hundred downloads; no threads.
+- **Research note (no link, unverified):** Seven likes and a few hundred downloads.
 - **Links:** [Hugging Face](https://huggingface.co/vineetsarpal/yolov11n-car-damage)
 - **Family** (as declared on Hugging Face): fine-tuned from [Ultralytics/YOLO11](https://huggingface.co/Ultralytics/YOLO11)
 - **Popularity:** 7 Hugging Face likes · 265 recent downloads · licence on record: apache-2.0
@@ -163,7 +163,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** Image classifier with six classes: crack, scratch, flat tire, dent, glass shatter, lamp broken.
 - **Good at:** Simple whole-image labelling; 31 likes make it the most-liked classifier
 - **Weak at:** No metrics or dataset in the card; the example code prints a raw logit as a probability
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/beingamit99/car_damage_detection)
 - **Popularity:** 31 Hugging Face likes · 181 recent downloads · licence on record: mit
 
@@ -174,7 +174,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** Student-style projects that extract MFCC features from engine audio and classify faults with classic ML or small CNNs.
 - **Good at:** Cheap, microphone-only
 - **Weak at:** No standard dataset or validation; only two tiny repos found
-- **Research note (no link, unverified):** No threads; academic style.
+- **Research note (no link, unverified):** Academic style.
 - **Links:** [Repo](https://github.com/Kazim71/Intelligent_Motorcycle_Fault_Detection-)
 - **Popularity:** 2 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “This project introduces an intelligent fault detection system for motorcycles that leverages machine learning techniques on engine acoustic signals, enabling non-intrusive and efficient diagnosis.” “The system captures audio signals from a running motorcycle and processes them using advanced audio feature extraction techniques to accurately classify engine conditions and detect potential faults.” [source](https://github.com/Kazim71/Intelligent_Motorcycle_Fault_Detection-)
@@ -187,7 +187,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** Florence-2 fine-tunes that caption or locate car damage with a vision-language prompt.
 - **Good at:** Small VLM that can emit text and boxes
 - **Weak at:** Old, undocumented
-- **Research note (no link, unverified):** A few dozen downloads; no threads.
+- **Research note (no link, unverified):** A few dozen downloads.
 - **Links:** [Hugging Face](https://huggingface.co/Mohit1Kulkarni/Florence-2-FT-CarDamage)
 - **Popularity:** 37 recent downloads
 
@@ -221,7 +221,7 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - **What it does:** RT-DETR-v2 R50 detector fine-tuned for 40 epochs on car damage.
 - **Good at:** Permissive licence, transformer detector without YOLO's AGPL
 - **Weak at:** Undocumented data and classes in the card summary
-- **Research note (no link, unverified):** No threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tumul31/rtdetr-v2-r50-cardamage-40ep)
 - **Family** (as declared on Hugging Face): fine-tuned from [PekingU/rtdetr_r50vd](https://huggingface.co/PekingU/rtdetr_r50vd)
 - **Popularity:** 59 recent downloads · licence on record: apache-2.0
@@ -231,4 +231,4 @@ No open, well-licensed dataset and model pair for car damage that a business can
 - cardd-ustc.github.io (CarDD dataset terms)
 - huggingface.co search car-damage
 - github.com/commaai/opendbc
-- r/MechanicAdvice and r/Cartalk (not searched this run)
+- r/MechanicAdvice and r/Cartalk (not searched)

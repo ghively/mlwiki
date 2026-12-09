@@ -38,6 +38,7 @@ Per-subject avatars still mostly depend on non-commercial FLAME/SMPL-X models an
 - **What it does:** Efficient Gaussian head avatar from a monocular video (CVPR 2026) with faster training than earlier per-subject approaches.
 - **Good at:** Apache-2.0 code with efficiency as the headline.
 - **Weak at:** Very new; small audience.
+- **Research note (no link, unverified):** About 64 stars.
 - **Links:** [Repo](https://github.com/kaist-ami/ELITE) · [Home](https://kim-youwang.github.io/elite)
 - **Popularity:** 64 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ELITE is an efficient system for synthesizing high-fidelity, animatable Gaussian avatars from a short monocular video.” “ELITE leverages a mutually reinforcing synergy of 2D & 3D face priors (generative & data priors) to tackle the longstanding challenge in monocular synthesis of animatable, photorealistic 3D face avatar — Balancing between in-the-wild generalization and efficient synthesis.” “ELITE is an end-to-end pipeline to create and render a personalized avatar from a monocular video.” [source](https://github.com/kaist-ami/ELITE)
@@ -101,6 +102,7 @@ Per-subject avatars still mostly depend on non-commercial FLAME/SMPL-X models an
 - **What it does:** High-quality, relightable Gaussian head avatars from monocular video with learned reflectance.
 - **Good at:** Relighting a reconstructed head under new lighting; Apache-2.0.
 - **Weak at:** Per-subject training; last push July 2025.
+- **Research note (no link, unverified):** About 120 stars.
 - **Links:** [Repo](https://github.com/Pixel-Talk/HRAvatar)
 - **Popularity:** 120 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “HRAvatar, a 3DGS-based method that reconstructs high-fidelity, relightable 3D head avatars, achieves real-time rendering and realistic visual effects under varying lighting conditions.” [source](https://github.com/Pixel-Talk/HRAvatar)

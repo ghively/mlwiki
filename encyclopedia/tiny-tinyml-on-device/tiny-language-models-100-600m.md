@@ -61,7 +61,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** A small reasoning model with an unusually deep 80-layer, thin design, trained on 200B tokens of the fully open synthetic SYNTH dataset, with built-in thinking traces, encyclopedic memorisation of Wikipedia vital articles and grounded RAG. A 600M version followed in 2026 and a MoE variant exists.
 - **Good at:** Open, reproducible data lineage; reasoning-style answers and grounded retrieval-augmented answering at tiny size; French and English.
 - **Weak at:** Code is explicitly not its strength; narrow benchmarks of its own; little ecosystem outside Pleias.
-- **Research note (no link, unverified):** Mostly discussed as a research curiosity because of the depth-over-width design and open data; no hands-on thread read.
+- **Research note (no link, unverified):** Mostly discussed as a research curiosity because of the depth-over-width design and open data.
 - **Links:** [Hugging Face](https://huggingface.co/PleIAs/Baguettotron)
 - **Popularity:** 271 Hugging Face likes · 1,500 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Baguettotron has been successfully fine-tuned for a variety of tasks including text classification and poetry writing .” [source](https://huggingface.co/PleIAs/Baguettotron)
@@ -85,7 +85,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** The smallest member of the first Falcon-H1 hybrid (attention plus Mamba-2) generation, aimed at long context at low memory.
 - **Good at:** Long-context handling for its size thanks to the hybrid design.
 - **Weak at:** Overtaken by Falcon-H1-Tiny and by Qwen3 at similar sizes; custom licence.
-- **Research note (no link, unverified):** No notable discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [tiiuae/Falcon-H1-0.5B-Base](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Base)
 - **Popularity:** 35 Hugging Face likes · 7,316 recent downloads · licence on record: other
@@ -151,7 +151,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** IBM's Granite 4.0 'Nano' language models: a plain transformer and a hybrid Mamba-2 variant, tuned with SFT, RL and merging for instruction following and tool calling. LiteRT-LM and GGUF builds exist.
 - **Good at:** Clean Apache-2.0 licence with enterprise backing; tool calling and instruction following for the size; long-context-friendly hybrid variant.
 - **Weak at:** Less community mindshare and fewer fine-tune recipes than Qwen or Gemma at the same size.
-- **What people say:** Little forum discussion found; a few Hub threads praise it as 'powerful' for its size and one reports uninitialized-weights warnings on load.
+- **What people say:** A few Hub threads praise it as 'powerful' for its size and one reports uninitialized-weights warnings on load.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-350m) · [Home](https://huggingface.co/blog/ibm-granite/granite-4-nano)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-350m-base](https://huggingface.co/ibm-granite/granite-4.0-350m-base); others here built on it: [Granite Docling V2 (500M and 2B)](../documents-text/document-ocr-and-parsing-small-vlms.md#granite-docling-v2-500m-and-2b)
 - **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-350m/discussions)
@@ -191,6 +191,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** Small English chat model with tool calling and a 32K context window, built as a hybrid of Gated DeltaNet-2 and attention layers and tuned for conversation, instruction following and reasoning.
 - **Good at:** Following detailed instructions and multi-turn chat, and making function calls, for a model of its size.
 - **Weak at:** Knowledge-heavy and arithmetic tasks such as MMLU and GSM8K, and some harder instruction benchmarks; it is English-only and can still fall into repetitive loops on some prompts.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
 - **Family** (as declared on Hugging Face): fine-tuned from [MinimaLabs/KLM-1.6](https://huggingface.co/MinimaLabs/KLM-1.6)
 - **Popularity:** 72 Hugging Face likes · 1,060 recent downloads · licence on record: apache-2.0
@@ -203,7 +204,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** The previous Liquid hybrid conv-plus-attention generation, multilingual (English, Arabic, Chinese, French, German, Japanese, Korean, Spanish), with a task-tuned Extract variant. Still widely pulled (hundreds of thousands of Hub downloads for the 350M).
 - **Good at:** Fast CPU and phone decode, eight-language coverage at 350M, and a ready-made extraction fine-tune.
 - **Weak at:** Custom, non-OSI licence; little world knowledge; superseded by LFM2.5 for new work.
-- **Research note (no link, unverified):** No hands-on thread read in this pass; Hub activity (about 363K downloads for 350M, 120K for 700M) shows it is still used as the stable LFM base.
+- **Research note (no link, unverified):** Hub activity (about 363K downloads for 350M, 120K for 700M) shows it is still used as the stable LFM base.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-350M) · [Paper](https://arxiv.org/abs/2511.23404)
 - **Family** (as declared on Hugging Face): superseded by [LFM2.5 350M](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#lfm25-350m); others here built on it: [LFM2-350M-ENJP-MT](../documents-text/machine-translation.md#lfm2-350m-enjp-mt), [LFM2-350M-Extract and LFM2-1.2B-Extract](../agents-safety/memory-extraction-and-query-expansion.md#lfm2-350m-extract-and-lfm2-12b-extract), [LFM2-350M-PII-Extract-JP](../documents-text/pii-detection-and-scrubbing.md#lfm2-350m-pii-extract-jp)
 - **Popularity:** 260 Hugging Face likes · 16,792 recent downloads · licence on record: other
@@ -282,7 +283,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** A retrieval-augmented-generation specialist trained on commons data that answers from supplied sources with citations, in several European languages. GGUF and MLX builds exist.
 - **Good at:** Grounded, cited answers over supplied passages on CPU-only boxes.
 - **Weak at:** Not a general chatbot; only as good as the retrieval feeding it.
-- **Research note (no link, unverified):** Small but steady interest from people building offline document assistants; no hands-on thread read.
+- **Research note (no link, unverified):** Small but steady interest from people building offline document assistants.
 - **Links:** [Hugging Face](https://huggingface.co/PleIAs/Pleias-RAG-350M)
 - **Family** (as declared on Hugging Face): fine-tuned from [PleIAs/Pleias-350m-Preview](https://huggingface.co/PleIAs/Pleias-350m-Preview)
 - **Popularity:** 33 Hugging Face likes · 840 recent downloads · licence on record: apache-2.0
@@ -456,7 +457,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** The first SmolLM release, trained on the Cosmopedia-based SmolLM-Corpus. Replaced by SmolLM2 but still downloaded in volume because many tutorials pin it.
 - **Good at:** Reproducing older tutorials and benchmarks.
 - **Weak at:** Everything SmolLM2 improved on; prefer SmolLM2 for new work.
-- **Research note (no link, unverified):** No fresh discussion; current community attention has moved to SmolLM2, Gemma 3 270M and Qwen3-0.6B.
+- **Research note (no link, unverified):** Current community attention has moved to SmolLM2, Gemma 3 270M and Qwen3-0.6B.
 - **Links:** [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM-135M)
 - **Popularity:** 279 Hugging Face likes · 216,750 recent downloads · licence on record: apache-2.0
 

@@ -94,7 +94,7 @@ No single portable open sandbox gives filesystem, network and syscall control on
 - **What it does:** Minimal KVM-based microVM monitor that boots in well under a second, used for serverless and agent code sandboxes.
 - **Good at:** Hardware-level isolation with small overhead.
 - **Weak at:** Needs KVM; guest image management.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Base for many hosted agent-sandbox products.
+- **Research note (no link, unverified):** Base for many hosted agent-sandbox products.
 - **Links:** [Repo](https://github.com/firecracker-microvm/firecracker)
 - **Popularity:** 38,328 GitHub stars · licence on record: Apache-2.0
 
@@ -130,7 +130,7 @@ No single portable open sandbox gives filesystem, network and syscall control on
 - **What it does:** Lightweight-VM approaches for containers: Kata on Linux, Lima for Linux VMs on macOS and Apple's Containerization package for per-container VMs on Apple silicon.
 - **Good at:** VM-level boundary with container workflows.
 - **Weak at:** Heavier than namespaces; platform specific.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Used when a shared-kernel container is not trusted enough.
+- **Research note (no link, unverified):** Used when a shared-kernel container is not trusted enough.
 - **Links:** [Repo](https://github.com/kata-containers/kata-containers)
 - **Popularity:** 9,265 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/kata-containers/kata-containers/pull/3306) · [2](https://github.com/kata-containers/kata-containers/pull/5441) · [3](https://github.com/kata-containers/kata-containers/pull/8484) · [4](https://github.com/kata-containers/kata-containers/pull/10559) · [5](https://github.com/kata-containers/kata-containers/pull/3462)

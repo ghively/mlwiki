@@ -12,7 +12,7 @@ The English workhorses are still BERT-sized SPLADE-family models: NAVER's SPLADE
 
 ## What's still missing
 
-No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on English; SPLARE (NAVER, ICLR 2026) reports 2B and 7B sparse-autoencoder retrievers but I only found a third-party ONNX port, not the official weights. Elasticsearch ELSER is not included because its licence and distribution are not an open-weights release. Little independent evidence on out-of-domain behaviour.
+No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on English; SPLARE (NAVER, ICLR 2026) reports 2B and 7B sparse-autoencoder retrievers but the research only found a third-party ONNX port, not the official weights. Elasticsearch ELSER is not included because its licence and distribution are not an open-weights release. Little independent evidence on out-of-domain behaviour.
 
 ## At a glance
 
@@ -62,7 +62,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** Contextual SPLADE-style models that pool into an 8192-dimension sparse vector (not tied to a word vocabulary), made to work with txtai 9.0 sparse scoring.
 - **Good at:** Extremely small; Apache; integrates with txtai.
 - **Weak at:** Lower quality than SlideOn-class siblings per NeuML's own numbers; very new.
-- **Research note (no link, unverified):** Brand new (Nov 2026); no community feedback yet.
+- **Research note (no link, unverified):** Brand new (Nov 2026).
 - **Links:** [Hugging Face](https://huggingface.co/NeuML/atto-17m-8192d-sparse-embeddings)
 - **Family** (as declared on Hugging Face): fine-tuned from [NeuML/atto-17m-8192d](https://huggingface.co/NeuML/atto-17m-8192d)
 - **Popularity:** 2 Hugging Face likes · 100 recent downloads · licence on record: apache-2.0
@@ -89,7 +89,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** Pure-Python BM25 that precomputes per-token scores into scipy sparse matrices, with several BM25 variants (Lucene default), stemming, memory-mapped indexes, a CLI and a built-in MCP server.
 - **Good at:** Very fast lexical search with a tiny dependency footprint; index can stay on disk; saves and loads indexes through the Hugging Face Hub.
 - **Weak at:** Lexical only, no semantic matching; no distributed serving; not a full search engine (no filters, no live updates).
-- **Research note (no link, unverified):** Repo README positions it as a drop-in replacement for rank_bm25 for people who found that library too slow; used as the lexical half of small hybrid-search stacks. I read the README only, not user threads.
+- **Research note (no link, unverified):** Repo README positions it as a drop-in replacement for rank_bm25 for people who found that library too slow; used as the lexical half of small hybrid-search stacks. The research read the README only, not user threads.
 - **Links:** [Repo](https://github.com/xhluca/bm25s)
 - **Popularity:** 1,834 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Welcome to bm25s, a library that implements BM25 in Python, allowing you to rank documents based on a query.” [source](https://github.com/xhluca/bm25s)
@@ -129,7 +129,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** Japanese SPLADE; the newer one swaps the MLM head for a sparse autoencoder on a 30M ModernBERT-ja backbone.
 - **Good at:** Small Japanese sparse retrieval under MIT.
 - **Weak at:** Japanese only; the SAE one is brand new (Nov 2026).
-- **Research note (no link, unverified):** No notable community discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/hotchpotch/japanese-splade-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [hotchpotch/japanese-splade-base-v1_5](https://huggingface.co/hotchpotch/japanese-splade-base-v1_5)
 - **Popularity:** 17 Hugging Face likes · 1,920 recent downloads · licence on record: mit
@@ -153,7 +153,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** Learned sparse retrievers built by converting Llama 3 into a bidirectional encoder with a two-phase training curriculum; the paper says the 8B index uses about 74 percent less memory than an equivalent dense model.
 - **Good at:** LLM-quality sparse retrieval with compact indexes; 1B variant is small enough for a laptop.
 - **Weak at:** Licence unclear; heavy for CPU-only indexing; very little tooling yet.
-- **Research note (no link, unverified):** Only a paper and sparse downloads so far; no practitioner threads found.
+- **Research note (no link, unverified):** Only a paper and sparse downloads so far.
 - **Links:** [Hugging Face](https://huggingface.co/utahnlp/laconic-1b) · [Paper](https://arxiv.org/abs/2601.01684)
 - **Popularity:** 2 Hugging Face likes · 668 recent downloads
 
@@ -164,7 +164,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** A multilingual (100+ languages) learned-sparse model aimed at cross-lingual retrieval, shipped with custom code.
 - **Good at:** Cross-language sparse retrieval under Apache-2.0.
 - **Weak at:** Custom code, new, little documentation outside the card.
-- **Research note (no link, unverified):** Some traction (about 15k downloads) but no discussion found.
+- **Research note (no link, unverified):** Some traction (about 15k downloads).
 - **Links:** [Hugging Face](https://huggingface.co/omai-research/milco-650m)
 - **Popularity:** 12 Hugging Face likes · 460 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MILCO is trained with a two-stage regime that combines Sparse Alignment Pretraining with contrastive learning, designed to provide representation transparency and effectiveness while mitigating semantic collapse.” [source](https://huggingface.co/omai-research/milco-650m)
@@ -204,7 +204,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** A two-tower sparse model: a small bert-medium query encoder (ONNX available for CPU) plus the GTE document encoder, trading a little query latency for better matching than the inference-free v3.
 - **Good at:** Best relevance of the OpenSearch sparse line by the vendor's own card; ONNX query encoder runs on CPU with the tokenizers library.
 - **Weak at:** Higher query cost and more term activations than the inference-free models; very new, almost no third-party feedback yet.
-- **Research note (no link, unverified):** Too new for community feedback; the model card is the only source.
+- **Research note (no link, unverified):** The model card is the only source.
 - **Links:** [Hugging Face](https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-asym-v1)
 - **Popularity:** 7 Hugging Face likes · 219 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenSearch neural sparse encoding models produce sparse term vectors over the BERT WordPiece vocabulary and are served with an inverted index. asym-v1 moves neural sparse search from inference-free to inference-light: it is an asymmetric (two-tower) model that pairs a small query encoder (bert-medium, 41 M) with a large document encoder (GTE, 137 M), which runs offline at index time.” [source](https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-asym-v1)
@@ -227,7 +227,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** A distilled inference-free sparse encoder: half the size of the GTE version, with a lookup-table query side.
 - **Good at:** Smallest of the v3 line; cheap indexing on CPU.
 - **Weak at:** Slightly less accurate than the 137M version per the vendor's own comparison.
-- **Research note (no link, unverified):** Recommended in OpenSearch docs as the lightweight option; little independent discussion found.
+- **Research note (no link, unverified):** Recommended in OpenSearch docs as the lightweight option.
 - **Links:** [Hugging Face](https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-doc-v3-distill)
 - **Popularity:** 10 Hugging Face likes · 3,706 recent downloads · licence on record: apache-2.0
 
@@ -250,7 +250,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** Multilingual learned-sparse encoder for cross-language keyword-plus-semantic search.
 - **Good at:** One Apache-2.0 sparse model for many languages.
 - **Weak at:** Larger and older than the English v3 models; language coverage details are in the card.
-- **Research note (no link, unverified):** Gets steady downloads but little public discussion.
+- **Research note (no link, unverified):** Gets steady downloads.
 - **Links:** [Hugging Face](https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-multilingual-v1)
 - **Popularity:** 24 Hugging Face likes · 8,761 recent downloads · licence on record: apache-2.0
 
@@ -296,7 +296,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** Approximate retrieval index for learned sparse vectors (Rust, Python bindings) built for very large collections.
 - **Good at:** Fast approximate search over SPLADE-sized vectors on CPU.
 - **Weak at:** Research-grade project with a small user base.
-- **Research note (no link, unverified):** Referenced by Elastic/OpenSearch-style sparse ANN work; no forum threads found.
+- **Research note (no link, unverified):** Referenced by Elastic/OpenSearch-style sparse ANN work.
 - **Links:** [Repo](https://github.com/tusKANNy/seismic)
 - **Popularity:** 144 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Seismic is a fast and lightweight search engine for learned sparse embeddings, written in Rust with Python bindings.” “Seismic is an approximate algorithm designed for high-performance retrieval over learned sparse representations.” [source](https://github.com/tusKANNy/seismic)
@@ -344,10 +344,10 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 
 **neural-model** · by NAVER Labs Europe · 8B params · needs about 5.5 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-SA-4.0 (non-commercial) · released 2026-02 · active
 
-- **What it does:** The large sibling of SPLADE-Code for code retrieval; bf16 needs about 16 GB, so it only fits a 16 GB budget with 8-bit or lower quantisation, and I did not find an official quantised build.
+- **What it does:** The large sibling of SPLADE-Code for code retrieval; bf16 needs about 16 GB, so it only fits a 16 GB budget with 8-bit or lower quantisation, and the research did not find an official quantised build.
 - **Good at:** Highest-quality learned-sparse code retriever listed here.
 - **Weak at:** Does not fit 16 GB at bf16; non-commercial; remote code.
-- **What people say:** Maintainer offered to apply the same Sentence Transformers port to the 8B model; no usage reports found.
+- **What people say:** Maintainer offered to apply the same Sentence Transformers port to the 8B model.
 - **Links:** [Hugging Face](https://huggingface.co/naver/splade-code-8B)
 - **Discussion:** [1](https://huggingface.co/naver/splade-code-06B/discussions/1)
 - **Popularity:** 13 Hugging Face likes · 576 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -414,7 +414,7 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - **What it does:** Apache-licensed SPLADE++-style document encoder (BERT-base, ONNX weights included) for English passage retrieval; the follow-up to Splade_PP_en_v1.
 - **Good at:** Permissive licence for commercial use where naver SPLADE models are non-commercial; ONNX ready for CPU serving.
 - **Weak at:** English only; older training recipe than newer inference-free and SAE-based sparse models.
-- **Research note (no link, unverified):** Shows a few hundred thousand Hub downloads, so it is a common drop-in for hybrid pipelines; I did not find a thread comparing it directly to v1.
+- **Research note (no link, unverified):** Shows a few hundred thousand Hub downloads, so it is a common drop-in for hybrid pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/prithivida/Splade_PP_en_v2) · [Paper](https://arxiv.org/abs/2205.04733)
 - **Popularity:** 32 Hugging Face likes · 4,912 recent downloads · licence on record: apache-2.0
 
@@ -485,4 +485,3 @@ No permissively licensed learned-sparse model that clearly beats SPLADE-v3 on En
 - Sentence Transformers releases (SparseEncoder)
 - Qdrant and OpenSearch blogs
 - arXiv cs.IR (SPLARE, SAE-SPLADE, LACONIC follow-ups)
-- r/LocalLLaMA and r/Rag for hybrid-search threads (Reddit was not reachable from this session)

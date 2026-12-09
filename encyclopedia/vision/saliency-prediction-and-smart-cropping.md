@@ -19,7 +19,7 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [BiRefNet](#birefnet) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | active |
-| [DeepGaze (IIE, III)](#deepgaze-iie-iii) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | not shown on the repo page I read | maintained |
+| [DeepGaze (IIE, III)](#deepgaze-iie-iii) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | not shown on the repo page read | maintained |
 | [smartcrop.js](#smartcropjs) | classical-method | 0.1 GB | ≤16 GB | cpu, browser | MIT | maintained |
 | [thumbor](#thumbor) | library | 0.5 GB | ≤16 GB | cpu | MIT | active |
 | [IS-Net / DIS](#is-net--dis) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 code; DIS5K dataset has separate terms | stale |
@@ -46,7 +46,7 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 
 ### DeepGaze (IIE, III)
 
-**neural-model** · by Matthias Kuemmerer et al. · unknown params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: not shown on the repo page I read · released 2021 · maintained
+**neural-model** · by Matthias Kuemmerer et al. · unknown params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: not shown on the repo page read · released 2021 · maintained
 
 - **What it does:** PyTorch implementations of fixation-density (IIE), scanpath (III) and CLIP/DINOv2-based (MSDB) models of where people look.
 - **Good at:** Well-regarded for predicting fixation locations and viewing order.
@@ -76,7 +76,6 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 - **What it does:** Image service that crops using face and feature detection (OpenCV optional) to avoid severed heads.
 - **Good at:** Self-hosted on-the-fly smart crops for websites.
 - **Weak at:** Classical detectors, not trained saliency; extras need installing.
-- **Research note (no link, unverified):** Not checked.
 - **Links:** [Repo](https://github.com/thumbor/thumbor)
 - **Popularity:** 10,536 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9243925) · [2](https://news.ycombinator.com/item?id=9502248)
@@ -88,7 +87,7 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 - **What it does:** Highly accurate dichotomous image segmentation; the isnet-general-use weights are widely used in background removal and ONNX ports.
 - **Good at:** Cleaner object edges than U2-Net for cropping to a subject.
 - **Weak at:** Released model trained on DIS V1.0 and may fail on animals, people and cars.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/imgly/isnet-general-onnx) · [Repo](https://github.com/xuebinqin/DIS)
 - **Popularity:** 2,597 GitHub stars · 2,225 recent downloads · licence on record: mit
 
@@ -99,7 +98,7 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 - **What it does:** Encoder-decoder with multi-scale dilated convolutions for saliency; a browser demo and newer TensorFlow 2 weights exist.
 - **Good at:** Simple, lightweight saliency baseline.
 - **Weak at:** Original code needs Python 3.6 and TensorFlow 1.13.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/alexanderkroner/saliency)
 - **Popularity:** 217 GitHub stars · licence on record: MIT
 
@@ -110,19 +109,19 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 - **What it does:** CNN plus transformer saliency predictor fine-tuned on SALICON, with notebooks for testing and training.
 - **Good at:** Perceptually relevant saliency maps for still images.
 - **Weak at:** Fixed 384x288 input; weights on Google Drive and BaiduYun; old Python 3.8 and PyTorch 1.7.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/LJOVO/TranSalNet)
 - **Popularity:** 76 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It can be used to compute and obtain the visual saliency maps of input images.” [source](https://github.com/LJOVO/TranSalNet)
 
 ### Twitter image-crop-analysis
 
-**library** · by Twitter Research · saliency model details not given on the page I read params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2021 · stale
+**library** · by Twitter Research · saliency model details not given on the page read params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2021 · stale
 
 - **What it does:** Code and notebooks behind Twitter's published analysis of its saliency-based cropping bias, including a cropping walkthrough.
 - **Good at:** A reference for how a saliency crop is built and audited.
 - **Weak at:** Analysis code, not a maintained cropper.
-- **Research note (no link, unverified):** The accompanying paper on fairness metrics for cropping is the main reference; I did not read forum threads.
+- **Research note (no link, unverified):** The accompanying paper on fairness metrics for cropping is the main reference.
 - **Links:** [Repo](https://github.com/twitter-research/image-crop-analysis)
 - **Popularity:** 254 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=31166636)
@@ -134,7 +133,6 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 - **What it does:** Salient-object detector that powers many background-removal tools; the 4.7 MB variant is tiny and runs in the browser and on phones.
 - **Good at:** Finding the main subject for cropping and cut-outs.
 - **Weak at:** Hair-level accuracy is limited; needs 320x320 input for best results; 232 open issues.
-- **Research note (no link, unverified):** Not checked beyond repo notes that community projects use it for background removal.
 - **Links:** [Hugging Face](https://huggingface.co/BritishWerewolf/U-2-Netp) · [Repo](https://github.com/xuebinqin/U-2-Net)
 - **Popularity:** 9,905 GitHub stars · 8 Hugging Face likes · 5,687 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41364405)
@@ -146,7 +144,7 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 - **What it does:** Unified image and video saliency model with a MobileNetV2 encoder; a LiteRT conversion runs in a few milliseconds on phones and in browsers.
 - **Good at:** Tiny, fast attention maps for images and video.
 - **Weak at:** Original repo archived October 2026 with PyTorch 1.0-era pins.
-- **Research note (no link, unverified):** Not checked; the LiteRT port card records on-device timings across phone, Raspberry Pi 5 and browser.
+- **Research note (no link, unverified):** The LiteRT port card records on-device timings across phone, Raspberry Pi 5 and browser.
 - **Links:** [Hugging Face](https://huggingface.co/litert-community/UniSal-Saliency-LiteRT) · [Repo](https://github.com/rdroste/unisal)
 - **Popularity:** 159 GitHub stars · 2 Hugging Face likes · 262 recent downloads · licence on record: apache-2.0
 

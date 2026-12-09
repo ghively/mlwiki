@@ -155,6 +155,7 @@ Featuretools is no longer being released and no maintained successor handles mul
 - **What it does:** Flexible time-series feature extraction and processing on windows, handling multiple series with different sampling rates.
 - **Good at:** Handles irregular or multi-rate sensor data and works with any feature function.
 - **Weak at:** Last release September 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/predict-idlab/tsflex) · [Home](https://pypi.org/project/tsflex/)
 - **Popularity:** 443 GitHub stars · licence on record: MIT
 

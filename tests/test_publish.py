@@ -16,7 +16,7 @@ class Publish(unittest.TestCase):
         self.remote, self.repo, self.log = d / "remote.git", d / "repo", d / "gh.log"
         sh(d, "git", "init", "-q", "--bare", "-b", "main", str(self.remote))
         sh(d, "git", "clone", "-q", str(self.remote), str(self.repo))
-        for f in ("tools/publish.sh", "tools/validate.py", "tools/build_pages.py", "tools/links.py", "agent/safety.py", "agent/signals.py"):
+        for f in ("tools/publish.sh", "tools/validate.py", "tools/build_pages.py", "tools/links.py", "tools/tidy.py", "agent/safety.py", "agent/signals.py"):
             (self.repo / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / f, self.repo / f)
         (self.repo / "research/raw").mkdir(parents=True)

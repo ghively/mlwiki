@@ -48,7 +48,7 @@ No open model reliably estimates biomass in dense tropical forest or transfers b
 - **What it does:** A Depth Anything V2 model fine-tuned for canopy height from RGB aerial imagery, with a small variant; usable with the standard transformers depth-estimation pipeline.
 - **Good at:** A tiny, easy canopy-height estimator for RGB aerial photos.
 - **Weak at:** Trained on US NEON-style imagery only; the card says generalization elsewhere is not guaranteed.
-- **Research note (no link, unverified):** Little discussion; downloads in the tens.
+- **Research note (no link, unverified):** Downloads in the tens.
 - **Links:** [Hugging Face](https://huggingface.co/DarthReca/depth-any-canopy-base)
 - **Popularity:** 2 Hugging Face likes · 72 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The coverage is limited to the US.” [source](https://huggingface.co/DarthReca/depth-any-canopy-base)
@@ -97,7 +97,7 @@ No open model reliably estimates biomass in dense tropical forest or transfers b
 - **What it does:** Code from the winners of the BioMassters competition on predicting Finnish forest biomass from time series of Sentinel-1 and Sentinel-2 imagery.
 - **Good at:** Reference recipes for multi-temporal, multi-sensor biomass regression.
 - **Weak at:** Competition code, regional to Finland, not packaged for reuse.
-- **Research note (no link, unverified):** Little discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/drivendataorg/the-biomassters)
 - **Popularity:** 49 GitHub stars · licence on record: MIT
 
@@ -135,7 +135,7 @@ No open model reliably estimates biomass in dense tropical forest or transfers b
 - **What it does:** Predicts canopy height from Harmonized Landsat-Sentinel-2 imagery, fine-tuned on GEDI L2A labels from 15 biomes; runs through TerraTorch with a Colab notebook.
 - **Good at:** Canopy height from HLS tiles anywhere in its 15 biomes.
 - **Weak at:** Source repository is archived; HLS 30 m resolution.
-- **Research note (no link, unverified):** Little discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-geospatial-canopyheight) · [Repo](https://github.com/ibm-granite/granite-geospatial-canopyheight)
 - **Popularity:** 5 GitHub stars · 19 Hugging Face likes · 14 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The granite-geospatial-canopy-height model is a fine-tuned geospatial foundation model for predicting the canopy height (i.e., height of trees and vegetationon the Earth's surface) using optical satellite imagery.” “The granite-geospatial-canopyheight model is a geospatial foundation model that has been fine-tuned using HLS and GEDI data to perform regression.” [source](https://huggingface.co/ibm-granite/granite-geospatial-canopyheight)

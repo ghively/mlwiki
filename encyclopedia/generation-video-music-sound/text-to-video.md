@@ -91,6 +91,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Largest open Russian video DiT; Q8_0 GGUF is 20.5 GB, plus encoders.
 - **Good at:** Strong 5s sft/distilled variants, MIT licence.
 - **Weak at:** Needs 24 GB with offload; small community.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-5.0-T2V-Pro-sft-5s-Diffusers)
 - **Popularity:** 8 Hugging Face likes · 84 recent downloads · licence on record: mit
 
@@ -101,6 +102,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Distilled Lite model, 26.6 GB repo in bf16, runs on 24 GB with offload; footprint estimated.
 - **Good at:** Fast few-step generation.
 - **Weak at:** Params and footprint not verified.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers)
 - **Popularity:** 34 Hugging Face likes · 2,162 recent downloads · licence on record: mit
 
@@ -111,7 +113,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** A 3B diffusion model that generates 5-second clips with synchronized 44 kHz audio (including lip-sync) from text or an image, with a 10-step distilled checkpoint and a plug-in 1.4B super-resolution model to reach Full HD.
 - **Good at:** Small enough for 8-12 GB with diffusers CPU offload; MIT licence; audio and video in one go; matching S2V avatar and VSR models from the same lab.
 - **Weak at:** Only 5-second clips; Lite quality sits below the 29B Pro; very new with few community reports.
-- **Research note (no link, unverified):** Too new for much forum discussion; the Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.
+- **Research note (no link, unverified):** The Diffusers model card advertises enable_model_cpu_offload at 480x864 and 10 steps as the default path.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers) · [Home](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers)
 - **Popularity:** 34 Hugging Face likes · 2,162 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Both models generate 5-second video clips with synchronized 44 kHz audio, including lip-sync, in text-to-audio-video (T2AV) and image-to-audio-video (TI2AV) modes; a plug-in super-resolution model raises the output resolution to Full-HD (1920×1080).” [source](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers)
@@ -137,6 +139,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Unified T2V/I2V/continuation DiT; checkpoint is shipped large (about 54 GB), so run a fp8 or GGUF quant.
 - **Good at:** Minutes-long coherent continuation.
 - **Weak at:** Official repo is unquantized; footprint is an estimate.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/meituan-longcat/LongCat-Video)
 - **Family** (as declared on Hugging Face): others here built on it: [LongCat-Video-Avatar (quantized)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#longcat-video-avatar-quantized), [LongCat-Video-Avatar 1.5 / 1.6](../generation-video-music-sound/talking-head-video.md#longcat-video-avatar-15--16)
 - **Popularity:** 614 Hugging Face likes · 6,609 recent downloads · licence on record: mit
@@ -201,7 +204,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Ahead-of-time compiled LiteRT graphs of SANA-Video 2B that make 832x480 clips (about 1 s or 5 s at 16 fps) on phone NPUs inside the LLM Hub Android app, with a Gemma-2 2B text encoder run through llama.cpp.
 - **Good at:** Video generation fully on a phone; supports MediaTek Dimensity 9300/9400/9500 and Google Tensor G5/G6.
 - **Weak at:** Slow: a 5 s clip takes roughly 10 to 43 minutes depending on chip; Snapdragon NPUs are unsupported because the graphs lose precision there; Tensor G5/G6 decode on CPU; Tensor G5 needs Android 17.
-- **Research note (no link, unverified):** Model card is candid about timings and the Snapdragon limitation; a proof of concept rather than something people use daily. No forum threads read.
+- **Research note (no link, unverified):** Model card is candid about timings and the Snapdragon limitation; a proof of concept rather than something people use daily.
 - **Links:** [Hugging Face](https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU)
 - **Family** (as declared on Hugging Face): quantized from [Efficient-Large-Model/SANA-Video_2.0_5B_720p_4step](https://huggingface.co/Efficient-Large-Model/SANA-Video_2.0_5B_720p_4step)
 - **Popularity:** 2 Hugging Face likes · 3,401 recent downloads · licence on record: apache-2.0
@@ -310,7 +313,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Open text-to-video model that makes 6 s, 15 fps, 720x1280 clips; with sequential CPU offload the card quotes about 9.3 GB in bf16 (about 27.5 GB without offload).
 - **Good at:** Apache licence and a small DiT; runs through Diffusers; output can be interpolated to 30 fps with EMA-VFI.
 - **Weak at:** Offload makes it very slow; 100 sampling steps by default; overtaken by Wan2.x and LTX in motion quality and ecosystem.
-- **Research note (no link, unverified):** Model card notes sequential offload saves memory but significantly increases inference time; no recent forum threads were found, it has faded from community workflows. Card read directly.
+- **Research note (no link, unverified):** Model card notes sequential offload saves memory but significantly increases inference time; Card read directly.
 - **Links:** [Hugging Face](https://huggingface.co/rhymes-ai/Allegro)
 - **Popularity:** 263 Hugging Face likes · 249 recent downloads · licence on record: apache-2.0
 
@@ -361,6 +364,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Asymmetric DiT; ComfyUI/diffusers run it around 20-24 GB with T5 offload and tiled VAE.
 - **Good at:** Fluid motion, permissive licence.
 - **Weak at:** 480p only; superseded by Wan and Hunyuan.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/genmo/mochi-1-preview) · [Repo](https://github.com/genmoai/mochi)
 - **Popularity:** 3,772 GitHub stars · 1,377 Hugging Face likes · 68,672 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Mochi 1 represents a significant advancement in open-source video generation, featuring a 10 billion parameter diffusion model built on our novel Asymmetric Diffusion Transformer (AsymmDiT) architecture.” [source](https://github.com/genmoai/mochi)
@@ -385,7 +389,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Autoregressive flow-matching video generator that does T2V and I2V, up to 10 s at 768p/24 fps (5 s at 384p); a miniFLUX variant gives 1024p images and 384p video.
 - **Good at:** Long clips from a training-efficient design; bf16 with VAE tiling and sequential CPU offload keeps memory low.
 - **Weak at:** fp16 is not supported; VRAM is not documented; the author moved the backbone from SD3 to mini FLUX to fix human structure problems; superseded by Wan and LTX.
-- **Research note (no link, unverified):** Card read directly; it carries a note that the SD3 variant had weak human structure, which is why miniFLUX was added. No forum threads read.
+- **Research note (no link, unverified):** Card read directly; it carries a note that the SD3 variant had weak human structure, which is why miniFLUX was added.
 - **Links:** [Hugging Face](https://huggingface.co/rain1011/pyramid-flow-sd3)
 - **Family** (as declared on Hugging Face): fine-tuned from [stabilityai/stable-diffusion-3-medium](https://huggingface.co/stabilityai/stable-diffusion-3-medium)
 - **Popularity:** 838 Hugging Face likes · licence on record: other

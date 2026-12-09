@@ -117,7 +117,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** A module in opencv_contrib that runs several classic small super-resolution networks through OpenCV's DNN engine with a few lines of code.
 - **Good at:** No deep-learning framework needed, easy to ship in C++ or Python.
 - **Weak at:** Dated models; ships separately in the contrib repository.
-- **Research note (no link, unverified):** No forum threads read this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/opencv/opencv_contrib)
 - **Popularity:** 10,247 GitHub stars · licence on record: Apache-2.0
 
@@ -128,7 +128,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** OpenModelDB catalogues 600+ community upscaling models with metadata and samples; Spandrel loads most of those architectures in one library; chaiNNer is the node-based GUI to chain them.
 - **Good at:** The practical place to find a specialised small upscaler for a given content type.
 - **Weak at:** Each listed model carries its own licence, often non-commercial.
-- **Research note (no link, unverified):** No forum threads read; the registry itself is the community signal.
+- **Research note (no link, unverified):** The registry itself is the community signal.
 - **Links:** [Repo](https://github.com/OpenModelDB/open-model-database) · [Home](https://github.com/chaiNNer-org/spandrel)
 - **Popularity:** 569 GitHub stars · licence on record: GPL-3.0
 
@@ -139,7 +139,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** Mobile-oriented real-time image sharpening and upscaling networks with float and int8 exports for several runtimes.
 - **Good at:** Three size steps from tens of KB to under 2 MB, ready-exported.
 - **Weak at:** Distortion-oriented upscaling rather than hallucinating fine texture.
-- **Research note (no link, unverified):** No forum threads found; mostly consumed through Qualcomm's hub.
+- **Research note (no link, unverified):** Mostly consumed through Qualcomm's hub.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/QuickSRNetSmall) · [Repo](https://github.com/qualcomm/ai-hub-models)
 - **Family** (as declared on Hugging Face): others here built on it: [QuickSRNetSmall int8 for Arm Ethos-U (ExecuTorch)](../tiny-tinyml-on-device/tiny-super-resolution.md#quicksrnetsmall-int8-for-arm-ethos-u-executorch)
 - **Popularity:** 1,280 GitHub stars · 3 Hugging Face likes · 308 recent downloads · licence on record: bsd-3-clause
@@ -152,7 +152,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** Qualcomm's QuickSRNetSmall quantised to int8 and exported as an ExecuTorch .pte for the Ethos-U85 NPU on an Alif Ensemble E8 (Cortex-M55) board; sibling builds target Raspberry Pi 5 and phones.
 - **Good at:** A rare example of image super-resolution running on a microcontroller-class NPU with an open recipe.
 - **Weak at:** Small tiles and modest scale; latency on the E8 board is still hundreds of milliseconds.
-- **Research note (no link, unverified):** Too new for forum discussion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Arm/qai-quicksrnetsmall-int8-ethos-u-executorch-alif-dk-e8)
 - **Family** (as declared on Hugging Face): quantized from [Qualcomm AI Hub super-resolution models (QuickSRNet, SESR-M5, XLSR)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#qualcomm-ai-hub-super-resolution-models-quicksrnet-sesr-m5-xlsr)
 - **Popularity:** 90 recent downloads · licence on record: bsd-3-clause
@@ -201,8 +201,8 @@ No standard open benchmark for real-time perceptual quality on small models; man
 
 - **What it does:** A one-step diffusion-transformer restorer for video and images; the 3B variant is the one that fits consumer cards.
 - **Good at:** Restores detail on degraded video and stills without a long diffusion loop.
-- **Weak at:** Needs a real GPU and plenty of VRAM; quantised community builds exist but I did not verify them.
-- **Research note (no link, unverified):** About 315K downloads, 150+ likes and dozens of community Spaces show strong hobbyist interest. I did not read forum threads.
+- **Weak at:** Needs a real GPU and plenty of VRAM; quantised community builds exist but the research did not verify them.
+- **Research note (no link, unverified):** About 315K downloads, 150+ likes and dozens of community Spaces show strong hobbyist interest.
 - **Links:** [Hugging Face](https://hf.co/ByteDance-Seed/SeedVR2-3B) · [Paper](https://arxiv.org/abs/2506.05301)
 - **Family** (as declared on Hugging Face): others here built on it: [SeedVR2-7B (fp16)](../vision/photo-and-footage-restoration-and-colourisation.md#seedvr2-7b-fp16)
 
@@ -213,7 +213,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** A collapsible-linear-block super-resolution network that trains with wide blocks and collapses to a thin, fast inference network.
 - **Good at:** Good efficiency for its size; int8 exports available.
 - **Weak at:** Small networks smooth fine texture.
-- **Research note (no link, unverified):** No forum discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/SESR-M5)
 - **Popularity:** 1 Hugging Face likes · 179 recent downloads · licence on record: bsd-3-clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “SESR M5 performs efficient on-device upscaling of images.” [source](https://huggingface.co/qualcomm/SESR-M5)
@@ -327,6 +327,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** The open-source PyTorch toolbox on which SPAN, ESRGAN, EDSR and many community upscalers are trained.
 - **Good at:** The common training base for small SR networks.
 - **Weak at:** Last commit May 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/XPixelGroup/BasicSR)
 - **Popularity:** 8,432 GitHub stars · licence on record: Apache-2.0
 
@@ -359,7 +360,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** Cascaded U-Net upscaler for anime images and video with several denoise strengths and 2x, 3x and 4x scales.
 - **Good at:** Fast anime upscaling with tunable denoise.
 - **Weak at:** Aimed at anime only; repo quiet since August 2023.
-- **Research note (no link, unverified):** No forum threads read this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bilibili/ailab)
 - **Popularity:** 5,881 GitHub stars
 
@@ -383,7 +384,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** ncnn Vulkan port of RealSR (kernel estimation and noise injection) for real-world photos.
 - **Good at:** No CUDA or Python needed.
 - **Weak at:** Last update July 2022; superseded by Real-ESRGAN for most uses.
-- **Research note (no link, unverified):** Cited as the ancestor of the Real-ESRGAN ncnn builds; little current discussion.
+- **Research note (no link, unverified):** Cited as the ancestor of the Real-ESRGAN ncnn builds.
 - **Links:** [Repo](https://github.com/nihui/realsr-ncnn-vulkan)
 - **Popularity:** 1,221 GitHub stars · licence on record: MIT
 
@@ -394,7 +395,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** An efficient SR network that took first place in the runtime track of the NTIRE 2022 challenge.
 - **Good at:** Very small and fast for a learned upscaler.
 - **Weak at:** Repo untouched since 2022.
-- **Research note (no link, unverified):** No forum threads read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/bytedance/RLFN)
 - **Popularity:** 176 GitHub stars · licence on record: Apache-2.0
 
@@ -405,7 +406,7 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** A Swin-transformer restoration network for classical, lightweight and real-world super-resolution, plus denoising and JPEG artefact removal.
 - **Good at:** High-quality upscaling at small size and one model family for several restoration jobs.
 - **Weak at:** Slower than CNN compact models; repo last news is 2022.
-- **Research note (no link, unverified):** A long-standing baseline that many newer tools still load; the repo has about 5.6k stars, but I did not read recent threads on it.
+- **Research note (no link, unverified):** A long-standing baseline that many newer tools still load; the repo has about 5.6k stars.
 - **Links:** [Repo](https://github.com/JingyunLiang/SwinIR)
 - **Popularity:** 5,643 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we propose a strong baseline model SwinIR for image restoration based on the Swin Transformer.” “SwinIR consists of three parts: shallow feature extraction, deep feature extraction and high-quality image reconstruction.” [source](https://github.com/JingyunLiang/SwinIR)

@@ -124,7 +124,7 @@ There are few open, well-documented SAR ship detectors trained on diverse sensor
 - **What it does:** Ultralytics YOLO-pose checkpoints that detect vessels, including those not broadcasting AIS, in range-compressed Sentinel-1 data, outputting a box plus heading keypoints. A lightweight student is meant for fast or onboard use.
 - **Good at:** Dark-vessel detection from very early processing levels with tiny models; open dataset and pipeline.
 - **Weak at:** Very new, with few stars and no community reports; AGPL for the weights.
-- **Research note (no link, unverified):** No discussion found yet; the project is at an early stage.
+- **Research note (no link, unverified):** The project is at an early stage.
 - **Links:** [Hugging Face](https://huggingface.co/opensar-insight/vessel-detection-model) · [Repo](https://github.com/ESA-PhiLab/OpenSARInsight) · [Home](https://opensarinsightweb.web.uah.es/)
 - **Popularity:** 5 GitHub stars · 35 recent downloads · licence on record: agpl-3.0
 
@@ -159,7 +159,7 @@ There are few open, well-documented SAR ship detectors trained on diverse sensor
 - **What it does:** A CLIP-style image-text model for SAR imagery that supports zero-shot classification, retrieval and image-text inference.
 - **Good at:** Zero-shot labelling and search over SAR chips.
 - **Weak at:** Third-party release; the card recommends a 12 GB GPU.
-- **Research note (no link, unverified):** Little discussion found; roughly tens of downloads.
+- **Research note (no link, unverified):** Roughly tens of downloads.
 - **Links:** [Hugging Face](https://huggingface.co/BiliSakura/SARCLIP-ViT-L-14)
 - **Popularity:** 2 Hugging Face likes · 34 recent downloads · licence on record: mit
 
@@ -183,6 +183,7 @@ There are few open, well-documented SAR ship detectors trained on diverse sensor
 - **What it does:** Open code, annotations and models for detecting vessels in Sentinel-1 radar and Sentinel-2 optical/infrared imagery, the same models that run in production in the Skylight ocean-conservation platform.
 - **Good at:** A production-hardened, openly documented training set and tools for maritime detection.
 - **Weak at:** The repository is archived; training imagery must be downloaded from ESA.
+- **Research note (no link, unverified):** The card links to a 2023 paper on deploying satellite AI for ocean conservation.
 - **Links:** [Repo](https://github.com/allenai/vessel-detection-sentinels) · [Paper](https://arxiv.org/abs/2312.03207)
 - **Popularity:** 53 GitHub stars · licence on record: Apache-2.0
 
@@ -193,6 +194,7 @@ There are few open, well-documented SAR ship detectors trained on diverse sensor
 - **What it does:** A self-supervised despeckling network that trains on pairs of independent speckle realisations of the same scene, with a notebook implementation.
 - **Good at:** Removing speckle without clean reference images.
 - **Weak at:** Tied to the sensor statistics it was trained on; stale since 2021.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/emanueledalsasso/SAR2SAR)
 - **Popularity:** 49 GitHub stars
 

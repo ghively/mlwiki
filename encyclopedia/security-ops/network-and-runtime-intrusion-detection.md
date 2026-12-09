@@ -8,7 +8,7 @@ Watches network traffic or kernel events and raises alerts when they match rules
 
 ## State of play
 
-Rule-driven engines are the working standard: Suricata for network traffic and Falco for Linux syscalls and containers. Both run on modest hardware. Neural anomaly models exist but were not verified in this pass.
+Rule-driven engines are the working standard: Suricata for network traffic and Falco for Linux syscalls and containers. Both run on modest hardware. Neural anomaly models exist but were not verified.
 
 ## What's still missing
 
@@ -30,7 +30,7 @@ No verified small learned anomaly model.
 - **What it does:** Kernel-level agent that checks Linux syscalls against rules and adds container and Kubernetes context.
 - **Good at:** Runtime alerts for containers and hosts.
 - **Weak at:** Linux only; rule noise needs tuning.
-- **Research note (no link, unverified):** Not read from threads in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/falcosecurity/falco)
 - **Popularity:** 9,644 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Falco is a cloud native runtime security tool for Linux operating systems.” “At its core, Falco is a kernel monitoring and detection agent that observes events, such as syscalls, based on custom rules.” [source](https://github.com/falcosecurity/falco)
@@ -43,7 +43,6 @@ No verified small learned anomaly model.
 - **What it does:** Network intrusion detection and prevention engine using signature rules and protocol logging.
 - **Good at:** Inspecting traffic with large community rule sets.
 - **Weak at:** Needs rule tuning; encrypted traffic limits visibility.
-- **Research note (no link, unverified):** Not read from threads in this pass.
 - **Links:** [Repo](https://github.com/OISF/suricata)
 - **Popularity:** 6,965 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9035225) · [2](https://news.ycombinator.com/item?id=9055050) · [3](https://news.ycombinator.com/item?id=9033834)

@@ -60,6 +60,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Unified multimodal model that understands, generates and edits images; 14.7B total params means ~29 GB at bf16, so use an 8-bit or compressed build to land under 28 GB (not verified here).
 - **Good at:** One model for chat, generation and editing.
 - **Weak at:** bf16 just exceeds the band; quantised builds not verified.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
 - **Popularity:** 1,225 Hugging Face likes · 10,014 recent downloads · licence on record: apache-2.0
@@ -83,6 +84,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** 10B editor for object insertion/removal, material and style change and Chinese/English text edits; Turbo is 4 steps; card says 12-16 GB cards need CPU offload and FP8.
 - **Good at:** Apache, text edits, 4-step Turbo.
 - **Weak at:** One reference image only, weak world knowledge, unstable consistency; the card calls it a research project.
+- **Research note (no link, unverified):** ~190 likes.
 - **Links:** [Hugging Face](https://huggingface.co/Boogu/Boogu-Image-0.1-Edit)
 - **Popularity:** 190 Hugging Face likes · 231 recent downloads · licence on record: apache-2.0
 
@@ -93,6 +95,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Structured-JSON editing and masked edits with up to 4 references and five style modes; Edit Turbo is the few-step variant.
 - **Good at:** Attribute-wise control, licensed training data.
 - **Weak at:** Non-commercial, prompt builder needs a Gemini key, multi-turn editing 'coming soon'.
+- **Research note (no link, unverified):** Listed as experimental in StableGen.
 - **Links:** [Hugging Face](https://huggingface.co/briaai/Fibo-2.0-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [RMBG-3.0](../vision/background-removal-and-matting.md#rmbg-30)
 - **Popularity:** 233 Hugging Face likes · 1,203 recent downloads · licence on record: other
@@ -116,6 +119,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Inpainting and outpainting model on the 12B FLUX transformer.
 - **Good at:** Clean mask inpainting and outpainting.
 - **Weak at:** Non-commercial; single-task.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [CatVTON-FLUX](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#catvton-flux)
 - **Popularity:** 1,410 Hugging Face likes · 52,482 recent downloads · licence on record: other
@@ -168,6 +172,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Instruction editing built on HiDream-I1; 17.1B params, Q8 footprint inferred from the I1 GGUF.
 - **Good at:** MIT-licensed instruction editing.
 - **Weak at:** Less community tooling than Kontext or Qwen edit.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/HiDream-ai/HiDream-E1-1)
 - **Family** (as declared on Hugging Face): fine-tuned from [HiDream-I1 (Full / Dev / Fast)](../generation-image-3d-animation/text-to-image-general.md#hidream-i1-full--dev--fast)
 - **Popularity:** 217 Hugging Face likes · 158 recent downloads · licence on record: mit
@@ -204,7 +209,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Spatial editing: move an object into a red box, rotate it to a canonical view or change camera yaw and pitch; needs diffusers from source.
 - **Good at:** Object rotation, camera moves.
 - **Weak at:** Template-bound prompts, 16B BF16.
-- **Research note (no link, unverified):** Has over 100k downloads of the Diffusers repo but no first-hand threads read.
+- **Research note (no link, unverified):** Has over 100k downloads of the Diffusers repo.
 - **Links:** [Hugging Face](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers)
 - **Popularity:** 23 Hugging Face likes · 117,600 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “JoyAI-Image-Edit is a multimodal foundation model specialized in instruction-guided image editing.” “It enables precise and controllable edits by leveraging strong spatial understanding, including scene parsing, relational grounding, and instruction decomposition, allowing complex modifications to be applied accurately to specified regions.” [source](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers)
@@ -257,6 +262,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Bilingual instruction editor that keeps layout, texture, tone and identity in untouched areas across multi-turn edits; 18 GB with CPU offload per the card.
 - **Good at:** Consistency over multi-turn edits.
 - **Weak at:** Target text must be in quotation marks.
+- **Research note (no link, unverified):** ~190 likes.
 - **Links:** [Hugging Face](https://huggingface.co/meituan-longcat/LongCat-Image-Edit)
 - **Popularity:** 187 Hugging Face likes · 20,213 recent downloads · licence on record: apache-2.0
 
@@ -342,6 +348,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** 20B editing model with multi-image input; Q8_0 GGUF 21.8 GB (Q4_K_M 13.1 GB).
 - **Good at:** Text-preserving edits and multi-image composition.
 - **Weak at:** Large; needs text encoder offload on 24 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) · [Repo](https://huggingface.co/QuantStack/Qwen-Image-Edit-2509-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen-Image-Edit relight LoRA](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#qwen-image-edit-relight-lora), [Marigold V2 (depth / normals / albedo)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#marigold-v2-depth--normals--albedo), [WindowSeat reflection removal](../generation-image-3d-animation/image-editing-and-inpainting.md#windowseat-reflection-removal), [Apply Texture LoRA (Qwen-Image-Edit 2509)](../generation-image-3d-animation/scene-texturing-projection.md#apply-texture-lora-qwen-image-edit-2509)
 - **Popularity:** 1,267 Hugging Face likes · 489,056 recent downloads · licence on record: apache-2.0
@@ -404,6 +411,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Single-step latent-diffusion LoRA that removes window reflections from one photo.
 - **Good at:** A narrow edit done in one step.
 - **Weak at:** No limitations listed on the card.
+- **Research note (no link, unverified):** ~47 likes.
 - **Links:** [Hugging Face](https://huggingface.co/huawei-bayerlab/windowseat-reflection-removal-v1-0)
 - **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2509 (Q8_0 GGUF)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2509-q8_0-gguf)
 - **Popularity:** 47 Hugging Face likes · licence on record: apache-2.0

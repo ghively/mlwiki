@@ -61,7 +61,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 - **What it does:** Adapts SAM2 to 3D part segmentation by prompting on rendered geometry views and fusing the results back onto the mesh (CVPR 2026).
 - **Good at:** Permissively licensed part segmentation that builds on a strong 2D prior.
 - **Weak at:** Very new; little independent feedback.
-- **Research note (no link, unverified):** Too new for outside discussion; the repo is about a month old with a few dozen stars.
+- **Research note (no link, unverified):** The repo is about a month old with a few dozen stars.
 - **Links:** [Hugging Face](https://huggingface.co/VAST-AI/GeoSAM2) · [Repo](https://github.com/VAST-AI-Research/GeoSAM2) · [Home](https://detailgen3d.github.io/GeoSAM2/)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/sam2.1-hiera-base-plus](https://huggingface.co/facebook/sam2.1-hiera-base-plus)
 - **Popularity:** 78 GitHub stars · 3 Hugging Face likes · licence on record: apache-2.0
@@ -100,8 +100,8 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 - **What it does:** A unified multimodal foundation for 3D part segmentation (SIGGRAPH Asia 2026) that combines a language model with 3D encoders for promptable and instruction-driven segmentation.
 - **Good at:** Instruction-style part queries with an Apache-2.0 licence.
-- **Weak at:** Size and VRAM not documented in what I read; very new.
-- **Research note (no link, unverified):** Too new for independent threads; about 170 stars within three months.
+- **Weak at:** Size and VRAM not documented in the sources checked; very new.
+- **Research note (no link, unverified):** About 170 stars within three months.
 - **Links:** [Repo](https://github.com/czvvd/PartLLM)
 - **Popularity:** 166 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “PartLLM supports full-shape segmentation with controllable granularity, text-guided part segmentation from part names, and interactive segmentation from 3D point prompts within a single model.” [source](https://github.com/czvvd/PartLLM)

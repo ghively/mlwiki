@@ -12,7 +12,7 @@ FSRS has become the open reference scheduler: it is a small model of memory (a f
 
 ## What's still missing
 
-Knowledge tracing has no widely used, packaged open model for production tutoring; research libraries stop at benchmarking. I did not find open models that combine FSRS-style scheduling with content understanding (what a card says).
+Knowledge tracing has no widely used, packaged open model for production tutoring; research libraries stop at benchmarking. The research did not find open models that combine FSRS-style scheduling with content understanding (what a card says).
 
 ## At a glance
 

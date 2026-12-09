@@ -191,7 +191,7 @@ No open model handles animation timing (holds, ones/twos) or fast occluding moti
 - **What it does:** Academic interpolation backbones: EMA-VFI (CVPR 2023, inter-frame attention) and VFIMamba (NeurIPS 2024, state space blocks), both with small and large checkpoints.
 - **Good at:** Strong quality for their size and a good starting point for research or fine-tuning.
 - **Weak at:** No ecosystem integration compared with RIFE; last updates in 2023/2024.
-- **Research note (no link, unverified):** Little community discussion; used mainly for experiments rather than production.
+- **Research note (no link, unverified):** Used mainly for experiments rather than production.
 - **Links:** [Hugging Face](https://huggingface.co/MCG-NJU/VFIMamba) · [Repo](https://github.com/MCG-NJU/VFIMamba)
 - **Popularity:** 159 GitHub stars · 3 Hugging Face likes · 192 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “VFIMamba is the first approach to adapt the SSM model to the video frame interpolation task.” [source](https://huggingface.co/MCG-NJU/VFIMamba)

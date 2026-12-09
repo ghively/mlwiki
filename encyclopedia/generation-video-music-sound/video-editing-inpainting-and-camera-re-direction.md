@@ -54,6 +54,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** Image/video editing with temporal reasoning on a Wan 14B base; fp16 32.8 GB so use fp8.
 - **Good at:** Physically plausible edits.
 - **Weak at:** Licence not verified.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2-Animate 14B](../generation-video-music-sound/image-to-video.md#wan22-animate-14b)
 - **Popularity:** 1,053 Hugging Face likes · 11,337,672 recent downloads · licence on record: apache-2.0
@@ -65,7 +66,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** Removes subtitles end to end in a single diffusion pass without a text detector or mask, trained on Chinese subtitles and said to generalise to other scripts. A CogVideoX variant is also published.
 - **Good at:** Mask-free removal; no OCR stage to fail.
 - **Weak at:** About 5 seconds per frame; needs Wan2.1 and DiffSynth-Studio set up first; authors test on their own Chinese subtitle set only.
-- **Research note (no link, unverified):** Too new and too little used for community threads; treat as research code.
+- **Research note (no link, unverified):** Treat as research code.
 - **Links:** [Hugging Face](https://huggingface.co/charlesw09/CLEAR-mask-free-video-subtitle-removal)
 - **Family** (as declared on Hugging Face): adapter on [Wan2.1 T2V-1.3B](../generation-video-music-sound/text-to-video.md#wan21-t2v-13b)
 - **Popularity:** 8 Hugging Face likes · licence on record: apache-2.0
@@ -78,7 +79,6 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** Open instruction-guided video editor: type an edit such as changing clothing, replacing a character or swapping the scene and it keeps the original motion and composition. GGUF builds and a ComfyUI node exist.
 - **Good at:** Wardrobe, character and scenery changes from plain text, keeping motion.
 - **Weak at:** Non-commercial dev licence; edits can drift from the source on complex scenes.
-- **Research note (no link, unverified):** No detailed community thread read.
 - **Links:** [Hugging Face](https://huggingface.co/decart-ai/Lucy-Edit-1.1-Dev) · [Repo](https://github.com/DecartAI/lucy-edit-comfyui)
 - **Popularity:** 818 GitHub stars · 27 Hugging Face likes · 255 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Lucy Edit 1.1 Dev is an open-weight video editing model that performs instruction-guided edits on videos using free-text prompts — it supports a variety of edits, such as clothing & accessory changes, character changes, object insertions, and scene replacements while preserving the motion and composition perfectly.” [source](https://huggingface.co/decart-ai/Lucy-Edit-1.1-Dev)
@@ -91,7 +91,6 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** Fast video object remover that needs only 6 steps and no classifier-free guidance after distillation; stresses not regenerating the removed object inside the mask.
 - **Good at:** Quick object removal with few sampling steps.
 - **Weak at:** Non-commercial licence; hardware needs not documented on the card.
-- **Research note (no link, unverified):** No substantial community thread read.
 - **Links:** [Hugging Face](https://huggingface.co/zibojia/minimax-remover) · [Repo](https://github.com/zibojia/MiniMax-Remover) · [Paper](https://arxiv.org/abs/2505.24873) · [Home](https://minimax-remover.github.io)
 - **Popularity:** 630 GitHub stars · 51 Hugging Face likes · 7 recent downloads · licence on record: cc-by-nc-4.0
 - **Discussions that name it:** [1](https://github.com/zibojia/MiniMax-Remover/issues/17) · [2](https://github.com/zibojia/MiniMax-Remover/issues/47) · [3](https://github.com/zibojia/MiniMax-Remover/issues/32) · [4](https://github.com/zibojia/MiniMax-Remover/issues/18) · [5](https://github.com/zibojia/MiniMax-Remover/issues/33)
@@ -166,6 +165,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** All-in-one video creation and editing, reference-to-video, inpaint.
 - **Good at:** One model for many edits.
 - **Weak at:** Heavy.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
 - **Popularity:** 132 Hugging Face likes · 427,744 recent downloads · licence on record: apache-2.0
@@ -204,7 +204,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** A VACE-style editing and reference model built on Wan 2.2, released by the PAI group because the original VACE project had no Wan 2.2 version. Ships as two expert checkpoints; GGUF Q4 files are about 10-12 GB each and only one expert is loaded at a time.
 - **Good at:** The same masked edit, extend and reference jobs as VACE but on the newer Wan 2.2 base.
 - **Weak at:** Community rather than first-party; two-expert setup is more fiddly; few written reports on quality.
-- **Research note (no link, unverified):** Most downloaded VACE variant on the Hub by a wide margin, mainly through ComfyUI. No detailed thread read.
+- **Research note (no link, unverified):** Most downloaded VACE variant on the Hub by a wide margin, mainly through ComfyUI.
 - **Links:** [Hugging Face](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
 - **Popularity:** 132 Hugging Face likes · 427,744 recent downloads · licence on record: apache-2.0
@@ -216,7 +216,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** Video inpainting with a diffusion model that uses ProPainter-style propagation as a prior, aiming for more complete fills and steadier motion than ProPainter alone. ONNX and TensorRT ports exist from third parties.
 - **Good at:** Fills large holes with more plausible texture than flow-only methods.
 - **Weak at:** Slower than ProPainter; no recent upstream activity (last repo push April 2025).
-- **Research note (no link, unverified):** Mentioned as the quality upgrade over ProPainter; no detailed thread read.
+- **Research note (no link, unverified):** Mentioned as the quality upgrade over ProPainter.
 - **Links:** [Hugging Face](https://huggingface.co/lixiaowen/diffuEraser) · [Repo](https://github.com/lixiaowen-xw/DiffuEraser) · [Paper](https://arxiv.org/abs/2501.10018) · [Home](https://lixiaowen-xw.github.io/DiffuEraser-page)
 - **Popularity:** 712 GitHub stars · 21 Hugging Face likes · licence on record: apache-2.0
 

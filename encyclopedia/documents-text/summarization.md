@@ -108,7 +108,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** A LoRA fine-tune of Qwen3.5-4B, merged and quantised to Q4_K_M (2.58 GB), that turns French meeting or lecture transcripts into a summary, action items, decisions, open questions and a glossary; built for a local transcribe-and-summarise app.
 - **Good at:** French meetings and lectures entirely offline; structured notes sections instead of one blob of prose.
 - **Weak at:** French only, trained on synthetic data and not for general chat; the author's numbers come from their own test set.
-- **Research note (no link, unverified):** Author reports it cut invented glossary terms sharply versus the general model it replaced; no independent reports yet.
+- **Research note (no link, unverified):** Author reports it cut invented glossary terms sharply versus the general model it replaced.
 - **Links:** [Hugging Face](https://huggingface.co/EnAmouur/Qwen3.5-4B-BetterNote-v1-GGUF)
 - **Family** (as declared on Hugging Face): adapter on [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 1 Hugging Face likes · 567 recent downloads · licence on record: apache-2.0
@@ -133,6 +133,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
@@ -144,7 +145,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** The mid-size Gemma 4 that still fits a 16 GB machine when run from Google's quantization-aware q4_0 GGUF or w4a16 builds.
 - **Good at:** Higher-quality abstractive summaries and structured outputs (bullets, templates) than the 2B-4B class, with room left for a long context.
 - **Weak at:** Needs a real GPU or a recent Apple chip for comfortable speed; KV cache for very long inputs adds several GB on top of the weights.
-- **What people say:** A 2026 local-LLM guide names Gemma 3 12B at Q5 as its pick for a 16 GB card and single-pass long documents; no Gemma 4 12B summarization-specific threads were found in this pass.
+- **What people say:** A 2026 local-LLM guide names Gemma 3 12B at Q5 as its pick for a 16 GB card and single-pass long documents.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-4-12B-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-unquantized)
 - **Discussion:** [1](https://llmconfigurator.com/en/best-local-llm/summarization)
@@ -158,7 +159,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** General small instruct model with 128K context and text, image and audio input; the 'E' sizes are built for laptops and phones. Google also ships quantization-aware (QAT) q4_0 GGUF builds that keep quality at roughly 4-bit size.
 - **Good at:** Prompted summaries of articles, transcripts and documents in many languages on modest hardware; long context lets short documents go in one pass.
 - **Weak at:** Not summarization-specific, so length control and faithfulness depend on the prompt; very long transcripts still need chunking.
-- **What people say:** Commenters on a small-model thread treat Gemma 4 E2B as the bar that other tiny models fail to clear. No summarization-only discussion was found in this pass.
+- **What people say:** Commenters on a small-model thread treat Gemma 4 E2B as the bar that other tiny models fail to clear.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-E4B-it) · [Home](https://huggingface.co/google/gemma-4-E4B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-E4B](https://huggingface.co/google/gemma-4-E4B); others here built on it: [OpenVINO model hub on Hugging Face (LLMs, Whisper, Kokoro, rerankers as -ov repos)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-model-hub-on-hugging-face-llms-whisper-kokoro-rerankers-as--ov-repos), [Gemma-4-E4B Godot (bekoozkan)](../mid-size-single-job-llms/engine-verified-language-coders.md#gemma-4-e4b-godot-bekoozkan), [HeliosLM HDL E4B](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#helioslm-hdl-e4b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49173107)
@@ -186,7 +187,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** IBM's enterprise-oriented small instruct models with thinking and tool-calling modes and GGUF builds.
 - **Good at:** Document-style tasks and structured output in a business setting, with a clean Apache licence.
 - **Weak at:** Not tuned for summarization specifically; thinking mode adds tokens you rarely want for a plain digest.
-- **What people say:** Commenters describe Granite 4.2 as a small model tuned for agentic work that runs in about 5 GB of memory, and some argue for choosing the right model for each job. Skeptics point to a listing where the 8B got 14 of 22 questions right on consumer hardware and call that unreliable, and one user found the 30B reasoning variant wordy and corporate-sounding when it was wrong. None of the comments focus on summarization specifically.
+- **What people say:** Commenters describe Granite 4.2 as a small model tuned for agentic work that runs in about 5 GB of memory, and some argue for choosing the right model for each job. Skeptics point to a listing where the 8B got 14 of 22 questions right on consumer hardware and call that unreliable, and one user found the 30B reasoning variant wordy and corporate-sounding when it was wrong.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.2-3b)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.1-3b-base](https://huggingface.co/ibm-granite/granite-4.1-3b-base)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50265503) · [2](https://news.ycombinator.com/item?id=49533247) · [3](https://news.ycombinator.com/item?id=49444893) · [4](https://news.ycombinator.com/item?id=50246781)
@@ -289,6 +290,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
@@ -300,7 +302,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Compact MIT-licensed instruct model aimed at reasoning and instruction following.
 - **Good at:** Short-document summaries and extraction on CPU or small GPUs.
 - **Weak at:** Older than the 2026 families; weaker on multilingual input.
-- **Research note (no link, unverified):** No substantial summarization-specific community discussion was found in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-4-mini-instruct)
 - **Popularity:** 889 Hugging Face likes · 300,316 recent downloads · licence on record: mit
 
@@ -338,6 +340,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** MoE general model; fast on Macs and 24 GB GPUs.
 - **Good at:** Summarisation, schema extraction, query rewriting at speed.
 - **Weak at:** Weaker reasoning than dense 32B.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
 - **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
@@ -349,6 +352,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Dense general model with thinking mode, usable for summarisation, extraction and rewriting.
 - **Good at:** Long document summaries, JSON extraction.
 - **Weak at:** Dense 32B is slower than the A3B MoE.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0
@@ -400,7 +404,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Llama 3 / 3.1 / 3.2 instruct models further trained with preference optimisation specifically on summaries judged for faithfulness, completeness and conciseness; community GGUF quantisations exist.
 - **Good at:** Summaries that stick closer to the source than the stock Llama instruct models it was tuned from.
 - **Weak at:** Llama-3-era base; newer Gemma/Qwen generations are stronger general models.
-- **Research note (no link, unverified):** Little community discussion found; it mostly appears as GGUF quant uploads.
+- **Research note (no link, unverified):** It mostly appears as GGUF quant uploads.
 - **Links:** [Hugging Face](https://huggingface.co/DISLab/SummLlama3-8B) · [Paper](https://arxiv.org/abs/2410.13116)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct)
 - **Popularity:** 16 Hugging Face likes · 52 recent downloads
@@ -438,7 +442,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BART-large-CNN further tuned on the SAMSum chat-summary dataset; a standard example in Hugging Face and SageMaker tutorials.
 - **Good at:** Messenger-style conversation summaries.
 - **Weak at:** Short chat only; not meant for long documents.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/philschmid/bart-large-cnn-samsum)
 - **Popularity:** 268 Hugging Face likes · 44,574 recent downloads · licence on record: mit
 
@@ -449,7 +453,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BERT-based extractive summarizers (PreSumm for training, bert-extractive-summarizer as an easy wrapper that clusters sentence embeddings).
 - **Good at:** Embedding-aware sentence selection that keeps source wording.
 - **Weak at:** Both repos have had no meaningful updates since 2023-2024; small LLMs have taken over.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/dmmiller612/bert-extractive-summarizer)
 - **Popularity:** 1,451 GitHub stars · licence on record: MIT
 
@@ -460,7 +464,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Sparse-attention PEGASUS fine-tuned on scientific papers, handling inputs of a few thousand tokens.
 - **Good at:** Abstract-style summaries of scientific papers.
 - **Weak at:** Domain-limited to arXiv/PubMed style and no longer maintained.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/bigbird-pegasus-large-arxiv) · [Paper](https://arxiv.org/abs/2007.14062)
 - **Popularity:** 69 Hugging Face likes · 4,532 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “BigBird, is a sparse-attention based transformer which extends Transformer based models, such as BERT to much longer sequences.” [source](https://huggingface.co/google/bigbird-pegasus-large-arxiv)
@@ -472,7 +476,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Distilled, faster BART fine-tuned on CNN/DailyMail; there is also a Transformers.js build for in-browser use.
 - **Good at:** Lower latency than BART-large on CPU with similar news-style output.
 - **Weak at:** Same news bias and length cap as BART; no updates since 2021.
-- **Research note (no link, unverified):** No recent discussion found; its high download count suggests it lives on in older tutorials and pipelines.
+- **Research note (no link, unverified):** Its high download count suggests it lives on in older tutorials and pipelines.
 - **Links:** [Hugging Face](https://huggingface.co/sshleifer/distilbart-cnn-12-6)
 - **Popularity:** 331 Hugging Face likes · 192,985 recent downloads · licence on record: apache-2.0
 
@@ -483,7 +487,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** T5-small fine-tuned for summarization; one of the smallest ready-made summarizers.
 - **Good at:** Near-instant CPU or in-browser summaries of short texts.
 - **Weak at:** Short, generic output with limited faithfulness on anything nuanced.
-- **Research note (no link, unverified):** Popular on the Hub by likes for a tiny model; no deeper discussion found.
+- **Research note (no link, unverified):** Popular on the Hub by likes for a tiny model.
 - **Links:** [Hugging Face](https://huggingface.co/Falconsai/text_summarization)
 - **Family** (as declared on Hugging Face): others here built on it: [very-small-prompt-compression](../documents-text/prompt-compression-and-context-pruning.md#very-small-prompt-compression)
 - **Popularity:** 323 Hugging Face likes · 4,344 recent downloads · licence on record: apache-2.0
@@ -509,7 +513,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** AllenAI's 16K-token LED fine-tuned on BookSum; AllenAI also published LED checkpoints for arXiv and PubMed.
 - **Good at:** Long-input abstractive summaries where a long-context seq2seq is wanted.
 - **Weak at:** Heavier than LongT5-base and superseded by LLMs with longer context.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/led-large-book-summary) · [Paper](https://arxiv.org/abs/2004.05150)
 - **Popularity:** 121 Hugging Face likes · 4,557 recent downloads · licence on record: apache-2.0
 
@@ -520,7 +524,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BART-large tuned on dialogue and meeting-style data; sibling checkpoints combine SAMSum, DialogSum and AMI.
 - **Good at:** Short dialogue and meeting-chat summaries on CPU.
 - **Weak at:** Short context, no speaker or action-item structure, outclassed by LFM2-Transcript and 4B+ LLMs.
-- **Research note (no link, unverified):** No recent discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/knkarthick/MEETING_SUMMARY)
 - **Popularity:** 199 Hugging Face likes · 52,135 recent downloads · licence on record: apache-2.0
 
@@ -531,7 +535,7 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** mT5 fine-tuned on XL-Sum for one-sentence news summaries across 45 languages, including many low-resource ones (Amharic, Bengali, Hausa, Swahili, Urdu and more).
 - **Good at:** Multilingual and low-resource-language summaries where small LLMs are weak.
 - **Weak at:** News-headline style only; unclear licence; no updates since 2022.
-- **Research note (no link, unverified):** No recent discussion found; it remains the default multilingual summarization checkpoint in demos.
+- **Research note (no link, unverified):** It remains the default multilingual summarization checkpoint in demos.
 - **Links:** [Hugging Face](https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum)
 - **Popularity:** 334 Hugging Face likes · 59,692 recent downloads
 

@@ -12,7 +12,7 @@ Open neural watermarkers now run on a laptop CPU or small GPU: Adobe's TrustMark
 
 ## What's still missing
 
-No open, widely trusted watermark detector that holds up against a determined adversary or against heavy re-encoding; no neutral third-party detector service for many vendors' marks. Closed schemes such as SynthID are excluded. I did not find Reddit or Hacker News threads in this pass; community voice is from issue trackers.
+No open, widely trusted watermark detector that holds up against a determined adversary or against heavy re-encoding; no neutral third-party detector service for many vendors' marks. Closed schemes such as SynthID are excluded. The research did not find Reddit or Hacker News threads; community voice is from issue trackers.
 
 ## At a glance
 
@@ -74,7 +74,7 @@ No open, widely trusted watermark detector that holds up against a determined ad
 - **What it does:** Open image and video watermarking with 96/256/1024-bit capacities; extends an image watermarker to video by propagating the mark across frames instead of marking every frame.
 - **Good at:** Video-aware design that survives common codecs; permissive licence; streaming script for longer clips; sibling models for higher capacity.
 - **Weak at:** Strength setting trades visibility for robustness; the default script loads a whole video into memory; the pip package has had config-loading problems.
-- **What people say:** Open issues ask for an official ONNX export, a video-optimised model, Hugging Face releases and help retraining. One user reports visible low-frequency blobs on smooth dark regions at high resolution, and another that extraction degrades after video processing. The 4 GB footprint is my estimate, not a stated figure.
+- **What people say:** Open issues ask for an official ONNX export, a video-optimised model, Hugging Face releases and help retraining. One user reports visible low-frequency blobs on smooth dark regions at high resolution, and another that extraction degrades after video processing. The 4 GB footprint is an estimate, not a stated figure.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/video_seal) · [Repo](https://github.com/facebookresearch/videoseal) · [Paper](https://arxiv.org/abs/2412.09492)
 - **Discussion:** [1](https://github.com/facebookresearch/videoseal/issues) · [2](https://github.com/facebookresearch/videoseal/issues/94) · [3](https://github.com/facebookresearch/videoseal/issues/84) · [4](https://github.com/facebookresearch/videoseal/issues/22)
 - **Popularity:** 830 GitHub stars · 3 Hugging Face likes · licence on record: mit
@@ -99,7 +99,7 @@ No open, widely trusted watermark detector that holds up against a determined ad
 - **What it does:** Fine-tunes a latent diffusion model's VAE decoder so every image it generates carries a fixed invisible watermark that a separate extractor reads back.
 - **Good at:** Watermark is baked into the generator, so it adds no step after generation; statistical test for 'is this watermarked'.
 - **Weak at:** Non-commercial licence; pinned to old PyTorch and Stable Diffusion versions; Diffusers integration marked work-in-progress; a more robust extractor costs image quality.
-- **What people say:** The most-discussed issue is that messages do not decode correctly with the provided weights; many others ask how to fine-tune a decoder from Diffusers. The 8 GB footprint is my estimate for Stable Diffusion-class generation.
+- **What people say:** The most-discussed issue is that messages do not decode correctly with the provided weights; many others ask how to fine-tune a decoder from Diffusers. The 8 GB footprint is an estimate for Stable Diffusion-class generation.
 - **Links:** [Repo](https://github.com/facebookresearch/stable_signature)
 - **Discussion:** [1](https://github.com/facebookresearch/stable_signature/issues) · [2](https://github.com/facebookresearch/stable_signature/issues/29)
 - **Popularity:** 530 GitHub stars
@@ -112,7 +112,7 @@ No open, widely trusted watermark detector that holds up against a determined ad
 - **What it does:** Hides a key pattern in the Fourier space of the initial noise of a diffusion model, then detects it by inverting the image back to noise.
 - **Good at:** No change to the diffusion pipeline and no fine-tuning; a different design from decoder-based marks.
 - **Weak at:** Needs DDIM inversion, which breaks on newer diffusers versions; only works for images you generated yourself with the key.
-- **What people say:** The README warns that newer diffusers may not work with the inversion code. No community threads read in this pass.
+- **What people say:** The README warns that newer diffusers may not work with the inversion code.
 - **Links:** [Repo](https://github.com/YuxinWenRick/tree-ring-watermark) · [Paper](https://arxiv.org/abs/2305.20030)
 - **Discussion:** [1](https://github.com/YuxinWenRick/tree-ring-watermark)
 - **Popularity:** 369 GitHub stars · licence on record: MIT
@@ -125,7 +125,7 @@ No open, widely trusted watermark detector that holds up against a determined ad
 - **What it does:** Embeds one or several localized 32-bit messages and segments which parts of an image are watermarked, so mixed or partly edited images can be read.
 - **Good at:** Spliced or composited images where only some regions carry a mark; falls back to CPU if no GPU.
 - **Weak at:** Archived by Meta in August 2026, so no further fixes; the paper weights are non-commercial; needs the GitHub repo for helper code.
-- **What people say:** No community threads read in this pass; the model card has no limitations section and the repo is now read-only, so expect to fork it if you depend on it.
+- **What people say:** The model card has no limitations section and the repo is now read-only, so expect to fork it if you depend on it.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/watermark-anything) · [Repo](https://github.com/facebookresearch/watermark-anything) · [Paper](https://arxiv.org/abs/2411.07231)
 - **Discussion:** [1](https://github.com/facebookresearch/watermark-anything)
 - **Popularity:** 1,133 GitHub stars · 19 Hugging Face likes · licence on record: mit

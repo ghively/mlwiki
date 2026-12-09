@@ -59,7 +59,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** Offline recogniser for up to 300 Chinese or English phrases (for example 'turn on the air conditioner'), configurable without retraining, that runs on ESP32-S3 and P4.
 - **Good at:** Fully offline command sets on a 3-dollar-class chip.
 - **Weak at:** Closed vocabulary; Espressif-only; English and Chinese only.
-- **What people say:** No dedicated discussion found; it is the command-recognition half of ESP-SR, used in ESP32 voice projects.
+- **What people say:** It is the command-recognition half of ESP-SR, used in ESP32 voice projects.
 - **Links:** [Repo](https://github.com/espressif/esp-sr)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=35948462)
 - **Popularity:** 1,599 GitHub stars
@@ -71,7 +71,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** Espressif's wake-word engine inside ESP-SR, part of a speech stack with audio front-end (AEC, noise suppression, beamforming, DOA), VADNet and MultiNet. WakeNet10 (Aug 2026) supports w16a16 and w8a16 quantisation and eight languages; WakeNet9s and 10s run on chips without SIMD or PSRAM such as ESP32, C3, C5 and C6.
 - **Good at:** Production-grade wake words on ESP32 family chips with a full audio front-end; custom wake words via Espressif's TTS-based training pipeline (Chinese, English, Japanese, French).
 - **Weak at:** Only usable on Espressif hardware; custom words depend on Espressif's service; closed model internals.
-- **What people say:** HN readers of the Willow thread (a project reported to use ESP-SR) worried about mic-array quality in noisy rooms and praised local processing; no dedicated WakeNet thread found.
+- **What people say:** HN readers of the Willow thread (a project reported to use ESP-SR) worried about mic-array quality in noisy rooms and praised local processing.
 - **Links:** [Repo](https://github.com/espressif/esp-sr) · [Home](https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/index.html)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=35948462)
 - **Popularity:** 1,599 GitHub stars
@@ -82,7 +82,8 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 
 - **What it does:** A native multi-wake-word detection daemon in Rust over ONNX Runtime with a Wyoming server mode for Home Assistant satellites.
 - **Good at:** Running several openWakeWord-style models at once on one box.
-- **Weak at:** Young project; licence not confirmed in this pass.
+- **Weak at:** Young project; licence not confirmed.
+- **Research note (no link, unverified):** Found in search results for wake-word alternatives.
 - **Links:** [Repo](https://codeberg.org/NewtTheWolf/horchd)
 
 ### livekit-wakeword
@@ -104,7 +105,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** A lightweight wake-word detector that needs no training: you record a few examples and it matches them by feature extraction and time alignment; runs on a Raspberry Pi.
 - **Good at:** Custom words with no model training and end-user configuration.
 - **Weak at:** Template matching is less robust than a trained network; needs Python and an audio device.
-- **What people say:** Posted to HN as a simple alternative to training wake-word models; no comments.
+- **What people say:** Posted to HN as a simple alternative to training wake-word models.
 - **Links:** [Repo](https://github.com/st-matskevich/local-wake)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44955865)
 - **Popularity:** 64 GitHub stars · licence on record: MIT
@@ -141,7 +142,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** Vendor-published KWS models for NXP i.MX and eIQ NPUs, including a DS-CNN keyword spotter and a micro-speech LSTM, on Hugging Face.
 - **Good at:** Ready-for-silicon models for NXP parts.
 - **Weak at:** Vendor-specific; few downloads.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nxp/keyword-spotting-dscnn-imx)
 - **Popularity:** 209 recent downloads · licence on record: apache-2.0
 
@@ -152,7 +153,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** A Python wake-word library with pre-trained models for common phrases and a Colab pipeline that trains new words from synthetic speech in under an hour, using a shared audio-embedding backbone (from Google) and per-word tiny classifiers.
 - **Good at:** Easy custom wake words on Raspberry Pi and PCs with real-world robustness.
 - **Weak at:** Not for MCUs; shipped models are non-commercial; the last release was in early 2024.
-- **What people say:** Home Assistant users on HN discuss wake words in the context of local voice; no dedicated openWakeWord thread was found, and the non-commercial model licence is the thing to note.
+- **What people say:** Home Assistant users on HN discuss wake words in the context of local voice.
 - **Links:** [Hugging Face](https://huggingface.co/davidscripka/openwakeword) · [Repo](https://github.com/dscripka/openWakeWord)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44724463)
 - **Popularity:** 2,987 GitHub stars · 5 Hugging Face likes · licence on record: cc-by-nc-sa-4.0
@@ -179,7 +180,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** Open-vocabulary streaming keyword spotting: you give the phrase text and the 3M-parameter zipformer finds it, with English, Chinese, Spanish and French checkpoints; works on Android, iOS, Raspberry Pi, RISC-V and via a CoreML conversion.
 - **Good at:** Arbitrary phrases with no per-word training and one engine across many languages and devices.
 - **Weak at:** A few MB, not kilobytes, so it needs a Pi-class or phone SoC rather than an MCU; false-accept tuning is manual.
-- **Research note (no link, unverified):** A common answer when someone wants custom wake phrases without training; no user thread read.
+- **Research note (no link, unverified):** A common answer when someone wants custom wake phrases without training.
 - **Links:** [Hugging Face](https://huggingface.co/aufklarer/KWS-Zipformer-3M-CoreML-INT8) · [Repo](https://github.com/k2-fsa/sherpa-onnx)
 - **Popularity:** 16,401 GitHub stars · 1 Hugging Face likes · 297 recent downloads · licence on record: apache-2.0
 
@@ -216,7 +217,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** An end-to-end toolkit for training production wake-word and small-footprint keyword spotting systems (single, multiple, customisable and personalised wake-up words).
 - **Good at:** A research-grade, production-oriented recipe for streaming KWS with Chinese and English data.
 - **Weak at:** Toolkit rather than ready models; research-oriented.
-- **Research note (no link, unverified):** Referenced in KWS papers; little user discussion.
+- **Research note (no link, unverified):** Referenced in KWS papers.
 - **Links:** [Repo](https://github.com/wenet-e2e/wekws) · [Paper](https://arxiv.org/pdf/2210.16743.pdf)
 - **Popularity:** 780 GitHub stars · licence on record: Apache-2.0
 
@@ -239,7 +240,7 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **What it does:** Pre-trained int8 TFLite keyword-spotting networks (CNN, DNN and DS-CNN in small/medium/large sizes) derived from Arm's KWS-for-MCU research, ready for Cortex-M and Ethos-U.
 - **Good at:** A curated set of ready-to-flash KWS networks with documented sizes.
 - **Weak at:** Fixed word set (Speech Commands); not updated for years.
-- **Research note (no link, unverified):** A reference set cited in chip vendor tutorials; no user threads read.
+- **Research note (no link, unverified):** A reference set cited in chip vendor tutorials.
 - **Links:** [Repo](https://github.com/ARM-software/ML-zoo)
 - **Popularity:** 264 GitHub stars · licence on record: Apache-2.0
 

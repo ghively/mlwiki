@@ -112,6 +112,7 @@ No open, plugin-ready neural mastering model comparable to commercial services; 
 - **What it does:** Multitrack mixing style transfer: takes raw stems and a reference song and sets a differentiable mixing console to match the reference style.
 - **Good at:** Gives an editable console setting instead of a baked result.
 - **Weak at:** Research code with no licence declared; needs multitrack input.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/sai-soum/Diff-MST)
 - **Popularity:** 69 GitHub stars
 
@@ -122,6 +123,7 @@ No open, plugin-ready neural mastering model comparable to commercial services; 
 - **What it does:** Automatic music mixing systems trained on wet multitrack data by first normalising the effects in the stems.
 - **Good at:** Research baseline with released code.
 - **Weak at:** Not updated since 2024-03.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/sony/FxNorm-automix)
 - **Popularity:** 148 GitHub stars · licence on record: MIT
 

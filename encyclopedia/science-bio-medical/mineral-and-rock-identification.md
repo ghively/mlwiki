@@ -36,6 +36,7 @@ No maintained open mineral or rock photo identifier exists; the only photo model
 - **What it does:** DeiT classifier for ten minerals (quartz, topaz, chalcedony, cassiterite, hematite, agate, magnetite, beryl, silver, gold) trained on a balanced slice of the Mineral Image 5K set.
 - **Good at:** Transparent card that states its small dataset and ten-class limit.
 - **Weak at:** Only ten minerals; performance on other minerals and photo conditions is not expected to hold.
+- **Research note (no link, unverified):** The card itself says performance may be lower for other minerals and image conditions.
 - **Links:** [Hugging Face](https://hf.co/DariaZielinska/mineral-classification-deit)
 
 ### pymatgen
@@ -44,7 +45,7 @@ No maintained open mineral or rock photo identifier exists; the only photo model
 
 - **What it does:** Python library for crystal structures, composition, phase diagrams and CIF I/O; the usual way to build reference structures and simulate patterns for phase matching.
 - **Good at:** Standard structure handling; Materials Project API integration.
-- **Weak at:** Not a classifier; I could not confirm XRD calculation features from the page I read.
+- **Weak at:** Not a classifier; the research could not confirm XRD calculation features from the page read.
 - **Links:** [Repo](https://github.com/materialsproject/pymatgen)
 - **Popularity:** 2,026 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46391768) · [2](https://news.ycombinator.com/item?id=41471483)
@@ -79,6 +80,7 @@ No maintained open mineral or rock photo identifier exists; the only photo model
 - **What it does:** Matches measured spectra to library mineral spectra by angle or solves for end-member abundances; NFINDR unmixing is available in RamanSPy.
 - **Good at:** No training data; interpretable; the long-standing method for hyperspectral mineral maps.
 - **Weak at:** Needs a good reference library; mixtures and noise confuse it.
+- **Research note (no link, unverified):** Stated here from general knowledge with the RamanSPy NFINDR example as the link.
 - **Links:** [Repo](https://github.com/barahona-research-group/RamanSPy)
 - **Popularity:** 205 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/barahona-research-group/RamanSPy/pull/6) · [2](https://github.com/barahona-research-group/RamanSPy/issues/32) · [3](https://github.com/barahona-research-group/RamanSPy/issues/5) · [4](https://github.com/barahona-research-group/RamanSPy/issues/28) · [5](https://github.com/barahona-research-group/RamanSPy/issues/27)
@@ -90,7 +92,7 @@ No maintained open mineral or rock photo identifier exists; the only photo model
 - **What it does:** Identifies crystalline phases from X-ray diffraction patterns with a CNN trained on simulated patterns from CIF files, optionally merges PDF-based predictions and estimates weight fractions with Rietveld refinement.
 - **Good at:** About ten seconds per spectrum on one CPU; train your own model from a folder of CIFs.
 - **Weak at:** Only knows phases in its training set; assumes Cu K-alpha; default limit of three phases; low-confidence phases below 40 percent are unreliable per the README.
-- **Research note (no link, unverified):** The README itself urges caution below the default confidence cutoff and says it only works inside the trained chemical space. No third-party thread read.
+- **Research note (no link, unverified):** The README itself urges caution below the default confidence cutoff and says it only works inside the trained chemical space.
 - **Links:** [Repo](https://github.com/njszym/XRD-AutoAnalyzer)
 - **Popularity:** 141 GitHub stars · licence on record: MIT
 
@@ -100,7 +102,8 @@ No maintained open mineral or rock photo identifier exists; the only photo model
 
 - **What it does:** Paper describing a vision-transformer architecture for hyperspectral satellite data aimed at methane and mineral detection with fast inference.
 - **Good at:** Reported as faster and more accurate than classical and earlier deep methods for hyperspectral mineral detection.
-- **Weak at:** I saw only the paper summary, not weights or code; treat as research-only.
+- **Weak at:** The research saw only the paper summary, not weights or code; treat as research-only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Paper](https://arxiv.org/abs/2410.17248)
 
 ### SwinV2 mineral classifiers (tiny, small, base, large)
@@ -110,6 +113,7 @@ No maintained open mineral or rock photo identifier exists; the only photo model
 - **What it does:** Hub image classifiers fine-tuned on an unspecified mineral image folder dataset.
 - **Good at:** Quick starting point for a photo mineral classifier.
 - **Weak at:** The model card says only that it was trained on an imagefolder dataset; number of classes and limitations are not stated.
+- **Research note (no link, unverified):** The models have only tens to low hundreds of downloads.
 - **Links:** [Hugging Face](https://hf.co/minatosnow/swinv2-base-patch4-window8-256-mineral)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/swinv2-base-patch4-window8-256](https://huggingface.co/microsoft/swinv2-base-patch4-window8-256)
 

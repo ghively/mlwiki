@@ -55,7 +55,6 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** A formula-based interface on top of PyMC for generalised linear mixed models, like brms for Python.
 - **Good at:** Quick hierarchical regression from a one-line formula.
 - **Weak at:** Limited to the model families it wraps.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/bambinos/bambi)
 - **Popularity:** 1,310 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Bambi is a high-level Bayesian model-building interface written in Python.” “It's built on top of the PyMC probabilistic programming framework, and is designed to make it extremely easy to fit mixed-effects models common in biology, social sciences, and other disciplines using a Bayesian approach.” [source](https://github.com/bambinos/bambi)
@@ -68,7 +67,6 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** Amortised Bayesian inference with neural networks: train once, then get posteriors for new data almost instantly.
 - **Good at:** Repeated inference for many datasets from one trained model.
 - **Weak at:** Up-front training cost and validation burden.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/bayesflow-org/bayesflow)
 - **Popularity:** 791 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=17762290) · [2](https://github.com/bayesflow-org/bayesflow/pull/510) · [3](https://github.com/bayesflow-org/bayesflow/pull/698) · [4](https://github.com/bayesflow-org/bayesflow/pull/486) · [5](https://github.com/bayesflow-org/bayesflow/pull/281) · [6](https://github.com/bayesflow-org/bayesflow/pull/408)
@@ -93,7 +91,6 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** An R package that fits Bayesian generalised multilevel models through Stan using lme4-style formulas.
 - **Good at:** The easiest way for R users to get Stan-quality multilevel models.
 - **Weak at:** R only; needs a C++ toolchain.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/paul-buerkner/brms)
 - **Popularity:** 1,444 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47603281)
@@ -144,7 +141,6 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** An R system that extends the BUGS/JAGS modelling language with compiled MCMC and custom algorithms.
 - **Good at:** Ecology and BUGS-style models with discrete parameters.
 - **Weak at:** R only; smaller community than Stan.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/nimble-dev/nimble)
 - **Popularity:** 201 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/nimble-dev/nimble/issues/214)
@@ -169,7 +165,6 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** A fast Rust NUTS sampler (nuts-rs) with a Python wrapper that can sample PyMC and Stan models.
 - **Good at:** Faster sampling than the default PyMC NUTS in many cases.
 - **Weak at:** Only NUTS.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/pymc-devs/nutpie)
 - **Popularity:** 214 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The nutpie package provides a fast NUTS sampler for PyMC and Stan models.” [source](https://github.com/pymc-devs/nutpie)
@@ -195,7 +190,7 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** Bayesian marketing models on PyMC: media mix modelling, customer lifetime value and buy-till-you-die models.
 - **Good at:** Ready-made, uncertainty-aware marketing analytics.
 - **Weak at:** Narrow domain.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/pymc-labs/pymc-marketing)
 - **Popularity:** 1,317 GitHub stars · licence on record: Apache-2.0
 
@@ -220,7 +215,7 @@ Stan, PyMC and NumPyro are the three engines most people choose between. Stan's 
 - **What it does:** Simulation-based inference with neural density estimators: trains a small network on simulator runs to approximate the posterior when no likelihood is available.
 - **Good at:** Fitting complex simulators in neuroscience, physics and biology.
 - **Weak at:** Needs many simulations; network training is separate from classical MCMC.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/sbi-dev/sbi)
 - **Popularity:** 894 GitHub stars · licence on record: Apache-2.0
 

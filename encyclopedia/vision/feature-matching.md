@@ -147,7 +147,7 @@ No small, fully permissive matcher that is robust to cross-season and cross-moda
 - **What it does:** LightGlue-style local feature matcher family (B, L, G, rotation-invariant R); accepted to ECCV 2026 as an oral.
 - **Good at:** Authors claim stronger robustness than LightGlue and the RoMa family on hard benchmarks.
 - **Weak at:** Very new; training needs a multi-GPU setup; little independent validation.
-- **What people say:** Listed at the top of the vismatch table; no substantial community feedback yet.
+- **What people say:** Listed at the top of the vismatch table.
 - **Links:** [Repo](https://github.com/davnords/LoMa) · [Paper](https://arxiv.org/abs/2604.04931)
 - **Discussion:** [1](https://vismatch.readthedocs.io/en/latest/model_details.html)
 - **Popularity:** 518 GitHub stars · licence on record: MIT

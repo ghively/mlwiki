@@ -45,6 +45,7 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Topic modelling pipeline: sentence embeddings, UMAP reduction, HDBSCAN clustering and class-based TF-IDF to label topics.
 - **Good at:** Readable topics from text with a small local embedding model; modular steps you can swap.
 - **Weak at:** Topic quality depends on the embedding model and UMAP/HDBSCAN settings; many documents end up as noise.
+- **Research note (no link, unverified):** An HN guide on clustering LLM chat transcripts with HDBSCAN reflects how common this embed-reduce-cluster pattern has become.
 - **Links:** [Repo](https://github.com/MaartenGr/BERTopic)
 - **Popularity:** 7,996 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “By default, the main steps for topic modeling with BERTopic are sentence-transformers, UMAP, HDBSCAN, and c-TF-IDF run in sequence.” [source](https://github.com/MaartenGr/BERTopic)
@@ -70,7 +71,7 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** An open-source tool for interactive visualisation, clustering and search of large embedding sets, running locally in the browser or a notebook.
 - **Good at:** Exploring millions of embeddings with cross-filtering and automatic labels, without sending data to a cloud service.
 - **Weak at:** Visualisation tool, not an algorithm library; relies on UMAP-style projections.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass; about 5,000 GitHub stars and frequent releases (0.26 in October 2026).
+- **Research note (no link, unverified):** About 5,000 GitHub stars and frequent releases (0.26 in October 2026).
 - **Links:** [Repo](https://github.com/apple/embedding-atlas)
 - **Popularity:** 5,065 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Embedding Atlas is a tool that provides interactive visualizations for large embeddings and their metadata.” [source](https://github.com/apple/embedding-atlas)
@@ -110,7 +111,6 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** k-means assigns points to the nearest of k centres; Gaussian mixtures fit soft, elliptical clusters with expectation-maximisation.
 - **Good at:** Fast, interpretable segmentation when clusters are roughly round.
 - **Weak at:** You must choose k; sensitive to scaling and outliers.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42096484)
@@ -122,7 +122,6 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** The Leiden algorithm for clustering graphs and neighbour networks, widely used for single-cell and network data.
 - **Good at:** High-quality graph clusters at scale.
 - **Weak at:** GPL licence; needs a graph, not raw features.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/vtraag/leidenalg)
 - **Popularity:** 803 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/vtraag/leidenalg/issues/35) · [2](https://github.com/vtraag/leidenalg/pull/46)
@@ -161,7 +160,7 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Projects data onto directions of maximum variance; randomized and incremental variants handle big matrices, and TruncatedSVD works on sparse text matrices.
 - **Good at:** Fast, deterministic compression and denoising; the usual first step before UMAP or clustering.
 - **Weak at:** Linear only; the first components may not reveal cluster structure.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
 
@@ -172,7 +171,6 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Diffusion-based embedding that reveals trajectories and branches, built for biological data such as single-cell experiments.
 - **Good at:** Continuous progressions and branching structure.
 - **Weak at:** Non-commercial licence; designed for biology.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/KrishnaswamyLab/PHATE)
 - **Popularity:** 565 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “PHATE uses a novel conceptual framework for learning and visualizing the manifold to preserve both local and global distances.” [source](https://github.com/KrishnaswamyLab/PHATE)
@@ -185,7 +183,7 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Reference implementations of KMeans, MiniBatchKMeans, GaussianMixture, AgglomerativeClustering, DBSCAN, HDBSCAN, SpectralClustering, PCA, TruncatedSVD, t-SNE, Isomap and more.
 - **Good at:** The stable, documented baseline for every method here; pipelines and metrics included.
 - **Weak at:** CPU only; t-SNE and spectral clustering do not scale to millions of points.
-- **What people say:** No dedicated thread read in this pass; Intel's sklearnex extension was launched on HN as a way to speed up scikit-learn on CPUs.
+- **What people say:** Intel's sklearnex extension was launched on HN as a way to speed up scikit-learn on CPUs.
 - **Links:** [Repo](https://github.com/scikit-learn/scikit-learn)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=29066712)
 - **Popularity:** 68,451 GitHub stars · licence on record: BSD-3-Clause
@@ -198,7 +196,6 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** k-medoids for arbitrary distances and k-modes / k-prototypes for categorical or mixed data.
 - **Good at:** Clustering categorical customer data or data with custom distance functions.
 - **Weak at:** kmodes has had no release since June 2024; scales poorly.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/nicodv/kmodes)
 - **Popularity:** 1,284 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/nicodv/kmodes/issues/57) · [2](https://github.com/nicodv/kmodes/pull/44) · [3](https://github.com/nicodv/kmodes/pull/129) · [4](https://github.com/nicodv/kmodes/pull/171)
@@ -222,7 +219,6 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Dimensionality reduction using triplet constraints to keep global structure better than t-SNE.
 - **Good at:** Global structure preservation on large data.
 - **Weak at:** Less used than UMAP.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/eamid/trimap)
 - **Popularity:** 341 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/eamid/trimap/issues/9) · [2](https://news.ycombinator.com/item?id=40281532)
@@ -234,7 +230,6 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Clusters time series with dynamic time warping and soft-DTW so shifted shapes still match.
 - **Good at:** Shape-based clustering of short time series.
 - **Weak at:** Quadratic cost with series length.
-- **Research note (no link, unverified):** No dedicated community thread read in this pass.
 - **Links:** [Repo](https://github.com/tslearn-team/tslearn)
 - **Popularity:** 3,197 GitHub stars · licence on record: BSD-2-Clause
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Depending on the use case, tslearn supports different tasks: classification, clustering and regression.” [source](https://github.com/tslearn-team/tslearn)

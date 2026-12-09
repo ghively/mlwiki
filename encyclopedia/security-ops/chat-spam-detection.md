@@ -39,6 +39,7 @@ No small open model trained on current Telegram, Discord and Matrix scam text in
 - **What it does:** GitHub Action that applies configurable checks to pull requests and automatically closes low-quality or AI-generated slop submissions.
 - **Good at:** Cheap, deterministic defence for open-source maintainers against drive-by AI pull requests.
 - **Weak at:** Rule-based so determined spammers adapt; AGPL licence.
+- **Research note (no link, unverified):** It is one of several 2026 repos responding to a wave of AI-generated contributions.
 - **Links:** [Repo](https://github.com/peakoss/anti-slop)
 - **Popularity:** 893 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/peakoss/anti-slop/issues/23) · [2](https://github.com/peakoss/anti-slop/issues/16) · [3](https://github.com/peakoss/anti-slop/issues/7)
@@ -50,6 +51,7 @@ No small open model trained on current Telegram, Discord and Matrix scam text in
 - **What it does:** WordPress plugin that filters comment and pingback spam locally with rules, reputation checks and optional country filtering, without sending comments to a third party.
 - **Good at:** Privacy-friendly, no account needed, long track record.
 - **Weak at:** Rule based; WordPress only.
+- **Research note (no link, unverified):** The project quotes a WordPress co-founder as praise.
 - **Links:** [Repo](https://github.com/pluginkollektiv/antispam-bee)
 - **Popularity:** 179 GitHub stars · licence on record: GPL-2.0
 - **Discussions that name it:** [1](https://github.com/pluginkollektiv/antispam-bee/pull/115) · [2](https://github.com/pluginkollektiv/antispam-bee/pull/344) · [3](https://github.com/pluginkollektiv/antispam-bee/pull/306) · [4](https://github.com/pluginkollektiv/antispam-bee/pull/445)
@@ -61,7 +63,7 @@ No small open model trained on current Telegram, Discord and Matrix scam text in
 - **What it does:** A multilingual classifier distilled from a hosted moderation model that answers whether a Telegram message should be deleted and whether each of the author's last ten messages belongs to the same spam pitch. It now powers a free anti-spam bot.
 - **Good at:** Catches shilling, wallet-drainer, DM-me funnels and split multi-message pitches; a single forward pass, no text generation.
 - **Weak at:** Brand new with almost no usage; depends on the laya runtime package; teacher is a hosted model so errors are inherited.
-- **Research note (no link, unverified):** No independent feedback found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/borodutchlabs/laya-telegram-spam)
 - **Family** (as declared on Hugging Face): fine-tuned from [convaiinnovations/laya-multilingual](https://huggingface.co/convaiinnovations/laya-multilingual)
 - **Popularity:** 32 recent downloads · licence on record: apache-2.0
@@ -73,6 +75,7 @@ No small open model trained on current Telegram, Discord and Matrix scam text in
 - **What it does:** Matrix moderation bots that apply shared ban lists and policy rooms to rooms and users; Draupnir is the community-driven continuation with more features.
 - **Good at:** Coordinated blocking of known abusers across rooms and servers.
 - **Weak at:** List-based rather than content-based; does not learn.
+- **Research note (no link, unverified):** Included as the standard non-ML answer on Matrix.
 - **Links:** [Repo](https://github.com/the-draupnir-project/Draupnir)
 - **Popularity:** 255 GitHub stars
 - **Discussions that name it:** [1](https://github.com/the-draupnir-project/Draupnir/pull/1070) · [2](https://github.com/the-draupnir-project/Draupnir/pull/150)
@@ -108,6 +111,7 @@ No small open model trained on current Telegram, Discord and Matrix scam text in
 - **What it does:** Russian-language DeBERTa spam classifiers; the GNOME community fine-tune (v0.2, Oct 2025) is trained on a Telegram spam dataset.
 - **Good at:** One of the few open spam classifiers aimed at Russian chat spam.
 - **Weak at:** Language-specific; small user base; training sets are community collected.
+- **Research note (no link, unverified):** The GNOME one is a downstream fine-tune of the RUSpam model, showing the community reuse chain.
 - **Links:** [Hugging Face](https://huggingface.co/RUSpam/spam_deberta_v4)
 - **Popularity:** 9 Hugging Face likes · 394 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Это модель определения спама, основанная на архитектуре Deberta, дообученная на русскоязычных данных о спаме. Она классифицирует текст как спам или не спам.” [source](https://huggingface.co/RUSpam/spam_deberta_v4)
@@ -156,7 +160,7 @@ No small open model trained on current Telegram, Discord and Matrix scam text in
 - **What it does:** Classifies account names as spammy or normal, useful as a cheap signal at signup or first message.
 - **Good at:** Username screening that complements message-level checks.
 - **Weak at:** Narrow input; trained on one platform's patterns; aging.
-- **Research note (no link, unverified):** No community threads beyond an automated safetensors conversion.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/lokas/spam-usernames-classifier)
 - **Popularity:** 6 Hugging Face likes · 2,228 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a machine learning model that can classify usernames into two categories: spam and non-spam.” “The input to the model is a string representing a username, and the output is a probability distribution over the two categories.” [source](https://huggingface.co/lokas/spam-usernames-classifier)

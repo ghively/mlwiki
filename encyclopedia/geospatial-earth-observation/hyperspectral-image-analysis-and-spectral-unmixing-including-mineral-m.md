@@ -129,7 +129,7 @@ No open model reliably identifies minerals across sensors without spectral-libra
 - **What it does:** Models from a paper on operational machine-learning detection of methane point sources from imaging spectrometers; the recommended setup is an ensemble of five EMIT RGB plus matched-filter models.
 - **Good at:** Operational methane plume detection from EMIT and similar sensors.
 - **Weak at:** Non-commercial licence; very new with no community reports.
-- **Research note (no link, unverified):** No discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/UNEP-IMEO/MARS-Hyperspectral-models)
 - **Popularity:** 1 Hugging Face likes · licence on record: cc-by-nc-sa-4.0
 
@@ -173,6 +173,7 @@ No open model reliably identifies minerals across sensors without spectral-libra
 - **What it does:** A PyTorch toolbox for hyperspectral classification that wraps many published networks and standard datasets (Indian Pines, Pavia).
 - **Good at:** Reproducing and comparing classic hyperspectral classification networks.
 - **Weak at:** Archived and old.
+- **Research note (no link, unverified):** Used as a reference in many papers.
 - **Links:** [Repo](https://github.com/nshaud/DeepHyperX)
 - **Popularity:** 490 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “A Python tool to perform deep learning experiments on various hyperspectral datasets.” [source](https://github.com/nshaud/DeepHyperX)
@@ -185,6 +186,7 @@ No open model reliably identifies minerals across sensors without spectral-libra
 - **What it does:** A hyperspectral library for Python with endmember extraction (PPI, N-FINDR, ATGP), abundance mapping (NNLS, FCLS, UCLS), detectors and classifiers.
 - **Good at:** Compact reference implementations of standard unmixing steps.
 - **Weak at:** Not updated since 2018; the repository listed here is a fork copy.
+- **Research note (no link, unverified):** Frequently cited and wrapped by other packages.
 - **Links:** [Repo](https://github.com/ctherien/pysptools)
 - **Popularity:** 55 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/ctherien/pysptools/issues/3) · [2](https://github.com/ctherien/pysptools/issues/11) · [3](https://github.com/ctherien/pysptools/pull/15)

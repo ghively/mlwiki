@@ -75,7 +75,7 @@ No widely packaged open model gives word-level timed lyrics from a full mix acro
 - **What it does:** wav2vec2-style MMS 300M CTC models fine-tuned on karaoke timing so that known lyrics can be aligned to audio line by line; one covers Japanese romaji, another English, Japanese, Korean, Spanish, Indonesian, Urdu and Hindi.
 - **Good at:** Timing known lyrics for karaoke across several languages; the Echora card recommends running it on a separated vocal stem.
 - **Weak at:** Licences are restrictive; works best after vocal separation; expects romanised or reading-based text for some languages.
-- **Research note (no link, unverified):** No forum discussion read; the Echora model card documents versions trained on separated stems and handling of background vocals.
+- **Research note (no link, unverified):** The Echora model card documents versions trained on separated stems and handling of background vocals.
 - **Links:** [Hugging Face](https://huggingface.co/hcX02/echora-mms-300m-multilingual-lyrics-forced-aligner)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/mms-300m](https://huggingface.co/facebook/mms-300m)
 - **Popularity:** 1 Hugging Face likes · 609 recent downloads · licence on record: other
@@ -87,7 +87,7 @@ No widely packaged open model gives word-level timed lyrics from a full mix acro
 - **What it does:** facebook/mms-300m fine-tuned on Karaoke Mugen timings for Japanese romaji lyric forced alignment.
 - **Good at:** Anime-style karaoke timing for Japanese songs.
 - **Weak at:** One language, non-commercial.
-- **Research note (no link, unverified):** No forum discussion read.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/mms-300m](https://huggingface.co/facebook/mms-300m)
 - **Popularity:** 3 Hugging Face likes · 1,662 recent downloads · licence on record: cc-by-nc-sa-4.0
@@ -98,8 +98,8 @@ No widely packaged open model gives word-level timed lyrics from a full mix acro
 
 - **What it does:** Robust singing voice transcription model that turns a recording into note sequences, built to auto-annotate datasets for singing synthesis, using multi-scale segmentation and an attention pitch decoder (ACL 2024).
 - **Good at:** Notes from noisy or clean singing as training labels for synthesis.
-- **Weak at:** I could not confirm a public code repository from the paper page, so availability is uncertain.
-- **Research note (no link, unverified):** No community discussion found; sample pages exist but I did not find a repo.
+- **Weak at:** The research could not confirm a public code repository from the paper page, so availability is uncertain.
+- **Research note (no link, unverified):** Sample pages exist but the research did not find a repo.
 - **Links:** [Paper](https://arxiv.org/abs/2405.09940)
 
 ### SOFA (Singing-Oriented Forced Aligner)
@@ -135,6 +135,7 @@ No widely packaged open model gives word-level timed lyrics from a full mix acro
 - **What it does:** Desktop app for correcting pitch tracks and notes of monophonic singing, built on the pYIN note transcriber with manual editing.
 - **Good at:** Human-in-the-loop singing note annotation.
 - **Weak at:** Single voice only; the standalone Tony repo was not confirmed here, only the related pYIN plugin.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/c4dm/pyin) · [Home](https://github.com/sonic-visualiser/sonic-visualiser)
 - **Popularity:** 3 GitHub stars · licence on record: GPL-2.0
 

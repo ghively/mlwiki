@@ -48,7 +48,7 @@ Nothing open predicts legal cadastral parcels with confidence scores or separate
 - **What it does:** Re-hosted and converted small variants of Delineate Anything for TorchGeo and ONNX runtimes.
 - **Good at:** Embedding field delineation in other Python or edge pipelines.
 - **Weak at:** Download counts are small; inherits AGPL-3.0.
-- **Research note (no link, unverified):** Little discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/torchgeo/delineate-anything-s)
 - **Popularity:** 151 recent downloads · licence on record: agpl-3.0
 
@@ -59,6 +59,7 @@ Nothing open predicts legal cadastral parcels with confidence scores or separate
 - **What it does:** 3 m PlanetScope field-boundary models from the Fields of the Planet companion to FTW, with U-Net decoders on EfficientNet encoders and ONNX exports.
 - **Good at:** Higher-resolution (3 m) field boundaries than Sentinel-2, with tiny checkpoints.
 - **Weak at:** Non-commercial licence; needs PlanetScope data, which is commercial.
+- **Research note (no link, unverified):** Very new and very few downloads.
 - **Links:** [Hugging Face](https://huggingface.co/fieldsoftheworld/ftp-b3)
 - **Popularity:** 1 Hugging Face likes · 48 recent downloads · licence on record: cc-by-nc-4.0
 
@@ -82,6 +83,7 @@ Nothing open predicts legal cadastral parcels with confidence scores or separate
 - **What it does:** Classic large-scale mean-shift segmentation, region growing and watershed on imagery or edge maps, then polygonize.
 - **Good at:** Works with no training data and scales to big rasters; a fallback when the deep models fail on your imagery.
 - **Weak at:** Over- and under-segments heterogeneous fields; needs parameter tuning per region.
+- **Research note (no link, unverified):** Used as the baseline in many field-boundary papers.
 - **Links:** [Repo](https://github.com/orfeotoolbox/OTB)
 - **Popularity:** 397 GitHub stars · licence on record: Apache-2.0
 
@@ -103,6 +105,7 @@ Nothing open predicts legal cadastral parcels with confidence scores or separate
 - **What it does:** A Sentinel-2 field-delineation pipeline built on eo-learn and the ResUNet-a architecture, producing extent, boundary and distance masks.
 - **Good at:** A documented, end-to-end open recipe for per-field extents from Sentinel-2.
 - **Weak at:** Archived; superseded by newer models.
+- **Research note (no link, unverified):** Cited as an early reference.
 - **Links:** [Repo](https://github.com/sentinel-hub/field-delineation)
 - **Popularity:** 165 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/sentinel-hub/field-delineation/issues/19) · [2](https://github.com/sentinel-hub/field-delineation/issues/14) · [3](https://github.com/sentinel-hub/field-delineation/issues/1)

@@ -51,7 +51,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** Compact ColBERT-style late-interaction models: you encode passages once into per-token vectors and rerank (or retrieve) with MaxSim; edge-colbert has ONNX int8 and LiteRT conversions.
 - **Good at:** Small late-interaction retrievers/rerankers that run on CPU and phones.
 - **Weak at:** Larger index storage than single-vector embeddings.
-- **Research note (no link, unverified):** Popular in the PyLate and RAGatouille crowd; no single thread read.
+- **Research note (no link, unverified):** Popular in the PyLate and RAGatouille crowd.
 - **Links:** [Hugging Face](https://huggingface.co/answerdotai/answerai-colbert-small-v1) · [Home](https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-17m)
 - **Popularity:** 167 Hugging Face likes · 132,283 recent downloads · licence on record: apache-2.0
 
@@ -89,7 +89,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A family of cross-encoder rerankers trained on an open dataset with the sentence-transformers library, fine-tuned from ModernBERT-style Ettin encoders and handling inputs up to about 8k tokens. The release blog compares recipe and speed against other public rerankers.
 - **Good at:** The smallest modern open cross-encoder family with long-context support and a clean licence; the 17M model is the new small default.
 - **Weak at:** Mostly English; very new so little field feedback; long inputs cost more compute.
-- **Research note (no link, unverified):** No forum threads found yet; downloads (17M is the most pulled) suggest quick adoption by sentence-transformers users.
+- **Research note (no link, unverified):** Downloads (17M is the most pulled) suggest quick adoption by sentence-transformers users.
 - **Links:** [Hugging Face](https://huggingface.co/cross-encoder/ettin-reranker-17m-v1) · [Home](https://huggingface.co/blog/ettin-reranker)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/ettin-encoder-17m](https://huggingface.co/jhu-clsp/ettin-encoder-17m)
 - **Popularity:** 12 Hugging Face likes · 13,247 recent downloads · licence on record: apache-2.0
@@ -102,6 +102,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A tiny Python library that runs quantised ONNX rerankers on CPU with no GPU or torch dependency.
 - **Good at:** The easiest way to add a reranker to a serverless function or small VPS.
 - **Weak at:** Limited to the models it bundles; the weights repo licence differs from the code.
+- **Research note (no link, unverified):** Common in lightweight RAG stacks.
 - **Links:** [Hugging Face](https://huggingface.co/prithivida/flashrank)
 - **Popularity:** 5 Hugging Face likes · 15 recent downloads · licence on record: cc-by-sa-4.0
 
@@ -136,6 +137,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A ModernBERT-based English reranker with long-context support; a sibling multilingual model exists.
 - **Good at:** Good accuracy for 150M parameters with long inputs.
 - **Weak at:** English-only version; larger than the sub-50M options.
+- **Research note (no link, unverified):** Over a million downloads and a standard mid-size choice.
 - **Links:** [Hugging Face](https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base)
 - **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large); others here built on it: [VerbatimRAG extractor (verbatim-rag-modern-bert-v2, acl-verbatim-modernbert)](../documents-text/extractive-question-answering-legacy.md#verbatimrag-extractor-verbatim-rag-modern-bert-v2-acl-verbatim-modernbert)
 - **Popularity:** 103 Hugging Face likes · 1,355,959 recent downloads · licence on record: apache-2.0
@@ -147,7 +149,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A 40+ language cross-encoder distilled from Qwen3-Reranker-4B into a model about 28x smaller, trained on openly licensed web text, with ONNX files for CPU and the browser (transformers.js).
 - **Good at:** Cross-language reranking in a browser or on CPU with an Apache licence.
 - **Weak at:** Distilled from a bigger model so it inherits its biases; new and lightly reviewed.
-- **Research note (no link, unverified):** No discussion found; downloads are in the hundreds of thousands.
+- **Research note (no link, unverified):** Downloads are in the hundreds of thousands.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/multilingual-reranker-small)
 - **Family** (as declared on Hugging Face): quantized from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)
 - **Popularity:** 3 Hugging Face likes · 167,271 recent downloads · licence on record: apache-2.0
@@ -159,6 +161,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A multilingual cross-encoder reranker (English, Spanish, French, German, Portuguese, Japanese, Korean, Chinese) for the Hindsight agent-memory project; supports 8k inputs, ships an int8 ONNX export for CPU and fp16 safetensors for GPU, and serves on Hugging Face TEI.
 - **Good at:** Multilingual reranking at roughly 15M compute with a permissive licence and a CPU-ready export.
 - **Weak at:** Built for one project's memory-search use; little independent evaluation.
+- **Research note (no link, unverified):** Already pulled millions of times.
 - **Links:** [Hugging Face](https://huggingface.co/hindsight-ai/hs-rerank-1)
 - **Family** (as declared on Hugging Face): fine-tuned from [jhu-clsp/mmBERT-small](https://huggingface.co/jhu-clsp/mmBERT-small)
 - **Popularity:** 10 Hugging Face likes · 2,806,000 recent downloads · licence on record: mit
@@ -194,7 +197,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** Compact English rerankers from Jina designed for fast CPU use, with GGUF conversions available.
 - **Good at:** Small Apache-licensed English rerankers with a handy long-context design.
 - **Weak at:** Later Jina models (v2, v3, v3.5) are non-commercial (CC-BY-NC-4.0).
-- **Research note (no link, unverified):** A reasonable pick when MiniLM is too short-context; no discussion found.
+- **Research note (no link, unverified):** A reasonable pick when MiniLM is too short-context.
 - **Links:** [Hugging Face](https://huggingface.co/jinaai/jina-reranker-v1-tiny-en)
 - **Popularity:** 30 Hugging Face likes · 12,940 recent downloads · licence on record: apache-2.0
 
@@ -205,7 +208,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A late-interaction retriever and reranker built on Liquid's hybrid LFM2.5 backbone, sold alongside an LFM2.5 embedding model of the same size.
 - **Good at:** On-device retrieval with long context at 350M.
 - **Weak at:** Custom licence; larger than the sub-100M options.
-- **Research note (no link, unverified):** No discussion found yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M)
 - **Family** (as declared on Hugging Face): fine-tuned from [LiquidAI/LFM2.5-350M-Base](https://huggingface.co/LiquidAI/LFM2.5-350M-Base)
 - **Popularity:** 125 Hugging Face likes · 34,617 recent downloads · licence on record: other
@@ -218,6 +221,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** A bidirectional Llama-based multilingual cross-encoder reranker; custom code required.
 - **Good at:** Multilingual reranking on a single small GPU.
 - **Weak at:** Custom licence, custom code, bigger than MiniLM-class rerankers.
+- **Research note (no link, unverified):** About 4.4M downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2)
 - **Popularity:** 68 Hugging Face likes · 20,978 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Llama Nemotron Reranking 1B model is a transformer cross-encoder fine-tuned with contrastive learning.” [source](https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2)
@@ -302,7 +306,7 @@ No open reranker under about 20M parameters beats BM25 on code or on long techni
 - **What it does:** Recent Chinese-search rerankers from Tencent's Yuanbao team, available at 0.4B to 2B.
 - **Good at:** Strong Chinese and multilingual search relevance for the size, per the vendor.
 - **Weak at:** Brand new; licence terms vary by release.
-- **Research note (no link, unverified):** No forum discussion found yet; released in November 2026 and only a handful of downloads so far.
+- **Research note (no link, unverified):** Released in November 2026 and only a handful of downloads so far.
 - **Links:** [Hugging Face](https://huggingface.co/Yuanbao-Search/Yuanbao-Reranker-0.6B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b)
 - **Popularity:** 3 Hugging Face likes · 511 recent downloads · licence on record: apache-2.0

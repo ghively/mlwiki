@@ -39,6 +39,7 @@ No independent evidence was found on whether one small model can cover all of th
 - **What it does:** LFM2.5-230M fine-tuned on a chat-titles dataset to give short chat titles; GGUF build available.
 - **Good at:** Drop-in small model for local chat UIs, with training script on GitHub.
 - **Weak at:** Base model licence needs checking; small user base.
+- **Research note (no link, unverified):** A couple of hundred downloads of the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/OleFranz/Chat-Titles-230M) · [Repo](https://github.com/OleFranz/Chat-Titles-230M)
 - **Family** (as declared on Hugging Face): fine-tuned from [unsloth/LFM2.5-230M](https://huggingface.co/unsloth/LFM2.5-230M)
 - **Popularity:** 2 Hugging Face likes · 32 recent downloads · licence on record: apache-2.0
@@ -77,7 +78,7 @@ No independent evidence was found on whether one small model can cover all of th
 - **What it does:** hs-decide-1-flash is a 0.8B Qwen3.5-based model that answers small memory decisions (is this new, does it matter, is the evidence enough) as typed probabilities in one forward pass; it runs at recall pruning, deduplication, consolidation and reflection steps inside the Hindsight memory system.
 - **Good at:** Replaces many small LLM calls with one cheap one; serve on vLLM, MLX or Transformers.
 - **Weak at:** Off by default in open-source Hindsight 1.2; on the cheapest LLMs its own cost can raise the total; reflect quality dips for some LLMs.
-- **What people say:** Hindsight itself is one of the most-starred agent-memory projects (about 64k stars); the decision-model release was announced on Hacker News with little discussion.
+- **What people say:** Hindsight itself is one of the most-starred agent-memory projects (about 64k stars); the decision-model release was announced on Hacker News.
 - **Links:** [Hugging Face](https://huggingface.co/hindsight-ai/hs-decide-1-flash) · [Repo](https://github.com/hindsightai/hindsight) · [Home](https://hindsight.ai/oss/blog/2026/11/03/hindsight-models)
 - **Family** (as declared on Hugging Face): fine-tuned from [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](../agents-safety/speculative-decoding-drafters.md#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50354353)

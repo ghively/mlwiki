@@ -40,7 +40,7 @@ No pretrained, widely adopted open modulation classifier that works on real over
 - **What it does:** PyTorch toolkit with 16 baseline model families (CNN, recurrent, residual, hybrid), loaders for RadioML 2016, 2018, RML22 and HisarMod 2019, plus synthetic I/Q data.
 - **Good at:** Compare models under identical settings; auto-selects CUDA, MPS or CPU.
 - **Weak at:** Small project (35 stars); needs PyTorch 2.0 or later.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/IvanDai/AMCLab)
 - **Popularity:** 35 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “AMCLab is an open-source Python toolkit for signal modulation classification research.” [source](https://github.com/IvanDai/AMCLab)
@@ -52,7 +52,7 @@ No pretrained, widely adopted open modulation classifier that works on real over
 - **What it does:** Depthwise-separable CNN for modulation classification quantised to INT8 and run bare-metal on an STM32H723ZG at 544 MHz in about 2.16 ms and 0.155 mJ per inference on RadioML 2016.10a.
 - **Good at:** Shows a full-signal-chain classifier fitting a microcontroller; matches PC INT8 predictions on 44,000 test windows.
 - **Weak at:** Paper under submission; earlier version numbers are superseded; needs ST's proprietary runtime and RadioML download; tiny repo (1 star).
-- **Research note (no link, unverified):** No third-party discussion yet.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/suryachiku/dsc-amcnet-cortex-m7-amc)
 - **Popularity:** 1 GitHub stars · licence on record: MIT
 
@@ -88,6 +88,7 @@ No pretrained, widely adopted open modulation classifier that works on real over
 - **What it does:** PyTorch toolkit for signal processing ML that generates synthetic datasets of more than 60 signal types (FSK, QAM, PSK, ASK, OFDM, analog) with channel impairments for classification and detection, with docs on Read the Docs and a 2.0 release in 2025.
 - **Good at:** Large, configurable synthetic data; both classification and wideband detection.
 - **Weak at:** Dataset generation is storage hungry (page recommends 1 TB, a 4-core CPU and a 16 GB GPU); no pretrained models mentioned.
+- **Research note (no link, unverified):** 392 stars, a handful of open issues.
 - **Links:** [Repo](https://github.com/TorchDSP/torchsig)
 - **Popularity:** 392 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “TorchSig is an open-source signal processing machine learning toolkit based on the PyTorch data handling pipeline.” “Unified Dataset Architecture: TorchSig features a single, flexible dataset system that supports both signal classification (single signal) and signal detection (multiple signals) tasks through configuration.” [source](https://github.com/TorchDSP/torchsig)
@@ -156,7 +157,7 @@ No pretrained, widely adopted open modulation classifier that works on real over
 - **What it does:** RF signal fingerprinting with several research-paper implementations (identifying individual emitters rather than modulation).
 - **Good at:** Gathers emitter-identification methods in one notebook repo.
 - **Weak at:** Last updated December 2022; 20 stars.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/thesunRider/rfmap)
 - **Popularity:** 20 GitHub stars · licence on record: MIT
 
@@ -167,7 +168,6 @@ No pretrained, widely adopted open modulation classifier that works on real over
 - **What it does:** Real-time ham radio monitoring that detects signal anomalies and identifies modulation types (listed as paused).
 - **Good at:** A practical SDR-facing attempt rather than a benchmark repo.
 - **Weak at:** Project is paused; 22 stars.
-- **Research note (no link, unverified):** No discussion found.
 - **Links:** [Repo](https://github.com/Slayingripper/SpectrumAlert)
 - **Popularity:** 22 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “RF spectrum monitoring, anomaly detection, transmitter geolocation and device identification — from one receiver to a multi-receiver deployment.” [source](https://github.com/Slayingripper/SpectrumAlert)

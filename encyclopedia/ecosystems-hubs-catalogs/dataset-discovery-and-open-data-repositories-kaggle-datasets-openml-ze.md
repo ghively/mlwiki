@@ -36,6 +36,7 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Free, open archive of monthly web crawls (hundreds of billions of pages since 2007) with URL and CDX indexes and web graphs.
 - **Good at:** The usual raw source for building or filtering web-text corpora; can be sampled by URL or domain through the indexes rather than downloaded whole.
 - **Weak at:** Raw and noisy; needs heavy filtering and deduplication; copyright and personal data in pages remain the user's problem; full crawls are far beyond a single machine's disk.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://commoncrawl.org/)
 
 ### Data.gov
@@ -45,6 +46,7 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Catalogue of more than half a million U.S. government datasets from federal and other agencies, linking to the publishing agency's files.
 - **Good at:** Official public-sector tabular and geospatial data for forecasting, tabular ML and evaluation sets.
 - **Weak at:** A catalogue of links, so formats and quality vary and many entries are not machine-learning ready; U.S. only.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://data.gov/)
 
 ### Google Dataset Search
@@ -77,6 +79,7 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** JSON-LD metadata format for ML datasets built on schema.org Dataset, covering metadata, files, record structure and ML semantics; mlcroissant reads a Croissant file and iterates over its records.
 - **Good at:** One loader for datasets from Kaggle, Hugging Face and OpenML, which all export Croissant; makes datasets visible to Google Dataset Search; TFDS integration.
 - **Weak at:** Only a description layer, not a host; coverage depends on publishers filling the fields well; spec licence limits redistributing modified versions.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mlcommons/croissant)
 - **How it works, from the project's page** (picked by a model, not rewritten): “Croissant 🥐 is a high-level format for machine learning datasets that combines metadata, resource file descriptions, data structure, and default ML semantics into a single file; it works with existing datasets to make them easier to find, use, and support with tools.” [source](https://github.com/mlcommons/croissant)
 
@@ -87,6 +90,7 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Open-source platform of thousands of uniformly formatted datasets plus tasks (with fixed cross-validation splits), flows and runs; the Python API fetches datasets and tasks by name or ID and loads curated benchmark suites.
 - **Good at:** Reproducible tabular ML experiments; benchmark suites used for AutoML comparisons; consistent metadata and splits; APIs for Python, R, Java and REST.
 - **Weak at:** Mostly small and medium tabular data, little for vision or language; last PyPI release (0.15.1) is from January 2025 while newer work sits on GitHub; mid-way through a server API change.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/openml/openml-python) · [Home](https://www.openml.org/)
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenML-Python provides an easy-to-use and straightforward Python interface for OpenML, an online platform for open science collaboration in machine learning.” [source](https://github.com/openml/openml-python)
 
@@ -97,6 +101,7 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Catalogue of large public datasets hosted on AWS (often in S3 buckets), each described by a YAML file with licence, update frequency and usage examples.
 - **Good at:** Very large scientific, geospatial, genomics and imagery datasets that can be pulled directly over HTTP or S3; contributions by pull request.
 - **Weak at:** Datasets are huge and assume cloud-style access tools; quality and upkeep depend on each provider; not curated for ML tasks.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/awslabs/open-data-registry) · [Home](https://registry.opendata.aws/)
 
 ### Zenodo
@@ -106,6 +111,7 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** General-purpose research archive where datasets, model weights and code are published as versioned records, each with its own DataCite DOI, and reachable by open APIs and OAI-PMH.
 - **Good at:** Citable, permanent copies of research datasets and weights; versioning so a cited version never changes; accepts any format and discipline.
 - **Weak at:** Discovery and search are basic; no previews or loaders for ML; in 2026 slowdowns and failed downloads from heavy bot traffic led to tighter rate limits for automated use.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/zenodo/zenodo) · [Home](https://about.zenodo.org/)
 
 ## Where to watch

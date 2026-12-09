@@ -54,6 +54,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Character animation and image pose transfer where the reference image and the pose do not need to be aligned. Both a small 1.3B and a 14B checkpoint are released, with 14B GGUF builds.
 - **Good at:** References with odd layouts (half-body to full-body, cartoons); a 1.3B option for low-end cards.
 - **Weak at:** Little independent testing.
+- **Research note (no link, unverified):** Small but active download numbers.
 - **Links:** [Hugging Face](https://huggingface.co/MochunniaN1/One-to-All-14b) · [Repo](https://github.com/ssj9596/One-to-All-Animation) · [Paper](https://huggingface.co/papers/2511.22940)
 - **Popularity:** 518 GitHub stars · 24 Hugging Face likes · 3,462 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/ssj9596/One-to-All-Animation/issues/19) · [2](https://github.com/ssj9596/One-to-All-Animation/issues/11) · [3](https://github.com/ssj9596/One-to-All-Animation/issues/24) · [4](https://github.com/ssj9596/One-to-All-Animation/issues/12) · [5](https://github.com/ssj9596/One-to-All-Animation/issues/8)
@@ -79,6 +80,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Reference-image adapter for MOSS-Image: give one to four pictures of a character and write only the scene, and the character appears in a new pose or place while keeping the look of its reference pictures. Works as a ComfyUI custom node; no LoRA training or captions needed.
 - **Good at:** Keeping a character's identity and drawing style consistent across new scenes from a single reference picture, and combining several views of one character.
 - **Weak at:** Small details such as hats or outfit pieces can drift between scenes, and a new outfit may need lowered fidelity to take hold. It is a preview with a single mode.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/0ppxnhximxr/SnapRef-Moss-PRE1)
 - **Family** (as declared on Hugging Face): adapter on [MOSS-Image (text placement via JSON)](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#moss-image-text-placement-via-json)
 - **Popularity:** 46 Hugging Face likes · 280 recent downloads · licence on record: apache-2.0
@@ -105,6 +107,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Character animation and replacement from a driving video; bf16 34.5 GB, int8 18.4 GB.
 - **Good at:** Motion transfer with identity hold.
 - **Weak at:** bf16 out of band.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B)
 - **Family** (as declared on Hugging Face): quantized from [Wan-AI/Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B); others here built on it: [ChronoEdit 14B (fp8)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#chronoedit-14b-fp8)
 - **Popularity:** 1,314 Hugging Face likes · 229,121 recent downloads · licence on record: apache-2.0
@@ -116,6 +119,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Pose, depth and camera-trajectory control; fp8 about 14-15 GB per expert.
 - **Good at:** Controlled motion.
 - **Weak at:** Two experts to swap.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2-Animate 14B](../generation-video-music-sound/image-to-video.md#wan22-animate-14b)
 - **Popularity:** 1,053 Hugging Face likes · 11,337,672 recent downloads · licence on record: apache-2.0
@@ -127,7 +131,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Second-generation Wan Animate. The Hub card is thin, but ComfyUI repackages it in bf16, int8 and distilled (few-step) variants with a motion-transfer workflow template. GGUF versions exist from community uploaders.
 - **Good at:** Same motion-transfer jobs as the first version, with faster distilled options.
 - **Weak at:** Little documentation of what changed from version 1; memory needs unstated.
-- **Research note (no link, unverified):** Its ComfyUI repack is by far the most downloaded Animate file on the Hub, so adoption is large, but no detailed thread was found.
+- **Research note (no link, unverified):** Its ComfyUI repack is by far the most downloaded Animate file on the Hub, so adoption is large.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-Animate-2-14B-Diffusers) · [Home](https://huggingface.co/Comfy-Org/Wan-Animate-2)
 - **Popularity:** 19 Hugging Face likes · 32,764 recent downloads · licence on record: apache-2.0
 
@@ -152,6 +156,7 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Control models for Wan 2.2 that follow pose, depth or edge videos (and a camera-control variant), a general way to drive character motion without a dedicated animation model. The A14B Control has GGUF builds.
 - **Good at:** Flexible conditioning with several control types.
 - **Weak at:** Less specialised for faces and replacement than Wan-Animate.
+- **Research note (no link, unverified):** Widely downloaded through ComfyUI.
 - **Links:** [Hugging Face](https://huggingface.co/alibaba-pai/Wan2.2-Fun-5B-Control)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2 TI2V-5B](../generation-video-music-sound/text-to-video.md#wan22-ti2v-5b); others here built on it: [Matrix-Game 4.0](../robotics-games-simulation/world-models-and-interactive-video.md#matrix-game-40)
 - **Popularity:** 22 Hugging Face likes · 26,722 recent downloads · licence on record: apache-2.0

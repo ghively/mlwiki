@@ -12,7 +12,7 @@ The open-source core is pm4py (Python, AGPL-3.0 with a separate commercial licen
 
 ## What's still missing
 
-Few open predictive process-monitoring models are maintained: I found no usable maintained open repo or Hugging Face model for next-activity prediction, and the Hub holds only a few event-log datasets.
+Few open predictive process-monitoring models are maintained: the research found no usable maintained open repo or Hugging Face model for next-activity prediction, and the Hub holds only a few event-log datasets.
 
 ## At a glance
 
@@ -20,7 +20,7 @@ Few open predictive process-monitoring models are maintained: I found no usable 
 |---|---|---|---|---|---|---|
 | [Alignments and token-replay conformance checking (methods)](#alignments-and-token-replay-conformance-checking-methods) | classical-method | 1 GB | ≤16 GB | cpu | n/a (algorithms) | active |
 | [bupaR (bupaverse)](#bupar-bupaverse) | library | 1 GB | ≤16 GB | cpu | MIT | maintained |
-| [Disco (Fluxicon)](#disco-fluxicon) | tool-app | 4 GB | ≤16 GB | cpu | proprietary, paid (buy button on site; terms not stated on the page I read) | maintained |
+| [Disco (Fluxicon)](#disco-fluxicon) | tool-app | 4 GB | ≤16 GB | cpu | proprietary, paid (buy button on site; terms not stated on the page read) | maintained |
 | [Inductive Miner, Alpha Miner and Heuristics Miner (discovery algorithms)](#inductive-miner-alpha-miner-and-heuristics-miner-discovery-algorithms) | classical-method | 0.5 GB | ≤16 GB | cpu | n/a (algorithms, implemented in pm4py and ProM) | active |
 | [Object-centric event logs (OCEL) and object-centric discovery](#object-centric-event-logs-ocel-and-object-centric-discovery) | classical-method | 2 GB | ≤16 GB | cpu | n/a (data standard and algorithms; implementations in pm4py and Rust4PM) | moving-fast |
 | [pm4py](#pm4py) | library | 2 GB | ≤16 GB | cpu | AGPL-3.0 (commercial licence also sold) | active |
@@ -57,7 +57,7 @@ Few open predictive process-monitoring models are maintained: I found no usable 
 
 ### Disco (Fluxicon)
 
-**tool-app** · by Fluxicon · needs about 4 GB of memory (estimate) · runs on cpu · licence: proprietary, paid (buy button on site; terms not stated on the page I read) · released 2011 · maintained
+**tool-app** · by Fluxicon · needs about 4 GB of memory (estimate) · runs on cpu · licence: proprietary, paid (buy button on site; terms not stated on the page read) · released 2011 · maintained
 
 - **What it does:** A desktop process-mining tool that builds animated process maps from CSV, Excel, MXML and XES logs, with filtering and statistics.
 - **Good at:** Fast, polished exploration of large logs with a very approachable interface.
@@ -132,7 +132,7 @@ Few open predictive process-monitoring models are maintained: I found no usable 
 - **What it does:** A web-based process-mining platform whose open-source Core edition offered discovery, filtering and conformance on a self-hosted server.
 - **Good at:** A self-hosted web UI for process mining.
 - **Weak at:** The GitHub repository is archived and the newer features sit in a commercial product.
-- **Research note (no link, unverified):** Not sampled in this sweep; archived status is the main thing to know.
+- **Research note (no link, unverified):** Archived status is the main thing to know.
 - **Links:** [Repo](https://github.com/apromore/ApromoreCore)
 - **Popularity:** 143 GitHub stars · licence on record: LGPL-3.0
 - **Discussions that name it:** [1](https://github.com/apromore/ApromoreCore/pull/1072) · [2](https://github.com/apromore/ApromoreCore/pull/1008)

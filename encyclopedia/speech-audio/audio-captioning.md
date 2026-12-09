@@ -51,6 +51,7 @@ No small, openly licensed model gives rich, accurate captions for arbitrary audi
 - **What it does:** ESPnet captioner built on an OpenBEATS encoder, loadable through ESPnet's Speech2Text interface.
 - **Good at:** Reproducible research recipe with a permissive licence.
 - **Weak at:** Little documentation; needs ESPnet installed.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/espnet/OpenBEATS-Large-AudioCaptioner-AudioCaps)
 - **Popularity:** 17 recent downloads · licence on record: cc-by-4.0
 
@@ -84,6 +85,7 @@ No small, openly licensed model gives rich, accurate captions for arbitrary audi
 - **What it does:** Audio-language model tuned for long-form, timestamp-grounded captions of speech, sound and music.
 - **Good at:** Long audio with timestamps.
 - **Weak at:** Licence not standard; needs a GPU and likely 8-bit or 4-bit quantisation for 16 GB.
+- **Research note (no link, unverified):** About 1,500 downloads at the time of checking.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf)
 - **Popularity:** 20 Hugging Face likes · 1,526 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Audio Flamingo Next (AF-Next) is the next-generation open audio-language model in the Audio Flamingo series, built for speech, environmental sound, and music understanding with audio inputs up to 30 minutes.” [source](https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf)
@@ -133,7 +135,6 @@ No small, openly licensed model gives rich, accurate captions for arbitrary audi
 - **What it does:** Combines EnCodec codes and CLAP embeddings with a pretrained BART language model for automated audio captioning (ICASSP 2024), with a demo Space.
 - **Good at:** A clear recipe that mixes a codec and CLAP as inputs.
 - **Weak at:** You must preprocess audio into CLAP embeddings and EnCodec codes before training; last push 2024-06.
-- **Research note (no link, unverified):** No forum thread read.
 - **Links:** [Repo](https://github.com/jaeyeonkim99/EnCLAP) · [Paper](https://arxiv.org/abs/2401.17690)
 - **Popularity:** 96 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/jaeyeonkim99/EnCLAP/issues/3) · [2](https://github.com/jaeyeonkim99/EnCLAP/issues/1) · [3](https://github.com/jaeyeonkim99/EnCLAP/issues/7) · [4](https://github.com/jaeyeonkim99/EnCLAP/issues/8) · [5](https://github.com/jaeyeonkim99/EnCLAP/issues/2)
@@ -156,6 +157,7 @@ No small, openly licensed model gives rich, accurate captions for arbitrary audi
 - **What it does:** Audio language model that treats audio tasks, including captioning, as text generation from an audio prefix.
 - **Good at:** Historic reference for prefix-based audio-language models.
 - **Weak at:** Repository is archived and has had no update since 2024-04.
+- **Research note (no link, unverified):** Superseded by newer audio-language models.
 - **Links:** [Repo](https://github.com/microsoft/Pengi)
 - **Popularity:** 322 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Pengi is an Audio Language Model that leverages Transfer Learning by framing all audio tasks as text-generation tasks.” [source](https://github.com/microsoft/Pengi)

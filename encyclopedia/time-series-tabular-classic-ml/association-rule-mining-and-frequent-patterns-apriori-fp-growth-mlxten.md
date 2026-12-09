@@ -104,7 +104,7 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** Distributed FP-Growth for frequent itemsets and association rules and PrefixSpan for sequential patterns.
 - **Good at:** Mining very large transaction sets in a cluster.
 - **Weak at:** Overkill for small data; fewer interest measures.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/apache/spark)
 - **Popularity:** 44,711 GitHub stars · licence on record: Apache-2.0
 
@@ -115,7 +115,7 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** An open-source Java data-mining library and GUI with 374 algorithms for itemset, association rule, sequential pattern, high-utility and graph mining, also usable from Python, R and C#.
 - **Good at:** Widest algorithm catalogue, including sequential rules and high-utility mining that others lack.
 - **Weak at:** Java-first workflow with text-file input; GPL.
-- **Research note (no link, unverified):** Its homepage reported v2.69 released 22 November 2026, which shows it is actively maintained. (From the project site.)
+- **Research note (no link, unverified):** Its homepage reported v2.69 released 22 November 2026, which shows it is actively maintained. (From the project site.).
 - **Links:** [Home](https://www.philippe-fournier-viger.com/spmf/)
 
 ### Weka Apriori and FP-Growth
@@ -125,7 +125,7 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** Association rule miners inside the Weka workbench with a click-through interface.
 - **Good at:** Exploring rules interactively without code.
 - **Weak at:** Whole data in memory; discrete attributes only.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://ml.cms.waikato.ac.nz/weka/)
 
 ### apyori
@@ -135,7 +135,7 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** A simple Apriori implementation in one Python file.
 - **Good at:** Short tutorials and quick demos.
 - **Weak at:** No updates since 2021; slow on realistic data.
-- **Research note (no link, unverified):** Common in older market-basket tutorials. (General view.)
+- **Research note (no link, unverified):** Common in older market-basket tutorials. (General view.).
 - **Links:** [Repo](https://github.com/ymoch/apyori)
 - **Popularity:** 256 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/ymoch/apyori/issues/32) · [2](https://github.com/ymoch/apyori/pull/34)
@@ -147,7 +147,6 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** Extracts rules from tree ensembles and fits a sparse linear model over them for an interpretable predictor.
 - **Good at:** Readable if-then rules with competitive accuracy.
 - **Weak at:** No pushes since 2023.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/christophM/rulefit)
 - **Popularity:** 445 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/christophM/rulefit/pull/15) · [2](https://github.com/christophM/rulefit/pull/36) · [3](https://github.com/christophM/rulefit/pull/51) · [4](https://github.com/christophM/rulefit/issues/19)
@@ -159,7 +158,6 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** A scikit-learn-style pattern-mining library with SLIM and other pattern-set miners that return small, non-redundant pattern sets.
 - **Good at:** Compact summaries of frequent patterns.
 - **Weak at:** No pushes since mid-2023.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/scikit-mine/scikit-mine)
 - **Popularity:** 77 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/scikit-mine/scikit-mine/issues/27) · [2](https://github.com/scikit-mine/scikit-mine/pull/109) · [3](https://github.com/scikit-mine/scikit-mine/pull/90) · [4](https://github.com/scikit-mine/scikit-mine/issues/84) · [5](https://github.com/scikit-mine/scikit-mine/issues/36)
@@ -171,7 +169,6 @@ No maintained GPU or out-of-core Apriori/FP-Growth for pandas exists; large spar
 - **What it does:** Learns logical rules from tree ensembles for a target class with precision and recall thresholds.
 - **Good at:** Short rule sets for flagging cases.
 - **Weak at:** No updates since early 2024.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/scikit-learn-contrib/skope-rules)
 - **Popularity:** 665 GitHub stars
 - **Discussions that name it:** [1](https://github.com/scikit-learn-contrib/skope-rules/issues/18) · [2](https://github.com/scikit-learn-contrib/skope-rules/issues/21) · [3](https://github.com/scikit-learn-contrib/skope-rules/issues/41) · [4](https://github.com/scikit-learn-contrib/skope-rules/pull/24)

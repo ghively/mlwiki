@@ -84,7 +84,7 @@ NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 202
 - **What it does:** Pretrained in-context model for classification and regression on a table: you pass labelled rows as context and it returns class probabilities, through the structured-data-models package.
 - **Good at:** Zero-training predictions on small tables; fits the TabPFN-style workflow.
 - **Weak at:** Context size is limited to what fits in memory; model size not stated on the card.
-- **Research note (no link, unverified):** More than 460k downloads in under three months; no forum commentary found.
+- **Research note (no link, unverified):** More than 460k downloads in under three months.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Kumo-Tabular) · [Repo](https://github.com/NVIDIA/structured-data-models)
 - **Popularity:** 559 GitHub stars · 238 Hugging Face likes · 475,933 recent downloads · licence on record: openmdw-1.1
 - **How it works, from the project's page** (picked by a model, not rewritten): “Kumo Tabular is NVIDIA's pretrained tabular foundation model for classification and regression.” [source](https://huggingface.co/nvidia/Kumo-Tabular)
@@ -97,7 +97,7 @@ NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 202
 - **What it does:** LPRNet reads characters from a 3x48x96 licence-plate crop (US and China variants); BodyPoseNet is a bottom-up multi-person 2D pose model with 18 keypoints and INT8 calibration files.
 - **Good at:** Drop-in recognition stages after a detector in DeepStream pipelines.
 - **Weak at:** Plates need to be larger than 16x16 pixels and within limited camera angles; only runs via TAO, DeepStream or TensorRT; last updates were in late 2024.
-- **Research note (no link, unverified):** No community threads found for these two; the cards themselves warn that accuracy was measured on NVIDIA's own California and CCPD data and recommend checking fit for your use.
+- **Research note (no link, unverified):** The cards themselves warn that accuracy was measured on NVIDIA's own California and CCPD data and recommend checking fit for your use.
 - **Links:** [Home](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/lprnet)
 
 ### MagpieTTS Multilingual 357M and legacy FastPitch plus HiFi-GAN
@@ -184,7 +184,7 @@ NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 202
 - **What it does:** A multilingual text embedder with 8192-token context and Matryoshka sizes, and a multimodal reranker for text and page images.
 - **Good at:** Multilingual and visual-document RAG on one consumer GPU.
 - **Weak at:** Larger than tiny CPU embedders; licences differ between members of the family.
-- **Research note (no link, unverified):** Embed 1B v2 has 350k downloads; I found no community comparison threads.
+- **Research note (no link, unverified):** Embed 1B v2 has 350k downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2)
 - **Popularity:** 67 Hugging Face likes · 353,315 recent downloads · licence on record: other
 
@@ -195,7 +195,7 @@ NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 202
 - **What it does:** NVIDIA's hub for containers, Helm charts, collections and pretrained models. For small models it is the home of the TAO vision zoo and some Riva speech models, and it increasingly points to build.nvidia.com and Hugging Face for new releases.
 - **Good at:** Authoritative, versioned model cards with input sizes, training data and limitations spelled out; ONNX and deployable variants for DeepStream.
 - **Weak at:** Many models run only on NVIDIA hardware through TAO, DeepStream or TensorRT and use encrypted files with a published load key; a developer account is often needed; the catalog page itself carries no migration notice.
-- **What people say:** One HN commenter points to the NGC catalog as NVIDIA's source of ready containers; I found no threads praising NGC as a place to discover models.
+- **What people say:** One HN commenter points to the NGC catalog as NVIDIA's source of ready containers.
 - **Links:** [Home](https://catalog.ngc.nvidia.com/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45947437)
 
@@ -245,7 +245,7 @@ NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 202
 - **What it does:** Instruction-tuned translation model for English and 36 other languages that handles sentence and document level translation.
 - **Good at:** Offline multi-language translation in one 4B model that fits 16 GB comfortably.
 - **Weak at:** Card warns of grammar and semantic slips and suggests changing the prompt; not as widely adopted as Opus-MT or LLM translators (about 2.6k downloads).
-- **Research note (no link, unverified):** No community threads found; downloads are modest compared with NVIDIA's speech models.
+- **Research note (no link, unverified):** Downloads are modest compared with NVIDIA's speech models.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2)
 - **Family** (as declared on Hugging Face): fine-tuned from [nvidia/Mistral-NeMo-12B-Base](https://huggingface.co/nvidia/Mistral-NeMo-12B-Base)
 - **Popularity:** 25 Hugging Face likes · 2,675 recent downloads

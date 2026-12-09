@@ -50,6 +50,7 @@ No open, widely used model that reliably translates natural-language problems in
 - **What it does:** A Rust Datalog-based rule engine for in-memory analytic data processing with stratified negation, aggregates and existential rules, reading CSV and RDF formats and SPARQL endpoints. Also a browser web app.
 - **Good at:** Rule-based reasoning over RDF and tabular data with existential rules.
 - **Weak at:** The project says it is in heavy development, so releases may be unstable.
+- **Research note (no link, unverified):** The README warns it is still in heavy development.
 - **Links:** [Repo](https://github.com/knowsys/nemo)
 - **Popularity:** 319 GitHub stars · licence on record: Apache-2.0
 
@@ -60,7 +61,7 @@ No open, widely used model that reliably translates natural-language problems in
 - **What it does:** A Python probabilistic logic programming system: logic programs where facts carry probabilities, with marginal inference given evidence and learning from interpretations, via weighted model counting.
 - **Good at:** Mixing rules with uncertainty in small to medium relational models.
 - **Weak at:** Exact inference scales poorly with program size; the code base shows little recent activity.
-- **Research note (no link, unverified):** Widely cited in academic probabilistic-logic work; no forum threads were read.
+- **Research note (no link, unverified):** Widely cited in academic probabilistic-logic work.
 - **Links:** [Repo](https://github.com/ML-KULeuven/problog)
 - **Popularity:** 433 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The engine tackles several tasks such as computing the marginals given evidence and learning from (partial) interpretations.” [source](https://github.com/ML-KULeuven/problog)
@@ -123,6 +124,7 @@ No open, widely used model that reliably translates natural-language problems in
 - **What it does:** An ISO-following Prolog interpreter written entirely in JavaScript, running in the browser or in Node.js with asynchronous predicates and DOM access.
 - **Good at:** Dropping logic rules into a web page without a server.
 - **Weak at:** Slower than native Prologs and a smaller library set.
+- **Research note (no link, unverified):** The repository has a few hundred stars and is used for browser-embedded logic.
 - **Links:** [Repo](https://github.com/tau-prolog/tau-prolog)
 - **Popularity:** 648 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Tau Prolog is a client-side Prolog interpreter fully implemented in JavaScript, whose development has been directed by the ISO Prolog Standard.” [source](https://github.com/tau-prolog/tau-prolog)
@@ -135,7 +137,7 @@ No open, widely used model that reliably translates natural-language problems in
 - **What it does:** A compact ISO Prolog interpreter in plain C that runs on Linux, macOS, Windows, BSDs and even some bare-metal boards, with WebAssembly support, SQLite, tabling and CLP(B)/CLP(Z).
 - **Good at:** Very small footprint and easy embedding, including in browsers and small devices.
 - **Weak at:** The maintainers describe it as feature-complete as planned, so new features are limited to bug fixes and increments.
-- **Research note (no link, unverified):** Described by its own README as feature-complete; no forum threads read.
+- **Research note (no link, unverified):** Described by its own README as feature-complete.
 - **Links:** [Repo](https://github.com/trealla-prolog/trealla)
 - **Popularity:** 393 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40998667) · [2](https://news.ycombinator.com/item?id=40996001) · [3](https://github.com/trealla-prolog/trealla-prolog/issues/134) · [4](https://github.com/trealla-prolog/trealla-prolog/issues/1048)

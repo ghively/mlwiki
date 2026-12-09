@@ -12,7 +12,7 @@ Geneformer, scGPT, scFoundation and UCE are the best known open models; Transcri
 
 ## What's still missing
 
-Zero-shot reliability of foundation models over classic baselines is not settled. Community links here are issue threads only; no Reddit or HN threads were read.
+Zero-shot reliability of foundation models over classic baselines is not settled. Community links here are issue threads only.
 
 ## At a glance
 
@@ -42,6 +42,7 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 - **What it does:** Gemma-2 27B trained on single-cell data as text for cell-type annotation, perturbation reasoning and cluster captioning.
 - **Good at:** Natural-language queries over cell sentences; Q4_K_M 16.7 GB (Mungert GGUF).
 - **Weak at:** Needs cells converted to gene-rank sentences; GGUF repos are community conversions.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-27B)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-27b](https://huggingface.co/google/gemma-2-27b)
 - **Popularity:** 177 Hugging Face likes · 1,218 recent downloads · licence on record: cc-by-4.0

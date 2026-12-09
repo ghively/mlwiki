@@ -62,7 +62,7 @@ No local studio yet produces rigged, animated, game-ready 3D characters within 1
 - **What it does:** A native desktop pixel-art studio that makes sprites (16-192 px, transparent), item packs, wall sets, 8-frame walk cycles in 1 or 4 directions, variants, angle changes and region repaints, all locally.
 - **Good at:** One app that fronts several local models and exports GIFs; no account or per-image cost.
 - **Weak at:** Windows and NVIDIA only; days old with a handful of stars.
-- **Research note (no link, unverified):** Too new for outside discussion; only dependency-bump PRs on the tracker.
+- **Research note (no link, unverified):** Only dependency-bump PRs on the tracker.
 - **Links:** [Repo](https://github.com/michyaraque/dotsmith)
 - **Popularity:** 6 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Dotsmith is a desktop app for making game-ready pixel art.” [source](https://github.com/michyaraque/dotsmith)
@@ -98,6 +98,7 @@ No local studio yet produces rigged, animated, game-ready 3D characters within 1
 - **What it does:** An interactive GUI that turns photos of an object into a clean, scaled 3D mesh on top of Hunyuan3D (single and multi-view).
 - **Good at:** A small, focused photo-to-scaled-mesh tool.
 - **Weak at:** Tiny project (about 16 stars) with no reported community.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Hasasasaki/photo-to-mesh)
 - **Popularity:** 16 GitHub stars · licence on record: MIT
 
@@ -108,7 +109,7 @@ No local studio yet produces rigged, animated, game-ready 3D characters within 1
 - **What it does:** A ComfyUI node pack with 41 nodes and 30 workflows for local text-to-pixel-art, image-to-pixel-art, rotations, spritesheets, tilesets, equipment layers, cutout-rig parts and normal maps, modelled on hosted tools like Retro Diffusion and PixelLab.
 - **Good at:** The most complete open local equivalent of hosted pixel-art services; Apple Silicon tested.
 - **Weak at:** About 73 GB of models for the full install; developed on a 48 GB M5 Pro and NVIDIA is untested per the README.
-- **Research note (no link, unverified):** Quick traction (about 40 stars in its first weeks); no issue threads yet.
+- **Research note (no link, unverified):** Quick traction (about 40 stars in its first weeks).
 - **Links:** [Repo](https://github.com/brunocpf/spritekiln)
 - **Popularity:** 43 GitHub stars · licence on record: GPL-3.0
 

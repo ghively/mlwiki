@@ -61,7 +61,7 @@ No fully open (permissive and ungated) dermatology foundation model that clearly
 - **What it does:** Skin-image embedding model: feed it a photo and get a vector for training a small classifier with few labelled images.
 - **Good at:** Strong starting point for custom skin classifiers with little data; runs through TensorFlow Serving.
 - **Weak at:** Gated terms rather than an open licence; embedding only, no diagnosis head; TensorFlow stack.
-- **Research note (no link, unverified):** No Hub discussion threads exist; Google describes it as a research tool and not for clinical use.
+- **Research note (no link, unverified):** Google describes it as a research tool and not for clinical use.
 - **Links:** [Hugging Face](https://huggingface.co/google/derm-foundation)
 - **Popularity:** 111 Hugging Face likes · 188 recent downloads · licence on record: other
 

@@ -53,7 +53,7 @@ No open static model has been shown to handle long documents or negation well. S
 - **What it does:** A multilingual static embedding table intended to replace potion-multilingual-128M at half the size, with an int8 build.
 - **Good at:** Multilingual search on CPU or in the browser without running a transformer.
 - **Weak at:** Same static-model limits as above; brand new.
-- **Research note (no link, unverified):** Launched this month; no independent threads yet.
+- **Research note (no link, unverified):** Launched this month.
 - **Links:** [Hugging Face](https://huggingface.co/minishlab/blink-multilingual-64M)
 - **Popularity:** 16 Hugging Face likes · 1,928 recent downloads · licence on record: mit
 
@@ -105,6 +105,7 @@ No open static model has been shown to handle long documents or negation well. S
 - **What it does:** Static embedders specialised for scientific text.
 - **Good at:** Abstract and paper similarity at near-zero cost.
 - **Weak at:** Niche domain; low usage (hundreds of downloads a month).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/minishlab/potion-science-32M)
 - **Popularity:** 2 Hugging Face likes · 448 recent downloads · licence on record: mit
 
@@ -127,6 +128,7 @@ No open static model has been shown to handle long documents or negation well. S
 - **What it does:** A training tool that fine-tunes the token table of a distilled static model against a transformer teacher's outputs; it was used to build potion-code-16M-v2.
 - **Good at:** Recovering quality after distillation.
 - **Weak at:** Little documentation outside the Model2Vec cards.
+- **Research note (no link, unverified):** Mentioned only in model cards.
 - **Links:** [Repo](https://github.com/MinishLab/tokenlearn)
 - **Popularity:** 113 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/MinishLab/tokenlearn/issues/25)
@@ -150,7 +152,7 @@ No open static model has been shown to handle long documents or negation well. S
 - **What it does:** The classic word vectors from co-occurrence statistics, still used as a teaching baseline and as input features for small classifiers.
 - **Good at:** Lightweight word similarity and analogy with no neural network at inference.
 - **Weak at:** Out-of-vocabulary words and no context; superseded for retrieval.
-- **Research note (no link, unverified):** No recent thread read; it is cited as the historical baseline that Model2Vec-style static tables improve on.
+- **Research note (no link, unverified):** It is cited as the historical baseline that Model2Vec-style static tables improve on.
 - **Links:** [Repo](https://github.com/stanfordnlp/GloVe)
 - **Popularity:** 7,240 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/stanfordnlp/GloVe/pull/160) · [2](https://github.com/stanfordnlp/GloVe/issues/15)

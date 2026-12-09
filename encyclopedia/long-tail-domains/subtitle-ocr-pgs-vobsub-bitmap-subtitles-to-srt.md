@@ -12,7 +12,7 @@ Almost every tool in this space is a thin wrapper that extracts the bitmap subti
 
 ## What's still missing
 
-No open model trained specifically on bitmap subtitle fonts; everything leans on general Tesseract. Burned-in subtitle extraction, and PGS support in the DVD-focused tools, are thin. I did not find a head-to-head comparison of the OCR engines on subtitles.
+No open model trained specifically on bitmap subtitle fonts; everything leans on general Tesseract. Burned-in subtitle extraction, and PGS support in the DVD-focused tools, are thin. The research did not find a head-to-head comparison of the OCR engines on subtitles.
 
 ## At a glance
 
@@ -63,7 +63,7 @@ No open model trained specifically on bitmap subtitle fonts; everything leans on
 - **What it does:** Rust fork of vobsubocr that turns DVD VobSub (.idx/.sub) into SRT with Tesseract. It preprocesses the images and splits each line into its own image, which it says helps non-English languages. The crate also exposes a PGS function.
 - **Good at:** VobSub with non-English text; a modern replacement for VobSub2SRT.
 - **Weak at:** Needs the Tesseract and Leptonica development libraries to build; the usage docs focus on VobSub only.
-- **Research note (no link, unverified):** Described by its own docs as the closest tool to VobSub2SRT with better output for non-English languages; no independent threads found.
+- **Research note (no link, unverified):** Described by its own docs as the closest tool to VobSub2SRT with better output for non-English languages.
 - **Links:** [Home](https://docs.rs/subtile-ocr)
 
 ### Subtitle Edit
@@ -97,7 +97,7 @@ No open model trained specifically on bitmap subtitle fonts; everything leans on
 - **What it does:** Small Python package that converts PGS .sup files to SRT with Tesseract, with batch mode, multithreading and several languages. Marked alpha on PyPI.
 - **Good at:** Lightweight scripted conversion when you already have .sup files.
 - **Weak at:** Very new and alpha; Tesseract and language packs must be installed separately; the author notes OCR works best on dark text on white, so preprocessing matters.
-- **Research note (no link, unverified):** No community discussion found yet; it is a recent release.
+- **Research note (no link, unverified):** It is a recent release.
 - **Links:** [Home](https://pypi.org/project/sup2srt/)
 
 ### VobSub2SRT

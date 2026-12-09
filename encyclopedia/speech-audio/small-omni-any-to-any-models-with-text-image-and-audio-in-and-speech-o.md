@@ -12,7 +12,7 @@ Quantised omni models that actually speak back now fit in about 2 to 8 GB: Liqui
 
 ## What's still missing
 
-Omni models that speak and fit 16 GB are still few. Qwen3-Omni 30B-A3B (Q4_K_M GGUF 18.6 GB) and Nemotron 3 Nano Omni 30B-A3B are too big, and Ming-Lite-Omni 1.5 (20B total) and Baichuan-Omni 1.5 (11B) have no quantised build I could confirm, so they are left out. Speech output is also the weakest-supported part in common runtimes, and the 3B Qwen licence is research-only.
+Omni models that speak and fit 16 GB are still few. Qwen3-Omni 30B-A3B (Q4_K_M GGUF 18.6 GB) and Nemotron 3 Nano Omni 30B-A3B are too big, and Ming-Lite-Omni 1.5 (20B total) and Baichuan-Omni 1.5 (11B) have no quantised build available, so they are left out. Speech output is also the weakest-supported part in common runtimes, and the 3B Qwen licence is research-only.
 
 ## At a glance
 
@@ -158,6 +158,7 @@ Omni models that speak and fit 16 GB are still few. Qwen3-Omni 30B-A3B (Q4_K_M G
 - **What it does:** Vision-language model with speech understanding and generation through a speech tokenizer, CVPR 2025; 3B, 7B and 72B checkpoints exist and only the small ones fit.
 - **Good at:** Emotion-aware speech output alongside image understanding.
 - **Weak at:** Little tooling beyond the research repo, no quantised build seen and very low download counts.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Emova-ollm/emova-qwen-2-5-3b-hf) · [Repo](https://github.com/emova-ollm/EMOVA)
 - **Family** (as declared on Hugging Face): fine-tuned from [Emova-ollm/Qwen2.5-3B-Instruct_add_speech_token_4096_nostrip](https://huggingface.co/Emova-ollm/Qwen2.5-3B-Instruct_add_speech_token_4096_nostrip)
 - **Popularity:** 81 GitHub stars · 5 Hugging Face likes · 91 recent downloads · licence on record: apache-2.0

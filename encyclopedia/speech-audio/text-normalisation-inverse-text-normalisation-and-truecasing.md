@@ -127,6 +127,7 @@ No open learned ITN model that handles many languages and code-switching; the ma
 - **What it does:** Perl scripts that train and apply a frequency-based truecasing model, a classic step in machine-translation pipelines.
 - **Good at:** Language-agnostic, trivial to train on your own text.
 - **Weak at:** Legacy tooling; frequency-based so it cannot use context.
+- **Research note (no link, unverified):** Still used inside old MT toolchains.
 - **Links:** [Repo](https://github.com/moses-smt/mosesdecoder)
 - **Popularity:** 1,625 GitHub stars · licence on record: LGPL-2.1
 
@@ -137,6 +138,7 @@ No open learned ITN model that handles many languages and code-switching; the ma
 - **What it does:** Transformer tagger that recases and repunctuates ASR transcripts for a few languages.
 - **Good at:** Pairs with Kaldi and Vosk pipelines that output lower-case text.
 - **Weak at:** Few languages; last updated 2024.
+- **Research note (no link, unverified):** Used alongside Vosk-style outputs.
 - **Links:** [Repo](https://github.com/benob/recasepunc)
 - **Popularity:** 142 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “This system converts a sequence of lowercase tokens without punctuation to a sequence of cased tokens with punctuation.” [source](https://github.com/benob/recasepunc)

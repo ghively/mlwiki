@@ -12,7 +12,7 @@ Two approaches exist: tools that read just the file metadata (safetensors header
 
 ## What's still missing
 
-No estimator I read models NPUs, hybrid MoE with experts on CPU, or measured speed across engines well; all of them are estimates that disagree with real usage by an engine-dependent margin.
+No estimator read models NPUs, hybrid MoE with experts on CPU, or measured speed across engines well; all of them are estimates that disagree with real usage by an engine-dependent margin.
 
 ## At a glance
 
@@ -32,7 +32,7 @@ No estimator I read models NPUs, hybrid MoE with experts on CPU, or measured spe
 - **What it does:** Go library and CLI that reads GGUF metadata (local, remote, Hugging Face, ModelScope or the Ollama library) and estimates host RAM, VRAM and remote-device memory, with unified-memory and non-unified-memory views and layer-offload options.
 - **Good at:** Detailed splits for context size, flash attention, multi-GPU tensor splits and RPC offload; also understands embedding, reranker, LoRA and diffusion GGUFs.
 - **Weak at:** Needs explicit offload settings (the automatic setting cannot be resolved offline); split GGUF files need all parts for metadata.
-- **Research note (no link, unverified):** Used underneath GPUStack's own scheduling; I read no independent practitioner thread.
+- **Research note (no link, unverified):** Used underneath GPUStack's own scheduling; the research read no independent practitioner thread.
 - **Links:** [Repo](https://github.com/gpustack/gguf-parser-go)
 - **Popularity:** 318 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/gpustack/gguf-parser-go/issues/2)
@@ -56,8 +56,8 @@ No estimator I read models NPUs, hybrid MoE with experts on CPU, or measured spe
 
 - **What it does:** GGUF model pages list each quantisation grouped by bit width with its file size and a 'Hardware compatibility' section that invites you to log in and add your hardware; the Hub also has a GGUF metadata and tensor viewer and a 'Use this model' menu that only offers apps compatible with the files.
 - **Good at:** Zero-install size comparison where people already download models.
-- **Weak at:** I could not see the hardware-matching logic in the page text; file size is not the same as run-time memory once KV cache and context are added.
-- **Research note (no link, unverified):** No practitioner thread read in this pass.
+- **Weak at:** The research could not see the hardware-matching logic in the page text; file size is not the same as run-time memory once KV cache and context are added.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://huggingface.co/docs/hub/local-apps) · [Home](https://huggingface.co/docs/hub/gguf)
 
 ### llmfit

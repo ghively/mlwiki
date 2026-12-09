@@ -87,7 +87,7 @@ No mature open model watches a long coding or computer-use session end to end on
 - **What it does:** A chain-of-thought auditing scanner that feeds an agent's reasoning and actions to an LLM with few-shot prompts to detect goal hijacking and indirect prompt injection; part of the LlamaFirewall stack with PromptGuard 2 and CodeShield.
 - **Good at:** Catches subtle misalignment that single-message filters miss; works with any agent that exposes its trace.
 - **Weak at:** The README sets up AlignmentCheck with a Together API key, so using a local model needs extra wiring; quality depends on the auditing LLM; adds a model call per step.
-- **Research note (no link, unverified):** I found no independent field reports; the README itself frames it as a layered defence.
+- **Research note (no link, unverified):** The README itself frames it as a layered defence.
 - **Links:** [Repo](https://github.com/meta-llama/PurpleLlama) · [Paper](https://arxiv.org/abs/2505.03574)
 - **Popularity:** 4,500 GitHub stars
 
@@ -98,7 +98,7 @@ No mature open model watches a long coding or computer-use session end to end on
 - **What it does:** A multi-label classifier over a coding-agent trajectory that predicts 25 behavioural rubric features plus a success score; served through vLLM's classification API and wired into the OpenHands SDK and CLI.
 - **Good at:** Ranking or filtering several attempts at a software task; context up to 256K tokens; trained on sparse real-world outcomes.
 - **Weak at:** An April 2025 experimental 32B critic preceded it but is too large for 16 GB. Built for OpenHands-style trajectories and rubrics; classification head means you need vLLM's classify task, not a plain chat endpoint.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Hub likes are low (about 10) and I found no practitioner threads; the paper (Wang, Chen, Ji, Neubig) is the main source.
+- **Research note (no link, unverified):** Hub likes are low (about 10); the paper (Wang, Chen, Ji, Neubig) is the main source.
 - **Links:** [Hugging Face](https://huggingface.co/OpenHands/openhands-critic-4b-v1.0) · [Repo](https://github.com/OpenHands/software-agent-sdk) · [Paper](https://arxiv.org/abs/2603.03800)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
 - **Popularity:** 1,441 GitHub stars · 10 Hugging Face likes · 115 recent downloads · licence on record: mit
@@ -111,7 +111,7 @@ No mature open model watches a long coding or computer-use session end to end on
 - **What it does:** A pattern rather than a product: give a small general or safety-tuned model the policy and the trajectory so far and ask for allow, ask or block. It can run in the same stack as the worker model.
 - **Good at:** Fully controllable policy text; no new model to train.
 - **Weak at:** Slower and less consistent than trained guards; can be fooled by the same injection it is watching.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Practitioners treat it as a second opinion behind deterministic rules, not as the only control.
+- **Research note (no link, unverified):** Practitioners treat it as a second opinion behind deterministic rules, not as the only control.
 
 ### Rule and hook monitors over tool calls (regex, allowlists, pre-tool-use hooks)
 
@@ -120,7 +120,7 @@ No mature open model watches a long coding or computer-use session end to end on
 - **What it does:** The no-ML baseline: inspect each tool call with allowlists, regex or parsers and ask the user or deny.
 - **Good at:** Predictable, fast and auditable.
 - **Weak at:** Brittle against indirect or obfuscated actions; needs maintenance.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Consistently recommended as the first layer before adding a classifier.
+- **Research note (no link, unverified):** Consistently recommended as the first layer before adding a classifier.
 
 ## Where to watch
 

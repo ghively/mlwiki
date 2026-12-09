@@ -75,7 +75,7 @@ No small open captioner is both detailed and reliable on left/right, counts and 
 - **What it does:** Fine-tunes of Gemma 4 E2B and E4B on about 3K BLIP3o long captions, with a hard-coded captioning system prompt, thinking off and sequential video-frame captioning.
 - **Good at:** Dense, verbose captions for local pipelines with low latency.
 - **Weak at:** Experimental; degrades outside captioning; trained on only 3K samples.
-- **Research note (no link, unverified):** No community discussion found; very low download count.
+- **Research note (no link, unverified):** Very low download count.
 - **Links:** [Hugging Face](https://huggingface.co/prithivMLmods/Gemma4-BLIP3o-Captioner-5B)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 E2B / E4B (audio input)](../speech-audio/small-audio-llms-and-speech-to-speech.md#gemma-4-e2b--e4b-audio-input)
 - **Popularity:** 3 Hugging Face likes · 1,038 recent downloads · licence on record: apache-2.0
@@ -178,7 +178,7 @@ No small open captioner is both detailed and reliable on left/right, counts and 
 - **What it does:** Captioner for anime, digital art, comics and screenshots with several caption formats (including reasoning), grounding and character-name recognition, uncensored.
 - **Good at:** Dataset captions for anime and illustration models with named characters and structured outputs.
 - **Weak at:** Specialised: not for general photos or chat; limited independent evaluation.
-- **Research note (no link, unverified):** Hugging Face shows about a thousand downloads and over a hundred likes; GGUF quants exist from several community packagers. No long discussion thread found.
+- **Research note (no link, unverified):** Hugging Face shows about a thousand downloads and over a hundred likes; GGUF quants exist from several community packagers.
 - **Links:** [Hugging Face](https://huggingface.co/Minthy/ToriiGate-0.5)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-4B-Base](https://huggingface.co/Qwen/Qwen3.5-4B-Base)
 - **Popularity:** 119 Hugging Face likes · 1,045 recent downloads · licence on record: mit
@@ -258,7 +258,7 @@ No small open captioner is both detailed and reliable on left/right, counts and 
 - **What it does:** A 26M-parameter captioner for places where nothing bigger fits.
 - **Good at:** Smallest dedicated captioner on the Hub with real downloads.
 - **Weak at:** Weak sentences.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/cnmoro/tiny-image-captioning)
 - **Family** (as declared on Hugging Face): fine-tuned from [WinKawaks/vit-small-patch16-224](https://huggingface.co/WinKawaks/vit-small-patch16-224)
 - **Popularity:** 5 Hugging Face likes · 20,920 recent downloads · licence on record: apache-2.0

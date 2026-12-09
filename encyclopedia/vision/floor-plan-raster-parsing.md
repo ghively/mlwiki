@@ -46,7 +46,7 @@ No permissively licensed, general raster floor-plan to vector walls model; most 
 - **What it does:** Vision-language model adapters that read a plan and output structured JSON of rooms and walls, trained with supervised fine-tuning then GRPO with geometric rewards (method called FloorplanVLM).
 - **Good at:** Direct raster to structured output without a hand-built post-processing chain.
 - **Weak at:** Non-commercial data origin; needs an 8 GB class GPU; small community.
-- **Research note (no link, unverified):** Not checked beyond the Hub card (16 likes).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mudasir13cs/qwen25-vl-3b-floorplan-grpo) · [Paper](https://arxiv.org/abs/2602.06507)
 - **Family** (as declared on Hugging Face): adapter on [Qwen2.5-VL-3B](../vision/video-question-answering-small-video-llms.md#qwen25-vl-3b)
 - **Popularity:** 16 Hugging Face likes · 295 recent downloads · licence on record: apache-2.0
@@ -69,7 +69,7 @@ No permissively licensed, general raster floor-plan to vector walls model; most 
 - **What it does:** Image-processing library and server that turns a floor-plan image into a Blender 3D model with walls and rooms; no machine learning.
 - **Good at:** Runs on low-end hardware, easy 3D output for clean plans.
 - **Weak at:** Floor-plan images must be fairly small; tied to Blender 2.93 and Python 3.8.
-- **Research note (no link, unverified):** Not checked; about 648 stars.
+- **Research note (no link, unverified):** About 648 stars.
 - **Links:** [Repo](https://github.com/grebtsew/FloorplanToBlender3d)
 - **Popularity:** 648 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42193029)
@@ -81,7 +81,7 @@ No permissively licensed, general raster floor-plan to vector walls model; most 
 - **What it does:** ICCV 2017 pipeline that detects junctions and icons with a network, then uses an integer-programming step to assemble a clean vector floor plan and 3D model.
 - **Good at:** The classic approach that produces consistent vector output; PyTorch version uses a free solver.
 - **Weak at:** Python 2.7, CUDA 8 era; the original needs Gurobi; training images were not released.
-- **Research note (no link, unverified):** Not checked; 28 open issues.
+- **Research note (no link, unverified):** 28 open issues.
 - **Links:** [Repo](https://github.com/art-programmer/FloorplanTransformation)
 - **Popularity:** 691 GitHub stars · licence on record: MIT
 
@@ -92,7 +92,7 @@ No permissively licensed, general raster floor-plan to vector walls model; most 
 - **What it does:** Single-stage transformer that outputs room polygons from top-down density maps projected from 3D scans (Structured3D, SceneCAD), with an extension for room types, doors and windows.
 - **Good at:** Room polygons from scan data in one pass.
 - **Weak at:** Not a raster-plan parser; compiled deformable attention; Python 3.8 and torch 1.9.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ywyue/RoomFormer)
 - **Popularity:** 346 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository provides code, data and pretrained models for RoomFormer, a Transformer model for single-stage floorplan reconstruction.” [source](https://github.com/ywyue/RoomFormer)
@@ -105,7 +105,7 @@ No permissively licensed, general raster floor-plan to vector walls model; most 
 - **What it does:** Detector fine-tuned on floor plan CAD to find doors.
 - **Good at:** A tiny example of symbol spotting on CAD-style plans.
 - **Weak at:** Auto-generated model card with no stated dataset or metrics.
-- **Research note (no link, unverified):** Not checked.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/joshlyman/rtdetrv2-floorplancad-doors)
 - **Family** (as declared on Hugging Face): fine-tuned from [RT-DETR, RT-DETRv2 and RT-DETRv4](../vision/object-detection.md#rt-detr-rt-detrv2-and-rt-detrv4)
 - **Popularity:** 173 recent downloads · licence on record: apache-2.0

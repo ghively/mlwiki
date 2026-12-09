@@ -53,6 +53,7 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** MCP servers that let a local or cloud agent read and rename things in a Ghidra project.
 - **Good at:** Let any MCP-capable local model drive Ghidra; very widely starred.
 - **Weak at:** Agent quality, not the server, limits results; small local models misname things.
+- **Research note (no link, unverified):** Large star counts show strong interest.
 - **Links:** [Repo](https://github.com/LaurieWired/GhidraMCP)
 - **Popularity:** 12,137 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46980147) · [2](https://news.ycombinator.com/item?id=46883860) · [3](https://github.com/LaurieWired/GhidraMCP/issues/54)
@@ -64,6 +65,7 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** Ghidra plugin that explains functions, chats about the binary and builds a local knowledge graph of summaries, using any OpenAI-compatible endpoint including Ollama and LM Studio.
 - **Good at:** Keeps analysis local with a local model; semantic graph of module summaries.
 - **Weak at:** Result quality depends entirely on the model you point it at.
+- **Research note (no link, unverified):** Popular in the Ghidra community by stars.
 - **Links:** [Repo](https://github.com/symgraph/GhidrAssist)
 - **Popularity:** 787 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “GhidrAssist integrates Large Language Models (LLMs) into Ghidra to provide intelligent assistance for binary exploration and reverse engineering.” “GhidrAssistMCP provides MCP tools that allow the LLM to interact directly with Ghidra's analysis capabilities.” [source](https://github.com/symgraph/GhidrAssist)
@@ -103,7 +105,7 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** Assembly LLM with BCR (binary code recovery) variants that decompile optimised assembly to source.
 - **Good at:** Designed explicitly for optimised assembly.
 - **Weak at:** Less tooling than LLM4Decompile; low download counts.
-- **Research note (no link, unverified):** No outside discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/lt-asset/nova-1.3b-bcr) · [Repo](https://github.com/lt-asset/nova)
 - **Popularity:** 4 GitHub stars · 7 Hugging Face likes · 77 recent downloads · licence on record: bsd-3-clause-clear
 
@@ -114,7 +116,7 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** A Qwen3.5-4B instruction fine-tune for O0 decompilation, with Q4 GGUF quants from another uploader.
 - **Good at:** Small enough for a phone-class GPU or laptop.
 - **Weak at:** O0 only per its name; unverified outside its author's tests.
-- **Research note (no link, unverified):** A few hundred downloads and some likes; no discussion.
+- **Research note (no link, unverified):** A few hundred downloads and some likes.
 - **Links:** [Hugging Face](https://huggingface.co/Divij/Qwen3.5-4B-SFT-decompiler-O0-full)
 - **Family** (as declared on Hugging Face): fine-tuned from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 11 Hugging Face likes · 282 recent downloads · licence on record: apache-2.0
@@ -126,7 +128,7 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** Fine-tune of LLM4Decompile-6.7B-v1.5 using relabelled data and a function-call-aware format.
 - **Good at:** Tuned for better readability and call handling than its base.
 - **Weak at:** Small community project, same x86 C focus as its base model.
-- **Research note (no link, unverified):** No outside discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ylfeng/ReF-Decompile)
 - **Popularity:** 3 Hugging Face likes · 101 recent downloads · licence on record: mit
 
@@ -149,7 +151,6 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** Two-phase decompiler: first recover structure into an obfuscated intermediate form, then a second model names identifiers to make the code readable.
 - **Good at:** Separates structure from naming, which suits the naming problem people complain about.
 - **Weak at:** Two models to run; very new with little outside testing.
-- **Research note (no link, unverified):** No outside discussion found yet.
 - **Links:** [Hugging Face](https://huggingface.co/LLM4Binary/sk2decompile-struct-6.7b) · [Repo](https://github.com/albertan017/LLM4Decompile)
 - **Popularity:** 7,327 GitHub stars · 11 Hugging Face likes · 216 recent downloads · licence on record: mit
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Training was done on C language Linux-x64 code with IDA pseudocode; performance may degrade for other languages or architectures.” [source](https://huggingface.co/LLM4Binary/sk2decompile-struct-6.7b)
@@ -173,6 +174,7 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** DeepSeek-Coder-33B based assembly-to-C decompiler; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Turning disassembly into readable C.
 - **Weak at:** Older v1 generation; the v2 22B/9B models are smaller and newer.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/mradermacher/llm4decompile-33b-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [arise-sustech/llm4decompile-33b](https://huggingface.co/arise-sustech/llm4decompile-33b)
 - **Popularity:** 376 recent downloads · licence on record: mit

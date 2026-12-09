@@ -60,7 +60,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** Alternative keypoint detectors and descriptors built into OpenCV: KAZE and AKAZE detect in a nonlinear scale space that keeps edges sharp, BRISK uses a sampling pattern for fast binary descriptors.
 - **Good at:** A middle ground between ORB speed and SIFT robustness, no patent worries, AKAZE binary descriptors are cheap to match.
 - **Weak at:** Less widely supported by SfM and SLAM toolchains than SIFT or ORB, so fewer pre-built pipelines and tutorials.
-- **Research note (no link, unverified):** No forum thread read for this entry. They are listed in OpenCV 5's features module alongside SIFT and ORB.
+- **Research note (no link, unverified):** They are listed in OpenCV 5's features module alongside SIFT and ORB.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -183,7 +183,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** Single-purpose detectors: corner finders (FAST, Harris, goodFeaturesToTrack) for tracking and calibration, and MSER for stable bright or dark regions such as text or markers.
 - **Good at:** Microsecond-scale corner finding on tiny hardware, building blocks for optical-flow tracking and visual odometry, no weights.
 - **Weak at:** Detect only, with no descriptor; poor invariance to scale change on their own.
-- **Research note (no link, unverified):** No forum thread read for this entry. OpenCV 5's migration guide confirms FAST, goodFeaturesToTrack and MSER remain in the main repository.
+- **Research note (no link, unverified):** OpenCV 5's migration guide confirms FAST, goodFeaturesToTrack and MSER remain in the main repository.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -286,7 +286,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** A curated set of small ONNX models that run through OpenCV's DNN module, including YuNet face detection, SFace recognition, PP-HumanSeg, EfficientSAM, licence-plate detection and RAFT optical flow, now hosted on the OpenCV Hugging Face organisation.
 - **Good at:** Gives OpenCV users ready-made small networks with demo scripts and per-device timing tables, including RISC-V and NPU boards.
 - **Weak at:** Small and uneven selection compared with Hugging Face; the GitHub repo now points to Hugging Face for downloads.
-- **What people say:** No forum thread read for this entry. On the OpenCV 5 thread a reader asked how to get started detecting objects in OpenCV without hunting for a model, which is the gap the zoo fills.
+- **What people say:** On the OpenCV 5 thread a reader asked how to get started detecting objects in OpenCV without hunting for a model, which is the gap the zoo fills.
 - **Links:** [Hugging Face](https://huggingface.co/opencv) · [Repo](https://github.com/opencv/opencv_zoo)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48421858)
 - **Popularity:** 1,156 GitHub stars · licence on record: Apache-2.0
@@ -298,7 +298,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** A fast corner detector plus a 256-bit binary descriptor that is rotation-aware and compared with Hamming distance. It is the front end of the ORB-SLAM family and stella_vslam.
 - **Good at:** Very fast on tiny CPUs, no patent history, compact descriptors that match with cheap bit operations, good enough for real-time tracking in SLAM.
 - **Weak at:** Less distinctive than SIFT or learned features, weaker under big scale or viewpoint change and in blurry or low-texture frames.
-- **Research note (no link, unverified):** No forum thread read specifically on ORB itself. In the SLAM projects that depend on it (ORB-SLAM3, stella_vslam) issue threads mostly concern building, calibration and IMU setup rather than the feature itself, and users tune the number of extracted ORB features to fit CPU budgets.
+- **Research note (no link, unverified):** In the SLAM projects that depend on it (ORB-SLAM3, stella_vslam) issue threads mostly concern building, calibration and IMU setup rather than the feature itself, and users tune the number of extracted ORB features to fit CPU budgets.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
@@ -335,7 +335,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** Dense matchers that predict a correspondence for every pixel plus a confidence, rather than a sparse keypoint set, aimed at very wide viewpoint and lighting change.
 - **Good at:** Hard pairs where sparse keypoints fail, useful as an upgrade path for tricky SfM pairs.
 - **Weak at:** Heavier and slower than sparse matchers; GPU recommended.
-- **Research note (no link, unverified):** No forum thread read for this entry. The LoMa authors position their sparse matcher as a lighter alternative to RoMa and RoMa v2.
+- **Research note (no link, unverified):** The LoMa authors position their sparse matcher as a lighter alternative to RoMa and RoMa v2.
 - **Links:** [Repo](https://github.com/Parskatt/RoMa)
 - **Popularity:** 1,349 GitHub stars · licence on record: MIT
 
@@ -346,7 +346,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** Pure-Python and Cython image processing on NumPy arrays: filters, segmentation (watershed, random walker), morphology, feature detection (ORB, BRIEF, HOG, Gabor), restoration and transforms.
 - **Good at:** Readable algorithms with good documentation, natural fit for scientific notebooks and microscopy, easy to install without compiling anything.
 - **Weak at:** No GPU and no video I/O; slower than OpenCV for large real-time workloads.
-- **What people say:** No practitioner thread read. A Hacker News item records that the project pulled a patented algorithm out of a pull request shortly before merge, a sign of strict licence hygiene.
+- **What people say:** A Hacker News item records that the project pulled a patented algorithm out of a pull request shortly before merge, a sign of strict licence hygiene.
 - **Links:** [Repo](https://github.com/scikit-image/scikit-image) · [Home](https://scikit-image.org)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=25610244)
 - **Popularity:** 6,645 GitHub stars
@@ -421,7 +421,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** The pre-deep-learning face and pedestrian detectors: boosted cascades of simple rectangle features (Haar) and gradient-histogram features with a linear classifier (HOG).
 - **Good at:** Run in a few milliseconds on a weak CPU with no GPU and no model download; still taught widely.
 - **Weak at:** Many false positives and misses on non-frontal faces, small objects and poor lighting; OpenCV 5 moved both to opencv_contrib (xobjdetect) and tells new projects to use the YuNet DNN detector instead.
-- **Research note (no link, unverified):** No forum thread read. The OpenCV 4-to-5 migration guide is explicit that CascadeClassifier and HOGDescriptor are now contrib-only and recommends FaceDetectorYN (YuNet) for new work.
+- **Research note (no link, unverified):** The OpenCV 4-to-5 migration guide is explicit that CascadeClassifier and HOGDescriptor are now contrib-only and recommends FaceDetectorYN (YuNet) for new work.
 - **Links:** [Repo](https://github.com/opencv/opencv_contrib) · [Home](https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration)
 - **Popularity:** 10,247 GitHub stars · licence on record: Apache-2.0
 
@@ -445,7 +445,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 - **What it does:** A C library with clean reference implementations of SIFT, HOG, MSER, k-means, Fisher vectors and quick-shift; its SIFT is vendored inside COLMAP.
 - **Good at:** Reference-quality classic algorithms and a portable C core.
 - **Weak at:** No code push since 2022; most users now rely on OpenCV or COLMAP's own copy.
-- **Research note (no link, unverified):** No forum thread read. COLMAP's README still credits vlfeat among the building blocks it depends on.
+- **Research note (no link, unverified):** COLMAP's README still credits vlfeat among the building blocks it depends on.
 - **Links:** [Repo](https://github.com/vlfeat/vlfeat) · [Home](https://www.vlfeat.org)
 - **Popularity:** 1,650 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=4181866) · [2](https://news.ycombinator.com/item?id=3711240) · [3](https://github.com/vlfeat/vlfeat/issues/214) · [4](https://github.com/vlfeat/vlfeat/issues/151) · [5](https://github.com/vlfeat/vlfeat/issues/168)

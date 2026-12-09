@@ -73,6 +73,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A llama.cpp-style runtime and GGUF zoo that runs 100+ speech packages (Qwen3-ASR, Parakeet-TDT, Moonshine-Streaming, Kokoro, Qwen3-TTS, FireRedVAD, Sortformer diarization) without PyTorch.
 - **Good at:** One C++ tool for many speech models; very high download counts for its GGUF repository.
 - **Weak at:** Software licence is not stated; each model keeps its own licence, some non-commercial.
+- **Research note (no link, unverified):** Its GGUF repository has about 10 million downloads, so it is clearly in use.
 - **Links:** [Hugging Face](https://huggingface.co/audio-cpp/audio.cpp-gguf) · [Repo](https://github.com/0xShug0/audio.cpp)
 - **Family** (as declared on Hugging Face): quantized from [ACE-Step 1.5 (Turbo / SFT / Base + 5Hz LM)](../generation-video-music-sound/song-generation-with-vocals.md#ace-step-15-turbo--sft--base--5hz-lm)
 - **Popularity:** 4,562 GitHub stars · 337 Hugging Face likes · 10,246,465 recent downloads · licence on record: other
@@ -85,7 +86,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A very small NeMo encoder-decoder for English, German, French and Spanish transcription and translation.
 - **Good at:** Tiny and fast; commercial-friendly licence; multi-task.
 - **Weak at:** Four languages; NeMo install is heavy; accuracy below the 1B Canary.
-- **Research note (no link, unverified):** Used as the small-model comparison point on other cards (for example Phonon-2); little standalone discussion read.
+- **Research note (no link, unverified):** Used as the small-model comparison point on other cards (for example Phonon-2).
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/canary-180m-flash)
 - **Popularity:** 120 Hugging Face likes · 5,762 recent downloads · licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Canary is an encoder-decoder model with FastConformer Encoder and Transformer Decoder.” [source](https://huggingface.co/nvidia/canary-180m-flash)
@@ -109,7 +110,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A speech-augmented language model pairing a Canary encoder with Qwen3-1.7B so it can transcribe and then summarise or answer questions about the audio.
 - **Good at:** English transcription with LLM post-processing in a single model.
 - **Weak at:** English only; needs a GPU in practice.
-- **Research note (no link, unverified):** No forum discussion found in this pass; heavily downloaded (about a million).
+- **Research note (no link, unverified):** Heavily downloaded (about a million).
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/canary-qwen-2.5b)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b)
 - **Popularity:** 470 Hugging Face likes · 27,932 recent downloads · licence on record: cc-by-4.0
@@ -121,7 +122,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A 14-language transcriber with weights under Apache-2.0 that you can download once you accept the access terms; Arabic-specific and WebGPU builds exist.
 - **Good at:** General multilingual transcription; popular (millions of downloads) and supported in dictation apps.
 - **Weak at:** Gated download; custom code on the card; smaller language list than Whisper.
-- **What people say:** Dictation-app makers list it alongside Parakeet and Whisper as a supported engine; no detailed field reports were read.
+- **What people say:** Dictation-app makers list it alongside Parakeet and Whisper as a supported engine.
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49712720)
 - **Popularity:** 1,261 Hugging Face likes · 78,347 recent downloads · licence on record: apache-2.0
@@ -133,6 +134,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A Whisper-large derivative that writes verbatim transcripts including fillers, stutters and false starts, with accurate word timestamps, for English and German.
 - **Good at:** Disfluency research, speech therapy and legal verbatim transcripts where clean-up would lose information.
 - **Weak at:** English and German only; licence terms need checking.
+- **Research note (no link, unverified):** The 100k+ downloads suggest steady use in verbatim-transcription niches.
 - **Links:** [Hugging Face](https://huggingface.co/nyralabs/CrisperWhisper2.0_large)
 - **Popularity:** 134 Hugging Face likes · 27,261 recent downloads · licence on record: other
 
@@ -178,7 +180,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** Open Mandarin, Chinese-dialect and English speech recognition in two forms: a compact attention encoder-decoder and a larger LLM-based variant (the latter needs 4-bit quantization for 16 GB).
 - **Good at:** Strong on Mandarin and dialect speech and singing-style audio; Apache licence; pairs with FireRedVAD and FireRedChat from the same team.
 - **Weak at:** Chinese-centric; the LLM variant is too big without quantization; fewer ports than Whisper or Parakeet.
-- **Research note (no link, unverified):** Popular in Chinese open-source circles as an alternative to Paraformer and Whisper; I did not read an English-language thread.
+- **Research note (no link, unverified):** Popular in Chinese open-source circles as an alternative to Paraformer and Whisper.
 - **Links:** [Hugging Face](https://huggingface.co/FireRedTeam/FireRedASR2-AED)
 - **Popularity:** 39 Hugging Face likes · 1,600 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “FireRedASR2: Supports speech and singing transcription for Mandarin, Chinese dialects/accents, English, and code-switching.” [source](https://huggingface.co/FireRedTeam/FireRedASR2-AED)
@@ -190,7 +192,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A fine-tune of Parakeet Ultra for 25 European languages from the FluidVoice dictation app team.
 - **Good at:** Fast multilingual dictation and batch transcription with language auto-detect.
 - **Weak at:** Stacked fine-tune of a fine-tune; claims are the maker's own; no non-European languages.
-- **Research note (no link, unverified):** No independent discussion found yet; it is mostly mentioned by the maker.
+- **Research note (no link, unverified):** It is mostly mentioned by the maker.
 - **Links:** [Hugging Face](https://huggingface.co/FluidVoice-Labs/fluid-speech-pro)
 - **Family** (as declared on Hugging Face): fine-tuned from [Parakeet Ultra](../speech-audio/speech-to-text-offline-transcription.md#parakeet-ultra)
 - **Popularity:** 127 Hugging Face likes · 10,433 recent downloads · licence on record: cc-by-4.0
@@ -225,7 +227,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A compact speech recognizer from the GLM family aimed at Mandarin, Cantonese and English including low-volume speech.
 - **Good at:** MIT licence; handles quiet or whispered speech better than most small models according to the card.
 - **Weak at:** Few languages; no streaming; modest ecosystem of ports.
-- **Research note (no link, unverified):** Well liked on the Hub (hundreds of likes) but I found no practitioner thread comparing it to Qwen3-ASR.
+- **Research note (no link, unverified):** Well liked on the Hub (hundreds of likes).
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
 - **Popularity:** 389 Hugging Face likes · 22,898 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Specifically trained for "Whisper/Quiet Speech" scenarios.” [source](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
@@ -237,7 +239,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A small CTC speech recognizer specialised for medical and radiology dictation.
 - **Good at:** Medical vocabulary that general models misspell, at a size that runs on a CPU.
 - **Weak at:** English only; gated access with custom terms.
-- **Research note (no link, unverified):** Used in several clinic-oriented Spaces; no practitioner threads read.
+- **Research note (no link, unverified):** Used in several clinic-oriented Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/google/medasr)
 - **Popularity:** 385 Hugging Face likes · 6,499 recent downloads · licence on record: other
 
@@ -248,7 +250,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A compact speech-language model for multilingual ASR and two-way speech translation in English, French, German, Spanish, Portuguese and Japanese, with keyword-list biasing for names and acronyms.
 - **Good at:** Keyword biasing for jargon and proper names; Apache licence; half the size of the older Granite speech 3.3 2B; runs on modest GPUs or CPU quantized.
 - **Weak at:** Six languages; autoregressive so slower than the CTC sibling; long audio needs chunking.
-- **Research note (no link, unverified):** Frequently downloaded (over 100k recent downloads) with several GGUF conversions by third parties; no deep practitioner review read.
+- **Research note (no link, unverified):** Frequently downloaded (over 100k recent downloads) with several GGUF conversions by third parties.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-1b-speech)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-1b-base](https://huggingface.co/ibm-granite/granite-4.0-1b-base)
 - **Popularity:** 251 Hugging Face likes · 123,630 recent downloads · licence on record: apache-2.0
@@ -261,6 +263,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** Speech-to-text and speech translation model built on Granite 3.3 8B.
 - **Good at:** Apache-2.0 enterprise-oriented ASR with translation.
 - **Weak at:** Much heavier than small dedicated ASR models for the same job.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-speech-3.3-8b)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-3.3-8b-instruct](https://huggingface.co/ibm-granite/granite-3.3-8b-instruct)
 - **Popularity:** 172 Hugging Face likes · 5,737 recent downloads · licence on record: apache-2.0
@@ -272,7 +275,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A conformer encoder with a CTC output layer that transcribes English, French, German, Spanish, Portuguese, Italian and Japanese in one non-autoregressive pass, with punctuation and capitalisation built in.
 - **Good at:** Very fast decoding for its quality because there is no autoregressive decoder; small enough for laptops and phones; no phantom text from a language-model decoder.
 - **Weak at:** Seven languages only; no translation or instruction-following (use the 4.0/4.1 Granite speech-language models for that); newer community ports (ONNX, GGUF) are still young.
-- **Research note (no link, unverified):** Community ONNX and GGUF ports appeared within weeks of the October 2026 multilingual update, which suggests tinkerers see it as a fast CPU option; I did not find a long practitioner thread to quote.
+- **Research note (no link, unverified):** Community ONNX and GGUF ports appeared within weeks of the October 2026 multilingual update, which suggests tinkerers see it as a fast CPU option.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)
 - **Popularity:** 129 Hugging Face likes · 39,937 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Granite Speech 5.0 TurboCTC is a compact 470 million parameter multilingual ASR model for English, French, German, Spanish, Portuguese, Italian and Japanese with very high inference speed that is well suited for deployment on laptops, smartphones and other edge devices.” “It was trained on approximately 153,000 hours of multilingual audio from public corpora using Connectionist Temporal Classification (CTC) and inference is done non-autoregressively with greedy decoding.” [source](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)
@@ -298,7 +301,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A hybrid CTC/RNN-T Conformer recognizing the 22 scheduled Indian languages.
 - **Good at:** Indian-language transcription where Western-built models are weak.
 - **Weak at:** Gated access; Indian languages only.
-- **Research note (no link, unverified):** Heavily downloaded (over 200k) and used by Indic-language fine-tunes; no forum threads read.
+- **Research note (no link, unverified):** Heavily downloaded (over 200k) and used by Indic-language fine-tunes.
 - **Links:** [Hugging Face](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual)
 - **Popularity:** 310 Hugging Face likes · 211,997 recent downloads · licence on record: mit
 
@@ -370,7 +373,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A ternary-weight compression of Parakeet v3 into a 178 MB model aimed at CPUs and Apple silicon; community WebGPU demos run it in the browser.
 - **Good at:** Multilingual transcription on laptops, phones and in the browser with a tiny download.
 - **Weak at:** Less accurate than the full-precision model by the maker's own framing; very new runtime.
-- **Research note (no link, unverified):** Several independent WebGPU and WASM Spaces appeared within weeks, which suggests the browser-demo crowd likes it; no long-term reports yet.
+- **Research note (no link, unverified):** Several independent WebGPU and WASM Spaces appeared within weeks, which suggests the browser-demo crowd likes it.
 - **Links:** [Hugging Face](https://huggingface.co/moondream/parakeet-redux)
 - **Popularity:** 339 Hugging Face likes · 11,541 recent downloads · licence on record: cc-by-4.0
 
@@ -407,7 +410,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A post-trained version of Parakeet TDT 0.6B v3 with the same architecture and tokenizer, tuned for noise, long-form audio and the 25 languages; runs fastest in Moondream's Photon runtime, with community GGUF builds for CPU.
 - **Good at:** Drop-in upgrade of Parakeet v3 for noisy and long audio; the base for other fine-tunes (Fluid Speech Pro).
 - **Weak at:** Best speed needs the Photon runtime; the accuracy claims come from the maker's own tests.
-- **What people say:** Very new; appears in Russian ASR comparison tables and in community ASR leaderboards but there is little hands-on discussion yet.
+- **What people say:** Appears in Russian ASR comparison tables and in community ASR leaderboards but there is little hands-on discussion yet.
 - **Links:** [Hugging Face](https://huggingface.co/moondream/parakeet-ultra) · [Home](https://moondream.ai/blog/introducing-parakeet-redux-and-ultra)
 - **Family** (as declared on Hugging Face): others here built on it: [Fluid Speech Pro](../speech-audio/speech-to-text-offline-transcription.md#fluid-speech-pro)
 - **Discussion:** [1](https://huggingface.co/ai-sage/GigaAM-v4)
@@ -432,7 +435,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** An English-only compression of Parakeet TDT 0.6B v3 shipped as a roughly 164 MB MLX model, aimed at on-device dictation on Apple Silicon and fast CPU batch work.
 - **Good at:** Keeps most of Parakeet v3 English accuracy at a fraction of the download; very fast on M-series Macs; permissive licence inherited from Parakeet.
 - **Weak at:** English only; MLX-first so the Linux and Windows path is thinner; speed and accuracy figures on the card are the author own.
-- **Research note (no link, unverified):** Appears as the headline small model in the card comparisons against Parakeet Redux and Canary 180M Flash; no independent practitioner thread read.
+- **Research note (no link, unverified):** Appears as the headline small model in the card comparisons against Parakeet Redux and Canary 180M Flash.
 - **Links:** [Hugging Face](https://huggingface.co/FermionResearch/Phonon-2)
 - **Family** (as declared on Hugging Face): quantized from [Parakeet TDT 0.6B v3 (and v2)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#parakeet-tdt-06b-v3-and-v2)
 - **Popularity:** 381 Hugging Face likes · 2,738 recent downloads · licence on record: cc-by-4.0
@@ -470,7 +473,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A fine-tune of Qwen3-ASR-0.6B covering about 45 languages with native Transformers and vLLM support.
 - **Good at:** Small multilingual transcriber with a clean HF and vLLM interface.
 - **Weak at:** Very new; independent comparisons are scarce.
-- **Research note (no link, unverified):** Mostly seen on the Open ASR leaderboard Spaces; no forum discussion found.
+- **Research note (no link, unverified):** Mostly seen on the Open ASR leaderboard Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/Reson8/Rumble-2-Flash)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-ASR (0.6B and 1.7B)](../ecosystems-hubs-catalogs/modelscope.md#qwen3-asr-06b-and-17b)
 - **Popularity:** 197 Hugging Face likes · 5,005 recent downloads · licence on record: apache-2.0
@@ -498,7 +501,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A single-pass long-form transcriber that handles up to 60 minutes of audio and outputs speaker, timestamp and text with customizable hotwords in 50+ languages.
 - **Good at:** Hour-long meetings and podcasts without chunking, with built-in who-spoke-when.
 - **Weak at:** Bf16 weights are about 17 GB, so it only fits 16 GB when quantized to 8 bits or below; heavy.
-- **Research note (no link, unverified):** Hugely downloaded (7 million) with many Spaces; no detailed field reports were read.
+- **Research note (no link, unverified):** Hugely downloaded (7 million) with many Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/VibeVoice-ASR) · [Repo](https://github.com/microsoft/VibeVoice) · [Paper](https://arxiv.org/abs/2601.18184)
 - **Popularity:** 57,677 GitHub stars · 1,330 Hugging Face likes · 685,668 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “VibeVoice-ASR is a unified speech-to-text model designed to handle 60-minute long-form audio in a single pass, generating structured transcriptions containing Who (Speaker), When (Timestamps), and What (Content), with support for Customized Hotwords and over 50 languages.” “Unlike conventional ASR models that slice audio into short chunks (often losing global context), VibeVoice ASR accepts up to 60 minutes of continuous audio input within 64K token length.” [source](https://huggingface.co/microsoft/VibeVoice-ASR)
@@ -578,7 +581,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** Wraps faster-whisper with forced alignment for accurate word timestamps and pyannote speaker diarization.
 - **Good at:** Meeting and interview transcripts with who-said-what and tight word timing.
 - **Weak at:** Diarization needs pyannote models that are gated on Hugging Face; Whisper hallucination still applies.
-- **Research note (no link, unverified):** Frequently named as the standard way to get diarized transcripts from Whisper; no new threads were read in this pass.
+- **Research note (no link, unverified):** Frequently named as the standard way to get diarized transcripts from Whisper.
 - **Links:** [Repo](https://github.com/m-bain/whisperX)
 - **Popularity:** 26,435 GitHub stars · licence on record: BSD-2-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository provides fast automatic speech recognition (70x realtime with large-v2) with word-level timestamps and speaker diarization.” “WhisperX uses dynamic programming for phoneme alignment.” [source](https://github.com/m-bain/whisperX)

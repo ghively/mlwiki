@@ -42,6 +42,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** A Python-embedded accelerator design and programming framework (PLDI 2024) for composing and optimising FPGA kernels, including ML operators.
 - **Good at:** Hardware-aware schedule composition for custom FPGA accelerators.
 - **Weak at:** Research framework; not an ML model-to-bitfile flow.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cornell-zhang/allo)
 - **Popularity:** 435 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Allo is a Python-embedded, MLIR-based language and compiler designed to facilitate the modular and composable development of large-scale, high-performance machine learning accelerators.” “It provides a unified abstraction for both accelerator design and programming, enabling developers to express complex architectures in a structured and reusable manner.” [source](https://github.com/cornell-zhang/allo)
@@ -53,7 +54,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** PyTorch library for post-training quantization and quantization-aware training with fine control over bit widths for weights, activations and more; exports to QONNX for FINN and hls4ml-style flows.
 - **Good at:** Arbitrary low-bit QAT feeding FPGA and other custom hardware flows.
 - **Weak at:** Research project with a pinned PyTorch range; configuration is complex.
-- **Research note (no link, unverified):** No issue thread read; the tracker itself shows frequent pushes (last on the day of research).
+- **Research note (no link, unverified):** The tracker itself shows frequent pushes (last on the day of research).
 - **Links:** [Repo](https://github.com/Xilinx/brevitas) · [Home](https://xilinx.github.io/brevitas/)
 - **Popularity:** 1,605 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Brevitas is a PyTorch library for neural network quantization, with support for both *post-training quantization (PTQ)* and *quantization-aware training (QAT)*.” [source](https://github.com/Xilinx/brevitas)
@@ -66,6 +67,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** A light HLS-style compiler that generates low-latency, fully static dataflow kernels from quantized networks, using distributed arithmetic to remove multipliers from linear layers.
 - **Good at:** Low-latency FPGA kernels with fewer resources than naive multiplier mapping; positioned as a simpler hls4ml alternative.
 - **Weak at:** Only static, loop-free kernels; small project.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/calad0i/da4ml) · [Paper](https://arxiv.org/abs/2507.04535)
 - **Popularity:** 32 GitHub stars · licence on record: LGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “As a static dataflow compiler, da4ml is specialized for kernels that are equivalent to a combinational or fully pipelined logic circuit, which means that the kernel has no loops or has only fully unrolled loops.” [source](https://github.com/calad0i/da4ml)
@@ -101,6 +103,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** Prebuilt FINN accelerators and PYNQ examples for several quantized networks so you can run a bitfile before learning the compiler.
 - **Good at:** A quick way to see FINN accelerators working on a supported board.
 - **Weak at:** Tied to specific boards and FINN versions.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Xilinx/finn-examples)
 - **Popularity:** 271 GitHub stars · licence on record: BSD-3-Clause
 
@@ -111,6 +114,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** Quantization-aware training that learns per-weight bit widths for low-latency FPGA firmware, feeding hls4ml/da4ml; the first HGQ is archived and superseded.
 - **Good at:** Squeezing resource use for hls4ml-style deployments by learning per-parameter precision.
 - **Weak at:** Niche; LGPL licence; tied to the hls4ml ecosystem.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/calad0i/HGQ2)
 - **Popularity:** 30 GitHub stars · licence on record: LGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “HGQ2 (High Granularity Quantization 2) is a quantization-aware training framework built on Keras v3, targeting real-time deep learning applications on edge devices like FPGAs.” [source](https://github.com/calad0i/HGQ2)
@@ -149,6 +153,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** An ONNX extension for arbitrary-precision quantized networks that serves as the shared interchange format between Brevitas, FINN and hls4ml.
 - **Good at:** Moving low-bit models between training and FPGA compilers.
 - **Weak at:** Format and cleanup tooling, not a compiler.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/fastmachinelearning/qonnx)
 - **Popularity:** 197 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “QONNX (Quantized ONNX) introduces several custom operators -- IntQuant, FloatQuant, BipolarQuant, and Trunc -- in order to represent arbitrary-precision integer and minifloat quantization in ONNX.” [source](https://github.com/fastmachinelearning/qonnx)
@@ -160,6 +165,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** Methodology and code for training sparse, very-low-bit networks where each neuron maps to a lookup table, giving extreme throughput on FPGAs. Alpha release; last push June 2024.
 - **Good at:** Network-intrusion and physics-style tasks with tiny inputs at line rate.
 - **Weak at:** Alpha-quality, limited layer types, not updated recently.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/Xilinx/logicnets) · [Paper](https://arxiv.org/abs/2004.03021)
 - **Popularity:** 126 GitHub stars · licence on record: Apache-2.0
 
@@ -170,6 +176,7 @@ A fully open end-to-end flow from PyTorch to a deployable bitstream on a cheap o
 - **What it does:** Quantized training that maps each neuron to a LUT using multivariate polynomials, extending LogicNets-style designs. Last push Feb 2024.
 - **Good at:** Lower LUT depth for similar tasks than plain LogicNets.
 - **Weak at:** Research code with small adoption.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/MartaAndronic/PolyLUT)
 - **Popularity:** 61 GitHub stars · licence on record: Apache-2.0
 

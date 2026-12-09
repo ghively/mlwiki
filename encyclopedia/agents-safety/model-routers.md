@@ -93,7 +93,7 @@ There is no open router that reliably predicts query difficulty across domains, 
 - **What it does:** Small encoders that classify a prompt's task and difficulty so a gateway can pick a model tier, including a multilingual pair from Horizon-Labs.
 - **Good at:** Permissive licence and multiple sizes for CPU budgets.
 - **Weak at:** Weeks old with no independent evaluation.
-- **Research note (no link, unverified):** Download counts are in the low hundreds; no discussion yet.
+- **Research note (no link, unverified):** Download counts are in the low hundreds.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/multilingual-prompt-task-complexity-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 93 recent downloads · licence on record: apache-2.0
@@ -172,7 +172,7 @@ There is no open router that reliably predicts query difficulty across domains, 
 - **What it does:** A reasoning-centred router for multi-agent systems that can pick several agents for one query, and supports onboarding new agents dynamically; also usable for intent and skill selection.
 - **Good at:** Multi-intent routing where one request needs more than one agent; Apache-2.0.
 - **Weak at:** Reasoning makes it slower than classifier routers; small community so far.
-- **Research note (no link, unverified):** Only a few thousand downloads and no substantive threads found.
+- **Research note (no link, unverified):** Only a few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/TCAndon-Router)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B-Instruct-2507](../documents-text/summarization.md#qwen3-4b-instruct-2507)
 - **Popularity:** 12 Hugging Face likes · 2,024 recent downloads · licence on record: apache-2.0

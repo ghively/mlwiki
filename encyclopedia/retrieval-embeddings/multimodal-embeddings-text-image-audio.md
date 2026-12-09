@@ -45,6 +45,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** An omni-modal embedder converted to bidirectional attention from a decoder, shipped with Sentence Transformers support.
 - **Good at:** Mid-size multimodal embedder that loads with the standard library.
 - **Weak at:** Little community validation (about 1.4k downloads).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding)
 - **Popularity:** 51 Hugging Face likes · 1,416 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Multimodal embeddings (via Sentence Transformers): cross-modal retrieval (text ↔ image, text ↔ audio), multimodal semantic similarity, clustering, and classification across text, image, and audio modalities.” [source](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding)
@@ -86,6 +87,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** A visual-document embedder from the Granite R2 family for retrieving page images from text queries.
 - **Good at:** Permissively licensed, small page-image retriever.
 - **Weak at:** Very new, few downloads yet, no audio.
+- **Research note (no link, unverified):** Hub card only.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-embedding-311m-multilingual-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2)
 - **Popularity:** 74 Hugging Face likes · 453 recent downloads · licence on record: apache-2.0
@@ -121,6 +123,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** Omni-modal embedders built on Qwen2.5-Omni that handle text, image, audio and video; a 3B refresh (2605) was posted in 2026.
 - **Good at:** Audio plus vision plus text in one embedder with Apache-2.0 weights.
 - **Weak at:** Research-grade packaging; heavier than Jina omni or EmbeddingGemma 2; the 7B needs quantization to fit 16 GB.
+- **Research note (no link, unverified):** Low download counts (a few thousand); mostly known through leaderboards.
 - **Links:** [Hugging Face](https://huggingface.co/LCO-Embedding/LCO-Embedding-Omni-3B)
 - **Family** (as declared on Hugging Face): others here built on it: [LCO-Embedding-Omni (3B / 7B, GGUF builds)](../retrieval-embeddings/visual-document-retrieval.md#lco-embedding-omni-3b--7b-gguf-builds)
 - **Popularity:** 16 Hugging Face likes · 2,626 recent downloads · licence on record: apache-2.0
@@ -132,6 +135,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** A dual-encoder that embeds images, video and multilingual text into one 1024-dimension space, processing images at native resolution and aspect ratio, with a video encoder over 16 frames.
 - **Good at:** Text-to-image and text-to-video search, zero-shot classification, dataset deduplication; long multilingual text.
 - **Weak at:** No audio; a heavy vision tower; just released, so little ecosystem beyond a Sentence Transformers integration and early GGUF conversions.
+- **Research note (no link, unverified):** Brand-new (Nov 2026) with 284 likes within days but only a few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) · [Repo](https://github.com/mistralai/mistral-multimodal-embed) · [Paper](https://arxiv.org/abs/2611.40240) · [Home](https://mistral.ai/news/mistral-multimodal-embed)
 - **Popularity:** 38 GitHub stars · 347 Hugging Face likes · 5,017 recent downloads · licence on record: apache-2.0
 
@@ -153,6 +157,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** A small 384-dimension composite encoder that unifies text, 512px images and 30 s audio clips, with Matryoshka and early-exit support; English only.
 - **Good at:** Genuinely small three-modality embedder for routers and edge classifiers; truncatable to 32 dims.
 - **Weak at:** English only; checkpoint is a PyTorch .pt rather than a standard HF format; small community.
+- **Research note (no link, unverified):** About 21k downloads and 27 likes on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/vllm-sr/multi-modal-embed-small)
 - **Popularity:** 27 Hugging Face likes · 541 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A compact multimodal embedding model that unifies text, image, and audio representations in a shared semantic space.” [source](https://huggingface.co/vllm-sr/multi-modal-embed-small)
@@ -164,6 +169,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** Embeds a document page image, text, or both, and retrieves it from a text query; handles charts, tables and infographics; 1B and 8B plus NVFP4 and GGUF builds.
 - **Good at:** Page-image RAG (multimodal documents) with a commercially usable licence.
 - **Weak at:** Images and text only (no audio or video); NVIDIA-centric runtimes.
+- **Research note (no link, unverified):** Community GGUF conversions of the 1B appeared within weeks (about 1.9k downloads).
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16) · [Home](https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Ministral-3-3B-Instruct-2512-BF16](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16)
 - **Popularity:** 75 Hugging Face likes · 33,908 recent downloads · licence on record: other
@@ -175,7 +181,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** A 4.5B Qwen3.5-based retriever that embeds text, images, video and visual documents; Hub tags show it is a multi-vector (late-interaction) model with Matryoshka and token compression, so index size is larger than for single-vector models.
 - **Good at:** Highest-capacity open multimodal embedder here that still fits a 16 GB GPU in bf16.
 - **Weak at:** Large for edge use; brand new (about 1.8k downloads); multi-vector storage; the repo licence text is ambiguous (check before commercial use).
-- **Research note (no link, unverified):** 113 likes and under 2k downloads in its first days; the leaderboard claim on the card is the vendor's own and no independent thread was found.
+- **Research note (no link, unverified):** 113 likes and under 2k downloads in its first days; the leaderboard claim on the card is the vendor's own.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/OmniEVIE-4B) · [Repo](https://github.com/Tencent/OmniEVIE) · [Paper](https://arxiv.org/abs/2611.32203)
 - **Family** (as declared on Hugging Face): fine-tuned from [Small instruct LLM with constrained decoding (Qwen3.5, Gemma 4 E2B/E4B)](../documents-text/zero-shot-and-few-shot-text-classification.md#small-instruct-llm-with-constrained-decoding-qwen35-gemma-4-e2be4b)
 - **Popularity:** 64 GitHub stars · 116 Hugging Face likes · 1,956 recent downloads · licence on record: apache-2.0
@@ -188,7 +194,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** OpenCLIP is the open implementation and checkpoint zoo for CLIP-style image-text models (ViT-B/32 up to large), the common non-vendor path to local image search.
 - **Good at:** Hundreds of checkpoints with identical API; training and fine-tuning support; ONNX exports.
 - **Weak at:** Checkpoint licences differ and must be checked per model; older models are weaker multilingual.
-- **Research note (no link, unverified):** Photo-search tools discussed on Hacker News are built on CLIP-class encoders like these; I did not read an OpenCLIP-specific thread this pass.
+- **Research note (no link, unverified):** Photo-search tools discussed on Hacker News are built on CLIP-class encoders like these.
 - **Links:** [Repo](https://github.com/mlfoundations/open_clip)
 - **Popularity:** 14,305 GitHub stars
 
@@ -199,6 +205,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** A multimodal late-interaction (ColBERT-style) retriever that works on text, images and visual documents with one 128-dimension vector per token, built on Qwen3.5 with bidirectional attention.
 - **Good at:** Visual-document and text retrieval in one model; 0.6B and 9B share a vector space so queries from the small model can search an index built with the large one.
 - **Weak at:** Multi-vector storage is large; the 9B partner does not fit 16 GB comfortably.
+- **Research note (no link, unverified):** Hub card only.
 - **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b)
 - **Popularity:** 80 Hugging Face likes · 2,544 recent downloads · licence on record: mit
 

@@ -99,7 +99,7 @@ No independently validated open classifier for shell risk exists. Tiny classifie
 - **What it does:** A guard model that judges prompts, responses or tool calls against a stated criterion with a yes/no score; includes function-calling-hallucination checks and bring-your-own criteria. It is not trained for shell risk, but can be pointed at one with a custom criterion.
 - **Good at:** Permissive licence; GGUF builds; a ready tool-call checker.
 - **Weak at:** English only; custom criteria need your own testing; 8B is heavy for per-command latency.
-- **Research note (no link, unverified):** Seen as a general guard rather than a shell classifier; no practitioner reports found for shell use.
+- **Research note (no link, unverified):** Seen as a general guard rather than a shell classifier.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.1-8b](https://huggingface.co/ibm-granite/granite-4.1-8b)
 - **Popularity:** 52 Hugging Face likes · 9,601 recent downloads · licence on record: apache-2.0

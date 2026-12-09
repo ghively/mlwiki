@@ -63,6 +63,7 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 - **What it does:** Detects and analyses USVs in recordings synchronised with Live Mouse Tracker behaviour data; files must be at 300 kHz and a web demo and standalone detector are linked from the README.
 - **Good at:** Linking calls to who-did-what-with-whom tracking in group-housed mice.
 - **Weak at:** Built around the Live Mouse Tracker ecosystem; recordings need resampling to 300 kHz.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/fdechaumont/LMT-USV-Toolbox) · [Home](https://usv.pasteur.cloud)
 - **Popularity:** 9 GitHub stars · licence on record: GPL-3.0
 
@@ -73,6 +74,7 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 - **What it does:** Autoencoder-style network that segments mouse USVs in spectrogram images, with a pretrained checkpoint, a CLI and an open segmentation dataset on OSF.
 - **Good at:** A small Python inference-first option for pixel-level call masks.
 - **Weak at:** Takes spectrogram images as input and is segmentation only; very young and small community.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/gumadeiras/squeakout) · [Paper](https://doi.org/10.1101/2024.04.19.590368)
 - **Popularity:** 8 GitHub stars · licence on record: MIT
 
@@ -83,6 +85,7 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 - **What it does:** GUI-based spectrogram-processing script for robust segmentation of rodent USVs; the MATLAB original is joined by a pip-installable Python version with the same GUI.
 - **Good at:** Segmentation that does not need training data or a GPU, now available without MATLAB.
 - **Weak at:** Segments calls but does not classify call types.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/MatsumotoJ/usvseg_python) · [Home](https://github.com/rtachi-lab/usvseg)
 - **Popularity:** 4 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “USVSEG is a GUI-based script for robust segmentation of rodents' ultrasonic vocalizations originally written in MATLAB.” [source](https://github.com/MatsumotoJ/usvseg_python)
@@ -105,6 +108,7 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 - **What it does:** Signal-processing tool that extracts syllables, builds unsupervised syllable repertoires, compares repertoires between studies and exports CSV.
 - **Good at:** Repertoire-level comparisons across groups without any labelled training data.
 - **Weak at:** No new code since 2020 and MATLAB only.
+- **Research note (no link, unverified):** Cited as a baseline in later USV papers.
 - **Links:** [Repo](https://github.com/mvansegbroeck/mupet)
 - **Popularity:** 8 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MUPET is a Matlab-based tool to analyze the ultrasonic calls emitted by mice (or rodents in general).” [source](https://github.com/mvansegbroeck/mupet)
@@ -116,6 +120,7 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 - **What it does:** Software for automated analysis of rodent USVs.
 - **Good at:** Rodent call extraction in the authors' own paradigms.
 - **Weak at:** No licence stated and no updates since 2020.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/shainetser/TrackUSF)
 - **Popularity:** 6 GitHub stars
 
@@ -126,6 +131,7 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 - **What it does:** Template-matching detector for 50 kHz rat calls built on the XBAT MATLAB toolbox.
 - **Good at:** A transparent non-neural detector for one call class.
 - **Weak at:** Single call type, MATLAB and XBAT dependent, and dormant since 2017.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/djamesbarker/USV_AutoDetection)
 - **Popularity:** 4 GitHub stars · licence on record: GPL-2.0
 

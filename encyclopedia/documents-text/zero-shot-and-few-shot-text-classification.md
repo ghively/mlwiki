@@ -51,7 +51,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** A decision model served through llama.cpp's /v1/systemone endpoint; the ggml-org build is 6.3 GB at Q4_K_M.
 - **Good at:** Largest of the decision-model options with first-party llama.cpp packaging.
 - **Weak at:** Non-commercial licence; heavy compared with encoder classifiers.
-- **Research note (no link, unverified):** No community threads found; the Hub tags it for zero-shot classification but the card calls it a decision model.
+- **Research note (no link, unverified):** The Hub tags it for zero-shot classification but the card calls it a decision model.
 - **Links:** [Hugging Face](https://huggingface.co/ggml-org/Bespoke-Nimble-9B-v3-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [bespokelabs/Bespoke-Nimble-9B-v3](https://huggingface.co/bespokelabs/Bespoke-Nimble-9B-v3)
 - **Popularity:** 12 Hugging Face likes · 11,939 recent downloads · licence on record: cc-by-nc-4.0
@@ -63,7 +63,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** Compact NLI cross-encoders that work directly with the zero-shot pipeline; xsmall has a Transformers.js build.
 - **Good at:** Small sizes for edge CPUs; Apache licence.
 - **Weak at:** Older training recipe; English only.
-- **Research note (no link, unverified):** Widely downloaded as the small-footprint alternative to bart-large-mnli; no notable community controversy found.
+- **Research note (no link, unverified):** Widely downloaded as the small-footprint alternative to bart-large-mnli.
 - **Links:** [Hugging Face](https://huggingface.co/cross-encoder/nli-deberta-v3-small)
 - **Family** (as declared on Hugging Face): quantized from [microsoft/deberta-v3-small](https://huggingface.co/microsoft/deberta-v3-small)
 - **Popularity:** 18 Hugging Face likes · 309,913 recent downloads · licence on record: apache-2.0
@@ -129,6 +129,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** One schema-driven model that does entity extraction, single/multi-label classification, relations, span attributes and structured records in a single call, using a boundary-pairing architecture instead of the older span grid.
 - **Good at:** Classification and extraction from one small model; multilingual; long-document helpers up to 4096 tokens per chunk.
 - **Weak at:** Different loader (AutoExtractor) from legacy GLiNER2; relations and spans only kept within one chunk on long documents; joint extraction can return infeasible constraint results that you must check.
+- **Research note (no link, unverified):** Hub shows about 85k downloads and 305 likes, one of the most-liked small extraction models of 2026. Limits above come from the card.
 - **Links:** [Hugging Face](https://huggingface.co/fastino/gliner2.5-multi-v1)
 - **Family** (as declared on Hugging Face): others here built on it: [GLiNER2.5-multi-Decide (287M) and Decide-1B](../agents-safety/decision-pick-one-of-n-encoders.md#gliner25-multi-decide-287m-and-decide-1b)
 - **Popularity:** 305 Hugging Face likes · 85,203 recent downloads · licence on record: apache-2.0
@@ -164,7 +165,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** Distils a sentence-transformer into a static embedding table, with a train-a-classifier mode for single- and multi-label tasks; the base install depends only on numpy.
 - **Good at:** Hundreds of times faster than a transformer on CPU and only tens of MB; good for classification and clustering.
 - **Weak at:** Uncontextualised, so it trails full transformers on harder or order-sensitive tasks.
-- **What people say:** Project and Hub material claims large CPU speedups; I could not find independent threads, so treat the numbers as the authors' own.
+- **What people say:** Project and Hub material claims large CPU speedups.
 - **Links:** [Hugging Face](https://huggingface.co/minishlab/potion-multilingual-128M) · [Repo](https://github.com/MinishLab/model2vec)
 - **Discussion:** [1](https://huggingface.co/blog/Pringled/model2vec)
 - **Popularity:** 2,300 GitHub stars · 68 Hugging Face likes · 225,465 recent downloads · licence on record: mit
@@ -190,7 +191,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** A reranker that scores relevance of a label description to a text; used as a classifier by ranking labels. The BTZSC benchmark paper found rerankers the strongest zero-shot classifiers overall.
 - **Good at:** Accuracy per label pair; long inputs; multilingual.
 - **Weak at:** One pass per label; not designed as a classifier; bigger than encoder alternatives.
-- **Research note (no link, unverified):** Evidence is from the BTZSC benchmark paper rather than forum threads; no practitioner discussion found.
+- **Research note (no link, unverified):** Evidence is from the BTZSC benchmark paper rather than forum threads.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) · [Paper](https://arxiv.org/pdf/2603.11991)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base)
 - **Popularity:** 433 Hugging Face likes · 1,328,380 recent downloads · licence on record: apache-2.0
@@ -239,6 +240,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** Entailment-style zero-shot classifiers on mmBERT/ModernBERT for policy and topic checks, drop-in for the HF zero-shot pipeline and llm-guard's BanTopics. Base supports 8k context, ONNX INT8 builds are 61 MB (tiny) to 611 MB.
 - **Good at:** Very small English tiny variant for browser or client-side use; long context; 19 languages directly.
 - **Weak at:** Slow on long inputs on CPU (about 3 seconds at 2k tokens on 4 threads); label wording and threshold need calibration; false positives on benign discussion; no multi-turn or encoded-payload detection.
+- **Research note (no link, unverified):** Hub shows about 90-100 downloads each and 0 likes (weeks old). Evidence is the card only.
 - **Links:** [Hugging Face](https://huggingface.co/Tamarillo/zeroshot-policy-guard-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Popularity:** 90 recent downloads · licence on record: apache-2.0
@@ -264,7 +266,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** A decision model that answers typed questions (choice, yes/no, score) over text, JSON or images and returns probabilities; optional 'thinking' notes need a separate vLLM server.
 - **Good at:** Up to 64 questions per call; checks its own confidence before escalating to thinking.
 - **Weak at:** Large for a classifier; GPU preferred; calibration tuned on its training distribution; its hosted free tier is rate-limited by IP.
-- **Research note (no link, unverified):** The card asks users to validate on a few hundred labelled examples in any very different domain; I found no outside discussion.
+- **Research note (no link, unverified):** The card asks users to validate on a few hundred labelled examples in any very different domain.
 - **Links:** [Hugging Face](https://huggingface.co/HAL-X-AI/THX-02)
 - **Popularity:** 80 Hugging Face likes · 260,593 recent downloads · licence on record: apache-2.0
 
@@ -275,7 +277,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** Decision 3.0: models that take text, JSON, images or video plus a set of choice, yes/no or score questions and return a probability per answer without generating text. W4A16 community quantisations exist.
 - **Good at:** Routing and policy decisions, multiple questions about one input in a single call, multimodal inputs; ships with a serving mode in the router.
 - **Weak at:** Needs trust_remote_code and a pinned transformers version; small differences between batched and single runs near ties; engine mode returns 503 under load.
-- **Research note (no link, unverified):** No independent threads found; the Hub shows rapid adoption of the lite and mini sizes and several quantised re-uploads within weeks.
+- **Research note (no link, unverified):** The Hub shows rapid adoption of the lite and mini sizes and several quantised re-uploads within weeks.
 - **Links:** [Hugging Face](https://huggingface.co/vllm-sr/d3-lite)
 - **Family** (as declared on Hugging Face): fine-tuned from [Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)](../agents-safety/speculative-decoding-drafters.md#same-family-small-draft-models-qwen3-06b-for-qwen3-qwen35-08b-for-qwen35-llama-32-1b-for-llama-31-8b)
 - **Popularity:** 43 Hugging Face likes · 5,227 recent downloads · licence on record: apache-2.0
@@ -287,6 +289,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **What it does:** An Ettin/ModernBERT reranker-based encoder that picks among options you supply (labels, yes/no, actions, multiple choice), scoring all options in one pass independent of order.
 - **Good at:** One pass for many options; handles yes/no and action selection as well as labels.
 - **Weak at:** English only; must be given a 'none of these' option; overconfident on untrained tasks; 4096-token cap; weaker on rule-heavy structured records.
+- **Research note (no link, unverified):** Hub shows 56 downloads and 0 likes (days old). Card admits small test sets mean 1-2 point differences may be noise.
 - **Links:** [Hugging Face](https://huggingface.co/kavoye/zeroshot-choice-400m)
 - **Family** (as declared on Hugging Face): fine-tuned from [cross-encoder/ettin-reranker-400m-v1](https://huggingface.co/cross-encoder/ettin-reranker-400m-v1)
 - **Popularity:** 62 recent downloads · licence on record: apache-2.0

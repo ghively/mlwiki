@@ -50,6 +50,7 @@ No tool reliably recovers the intended palette and detail from heavily blurred A
 - **What it does:** A ComfyUI custom node based on the unfake.js algorithm that turns blurry AI pixel art into true pixel art.
 - **Good at:** Puts unfake-style grid detection inside a ComfyUI workflow.
 - **Weak at:** Small project (about 20 stars).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/CalaKuad1/ComfyUI-PixelArt-Unfaker)
 - **Popularity:** 19 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A custom node for ComfyUI that transforms "fake" or blurry AI-generated pixel art into true, crisp pixel art: one pixel per art pixel, aligned to the grid, with a limited palette and a transparent background.” [source](https://github.com/CalaKuad1/ComfyUI-PixelArt-Unfaker)
@@ -154,7 +155,7 @@ No tool reliably recovers the intended palette and detail from heavily blurred A
 
 - **What it does:** A small library the author wrote to clean up Midjourney pixel art by splitting the image into blocks and applying one of several block strategies (average, majority, threshold).
 - **Good at:** User-selectable block strategies per art style.
-- **Weak at:** I did not find a repo link in what I read.
+- **Weak at:** The research did not find a repo link in the sources checked.
 - **What people say:** The author notes that for each style a different algorithm shines and that other pixel-art libraries did not allow customising behaviour.
 - **Links:** [Home](https://dev.to/golota60/fixing-ai-generated-pixelart-32mg)
 - **Discussion:** [1](https://dev.to/golota60/fixing-ai-generated-pixelart-32mg)

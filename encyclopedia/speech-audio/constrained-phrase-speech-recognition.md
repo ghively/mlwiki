@@ -89,6 +89,7 @@ No open, modern neural closed-set recogniser with easy grammar support; users st
 - **What it does:** A streaming open-vocabulary keyword spotter you give a list of phrases at run time, packaged for Raspberry Pi, Android, RK NPUs and more.
 - **Good at:** Arbitrary keywords without retraining on a 3M-parameter model.
 - **Weak at:** Pretrained spotters are mainly Chinese and English; documentation is package-list style.
+- **Research note (no link, unverified):** An Ascend-targeted packaging of the 2025-12 3M model is on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/openEuler/sherpa-kws) · [Repo](https://github.com/k2-fsa/sherpa-onnx)
 - **Popularity:** 16,401 GitHub stars · licence on record: apache-2.0
 

@@ -58,7 +58,7 @@ Few maintained open models for triplet and quadruple extraction outside the SemE
 - **What it does:** Classic pipeline: extract noun-phrase aspects with a dependency parser, attach nearby opinion words from a sentiment lexicon such as VADER or SentiWordNet, and score polarity by rule.
 - **Good at:** No training data needed; explainable; runs anywhere.
 - **Weak at:** Brittle to implicit aspects, sarcasm and negation; precision lags trained models.
-- **Research note (no link, unverified):** Common first approach in tutorials; I did not read specific threads.
+- **Research note (no link, unverified):** Common first approach in tutorials.
 
 ### InstructABSA
 
@@ -105,7 +105,7 @@ Few maintained open models for triplet and quadruple extraction outside the SemE
 - **What it does:** Phi-3-mini fine-tuned to emit aspect-category-opinion-sentiment quadruples, shared as GGUF files for llama.cpp.
 - **Good at:** Quadruple extraction in a single local LLM call.
 - **Weak at:** Single-author fine-tune with no documentation read; needs an LLM runtime.
-- **Research note (no link, unverified):** Low download count on the Hub; no discussion found.
+- **Research note (no link, unverified):** Low download count on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/RichardErkhov/benjaminzwhite_-_phi-3-mini-4k-instruct-ABSA-QUAD-gguf)
 - **Popularity:** 142 recent downloads
 

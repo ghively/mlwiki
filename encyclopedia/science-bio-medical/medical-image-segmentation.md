@@ -91,6 +91,7 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 - **What it does:** PyTorch-based toolkit for medical imaging with transforms, networks (UNet, SegResNet, SwinUNETR), losses and a Model Zoo of ready-to-run bundles.
 - **Good at:** Standard transforms and metrics; many tutorials; reproducible bundle format.
 - **Weak at:** Some zoo bundles are tied to large GPUs or specific data licences; API changes across releases.
+- **Research note (no link, unverified):** The tutorials repo is the usual entry point.
 - **Links:** [Repo](https://github.com/Project-MONAI/MONAI) · [Home](https://github.com/Project-MONAI/model-zoo)
 - **Popularity:** 8,890 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MONAI is a PyTorch-based, open-source framework for deep learning in healthcare imaging, part of the PyTorch Ecosystem.” [source](https://github.com/Project-MONAI/MONAI)
@@ -179,6 +180,7 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 - **What it does:** ConvNeXt-style 3D segmentation network that plugs into the nnU-Net framework as an alternative backbone.
 - **Good at:** Drop-in nnU-Net backbone with upscaling-friendly design.
 - **Weak at:** No code updates since late 2024; heavier training memory than a plain U-Net.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/MIC-DKFZ/MedNeXt)
 - **Popularity:** 543 GitHub stars · licence on record: Apache-2.0
 
@@ -189,6 +191,7 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 - **What it does:** First widely used box-prompted SAM fine-tune for 2D medical images across modalities; Transformers.js and Transformers ports exist.
 - **Good at:** Works in the browser and on CPU; simple box prompts; large user base for 2D annotation.
 - **Weak at:** 2D only; superseded by MedSAM2 for 3D and video; weak on thin or low-contrast targets without tuning.
+- **Research note (no link, unverified):** Hub ports (Xenova ONNX, flaviagiammarino) exist for browser and plain-transformers use.
 - **Links:** [Hugging Face](https://huggingface.co/wanglab/medsam-vit-base) · [Repo](https://github.com/bowang-lab/MedSAM)
 - **Popularity:** 4,463 GitHub stars · 24 Hugging Face likes · 12,709 recent downloads · licence on record: apache-2.0
 

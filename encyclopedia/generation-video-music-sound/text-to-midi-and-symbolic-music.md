@@ -68,7 +68,7 @@ Nothing combines precise bar-level text control, multitrack structure and a perm
 - **What it does:** A family of single-author transformers for MIDI composition, accompaniment and classification, with Colab demos.
 - **Good at:** Tiny and easy to run; permissive licence; many task-specific variants.
 - **Weak at:** Quality varies and documentation is thin.
-- **Research note (no link, unverified):** Frequently shows up in hobbyist MIDI projects; no formal reviews.
+- **Research note (no link, unverified):** Frequently shows up in hobbyist MIDI projects.
 - **Links:** [Hugging Face](https://huggingface.co/asigalov61/Ultimate-Accompaniment-Transformer)
 - **Popularity:** 1 Hugging Face likes · licence on record: apache-2.0
 
@@ -91,7 +91,7 @@ Nothing combines precise bar-level text control, multitrack structure and a perm
 - **What it does:** Multitrack MIDI infilling model that can control instrument, style, density and drum or note-level inpainting inside a bar or track.
 - **Good at:** Fine-grained track and bar control, including drums.
 - **Weak at:** Non-commercial; hard to find hands-on reports.
-- **Research note (no link, unverified):** 47 likes on the repo; no discussion threads found.
+- **Research note (no link, unverified):** 47 likes on the repo.
 - **Links:** [Hugging Face](https://huggingface.co/Metacreation/MIDI-GPT)
 - **Popularity:** 48 Hugging Face likes · licence on record: cc-by-nc-4.0
 
@@ -129,6 +129,7 @@ Nothing combines precise bar-level text control, multitrack structure and a perm
 - **What it does:** Pretrained MIDI foundation model published in 309M and 839M checkpoints for fine-tuning on generation and understanding tasks.
 - **Good at:** Apache licence; small sizes; good base for custom fine-tunes.
 - **Weak at:** Research release without a polished app.
+- **Research note (no link, unverified):** Small audience.
 - **Links:** [Hugging Face](https://huggingface.co/guozixunnicolas/moonbeam-midi-foundation-model)
 - **Popularity:** 12 Hugging Face likes · licence on record: apache-2.0
 
@@ -203,7 +204,7 @@ Nothing combines precise bar-level text control, multitrack structure and a perm
 - **What it does:** Two-stage pipeline: a model turns text into musical attributes, then a second model turns the attributes into MIDI.
 - **Good at:** Interpretable attribute control.
 - **Weak at:** 2023 research code, little maintenance.
-- **Research note (no link, unverified):** Historic baseline; no new threads found.
+- **Research note (no link, unverified):** Historic baseline.
 - **Links:** [Hugging Face](https://huggingface.co/XinXuNLPer/MuseCoco_text2attribute)
 - **Popularity:** 7 Hugging Face likes · 45 recent downloads · licence on record: apache-2.0
 

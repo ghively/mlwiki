@@ -43,7 +43,7 @@ No small open model parses addresses well across all scripts and countries; libp
 - **What it does:** Token-classification model for Russian addresses.
 - **Good at:** Covers Cyrillic addresses where libpostal has had problems.
 - **Weak at:** Large for the task; Russian only.
-- **Research note (no link, unverified):** Moderate downloads; no discussion found.
+- **Research note (no link, unverified):** Moderate downloads.
 - **Links:** [Hugging Face](https://huggingface.co/aidarmusin/address-ner-ru)
 - **Popularity:** 13 Hugging Face likes · 506 recent downloads · licence on record: apache-2.0
 
@@ -54,7 +54,7 @@ No small open model parses addresses well across all scripts and countries; libp
 - **What it does:** Library that tags address components with a Seq2Seq neural network using FastText, BPEmb or Model2Vec subword embeddings; models were trained on 20 countries, tested zero-shot on 41 others, and can be retrained with new tags.
 - **Good at:** Handles previously unseen address formats; retrainable; MIT; small Model2Vec options.
 - **Weak at:** Embedding downloads for FastText can be large; the page does not state memory requirements; fewer countries than libpostal.
-- **Research note (no link, unverified):** The README claims 98.9% to 99.97% accuracy on clean data for trained countries; independent community comparisons were not found in this sweep.
+- **Research note (no link, unverified):** The README claims 98.9% to 99.97% accuracy on clean data for trained countries; independent community comparisons were not found.
 - **Links:** [Hugging Face](https://huggingface.co/deepparse/fasttext-base) · [Repo](https://github.com/GRAAL-Research/deepparse)
 - **Popularity:** 362 GitHub stars · 540 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “A deepparse address parser (Seq2Seq, without attention mechanism) using the French fastText Common Crawl word embeddings (cc.fr.300.bin, with character n-grams).” [source](https://huggingface.co/deepparse/fasttext-base)
@@ -219,7 +219,7 @@ No small open model parses addresses well across all scripts and countries; libp
 - **What it does:** BERT place-name tagger trained on Reddit posts about places.
 - **Good at:** Informal text and abbreviated place names.
 - **Weak at:** Trained on social media; old.
-- **Research note (no link, unverified):** Moderate downloads; no threads found.
+- **Research note (no link, unverified):** Moderate downloads.
 - **Links:** [Hugging Face](https://huggingface.co/cjber/reddit-ner-place_names)
 - **Popularity:** 8 Hugging Face likes · 1,773 recent downloads · licence on record: mit
 

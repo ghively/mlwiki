@@ -68,6 +68,7 @@ An openly licensed, box-level person detector that fits a Cortex-M-class MCU wit
 - **What it does:** A Metro Analytics pipeline model: Ultralytics YOLO26 (or DETR) quantised to int8 for OpenVINO and filtered at runtime to the person class, for CPU, integrated GPU and NPU.
 - **Good at:** Occupancy counting and flow analysis on ordinary Intel boxes without a discrete GPU.
 - **Weak at:** Built on YOLO26, which is AGPL-3.0 upstream despite the MIT label on this card; check the base-model licence before shipping.
+- **Research note (no link, unverified):** Very new (about 170 downloads).
 - **Links:** [Hugging Face](https://huggingface.co/Intel/person-detection)
 - **Popularity:** 8 Hugging Face likes · 171 recent downloads · licence on record: mit
 
@@ -102,7 +103,7 @@ An openly licensed, box-level person detector that fits a Cortex-M-class MCU wit
 - **What it does:** Quantised int8 TFLite person detectors that output a box and confidence for each person, plus matching pose-estimation models, compiled for the Astra SR100 MCU with a hosted model-compiler Space.
 - **Good at:** A box-level (not just yes/no) person detector designed to fit in on-chip SRAM, under a permissive licence.
 - **Weak at:** Only runs through Synaptics' compiler on Astra SR100 hardware; tiny community footprint (tens of downloads).
-- **Research note (no link, unverified):** No practitioner commentary found; listed as an example of vendors publishing per-chip person models on the Hub.
+- **Research note (no link, unverified):** Listed as an example of vendors publishing per-chip person models on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/Synaptics/sr100_person_detection_256x480)
 - **Popularity:** 118 recent downloads · licence on record: apache-2.0
 

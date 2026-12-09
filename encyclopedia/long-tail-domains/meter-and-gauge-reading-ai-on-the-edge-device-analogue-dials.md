@@ -12,7 +12,7 @@ The hobby standard is AI-on-the-edge-device: an ESP32-CAM that crops regions, ru
 
 ## What's still missing
 
-No mature open model reads analogue dial gauges of arbitrary type from a casual photo; the strongest open fine-tune I found (a 28B vision-language adapter) is too big for 16 GB so I left it out. The Home Assistant forum was not searched because web search was exhausted in this run.
+No mature open model reads analogue dial gauges of arbitrary type from a casual photo; the strongest open fine-tune found (a 28B vision-language adapter) is too big for 16 GB so the research left it out.
 
 ## At a glance
 
@@ -61,7 +61,7 @@ No mature open model reads analogue dial gauges of arbitrary type from a casual 
 - **What it does:** YOLOv8n that detects the meter, the reading window and digits 0 to 9; the app keeps digits inside the best window and orders them left to right.
 - **Good at:** End-to-end water meter reading with a live demo Space.
 - **Weak at:** Custom Rwanda meter data; AGPL weights.
-- **Research note (no link, unverified):** Small MVP; no discussion found.
+- **Research note (no link, unverified):** Small MVP.
 - **Links:** [Hugging Face](https://huggingface.co/Beni4/rwanda-water-meter-reading-yolov8n)
 - **Popularity:** 52 recent downloads · licence on record: agpl-3.0
 
@@ -98,7 +98,7 @@ No mature open model reads analogue dial gauges of arbitrary type from a casual 
 - **What it does:** Tiny YOLOv5 detector for digits on a seven-segment meter display, shipped as PyTorch, ONNX and TFLite for Seeed's edge boards.
 - **Good at:** Microcontroller-sized digit detection.
 - **Weak at:** Trained on one Roboflow dataset of seven-segment meters; the card is a table of files, not a guide.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Seeed-Studio/digital_meter_water)
 - **Popularity:** 1 Hugging Face likes · licence on record: mit
 
@@ -109,7 +109,7 @@ No mature open model reads analogue dial gauges of arbitrary type from a casual 
 - **What it does:** Segmentation Unet trained on a water-meter dataset, with several encoder variants, as a first step to find the reading area.
 - **Good at:** Cheap CPU-capable segmentation of meter regions.
 - **Weak at:** Card documents only the dataset name and a metric, not what the classes are.
-- **Research note (no link, unverified):** No discussion found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/nitidpong/water-meter-segmentation-Unet-efficientnet-b4)
 - **Popularity:** 28 recent downloads · licence on record: mit
 

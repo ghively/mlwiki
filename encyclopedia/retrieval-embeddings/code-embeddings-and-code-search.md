@@ -56,6 +56,7 @@ No small open model handles repo-level, cross-file reasoning such as call-graph 
 - **What it does:** Contrastively trained code embedders across 9 languages in three sizes.
 - **Good at:** Apache-2.0 sizes from small to large.
 - **Weak at:** Little maintenance and low adoption (around 5k monthly downloads).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/codesage/codesage-small-v2)
 - **Popularity:** 5 Hugging Face likes · 865 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “CodeSage is a family of open code embedding models with an encoder architecture that supports a wide range of source code understanding tasks.” [source](https://huggingface.co/codesage/codesage-small-v2)
@@ -178,6 +179,7 @@ No small open model handles repo-level, cross-file reasoning such as call-graph 
 - **What it does:** A trigram-index code search engine that makes substring and regex search over large repo sets fast.
 - **Good at:** Millisecond exact/regex search over huge monorepos.
 - **Weak at:** Lexical only.
+- **Research note (no link, unverified):** Actively developed (pushed the day of research).
 - **Links:** [Repo](https://github.com/sourcegraph/zoekt)
 - **Popularity:** 2,109 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Zoekt supports indexing and searching repositories on the command line.” [source](https://github.com/sourcegraph/zoekt)

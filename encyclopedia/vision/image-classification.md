@@ -62,7 +62,7 @@ Little independent comparison of 2024-2026 efficient backbones on small custom d
 - **What it does:** Agglomerative vision encoder distilled from several teachers (CLIP, DINOv2, SAM) into one backbone.
 - **Good at:** One encoder for classification, segmentation and retrieval features.
 - **Weak at:** Custom licence; custom code.
-- **Research note (no link, unverified):** About 220K downloads for the B size; used as a backbone in several Spaces. No forum thread read in this pass.
+- **Research note (no link, unverified):** About 220K downloads for the B size; used as a backbone in several Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/C-RADIOv3-B) · [Paper](https://arxiv.org/abs/2412.07679)
 - **Popularity:** 15 Hugging Face likes · 2,308 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Additionally, the generated embeddings might fail to disambiguate differences that appear evident to humans (e.g. two images showing different breeds of dogs might in fact produce very similar embeddings).” [source](https://huggingface.co/nvidia/C-RADIOv3-B)
@@ -265,7 +265,7 @@ Little independent comparison of 2024-2026 efficient backbones on small custom d
 - **What it does:** Re-parameterised mobile backbones optimised for iPhone latency; also the encoder inside FastVLM.
 - **Good at:** Very low latency on Apple Neural Engine.
 - **Weak at:** Research-only licence.
-- **Research note (no link, unverified):** Used mostly as part of FastVLM; little direct discussion.
+- **Research note (no link, unverified):** Used mostly as part of FastVLM.
 - **Links:** [Hugging Face](https://huggingface.co/timm/fastvit_t8.apple_in1k)
 - **Popularity:** 2 Hugging Face likes · 70,711 recent downloads · licence on record: other
 

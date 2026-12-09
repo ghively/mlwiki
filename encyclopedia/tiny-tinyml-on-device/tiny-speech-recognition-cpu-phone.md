@@ -120,6 +120,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **What it does:** A small multilingual speech-LLM recogniser from the FunASR team that follows SenseVoice and Paraformer.
 - **Good at:** Chinese and English speech with an Apache licence.
 - **Weak at:** Little independent testing; parameter count not confirmed.
+- **Research note (no link, unverified):** Hub shows 242 likes and a few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512)
 - **Popularity:** 244 Hugging Face likes · 3,276 recent downloads · licence on record: apache-2.0
 
@@ -130,7 +131,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **What it does:** A Conformer foundation model pretrained on Russian speech with CTC and RNN-T heads, including variants that add punctuation and text normalisation.
 - **Good at:** The strongest open Russian option, including call-centre and disordered-speech domains; permissive licence.
 - **Weak at:** Russian-first; model-card comparisons are the authors' own.
-- **Research note (no link, unverified):** Appears in the Hub's trending ASR lists with a v4 and a multilingual v2 following; no independent thread read.
+- **Research note (no link, unverified):** Appears in the Hub's trending ASR lists with a v4 and a multilingual v2 following.
 - **Links:** [Hugging Face](https://huggingface.co/ai-sage/GigaAM-v3)
 - **Popularity:** 227 Hugging Face likes · 420,681 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “GigaAM-v3 is a Conformer-based foundation model with 220–240M parameters, pretrained on diverse Russian speech data using the HuBERT-CTC objective.” [source](https://huggingface.co/ai-sage/GigaAM-v3)
@@ -142,6 +143,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **What it does:** A speech-LLM from IBM that transcribes and translates speech and is meant to be paired with a Granite language model.
 - **Good at:** Enterprise-friendly licence; English plus several European and Asian languages.
 - **Weak at:** Heavier than most listed recognisers; small community.
+- **Research note (no link, unverified):** Hub shows about 19k downloads.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-speech-3.3-2b)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-3.3-2b-instruct](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct)
 - **Popularity:** 57 Hugging Face likes · 19,118 recent downloads · licence on record: apache-2.0
@@ -404,7 +406,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **What it does:** Early end-to-end CTC recognisers that ran on Raspberry Pi and Android; both projects were wound down and are listed so people recognise the name.
 - **Good at:** Historic reference; small TFLite builds.
 - **Weak at:** Unmaintained and well behind current models.
-- **Research note (no link, unverified):** Typically cited today as the thing Moonshine, Vosk and Whisper replaced; no recent thread read.
+- **Research note (no link, unverified):** Typically cited today as the thing Moonshine, Vosk and Whisper replaced.
 
 ## Where to watch
 

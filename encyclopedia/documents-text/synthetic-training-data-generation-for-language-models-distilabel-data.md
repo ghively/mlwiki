@@ -60,6 +60,7 @@ Nothing checks synthetic data quality or diversity well enough to replace readin
 - **What it does:** Generates synthetic datasets from scratch or from seed data by mixing statistical samplers with LLM-generated columns, with validation and health checks.
 - **Good at:** Structured, schema-driven datasets; any OpenAI-compatible endpoint can be the model provider, and the docs name vLLM and TGI. Frequent releases (1.1.0 in November 2026). NeMo Curator also uses it.
 - **Weak at:** Needs a separate LLM server. The defaults point to hosted providers (NVIDIA Build, OpenAI, OpenRouter), and the provider docs do not mention Ollama or llama.cpp by name.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/NVIDIA-NeMo/DataDesigner) · [Home](https://docs.nvidia.com/nemo/datadesigner/concepts/models/model-providers)
 
 ### Bonito
@@ -69,6 +70,7 @@ Nothing checks synthetic data quality or diversity well enough to replace readin
 - **What it does:** A model fine-tuned to turn unannotated domain text into instruction-tuning tasks, such as extractive QA, yes-no QA or NLI, across 16 task types. It ships with a small Python library.
 - **Good at:** Adapting a model to a specialised domain from raw text without GPT; runs through transformers or vLLM, and community GGUF quantisations of the Llama 3.1 version work in llama.cpp and LM Studio.
 - **Weak at:** The authors evaluated only three task types and note it can produce factually wrong tasks and has no safety training. It needs a lot of unannotated text. 16 GB is BF16; GGUF quantisations need less. No commits since February 2025.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/BatsResearch/Llama-3.1-8B-bonito-v1) · [Repo](https://github.com/BatsResearch/bonito) · [Paper](https://arxiv.org/abs/2402.18334v1)
 - **How it works, from the project's page** (picked by a model, not rewritten): “Bonito is an open-source model for conditional task generation: the task of converting unannotated text into task-specific training datasets for instruction tuning.” [source](https://huggingface.co/BatsResearch/Llama-3.1-8B-bonito-v1)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Bonito can be used to create synthetic instruction tuning datasets to adapt large language models on users' specialized, private data.” [source](https://huggingface.co/BatsResearch/Llama-3.1-8B-bonito-v1)

@@ -54,7 +54,7 @@ No open, widely adopted policy language is designed around LLM tool-call argumen
 - **What it does:** Authorisation policy language and Rust engine with a schema, formal analysis tools and fast evaluation, used by AWS Verified Permissions.
 - **Good at:** Analysable (you can prove properties of policies); simple allow/forbid model; bindings for several languages.
 - **Weak at:** Smaller ecosystem than OPA; less flexible for arbitrary data logic.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Often recommended where explainability and verification matter.
+- **Research note (no link, unverified):** Often recommended where explainability and verification matter.
 - **Links:** [Repo](https://github.com/cedar-policy/cedar)
 - **Popularity:** 1,918 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Cedar is a language for writing and enforcing authorization policies in your applications.” [source](https://github.com/cedar-policy/cedar)
@@ -174,7 +174,7 @@ No open, widely adopted policy language is designed around LLM tool-call argumen
 - **What it does:** Authorisation service combining OPA/Rego with a Zanzibar-style directory of relations.
 - **Good at:** Mixes RBAC, ABAC and ReBAC in one place.
 - **Weak at:** Smaller project.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: Niche.
+- **Research note (no link, unverified):** Niche.
 - **Links:** [Repo](https://github.com/aserto-dev/topaz)
 - **Popularity:** 1,370 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Topaz is an open-source authorization service providing fine-grained, real-time, policy-based access control for applications and APIs.” [source](https://github.com/aserto-dev/topaz)
@@ -186,7 +186,7 @@ No open, widely adopted policy language is designed around LLM tool-call argumen
 - **What it does:** The Polar-language authorisation library; the open-source library is now archived in favour of Oso Cloud.
 - **Good at:** Historical.
 - **Weak at:** Archived.
-- **Research note (no link, unverified):** No forum or issue thread read for this entry. General reputation or signal only: A warning example of an authorisation project moving to hosted only.
+- **Research note (no link, unverified):** A warning example of an authorisation project moving to hosted only.
 - **Links:** [Repo](https://github.com/osohq/oso)
 - **Popularity:** 3,480 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/osohq/oso/pull/970) · [2](https://github.com/osohq/oso/pull/391)

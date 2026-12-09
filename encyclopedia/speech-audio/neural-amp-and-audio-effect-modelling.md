@@ -61,6 +61,7 @@ Neural Amp Modeler (NAM) is the community standard: a free trainer, MIT-licensed
 - **What it does:** LV2 plugin that runs NAM models on Linux hosts and MOD hardware.
 - **Good at:** Brings NAM to LV2 and embedded Linux pedalboards.
 - **Weak at:** Tiny project (3 stars).
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/mod-audio/neural-amp-modeler-lv2)
 - **Popularity:** 3 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “LV2 plugin for neural network machine learning amp model playback using the NeuralAudio engine.” [source](https://github.com/mod-audio/neural-amp-modeler-lv2)
@@ -139,7 +140,7 @@ Neural Amp Modeler (NAM) is the community standard: a free trainer, MIT-licensed
 - **What it does:** JUCE plugins and a Raspberry Pi pedal (NeuralPi) that run small LSTM amp and pedal models; Proteus captures both amps and pedals.
 - **Good at:** Early, approachable Raspberry Pi guitar pedal project; low CPU.
 - **Weak at:** Superseded in sound quality by NAM; last pushes 2023 to 2024.
-- **What people say:** No forum thread read; the NAM thread notes LSTMs are lighter but sound worse than even feather WaveNets.
+- **What people say:** The NAM thread notes LSTMs are lighter but sound worse than even feather WaveNets.
 - **Links:** [Repo](https://github.com/GuitarML/NeuralPi) · [Home](https://github.com/GuitarML/Proteus)
 - **Discussion:** [1](https://github.com/sdatkinson/neural-amp-modeler/issues/142)
 - **Popularity:** 1,235 GitHub stars · licence on record: GPL-3.0

@@ -92,7 +92,6 @@ No maintained, general-purpose online multivariate change-point library with unc
 - **What it does:** Running sums or smoothed averages that alarm when a stream shifts beyond a tolerance, used in quality control and sensors.
 - **Good at:** Tiny, transparent online detectors for a known baseline.
 - **Weak at:** Need a stable baseline and tuned thresholds.
-- **Research note (no link, unverified):** Not sampled in this sweep.
 - **Links:** [Repo](https://github.com/facebookresearch/Kats)
 - **Popularity:** 6,519 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/facebookresearch/Kats/issues/308) · [2](https://github.com/facebookresearch/Kats/issues/137) · [3](https://github.com/facebookresearch/Kats/issues/108) · [4](https://github.com/facebookresearch/Kats/issues/325) · [5](https://github.com/facebookresearch/Kats/issues/270)
@@ -195,7 +194,7 @@ No maintained, general-purpose online multivariate change-point library with unc
 - **What it does:** Neural approaches that learn representations or discrepancy scores for change detection, such as autoencoder embeddings (TIRE) or kernel two-sample tests (KL-CPD).
 - **Good at:** Multivariate or high-dimensional streams where classic costs fail.
 - **Weak at:** Mostly paper code; rarely beats simple methods on standard benchmarks.
-- **Research note (no link, unverified):** Not sampled in this sweep.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/alan-turing-institute/TCPDBench)
 - **Popularity:** 148 GitHub stars · licence on record: MIT
 

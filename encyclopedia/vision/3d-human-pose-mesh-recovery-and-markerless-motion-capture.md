@@ -81,7 +81,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 - **What it does:** ICCV 2025 generalist human motion model that estimates motion from video and can also generate it, on the SMPL body model; the predecessor of GEM-X.
 - **Good at:** Video motion estimation with global trajectories; ONNX and TensorRT demo acceleration added in 2025.
 - **Weak at:** SMPL licence and NVIDIA noncommercial terms; hands and face are better in GEM-X.
-- **Research note (no link, unverified):** Directed to GEM-X for hands and face; little independent discussion read.
+- **Research note (no link, unverified):** Directed to GEM-X for hands and face.
 - **Links:** [Repo](https://github.com/NVlabs/GENMO)
 - **Popularity:** 549 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “GEM is a unified generative framework for human motion estimation and generation.” [source](https://github.com/NVlabs/GENMO)
@@ -141,7 +141,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 - **What it does:** Open pipeline behind the OpenCap smartphone mocap project: video from two or more phones to 3D kinematics and estimated dynamics via OpenSim.
 - **Good at:** Clinical and sports biomechanics from smartphones with a validated workflow.
 - **Weak at:** The usual workflow is a web service; running the core pipeline yourself needs more setup.
-- **Research note (no link, unverified):** Used in research groups for accessible gait analysis; little casual hobbyist discussion.
+- **Research note (no link, unverified):** Used in research groups for accessible gait analysis.
 - **Links:** [Repo](https://github.com/opencap-org/opencap-core)
 - **Popularity:** 394 GitHub stars · licence on record: Apache-2.0
 
@@ -203,7 +203,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 - **What it does:** CVPR 2024 mesh recovery using a tokenized pose representation to reduce physically implausible poses.
 - **Good at:** Plausible poses from single images.
 - **Weak at:** Research-only licence terms.
-- **Research note (no link, unverified):** Little community discussion read; appears in comparison tables.
+- **Research note (no link, unverified):** Appears in comparison tables.
 - **Links:** [Repo](https://github.com/saidwivedi/TokenHMR)
 - **Popularity:** 351 GitHub stars
 

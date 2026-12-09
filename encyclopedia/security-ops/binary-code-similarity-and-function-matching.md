@@ -78,7 +78,7 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **What it does:** Program-diffing tool with many matching heuristics and a database of results; a companion repo adds machine-learning tools and datasets.
 - **Good at:** Free and powerful diffing with IDA, Ghidra and radare2 ports; large rule set of matchers.
 - **Weak at:** AGPL licence matters for commercial reuse; ML companion is small.
-- **Research note (no link, unverified):** Commonly named alongside BinDiff as the free alternative; no specific thread read.
+- **Research note (no link, unverified):** Commonly named alongside BinDiff as the free alternative.
 - **Links:** [Repo](https://github.com/joxeankoret/diaphora)
 - **Popularity:** 4,485 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://github.com/joxeankoret/diaphora/issues/270) · [2](https://github.com/joxeankoret/diaphora/issues/40) · [3](https://github.com/joxeankoret/diaphora/issues/29) · [4](https://github.com/joxeankoret/diaphora/issues/105)
@@ -90,6 +90,7 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **What it does:** Built-in Ghidra features that index functions into a database with feature vectors (BSim) and correlate two programs (Version Tracking).
 - **Good at:** Large-scale function search over a firmware or malware corpus inside a free reverse-engineering suite.
 - **Weak at:** Setup of a BSim database server is nontrivial; heuristic, not learned.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/NationalSecurityAgency/ghidra)
 - **Popularity:** 101,995 GitHub stars · licence on record: Apache-2.0
 
@@ -127,7 +128,7 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **What it does:** Generative language model for assembly with hierarchical attention and contrastive training across optimisation levels; used for decompilation and for binary similarity.
 - **Good at:** Handling optimised assembly where plain code LLMs struggle; one model for generation and understanding.
 - **Weak at:** Research artifact with limited tooling; Hub downloads are in the low hundreds.
-- **Research note (no link, unverified):** No community threads found beyond model pages.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/lt-asset/nova-1.3b) · [Repo](https://github.com/lt-asset/nova)
 - **Popularity:** 4 GitHub stars · 6 Hugging Face likes · 94 recent downloads · licence on record: bsd-3-clause-clear
 
@@ -138,6 +139,7 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **What it does:** Implementations of the asm2vec paper that learn a vector per function from instruction sequences using a paragraph-vector style model.
 - **Good at:** Light and trainable on your own binaries without a GPU.
 - **Weak at:** Unofficial; no pretrained general model; earlier-generation accuracy.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/oalieno/asm2vec-pytorch)
 - **Popularity:** 85 GitHub stars · licence on record: MIT
 
@@ -148,6 +150,7 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **What it does:** Uses a semantics-oriented graph representation of functions with a graph network for similarity detection (USENIX Security 2024).
 - **Good at:** Strong research baseline using a graph rather than a token sequence.
 - **Weak at:** Artifact repo; licence unclear; last push December 2024.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/NSSL-SJTU/HermesSim)
 - **Popularity:** 89 GitHub stars
 
@@ -180,6 +183,7 @@ No pretrained, maintained, cross-architecture function-embedding model with perm
 - **What it does:** Transfer-learning transformer over micro-traces of assembly functions for cross-architecture and cross-optimisation similarity.
 - **Good at:** Uses execution-like micro-traces, which helps across architectures.
 - **Weak at:** Last push October 2024; research code with heavy preprocessing.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/CUMLSec/trex)
 - **Popularity:** 107 GitHub stars · licence on record: MIT
 

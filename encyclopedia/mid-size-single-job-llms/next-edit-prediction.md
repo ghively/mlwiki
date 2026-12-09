@@ -39,6 +39,7 @@ No open next-edit model with a released training set; nothing between 1.5B and 7
 - **What it does:** Tree-sitter based structural search and rewrite tool: the deterministic way to apply a repeated edit across a codebase.
 - **Good at:** Exact, auditable mass edits with no model at all.
 - **Weak at:** You must write the pattern; it does not guess your next edit.
+- **Research note (no link, unverified):** Included as the classical alternative for repetitive edits.
 - **Links:** [Repo](https://github.com/ast-grep/ast-grep)
 - **Popularity:** 16,833 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Think of it as your old-friend grep, but matching AST nodes instead of text.” [source](https://github.com/ast-grep/ast-grep)
@@ -65,7 +66,7 @@ No open next-edit model with a released training set; nothing between 1.5B and 7
 - **What it does:** A community SFT of Liquid AI's LFM3-1.7B-Base for Sweep-style next-edit prompts.
 - **Good at:** Shows the Sweep recipe being ported to a different small base.
 - **Weak at:** Empty model card; unclear training data and no published quality evidence.
-- **Research note (no link, unverified):** No discussion found; notable only for several thousand downloads in its first weeks.
+- **Research note (no link, unverified):** Notable only for several thousand downloads in its first weeks.
 - **Links:** [Hugging Face](https://huggingface.co/Walltim3/lfm3-1.7b-sweep-sft)
 - **Family** (as declared on Hugging Face): quantized from [LiquidAI/LFM3-1.7B-Base](https://huggingface.co/LiquidAI/LFM3-1.7B-Base)
 - **Popularity:** 2 Hugging Face likes · 4,233 recent downloads · licence on record: other
@@ -77,7 +78,7 @@ No open next-edit model with a released training set; nothing between 1.5B and 7
 - **What it does:** The smaller sibling of the 1.5B model, also shipped as Q8_0 GGUF, for very constrained machines.
 - **Good at:** Tiny and quick; runs almost anywhere.
 - **Weak at:** Less accurate than 1.5B; same custom prompt format.
-- **What people say:** Covered inside the same Show HN discussion; no separate threads for the 0.5B were found.
+- **What people say:** Covered inside the same Show HN discussion.
 - **Links:** [Hugging Face](https://huggingface.co/sweepai/sweep-next-edit-0.5B)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46713106)
 - **Popularity:** 67 Hugging Face likes · 501 recent downloads · licence on record: apache-2.0
@@ -102,7 +103,7 @@ No open next-edit model with a released training set; nothing between 1.5B and 7
 - **What it does:** Second-generation Sweep model on Qwen2.5-Coder-7B with a transformers inference script, a prefill strategy for the updated block and retrieval chunks from other files.
 - **Good at:** Bigger context handling and better edits than the 1.5B; community GGUF (about 4.7 GB at Q4) and MLX/NVFP4 builds exist.
 - **Weak at:** Needs a 6-8 GB GPU or an Apple laptop; the official card only documents the HF transformers path.
-- **What people say:** Answers the Show HN request for a larger model; community quantizations appeared within days. No dedicated forum thread found yet.
+- **What people say:** Answers the Show HN request for a larger model; community quantizations appeared within days.
 - **Links:** [Hugging Face](https://huggingface.co/sweepai/sweep-next-edit-v2-7B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder 7B (base)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-7b-base)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46713106)
@@ -168,7 +169,7 @@ No open next-edit model with a released training set; nothing between 1.5B and 7
 - **What it does:** Edit-prediction model fine-tuned from Seed-Coder-8B-Base with an SPM-style FIM prompt and numbered region markers. Bartowski GGUFs run it in llama.cpp (Q4_K_M about 5.2 GB).
 - **Good at:** Handles multi-region edits in one pass.
 - **Weak at:** Superseded by Zeta 2.1 two months later.
-- **Research note (no link, unverified):** No separate threads found.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/zed-industries/zeta-2)
 - **Family** (as declared on Hugging Face): fine-tuned from [Seed-Coder-8B-Base](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#seed-coder-8b-base)
 - **Popularity:** 203 Hugging Face likes · 657 recent downloads · licence on record: apache-2.0

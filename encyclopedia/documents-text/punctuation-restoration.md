@@ -51,7 +51,7 @@ No open punctuation model is trained on conversational, disfluent speech across 
 - **What it does:** mmBERT token classifiers predicting . , ? : - after each word across 88 languages, label-compatible as a drop-in for deepmultilingualpunctuation; sister truecase models also restore capitalisation. ONNX int8 and Transformers.js supported.
 - **Good at:** Widest language coverage among open punctuation models, small CPU-friendly sizes, long text via overlapping chunks.
 - **Weak at:** Only five marks (no exclamation marks, semicolons, quotes, brackets); colon and hyphen less reliable; accuracy drops on lowercased text and disfluent speech; Thai, Lao, Khmer, Burmese and Tibetan unsupported; benchmarks self-reported.
-- **What people say:** No third-party threads yet; the card positions it as the answer to the transformers-5 incompatibility of the older package.
+- **What people say:** The card positions it as the answer to the transformers-5 incompatibility of the older package.
 - **Links:** [Hugging Face](https://huggingface.co/Horizon-Labs/punctuation-restoration-base)
 - **Family** (as declared on Hugging Face): quantized from [mmBERT (small, base)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#mmbert-small-base)
 - **Discussion:** [1](https://huggingface.co/Horizon-Labs/multilingual-punctuation-truecase-base)
@@ -64,7 +64,7 @@ No open punctuation model is trained on conversational, disfluent speech across 
 - **What it does:** Single-language BERT/T5 fine-tunes: Chinese wiki punctuation, Classical Chinese (guwen-biaodian), Persian, Russian, Bangla, Turkish, Portuguese, Spanish, Catalan and Galician capitalisation-plus-punctuation, Nepali mT5 and Finnish T5 casing.
 - **Good at:** Language-specific accuracy where multilingual models are weak, including languages without spaces or with unique marks.
 - **Weak at:** Uneven documentation and maintenance; each is one language and one domain.
-- **Research note (no link, unverified):** No threads found; usage is visible through modest downloads.
+- **Research note (no link, unverified):** Usage is visible through modest downloads.
 - **Links:** [Hugging Face](https://huggingface.co/p208p2002/zh-wiki-punctuation-restore)
 - **Popularity:** 12 Hugging Face likes · 40,009 recent downloads
 
@@ -75,7 +75,7 @@ No open punctuation model is trained on conversational, disfluent speech across 
 - **What it does:** English models with two token-classification heads, one for punctuation (comma, period, question mark) and one for capitalisation, loaded with the NeMo toolkit.
 - **Good at:** Integrates with NeMo ASR pipelines; capitalisation included.
 - **Weak at:** Only three marks; needs the NeMo framework; English only; catalogue entry last modified in 2023.
-- **Research note (no link, unverified):** Referenced in NeMo docs and tutorials; I found no recent community comparisons.
+- **Research note (no link, unverified):** Referenced in NeMo docs and tutorials.
 - **Links:** [Home](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/punctuation_en_distilbert)
 
 ### punct-restore (mmBERT, 11 languages)
@@ -85,7 +85,7 @@ No open punctuation model is trained on conversational, disfluent speech across 
 - **What it does:** Restores commas, periods, question and exclamation marks, colons and capitalisation of word starts for Japanese, Chinese, Korean, English, German, French, Spanish, Italian, Portuguese, Dutch and Russian; the small model is about 0.5 GB for CPU or low-memory use.
 - **Good at:** CJK coverage plus capitalisation in one MIT-licensed model; aimed at Whisper and other ASR cleanup.
 - **Weak at:** No quotes, brackets, ellipses or Spanish inverted marks; exclamation and colon weak; acronyms get only the first letter capitalised ('Nasa'); not yet measured on real ASR output; trained on literary and Tatoeba text.
-- **Research note (no link, unverified):** A brand-new repo with no community feedback yet; the README warns against use for legal or medical transcripts without human review.
+- **Research note (no link, unverified):** A brand-new repo; the README warns against use for legal or medical transcripts without human review.
 - **Links:** [Repo](https://github.com/kanameai/punct-restore)
 - **Popularity:** licence on record: MIT
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Do not use for legal or medical transcripts without human review.” [source](https://github.com/kanameai/punct-restore)
@@ -110,7 +110,7 @@ No open punctuation model is trained on conversational, disfluent speech across 
 - **What it does:** Restores capital letters and basic punctuation for Russian, English, German and Spanish, loaded through torch hub or the silero pip package.
 - **Good at:** Convenient torch-hub use alongside Silero's ASR and TTS.
 - **Weak at:** Four languages; non-commercial licence; limited documentation.
-- **Research note (no link, unverified):** I found no threads discussing its quality.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/snakers4/silero-models) · [Home](https://pypi.org/project/silero/0.5.1/)
 - **Popularity:** 6,241 GitHub stars
 
@@ -135,6 +135,7 @@ No open punctuation model is trained on conversational, disfluent speech across 
 - **What it does:** A single ONNX model for 47 languages that restores punctuation, true-casing and sentence boundaries together; the weights behind the punctuators package's multilingual model.
 - **Good at:** One model for punctuation, capitalisation and sentence boundaries; very high usage.
 - **Weak at:** Trained on written text, not disfluent speech; ONNX/NeMo packaging is fiddlier than Transformers.
+- **Research note (no link, unverified):** Hub shows about 8.1M downloads and 71 likes, probably because ASR pipelines pull it in.
 - **Links:** [Hugging Face](https://huggingface.co/1-800-BAD-CODE/xlm-roberta_punctuation_fullstop_truecase)
 - **Popularity:** 71 Hugging Face likes · 269,565 recent downloads · licence on record: apache-2.0
 

@@ -36,6 +36,7 @@ No small open model handles multiple surveys (Euclid, Rubin, DESI) with calibrat
 - **What it does:** Omnimodal astronomy model trained across Legacy Survey, HSC, Gaia, SDSS and DESI data that maps between modalities.
 - **Good at:** One model for images, spectra and catalogue data; base size fits easily.
 - **Weak at:** Larger siblings may not fit; early adoption.
+- **Research note (no link, unverified):** About 48K downloads.
 - **Links:** [Hugging Face](https://hf.co/polymathic-ai/aion-base) · [Paper](https://arxiv.org/abs/2510.17960)
 
 ### AstroCLIP
@@ -83,6 +84,7 @@ No small open model handles multiple surveys (Euclid, Rubin, DESI) with calibrat
 - **What it does:** Hub fine-tunes (ViT, BEiT, ConvNeXt V2) on the 10-class Galaxy10 DECaLS set.
 - **Good at:** Drop-in ten-class morphology labelling with tiny models.
 - **Weak at:** Only ten coarse classes; download counts are small.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://hf.co/matthieulel/galaxy10_decals_vit)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/vit-base-patch16-224-in21k](https://huggingface.co/google/vit-base-patch16-224-in21k)
 
@@ -92,7 +94,8 @@ No small open model handles multiple surveys (Euclid, Rubin, DESI) with calibrat
 
 - **What it does:** Astropy package for detecting sources, building segmentation maps and doing aperture and isophote photometry, the usual front end for morphology measurements.
 - **Good at:** Standard Python pipeline step before statmorph; well documented.
-- **Weak at:** Not a classifier; facts here are from general knowledge, not a page I read.
+- **Weak at:** Not a classifier; facts here are from general knowledge, not a page read.
+- **What people say:** No community discussion linked yet.
 
 ### statmorph
 

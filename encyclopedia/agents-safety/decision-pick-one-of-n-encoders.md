@@ -214,6 +214,7 @@ The strongest decision models (Clef 27B, mammoth-1, Perplexity Decider 27B, Kev-
 - **What it does:** Reads a text or JSON state in Brazilian Portuguese and answers typed questions about it (a choice among options, yes or no, or a score), giving each option a calibrated probability and a decided flag. It generates no free text.
 - **Good at:** Routing Brazilian public administration texts, such as which ministry a Diário Oficial act comes from, and asking for missing information when a question needs it.
 - **Weak at:** Generating text, since it outputs only option probabilities; it is a specialist for Portuguese decision tasks and is not a general chat model.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/fabriciocarraro/Martelo-1)
 
 ### Ollaya
@@ -248,7 +249,7 @@ The strongest decision models (Clef 27B, mammoth-1, Perplexity Decider 27B, Kev-
 - **What it does:** Decision models in instant and auto-think modes released as GGUF builds.
 - **Good at:** GGUF packaging for llama.cpp users.
 - **Weak at:** Non-commercial licence.
-- **Research note (no link, unverified):** Several thousand downloads each; no threads found.
+- **Research note (no link, unverified):** Several thousand downloads each.
 - **Links:** [Hugging Face](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [startlux-models/StartLux-Decision-v1.1-4B-Instant](https://huggingface.co/startlux-models/StartLux-Decision-v1.1-4B-Instant)
 - **Popularity:** 7 Hugging Face likes · 5,324 recent downloads · licence on record: cc-by-nc-4.0

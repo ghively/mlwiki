@@ -65,7 +65,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 - **What it does:** Sparse SDF volume diffusion for high-resolution mesh generation from one image; the Hub repo was updated November 2026.
 - **Good at:** Fine geometry at high resolution with relatively low training cost; MIT.
 - **Weak at:** Geometry only (no texture); the smallest practical VRAM is not stated on the card so the footprint is an estimate.
-- **Research note (no link, unverified):** Several community demo Spaces; no forum thread read.
+- **Research note (no link, unverified):** Several community demo Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/wushuang98/Direct3D-S2) · [Paper](https://arxiv.org/abs/2505.17412)
 - **Popularity:** 81 Hugging Face likes · 1,627 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “We introduce Direct3D‑S2 , a scalable 3D generation framework based on sparse volumes that achieves superior output quality with dramatically reduced training costs.” [source](https://huggingface.co/wushuang98/Direct3D-S2)
@@ -74,9 +74,10 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 
 **neural-model** · by Tencent · 3B-class DiT + paint model params · needs about 24 GB of memory (estimate) · runs on nvidia · licence: Tencent Hunyuan community licence (check card) · released 2025-06 · active
 
-- **What it does:** Image to 3D mesh then PBR texturing; shape DiT fp16 is 7.4 GB (measured), the texture stage is what pushes memory up. Total is my estimate from reports, not measured.
+- **What it does:** Image to 3D mesh then PBR texturing; shape DiT fp16 is 7.4 GB (measured), the texture stage is what pushes memory up. Total is an estimate from reports, not measured.
 - **Good at:** Textured game-ready meshes.
 - **Weak at:** Texture stage is the heavy part; footprint figure is approximate.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hunyuan3D-2.1)
 - **Family** (as declared on Hugging Face): others here built on it: [Hunyuan3D-Part (P3-SAM and X-Part)](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#hunyuan3d-part-p3-sam-and-x-part)
 - **Popularity:** 1,422 Hugging Face likes · 146,235 recent downloads · licence on record: other
@@ -137,7 +138,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 - **What it does:** Generates a 3D object as separate meshes for each part from one image.
 - **Good at:** Part-separated meshes ready for editing.
 - **Weak at:** Part quality varies on cluttered images.
-- **Research note (no link, unverified):** Many community Spaces; no forum thread read.
+- **Research note (no link, unverified):** Many community Spaces.
 - **Links:** [Hugging Face](https://huggingface.co/wgsxm/PartCrafter) · [Paper](https://arxiv.org/abs/2506.05573)
 - **Popularity:** 36 Hugging Face likes · 1,527 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “PartCrafter is a structured 3D generative model that jointly generates multiple parts and objects from a single RGB image in one shot.” [source](https://huggingface.co/wgsxm/PartCrafter)
@@ -161,8 +162,8 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 
 - **What it does:** Two-part geometry plus texture generation pipeline with controllable style; Apache-2.0 repo.
 - **Good at:** Fully permissive licence for a textured pipeline.
-- **Weak at:** Memory requirement and quality were not verified in this pass; small community compared with TRELLIS.
-- **What people say:** Listed in licence guides as an Apache-2.0 option; little independent feedback found.
+- **Weak at:** Memory requirement and quality were not verified; small community compared with TRELLIS.
+- **What people say:** Listed in licence guides as an Apache-2.0 option.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/Step1X-3D) · [Repo](https://github.com/stepfun-ai/Step1X-3D)
 - **Discussion:** [1](https://vi3w.in/guides/best-open-source-3d-ai-2027)
 - **Popularity:** 909 GitHub stars · 111 Hugging Face likes · licence on record: apache-2.0

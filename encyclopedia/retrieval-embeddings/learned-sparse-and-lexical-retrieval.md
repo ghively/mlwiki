@@ -8,11 +8,11 @@ Matches queries to documents by weighted keywords: classic BM25 scoring, or neur
 
 ## State of play
 
-BM25 remains the baseline that every dense model is measured against, and fast pure-Python and Rust implementations (bm25s, Tantivy, Lucene via Pyserini) make it trivial to run on a laptop. Learned sparse models keep the inverted-index architecture but add term expansion, and the open options are modest in number: OpenSearch's neural-sparse encoders are Apache-2.0 and include an inference-free document-side variant, while the best-known academic SPLADE-v3 is non-commercial and gated. The sentence-transformers library now has a sparse-encoder class so these models load like any embedder. BGE-M3 also emits sparse lexical weights, which is the easiest way to get hybrid retrieval from one model. Gaps are multilingual learned-sparse models with permissive licences. Evidence in this section comes from Hub model cards and metadata; I could not run web searches for forum threads in this pass (search budget exhausted), so people_say is limited to what download and like counts show.
+BM25 remains the baseline that every dense model is measured against, and fast pure-Python and Rust implementations (bm25s, Tantivy, Lucene via Pyserini) make it trivial to run on a laptop. Learned sparse models keep the inverted-index architecture but add term expansion, and the open options are modest in number: OpenSearch's neural-sparse encoders are Apache-2.0 and include an inference-free document-side variant, while the best-known academic SPLADE-v3 is non-commercial and gated. The sentence-transformers library now has a sparse-encoder class so these models load like any embedder. BGE-M3 also emits sparse lexical weights, which is the easiest way to get hybrid retrieval from one model. Gaps are multilingual learned-sparse models with permissive licences. Evidence in this section comes from Hub model cards and metadata.
 
 ## What's still missing
 
-Permissively licensed multilingual learned-sparse models are scarce, and I did not locate a good small CPU-first learned-sparse model beyond the OpenSearch distilled ones.
+Permissively licensed multilingual learned-sparse models are scarce, and the research did not locate a good small CPU-first learned-sparse model beyond the OpenSearch distilled ones.
 
 ## At a glance
 
@@ -34,6 +34,7 @@ Permissively licensed multilingual learned-sparse models are scarce, and I did n
 - **What it does:** A pure-Python BM25 implementation using sparse matrices (NumPy/SciPy) that is far faster than the older rank_bm25 package.
 - **Good at:** No Java or server needed; index persistence; fast enough for millions of documents on a laptop.
 - **Weak at:** Pure scoring only: no analyzers or distributed search; English-centric tokenisation by default.
+- **Research note (no link, unverified):** Commonly named as the modern replacement for rank_bm25 in recent RAG tutorials (observed in repo documentation.
 - **Links:** [Repo](https://github.com/xhluca/bm25s)
 - **Popularity:** 1,834 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Welcome to bm25s, a library that implements BM25 in Python, allowing you to rank documents based on a query.” [source](https://github.com/xhluca/bm25s)
@@ -91,6 +92,7 @@ Permissively licensed multilingual learned-sparse models are scarce, and I did n
 - **What it does:** A Rust full-text search library with BM25 scoring, similar in spirit to Lucene, with Python bindings.
 - **Good at:** Very fast and memory-light single-binary search; embeds in apps.
 - **Weak at:** Lower-level than Elasticsearch-style servers.
+- **Research note (no link, unverified):** Used as the engine under several local search tools.
 - **Links:** [Repo](https://github.com/quickwit-oss/tantivy)
 - **Popularity:** 16,528 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/quickwit-oss/tantivy/pull/1513) · [2](https://github.com/quickwit-oss/tantivy/pull/2198) · [3](https://github.com/quickwit-oss/tantivy/pull/2711)

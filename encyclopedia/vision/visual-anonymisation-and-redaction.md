@@ -80,7 +80,7 @@ No benchmarked, high-recall open pipeline for screenshot PII redaction that goes
 - **What it does:** A YuNet variant in the OpenCV model zoo that detects licence plates so they can be blurred or cropped for OCR.
 - **Good at:** Tiny CPU-only plate detector with no extra framework.
 - **Weak at:** Little documentation; training data coverage by region is not clear.
-- **Research note (no link, unverified):** Too new for feedback; included as the zero-dependency plate option.
+- **Research note (no link, unverified):** Included as the zero-dependency plate option.
 - **Links:** [Hugging Face](https://huggingface.co/opencv/license_plate_detection_yunet) · [Repo](https://github.com/opencv/opencv_zoo)
 - **Popularity:** 1,156 GitHub stars · 4 Hugging Face likes · licence on record: Apache-2.0
 

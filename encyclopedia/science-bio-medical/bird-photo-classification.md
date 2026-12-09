@@ -35,7 +35,8 @@ No open, maintained, all-species photo model with per-region species lists and f
 
 - **What it does:** Bird species classifier compiled for AXERA edge NPU boards.
 - **Good at:** Runs on cheap camera SoCs.
-- **Weak at:** Vendor-specific NPU format; I read only the listing.
+- **Weak at:** Vendor-specific NPU format; the research read only the listing.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://hf.co/AXERA-TECH/Bird-Species-Classification)
 
 ### BioCLIP 2 for birds (checklist zero-shot)
@@ -59,6 +60,7 @@ No open, maintained, all-species photo model with per-region species lists and f
 - **What it does:** EfficientNet fine-tuned on a 500-plus species bird photo dataset, available as ONNX and safetensors.
 - **Good at:** Tiny, CPU-friendly and easy to deploy; heavily used in demos.
 - **Weak at:** Closed species list; photos on clean datasets look easier than feeder-cam frames.
+- **Research note (no link, unverified):** It has over half a million downloads and many demo spaces.
 - **Links:** [Hugging Face](https://hf.co/chriamue/bird-species-classifier)
 
 ### DeepForest bird detector
@@ -81,7 +83,7 @@ No open, maintained, all-species photo model with per-region species lists and f
 - **What it does:** Optional Frigate enrichment that labels detected birds with a common name as a sub-label, using a quantized TensorFlow model on CPU.
 - **Good at:** Free addition to a home NVR; fully offline after one download; confidence threshold defaults to 0.9.
 - **Weak at:** Only labels species on its supported list; camera field of view and feeder-box angles hurt results.
-- **What people say:** Discussion titles show users asking for geolocation filtering using the BirdNET geomodel, struggling with a birdbox camera's field of view, and building wildlife observatories on Frigate. I read titles only.
+- **What people say:** Discussion titles show users asking for geolocation filtering using the BirdNET geomodel, struggling with a birdbox camera's field of view, and building wildlife observatories on Frigate. The research read titles only.
 - **Links:** [Home](https://docs.frigate.video/configuration/bird_classification)
 - **Discussion:** [1](https://github.com/blakeblackshear/frigate/discussions/24985) · [2](https://github.com/blakeblackshear/frigate/discussions/24609) · [3](https://github.com/blakeblackshear/frigate/discussions/23858)
 
@@ -91,7 +93,8 @@ No open, maintained, all-species photo model with per-region species lists and f
 
 - **What it does:** LoRA adapters that teach a small vision-language model to name NABirds species.
 - **Good at:** Lets a small VLM answer bird questions in text.
-- **Weak at:** Experimental; I only saw the listing.
+- **Weak at:** Experimental; the research only saw the listing.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://hf.co/Yalexk/qwen3-vl-2b-nabirds-lora-lm)
 - **Family** (as declared on Hugging Face): adapter on [Qwen3-VL-2B-Instruct](../documents-text/document-question-answering-legacy.md#qwen3-vl-2b-instruct)
 
@@ -113,6 +116,7 @@ No open, maintained, all-species photo model with per-region species lists and f
 - **What it does:** Fine-grained classifiers that learn object parts on NABirds, aimed at interpretability.
 - **Good at:** Shows which bird parts drive a prediction.
 - **Weak at:** Research code; tiny usage.
+- **Research note (no link, unverified):** A couple of dozen downloads.
 - **Links:** [Hugging Face](https://hf.co/ananthu-aniraj/pdiscoformer_nabirds_k_11)
 - **Family** (as declared on Hugging Face): fine-tuned from [timm/vit_base_patch14_reg4_dinov2.lvd142m](https://huggingface.co/timm/vit_base_patch14_reg4_dinov2.lvd142m)
 

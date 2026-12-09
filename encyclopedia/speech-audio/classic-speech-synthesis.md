@@ -141,6 +141,7 @@ Nothing missing as open code; the gap is voice licences: many MBROLA and RHVoice
 - **What it does:** Java multilingual synthesis platform with unit-selection and HMM voices and a voice-building toolkit.
 - **Good at:** Complete research platform with a server and voice import tools.
 - **Weak at:** Largely dormant; last push in early 2025.
+- **Research note (no link, unverified):** Mentioned as a historical option.
 - **Links:** [Repo](https://github.com/marytts/marytts)
 - **Popularity:** 2,579 GitHub stars
 - **Discussions that name it:** [1](https://github.com/marytts/marytts/issues/244) · [2](https://github.com/marytts/marytts/issues/529) · [3](https://github.com/marytts/marytts/issues/735) · [4](https://github.com/marytts/marytts/issues/203) · [5](https://github.com/marytts/marytts/issues/771)

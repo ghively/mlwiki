@@ -54,6 +54,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** A zero-shot cloning multilingual TTS covering 23 languages with GGUF and llama.cpp support.
 - **Good at:** Small multilingual cloner.
 - **Weak at:** Custom code; very new.
+- **Research note (no link, unverified):** 425 likes within weeks.
 - **Links:** [Hugging Face](https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air) · [Paper](https://arxiv.org/abs/2610.14776)
 - **Family** (as declared on Hugging Face): quantized from [Edge0/Audio8-TTS-Preview-0.6b](https://huggingface.co/Edge0/Audio8-TTS-Preview-0.6b)
 - **Popularity:** 425 Hugging Face likes · 26,933 recent downloads · licence on record: apache-2.0
@@ -131,6 +132,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** An autoregressive Qwen3.5-based TTS with cloning for English, Spanish, Portuguese and Dutch, trained on the Emolia dataset.
 - **Good at:** Small Apache-2.0 cloner with vLLM support.
 - **Weak at:** Four languages; early.
+- **Research note (no link, unverified):** Nearly 300k downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nineninesix/gepard-1.0) · [Paper](https://arxiv.org/abs/2609.04222)
 - **Family** (as declared on Hugging Face): fine-tuned from [nineninesix/qwen3_5-full-attn-only-14](https://huggingface.co/nineninesix/qwen3_5-full-attn-only-14)
 - **Popularity:** 134 Hugging Face likes · 195,641 recent downloads · licence on record: apache-2.0
@@ -193,6 +195,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** Llama-based TTS using the X-codec2 speech codec, with zero-shot voice cloning and scaling-oriented training.
 - **Good at:** Expressive TTS and cloning from short reference audio.
 - **Weak at:** Non-commercial licence; needs codec model alongside.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/HKUST-Audio/Llasa-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - **Popularity:** 97 Hugging Face likes · 594 recent downloads · licence on record: cc-by-nc-4.0
@@ -204,7 +207,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** A 3B text-to-speech model that creates voices from natural-language descriptions and supports inline emotion tags.
 - **Good at:** Voice design by prompt; many emotion tags.
 - **Weak at:** English-first; needs a mid-range GPU; no cloning from audio.
-- **Research note (no link, unverified):** Well received for voice design at launch; no deep thread read.
+- **Research note (no link, unverified):** Well received for voice design at launch.
 - **Links:** [Hugging Face](https://huggingface.co/maya-research/maya1)
 - **Popularity:** 943 Hugging Face likes · 7,568 recent downloads · licence on record: apache-2.0
 
@@ -269,6 +272,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** An ExecuTorch-packaged OmniVoice fine-tune for on-device zero-shot cloning on phones in seven European languages.
 - **Good at:** Mobile on-device cloning through ExecuTorch.
 - **Weak at:** Non-commercial.
+- **Research note (no link, unverified):** 129 likes.
 - **Links:** [Hugging Face](https://huggingface.co/software-mansion/Reverb-TTS)
 - **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice)
 - **Popularity:** 130 Hugging Face likes · 14,547 recent downloads · licence on record: cc-by-nc-4.0
@@ -281,7 +285,7 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** A conversational speech model that generates natural speech with context from earlier turns and optional reference voices, using the Mimi codec.
 - **Good at:** Natural conversational rhythm and fillers; can use dialogue history.
 - **Weak at:** English-centric; inconsistent voice without a reference; public release lacks the demo features.
-- **Research note (no link, unverified):** Popular enough to reach 2,500 likes, though users report the open model is less impressive than the original demo; no long thread read.
+- **Research note (no link, unverified):** Popular enough to reach 2,500 likes, though users report the open model is less impressive than the original demo.
 - **Links:** [Hugging Face](https://huggingface.co/sesame/csm-1b)
 - **Popularity:** 2,518 Hugging Face likes · 5,210 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43758257) · [2](https://news.ycombinator.com/item?id=43754670)

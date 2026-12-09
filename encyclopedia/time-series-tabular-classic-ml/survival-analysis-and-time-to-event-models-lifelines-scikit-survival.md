@@ -101,6 +101,7 @@ Competing risks, scalable forests on millions of rows, and a maintained neural s
 - **What it does:** A toolbox for censored time-to-event data covering preprocessing, deep survival regression, counterfactual estimation, clustering and phenotyping, and propensity-adjusted evaluation.
 - **Good at:** Wide coverage in one package, including deep survival machines and treatment-effect style analyses.
 - **Weak at:** Last push in April 2024; research-style code with few releases.
+- **Research note (no link, unverified):** The maintainers' README presents it as a research toolbox.
 - **Links:** [Repo](https://github.com/autonlab/auton-survival) · [Paper](https://arxiv.org/abs/2204.07276) · [Home](https://pypi.org/project/auton-survival/)
 - **Popularity:** 371 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41982983) · [2](https://news.ycombinator.com/item?id=37670101) · [3](https://github.com/autonlab/auton-survival/issues/141)
@@ -112,6 +113,7 @@ Competing risks, scalable forests on millions of rows, and a maintained neural s
 - **What it does:** A neural network with a Cox partial-likelihood loss, the model that started deep survival work.
 - **Good at:** Historic reference; modern copies live in pycox and torchsurv.
 - **Weak at:** Original Theano-era package has one 2016 release; use pycox or torchsurv instead.
+- **Research note (no link, unverified):** People now use the newer PyTorch re-implementations.
 - **Links:** [Repo](https://github.com/jaredleekatzman/DeepSurv) · [Paper](https://arxiv.org/abs/1606.00931) · [Home](https://pypi.org/project/deepsurv/)
 - **Popularity:** 710 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “DeepSurv implements a deep learning generalization of the Cox proportional hazards model using Theano and Lasagne.” [source](https://github.com/jaredleekatzman/DeepSurv)
@@ -138,6 +140,7 @@ Competing risks, scalable forests on millions of rows, and a maintained neural s
 - **What it does:** A survival library with a single PyPI release in April 2019 that bundled linear, tree and neural survival models.
 - **Good at:** Was a broad single-package option; now mainly seen in older tutorials.
 - **Weak at:** No release since 2019; dependencies are old, so use lifelines, scikit-survival or pycox.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Home](https://pypi.org/project/pysurvival/)
 
 ### XGBSE (XGBoost Survival Embeddings)
@@ -147,6 +150,7 @@ Competing risks, scalable forests on millions of rows, and a maintained neural s
 - **What it does:** Uses XGBoost to build embeddings and then Kaplan-Meier or logistic models to give full survival curves instead of a single risk score.
 - **Good at:** Full survival curves from a boosted-tree workflow that many teams already use.
 - **Weak at:** The repo is archived (last push October 2024), so expect to freeze versions.
+- **Research note (no link, unverified):** The archived status is the main thing to know.
 - **Links:** [Repo](https://github.com/loft-br/xgboost-survival-embeddings)
 - **Popularity:** 342 GitHub stars · licence on record: Apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Currently the implementation only supports extrapolation assuming constant risk.” [source](https://github.com/loft-br/xgboost-survival-embeddings)

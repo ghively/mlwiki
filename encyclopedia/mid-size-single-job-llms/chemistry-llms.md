@@ -58,7 +58,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** Reasoning-style chemistry fine-tune of Llama-3.1-8B-Instruct accompanying a 2025 paper.
 - **Good at:** Chemistry reasoning and reaction questions.
 - **Weak at:** Gated; tiny following; licence is ambiguous because of the Llama base.
-- **Research note (no link, unverified):** About 11 likes and 500 downloads, no discussion.
+- **Research note (no link, unverified):** About 11 likes and 500 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/weidawang/Chem-R-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - **Popularity:** 11 Hugging Face likes · 29 recent downloads · licence on record: apache-2.0
@@ -82,6 +82,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** A chemistry reasoning model trained with 'atomised' knowledge (functional group annotations, ChemFG) and mix-sourced distillation so it explains its chemical reasoning step by step.
 - **Good at:** Interpretable chemistry reasoning; the ChemFG-Tool (Apache-2.0) finds functional groups to check its claims.
 - **Weak at:** Long reasoning outputs; AGPL.
+- **Research note (no link, unverified):** GGUF quants exist (mradermacher) with modest downloads.
 - **Links:** [Hugging Face](https://huggingface.co/OpenDFM/ChemDFM-R-14B) · [Repo](https://github.com/OpenDFM/ChemFG-Tool) · [Paper](https://arxiv.org/abs/2507.21990)
 - **Popularity:** 14 GitHub stars · 8 Hugging Face likes · 172 recent downloads · licence on record: agpl-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Then, we propose a *mix-sourced distillation* method that integrates expertise in atomized knowledge with general reasoning skills, followed by domain-specific reinforcement learning to enhance chemical reasoning.” [source](https://huggingface.co/OpenDFM/ChemDFM-R-14B)
@@ -145,7 +146,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** Lightweight scientific multimodal reasoning model (Qwen3-8B plus InternViT) further pretrained on 5T tokens, over half of them scientific, with a dynamic tokenizer for molecular formulas and protein sequences; a GGUF exists.
 - **Good at:** Reading chemical structures, protein sequences and synthesis planning in one general model.
 - **Weak at:** Generalist rather than a chemistry specialist; newer Sage-S2.1 science models from the same lab are being rolled out.
-- **Research note (no link, unverified):** No real threads read; used as the compact entry point to the Intern-S family.
+- **Research note (no link, unverified):** Used as the compact entry point to the Intern-S family.
 - **Links:** [Hugging Face](https://huggingface.co/internlm/Intern-S1-mini) · [Paper](https://arxiv.org/abs/2508.15763)
 - **Popularity:** 114 Hugging Face likes · 14,640 recent downloads · licence on record: apache-2.0
 
@@ -169,7 +170,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** Qwen3-8B reasoning model for retrosynthesis trained by continual pretraining, distilled chain-of-thought SFT and reinforcement learning, with a human-readable reasoning trace; can reconstruct multi-step routes.
 - **Good at:** Explaining why a retrosynthesis step is plausible.
 - **Weak at:** Single-purpose; needs RDKit-style checks on the SMILES it outputs.
-- **Research note (no link, unverified):** Too new for threads; the authors report double-blind chemist assessments in the card.
+- **Research note (no link, unverified):** The authors report double-blind chemist assessments in the card.
 - **Links:** [Hugging Face](https://huggingface.co/OpenDFM/RetroDFM-R-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
 - **Popularity:** 98 recent downloads · licence on record: apache-2.0
@@ -206,7 +207,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** InternLM2-based chemistry chat model billed as the first open chemistry LLM; 1.5 SFT and DPO versions followed.
 - **Good at:** A 2024 baseline for chemistry chat.
 - **Weak at:** Aged base, little activity; the card itself tells users to use the 1.5 versions.
-- **Research note (no link, unverified):** Not discussed in 2026 threads read; the lab now ships Intern-S1 and Sage science models instead. (Link corrected in review: the first pass pointed at the 1.0 card; the 1.5 DPO card lists licence "other".)
+- **Research note (no link, unverified):** The lab now ships Intern-S1 and Sage science models instead. (Link corrected in review: the first pass pointed at the 1.0 card; the 1.5 DPO card lists licence "other".).
 - **Links:** [Hugging Face](https://huggingface.co/AI4Chem/ChemLLM-7B-Chat-1_5-DPO) · [Paper](https://arxiv.org/abs/2402.06852)
 - **Popularity:** 30 Hugging Face likes · 131 recent downloads · licence on record: other
 
@@ -228,7 +229,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** LoRA adapters (on Mistral, Llama 2, CodeLlama, Galactica) trained on the SMolInstruct dataset for small-molecule tasks such as name conversion, property prediction and reaction prediction.
 - **Good at:** A reproducible baseline and dataset for chemistry instruction tuning.
 - **Weak at:** Adapter only; dated; superseded by newer reasoning models.
-- **Research note (no link, unverified):** No threads; its dataset (SMolInstruct) is the lasting contribution.
+- **Research note (no link, unverified):** Its dataset (SMolInstruct) is the lasting contribution.
 - **Links:** [Hugging Face](https://huggingface.co/osunlp/LlaSMol-Mistral-7B) · [Repo](https://github.com/OSU-NLP-Group/LLM4Chem) · [Paper](https://arxiv.org/abs/2402.09391)
 - **Popularity:** 117 GitHub stars · 20 Hugging Face likes · licence on record: cc-by-4.0
 

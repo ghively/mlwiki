@@ -77,6 +77,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Korean, English and Spanish 32B reasoning/chat; Q4_K_M GGUF is 19.3 GB.
 - **Good at:** Korean language work with a hybrid reasoning mode.
 - **Weak at:** Restrictive licence.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [LGAI-EXAONE/EXAONE-4.0-32B](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B)
 - **Popularity:** 28 Hugging Face likes · 8,266 recent downloads · licence on record: other
@@ -139,6 +140,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Gemma-2-9B tuned for Southeast Asian languages (Burmese, Filipino, Indonesian, Javanese, Khmer, Lao, Malay, Sundanese, Tamil, Thai, Vietnamese and others). The same group now ships SEA-LION v4 on Gemma 4 and Qwen bases.
 - **Good at:** Southeast Asian language coverage not found in general models.
 - **Weak at:** Older Gemma 2 base; newer v4 builds are 27B to 30B and too big.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B-IT)
 - **Family** (as declared on Hugging Face): fine-tuned from [aisingapore/Gemma-SEA-LION-v3-9B](https://huggingface.co/aisingapore/Gemma-SEA-LION-v3-9B); superseded by [aisingapore/Qwen-SEA-LION-v4.5-27B-IT](https://huggingface.co/aisingapore/Qwen-SEA-LION-v4.5-27B-IT)
 - **Popularity:** 13 Hugging Face likes · 3,339 recent downloads · licence on record: mit
@@ -150,6 +152,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Provides non-uniform GGUF quantizations of Inkling-2-Mini at four sizes (IQ2_S, Q2_K_XL, IQ3_XXS, IQ3_S), with each tensor assigned its own quantization type by a gradient-based search under a size budget. Includes a vision projector and a draft model for speculative decoding.
 - **Good at:** Keeping quality close to the base model at low bit-widths; the IQ3_S build is described as closest to the base model.
 - **Weak at:** Needs about 9 to 11 GB for the builds listed, and the card gives no notes on languages or other limits beyond the benchmarks it omits.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Inkling 2 Mini](../ecosystems-hubs-catalogs/hugging-face-hub.md#inkling-2-mini)
 - **Popularity:** 470 Hugging Face likes · 261,617 recent downloads · licence on record: apache-2.0
@@ -161,6 +164,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Kakao's second-generation Korean-first small language models.
 - **Good at:** Korean on-device chat.
 - **Weak at:** Custom licence; limited coverage beyond Korean and English.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/kakaocorp/kanana-2-3b-instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [kakaocorp/kanana-2-3b-base](https://huggingface.co/kakaocorp/kanana-2-3b-base)
 - **Popularity:** 16 Hugging Face likes · 5,369 recent downloads · licence on record: other
@@ -213,6 +217,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Bilingual Japanese and English models made by continued pretraining, SFT and RL with verifiable rewards on Qwen3, improving Japanese and Japanese-English translation while keeping math and code skills.
 - **Good at:** Japanese chat and translation at 8B under Apache-2.0.
 - **Weak at:** Only two languages; reasoning outputs are long.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/tokyotech-llm/Qwen3-Swallow-8B-RL-v0.2)
 - **Family** (as declared on Hugging Face): fine-tuned from [tokyotech-llm/Qwen3-Swallow-8B-SFT-v0.2](https://huggingface.co/tokyotech-llm/Qwen3-Swallow-8B-SFT-v0.2)
 - **Popularity:** 14 Hugging Face likes · 3,389 recent downloads · licence on record: apache-2.0
@@ -250,6 +255,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** A 2B text-completion model optimised for ten Indian languages with a token-efficient tokenizer; it is a base model to fine-tune, not a chat model.
 - **Good at:** Indic language token efficiency and a tiny footprint.
 - **Weak at:** Not instruction-tuned; larger Sarvam models (30B, 105B) are too big.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/sarvamai/sarvam-1)
 - **Popularity:** 157 Hugging Face likes · 4,726 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “Sarvam-1 is a 2-billion parameter language model specifically optimized for Indian languages.” [source](https://huggingface.co/sarvamai/sarvam-1)
@@ -287,6 +293,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Translation-specialised 27B Gemma; Q4_K_M GGUF is 16.5 GB.
 - **Good at:** Translation across many languages.
 - **Weak at:** Translation only; not a general assistant.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/google/translategemma-27b-it)
 - **Family** (as declared on Hugging Face): others here built on it: [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m)
 - **Popularity:** 415 Hugging Face likes · 4,724 recent downloads · licence on record: gemma
@@ -298,6 +305,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Multilingual 32B covering 23 languages; Q4_K_M GGUF is 19.8 GB.
 - **Good at:** Balanced multilingual chat.
 - **Weak at:** Non-commercial licence; older.
+- **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/aya-expanse-32b)
 - **Family** (as declared on Hugging Face): others here built on it: [Aya Expanse 32B (Q4_K_M)](../documents-text/machine-translation.md#aya-expanse-32b-q4_k_m)
 - **Popularity:** 303 Hugging Face likes · 4,754 recent downloads · licence on record: cc-by-nc-4.0

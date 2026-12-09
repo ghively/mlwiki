@@ -1,5 +1,7 @@
 version: 2
 updates:
+  # agent/.python-version pins the Python Dependabot resolves with. Without it Dependabot uses its newest Python,
+  # for which onnxruntime (needed by fastembed) publishes no build, and the update fails.
   - package-ecosystem: pip
     directory: /agent
     schedule: {interval: weekly}

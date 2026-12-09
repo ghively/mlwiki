@@ -1,4 +1,4 @@
-import sys, json, re, os, pathlib
+import sys, json, re, pathlib
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent/'agent'))
 import daily as d

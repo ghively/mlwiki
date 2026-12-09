@@ -1,4 +1,4 @@
-import sys, json, pathlib, subprocess, urllib.request, urllib.error
+import sys, json, pathlib, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent/'agent'))
 import daily as d

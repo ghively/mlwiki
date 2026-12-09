@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "agent")]
 
 from mcp.server.mcpserver import MCPServer  # noqa: E402
+from mcp.server.mcpserver.exceptions import ToolError  # noqa: E402
 
 import index  # noqa: E402
 import safety  # noqa: E402
@@ -75,7 +76,9 @@ def find_models(task: str, max_memory_gb: float | None = None, runs_on: str | No
 def related_models(name: str) -> dict:
     """Details of one entry by exact name, plus its neighbours in the graph: same category and same maker."""
     found = with_db(lambda db: search.related(db, name))
-    return {**found, "entry": tidy(found["entry"])} if found else {"error": f"no entry named {name!r}; try find_models"}
+    if not found:
+        raise ToolError(f"no entry named {name!r}; try find_models")   # an error result (isError), not data
+    return {**found, "entry": tidy(found["entry"])}
 
 
 @server.tool()
@@ -94,6 +97,8 @@ def category_map() -> dict:
 def survey_library(page: int = 1) -> dict:
     """Only for an exhaustive review the asker requested: every category and entry name, page by page. Slow and large."""
     got = with_db(lambda db: search.survey(db, page))
+    if not 1 <= page <= got["pages"]:
+        raise ToolError(f"no page {page}; pages run from 1 to {got['pages']}")
     got["categories"] = [{**c, "does": safety.sanitize(c["does"], 160), "entry_names": safety.sanitize(c["entry_names"], 20000)}
                          for c in got["categories"]]
     return {"protocol": DESIGN, **got}
@@ -109,7 +114,9 @@ def check_coverage(verdicts: dict[str, str]) -> dict:
 def category_entries(category_id: int) -> dict:
     """Every entry of one category, by its id from category_map: a short row each. related_models(name) gives one in full."""
     found = with_db(lambda db: search.category_brief(db, category_id))
-    return {**found, "entries": [tidy(e) for e in found["entries"]]} if found else {"error": f"no category {category_id}"}
+    if not found:
+        raise ToolError(f"no category {category_id}; category_map lists the ids")
+    return {**found, "entries": [tidy(e) for e in found["entries"]]}
 
 
 @server.prompt()

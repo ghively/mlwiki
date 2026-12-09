@@ -117,5 +117,36 @@ class NoPaidSearch(unittest.TestCase):
             self.assertTrue(daily.web_search_wanted())
 
 
+class Context(unittest.TestCase):
+    """A comment found by searching for a name must be able to be about the entry, not something older with that name."""
+    UDOP = {"name": "UDOP", "org": "Microsoft", "kind": "neural-model", "released": "2024-02"}
+
+    def test_a_comment_from_before_the_model_existed_is_dropped(self):
+        old = {"url": "https://news.ycombinator.com/item?id=1134823", "text": "UDOP was built by my company after the earthquake.", "created": 2010}
+        new = {"url": "https://news.ycombinator.com/item?id=42813905", "text": "Look into OCR models such as udop.", "created": 2025}
+        self.assertEqual(localsearch.in_context(self.UDOP, "Document question answering", [old, new]), [new])
+        self.assertFalse(localsearch.relevant(self.UDOP, "Document question answering", old))
+
+    def test_libraries_and_undated_comments_are_kept(self):
+        lib = {"name": "NLTK", "kind": "library", "released": "2024"}
+        old = {"url": "https://news.ycombinator.com/item?id=1", "text": "I learned a lot from NLTK.", "created": 2015}
+        self.assertEqual(localsearch.in_context(lib, "Classic NLP", [old]), [old])
+        undated = {"url": "https://news.ycombinator.com/item?id=2", "text": "UDOP is fine."}
+        self.assertEqual(localsearch.in_context(self.UDOP, "Document question answering", [undated]), [undated])
+
+    def test_buildout_and_daily_gathering_use_the_check(self):
+        import buildout
+        old = {"url": "https://news.ycombinator.com/item?id=1", "text": "UDOP after the earthquake", "created": 2010}
+        with mock.patch.object(daily, "hn", return_value=[old]), mock.patch.object(daily, "gh_issues", return_value=[]), \
+                mock.patch.object(buildout, "docs_or_nothing", return_value=""):
+            _, _, comments = buildout.gather(("F", "Document question answering", self.UDOP))
+        self.assertEqual(comments, [])
+
+    def test_hacker_news_hits_carry_their_year(self):
+        reply = {"hits": [{"objectID": "7", "comment_text": "UDOP is good", "created_at_i": 1262304000}]}
+        with mock.patch.object(daily, "get_json", return_value=reply):
+            self.assertEqual(daily.hn("UDOP")[0]["created"], 2010)
+
+
 if __name__ == "__main__":
     unittest.main()

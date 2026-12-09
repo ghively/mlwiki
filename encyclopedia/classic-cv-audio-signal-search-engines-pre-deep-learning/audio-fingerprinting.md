@@ -84,7 +84,7 @@ There is no open, locally runnable equivalent of Shazam's database: open tools m
 - **Links:** [Repo](https://github.com/raraz15/neural-music-fp) · [Paper](https://arxiv.org/abs/2506.22661)
 - **Popularity:** 48 GitHub stars · licence on record: GPL-3.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “We only support 8000 Hz audio for training and evaluation.” [source](https://github.com/raraz15/neural-music-fp)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45629090) · [2](https://news.ycombinator.com/item?id=27538261)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45629090)
 
 ### Olaf (Overly Lightweight Acoustic Fingerprinting)
 

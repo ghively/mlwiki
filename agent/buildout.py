@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import daily  # noqa: E402
 import judge  # noqa: E402
+import localsearch  # noqa: E402
 import safety  # noqa: E402
 import signals  # noqa: E402
 
@@ -240,7 +241,8 @@ def docs_or_nothing(entry):
 def gather(item):
     _, cname, e = item
     comments = []
-    for find in (lambda: daily.hn(re.sub(r"\s*\(.*?\)", "", str(e["name"])).strip(), 6),
+    # a search by name needs the context check; issues come from the entry's own tracker
+    for find in (lambda: localsearch.in_context(e, cname, daily.hn(re.sub(r"\s*\(.*?\)", "", str(e["name"])).strip(), 6)),
                  lambda: daily.gh_issues((e.get("links") or {}).get("repo"), 5)):
         try:
             comments += find()

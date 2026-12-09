@@ -158,7 +158,7 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **Popularity:** 22,254 GitHub stars · 126 Hugging Face likes · 3,049 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “UDOP adopts an encoder-decoder Transformer architecture based on T5 for document AI tasks like document image classification, document parsing and document visual question answering.” [source](https://huggingface.co/microsoft/udop-large)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “UDOP adopts an encoder-decoder Transformer architecture based on T5 for document AI tasks like document image classification, document parsing and document visual question answering.” “You can use the model for document image classification, document parsing and document visual question answering (DocVQA).” [source](https://huggingface.co/microsoft/udop-large)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42813905) · [2](https://news.ycombinator.com/item?id=1134823)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42813905)
 
 ## Where to watch
 

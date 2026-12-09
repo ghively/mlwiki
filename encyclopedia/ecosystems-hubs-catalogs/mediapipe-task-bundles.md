@@ -200,7 +200,7 @@ No open pose model with COCO-17 skeleton, no multi-person landmark task, and no 
 - **Popularity:** 5,849 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Intended applications: General-purpose multi-object localization and classification across common COCO categories (people, vehicles, animals, household items, food, etc.) in still images, video, and camera streams.” [source](https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Closed-vocabulary COCO detector (80 active object classes); objects outside COCO cannot be named.” “Not intended for safety-critical perception (autonomous driving, medical imaging, surveillance) without domain-specific fine-tuning and evaluation.” [source](https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43034693) · [2](https://news.ycombinator.com/item?id=24821762)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43034693)
 
 ### MediaPipe Pose Landmarker (BlazePose GHUM lite, full, heavy)
 

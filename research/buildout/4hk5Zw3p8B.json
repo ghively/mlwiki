@@ -2,8 +2,7 @@
 "documentquestionansweringlegacy/udop": {
 "rules": 2,
 "links": [
-"https://news.ycombinator.com/item?id=42813905",
-"https://news.ycombinator.com/item?id=1134823"
+"https://news.ycombinator.com/item?id=42813905"
 ],
 "checked": "2026-12-03",
 "by": "claude-haiku-5-5/b39b302b"
@@ -5716,8 +5715,7 @@
 "mediapipetaskbundles/mediapipeobjectdetectorefficientdetlite0andlite2": {
 "rules": 2,
 "links": [
-"https://news.ycombinator.com/item?id=43034693",
-"https://news.ycombinator.com/item?id=24821762"
+"https://news.ycombinator.com/item?id=43034693"
 ],
 "checked": "2026-12-03",
 "by": "claude-haiku-5-5/b39b302b"
@@ -13872,8 +13870,7 @@
 "audiofingerprinting/nmfpneuralmusicfingerprinting": {
 "rules": 2,
 "links": [
-"https://news.ycombinator.com/item?id=45629090",
-"https://news.ycombinator.com/item?id=27538261"
+"https://news.ycombinator.com/item?id=45629090"
 ],
 "checked": "2026-12-03",
 "by": "claude-haiku-5-5/b39b302b"

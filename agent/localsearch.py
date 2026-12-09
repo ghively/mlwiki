@@ -56,20 +56,43 @@ def subject_words(category):
     return [w for w in re.findall(r"[a-z]{4,}", category.lower()) if w not in _WEAK_WORDS]
 
 
+def _in_context(entry, category, text, url, named):
+    """A name that is an ordinary word or a short acronym also needs the subject, the maker or the project's own site."""
+    if not all(_plain_word(n) for n in named):
+        return True
+    own = [k.split(":", 1)[1].lower() for k in signals.keys(entry)]
+    context = (text + " " + url).lower()
+    org = str(entry.get("org") or "").lower()
+    return any(w[:6] in context for w in subject_words(category)) or any(o in url.lower() for o in own) or (
+        len(org) > 3 and org not in [n.lower() for n in named] and org in context)
+
+
 def relevant(entry, category, result):
     url, text = result.get("url", ""), f"{result.get('title', '')} {result.get('content', '')} {result.get('text', '')}"
     own = [k.split(":", 1)[1].lower() for k in signals.keys(entry)]
     if any(f"/{o}/issues/" in url.lower() or f"/{o}/discussions/" in url.lower() for o in own):
         return True
     named = [n for n in names(entry) if _mentions(text, n)]
-    if not named:
+    return bool(named) and not predates(entry, result) and _in_context(entry, category, text, url, named)
+
+
+def predates(entry, result):
+    """A comment written well before a model was released cannot be about it. Two years of slack: papers and previews come
+    first, and the recorded date is sometimes that of a later version.
+    Only for model weights: a library's "released" is often its latest version, and older talk about it still counts."""
+    if entry.get("kind") != "neural-model":
         return False
-    if not all(_plain_word(n) for n in named):
-        return True
-    context = (text + " " + url).lower()
-    org = str(entry.get("org") or "").lower()
-    return any(w[:6] in context for w in subject_words(category)) or any(o in url.lower() for o in own) or (
-        len(org) > 3 and org not in [n.lower() for n in named] and org in context)
+    made = re.search(r"\b(19|20)\d\d\b", str(entry.get("released") or ""))
+    said = result.get("created")
+    return bool(made and isinstance(said, int) and said < int(made[0]) - 2)
+
+
+def in_context(entry, category, comments):
+    """Search hits that can be about this entry, not just about something older that shares its name: a comment written
+    before the model existed is dropped. A 2010 comment about a relief-mapping tool called UDOP is not about Microsoft's
+    2024 document model. Hits from a search by name must also name the entry (buildout.about); search links found by
+    localsearch go through relevant(), which also wants context for a name that is an ordinary word or acronym."""
+    return [c for c in comments if not predates(entry, c)]
 
 
 def keep(entry, category, results):

@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import safety  # noqa: E402
+import localsearch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "research" / "raw"
@@ -311,8 +312,9 @@ def hn(q, n=8):
     out = []
     for h in get_json(u).get("hits", []):
         t = clean(h.get("comment_text"), 700)
-        if t:
-            out.append({"url": f"https://news.ycombinator.com/item?id={h['objectID']}", "text": t})
+        if t:   # the year lets a comment written before a model existed be told apart (localsearch.predates)
+            year = dt.datetime.fromtimestamp(h["created_at_i"], dt.timezone.utc).year if h.get("created_at_i") else None
+            out.append({"url": f"https://news.ycombinator.com/item?id={h['objectID']}", "text": t, "created": year})
     return out
 
 
@@ -471,7 +473,8 @@ def main():
     for i, (_, fname, cname, e) in enumerate(voice_targets(a.max_voices)):
         comments = []
         try:
-            comments = hn(re.sub(r"\s*\(.*?\)", "", e["name"]).strip()) + gh_issues((e.get("links") or {}).get("repo"))
+            found = hn(re.sub(r"\s*\(.*?\)", "", e["name"]).strip())
+            comments = localsearch.in_context(e, cname, found) + gh_issues((e.get("links") or {}).get("repo"))
         except Exception as ex:
             print(f"gather {e['name']}: {ex}")
         if not comments:

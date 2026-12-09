@@ -74,7 +74,6 @@ No open model is maintained to take arbitrary new imagery to an OSM-ready routab
 - **Links:** [Repo](https://github.com/avanetten/cresi)
 - **Discussion:** [1](https://github.com/avanetten/cresi/issues/15) · [2](https://github.com/avanetten/cresi/issues/18)
 - **Popularity:** 205 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9978557)
 
 ### D-LinkNet
 

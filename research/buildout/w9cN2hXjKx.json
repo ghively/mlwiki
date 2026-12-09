@@ -16631,9 +16631,7 @@
 },
 "roadnetworkandvectormapextractionsamroadsat2graph/cresicityscaleroadextractionfromsatelliteimagery": {
 "rules": 2,
-"links": [
-"https://news.ycombinator.com/item?id=9978557"
-],
+"links": [],
 "checked": "2026-12-03",
 "by": "claude-haiku-5-5/b39b302b"
 },

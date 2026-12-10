@@ -41,8 +41,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Python framework that wraps a model and its pre- and post-processing into an HTTP service, then packages it as a container or deployable bundle.
 - **Good at:** Short path from a classic model or Python function to an HTTP endpoint; request batching; container packaging; works with scikit-learn, PyTorch and others.
 - **Weak at:** Built bundles can be large; the commercial cloud offering is separate and not needed for local use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how BentoML compares with KServe and Seldon for model serving. Other questions report a ModuleNotFoundError when running a BentoML project from a terminal, pip install failures on Windows where an installed module is reported missing, and a 'RunnerMethod' object is not callable error when calling a runner from a service.
 - **Links:** [Repo](https://github.com/bentoml/bentoml) · [Home](https://pypi.org/project/bentoml/)
+- **Discussion:** [1](https://stackoverflow.com/questions/74232893) · [2](https://stackoverflow.com/questions/74180540) · [3](https://stackoverflow.com/questions/62680281) · [4](https://stackoverflow.com/questions/74549909)
 
 ### Cog
 
@@ -61,8 +62,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Python web framework for typed HTTP APIs; a small FastAPI app is the usual base for hand-written model endpoints.
 - **Good at:** Automatic request validation and interactive API docs; async handling; widely known.
 - **Weak at:** Not a model server: no batching, model loading or GPU scheduling, so those must be built by hand.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask why uvicorn reports 'Could not import module' for their app file, why POST requests with a plain parameter return 422 errors, how to return an image response, and why a synchronous endpoint that sleeps blocks other requests from parallel browser tabs.
 - **Links:** [Repo](https://github.com/fastapi/fastapi) · [Home](https://fastapi.tiangolo.com/)
+- **Discussion:** [1](https://stackoverflow.com/questions/60819376) · [2](https://stackoverflow.com/questions/59929028) · [3](https://stackoverflow.com/questions/55873174) · [4](https://stackoverflow.com/questions/71516140)
 
 ### Gradio
 
@@ -71,8 +73,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Python library that wraps a model function in a web interface and an API endpoint, for demos and internal tools.
 - **Good at:** Fastest route to a browser demo with an automatic API; runs in notebooks; built on FastAPI.
 - **Weak at:** UI-first; not designed for high-throughput production serving; custom front ends need more work.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One question asks how to build a fuller login system with access and refresh tokens on Gradio, since its built-in authentication is limited.
 - **Links:** [Repo](https://github.com/gradio-app/gradio) · [Home](https://www.gradio.app/docs)
+- **Discussion:** [1](https://stackoverflow.com/questions/77082602)
 
 ### KServe
 

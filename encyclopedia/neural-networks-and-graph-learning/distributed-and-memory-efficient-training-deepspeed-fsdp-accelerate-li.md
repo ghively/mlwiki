@@ -66,8 +66,9 @@ Many of the fastest kernels target specific GPU generations, so the same recipe 
 - **What it does:** Low-bit (8-bit and 4-bit) matrix multiplication and 8-bit optimiser implementations used for quantised fine-tuning.
 - **Good at:** Quantised LoRA-style fine-tuning through Hugging Face integrations; 8-bit AdamW-style optimisers that halve optimiser memory.
 - **Weak at:** Best support is on NVIDIA CUDA; other backends are partial and change between versions.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report an ImportError asking for Accelerate when loading a model with 8-bit quantisation, even after installing both packages and restarting the kernel. Another reports CUDA out-of-memory errors that appear only when evaluation runs during Trainer fine-tuning, while training alone works.
 - **Links:** [Repo](https://github.com/bitsandbytes-foundation/bitsandbytes) · [Paper](https://arxiv.org/abs/2110.02861) · [Home](https://huggingface.co/docs/bitsandbytes)
+- **Discussion:** [1](https://stackoverflow.com/questions/76924239) · [2](https://stackoverflow.com/questions/76921201)
 - **Popularity:** 8,563 GitHub stars · licence on record: MIT
 
 ### Colossal-AI

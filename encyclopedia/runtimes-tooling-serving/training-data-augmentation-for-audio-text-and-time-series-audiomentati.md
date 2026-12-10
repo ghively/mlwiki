@@ -34,8 +34,9 @@ No maintained, general time-series augmentation library remains now that tsaug i
 - **What it does:** Python library of about 40 waveform and spectrogram transforms (noise, filters, pitch shift, time stretch, room simulation, MP3 compression and more) with an Albumentations-style API, for mono or multichannel audio.
 - **Good at:** Easy drop-in augmentation for speech, keyword-spotting and sound-event training in PyTorch or TensorFlow pipelines; broad set of realistic degradations.
 - **Weak at:** CPU only (the project points to torch-audiomentations for GPU); last release 0.43.1 was in September 2025.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One question reports a ModuleNotFoundError after installing audiomentations in an IDE.
 - **Links:** [Repo](https://github.com/iver56/audiomentations)
+- **Discussion:** [1](https://stackoverflow.com/questions/76136382)
 
 ### nlpaug
 
@@ -44,8 +45,9 @@ No maintained, general time-series augmentation library remains now that tsaug i
 - **What it does:** Text, audio and spectrogram augmentation: character-level typo and OCR noise, word-level synonym, embedding and BERT-style contextual substitution, back-translation and sentence generation, chained with Flow pipelines.
 - **Good at:** Many text augmentation styles in one API; cheap rule-based augmenters run on a CPU, model-based ones use Hugging Face models.
 - **Weak at:** The revived 2.0 line (October 2026, Python 3.12+) is on GitHub while PyPI still serves 1.1.11 from 2022; contextual and back-translation augmenters need large downloads and a GPU to be fast.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a ModuleNotFoundError in PyCharm, an 'index_to_key' attribute error when using word2vec embeddings, a DataLoader worker crash in back-translation on macOS, and a '50256 is not in list' error from the GPT-2 sentence augmenter on Colab.
 - **Links:** [Repo](https://github.com/makcedward/nlpaug)
+- **Discussion:** [1](https://stackoverflow.com/questions/68416717) · [2](https://stackoverflow.com/questions/71032760) · [3](https://stackoverflow.com/questions/75649422) · [4](https://stackoverflow.com/questions/75214031)
 
 ### TextAttack (augmentation)
 

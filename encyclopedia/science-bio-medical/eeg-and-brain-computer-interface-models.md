@@ -141,8 +141,9 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** The standard Python toolbox for EEG and MEG: I/O, filtering, epoching, ICA artifact removal, source estimation and decoding (CSP, scikit-learn pipelines).
 - **Good at:** Reads almost every format; classical decoding included; excellent docs; the base for most EEG ML projects.
 - **Weak at:** Not a deep-learning framework; steep learning curve for newcomers.
-- **Research note (no link, unverified):** Most EEG models on the Hub assume MNE-style data.
+- **What people say:** One thread asks whether a 3D NumPy array of epochs should be loaded as RawArray or EpochsArray in MNE.
 - **Links:** [Repo](https://github.com/mne-tools/mne-python)
+- **Discussion:** [1](https://stackoverflow.com/questions/31954245)
 - **Popularity:** 3,624 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46111573) · [2](https://news.ycombinator.com/item?id=45801799) · [3](https://github.com/mne-tools/mne-python/pull/3310) · [4](https://github.com/mne-tools/mne-python/pull/2710) · [5](https://github.com/mne-tools/mne-python/pull/2154) · [6](https://github.com/mne-tools/mne-python/pull/3728)
 

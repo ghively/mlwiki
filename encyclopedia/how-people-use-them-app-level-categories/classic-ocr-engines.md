@@ -83,8 +83,9 @@ No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo 
 - **What it does:** Very small vision-language OCR and document-understanding model that loads through Transformers with custom code.
 - **Good at:** Small enough for CPU or edge GPUs.
 - **Weak at:** New and thinly documented; the research read only the Hub card.
-- **Research note (no link, unverified):** Listing and model card only.
+- **What people say:** Users ask whether the Arabic variant can be run on premises under its license, and ask for fine-tuning scripts, which the maintainers say are coming. One thread from a PaddleOCR researcher asks the project to credit the PP-DocLayoutV3 layout model it builds on.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-OCR)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-OCR/discussions/17) · [2](https://huggingface.co/tiiuae/Falcon-OCR/discussions/10) · [3](https://huggingface.co/tiiuae/Falcon-OCR/discussions/11)
 - **Popularity:** 180 Hugging Face likes · 5,250 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Falcon OCR is a 270M parameter early-fusion vision-language model for document OCR.” “Falcon OCR takes a different approach: a single Transformer processes image patches and text tokens in a shared parameter space from the first layer, using a hybrid attention mask where image tokens attend bidirectionally and text tokens decode causally conditioned on the image.” [source](https://huggingface.co/tiiuae/Falcon-OCR)
 

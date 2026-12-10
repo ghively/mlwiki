@@ -21,12 +21,18 @@
      "does": "Text-to-image model that pairs an autoregressive stage with a diffusion decoder. It loads through the diffusers library and is published with a text-to-image pipeline.",
      "good_at": "Text rendering inside images and prompts that need a lot of specific factual content, according to the maker's model card.",
      "weak_at": "The maker says inference optimisations for this architecture are still limited, so runtime is high. The card suggests CPU offload on smaller GPUs, which runs slower.",
-     "people_say": "",
+     "people_say": "Users complain that output quality is weaker than some other image models and that generation is slow. Several ask for ComfyUI support; a reply says the model is served through sglang with an OpenAI-compatible API, and a commenter says that path does not work on macOS. One thread on Ascend NPUs reports a delay of about two minutes before every generation, and a warmup run was suggested.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-Image",
       "home": "https://z.ai/blog/glm-image"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zai-org/GLM-Image/discussions/1",
+      "https://huggingface.co/zai-org/GLM-Image/discussions/14",
+      "https://huggingface.co/zai-org/GLM-Image/discussions/8",
+      "https://huggingface.co/zai-org/GLM-Image/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Nemotron-Labs-Image-30B-A3B",
@@ -43,12 +49,16 @@
      "does": "Text-to-image model from NVIDIA, documented in the model card as Nemotron-Labs-VisualCreation. The official weights are roughly 65 GB in bf16, so local use depends on a community GGUF quantization; the footprint figure is the IQ4_XS GGUF file size (19.07 GB) times 1.2.",
      "good_at": "Agentic visual creation and generation with a language-model backbone, according to the model card.",
      "weak_at": "Too large to run unquantized on consumer hardware. Local use relies on community GGUF builds, whose llama.cpp support was not tested here.",
-     "people_say": "",
+     "people_say": "Users ask whether the model supports editing with reference images, and a reply says this release has no edit path, with the editing harness planned as a separate release. A demo Space thread reports an error when requesting a 2400-second GPU duration, which is above the maximum allowed.",
      "links": {
       "hf": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
       "home": "https://huggingface.co/mradermacher/Nemotron-Labs-Image-30B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/discussions/2",
+      "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -71,12 +81,17 @@
      "does": "Feed-forward reconstruction model that takes multi-view images or a casual video and predicts depth, normals, camera parameters, point clouds and 3D Gaussian splat attributes in one pass. It is the reconstruction stage of the HY-World 2.0 world-model release, which also covers panorama and world generation stages.",
      "good_at": "Turning a set of photos or a video into a 3D scene in one forward pass, with several output types together. The model card says it supports a range of input resolutions.",
      "weak_at": "The licence excludes the EU, UK and South Korea. The maker recommends CUDA 12.8 and Python 3.11 or newer, so it is a CUDA-first install.",
-     "people_say": "",
+     "people_say": "Users ask how the model is so small and for a runnable demo; a reply attributes the small size to long training runs. A broken link to the model folder returned a 404 page until the maintainers fixed it.",
      "links": {
       "hf": "https://huggingface.co/tencent/HY-World-2.0",
       "paper": "https://arxiv.org/abs/2604.14268"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tencent/HY-World-2.0/discussions/3",
+      "https://huggingface.co/tencent/HY-World-2.0/discussions/1",
+      "https://huggingface.co/tencent/HY-World-2.0/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LingBot-Map",
@@ -121,11 +136,15 @@
      "does": "Full text-to-motion model from Tencent Hunyuan that generates 3D character motion from a written description. The Lite variant is listed separately; this entry is the full checkpoint, published as a single latest.ckpt file of about 4.2 GB.",
      "good_at": "Generating character motion clips from text prompts, the same task as the Lite release in this catalog, with the full checkpoint.",
      "weak_at": "The repository does not state the parameter count or memory need, so the footprint is estimated from the checkpoint file size. The licence text should be checked before commercial use.",
-     "people_say": "",
+     "people_say": "One thread reports a Windows startup traceback in the Gradio app; a maintainer advised numpy 1.26.4, and another user says the error persists with that version. Another asks how to retarget the animations, and a user reports Unreal IK Retargeter errors with a Reallusion source skeleton.",
      "links": {
       "hf": "https://huggingface.co/tencent/HY-Motion-1.0"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tencent/HY-Motion-1.0/discussions/3",
+      "https://huggingface.co/tencent/HY-Motion-1.0/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

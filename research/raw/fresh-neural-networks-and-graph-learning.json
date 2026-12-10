@@ -47,12 +47,16 @@
      "does": "A reasoning-tuned variant of Falcon-H1-7B, a hybrid decoder that combines Transformer attention layers with Mamba2 state-space blocks. It was trained with cold-start supervised fine-tuning on long reasoning traces followed by GRPO reinforcement learning.",
      "good_at": "Long chain-of-thought reasoning in a model whose hybrid design keeps some sequence-length costs lower than an all-attention model of the same size.",
      "weak_at": "The licence is custom rather than a standard open-source licence, so read its terms before commercial use. Running it needs transformers, vLLM or SGLang, or a GGUF conversion for llama.cpp-style runtimes.",
-     "people_say": "",
+     "people_say": "Users ask how to enable function calling and tool use in Open WebUI, and a reply points to the model and chat parameter settings. Requests for an FP8 build were met with a published FP8 version, and maintainers advise using a recent vLLM nightly for the FP8 path.",
      "links": {
       "hf": "https://huggingface.co/tiiuae/Falcon-H1R-7B",
       "paper": "https://arxiv.org/abs/2601.02346"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-H1R-7B/discussions/17",
+      "https://huggingface.co/tiiuae/Falcon-H1R-7B/discussions/19"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

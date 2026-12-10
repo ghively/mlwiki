@@ -86,9 +86,10 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** A Qwen3-8B based long-reasoning model trained with GPPO, which keeps gradients from clipped tokens, on about 30K maths and 15K code problems with open data.
 - **Good at:** Reproducible open RL recipe for maths and code.
 - **Weak at:** Little independent feedback.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the reported scores assume a long inference budget with YaRN, since the config.json has no rope_scaling entry. The authors reply that RoPE is set at inference time and point to the repository's evaluation scripts.
 - **Links:** [Hugging Face](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B) · [Paper](https://arxiv.org/pdf/2508.07629)
 - **Family** (as declared on Hugging Face): fine-tuned from [Kwai-Klear/Klear-Reasoner-8B-SFT](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B-SFT)
+- **Discussion:** [1](https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B/discussions/2)
 - **Popularity:** 19 Hugging Face likes · 88 recent downloads · licence on record: apache-2.0
 
 ### MiMo-7B-RL (and RL-0530)
@@ -111,8 +112,9 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Qwen3 base models post-trained with sequential domain-wise RL (Cascade RL), including a code stage; the card notes RL for alignment boosts reasoning.
 - **Good at:** General reasoning plus contest code in a single model.
 - **Weak at:** Custom licence; a general model, not a pure contest specialist.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users question the benchmark chart on the model card, saying it compares against different models. One thread reports that its LiveCodeBench reproduction falls well short of the reported score and asks for the exact evaluation setup.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking) · [Paper](https://arxiv.org/abs/2512.13607)
+- **Discussion:** [1](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/discussions/1) · [2](https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/discussions/2)
 - **Popularity:** 83 Hugging Face likes · 2,599 recent downloads · licence on record: other
 
 ### OlympicCoder-32B (Q4_K_M)
@@ -122,8 +124,10 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Qwen2.5-Coder-32B fine-tuned on CodeForces-CoTs; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Competitive programming with long reasoning.
 - **Weak at:** Narrow focus; verbose.
+- **What people say:** Users ask for recommended sampling parameters for code generation, and a reply points to the generation config file. A special-token question gets a reply that stop strings can be used instead. Earlier problems with an upload in float32 instead of bfloat16 and missing inference-endpoint tags were fixed by the maintainers.
 - **Links:** [Hugging Face](https://huggingface.co/open-r1/OlympicCoder-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-32B (Q4_K_M)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-32b-q4_k_m)
+- **Discussion:** [1](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/5) · [2](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/9) · [3](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/8) · [4](https://huggingface.co/open-r1/OlympicCoder-32B/discussions/2)
 - **Popularity:** 157 Hugging Face likes · 154 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43539711)
 

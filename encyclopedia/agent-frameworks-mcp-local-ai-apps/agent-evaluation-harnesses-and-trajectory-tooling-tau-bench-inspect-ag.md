@@ -73,8 +73,9 @@ No single open harness covers web, desktop, terminal and security tasks together
 - **What it does:** Gym-style Python environment that drives Chromium through Playwright and gives web agents multimodal observations and a standard action space.
 - **Good at:** One interface for several web benchmarks, paired with AgentLab in the ServiceNow ecosystem; the paper says it is compatible with WebArena, MiniWoB and WebShop.
 - **Weak at:** Needs Chromium and Playwright set up locally. WorkArena, which runs on this environment, is built on the ServiceNow platform.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One Stack Overflow question from 2025 reports that installing browsergym failed while scipy was built from source, with OpenBLAS not found.
 - **Links:** [Paper](https://arxiv.org/pdf/2403.07718) · [Home](https://pypi.org/project/browsergym/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79552035)
 
 ### Harbor
 
@@ -103,8 +104,9 @@ No single open harness covers web, desktop, terminal and security tasks together
 - **What it does:** Python SDK for tracing, datasets, experiments and LLM-as-a-judge evaluation, which talks to a Langfuse server that can be self-hosted.
 - **Good at:** Tracing and evaluation experiments in one tool, with prompt management.
 - **Weak at:** Running the self-hosted server is heavier than using the SDK alone, and that server's licence was not read.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One 2025 question reports that the Langfuse dashboard graph for multi-agent LangGraph traces groups agents together and draws overlapping or missing arrows, and asks whether this is a bug or a trace-format problem.
 - **Links:** [Home](https://pypi.org/project/langfuse/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79771469)
 
 ### OpenHands benchmarks evaluation harness
 

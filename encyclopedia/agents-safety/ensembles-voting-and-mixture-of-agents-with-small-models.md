@@ -78,8 +78,9 @@ Almost none of the open code was tested with generators under 4B and a reward mo
 - **What it does:** A small pairwise ranker built on DeBERTa-v3-Large. It reads an instruction and two candidate answers and says which is better, so it can pick the best of several answers from other models.
 - **Good at:** Cheap best-of-N reranking of candidate answers; usable as a light evaluator or as a preference signal for RLHF tooling; runs on a laptop.
 - **Weak at:** Total context is only 2048 tokens (about 1224 for the prompt and 412 per candidate), so long answers get cut. Model card has no dedicated limitations section.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how PairRM differs from the pair-ranker model, and a reply says the architecture is the same while the training data and context length differ. Other questions cover running the model directly with transformers instead of the llm-blender library, which a reply says is hard because of custom layers, and whether the pairwise training data will be released, with a pointer to an existing processed dataset.
 - **Links:** [Hugging Face](https://huggingface.co/llm-blender/PairRM) · [Repo](https://github.com/yuchenlin/LLM-Blender) · [Paper](https://arxiv.org/abs/2306.02561)
+- **Discussion:** [1](https://huggingface.co/llm-blender/PairRM/discussions/3) · [2](https://huggingface.co/llm-blender/PairRM/discussions/2) · [3](https://huggingface.co/llm-blender/PairRM/discussions/4)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “PairRM can be used to (re-)rank a list of candidate outputs and thus can be used an LLM evaluator to efficiently assess the quality of LLMs in local environment.” [source](https://huggingface.co/llm-blender/PairRM)
 
 ### search-and-learn

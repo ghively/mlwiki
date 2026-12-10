@@ -480,11 +480,15 @@
      "does": "Reference implementations of official, research and community TensorFlow 2 models with an Orbit training loop.",
      "good_at": "Reading and reusing reference training code for MobileNet-class and detection models.",
      "weak_at": "TensorFlow-only and slow-moving relative to PyTorch ecosystems.",
-     "people_say": "No fresh practitioner threads read.",
+     "people_say": "One thread reports protobuf version conflicts when importing the package on Windows. Another question says it is unclear how to use the official models, such as a TensorFlow version of YOLOv7.",
      "links": {
       "repo": "https://github.com/tensorflow/models"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/72485953",
+      "https://stackoverflow.com/questions/76295686"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PaddleHub",
@@ -738,11 +742,14 @@
      "does": "Detection and segmentation platform with a checkpoint zoo; still receives occasional pushes (October 2026).",
      "good_at": "Research baselines and instance segmentation recipes.",
      "weak_at": "Models are mostly large; slow release cadence.",
-     "people_say": "No commentary read.",
+     "people_say": "One thread reports that a model trained from a custom single-class COCO-format dataset did not detect objects.",
      "links": {
       "repo": "https://github.com/facebookresearch/detectron2"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/69074036"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Wolfram Neural Net Repository",

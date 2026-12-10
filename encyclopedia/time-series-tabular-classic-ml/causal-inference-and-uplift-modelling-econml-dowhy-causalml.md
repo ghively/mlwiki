@@ -157,7 +157,9 @@ No pretrained causal models; assumptions remain the real bottleneck. Hugging Fac
 - **What it does:** Causal discovery and effect estimation for time series (PCMCI and relatives).
 - **Good at:** Time-series causal discovery with conditional-independence tests.
 - **Weak at:** GPL licence; tests can be slow for many variables or lags.
+- **What people say:** One thread asks why a tuple index out of range error appears when generating time series with the tigramite toy structural causal process functions.
 - **Links:** [Repo](https://github.com/jakobrunge/tigramite) · [Home](https://pypi.org/project/tigramite/)
+- **Discussion:** [1](https://stackoverflow.com/questions/78131881)
 - **Popularity:** 1,751 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Tigramite is a causal inference for time series python package.” “It allows to efficiently estimate causal graphs from high-dimensional time series datasets (causal discovery) and to use graphs for robust forecasting and the estimation and prediction of direct, total, and mediated effects.” “Causal discovery is based on linear as well as non-parametric conditional independence tests applicable to discrete or continuously-valued time series.” [source](https://github.com/jakobrunge/tigramite)
 - **Discussions that name it:** [1](https://github.com/jakobrunge/tigramite/issues/283) · [2](https://github.com/jakobrunge/tigramite/issues/79) · [3](https://github.com/jakobrunge/tigramite/issues/267) · [4](https://github.com/jakobrunge/tigramite/issues/170)
@@ -182,7 +184,9 @@ No pretrained causal models; assumptions remain the real bottleneck. Hugging Fac
 - **What it does:** Uplift modelling with a transformed-outcome approach and Qini-style evaluation.
 - **Good at:** Historic reference for the transformed-outcome method.
 - **Weak at:** Archived on GitHub; no release since 2019.
+- **What people say:** Users ask whether pylift supports more than one treatment in uplift modelling. One thread reports that installing pylift in a Jupyter notebook fails after a git clone command is run as a notebook cell.
 - **Links:** [Repo](https://github.com/wayfair/pylift) · [Home](https://pypi.org/project/pylift/)
+- **Discussion:** [1](https://stackoverflow.com/questions/56433557) · [2](https://stackoverflow.com/questions/69151609)
 - **Popularity:** 376 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=25554433) · [2](https://github.com/wayfair/pylift/issues/11) · [3](https://github.com/wayfair/pylift/issues/28) · [4](https://github.com/wayfair/pylift/issues/31) · [5](https://github.com/wayfair/pylift/issues/33)
 

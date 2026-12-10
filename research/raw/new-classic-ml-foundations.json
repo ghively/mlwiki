@@ -437,11 +437,16 @@
      "does": "GPU- and multicore-accelerated SVM training with a LIBSVM-compatible interface.",
      "good_at": "Speeding up kernel SVMs on mid-size data when you have a CUDA GPU.",
      "weak_at": "No pushes since early 2024; CUDA build issues are likely on current toolchains.",
-     "people_say": "Not sampled in this sweep.",
+     "people_say": "Users ask how to install CUDA on Windows so ThunderSVM can use the GPU, and one reports a CUDA installer conflict with an existing NVIDIA Frameview SDK. Build questions cover AVX512 detection with MSVC, and one asks how to run ThunderSVM from PyCharm on Windows.",
      "links": {
       "repo": "https://github.com/Xtra-Computing/thundersvm"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/65925387",
+      "https://stackoverflow.com/questions/54695779",
+      "https://stackoverflow.com/questions/58386041"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "skops",
@@ -807,12 +812,14 @@
      "does": "A minimal pure-Python Gaussian-process Bayesian optimiser for low-dimensional continuous problems.",
      "good_at": "Getting started quickly with a handful of continuous parameters.",
      "weak_at": "Limited to simple spaces; no pruning or multi-objective features.",
-     "people_say": "Not sampled in this sweep.",
+     "people_say": "One thread asks how to make the optimiser search integer-valued parameters, since it samples floats by default. Other threads in the set concern Keras Tuner's class with the same name rather than this package.",
      "links": {
       "repo": "https://github.com/bayesian-optimization/BayesianOptimization"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/57182358"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HEBO",
@@ -1176,12 +1183,15 @@
      "does": "An R package that fits Bayesian generalised multilevel models through Stan using lme4-style formulas.",
      "good_at": "The easiest way for R users to get Stan-quality multilevel models.",
      "weak_at": "R only; needs a C++ toolchain.",
-     "people_say": "Not sampled in this sweep.",
+     "people_say": "Users ask how to extract posterior predictive distributions from a brms logistic model, and what the bf() helper does in cumulative ordinal models.",
      "links": {
       "repo": "https://github.com/paul-buerkner/brms"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/47020150",
+      "https://stackoverflow.com/questions/71490829"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BlackJAX",
@@ -1245,12 +1255,14 @@
      "does": "Bayesian marketing models on PyMC: media mix modelling, customer lifetime value and buy-till-you-die models.",
      "good_at": "Ready-made, uncertainty-aware marketing analytics.",
      "weak_at": "Narrow domain.",
-     "people_say": "Not sampled in this sweep.",
+     "people_say": "One 2025 question reports that PyMC, PyMC-Marketing and NumPyro need conflicting JAX versions when used in one script.",
      "links": {
       "repo": "https://github.com/pymc-labs/pymc-marketing"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/79721564"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "NIMBLE",
@@ -2960,11 +2972,15 @@
      "does": "Extracts rules from tree ensembles and fits a sparse linear model over them for an interpretable predictor.",
      "good_at": "Readable if-then rules with competitive accuracy.",
      "weak_at": "No pushes since 2023.",
-     "people_say": "Not sampled in this sweep.",
+     "people_say": "Users ask how to read the rules and linear terms that RuleFit outputs for a binary classifier, and how to get per-rule interpretations and variable importance from the H2O implementation.",
      "links": {
       "repo": "https://github.com/christophM/rulefit"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/75089762",
+      "https://stackoverflow.com/questions/79557805"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "imodels",
@@ -3005,11 +3021,15 @@
      "does": "Learns logical rules from tree ensembles for a target class with precision and recall thresholds.",
      "good_at": "Short rule sets for flagging cases.",
      "weak_at": "No updates since early 2024.",
-     "people_say": "Not sampled in this sweep.",
+     "people_say": "Users report import failures after pip install, including a missing six module and a collections.Iterable error on newer Python versions.",
      "links": {
       "repo": "https://github.com/scikit-learn-contrib/skope-rules"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/64106195",
+      "https://stackoverflow.com/questions/78334089"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Apriori, FP-Growth and Eclat (algorithms)",

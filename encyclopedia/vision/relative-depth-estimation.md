@@ -228,8 +228,9 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** First Depth Anything model trained on a large pseudo-labelled corpus.
 - **Good at:** Still embedded in many tools and Xenova browser builds.
 - **Weak at:** Superseded by V2 and DA3.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that the depth output looks inverted, with close objects having higher values, and ask how to scale it to metric depth. Another reports that Transformers did not recognise the depth_anything architecture until a source install was used.
 - **Links:** [Hugging Face](https://huggingface.co/LiheYoung/depth-anything-small-hf) · [Repo](https://github.com/LiheYoung/Depth-Anything)
+- **Discussion:** [1](https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/2) · [2](https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/3)
 - **Popularity:** 8,262 GitHub stars · 36 Hugging Face likes · 14,597 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “You can use the raw model for tasks like zero-shot depth estimation.” [source](https://huggingface.co/LiheYoung/depth-anything-small-hf)
 
@@ -240,8 +241,9 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 - **What it does:** ViT-based dense prediction architecture that also underlies many later depth heads.
 - **Good at:** Reference implementation in transformers; still the head design in many modern models.
 - **Weak at:** Superseded for depth quality.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a ValueError when passing grayscale images to the feature extractor, with one workaround that stacks the channel three times. Others ask whether the model predicts absolute depth, and one reports a pipeline loading error and a warning about uninitialised weights.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/dpt-large) · [Repo](https://github.com/isl-org/DPT)
+- **Discussion:** [1](https://huggingface.co/Intel/dpt-large/discussions/1) · [2](https://huggingface.co/Intel/dpt-large/discussions/5) · [3](https://huggingface.co/Intel/dpt-large/discussions/12) · [4](https://huggingface.co/Intel/dpt-large/discussions/9)
 - **Popularity:** 2,325 GitHub stars · 208 Hugging Face likes · 26,012 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “DPT uses the Vision Transformer (ViT) as backbone and adds a neck + head on top for monocular depth estimation.” [source](https://huggingface.co/Intel/dpt-large)
 

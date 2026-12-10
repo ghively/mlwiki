@@ -39,12 +39,17 @@
      "does": "Python framework for writing MCP servers and clients with decorators; the current major line is version 4, which the project describes as sessionless-protocol aware.",
      "good_at": "Decorator API for tools, resources and prompts; an OpenAPI provider; Skills served from a server through a skill catalog provider (FastMCP 4.2 release notes); background tasks through a tasks extension package.",
      "weak_at": "Moves quickly: version 4 changed the protocol handling underneath its APIs and ships separate upgrade guides from version 3 and 4.1; durable background tasks need an extra backend such as Redis or Valkey.",
-     "people_say": "",
+     "people_say": "Users ask how to test a FastMCP server with a REST call from Postman or curl instead of an MCP client. Other threads report 'SSE connection not established' errors in MCP Inspector and a client timing out during session initialization.",
      "links": {
       "repo": "https://github.com/PrefectHQ/fastmcp",
       "home": "https://gofastmcp.com"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79713188",
+      "https://stackoverflow.com/questions/79582846",
+      "https://stackoverflow.com/questions/79692462"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Official MCP Python SDK (mcp)",
@@ -350,11 +355,14 @@
      "does": "Exposes an existing FastAPI application's endpoints as MCP tools, using the app's own routes and schemas.",
      "good_at": "Minimal change to an existing FastAPI app; reuses request and response models.",
      "weak_at": "Last release on the index is 2025-07, so check compatibility with current MCP revisions before relying on it.",
-     "people_say": "",
+     "people_say": "One thread reports that n8n's MCP Client node cannot connect to a FastAPI-MCP server, although the server works in MCP Inspector and Cursor.",
      "links": {
       "home": "https://fastapi-mcp.tadata.com"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79641296"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "django-mcp-server",

@@ -525,11 +525,14 @@
      "does": "Python library for running TensorFlow Lite models on Edge TPU devices; Coral's documented replacement for the deprecated Edge TPU Python API.",
      "good_at": "Simple inference calls for classification and detection models on Coral hardware.",
      "weak_at": "On Debian it is installed from Coral's apt repository rather than pip, and the PyPI package named pycoral is an unrelated project.",
-     "people_say": "",
+     "people_say": "One thread reports that installing the PyCoral package on Ubuntu 20.04 failed with unmet dependency errors, and asks whether PyCoral is needed to run Frigate in Docker.",
      "links": {
       "home": "https://coral.ai/software/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/72639213"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Edge TPU Python API (deprecated)",
@@ -568,11 +571,14 @@
      "does": "Minimal TensorFlow Lite interpreter package for Python, used by Coral and Frigate setups that load TensorFlow Lite models.",
      "good_at": "Small install footprint for running TensorFlow Lite models on Linux.",
      "weak_at": "Last released in late 2023; third-party guides describe it as deprecated and point to Google's LiteRT packages, which Coral's own docs do not fully confirm.",
-     "people_say": "",
+     "people_say": "One thread reports that pip could not find tflite-runtime 2.11.0 on Ubuntu with Python 3.10, and asks why the latest version is not found.",
      "links": {
       "home": "https://www.tensorflow.org/lite/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/74968761"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Frigate Edge TPU detector",

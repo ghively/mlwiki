@@ -267,8 +267,9 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** Long-form, multi-speaker conversational speech synthesis (podcast-style) up to roughly an hour.
 - **Good at:** Natural multi-speaker long-form dialogue.
 - **Weak at:** Large for TTS; risk of misuse led to repo takedowns and mirrors; verify provenance.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether this is an earlier, pre-update version, and a reply says it is the same model. Another reports background noise and occasional music in generated speech, with both the community voices and custom voices.
 - **Links:** [Hugging Face](https://huggingface.co/vibevoice/VibeVoice-7B)
+- **Discussion:** [1](https://huggingface.co/vibevoice/VibeVoice-7B/discussions/2) · [2](https://huggingface.co/vibevoice/VibeVoice-7B/discussions/1)
 - **Popularity:** 218 Hugging Face likes · 19,073 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “VibeVoice employs a next-token diffusion framework, leveraging a Large Language Model (LLM) to understand textual context and dialogue flow, and a diffusion head to generate high-fidelity acoustic details.” [source](https://huggingface.co/vibevoice/VibeVoice-7B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Unsupported language – the model is trained only on English and Chinese data; outputs in other languages are unsupported and may be unintelligible or offensive.” “Generation of background ambience, Foley, or music – VibeVoice is speech‑only and will not produce coherent non‑speech audio.” [source](https://huggingface.co/vibevoice/VibeVoice-7B)
@@ -295,8 +296,9 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A Vietnamese TTS available as a 0.3B Q4 GGUF and a v3 Turbo variant.
 - **Good at:** Vietnamese speech on CPU; v3 Turbo has 2.4 million downloads.
 - **Weak at:** One language; licence needs checking.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the preset voices can be used commercially and what the training data provenance is. A follow-up asks for confirmation for a compliance review. Another reports that voice cloning did not work, and the author says it was fixed in the newer repository.
 - **Links:** [Hugging Face](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo)
+- **Discussion:** [1](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/discussions/3) · [2](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/discussions/1)
 - **Popularity:** 110 Hugging Face likes · 2,390,801 recent downloads · licence on record: apache-2.0
 
 ### Voxtral 4B TTS

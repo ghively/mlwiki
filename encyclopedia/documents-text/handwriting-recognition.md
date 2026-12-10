@@ -218,8 +218,9 @@ No open model reaches the level people report from closed models (for example Ge
 - **What it does:** SATRN text recogniser plus two RTMDet segmenters (regions and lines), trained with MMOCR for Swedish cursive from the mid-1600s to late 1800s.
 - **Good at:** Swedish historical cursive in book layouts; MIT licence.
 - **Weak at:** Weak outside its period, on tables, newspapers, block letters; authors suggest fine-tuning on 50-100 transcribed pages.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to fine-tune it on their own transcriptions, and whether image and text pairs are both needed. One reports that loading the model through transformers fails with an unrecognised model type, and a reply says it is an MMOCR model best run with the htrflow library.
 - **Links:** [Hugging Face](https://huggingface.co/Riksarkivet/satrn_htr)
+- **Discussion:** [1](https://huggingface.co/Riksarkivet/satrn_htr/discussions/1) · [2](https://huggingface.co/Riksarkivet/satrn_htr/discussions/2)
 - **Popularity:** 8 Hugging Face likes · 23 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Swedish National Archives presents an end-to-end Handwritten Text Recognition (HTR) pipeline for running-text documents ranging from the mid 17th century to the late 19th century.” [source](https://huggingface.co/Riksarkivet/satrn_htr)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Handwritten Text Recognition: The pipeline enables the automatic recognition of handwritten text in running-text documents from the 17th to the 19th century.” “Document Digitization: The pipeline aids in the process of digitizing archival documents by automating the extraction and transcription of handwritten text.” [source](https://huggingface.co/Riksarkivet/satrn_htr)

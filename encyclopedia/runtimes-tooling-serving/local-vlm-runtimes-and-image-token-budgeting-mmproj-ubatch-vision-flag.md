@@ -124,11 +124,12 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Python bindings and an OpenAI-compatible server for llama.cpp. Vision works through chat handlers (LLaVA, Moondream, MiniCPM-V 2.6, Qwen2.5-VL, Gemma 4) and a generic mtmd handler for projector GGUFs.
 - **Good at:** Embedding a local VLM in Python code with JSON mode and function calling.
 - **Weak at:** Each vision model needs its own handler or the generic mtmd one; it follows llama.cpp rather than leading it.
-- **Research note (no link, unverified):** The README now lists Gemma 4, CUDA 13 and ROCm 7.2 wheels, which suggests it still tracks llama.cpp releases.
+- **What people say:** Commenters use llama-cpp-python for constrained generation with grammar files, for multi-model harnesses that switch models quickly, and for offline demo apps. One flags CVE-2024-34359, a remote-code-execution bug in the library's handling of crafted GGUF files, and advises checksum verification for community checkpoints.
 - **Links:** [Repo](https://github.com/abetlen/llama-cpp-python)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49813156) · [2](https://news.ycombinator.com/item?id=49276630) · [3](https://news.ycombinator.com/item?id=47713340) · [4](https://news.ycombinator.com/item?id=47170009) · [5](https://news.ycombinator.com/item?id=46031464)
 - **Popularity:** 10,709 GitHub stars · licence on record: MIT
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Text completion is available through the call and create_completion methods of the Llama class.” “The high-level API also provides a simple interface for chat completion.” [source](https://github.com/abetlen/llama-cpp-python)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49276630) · [2](https://news.ycombinator.com/item?id=46762322) · [3](https://github.com/abetlen/llama-cpp-python/issues/40) · [4](https://github.com/abetlen/llama-cpp-python/issues/714) · [5](https://github.com/abetlen/llama-cpp-python/issues/243)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46762322) · [2](https://github.com/abetlen/llama-cpp-python/issues/40) · [3](https://github.com/abetlen/llama-cpp-python/issues/714) · [4](https://github.com/abetlen/llama-cpp-python/issues/243)
 
 ### llama.cpp multimodal (libmtmd, llama-server, llama-mtmd-cli)
 
@@ -212,8 +213,9 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** A local model runner with a CLI and REST API and a model library; vision models such as MiniCPM-V are pulled from its library and bundle their projector.
 - **Good at:** Easiest one-command start; hides the mmproj file entirely.
 - **Weak at:** Hides the image-token knobs, so budgeting is harder than in llama-server; the repo page did not describe its own vision engine.
-- **Research note (no link, unverified):** MiniCPM-V's README lists Ollama as a supported deployment path.
+- **What people say:** Commenters are split on Ollama. Some value its ease of switching models, and one says that is the main reason they keep using it. Others dismiss it as a thin wrapper around an outdated vendored copy of llama.cpp. One reverted to an older release to get reproducible output.
 - **Links:** [Repo](https://github.com/ollama/ollama)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49447305) · [2](https://news.ycombinator.com/item?id=44578802) · [3](https://news.ycombinator.com/item?id=44431010) · [4](https://news.ycombinator.com/item?id=45380609)
 - **Popularity:** 188,919 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50728617) · [2](https://news.ycombinator.com/item?id=50728838) · [3](https://news.ycombinator.com/item?id=50729994)
 
@@ -248,9 +250,10 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Dense vision-language model; 19.8 GB Q4_K_M plus the mmproj projector and image-token budget.
 - **Good at:** Document and screenshot understanding.
 - **Weak at:** Large image budgets push it past 24 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the F32 or F16 vision projector file helps, and replies say BF16 or F16 is enough. A llama.cpp error with all projector files turned out to come from a wrong model filename, and the projector files worked once the right model was used.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
+- **Discussion:** [1](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/1) · [2](https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/2)
 - **Popularity:** 31 Hugging Face likes · 28,606 recent downloads · licence on record: apache-2.0
 
 ### vLLM multimodal inputs

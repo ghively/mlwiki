@@ -2145,13 +2145,15 @@
      "does": "Reads cropped single-system images of rendered guitar tablature (Guitar Pro, alphaTab, MuseScore-style) into Tabbox tokens covering bars, durations, tuplets, tuning, capo and techniques. Has a Space demo.",
      "good_at": "Clean digital tab renders.",
      "weak_at": "Not a general OCR; photos and hand-drawn tab are out of scope.",
-     "people_say": "No outside reports.",
+     "people_say": "One thread asks about licence terms, since the page lists 'other' and no licence file is in the GitHub repo, and the maintainer says it can be used for side projects. The maintainer also notes the model is less accurate on arbitrary photos than on rendered PDF tabs.",
      "links": {
       "hf": "https://huggingface.co/kk9293/guitar-tab-omr",
       "repo": "https://github.com/LIU9293/guitar-tab-omr"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/kk9293/guitar-tab-omr/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PDF-to-GP5",
@@ -2855,11 +2857,16 @@
      "does": "Hybrid Mamba and transformer MoE model with a 131,072-token context in its config; its memory use grows slowly with context.",
      "good_at": "Long documents with a light KV cache; enterprise-friendly licence.",
      "weak_at": "Less community tooling than Qwen or Gemma.",
-     "people_say": "No forum feedback read.",
+     "people_say": "One thread reports that mlx-lm benchmarks use about 24 GB of RAM even on a short prompt, and the discussion links the cause to the SSD prefill method, with a pull request that chunks context. Another thread reports that LM Studio ended a session with a model failure, and the maintainers ask for the prompt and settings. One review praises speed on a 24 GB laptop but finds answers too long.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/1",
+      "https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/2",
+      "https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Falcon-H1 (up to 7B)",
@@ -2878,12 +2885,14 @@
      "does": "Hybrid attention plus Mamba family with a 262,144-token context in its config, including tiny 90M and 0.5B variants.",
      "good_at": "Very small and long-context-friendly variants.",
      "weak_at": "Custom licence terms.",
-     "people_say": "No forum feedback read.",
+     "people_say": "A long third-party write-up benchmarks Falcon-H1-7B against Falcon3-7B on a single 24 GB GPU and shares a vLLM max-sequences tip. A reply notes that Arabic text uses more tokens with most tokenizers.",
      "links": {
       "hf": "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "RWKV-7 G1",

@@ -369,11 +369,17 @@
      "does": "Multimodal safety classifier for prompts and responses.",
      "good_at": "Image + text moderation in one model; 24 GB bf16 (a w4a16 quant exists, ~8 GB, under band).",
      "weak_at": "Large for a classifier; licence restrictions.",
-     "people_say": "no thread read",
+     "people_say": "Several threads report errors running Llama Guard 4 with vLLM and with transformers, including a ZeroDivisionError and a TypeError in the cache code, and one thread says a specific preview build of transformers got the example running. Users ask how to apply custom safety categories, since the category-passing method used with the earlier Llama Guard 3 appears to no longer work as expected. One thread asks whether it can classify image-only inputs, and maintainers say it is not meant for that.",
      "links": {
       "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/14",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/17",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/21",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/15"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ShieldGemma-27B (Q4, approx)",
@@ -428,11 +434,14 @@
      "does": "Scalar reward model for ranking responses (bf16 is 54.5 GB; Q4 footprint estimated).",
      "good_at": "Preference scoring.",
      "weak_at": "Superseded by Skywork-Reward-V2 line (smaller).",
-     "people_say": "no thread read",
+     "people_say": "One thread reports that the sample code did not reproduce the published scores and gave NaN values when loaded in float16. Maintainers replied that their results held on several machines and recommended pinned package versions and bfloat16 with flash attention.",
      "links": {
       "hf": "https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

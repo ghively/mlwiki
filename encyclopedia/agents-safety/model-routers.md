@@ -106,8 +106,9 @@ There is no open router that reliably predicts query difficulty across domains, 
 - **What it does:** A bidirectional encoder fine-tuned from LFM2.5-Encoder-350M that scores one prompt against a list of user-defined routing lanes in a single pass, so a caller can pick a route without a generative model.
 - **Good at:** Zero-shot routing with lane names written as free text, in one forward pass on a CPU.
 - **Weak at:** Routing quality depends on how the lanes are worded; it is a router, not a general classifier, and its custom licence has terms to read before commercial use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks for a GGUF build of the model, and a second commenter agrees.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Prompt-Router) · [Home](https://docs.liquid.ai/lfm/getting-started/welcome)
+- **Discussion:** [1](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Prompt-Router/discussions/2)
 
 ### LLMRouter
 

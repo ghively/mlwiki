@@ -112,8 +112,9 @@ No pretrained, permissively licensed, microcontroller-sized machine-sound anomal
 - **What it does:** General-purpose outlier detectors trained on 'normal' feature vectors (spectral bands, RMS, crest factor); PyOD 3 bundles dozens of algorithms and now ships agentic helpers.
 - **Good at:** Strong baseline for vibration features on a cheap gateway; trivial to run and explain.
 - **Weak at:** Needs sensible features; not directly an MCU deployment.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to interpret the -1 and 1 labels from scikit-learn's Isolation Forest and how to tune it. Others ask whether training data must be outlier-free, and one reports that GridSearchCV fails because the estimator has no score method. One thread asks how to convert threshold arrays to float32 in a fitted tree.
 - **Links:** [Repo](https://github.com/yzhao062/pyod) · [Home](https://github.com/scikit-learn/scikit-learn)
+- **Discussion:** [1](https://stackoverflow.com/questions/45955186) · [2](https://stackoverflow.com/questions/43063031) · [3](https://stackoverflow.com/questions/58186702) · [4](https://stackoverflow.com/questions/41111084)
 - **Popularity:** 10,112 GitHub stars · licence on record: BSD-2-Clause
 
 ### MLPerf Tiny anomaly detection reference (ToyADMOS autoencoder)

@@ -68,9 +68,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** An open-weight mixture-of-experts model with adjustable reasoning effort, released by OpenAI.
 - **Good at:** Light memory use for the class; runs on a 16 GB machine with the weights alone.
 - **Weak at:** Usage policy applies on top of Apache-2.0; output style differs from other open chat models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Two 2026 threads share self-run agentic coding tests of this model, reporting stronger results on console-app tasks than on GUI (WinForms) tasks when run through Ollama. One thread praises the model as a strong choice for 16 GB consumer cards and asks when a successor will arrive.
 - **Links:** [Hugging Face](https://huggingface.co/openai/gpt-oss-20b)
 - **Family** (as declared on Hugging Face): others here built on it: [gpt-oss-safeguard-20b](../agents-safety/safety-and-content-moderation-guards.md#gpt-oss-safeguard-20b)
+- **Discussion:** [1](https://huggingface.co/openai/gpt-oss-20b/discussions/278) · [2](https://huggingface.co/openai/gpt-oss-20b/discussions/279) · [3](https://huggingface.co/openai/gpt-oss-20b/discussions/265)
 - **Popularity:** 5,270 Hugging Face likes · 5,330,788 recent downloads · licence on record: apache-2.0
 
 ### Magistral Small 2509
@@ -93,9 +94,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A 24B dense instruction model from Mistral AI with image input in some builds.
 - **Good at:** Permissive licence and a dense 24B model that leaves room for context on a 24 GB card.
 - **Weak at:** Dense models at this size are slower than the 3B-active mixture-of-experts options.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for an AWQ quantization, and a reply says the AWQ tools do not yet support vision models. One thread reports that VRAM use is higher than the prior 3.1 release, needing two H100s instead of one. Other threads cover multi-image chat with different image sizes, which config files to copy from 3.1, and loading in vLLM with the mistral tokenizer mode.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-3.1-24B-Base-2503](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Base-2503); others here built on it: [Cydonia-24B-v4.3](../mid-size-single-job-llms/creative-writing-and-roleplay.md#cydonia-24b-v43), [Magistral Small 1.2 (2509, vision reasoning)](../mid-size-single-job-llms/mid-size-vision-language-models.md#magistral-small-12-2509-vision-reasoning), [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/document-ocr-and-parsing-small-vlms.md#mistral-small-32-24b-instruct-q8_0)
+- **Discussion:** [1](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/8) · [2](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/32) · [3](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/14) · [4](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/7)
 - **Popularity:** 631 Hugging Face likes · 112,298 recent downloads · licence on record: apache-2.0
 
 ### NVIDIA Nemotron 3 Nano 30B-A3B
@@ -163,8 +165,9 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** The reasoning-focused 2507 Qwen3 mixture-of-experts model that writes long thinking traces.
 - **Good at:** Multi-step maths, planning and code reasoning on a 24 GB card in 4-bit form.
 - **Weak at:** Long traces make responses slow; uses many tokens per answer.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that a 4-bit quant scored low on a benchmark until the maximum output token limit was raised, and discuss whether Unsloth's dynamic quant performs better. One thread reports missing think tags when the jinja chat template is not used, and another reports gibberish output from an IQ4_NL build in llama.cpp on several backends. After a re-upload that removed a think token, the maintainers say other inference engines should work.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF)
+- **Discussion:** [1](https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/3) · [2](https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/1) · [3](https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/2) · [4](https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/4)
 
 ### Qwen3-32B
 
@@ -173,9 +176,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A dense 32B Qwen3 model with thinking and direct modes.
 - **Good at:** A capable general dense model that fits a 24 GB card in 4-bit form with a short context.
 - **Weak at:** Heavy for a 24 GB card at long context; slower per token than the mixture-of-experts sibling.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that a very large prompt was answered by the 30B-A3B model but not by the 32B model, and asks for confirmation. Users ask for GPTQ, AWQ and int8 releases for local hardware. One thread criticizes answers on Chinese political topics as censored.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B)
 - **Family** (as declared on Hugging Face): others here built on it: [Goedel-Prover-V2-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-32b-q4_k_m), [Qwen3-32B (Q4_K_M)](../documents-text/summarization.md#qwen3-32b-q4_k_m), [Qwen3-32B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-32b-q4_k_m-gguf)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B/discussions/18) · [2](https://huggingface.co/Qwen/Qwen3-32B/discussions/10) · [3](https://huggingface.co/Qwen/Qwen3-32B/discussions/15)
 
 ### Seed-OSS-36B-Instruct
 
@@ -184,8 +188,9 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A 36B dense instruction model with an adjustable thinking budget, released by ByteDance Seed.
 - **Good at:** Permissive licence and long-context support in a 36B dense model.
 - **Weak at:** At 21.8 GB for the 4-bit file, it leaves the least headroom in this list on a 24 GB card.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask why the chat template mixes Chinese and English, and a maintainer says the Chinese text is in comments and is intended. Questions ask about the training lineage (a maintainer says Instruct was trained on top of Base), a vLLM error about a marlin_qqq_gemm operator, and where the inference scripts are (in the companion GitHub repository).
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
+- **Discussion:** [1](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/8) · [2](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/17) · [3](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/4) · [4](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/27)
 - **Popularity:** 506 Hugging Face likes · 51,085 recent downloads · licence on record: apache-2.0
 
 ### Trinity Mini (Arcee AI, 26B MoE)
@@ -215,9 +220,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A 27B instruction-tuned Gemma 3 model with image input.
 - **Good at:** Mature chat model with broad runtime support.
 - **Weak at:** Succeeded by Gemma 4 in this size band; Gemma terms apply and the Hugging Face files are gated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report vLLM setups that fail with gemma-3-27b-it on multiple GPUs, and one thread reports no output or repeated English output when translating with Gemma 3 12B and 27B on vLLM. Others ask for a status update on a Gemma 4 release, and ask what the it and pt suffixes mean; the answer is that it is instruction-tuned and pt is pretrained.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-27b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt); others here built on it: [Gemma 3 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-3-27b-it-q4_k_m)
+- **Discussion:** [1](https://huggingface.co/google/gemma-3-27b-it/discussions/70) · [2](https://huggingface.co/google/gemma-3-27b-it/discussions/100) · [3](https://huggingface.co/google/gemma-3-27b-it/discussions/81) · [4](https://huggingface.co/google/gemma-3-27b-it/discussions/79)
 - **Popularity:** 2,081 Hugging Face likes · 194,874 recent downloads · licence on record: gemma
 
 ### Reka Flash 3 (21B)

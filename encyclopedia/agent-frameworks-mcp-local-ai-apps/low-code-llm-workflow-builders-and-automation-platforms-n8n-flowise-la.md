@@ -83,8 +83,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Python visual framework for building LLM apps as component graphs. Each flow can also be exposed as an MCP server, and it can connect to external MCP servers as a client.
 - **Good at:** Exposing a visual flow as a tool for other agents over MCP; running locally with a single uv command; Python extensibility.
 - **Weak at:** Release cadence is fast, so flows and components can break between versions; the Python dependency tree is large for a small machine.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to authenticate a Vertex AI model, with one thread reporting an 'Unable to authenticate' error, and whether custom Python modules can be used in the hosted version, which cannot install them. Other threads report a basic chat flow stuck at 'thinking' and vectors that are not stored in Weaviate.
 - **Links:** [Repo](https://github.com/langflow-ai/langflow) · [Home](https://docs.langflow.org/)
+- **Discussion:** [1](https://stackoverflow.com/questions/78663098) · [2](https://stackoverflow.com/questions/79185191) · [3](https://stackoverflow.com/questions/76848383) · [4](https://stackoverflow.com/questions/78672027)
 
 ### n8n
 
@@ -93,8 +94,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Node-based workflow automation with a large library of service integrations, a code node for custom logic, and LLM and agent nodes. It can be self-hosted with Docker and paired with a model server such as Ollama.
 - **Good at:** Wiring business apps, webhooks and schedules into flows; mixing no-code nodes with short scripts; keeping data on the host it runs on.
 - **Weak at:** The fair-code licence limits offering it as a paid hosted service, so it is not plain open source. Model serving is a separate process, so the flow engine alone does not make a local model run.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that n8n's Microsoft nodes still show 'Need admin approval' after admin consent, and another asks why the LinkedIn rw_organization_admin scope is unavailable for OAuth. Other questions ask about deploying n8n to Heroku and about a custom node's credential test function.
 - **Links:** [Home](https://docs.n8n.io/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79746586) · [2](https://stackoverflow.com/questions/79476435) · [3](https://stackoverflow.com/questions/61228036) · [4](https://stackoverflow.com/questions/75109822)
 
 ### Node-RED
 

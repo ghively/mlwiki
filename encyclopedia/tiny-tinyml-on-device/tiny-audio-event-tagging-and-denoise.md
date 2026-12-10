@@ -132,8 +132,9 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 - **What it does:** A full-band 48 kHz speech isolation model that removes background noise and other voices. It ships as an offline model for recordings and a causal streaming model with 20 ms of look-ahead for live audio, both installed from a Python package.
 - **Good at:** Cleaning recorded speech before publication or dataset curation, and cleaning live streams with the realtime checkpoint. The model card says it keeps the speaker's timbre.
 - **Weak at:** It is a speech isolation and denoising model, not a general sound-event tagger, so it does not label non-speech sounds.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that v1 leaves much of the room echo behind on reverberant audio, and the maintainers say dereverberation will be handled by a separate restoration model. Users report very slow runs on Windows, which a maintainer traces to a CPU-only PyTorch install, and one user says reinstalling a CUDA build fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator) · [Home](https://pypi.org/project/inworld-voice-isolation/)
+- **Discussion:** [1](https://huggingface.co/inworld/voice-isolator/discussions/3) · [2](https://huggingface.co/inworld/voice-isolator/discussions/1)
 
 ### LAION-CLAP (clap-htsat-fused)
 

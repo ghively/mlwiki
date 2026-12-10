@@ -380,11 +380,17 @@
      "does": "A fine-tuning and local-run toolkit (now with a local UI) that makes LoRA/QLoRA and full tuning of 270M-4B models fit on consumer GPUs; publishes quantized GGUF/MLX builds of the small bases above.",
      "good_at": "Getting a small student trained on a single consumer GPU with low memory use.",
      "weak_at": "It is a trainer, not a teacher-data pipeline; you still need to generate the synthetic task data.",
-     "people_say": "No forum thread read for this entry; the repo is among the most-starred in this category.",
+     "people_say": "Users ask how to create embeddings from a 4-bit Unsloth model with LangChain, and one reports the error \"LlamaForCausalLM has no attribute max_seq_length\" when loading a saved PEFT model for streaming. Other questions cover saving and loading a PEFT model with resized token embeddings, and one reports that save_pretrained_gguf does not find llama.cpp on an Azure VM.",
      "links": {
       "repo": "https://github.com/unslothai/unsloth"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78634439",
+      "https://stackoverflow.com/questions/78763914",
+      "https://stackoverflow.com/questions/79633111",
+      "https://stackoverflow.com/questions/79630930"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -937,11 +943,16 @@
      "does": "The runtime most ToF/thermal gesture CNNs are exported to when not using a vendor SDK; runs int8 models in tens of kilobytes of RAM.",
      "good_at": "Deploying small quantized CNNs trained on 8x8 or 32x24 frames to Cortex-M and ESP32 boards.",
      "weak_at": "Limited operator set; no training tooling of its own.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask how to convert a .tflite file into a C source array on Windows without xxd, whether ops such as Flatten are supported, and how to create interpreter objects without a default constructor. One thread reports a crash when running a custom model.",
      "links": {
       "repo": "https://github.com/tensorflow/tflite-micro"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/73301347",
+      "https://stackoverflow.com/questions/57885835",
+      "https://stackoverflow.com/questions/62580548"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1077,11 +1088,14 @@
      "does": "Firmware patch to extract CSI from Broadcom Wi-Fi chips such as the Raspberry Pi's built-in radio, with community decoders (nexcsi, picsi) and a visualiser.",
      "good_at": "Cheap CSI capture on Raspberry Pi 4 and phone-class Broadcom chips for research.",
      "weak_at": "Chip- and firmware-version specific; tooling is research-grade.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks how to stream Nexmon CSI captures live from a phone to a PC over USB instead of writing tcpdump captures to a file.",
      "links": {
       "repo": "https://github.com/seemoo-lab/nexmon_csi"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/76502973"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Linux 802.11n CSI Tool",
@@ -1446,11 +1460,14 @@
      "does": "Madgwick/Mahony-style sensor fusion in MicroPython for pyboard and ESP boards. Last push Aug 2020.",
      "good_at": "Yaw/pitch/roll from MicroPython without writing C.",
      "weak_at": "Slow on small MCUs; no recent updates.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks how to replace the pyboard timing calls in the fusion code so it runs under plain Python 2.7.",
      "links": {
       "repo": "https://github.com/micropython-IMU/micropython-fusion"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/33685441"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Adafruit AHRS",
@@ -2017,11 +2034,17 @@
      "does": "A framework for machine learning and computations on decentralised data with a federated core language and simulation runtime.",
      "good_at": "Research simulations and algorithm prototyping in TensorFlow.",
      "weak_at": "TensorFlow-only; more simulation than production deployment.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask how to federate custom Keras models with tff.learning.from_keras_model, especially models with several inputs and DenseFeature layers. Other questions cover loading Fashion-MNIST or EMNIST client data and controlling the level of non-IID heterogeneity.",
      "links": {
       "repo": "https://github.com/google-parfait/tensorflow-federated"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/55434004",
+      "https://stackoverflow.com/questions/61458419",
+      "https://stackoverflow.com/questions/64760396",
+      "https://stackoverflow.com/questions/64970504"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FedScale",
@@ -2061,11 +2084,15 @@
      "does": "Trains PyTorch models with differential privacy, often combined with FL for privacy guarantees.",
      "good_at": "Adding per-sample gradient clipping and noise with little code change.",
      "weak_at": "Slower and more memory-hungry than ordinary training; accuracy costs from the privacy budget.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks how DPSGD noise fits into federated training with Opacus. Another reports a RecursionError when wrapping a PyTorch Lightning model with the PrivacyEngine.",
      "links": {
       "repo": "https://github.com/meta-pytorch/opacus"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/73502727",
+      "https://stackoverflow.com/questions/79573774"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mlx-lm (LoRA fine-tuning on Apple silicon)",
@@ -2153,11 +2180,17 @@
      "does": "Local training and run UI and library that lets consumer GPUs fine-tune small LMs with low memory; the common choice for personal-machine tuning.",
      "good_at": "Low-VRAM LoRA/QLoRA fine-tuning on a single consumer GPU.",
      "weak_at": "Single-machine training; not federated.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "Users ask how to load Unsloth-trained 4-bit or PEFT models with other libraries, and how to save and load models with resized token embeddings. Several threads report attribute errors after loading, and others report that GGUF export cannot find llama.cpp.",
      "links": {
       "repo": "https://github.com/unslothai/unsloth"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78634439",
+      "https://stackoverflow.com/questions/78763914",
+      "https://stackoverflow.com/questions/79633111",
+      "https://stackoverflow.com/questions/79630930"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

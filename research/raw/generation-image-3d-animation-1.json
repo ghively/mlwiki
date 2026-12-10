@@ -3868,11 +3868,14 @@
      "does": "Tileable material generator with sketch, text, image and palette inputs.",
      "good_at": "MIT, controllable.",
      "weak_at": "Old, small.",
-     "people_say": "Little discussion.",
+     "people_say": "One thread asks whether a ComfyUI extension built for the older MatForger repo works with this model, and the author replies that the architecture is the same and the successor StableMaterials should be compatible.",
      "links": {
       "hf": "https://huggingface.co/gvecchio/MatFuse"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/gvecchio/MatFuse/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ubisoft Generative Base Material (texture stage)",

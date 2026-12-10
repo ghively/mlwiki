@@ -38,8 +38,9 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **What it does:** Takes SONAR sentence embeddings of the source and the translation and predicts a similarity score on the XSTS 1-5 scale. Text and speech embeddings are interchangeable, so it also scores speech translation.
 - **Good at:** The one open QE option that works for speech translation as well as text; fast once embeddings are computed.
 - **Weak at:** Needs the SONAR toolkit and its encoders; card does not list languages or size; non-commercial; embedding-based, so subtle fluency errors are easy to miss.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how the CC-BY-NC-4.0 license on the checkpoints relates to the MIT license on the code repository, and whether commercial use is allowed. Replies explain that MIT covers the repository code while CC-BY-NC-4.0 covers the checkpoints.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/blaser-2.0-qe)
+- **Discussion:** [1](https://huggingface.co/facebook/blaser-2.0-qe/discussions/2)
 - **Popularity:** 11 Hugging Face likes · licence on record: cc-by-nc-4.0
 
 ### CometKiwi (wmt22-cometkiwi-da)

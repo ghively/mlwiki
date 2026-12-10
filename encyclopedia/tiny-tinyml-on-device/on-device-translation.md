@@ -262,9 +262,10 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** A 7B translation specialist for Iberian and European languages with GGUF builds.
 - **Good at:** Strong for Catalan, Spanish, Portuguese and other Iberian languages.
 - **Weak at:** GPL-3.0 copyleft; small user base.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the model repeats the user's messages when run in LM Studio and GPT4All. The maintainers say it was tested with Transformers and vLLM and suspect the chat template in the local app; a later reply says LM Studio on macOS gave correct results.
 - **Links:** [Hugging Face](https://huggingface.co/BSC-LT/salamandraTA-7B-instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [BSC-LT/salamandra-7b](https://huggingface.co/BSC-LT/salamandra-7b)
+- **Discussion:** [1](https://huggingface.co/BSC-LT/salamandraTA-7B-instruct/discussions/4)
 - **Popularity:** 30 Hugging Face likes · 1,399 recent downloads · licence on record: gpl-3.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “It lacks chat capabilities and has not been trained with any chat instructions.” [source](https://huggingface.co/BSC-LT/salamandraTA-7B-instruct)
 
@@ -287,8 +288,9 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** 7B multilingual translation model tuned with reinforcement learning, with GGUF builds.
 - **Good at:** High interest (hundreds of likes) as a dedicated translator.
 - **Weak at:** Custom licence terms.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report vLLM compatibility trouble, including PyTorch version conflicts and a BeamSearchParams error on a recent vLLM release. Other threads say that long inputs produce only a short output and that chain-of-thought output cannot be switched off through the prompt; the maintainers advise keeping inputs near 1k tokens. One thread asks which data the model was trained on.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B)
+- **Discussion:** [1](https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/20) · [2](https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/17) · [3](https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/10) · [4](https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/8)
 - **Popularity:** 302 Hugging Face likes · 709 recent downloads · licence on record: other
 
 ### Tiny Aya (global, earth, fire, water)
@@ -310,9 +312,10 @@ No small, permissively licensed speech-to-speech translator; few good small mode
 - **What it does:** Open translation and multilingual LLM for translation-related tasks such as post-editing, with GGUF builds.
 - **Good at:** Strong translation-focused fine-tune that fits a 16 GB machine when quantised.
 - **Weak at:** Non-commercial and share-alike licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread praises the open translation-focused model and says small LLMs often underperform on targets other than English or Chinese. A later post reports promising first results on a long passage.
 - **Links:** [Hugging Face](https://huggingface.co/Unbabel/Tower-Plus-9B)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-9b](https://huggingface.co/google/gemma-2-9b)
+- **Discussion:** [1](https://huggingface.co/Unbabel/Tower-Plus-9B/discussions/1)
 - **Popularity:** 43 Hugging Face likes · 8,413 recent downloads · licence on record: cc-by-nc-sa-4.0
 
 ### TranslateGemma (4B and 12B)

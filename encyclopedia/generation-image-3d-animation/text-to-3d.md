@@ -139,8 +139,9 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** Turns a text scene description into a standalone Three.js HTML file that can be opened in a browser and explored.
 - **Good at:** Writing interactive Three.js scenes in one HTML file, often using fewer output tokens than the base model in the author's tests.
 - **Weak at:** Early preview with a small set of tested scenes; the author reports some scenes still fail the browser check, and the model is large for a small-model encyclopedia.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a smaller quant for 12 GiB cards and for the LoRA adapter without the merge, and the author uploads both. One user asks about the training method for a similar Blender model and gets a reply asking how much RAM they have.
 - **Links:** [Hugging Face](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder)
+- **Discussion:** [1](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder/discussions/3) · [2](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder/discussions/4) · [3](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder/discussions/6)
 
 ### Maris3D SLM Blender 0.5B
 
@@ -225,7 +226,9 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 - **What it does:** Image-to-3D flow-matching transformer on sparse O-Voxel latents producing PBR textured meshes up to 1536^3; README requires an NVIDIA GPU with at least 24 GB, Linux only.
 - **Good at:** Arbitrary topology and PBR materials with transparency.
 - **Weak at:** CUDA/Linux only; small holes in raw meshes.
+- **What people say:** Users report ComfyUI errors about an invalid repo id, and one thread traces it to mixing a community TRELLIS.2 build with the Microsoft release, which was resolved. Some threads mention partial downloads that were fixed by downloading the files manually. One thread reports internal parallel faces in the generated GLB meshes, and the poster says they found a solution.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/TRELLIS.2-4B) · [Repo](https://github.com/microsoft/TRELLIS.2) · [Paper](https://arxiv.org/abs/2512.14692) · [Home](https://microsoft.github.io/TRELLIS.2)
+- **Discussion:** [1](https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/11) · [2](https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/12)
 - **Popularity:** 13,379 GitHub stars · 1,572 Hugging Face likes · 2,403,400 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “For applications requiring strictly watertight geometry (e.g., 3D printing), we provide accompanying mesh post-processing scripts, such as hole-filling algorithms.” [source](https://huggingface.co/microsoft/TRELLIS.2-4B)
 - **Discussions that name it:** [1](https://github.com/microsoft/TRELLIS.2/issues/4) · [2](https://github.com/microsoft/TRELLIS.2/issues/74) · [3](https://github.com/microsoft/TRELLIS.2/issues/22) · [4](https://github.com/microsoft/TRELLIS.2/issues/21) · [5](https://github.com/microsoft/TRELLIS.2/issues/19)

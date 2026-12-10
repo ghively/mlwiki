@@ -105,8 +105,9 @@ No open model both listens to a live instrument and plays a stylistically matche
 - **What it does:** Open-weights live music model that streams a synchronized audio accompaniment while it listens to a live audio input. It is the successor of Magenta RealTime 2 and is steered by live audio rather than mainly by style prompts.
 - **Good at:** Low-latency accompaniment that responds to live audio input, which the model card presents as its main purpose.
 - **Weak at:** Trained mostly on instrumental stock music, so vocals are not its focus. The model card does not name inference hardware, and its evaluation numbers were deferred to a later technical report.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A comment in a thread about a community demo reports a 404 page for the demo link.
 - **Links:** [Hugging Face](https://huggingface.co/google/magenta-realtime-3) · [Home](https://magenta.withgoogle.com/magenta-realtime-3)
+- **Discussion:** [1](https://huggingface.co/google/magenta-realtime-3/discussions/1)
 
 ### Magenta.js (MusicRNN, ImprovRNN, Piano Genie, MusicVAE)
 

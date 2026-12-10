@@ -68,8 +68,9 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** A scorer that adds two small projection heads on a frozen Qwen3-8B encoder and ranks candidate actions or tool calls for a given state using contrastive similarity. It is served through a companion Python package together with a separate vLLM encoder server.
 - **Good at:** Ranking many candidate actions for one state, where action and state embeddings are encoded separately and can be reused.
 - **Weak at:** Built for agent action ranking rather than general document search, and it needs a second model server running alongside it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks why the model uses Qwen3-8B as its base, and the reply clarifies that Qwen3-8B serves only as a frozen encoder.
 - **Links:** [Hugging Face](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B) · [Home](https://contrastive-lm.notion.site)
+- **Discussion:** [1](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B/discussions/3)
 
 ### ctxl-rerank-v2-instruct-multilingual
 
@@ -273,8 +274,10 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **What it does:** Text cross-encoder-style reranker built on Qwen3-8B.
 - **Good at:** Multilingual reranking at full precision (about 16.4 GB weights); instruction-aware.
 - **Weak at:** Q8/Q4 variants fit in under 16 GB, so the band only applies to bf16 serving.
+- **What people say:** Users report errors when starting the reranker under vLLM, and a reply asks which vLLM version is used. Questions ask whether the reranker can be fine-tuned, and a comment points to SWIFT with pointwise and listwise options. Users ask for a rerank score API, and a reply says it is now supported.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Reranker-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-Reranker-8B/discussions/2) · [2](https://huggingface.co/Qwen/Qwen3-Reranker-8B/discussions/5) · [3](https://huggingface.co/Qwen/Qwen3-Reranker-8B/discussions/1)
 - **Popularity:** 292 Hugging Face likes · 57,984 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44753164)
 

@@ -77,11 +77,15 @@
      "does": "Open speech recognition model that the maker describes as handling Mandarin, English and Cantonese, including quiet or low-volume speech.",
      "good_at": "Chinese and Cantonese dialect speech and very quiet audio, according to the model card.",
      "weak_at": "Covers only English and Chinese in its card; the card's own benchmark claims are not repeated here.",
-     "people_say": "",
+     "people_say": "Users welcome the MIT-licensed release and ask for a larger model in the series. One thread asked for a Jinja template file, and the maintainers say it was added.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/2",
+      "https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Granite 4.0 1B Speech",
@@ -100,11 +104,15 @@
      "does": "Compact multilingual speech-language model for speech recognition and speech translation in English, French, German, Spanish, Portuguese and Japanese. It is built by aligning the Granite 4.0 1B base model to speech.",
      "good_at": "Multilingual transcription and speech translation in one small model, with keyword-biased recognition mentioned in the card.",
      "weak_at": "Covers fewer languages than the Cohere models; the card does not give a runtime for dictation apps.",
-     "people_say": "",
+     "people_say": "One thread reports empty transcripts on long recordings, and a reply suggests segmenting with voice activity detection instead of fixed-length chunks. Users note that output from the vLLM setup has no punctuation or capitalization, which the maintainers say is not yet supported.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/3",
+      "https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -128,11 +136,17 @@
      "does": "Vision-language model for document OCR that converts page images into text, with a Markdown or layout-style output. It is the follow-up to DeepSeek-OCR in the same repository line.",
      "good_at": "Document page parsing into text from a single open model card with a Transformers entry point.",
      "weak_at": "Needs custom code from its repository and a GPU-class setup; it is a page model, not a whole archive pipeline.",
-     "people_say": "",
+     "people_say": "Users ask how to run and fine-tune the model, and one asks about running it with vLLM on Kubernetes. A commenter argues the architecture is not novel because the SAM backbone is the real vision encoder, and another asks for a comparison with LightOnOCR-2-1B, which the authors say OmniDocBench does not suit. One thread reports that a community demo was slow until its backend added concurrency and GPUs.",
      "links": {
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/4",
+      "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/9",
+      "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/1",
+      "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qianfan-OCR",
@@ -150,12 +164,18 @@
      "does": "End-to-end document intelligence model covering OCR and document parsing, released with a technical report on arXiv. The card describes it as a unified model rather than a detector plus recognizer pipeline.",
      "good_at": "Parsing scanned and digital documents to structured text in one pass.",
      "weak_at": "Larger than classic OCR engines, so it needs a GPU-class machine and is slower per page.",
-     "people_say": "",
+     "people_say": "Users ask which transformers and vLLM versions to pin, and a maintainer explains that vLLM's default skip_special_tokens setting drops the grounding coordinate tokens from the output. One serve run fails with a tuple-division TypeError that a newer vLLM release resolves. Users also ask how to run it under Ollama or llama.cpp, one thread reports that a GGUF build does not accept images, and another reports weak Hindi and English recognition on handwriting-style images.",
      "links": {
       "hf": "https://huggingface.co/baidu/Qianfan-OCR",
       "paper": "https://arxiv.org/abs/2603.13398"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/8",
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/15",
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/2",
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "NuMarkdown-8B-Thinking",
@@ -173,11 +193,16 @@
      "does": "Vision-language model fine-tuned from Qwen 2.5-VL 7B to turn documents into clean Markdown, producing reasoning tokens about page layout before the Markdown output. Its card aims it at RAG ingestion.",
      "good_at": "Documents with unusual layouts and complex tables, according to the card.",
      "weak_at": "Reasoning output makes it slower than non-thinking OCR models; its metadata lists NuExtract3 as a new version of the line.",
-     "people_say": "",
+     "people_say": "Users report that inference is very slow on large page renders, and maintainers suggest lowering the DPI or min_pixels and using vLLM instead of transformers. Users ask how to handle multi-page PDFs, and the answer given is to split each page and send it separately within the 32k context. One thread reports a vLLM import error that was resolved on the user's side.",
      "links": {
       "hf": "https://huggingface.co/numind/NuMarkdown-8B-Thinking"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/numind/NuMarkdown-8B-Thinking/discussions/4",
+      "https://huggingface.co/numind/NuMarkdown-8B-Thinking/discussions/7",
+      "https://huggingface.co/numind/NuMarkdown-8B-Thinking/discussions/6"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

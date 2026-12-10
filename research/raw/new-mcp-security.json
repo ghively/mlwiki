@@ -333,12 +333,16 @@
      "does": "Open-source identity and OAuth 2.0 / OpenID Connect server. Issues the access tokens an MCP server checks as an OAuth 2.1 resource server.",
      "good_at": "Mature, widely deployed; fits the MCP authorization model where the server only validates tokens issued elsewhere.",
      "weak_at": "Heavy (Java) to run for a single laptop. Whether its client registration meets what MCP clients expect (dynamic registration or Client ID Metadata Documents) was not tested here.",
-     "people_say": "",
+     "people_say": "Users ask where the OAuth 2.0 authorization, token and OpenID Connect userinfo endpoints are in a Keycloak realm. Another asks how to map legacy per-capability permissions onto Keycloak resources and scopes.",
      "links": {
       "home": "https://www.keycloak.org/",
       "paper": "https://www.keycloak.org/docs/latest/server_admin/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/28658735",
+      "https://stackoverflow.com/questions/42186537"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ory Hydra",
@@ -380,12 +384,15 @@
      "does": "Login portal and forward-auth gateway for self-hosted services; also works as an OpenID Connect provider for applications.",
      "good_at": "Lightweight; adds two-factor sign-in in front of an MCP HTTP endpoint without changing the server.",
      "weak_at": "Designed for a small home or team setup, not as a full multi-tenant identity platform. OAuth details for MCP clients need checking against the spec.",
-     "people_say": "",
+     "people_say": "One thread asks how to store and mount self-signed certificate and key pairs for encrypting traffic between containers such as Redis and Authelia.",
      "links": {
       "home": "https://www.authelia.com/",
       "paper": "https://www.authelia.com/integration/openid-connect/introduction/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/67108184"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ZITADEL",
@@ -402,11 +409,16 @@
      "does": "Identity and access platform with OpenID Connect and OAuth 2.0 support, self-hostable.",
      "good_at": "Full identity product with organisations and projects, so it can cover multi-team MCP access.",
      "weak_at": "Licence is the trap: if the licence is AGPL, offering it as a hosted service carries obligations. Heavier to run than Authelia or Hydra.",
-     "people_say": "",
+     "people_say": "Users ask where to get the AES encryption key for the Go login example, and one thread reports an 'invalid key size' error when the key is left empty. Other threads report OpenID Connect problems with the Rust openidconnect crate, an audience check failure, and a 301 redirect error when using NextAuth.",
      "links": {
       "home": "https://zitadel.com/docs"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78080163",
+      "https://stackoverflow.com/questions/76217815",
+      "https://stackoverflow.com/questions/74975413"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Logto",
@@ -444,11 +456,16 @@
      "does": "Lightweight virtual machine monitor that starts microVMs with their own guest kernel, used to run untrusted code or a single MCP server behind a hard boundary.",
      "good_at": "Strongest isolation of the options here, since the guest has its own kernel; fast start for short-lived sandboxes.",
      "weak_at": "Needs KVM access on the host, so it is not usable on many laptops or inside plain containers. Building the MCP plumbing around it is manual.",
-     "people_say": "",
+     "people_say": "Users ask how Firecracker differs from gVisor and Ignite, and how to build a custom kernel and ext4 root filesystem for a microVM. One question asks whether Firecracker can replace Docker in GitLab CI.",
      "links": {
       "home": "https://firecracker-microvm.github.io/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/56996602",
+      "https://stackoverflow.com/questions/53938944",
+      "https://stackoverflow.com/questions/59549662"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "gVisor",

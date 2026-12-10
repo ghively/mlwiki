@@ -223,7 +223,9 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **What it does:** A context-aware spell checker that ranks candidate corrections with a trigram language model, with Python, Java and Swig bindings.
 - **Good at:** Uses surrounding words to choose among candidates; trains on your own corpus.
 - **Weak at:** Last pushed 2024; model files are large; not neural.
+- **What people say:** Users report pip installation failing on macOS Big Sur even with SWIG installed through Homebrew, and ask how to train it for a non-Latin language such as Hindi, including what to use in place of the English alphabet file.
 - **Links:** [Repo](https://github.com/bakwc/JamSpell)
+- **Discussion:** [1](https://stackoverflow.com/questions/68589256) · [2](https://stackoverflow.com/questions/65758602)
 - **Popularity:** 666 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/bakwc/JamSpell/issues/133) · [2](https://github.com/bakwc/JamSpell/issues/65) · [3](https://github.com/bakwc/JamSpell/issues/24) · [4](https://github.com/bakwc/JamSpell/issues/53) · [5](https://github.com/bakwc/JamSpell/issues/6)
 

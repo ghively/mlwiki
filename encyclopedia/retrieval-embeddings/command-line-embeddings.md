@@ -73,10 +73,10 @@ No open, ungated embedding model trained on Linux/macOS shell commands or PowerS
 - **What it does:** Fast Levenshtein, Jaro-Winkler and token-set string similarity in Python.
 - **Good at:** Cheap near-duplicate matching of command lines at log scale.
 - **Weak at:** Pure string distance.
-- **Research note (no link, unverified):** A default first pass before reaching for embeddings.
+- **What people say:** Commenters describe it as a clean C and Python integration whose algorithms are easy to check against published pseudocode, and say it is a lot faster than fuzzywuzzy, which it can be swapped in for.
 - **Links:** [Repo](https://github.com/rapidfuzz/RapidFuzz)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41187129) · [2](https://news.ycombinator.com/item?id=26259678)
 - **Popularity:** 4,234 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41187129) · [2](https://news.ycombinator.com/item?id=26259678)
 
 ### SecureBERT 2.0 bi-encoder
 

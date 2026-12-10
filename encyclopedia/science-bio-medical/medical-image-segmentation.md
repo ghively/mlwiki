@@ -144,7 +144,9 @@ The workhorse is still nnU-Net, a self-configuring U-Net framework that most cha
 - **What it does:** Extracts hand-crafted shape, intensity and texture features from a scan and a mask; a classic non-neural route to tumour characterisation with a standard classifier on top.
 - **Good at:** Reproducible, interpretable features; runs anywhere on CPU.
 - **Weak at:** Features are sensitive to resolution and segmentation differences; development has slowed.
+- **What people say:** Users ask why a package installed with pip cannot be imported under its package name, since the module is imported as radiomics. Other threads report Windows compile failures when building from source with MSVC, Slicer 3D extension errors on macOS, and how to use NIfTI (.nii.gz) masks when the examples expect NRRD files.
 - **Links:** [Repo](https://github.com/AIM-Harvard/pyradiomics)
+- **Discussion:** [1](https://stackoverflow.com/questions/51715784) · [2](https://stackoverflow.com/questions/46016385) · [3](https://stackoverflow.com/questions/48856874) · [4](https://stackoverflow.com/questions/50845524)
 - **Popularity:** 1,471 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/AIM-Harvard/pyradiomics/pull/158) · [2](https://github.com/AIM-Harvard/pyradiomics/issues/360)
 

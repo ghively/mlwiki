@@ -61,8 +61,9 @@ Hosted-first projects make self-hosting hard to confirm: E2B self-hosting needs 
 - **What it does:** Virtual machine monitor on KVM that boots lightweight microVMs and is the base of several agent sandbox products.
 - **Good at:** Small device model with few emulated devices, which keeps the attack surface narrow.
 - **Weak at:** Needs a Linux host with KVM and does not provide a sandbox API by itself, so products built on it need their own orchestration.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how Firecracker differs from gVisor and Ignite, and how to build a custom kernel and ext4 root filesystem for a microVM. One question asks whether Firecracker can replace Docker in GitLab CI.
 - **Links:** [Home](https://aws.amazon.com/fr/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/)
+- **Discussion:** [1](https://stackoverflow.com/questions/56996602) · [2](https://stackoverflow.com/questions/53938944) · [3](https://stackoverflow.com/questions/59549662)
 
 ### Inspect sandbox plugins
 
@@ -153,8 +154,9 @@ Hosted-first projects make self-hosting hard to confirm: E2B self-hosting needs 
 - **What it does:** Web server that starts Jupyter kernels and passes code execution requests from clients to them, which gives code agents stateful Python sessions.
 - **Good at:** Familiar kernel model with state kept between cells, and it works with the standard Jupyter client libraries.
 - **Weak at:** Not a security boundary: kernels run with the host's permissions unless they are wrapped in a container. The last PyPI release is from 2024-03.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to send code for execution to the kernel gateway over websocket, and how to pass and validate POST bodies in an endpoint served from a notebook.
 - **Links:** [Home](https://pypi.org/project/jupyter-kernel-gateway/)
+- **Discussion:** [1](https://stackoverflow.com/questions/48063156) · [2](https://stackoverflow.com/questions/50103156)
 
 ### Open Interpreter
 

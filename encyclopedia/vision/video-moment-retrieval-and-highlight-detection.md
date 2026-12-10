@@ -47,9 +47,10 @@ No easy desktop app for text-query moment search over long local video; DETR-sty
 - **What it does:** General vision-language model with text-timestamp alignment for second-level event localisation in long video; GGUF and FP8 builds are published.
 - **Good at:** Zero-shot moment finding plus describing the video in the same model.
 - **Weak at:** Less specialised than TimeLens fine-tunes; long video needs frame and context budgeting.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the 4B model can run on CPU after 4-bit quantization and whether smaller models will be released. One thread reports a 'header too large' safetensors error when loading the official example, and a reply attributes it to a non-model file being read. Community GGUF conversions have drawn complaints about duplicate copies.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)
 - **Family** (as declared on Hugging Face): others here built on it: [LightNav-0](../robotics-games-simulation/robot-vision-language-action-policies.md#lightnav-0), [TimeLens2 (4B)](../vision/video-moment-retrieval-and-highlight-detection.md#timelens2-4b), [Ops-ColQwen3-4B](../retrieval-embeddings/visual-document-retrieval.md#ops-colqwen3-4b), [Tomoro ColQwen3 Embed 4B](../retrieval-embeddings/visual-document-retrieval.md#tomoro-colqwen3-embed-4b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/discussions/6) · [2](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/discussions/8) · [3](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/discussions/7)
 - **Popularity:** 535 Hugging Face likes · 1,456,342 recent downloads · licence on record: apache-2.0
 
 ### TimeLens (7B and 8B)

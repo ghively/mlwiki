@@ -281,12 +281,16 @@
      "does": "Google's on-device runtime for TensorFlow Lite-format and converted models, with delegates for GPU and NPU hardware.",
      "good_at": "Standard path to run models on Android and embedded devices with NPU delegates.",
      "weak_at": "Conversion from other frameworks adds steps; the LLM-specific path is a separate runtime.",
-     "people_say": "",
+     "people_say": "Users ask how to convert and quantise custom YOLOX models to TFLite, and one reports that the ai-edge-torch tooling needed for this is only available on Linux, which blocks Windows users. Another asks how to call TFLite model signatures such as serving_default through InterpreterApi from Google Play Services, which exposes only run methods.",
      "links": {
       "home": "https://ai.google.dev/edge/litert",
       "pypi": "https://pypi.org/pypi/ai-edge-litert/json"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79710042",
+      "https://stackoverflow.com/questions/79914968"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Core ML Tools",
@@ -334,13 +338,16 @@
      "does": "Extension of Transformers that exports and optimises models for ONNX Runtime, OpenVINO, TensorRT and other backends.",
      "good_at": "Exports Hub models to ONNX and applies graph optimisation or quantisation for a chosen backend.",
      "weak_at": "Each backend has its own export path and coverage limits; it is a wrapper rather than a runtime.",
-     "people_say": "",
+     "people_say": "One thread reports a CSV parsing error, with pyarrow failing to read a value as int64, when running an Optimum Graphcore text-classification example on a local dataset.",
      "links": {
       "home": "https://huggingface.co/docs/optimum/index",
       "repo": "https://github.com/huggingface/optimum",
       "pypi": "https://pypi.org/pypi/optimum/json"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/73292528"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "torch.compile and AOTInductor",

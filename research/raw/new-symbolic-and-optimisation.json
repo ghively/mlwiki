@@ -469,11 +469,15 @@
      "does": "A Python probabilistic logic programming system: logic programs where facts carry probabilities, with marginal inference given evidence and learning from interpretations, via weighted model counting.",
      "good_at": "Mixing rules with uncertainty in small to medium relational models.",
      "weak_at": "Exact inference scales poorly with program size; the code base shows little recent activity.",
-     "people_say": "Widely cited in academic probabilistic-logic work; no forum threads were read.",
+     "people_say": "Users ask how to write a constraint that exactly one element of a list is true in ProbLog or Prolog. One thread asks why a path probability computed by ProbLog differs from a hand calculation on a small probabilistic graph.",
      "links": {
       "repo": "https://github.com/ML-KULeuven/problog"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/36012947",
+      "https://stackoverflow.com/questions/53598659"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Nemo",

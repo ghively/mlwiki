@@ -833,11 +833,14 @@
      "does": "A small end-to-end driving VLA with hierarchical vision-language alignment that outputs trajectories.",
      "good_at": "Very small, so it is among the cheapest driving VLAs to run or fine-tune.",
      "weak_at": "Gated weights; little documentation of real-world behaviour.",
-     "people_say": "No sizeable community threads found.",
+     "people_say": "One thread asks how to request permission to use the model.",
      "links": {
       "hf": "https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/OpenDriveVLA/OpenDriveVLA-0.5B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SimLingo (CarLLaVA)",

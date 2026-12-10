@@ -166,7 +166,9 @@ Little for time-series under distribution shift, and nothing pretrained on Huggi
 - **What it does:** An early Python implementation of the conformal prediction framework for classification and regression, which many later libraries borrowed from.
 - **Good at:** A readable reference implementation.
 - **Weak at:** No push since March 2021; use MAPIE or crepes.
+- **What people say:** One thread reports a 'data must be 1-dimensional' exception when calibrating an inductive conformal predictor on a pandas DataFrame.
 - **Links:** [Repo](https://github.com/donlnz/nonconformist)
+- **Discussion:** [1](https://stackoverflow.com/questions/62535931)
 - **Popularity:** 479 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/donlnz/nonconformist/issues/16) · [2](https://github.com/donlnz/nonconformist/issues/8) · [3](https://github.com/donlnz/nonconformist/issues/18) · [4](https://github.com/donlnz/nonconformist/pull/7)
 

@@ -227,8 +227,9 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A compact speech recognizer from the GLM family aimed at Mandarin, Cantonese and English including low-volume speech.
 - **Good at:** MIT licence; handles quiet or whispered speech better than most small models according to the card.
 - **Weak at:** Few languages; no streaming; modest ecosystem of ports.
-- **Research note (no link, unverified):** Well liked on the Hub (hundreds of likes).
+- **What people say:** Users welcome the MIT-licensed release and ask for a larger model in the series. One thread asked for a Jinja template file, and the maintainers say it was added.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/2) · [2](https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/3)
 - **Popularity:** 389 Hugging Face likes · 22,898 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Specifically trained for "Whisper/Quiet Speech" scenarios.” [source](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
 
@@ -250,9 +251,10 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** A compact speech-language model for multilingual ASR and two-way speech translation in English, French, German, Spanish, Portuguese and Japanese, with keyword-list biasing for names and acronyms.
 - **Good at:** Keyword biasing for jargon and proper names; Apache licence; half the size of the older Granite speech 3.3 2B; runs on modest GPUs or CPU quantized.
 - **Weak at:** Six languages; autoregressive so slower than the CTC sibling; long audio needs chunking.
-- **Research note (no link, unverified):** Frequently downloaded (over 100k recent downloads) with several GGUF conversions by third parties.
+- **What people say:** One thread reports empty transcripts on long recordings, and a reply suggests segmenting with voice activity detection instead of fixed-length chunks. Users note that output from the vLLM setup has no punctuation or capitalization, which the maintainers say is not yet supported.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-1b-speech)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-1b-base](https://huggingface.co/ibm-granite/granite-4.0-1b-base)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/3) · [2](https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/2)
 - **Popularity:** 251 Hugging Face likes · 123,630 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Granite-4.0-1b-speech is a compact and efficient speech-language model, specifically designed for multilingual automatic speech recognition (ASR) and bidirectional automatic speech translation (AST).” [source](https://huggingface.co/ibm-granite/granite-4.0-1b-speech)
 
@@ -263,9 +265,10 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** Speech-to-text and speech translation model built on Granite 3.3 8B.
 - **Good at:** Apache-2.0 enterprise-oriented ASR with translation.
 - **Weak at:** Much heavier than small dedicated ASR models for the same job.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for fine-tuning scripts and for multilingual fine-tuning. One thread reports word insertions and hallucinations under vLLM serving, especially near the end of audio files, and another reports the README prompt makes the model describe the audio instead of transcribing it in about one case in ten.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-speech-3.3-8b)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-3.3-8b-instruct](https://huggingface.co/ibm-granite/granite-3.3-8b-instruct)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/9) · [2](https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/21) · [3](https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/4) · [4](https://huggingface.co/ibm-granite/granite-speech-3.3-8b/discussions/18)
 - **Popularity:** 172 Hugging Face likes · 5,737 recent downloads · licence on record: apache-2.0
 
 ### Granite Speech 5.0 TurboCTC 470M
@@ -581,11 +584,12 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** Wraps faster-whisper with forced alignment for accurate word timestamps and pyannote speaker diarization.
 - **Good at:** Meeting and interview transcripts with who-said-what and tight word timing.
 - **Weak at:** Diarization needs pyannote models that are gated on Hugging Face; Whisper hallucination still applies.
-- **Research note (no link, unverified):** Frequently named as the standard way to get diarized transcripts from Whisper.
+- **What people say:** Commenters value WhisperX for word-level timestamps and speaker labels. One team used it in a ticket-extraction pipeline but found it struggles with overlapping speech and quick language switches. Setup is a common complaint: one says it needs a downgraded FFmpeg, and another notes its pyannote dependency complicates scripted installs.
 - **Links:** [Repo](https://github.com/m-bain/whisperX)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50782795) · [2](https://news.ycombinator.com/item?id=49512830) · [3](https://news.ycombinator.com/item?id=48822845) · [4](https://news.ycombinator.com/item?id=48178641)
 - **Popularity:** 26,435 GitHub stars · licence on record: BSD-2-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository provides fast automatic speech recognition (70x realtime with large-v2) with word-level timestamps and speaker diarization.” “WhisperX uses dynamic programming for phoneme alignment.” [source](https://github.com/m-bain/whisperX)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50557135) · [2](https://news.ycombinator.com/item?id=49512830) · [3](https://news.ycombinator.com/item?id=48822845) · [4](https://news.ycombinator.com/item?id=48178641) · [5](https://github.com/m-bain/whisperX/issues/232)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50557135) · [2](https://github.com/m-bain/whisperX/issues/232)
 
 ### Whistle
 

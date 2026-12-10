@@ -82,8 +82,9 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 - **What it does:** Reads cropped single-system images of rendered guitar tablature (Guitar Pro, alphaTab, MuseScore-style) into Tabbox tokens covering bars, durations, tuplets, tuning, capo and techniques. Has a Space demo.
 - **Good at:** Clean digital tab renders.
 - **Weak at:** Not a general OCR; photos and hand-drawn tab are out of scope.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks about licence terms, since the page lists 'other' and no licence file is in the GitHub repo, and the maintainer says it can be used for side projects. The maintainer also notes the model is less accurate on arbitrary photos than on rendered PDF tabs.
 - **Links:** [Hugging Face](https://huggingface.co/kk9293/guitar-tab-omr) · [Repo](https://github.com/LIU9293/guitar-tab-omr)
+- **Discussion:** [1](https://huggingface.co/kk9293/guitar-tab-omr/discussions/1)
 - **Popularity:** 10 GitHub stars · 3 Hugging Face likes · 67 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Guitar Tab OMR is a PyTorch optical music recognition model for converting rendered guitar tablature system images into Tabbox guitar OMR tokens.” [source](https://huggingface.co/kk9293/guitar-tab-omr)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The model is designed for cropped single-system guitar tablature images, especially digital score exports from Guitar Pro, alphaTab, MuseScore-style renderers, and similar notation tools.” [source](https://huggingface.co/kk9293/guitar-tab-omr)

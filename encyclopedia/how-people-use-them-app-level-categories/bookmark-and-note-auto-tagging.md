@@ -259,8 +259,9 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** Token-classification model fine-tuned on the Inspec dataset to pull keyphrases from English abstracts.
 - **Good at:** Small supervised extractor.
 - **Weak at:** Trained on scientific abstracts; last updated 2023.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a postprocess TypeError after a transformers update renamed the model_outputs argument, and a replacement function fixes it. Users ask how to get more keyphrases from the pipeline, and one asks why the hidden states have 25 layers rather than 24.
 - **Links:** [Hugging Face](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec)
+- **Discussion:** [1](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/3) · [2](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/6) · [3](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/4)
 - **Popularity:** 134 Hugging Face likes · 83,699 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “KBIR or Keyphrase Boundary Infilling with Replacement is a pre-trained model which utilizes a multi-task learning setup for optimizing a combined loss of Masked Language Modeling (MLM), Keyphrase Boundary Infilling (KBI) and Keyphrase Replacement Classification (KRC).” [source](https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec)
 

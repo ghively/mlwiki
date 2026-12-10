@@ -2839,11 +2839,15 @@
      "does": "Science-oriented multimodal reasoning model (chemistry, materials, maths) at 8B.",
      "good_at": "Handles science figures and formulas as well as text.",
      "weak_at": "Not a pure maths model.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports that the tokenizer splits bracketed inorganic SMILES, such as ions, into fragments, and the maintainers reply that the vocabulary is built from word frequency rather than atomic units. Users ask whether FlashAttention 2 is supported, and the reply says the attention implementation can be set through the transformers attention interface.",
      "links": {
       "hf": "https://huggingface.co/internlm/Intern-S1-mini"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/internlm/Intern-S1-mini/discussions/8",
+      "https://huggingface.co/internlm/Intern-S1-mini/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen2.5-Math 1.5B Instruct",
@@ -3409,13 +3413,15 @@
      "does": "Training method (curriculum-guided adaptive recursion) that the repo says makes training of tiny recursive models faster.",
      "good_at": "Aims to cut the compute cost of reproducing TRM-style results.",
      "weak_at": "Small community; one author.",
-     "people_say": "No threads found.",
+     "people_say": "Users ask for a quick-start script to load the checkpoint and evaluate it, since the repo covers data generation and pretraining but not loading. One reporter says that following the git instructions from scratch leaves modules missing.",
      "links": {
       "repo": "https://github.com/Kaleemullahqasim/CGAR",
       "hf": "https://huggingface.co/Kaleemullah/trm-cgar-sudoku"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/Kaleemullah/trm-cgar-sudoku/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Z3 and OR-Tools CP-SAT",
@@ -3658,11 +3664,16 @@
      "does": "Earlier 7B prover with proof-assistant feedback RL and a tree-search variant.",
      "good_at": "Historic baseline; many tutorials use it.",
      "weak_at": "Outclassed by V2 and later models.",
-     "people_say": "No recent threads.",
+     "people_say": "Discussion threads ask whether a vLLM demo exists; one reply notes the released prover runs a multi-step search rather than one-shot generation, so vLLM alone would not reproduce it. A config fix to the llama model type was accepted. One user asks for a 236B version.",
      "links": {
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/4",
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/2",
+      "https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BFS-Prover-V2 7B",

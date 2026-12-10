@@ -3562,11 +3562,15 @@
      "does": "A context-aware spell checker that ranks candidate corrections with a trigram language model, with Python, Java and Swig bindings.",
      "good_at": "Uses surrounding words to choose among candidates; trains on your own corpus.",
      "weak_at": "Last pushed 2024; model files are large; not neural.",
-     "people_say": "No recent community discussion found.",
+     "people_say": "Users report pip installation failing on macOS Big Sur even with SWIG installed through Homebrew, and ask how to train it for a non-Latin language such as Hindi, including what to use in place of the English alphabet file.",
      "links": {
       "repo": "https://github.com/bakwc/JamSpell"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/68589256",
+      "https://stackoverflow.com/questions/65758602"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "typos",

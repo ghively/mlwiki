@@ -23,11 +23,16 @@
      "does": "An open-weight 1B language model fine-tuned to localise vulnerable files in a source repository. It runs as a terminal agent that issues read-only shell commands such as grep, find and cat, then returns candidate files for a reported vulnerability. It is built on IBM Granite 4.0 1B.",
      "good_at": "Narrowing a reported or suspected vulnerability class down to the files that likely contain it, inside a large repository, using a read-only search loop.",
      "weak_at": "The Hugging Face page is gated and needs an access request. It needs an agent loop around it, such as the Antares CLI shipped as a zip in the repository files, plus an OpenAI-compatible inference endpoint. It returns candidate files for review rather than verified findings, so expect misses.",
-     "people_say": "",
+     "people_say": "Users ask how to get line-level findings, and the maintainers say the model works at file granularity because it was trained and rewarded that way. One thread reports that a gated-model download returned a 401 until an access token was created, and another reports that MLX runs ended without a final submission while GGUF f16 under llama.cpp ran cleanly.",
      "links": {
       "hf": "https://huggingface.co/fdtn-ai/antares-1b"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/fdtn-ai/antares-1b/discussions/5",
+      "https://huggingface.co/fdtn-ai/antares-1b/discussions/4",
+      "https://huggingface.co/fdtn-ai/antares-1b/discussions/6"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Antares-350M",

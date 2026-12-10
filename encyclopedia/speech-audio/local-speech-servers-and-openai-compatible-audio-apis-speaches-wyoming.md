@@ -55,8 +55,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A self-hosted server that exposes OpenAI and Anthropic style APIs for chat, images, speech and video, installing the model and the matching backend for the local CPU or GPU. Speech routes cover both transcription and synthesis.
 - **Good at:** One server for several modalities with an OpenAI-compatible base URL, and a container or desktop install.
 - **Weak at:** Broad scope means speech is one part of a larger system, and individual backends vary in maturity.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.
 - **Links:** [Home](https://localai.io/)
+- **Discussion:** [1](https://stackoverflow.com/questions/77096001) · [2](https://stackoverflow.com/questions/77257074)
 
 ### Orpheus-FastAPI
 
@@ -98,8 +99,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A plain C and C++ port of Whisper speech recognition that includes a small HTTP server example for transcription requests. It runs on CPU and on several GPU backends without a Python runtime.
 - **Good at:** Light, dependency-free deployment on CPUs, Apple silicon and small machines, with quantized model files.
 - **Weak at:** The bundled server is minimal and does not offer speech synthesis or a full OpenAI API surface, so wrappers are often added on top.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which Whisper model handles Chinese well, and one thread reports that the large model is too slow for transcription while tiny is too inaccurate. Another thread asks how to convert a fine-tuned Whisper checkpoint to GGML, and reports that the converted file did not work.
 - **Links:** [Hugging Face](https://huggingface.co/ggerganov/whisper.cpp)
+- **Discussion:** [1](https://huggingface.co/ggerganov/whisper.cpp/discussions/16) · [2](https://huggingface.co/ggerganov/whisper.cpp/discussions/10)
 - **Popularity:** 1,716 Hugging Face likes · licence on record: mit
 
 ### WhisperLive

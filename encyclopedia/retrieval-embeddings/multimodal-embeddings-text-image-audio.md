@@ -46,8 +46,9 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **What it does:** An omni-modal embedder converted to bidirectional attention from a decoder, shipped with Sentence Transformers support.
 - **Good at:** Mid-size multimodal embedder that loads with the standard library.
 - **Weak at:** Little community validation (about 1.4k downloads).
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether a ggml or GGUF version exists and whether vLLM support is planned. A reply mentions a third-party ggml port, and the maintainers say there are no vLLM plans.
 - **Links:** [Hugging Face](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding)
+- **Discussion:** [1](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding/discussions/3) · [2](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding/discussions/1)
 - **Popularity:** 51 Hugging Face likes · 1,416 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Multimodal embeddings (via Sentence Transformers): cross-modal retrieval (text ↔ image, text ↔ audio), multimodal semantic similarity, clustering, and classification across text, image, and audio modalities.” [source](https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding)
 

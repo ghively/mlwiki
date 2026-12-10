@@ -188,11 +188,17 @@
      "does": "Self-hosted browser UI that talks to Ollama and any OpenAI-compatible server, with accounts, RAG, tools and agent support; Docker images come in main, slim, cuda and ollama-bundled variants.",
      "good_at": "Multi-user home or team chat front end for a local server; large feature set.",
      "weak_at": "Branding clause in the licence; the full image carries local embedding dependencies so it is heavier than a plain chat page.",
-     "people_say": "Very widely deployed in self-hosting circles; I did not read a specific thread this pass.",
+     "people_say": "Commenters run Open WebUI as the front end for local models, often as a Docker container on a home server with llama.cpp or LiteLLM behind it. One calls a customized setup pretty great, and another says it has replaced most of their conversational cloud use.",
      "links": {
       "repo": "https://github.com/open-webui/open-webui"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50698593",
+      "https://news.ycombinator.com/item?id=50604665",
+      "https://news.ycombinator.com/item?id=50594364",
+      "https://news.ycombinator.com/item?id=50562661"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ollama",
@@ -288,11 +294,15 @@
      "does": "Self-hosted drop-in OpenAI-style API engine that serves LLMs, vision, voice, image and video models on whatever hardware is available.",
      "good_at": "One server covering several modalities behind a familiar API.",
      "weak_at": "Broad scope means many backends of varying maturity.",
-     "people_say": "I did not read a specific practitioner thread for it in this pass.",
+     "people_say": "Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.",
      "links": {
       "repo": "https://github.com/mudler/LocalAI"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77096001",
+      "https://stackoverflow.com/questions/77257074"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Lemonade",
@@ -1050,11 +1060,14 @@
      "does": "Neural Network Compression Framework whose weight-compression path produces INT4 and INT8 LLMs for OpenVINO and is the backend for Hugging Face Optimum Intel exports such as --weight-format int4.",
      "good_at": "Best route to small LLMs on Intel CPUs, integrated GPUs and NPUs.",
      "weak_at": "Some paths (TorchFX, activation sparsity) are experimental; telemetry is on by default.",
-     "people_say": "No practitioner thread read in this pass.",
+     "people_say": "One thread asks how to exclude specific layers from INT8 quantisation in OpenVINO Workbench, and mentions that NNCF's ignored_scopes parameter did this.",
      "links": {
       "repo": "https://github.com/openvinotoolkit/nncf"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/74371046"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "AMD Quark",
@@ -1291,11 +1304,17 @@
      "does": "PyTorch on-device runtime that exports models to .pte files with backends for XNNPACK CPU, Core ML, Qualcomm, MediaTek, Samsung Exynos, Arm VGF and Vulkan, with LLM runners for C++, Python, Android and Apple and an experimental OpenAI-compatible server.",
      "good_at": "Broadest list of vendor delegates and platform targets from phone down to MCUs; text-generation export with quantisation and speculative decoding.",
      "weak_at": "A .pte is tied to one backend so each target needs its own export; several backends (MLX on iOS, WebGPU, Cortex-M, ESP32) are experimental; depends on torch.export coverage.",
-     "people_say": "Its tracker is dominated by release-tracker threads; I did not read a user thread on LLM deployment.",
+     "people_say": "Several threads report setup and build trouble: an import error from torch.export when exporting Llama on macOS, a CMake generator error in the install script on Windows, and an undefined-symbol link error when building the iOS example in Xcode. One thread asks about a warning that mutated buffers have an uninitialized state in the exported model.",
      "links": {
       "repo": "https://github.com/pytorch/executorch"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79303262",
+      "https://stackoverflow.com/questions/79323285",
+      "https://stackoverflow.com/questions/79670155",
+      "https://stackoverflow.com/questions/79295498"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLC LLM",

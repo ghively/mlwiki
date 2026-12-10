@@ -126,8 +126,9 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Chat and general text generation by drafting 128-token blocks as noise and refining them in parallel, rather than one token at a time.
 - **Good at:** Math, code and instruction following at open-source diffusion-model level; decodes several tokens per forward pass.
 - **Weak at:** Not for commercial or production use; the authors describe it as a research artifact.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether it can be used for LaTeX editing and code fixing, and the authors reply that it was post-trained for chat and can be prompted for both.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/flung-8b)
+- **Discussion:** [1](https://huggingface.co/black-forest-labs/flung-8b/discussions/4)
 
 ### LFM2.5-Encoder-350M-Diffusion
 
@@ -262,8 +263,9 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 - **What it does:** Lightweight code diffusion model with bidirectional context for completion and infilling.
 - **Good at:** Tiny code-diffusion experiments.
 - **Weak at:** Non-commercial, a v0 release.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports gibberish output from a Swift/MLX reimplementation and asks whether the weights are corrupted; the maintainer asks for the transformers version and suggests an older release.
 - **Links:** [Hugging Face](https://huggingface.co/Salesforce/CoDA-v0-Instruct) · [Paper](https://huggingface.co/papers/2510.03270)
+- **Discussion:** [1](https://huggingface.co/Salesforce/CoDA-v0-Instruct/discussions/5)
 - **Popularity:** 60 Hugging Face likes · 306 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Welcome to CoDA, Salesforce AI Research's diffusion-based language model designed for powerful code generation and bidirectional context understanding, presented in the paper CoDA: Coding LM via Diffusion Adaptation.” “CoDA leverages discrete diffusion processes to enable understanding of both past and future tokens, making it uniquely suited for code completion and generation tasks where context flows in both directions.” [source](https://huggingface.co/Salesforce/CoDA-v0-Instruct)
 

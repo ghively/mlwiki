@@ -1184,11 +1184,16 @@
      "does": "The standard PyTorch library for assembling U-Net, UNet++, DeepLab, FPN and SegFormer-style segmenters from hundreds of pretrained backbones.",
      "good_at": "Fastest route to a custom aerial segmentation model; underlies many Hub checkpoints.",
      "weak_at": "You still need labelled data and a training loop.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "Users ask why pip cannot find the package in Kaggle notebooks, with installs reporting no matching distribution. Others ask about assertion errors when mask and prediction shapes differ, and attribute errors when building a Unet model.",
      "links": {
       "repo": "https://github.com/qubvel-org/segmentation_models.pytorch"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/67277719",
+      "https://stackoverflow.com/questions/72600354",
+      "https://stackoverflow.com/questions/75842262"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Raster Vision",
@@ -1845,11 +1850,14 @@
      "does": "ECMWF's operational AI ensemble: many perturbed forecast members for probabilistic outputs, trained with a CRPS loss.",
      "good_at": "Native probabilistic forecasts with open weights.",
      "weak_at": "Larger than the single-run model; hardware requirement unpublished on the card.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "One thread reports that AIFS ENS 2.0 fails with the ERA5 complete reanalysis dataset while v1.0 worked, and the maintainer attributes it to checkpoint metadata that sets a default stream, advising that the stream be set in the input configuration.",
      "links": {
       "hf": "https://huggingface.co/ecmwf/aifs-ens-2.0"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ecmwf/aifs-ens-2.0/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ECMWF AIFS Single v1.1",
@@ -2270,12 +2278,15 @@
      "does": "Precipitation nowcasting (next 90 minutes of radar) with a generative model that samples several plausible futures; weights on the Hub are trained only on the sample dataset.",
      "good_at": "Open reimplementation with data on the Hub (UK radar and US MRMS).",
      "weak_at": "Pretrained weights are sample-trained, not full-scale; the full UK dataset is about 1 TB; last Hub update 2022.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "One thread reports a TypeError when calling from_pretrained, caused by a missing use_auth_token argument in the hub mixin, and the reporter says a local edit to the hub mixin fixed it.",
      "links": {
       "hf": "https://huggingface.co/openclimatefix/dgmr",
       "repo": "https://github.com/openclimatefix/skillful_nowcasting"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/openclimatefix/dgmr/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "pysteps",

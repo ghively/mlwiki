@@ -85,8 +85,9 @@ No small (under 16 GB) model with Kimodo-class quality and a text encoder that i
 - **What it does:** Full text-to-motion model from Tencent Hunyuan that generates 3D character motion from a written description. The Lite variant is listed separately; this entry is the full checkpoint, published as a single latest.ckpt file of about 4.2 GB.
 - **Good at:** Generating character motion clips from text prompts, the same task as the Lite release in this catalog, with the full checkpoint.
 - **Weak at:** The repository does not state the parameter count or memory need, so the footprint is estimated from the checkpoint file size. The licence text should be checked before commercial use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a Windows startup traceback in the Gradio app; a maintainer advised numpy 1.26.4, and another user says the error persists with that version. Another asks how to retarget the animations, and a user reports Unreal IK Retargeter errors with a Reallusion source skeleton.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HY-Motion-1.0)
+- **Discussion:** [1](https://huggingface.co/tencent/HY-Motion-1.0/discussions/3) · [2](https://huggingface.co/tencent/HY-Motion-1.0/discussions/1)
 
 ### HY-Motion 1.0-Lite
 

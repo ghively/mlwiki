@@ -91,7 +91,9 @@ Featuretools is no longer being released and no maintained successor handles mul
 - **What it does:** Builds nonlinear features (products, ratios, powers, logs) with physical units awareness and selects a sparse set for a linear model.
 - **Good at:** Interpretable, formula-like features that keep a linear model readable.
 - **Weak at:** Last release July 2024; slower on many features.
+- **What people say:** Users report a ValueError ('truth value of an array with more than one element') when calling AutoFeatRegressor on NumPy inputs. One thread asks why negative values cause problems when scoring autofeat output with SelectKBest and chi2.
 - **Links:** [Repo](https://github.com/cod3licious/autofeat) · [Home](https://pypi.org/project/autofeat/)
+- **Discussion:** [1](https://stackoverflow.com/questions/64596532) · [2](https://stackoverflow.com/questions/64576838)
 - **Popularity:** 546 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Autofeat is a Python library that provides sklearn-compatible linear prediction models with automated feature engineering and selection capabilities.” “Autofeat simplifies the process of improving linear model performance by automating feature generation and selection.” “It first generates a wide range of non-linear features, then selects a small, robust subset of meaningful features that enhance the predictive power of linear models.” [source](https://github.com/cod3licious/autofeat)
 - **Discussions that name it:** [1](https://github.com/cod3licious/autofeat/issues/37) · [2](https://github.com/cod3licious/autofeat/issues/5) · [3](https://github.com/cod3licious/autofeat/pull/45) · [4](https://github.com/cod3licious/autofeat/issues/3)
@@ -129,7 +131,9 @@ Featuretools is no longer being released and no maintained successor handles mul
 - **What it does:** One-line feature selection and engineering using SULOV and recursive XGBoost, aimed at quick tabular baselines.
 - **Good at:** Minimal-code way to prune features and add simple engineered ones.
 - **Weak at:** Last release February 2025; opinionated pipeline.
+- **What people say:** One thread reports an AttributeError ('Adam' object has no attribute 'get_weights') in Keras cross-validation that began after featurewiz was installed with conda.
 - **Links:** [Repo](https://github.com/AutoViML/featurewiz) · [Home](https://pypi.org/project/featurewiz/)
+- **Discussion:** [1](https://stackoverflow.com/questions/74761791)
 - **Popularity:** 685 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MRMR Algorithm: Employs Minimum Redundancy Maximum Relevance (MRMR) for effective feature selection.” [source](https://github.com/AutoViML/featurewiz)
 - **Discussions that name it:** [1](https://github.com/AutoViML/featurewiz/issues/112) · [2](https://github.com/AutoViML/featurewiz/issues/9) · [3](https://github.com/AutoViML/featurewiz/issues/2) · [4](https://github.com/AutoViML/featurewiz/issues/84) · [5](https://github.com/AutoViML/featurewiz/issues/21)

@@ -326,11 +326,17 @@
      "does": "A platform to write, schedule and monitor batch data pipelines as directed graphs of tasks. Its project site describes an AI provider package for LLM and agent tasks.",
      "good_at": "Scheduled batch jobs, such as nightly indexing or evaluation runs of local agents, with a web UI and many integrations.",
      "weak_at": "Built for batch scheduling rather than interactive agent loops. Its scheduler latency and per-task overhead make it a poor fit for fast step-by-step agents.",
-     "people_say": "",
+     "people_say": "Stack Overflow questions ask how to choose between Airflow and Apache Beam for scheduled batch jobs, what the default login is after a first install, how to raise task parallelism and concurrency, and how to reload DAGs without restarting the web server.",
      "links": {
       "home": "https://airflow.apache.org/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/50249759",
+      "https://stackoverflow.com/questions/66160780",
+      "https://stackoverflow.com/questions/56370720",
+      "https://stackoverflow.com/questions/43606311"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   }

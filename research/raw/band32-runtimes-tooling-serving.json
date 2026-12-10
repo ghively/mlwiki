@@ -28,11 +28,17 @@
      "does": "Dense 32B LLM; the 19.8 GB Q4_K_M GGUF is the standard 32 GB-class quantised build (plus ~1-2 GB context).",
      "good_at": "Reasoning and general chat on a 24 GB GPU or 32 GB Mac.",
      "weak_at": "Little headroom for long context on 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "One thread reports that the dense 32B build seems less capable than the 30B MoE model, and a reply asks whether a low context length caused looping. Users ask whether dynamic (UD) quants beat standard quants at the same size, and replies differ. Some report gibberish output in LM Studio that was resolved by a reupload and a runtime change, and others hit a Jinja template parse error with a workaround prompt.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/8",
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/6",
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/3",
+      "https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-30B-A3B (Q4_K_M GGUF)",
@@ -119,11 +125,15 @@
      "does": "Dense vision-language model; 19.8 GB Q4_K_M plus the mmproj projector and image-token budget.",
      "good_at": "Document and screenshot understanding.",
      "weak_at": "Large image budgets push it past 24 GB.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether the F32 or F16 vision projector file helps, and replies say BF16 or F16 is enough. A llama.cpp error with all projector files turned out to come from a wrong model filename, and the projector files worked once the right model was used.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/1",
+      "https://huggingface.co/unsloth/Qwen3-VL-32B-Instruct-GGUF/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-VL-30B-A3B-Instruct (Q4_K_M + mmproj)",
@@ -314,11 +324,16 @@
      "does": "Video model with high-noise and low-noise 14B experts; each Q8_0 GGUF is 15.4 GB, swapped in turn, plus T5 and VAE.",
      "good_at": "Open video at high quality on 24 GB via offload (ComfyUI, Wan2GP).",
      "weak_at": "Slow; expert swapping needs system RAM.",
-     "people_say": "no thread read",
+     "people_say": "Users ask what the high-noise and low-noise expert files do, and replies say the high-noise model sets layout and motion while the low-noise model refines detail, so both are needed. Several beginners report that the GGUF files do not show up in ComfyUI, and replies point to installing the ComfyUI-GGUF node and using its GGUF loader nodes.",
      "links": {
       "hf": "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/2",
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/1",
+      "https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LTX-2.3 22B (UD-Q4_K_M GGUF)",
@@ -336,11 +351,16 @@
      "does": "Audio-video generation transformer; UD-Q4_K_M GGUF is 16.5 GB, plus text encoder and VAE. The fp8 build is 29 GB and misses this band.",
      "good_at": "Joint audio and video clips on 24 GB.",
      "weak_at": "Needs quantised build; high-res runs need offload.",
-     "people_say": "no thread read",
+     "people_say": "Users ask what changed when the UD GGUF dev builds were re-uploaded, and one thread reports glitch frames and overexposed skin texture in the UD dev output at high frame counts. Others ask whether the GGUF can do image-to-video and share ComfyUI workflows.",
      "links": {
       "hf": "https://huggingface.co/unsloth/LTX-2.3-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/16",
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/7",
+      "https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

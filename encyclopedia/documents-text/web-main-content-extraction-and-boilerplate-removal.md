@@ -213,7 +213,9 @@ No independent, neutral benchmark across heuristic extractors and the new small-
 - **What it does:** Python port of the Java Boilerpipe boilerplate-removal algorithms with several extractor presets.
 - **Good at:** Simple, fast block classification.
 - **Weak at:** No release activity since 2024; weaker than newer extractors.
+- **What people say:** One thread reports HTTP 403 Forbidden errors on some sites, because the extractor fetches pages with urllib and no custom headers, and asks how to set headers.
 - **Links:** [Repo](https://github.com/jmriebold/BoilerPy3)
+- **Discussion:** [1](https://stackoverflow.com/questions/63181379)
 - **Popularity:** 96 GitHub stars
 - **Discussions that name it:** [1](https://github.com/jmriebold/BoilerPy3/pull/8) · [2](https://github.com/jmriebold/BoilerPy3/issues/2) · [3](https://github.com/jmriebold/BoilerPy3/issues/4) · [4](https://github.com/jmriebold/BoilerPy3/pull/5)
 
@@ -224,7 +226,9 @@ No independent, neutral benchmark across heuristic extractors and the new small-
 - **What it does:** Machine-learning (scikit-learn) block classifier for main-content extraction from a research line before neural methods.
 - **Good at:** Trainable on your own labelled pages.
 - **Weak at:** Dated Python dependencies and little recent activity.
+- **What people say:** One question asks how to debug a failed import after following the setup steps for dragnet.
 - **Links:** [Repo](https://github.com/dragnet-org/dragnet)
+- **Discussion:** [1](https://stackoverflow.com/questions/42916582)
 - **Popularity:** 1,275 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/dragnet-org/dragnet/issues/33) · [2](https://github.com/dragnet-org/dragnet/issues/60) · [3](https://github.com/dragnet-org/dragnet/pull/52)
 

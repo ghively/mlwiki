@@ -972,11 +972,14 @@
      "does": "Iterative Closest Point refines an alignment from a rough start; FPFH features with RANSAC give a rough global alignment first. Still the baseline most pipelines use.",
      "good_at": "Fine alignment of overlapping scans.",
      "weak_at": "ICP needs a good starting pose and fails with little overlap; FPFH+RANSAC is slow on big clouds.",
-     "people_say": "No community thread read for this item.",
+     "people_say": "One Stack Overflow question asks how to save and merge two point clouds after Open3D RANSAC and ICP registration.",
      "links": {
       "home": "https://www.open3d.org/docs/latest/tutorial/pipelines/global_registration.html"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/76556292"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

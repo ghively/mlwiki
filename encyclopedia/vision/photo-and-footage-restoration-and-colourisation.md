@@ -78,8 +78,10 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Instruction-based image editing; transformer is 23.8 GB bf16 (measured), text encoders can be offloaded.
 - **Good at:** Prompted restoration, recolouring and retouch.
 - **Weak at:** Non-commercial licence; GGUF Q8 fits smaller.
+- **What people say:** Users ask how to transfer the style of one image to another and how to pass several input images so that one is the base and the others are added to it. One user reports it does not fit a 4090 at bf16 and used a 4-bit quant instead. One thread reports that the first pipe.to('cuda') call is very slow, while later calls are fast.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [FLUX.1 Kontext relighting LoRAs](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#flux1-kontext-relighting-loras)
+- **Discussion:** [1](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/53) · [2](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/44) · [3](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/52) · [4](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/60)
 - **Popularity:** 2,962 Hugging Face likes · 139,677 recent downloads · licence on record: other
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44507671) · [2](https://news.ycombinator.com/item?id=44388441)
 
@@ -114,9 +116,10 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** One-step diffusion-transformer restorer for images and video. fp16 weights 16.5 GB plus 0.5 GB VAE (numz repo, measured); fp8 is 8.2 GB and Q4 GGUF 4.8 GB, below the band.
 - **Good at:** Sharp one-pass restoration of degraded photos and video.
 - **Weak at:** Hallucinates texture; tiled VAE needed for large frames.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that the ComfyUI SeedVR2 nodes stopped working after a ComfyUI update, and a maintainer points to the native ComfyUI implementation. One thread reports the DiT loader re-downloads a model file that is already present, and another reports misaligned enlargements on certain images.
 - **Links:** [Hugging Face](https://huggingface.co/numz/SeedVR2_comfyUI)
 - **Family** (as declared on Hugging Face): fine-tuned from [SeedVR2 (3B and 7B)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#seedvr2-3b-and-7b)
+- **Discussion:** [1](https://huggingface.co/numz/SeedVR2_comfyUI/discussions/6) · [2](https://huggingface.co/numz/SeedVR2_comfyUI/discussions/3) · [3](https://huggingface.co/numz/SeedVR2_comfyUI/discussions/2)
 - **Popularity:** 340 Hugging Face likes · 700,313 recent downloads · licence on record: apache-2.0
 
 ### Upscayl

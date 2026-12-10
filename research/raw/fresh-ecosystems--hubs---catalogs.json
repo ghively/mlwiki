@@ -24,13 +24,18 @@
      "does": "Open-weight mixture-of-experts reasoning and general chat model from OpenAI, published as a 20B variant that can be pulled from the Ollama library. The Hugging Face repository lists the weights as MXFP4 quantized safetensors under Apache-2.0.",
      "good_at": "General chat, step-by-step reasoning and tool use at a small active parameter count per token.",
      "weak_at": "The full set of weights must fit in memory even though only a fraction is active per token.",
-     "people_say": "",
+     "people_say": "Two posts from one author report agentic coding tests of gpt-oss 20B against other local models, finding it strong on console tasks and weaker on GUI tasks, and noting template issues that affect agent runs. Another user asks when a successor model will arrive, and a third praises its quality on 16 GB consumer cards.",
      "links": {
       "hf": "https://huggingface.co/openai/gpt-oss-20b",
       "paper": "https://arxiv.org/abs/2508.10925",
       "home": "https://ollama.com/library/gpt-oss"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/openai/gpt-oss-20b/discussions/278",
+      "https://huggingface.co/openai/gpt-oss-20b/discussions/279",
+      "https://huggingface.co/openai/gpt-oss-20b/discussions/265"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.6 (35B-A3B)",

@@ -52,8 +52,9 @@ Results from different harnesses only compare when prompts, few-shot settings an
 - **What it does:** Test-style LLM evaluation framework that runs metrics such as answer relevance, hallucination and tool-use checks inside a pytest-like workflow, with a local judge option.
 - **Good at:** Fits unit-test and continuous-integration workflows; many prebuilt metrics; can run against a local judge endpoint.
 - **Weak at:** Some features are designed around a companion hosted service, which is optional; metric quality depends on the judge model used locally.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One question asks how to run DeepEval with free or local models. The reporter says a local Llama 3.1 8B model returns invalid JSON on many questions, and that a hosted free tier hits rate limits because DeepEval makes several calls per question.
 - **Links:** [Home](https://deepeval.com)
+- **Discussion:** [1](https://stackoverflow.com/questions/79939816)
 
 ### EvalScope
 
@@ -134,8 +135,9 @@ Results from different harnesses only compare when prompts, few-shot settings an
 - **What it does:** Config-driven command-line tool that compares prompts, models and outputs with assertions and LLM-based graders, and runs red-team style scans; also cross-listed under safety testing.
 - **Good at:** Config files that fit continuous integration; side-by-side comparisons; works with local model endpoints that speak the OpenAI API format.
 - **Weak at:** Needs a Node.js toolchain; complex reasoning checks need custom graders; first public release date not verified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One Stack Overflow question asks how to keep literal double curly braces in a prompt from being replaced by promptfoo's template variables.
 - **Links:** [Home](https://www.promptfoo.dev)
+- **Discussion:** [1](https://stackoverflow.com/questions/79599765)
 
 ### Ragas
 
@@ -144,8 +146,9 @@ Results from different harnesses only compare when prompts, few-shot settings an
 - **What it does:** Metrics and test-set generation for retrieval-augmented generation pipelines, such as faithfulness and context relevance, usually computed with an LLM used as judge.
 - **Good at:** Focused on RAG and agent pipelines; metrics can use a local judge model served over an OpenAI-compatible API.
 - **Weak at:** Metric results depend on the judge model; judge calls are slow on modest local hardware; the API changed across 0.x releases.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether Ragas can run without an OpenAI key, since the default evaluation asks for one, and how to use local models instead. One thread reports a ModuleNotFoundError for ragas.metrics.critique after the import path changed.
 - **Links:** [Home](https://docs.ragas.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/77940468) · [2](https://stackoverflow.com/questions/79512981)
 
 ### TruLens
 
@@ -154,8 +157,9 @@ Results from different harnesses only compare when prompts, few-shot settings an
 - **What it does:** Library that traces LLM application calls and evaluates them with feedback functions such as groundedness and answer relevance, viewed in a local dashboard.
 - **Good at:** Local dashboard for traces and feedback; instrumentation for common app frameworks; feedback functions can use a local judge.
 - **Weak at:** Overlaps with Phoenix and DeepEval; many integrations are optional extras; first release date not verified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One Stack Overflow question reports that importing trulens_eval fails with a Pydantic error, while the llama-index part of the same tutorial code works.
 - **Links:** [Home](https://trulens.org/getting_started/)
+- **Discussion:** [1](https://stackoverflow.com/questions/78113462)
 
 ### VLMEvalKit
 
@@ -174,8 +178,9 @@ Results from different harnesses only compare when prompts, few-shot settings an
 - **What it does:** Hugging Face evaluation toolkit with a command-line entry point that runs tasks over local transformers models, vLLM, or hosted endpoints.
 - **Good at:** Close fit with the Hugging Face Hub and datasets; supports custom task definitions.
 - **Weak at:** The command set and backend list have changed between versions; the latest PyPI release is from late 2025, so check the repository for current activity.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One Stack Overflow question reports errors when running a custom-task evaluation with lighteval on Windows, with the same failure on Python 3.10 and 3.11.
 - **Links:** [Hugging Face](https://huggingface.co/docs/lighteval/index) · [Repo](https://github.com/huggingface/lighteval) · [Home](https://huggingface.co/docs/lighteval/index)
+- **Discussion:** [1](https://stackoverflow.com/questions/79681038)
 
 ## Where to watch
 

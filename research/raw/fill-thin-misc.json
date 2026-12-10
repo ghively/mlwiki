@@ -326,12 +326,15 @@
      "does": "A model serving framework with a built-in model list covering language, embedding, image, audio and rerank models, plus custom model registration.",
      "good_at": "Covers many model types in one server with a single launch command.",
      "weak_at": "Built-in model list is long and uneven, so each entry needs its own footprint and licence check.",
-     "people_say": "",
+     "people_say": "One thread reports slow responses, around 16 seconds even for simple prompts, and extra unwanted text in the output when serving Llama 3 8B through Xinference, and asks which configuration to change.",
      "links": {
       "home": "https://inference.readthedocs.io",
       "repo": "https://github.com/xorbitsai/inference"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78440609"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenLLM (BentoML)",
@@ -349,12 +352,18 @@
      "does": "A command-line tool that started as a model gallery and serving wrapper, later reduced to a vLLM-based backend.",
      "good_at": "Gives a repeatable way to serve a few supported open models behind an API.",
      "weak_at": "Its docs now point to the BentoVLLM route, so it is not a good starting point for new setups; check the current BentoML pages before use.",
-     "people_say": "",
+     "people_say": "Users report install and startup errors: a 'bad marshal data' error after installing on Python 3.11, a build failure on RHEL ppc64le about a missing optimum version file, and a connection-refused error when calling the local HTTP client. One user asks how to expose a LangChain PDF chatbot as an API using OpenLLM or vLLM.",
      "links": {
       "home": "https://pypi.org/project/openllm/",
       "repo": "https://github.com/bentoml/OpenLLM"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77779488",
+      "https://stackoverflow.com/questions/77155775",
+      "https://stackoverflow.com/questions/76794069",
+      "https://stackoverflow.com/questions/77223081"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "llamafile",
@@ -706,12 +715,15 @@
      "does": "A pure-Python parser for Windows PE files that exposes headers, sections, imports and resources.",
      "good_at": "Simple to script and easy to read; a common first step in Python triage.",
      "weak_at": "Limited to PE; no support for formats other than PE.",
-     "people_say": "",
+     "people_say": "One question asks how to read a specific PE section, such as .text, with pefile.",
      "links": {
       "home": "https://pypi.org/project/pefile/",
       "repo": "https://github.com/erocarrera/pefile"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/20027990"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Magika",
@@ -753,12 +765,15 @@
      "does": "A locality-sensitive fuzzy hash that produces a fixed-length digest so similar files can be compared by distance.",
      "good_at": "Groups near-duplicate samples and variants of one family.",
      "weak_at": "Very small files give weak digests; a distance threshold must be tuned for each corpus.",
-     "people_say": "",
+     "people_say": "One thread reports that pip install failed on Windows while building the C++ extension from source.",
      "links": {
       "home": "https://pypi.org/project/python-tlsh/",
       "repo": "https://github.com/trendmicro/tlsh"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/75421802"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "oletools",
@@ -775,12 +790,17 @@
      "does": "A set of Python tools that parse Microsoft Office files and extract macros, embedded objects and suspicious indicators.",
      "good_at": "Thorough macro and OLE object triage for legacy and modern Office documents.",
      "weak_at": "Macro obfuscation can hide behaviour, so results still need a manual or sandboxed look.",
-     "people_say": "",
+     "people_say": "Users ask how to extract VBA code from a vbaProject.bin file and how to pull embedded OLE objects out of spreadsheets, and one asks whether oletools can do this. Another reports that the raw output from a Visio OLE file is hard to read because of null bytes.",
      "links": {
       "home": "https://pypi.org/project/oletools/",
       "repo": "https://github.com/decalage2/oletools"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/36018668",
+      "https://stackoverflow.com/questions/59810248",
+      "https://stackoverflow.com/questions/38853094"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FLOSS (FLARE Obfuscated String Solver)",
@@ -930,12 +950,16 @@
      "does": "A signature-based intrusion detection and prevention engine with a rule language and multi-threaded inspection.",
      "good_at": "Widely used rule format and a mature detection engine.",
      "weak_at": "Rule updates from the paid vendor feed are the best quality source; community rules need curation.",
-     "people_say": "",
+     "people_say": "Users ask what the R flag in a PCRE rule option means, since it is not a standard PCRE modifier. One beginner reports the error 'Could not find requested DAQ module: pcap' when testing the default configuration on Ubuntu 20.04, which was not fixed by installing tcpdump.",
      "links": {
       "home": "https://www.snort.org",
       "repo": "https://github.com/snort3/snort3"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/57746710",
+      "https://stackoverflow.com/questions/66014641"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Tetragon",
@@ -1019,12 +1043,15 @@
      "does": "A host and log monitoring platform with intrusion-detection rules, file integrity checks and a dashboard.",
      "good_at": "Combines host sensors, log analysis and rule-based alerts in one stack.",
      "weak_at": "Several components and licences to track; the indexer and dashboard need sizable memory.",
-     "people_say": "",
+     "people_say": "One thread reports that the docker-compose file fails under Podman with a 'Link is not supported' error when bringing up the dashboard service.",
      "links": {
       "home": "https://wazuh.com",
       "repo": "https://github.com/wazuh/wazuh"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/73359035"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Security Onion",
@@ -1107,11 +1134,17 @@
      "does": "A flow feature extractor that turns captured packets into per-flow statistics used as input to machine-learning intrusion models.",
      "good_at": "Produces standard flow features for training and testing detectors.",
      "weak_at": "Produces features only; the detector and labelling must be supplied, and feature definitions differ by port.",
-     "people_say": "",
+     "people_say": "Users report build and setup trouble: a Gradle build fails because the jnetpcap 1.4.1 dependency cannot be found, and a Ubuntu beginner cannot run the Python cicflowmeter package. Others ask how to read the output CSV in real time, and one reports that a correlation matrix fails because text columns such as the flow ID are not numeric.",
      "links": {
       "home": "https://pypi.org/project/cicflowmeter/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/61939324",
+      "https://stackoverflow.com/questions/75538820",
+      "https://stackoverflow.com/questions/73354125",
+      "https://stackoverflow.com/questions/71636025"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Kitsune (Kitsune-py, KitNET)",
@@ -1234,11 +1267,17 @@
      "does": "A 24-billion-parameter instruction model with a vision encoder that handles images and text.",
      "good_at": "Apache-2.0 licence and a size that fits a 24 GB GPU at 4-bit.",
      "weak_at": "Superseded by the 3.2 update in the same family.",
-     "people_say": "",
+     "people_say": "Several threads report that the model hangs when served with vLLM. One reply says the startup was still downloading model files and that downloading them first with the Hugging Face CLI avoids the hang. Users also ask for FP8 quantized versions, and one thread reports wrong answers to a 9.9 versus 9.11 comparison, which a reply attributes to a tokenizer problem.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/72",
+      "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/45",
+      "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/44",
+      "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/38"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Magistral Small 1.2 (2509, vision reasoning)",
@@ -1257,11 +1296,15 @@
      "does": "A 24-billion-parameter reasoning model that adds image input to its long reasoning traces.",
      "good_at": "Reasoning over images and text with an Apache-2.0 licence.",
      "weak_at": "The GGUF card says its recommended build does not use the vision encoder, so image input may fail in some runtimes; reasoning output is long and slow locally.",
-     "people_say": "",
+     "people_say": "One thread asks for the chat template to be included with the model or its docs, complaining that the mistral-common code is hard to read. Another reports that the vLLM example in the README never sets the answer because of an elif check; the maintainer agreed and said the README would be updated.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Magistral-Small-2509"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/mistralai/Magistral-Small-2509/discussions/2",
+      "https://huggingface.co/mistralai/Magistral-Small-2509/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Small 3.2 24B Instruct (vision)",
@@ -1305,12 +1348,18 @@
      "does": "A mixture-of-experts model that reads images, video and text, using a small active set per token for faster generation.",
      "good_at": "Lower compute per token than dense models of the same total size.",
      "weak_at": "Local runtime support is uneven, and the memory needed for all experts is still large.",
-     "people_say": "",
+     "people_say": "Users ask for llama.cpp support, and one reply notes that llama.cpp has been slow to add multimodal models. One thread reports that the model stopped starting in vLLM after a repository commit left an auto_map entry pointing at files that no longer exist. Another reports a flash-attn build failure on a Colab T4, and a reply suggests FlashAttention 2 is the cause on that card.",
      "links": {
       "hf": "https://huggingface.co/rhymes-ai/Aria",
       "paper": "https://arxiv.org/abs/2410.05993"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/rhymes-ai/Aria/discussions/1",
+      "https://huggingface.co/rhymes-ai/Aria/discussions/16",
+      "https://huggingface.co/rhymes-ai/Aria/discussions/9",
+      "https://huggingface.co/rhymes-ai/Aria/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "InternVL3-38B",
@@ -1377,12 +1426,17 @@
      "does": "A mixture-of-experts vision-language model with a small active parameter count for faster local generation.",
      "good_at": "MIT licence and fast generation for its total size.",
      "weak_at": "Community runtime support for its vision path varies; reasoning variant produces long outputs.",
-     "people_say": "",
+     "people_say": "One thread reports a KeyError for the 'eager' attention option, which the maintainers fixed on the main branch. Users ask how to prompt the model for grounding output, one reports that it returned boxes rather than points, and another reports that evaluation results differ from the official ones, with many outputs in Chinese even for English inputs.",
      "links": {
       "hf": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
       "paper": "https://arxiv.org/abs/2504.07491"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Pixtral 12B",

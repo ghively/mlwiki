@@ -161,7 +161,9 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** Natural-gradient boosting that predicts a full probability distribution for each row rather than a single value.
 - **Good at:** Probabilistic regression with calibrated uncertainty from tree ensembles.
 - **Weak at:** Slower than standard boosters; limited distribution families.
+- **What people say:** One thread asks whether NGBoost handles missing values automatically, and reports a NaN input error.
 - **Links:** [Repo](https://github.com/stanfordmlgroup/ngboost)
+- **Discussion:** [1](https://stackoverflow.com/questions/62812276)
 - **Popularity:** 1,915 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It is built on top of Scikit-Learn, and is designed to be scalable and modular with respect to choice of proper scoring rule, distribution, and base learner.” [source](https://github.com/stanfordmlgroup/ngboost)
 - **Discussions that name it:** [1](https://github.com/stanfordmlgroup/ngboost/pull/190) · [2](https://github.com/stanfordmlgroup/ngboost/pull/143)

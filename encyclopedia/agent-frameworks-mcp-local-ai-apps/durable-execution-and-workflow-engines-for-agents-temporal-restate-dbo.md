@@ -41,8 +41,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A platform to write, schedule and monitor batch data pipelines as directed graphs of tasks. Its project site describes an AI provider package for LLM and agent tasks.
 - **Good at:** Scheduled batch jobs, such as nightly indexing or evaluation runs of local agents, with a web UI and many integrations.
 - **Weak at:** Built for batch scheduling rather than interactive agent loops. Its scheduler latency and per-task overhead make it a poor fit for fast step-by-step agents.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Stack Overflow questions ask how to choose between Airflow and Apache Beam for scheduled batch jobs, what the default login is after a first install, how to raise task parallelism and concurrency, and how to reload DAGs without restarting the web server.
 - **Links:** [Home](https://airflow.apache.org/)
+- **Discussion:** [1](https://stackoverflow.com/questions/50249759) · [2](https://stackoverflow.com/questions/66160780) · [3](https://stackoverflow.com/questions/56370720) · [4](https://stackoverflow.com/questions/43606311)
 
 ### Celery
 

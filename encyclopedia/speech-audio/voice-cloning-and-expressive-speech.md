@@ -149,8 +149,9 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** A zero-shot text-to-speech system with a two-stage design: a Llama-style language model produces speech tokens and a flow-matching model turns them into a waveform. It supports voice cloning from a few seconds of prompt audio, streaming inference and phoneme-level control.
 - **Good at:** Emotion and prosody control through reinforcement-learning alignment, hybrid phoneme and text input for pronunciation, and bilingual Chinese and English text.
 - **Weak at:** The model card focuses on Chinese and English mixed text, so other languages are not described.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether GLM-TTS runs on Windows, and one reply points to a community install script through Pinokio. One thread reports that a file was flagged as suspicious by a scanner, and the reply calls it a false positive.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-TTS) · [Paper](https://arxiv.org/abs/2512.14291)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-TTS/discussions/6) · [2](https://huggingface.co/zai-org/GLM-TTS/discussions/8)
 
 ### GPT-SoVITS
 
@@ -209,9 +210,10 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** Llama-based TTS using the X-codec2 speech codec, with zero-shot voice cloning and scaling-oriented training.
 - **Good at:** Expressive TTS and cloning from short reference audio.
 - **Weak at:** Non-commercial licence; needs codec model alongside.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks what the CC 4.0 licence allows for a derivative of Llama, in particular whether quantised builds may be published.
 - **Links:** [Hugging Face](https://huggingface.co/HKUST-Audio/Llasa-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
+- **Discussion:** [1](https://huggingface.co/HKUST-Audio/Llasa-8B/discussions/2)
 - **Popularity:** 97 Hugging Face likes · 594 recent downloads · licence on record: cc-by-nc-4.0
 
 ### Maya1
@@ -242,8 +244,9 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** An open speech and sound generation family covering long-form speech, multi-speaker dialogue, voice and character design, and environmental sound effects. The 8.5B checkpoint in this entry is stored as four safetensors shards.
 - **Good at:** Long-form narration and multi-speaker dialogue, with a model card that lists a broad set of languages.
 - **Weak at:** It is the largest entry in this group at about 17 GB of bf16 weights, so it needs a GPU-class machine to run comfortably.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that Persian output is weaker than commercial TTS services, and suggests the language needs more training data.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMOSS-Team/MOSS-TTS) · [Paper](https://arxiv.org/abs/2603.18090) · [Home](https://www.moss-ai.com/models/moss-tts)
+- **Discussion:** [1](https://huggingface.co/OpenMOSS-Team/MOSS-TTS/discussions/3)
 
 ### NeuTTS (Air / Nano)
 
@@ -344,8 +347,9 @@ No permissively licensed model delivers top-tier cloning, emotion and multilingu
 - **What it does:** Speech-language model that aligns text tokens one to one with acoustic tokens in a single stream, used here for text-to-speech generation. The Hub collection also holds a codec and a multilingual 3B variant.
 - **Good at:** Keeping text and speech synchronised in one stream, according to the maker's paper summary.
 - **Weak at:** Carries Llama usage terms rather than a plain open-source licence. No quantized build was checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread raises a licensing question, because the TADA models derive from Llama 3.2 and the README may not state that the Llama 3.2 Community License applies alongside MIT. The thread asks for clearer licence wording in the README.
 - **Links:** [Hugging Face](https://huggingface.co/HumeAI/tada-1b) · [Paper](https://arxiv.org/abs/2602.23068)
+- **Discussion:** [1](https://huggingface.co/HumeAI/tada-1b/discussions/3)
 
 ### VoxCPM2
 

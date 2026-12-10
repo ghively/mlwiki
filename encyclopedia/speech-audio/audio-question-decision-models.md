@@ -42,8 +42,9 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** Audio-language model answering questions about speech, sound and music, including long audio.
 - **Good at:** Long-audio understanding and reasoning across speech, sound and music.
 - **Weak at:** Non-commercial licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the example code fails because the installed transformers release lacks the model class. A reply says support was merged and advises installing transformers from source.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/audio-flamingo-3-hf)
+- **Discussion:** [1](https://huggingface.co/nvidia/audio-flamingo-3-hf/discussions/2)
 - **Popularity:** 200 Hugging Face likes · 37,857 recent downloads · licence on record: other
 
 ### Audio Flamingo 3 and Audio Flamingo Next
@@ -116,8 +117,9 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** Audio language model with an instruction-tuned variant. It takes speech, sound and music as input and answers text instructions about them. The maker describes its pretraining as covering more than one hundred million hours of audio.
 - **Good at:** Following written instructions across a range of audio tasks, according to the maker's model card and demo page.
 - **Weak at:** At 7B it is large for a laptop. The footprint is the bf16 weight estimate; no quantized build was checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether training code is released, and a reply links a separate training repository. One thread reports that the Gradio web UI on Linux shows no microphone and keeps the record button disabled, and the suggested fix is an SSL setup for non-localhost access. Users also ask when vision support will arrive.
 - **Links:** [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct) · [Home](https://xiaomimimo.github.io/MiMo-Audio-Demo)
+- **Discussion:** [1](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/2) · [2](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/5) · [3](https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/4)
 
 ### MOSS-Audio (4B and 8B, Instruct and Thinking)
 
@@ -140,8 +142,9 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** Large audio-language model for music understanding. It answers questions about songs and instrumentals and writes captions that cover harmony, structure, timbre and lyrics.
 - **Good at:** Long-form songs and reasoning over music, according to the model card.
 - **Weak at:** Non-commercial research licence only. It is focused on music, so speech questions fall outside its scope.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model still works after the transformers pull request was closed, and the reply says the install must use a specific branch while the changes sit in two open pull requests.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/music-flamingo-2601-hf) · [Paper](https://arxiv.org/abs/2511.10289) · [Home](https://research.nvidia.com/labs/adlr/MF/)
+- **Discussion:** [1](https://huggingface.co/nvidia/music-flamingo-2601-hf/discussions/1)
 
 ### Music Flamingo (2601)
 
@@ -150,8 +153,9 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** An audio-language model for music understanding that answers questions and writes theory-aware captions about songs and instrumental tracks, including long full-length recordings. It is loaded through the transformers library.
 - **Good at:** Questions about harmony, structure, timbre, lyrics and cultural context in music, with reasoning-style answers.
 - **Weak at:** The licence allows research use only, so commercial use is excluded. The model card lists English as the language.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model still works after the transformers pull request was closed, and the reply says the install must use a specific branch while the changes sit in two open pull requests.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/music-flamingo-2601-hf) · [Paper](https://arxiv.org/abs/2511.10289)
+- **Discussion:** [1](https://huggingface.co/nvidia/music-flamingo-2601-hf/discussions/1)
 
 ### Qwen-Audio-3.1-Jev-Tiny
 
@@ -198,7 +202,9 @@ No small open model is validated for audio decisions beyond vendor material: the
 - **What it does:** Audio chat and analysis model for voice conversation and audio question answering.
 - **Good at:** Permissive licence; widely supported in transformers.
 - **Weak at:** Superseded by Qwen2.5-Omni and Qwen3-Omni.
+- **What people say:** Users ask whether the model can produce audio output, which a reply says it cannot, and request a step-by-step fine-tuning guide, with one commenter finding label construction unclear. Several ask about vLLM, and one thread reports an error running vLLM 0.6.4 in Docker on a cloud GPU.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/4) · [2](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/14) · [3](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct/discussions/10)
 - **Popularity:** 569 Hugging Face likes · 126,055 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Qwen2-Audio is capable of accepting various audio signal inputs and performing audio analysis or direct textual responses with regard to speech instructions.” [source](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42413274)

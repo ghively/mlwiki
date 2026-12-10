@@ -283,8 +283,9 @@ No maintained open small multilingual encoder under 100M parameters with long co
 - **What it does:** Parameter-shared BERT variant that is tiny on disk but not proportionally cheaper to run.
 - **Good at:** Small checkpoint size for constrained downloads.
 - **Weak at:** Compute is not smaller than BERT-base; largely replaced by DistilBERT/MiniLM.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks why the model is small on disk but not proportionally cheaper to run, and a reply explains that its layer groups reuse parameters across repeated layers.
 - **Links:** [Hugging Face](https://huggingface.co/albert/albert-base-v2)
+- **Discussion:** [1](https://huggingface.co/albert/albert-base-v2/discussions/1)
 - **Popularity:** 151 Hugging Face likes · 543,587 recent downloads · licence on record: apache-2.0
 
 ### AutoModelForMultipleChoice recipe (SWAG, RACE, CommonsenseQA fine-tunes)

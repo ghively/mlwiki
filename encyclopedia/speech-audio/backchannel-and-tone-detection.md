@@ -48,8 +48,9 @@ Only English backchannel models exist, trained on human-human audio; no open mod
 - **What it does:** Outputs a turn-state signal for full-duplex dialogue (complete, incomplete, backchannel, wait) from acoustic plus linguistic features (state names come from the paper; verify on the card).
 - **Good at:** Unified signal combining audio and text.
 - **Weak at:** Chinese and English; research packaging.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks for a simple usage demo of the model. A reply points to a streaming dialogue baseline from a competition.
 - **Links:** [Hugging Face](https://huggingface.co/ASLP-lab/Easy-Turn)
+- **Discussion:** [1](https://huggingface.co/ASLP-lab/Easy-Turn/discussions/1)
 - **Popularity:** 18 Hugging Face likes · 2,000 recent downloads · licence on record: apache-2.0
 
 ### Moshi

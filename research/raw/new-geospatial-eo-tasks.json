@@ -416,11 +416,15 @@
      "does": "Earlier Prithvi checkpoint fine-tuned for surface-water and flood segmentation on the Sen1Floods11 dataset.",
      "good_at": "A small, ready checkpoint for water mapping from Sentinel-2 bands.",
      "weak_at": "Superseded by Prithvi-EO-2.0 and TerraMind-based flood models; Hub download counts are near zero.",
-     "people_say": "Little discussion found.",
+     "people_say": "A question asks how to preprocess HLS and Sentinel inputs for the model, and a reply says to stack the six input bands and apply the HLS scale factor. One thread reports that the demo Space was not working until it was restored.",
      "links": {
       "hf": "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/3",
+      "https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TerraMind-base-Flood",

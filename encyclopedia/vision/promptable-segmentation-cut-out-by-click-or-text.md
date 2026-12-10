@@ -75,8 +75,9 @@ An officially supported SAM 3 export (ONNX/TensorRT/CoreML) and a SAM 3-class te
 - **What it does:** An early-fusion vision-language model for open-vocabulary grounding and instance segmentation. Given an image and a text query, it returns a mask for each matching object.
 - **Good at:** Text-prompted masks for several instances in one image, in a very small model.
 - **Weak at:** Image only in this entry. The model card says the technical report is still to come, so details rest on the card and its code.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports an out-of-memory error from PyTorch on any input with the card's example, and the maintainer suggests the official repository, since the problem appears tied to flex attention compilation. Users ask about GGUF and ONNX support, and the reply points to an open llama.cpp pull request and a community ONNX build.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-Perception)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-Perception/discussions/1) · [2](https://huggingface.co/tiiuae/Falcon-Perception/discussions/2)
 
 ### Grounded-SAM, Grounded-SAM-2 and lang-segment-anything
 
@@ -230,8 +231,9 @@ An officially supported SAM 3 export (ONNX/TensorRT/CoreML) and a SAM 3-class te
 - **What it does:** YOLOv8-seg trained on SA-1B to emulate SAM's segment-everything mode at CNN speed, with text and box prompts via CLIP.
 - **Good at:** Very fast everything-segmentation on CPUs and NPUs (Qualcomm and ExecuTorch builds).
 - **Weak at:** AGPL-3.0; lower mask quality than SAM; repository last pushed July 2024.
-- **Research note (no link, unverified):** Still cited for edge deployment where SAM is too heavy.
+- **What people say:** One commenter reports using FastSAM to split UI screenshots into segments before a language model describes each one, and says this works quite well. Another suggests FastSAM or a YOLO model as a simpler alternative to a heavier tool for finding faces.
 - **Links:** [Hugging Face](https://huggingface.co/qualcomm/FastSam-S) · [Repo](https://github.com/CASIA-LMC-Lab/FastSAM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40370833) · [2](https://news.ycombinator.com/item?id=40900200)
 - **Popularity:** 8,452 GitHub stars · 9 Hugging Face likes · 102 recent downloads · licence on record: agpl-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Fast Segment Anything Model (FastSAM) is a novel, real-time CNN-based solution for the Segment Anything task.” [source](https://huggingface.co/qualcomm/FastSam-S)
 

@@ -146,8 +146,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A low-level framework that models an agent as a graph of nodes sharing a checkpointed state, so loops, branches and pauses for human input are explicit. Local models are reached through LangChain chat-model integrations such as langchain-ollama, which is published on PyPI.
 - **Good at:** Long-running, stateful workflows with explicit control flow and saved checkpoints.
 - **Weak at:** Steeper learning curve than higher-level agent helpers, and model wiring is delegated to LangChain integrations.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that Llama 3.2 served through Ollama returns only tool-call output once tools are bound in LangGraph, and ask how to raise the recursion limit and how to stream LLM tokens from a custom node. One thread reports a Mermaid render timeout for a node named 'A'.
 - **Links:** [Repo](https://github.com/langchain-ai/langgraph) · [Home](https://docs.langchain.com/oss/python/langgraph/overview)
+- **Discussion:** [1](https://stackoverflow.com/questions/79110089) · [2](https://stackoverflow.com/questions/78337975) · [3](https://stackoverflow.com/questions/78354163) · [4](https://stackoverflow.com/questions/79575640)
 
 ### Letta
 
@@ -176,8 +177,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A data and retrieval framework that builds indexes over documents and exposes them as query engines and agent workflows. It works with local LLM and embedding providers through its integration packages.
 - **Good at:** Retrieval pipelines over local files, with many ready-made readers and vector store integrations.
 - **Weak at:** Broad surface area makes simple tasks verbose, and the split into many integration packages makes version pinning important.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Threads ask how to pair an open-source embedding model with a different response LLM instead of the default OpenAI embeddings, and why query answers are slow on a small document set. Another asks how to extract the context string used for a response.
 - **Links:** [Repo](https://github.com/run-llama/llama_index) · [Home](https://docs.llamaindex.ai/en/stable/)
+- **Discussion:** [1](https://stackoverflow.com/questions/76372225) · [2](https://stackoverflow.com/questions/76101760) · [3](https://stackoverflow.com/questions/77015671)
 - **Popularity:** 53,122 GitHub stars · licence on record: MIT
 
 ### Mastra
@@ -208,8 +210,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A lightweight agent SDK with handoffs, guardrails and tool use. Its model docs describe setting a default OpenAI-compatible client, so it can point at a local server such as one served by llama.cpp or vLLM.
 - **Good at:** Small surface and clear handoff model; works with any OpenAI-compatible endpoint the user configures.
 - **Weak at:** Tracing export is built around OpenAI's platform, and did not confirm the local-only tracing setting.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One 2025 thread reports that tools and subagents stop being called once output_type (structured outputs) is set. Another asks about a 'No existing trace found' error when following the JavaScript SDK tracing guide.
 - **Links:** [Repo](https://pypi.org/pypi/openai-agents/json) · [Home](https://openai.github.io/openai-agents-python/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79769419) · [2](https://stackoverflow.com/questions/79679844)
 
 ### PydanticAI
 

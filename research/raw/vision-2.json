@@ -249,11 +249,14 @@
      "does": "Segmentation toolkit and model zoo with lightweight real-time networks, human-segmentation models and export to Paddle Lite and ONNX.",
      "good_at": "Mobile and edge deployment, big zoo with permissive licence, strong in China-region toolchains.",
      "weak_at": "Paddle framework is less common in Western stacks; fewer English community write-ups.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One thread reports a 'Target out of upper bound' error when training on custom data, though the bundled data works, and attributes it to the custom data's format.",
      "links": {
       "repo": "https://github.com/PaddlePaddle/PaddleSeg"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/72418877"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "segmentation_models.pytorch",
@@ -1823,12 +1826,16 @@
      "does": "First Depth Anything model trained on a large pseudo-labelled corpus.",
      "good_at": "Still embedded in many tools and Xenova browser builds.",
      "weak_at": "Superseded by V2 and DA3.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "Users report that the depth output looks inverted, with close objects having higher values, and ask how to scale it to metric depth. Another reports that Transformers did not recognise the depth_anything architecture until a source install was used.",
      "links": {
       "hf": "https://huggingface.co/LiheYoung/depth-anything-small-hf",
       "repo": "https://github.com/LiheYoung/Depth-Anything"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/2",
+      "https://huggingface.co/LiheYoung/depth-anything-small-hf/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Depth Anything 3 Small and Base",
@@ -2157,12 +2164,18 @@
      "does": "ViT-based dense prediction architecture that also underlies many later depth heads.",
      "good_at": "Reference implementation in transformers; still the head design in many modern models.",
      "weak_at": "Superseded for depth quality.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "Users report a ValueError when passing grayscale images to the feature extractor, with one workaround that stacks the channel three times. Others ask whether the model predicts absolute depth, and one reports a pipeline loading error and a warning about uninitialised weights.",
      "links": {
       "hf": "https://huggingface.co/Intel/dpt-large",
       "repo": "https://github.com/isl-org/DPT"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Intel/dpt-large/discussions/1",
+      "https://huggingface.co/Intel/dpt-large/discussions/5",
+      "https://huggingface.co/Intel/dpt-large/discussions/12",
+      "https://huggingface.co/Intel/dpt-large/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "depth-anything.cpp",

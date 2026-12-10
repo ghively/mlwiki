@@ -281,8 +281,9 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Gemma 2 27B fine-tune aimed at Claude-like prose; Q4_K_M GGUF is 16.6 GB.
 - **Good at:** Roleplay and story writing.
 - **Weak at:** Older base model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread praises the model for unusual characters and situations and says lowering the temperature helps.
 - **Links:** [Hugging Face](https://huggingface.co/anthracite-org/magnum-v4-27b)
+- **Discussion:** [1](https://huggingface.co/anthracite-org/magnum-v4-27b/discussions/1)
 - **Popularity:** 21 Hugging Face likes · 214 recent downloads · licence on record: gemma
 
 ### Mistral-Nemo-12B-ArliAI-RPMax v1.2/v1.3

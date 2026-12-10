@@ -44,8 +44,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Experiment manager whose server also handles pipelines, dataset versions and remote job execution.
 - **Good at:** Broad coverage in one open-source stack, with a community edition that can be self-hosted.
 - **Weak at:** The default server runs several services, including a database and a search index, so it is heavier than a single-file tracker.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether ClearML can run experiments against a server on the local machine, and how to see datasets in the web UI of a self-deployed server. One thread reports an import error from flask_restx inside a remote build environment.
 - **Links:** [Repo](https://github.com/clearml/clearml) · [Home](https://clear.ml/docs)
+- **Discussion:** [1](https://stackoverflow.com/questions/65509754) · [2](https://stackoverflow.com/questions/66640850) · [3](https://stackoverflow.com/questions/73337927)
 
 ### Dagster
 
@@ -54,8 +55,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Orchestrator that models pipelines as software-defined assets, with a local development UI.
 - **Good at:** Asset lineage and a local UI for building and inspecting pipelines.
 - **Weak at:** A general data orchestrator rather than an ML tracker; a separate tracker is still needed to compare experiments.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to run the same solids with many configurations, how to start schedules automatically instead of switching them on in the UI, and how to cache early pipeline steps across runs. One thread asks how to fan out a solid over each element of a list.
 - **Links:** [Repo](https://github.com/dagster-io/dagster) · [Home](https://docs.dagster.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/61330816) · [2](https://stackoverflow.com/questions/68993825) · [3](https://stackoverflow.com/questions/59265886) · [4](https://stackoverflow.com/questions/66601150)
 
 ### Kedro
 
@@ -86,8 +88,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Python library for writing workflows as flows of steps, with versioned data artifacts that run on a laptop and can scale out to a cluster.
 - **Good at:** Simple Python API, artifacts stored per run, and resuming from a failed step.
 - **Weak at:** Scaling beyond one machine needs a deployment configured for a cluster; it is not a model registry on its own.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a pandas ModuleNotFoundError when reading a DataFrame artifact back from Metaflow. Other questions ask how to build nested branches and how Metaflow differs from Apache Airflow.
 - **Links:** [Repo](https://github.com/Netflix/metaflow) · [Home](https://docs.metaflow.org)
+- **Discussion:** [1](https://stackoverflow.com/questions/75953279) · [2](https://stackoverflow.com/questions/67333103) · [3](https://stackoverflow.com/questions/70569957)
 
 ### MLflow
 
@@ -106,8 +109,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Open-source MLOps framework that runs functions and pipelines and records their artifacts.
 - **Good at:** Covers tracking, pipelines and feature handling in one package.
 - **Weak at:** Its broad scope makes the first setup heavier than a single-purpose tracker.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that Poetry fails to install PyYAML in a project that pins mlrun 1.4.1, on macOS.
 - **Links:** [Repo](https://github.com/mlrun/mlrun) · [Home](https://docs.mlrun.org)
+- **Discussion:** [1](https://stackoverflow.com/questions/77828411)
 
 ### Polyaxon
 
@@ -169,8 +173,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Pipeline framework that wraps Python steps and connects them to trackers, registries and orchestrators through a stack configuration.
 - **Good at:** Swapping an experiment tracker or orchestrator without rewriting pipeline code; runs locally by default.
 - **Weak at:** Needs learning its stack and artifact concepts before the setup feels simple.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to see a ZenML pipeline as an Airflow DAG, and one thread reports an empty Airflow UI after conversion. Others report MLflow integration trouble, including a 'Remote end closed connection' error when registering an MLflow experiment tracker.
 - **Links:** [Repo](https://github.com/zenml-io/zenml) · [Home](https://docs.zenml.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/69959750) · [2](https://stackoverflow.com/questions/77622527)
 
 ### Aim
 

@@ -134,7 +134,9 @@ Omni models that speak and fit 16 GB are still few. Qwen3-Omni 30B-A3B (Q4_K_M G
 - **What it does:** Thinker-talker omni model: text, image, audio and video in; text and streaming speech out.
 - **Good at:** Realtime-style multimodal chat with speech output.
 - **Weak at:** bf16 is ~21.5 GB plus context; tight on 24 GB with video input.
+- **What people say:** Users ask how to run it on macOS and whether Apple Silicon is supported. Others ask how the 7B name relates to a 10.7B file size, which the thread explains as the LLM part alone. One thread asks about running it on an Android phone and gets pointers to CPU-only apps.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Omni-7B)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/discussions/30) · [2](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/discussions/17) · [3](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/discussions/31)
 - **Popularity:** 1,973 Hugging Face likes · 190,310 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Qwen2.5-Omni is an end-to-end multimodal model designed to perceive diverse modalities, including text, images, audio, and video, while simultaneously generating text and natural speech responses in a streaming manner.” “Omni and Novel Architecture: We propose Thinker-Talker architecture, an end-to-end multimodal model designed to perceive diverse modalities, including text, images, audio, and video, while simultaneously generating text and natural speech responses in a streaming manner.” [source](https://huggingface.co/Qwen/Qwen2.5-Omni-7B)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43532885)

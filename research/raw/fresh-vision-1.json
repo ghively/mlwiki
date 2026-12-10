@@ -82,11 +82,15 @@
      "does": "An early-fusion vision-language model for open-vocabulary grounding and instance segmentation. Given an image and a text query, it returns a mask for each matching object.",
      "good_at": "Text-prompted masks for several instances in one image, in a very small model.",
      "weak_at": "Image only in this entry. The model card says the technical report is still to come, so details rest on the card and its code.",
-     "people_say": "",
+     "people_say": "One thread reports an out-of-memory error from PyTorch on any input with the card's example, and the maintainer suggests the official repository, since the problem appears tied to flex attention compilation. Users ask about GGUF and ONNX support, and the reply points to an open llama.cpp pull request and a community ONNX build.",
      "links": {
       "hf": "https://huggingface.co/tiiuae/Falcon-Perception"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-Perception/discussions/1",
+      "https://huggingface.co/tiiuae/Falcon-Perception/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -138,11 +142,17 @@
      "does": "A 3D vision and language encoder trained on chest CT scans and their radiology reports. It supports text-prompted classification and other chest CT downstream tasks.",
      "good_at": "Joint encoding of chest CT volumes and report text for zero-shot style classification.",
      "weak_at": "The card states it is for research only and not for clinical practice. Limited to chest CT.",
-     "people_say": "",
+     "people_say": "Users ask how to reproduce the CT-RATE retrieval results, and the maintainers describe the report-filtering steps for the validation split. A Hydra initialization conflict when the package runs inside other applications was fixed in a newer release. Users ask about report generation and probe weights, and the maintainers say neither will be released.",
      "links": {
       "hf": "https://huggingface.co/microsoft/colipri"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/microsoft/colipri/discussions/6",
+      "https://huggingface.co/microsoft/colipri/discussions/5",
+      "https://huggingface.co/microsoft/colipri/discussions/4",
+      "https://huggingface.co/microsoft/colipri/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

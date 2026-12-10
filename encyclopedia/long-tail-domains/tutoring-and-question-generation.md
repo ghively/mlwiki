@@ -160,8 +160,10 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.
 - **Good at:** Step-by-step explanations, rubric-style judging, reasoning.
 - **Weak at:** Slow on Apple Silicon versus MoE; thinking mode costs tokens.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50449829) · [2](https://news.ycombinator.com/item?id=50110478)
 

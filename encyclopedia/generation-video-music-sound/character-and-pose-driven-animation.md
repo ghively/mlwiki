@@ -107,9 +107,10 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Character animation and replacement from a driving video; bf16 34.5 GB, int8 18.4 GB.
 - **Good at:** Motion transfer with identity hold.
 - **Weak at:** bf16 out of band.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the repository covers only video-to-video, since they could not find text-to-video or image-to-video files. Another asks which VAE it expects, and a reply says the Wan 2.1 VAE is used. One comment says the setups never worked for them.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B)
 - **Family** (as declared on Hugging Face): quantized from [Wan-AI/Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B); others here built on it: [ChronoEdit 14B (fp8)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#chronoedit-14b-fp8)
+- **Discussion:** [1](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/discussions/35) · [2](https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/discussions/28)
 - **Popularity:** 1,314 Hugging Face likes · 229,121 recent downloads · licence on record: apache-2.0
 
 ### Wan 2.2 Fun Control/Camera 14B (fp8)
@@ -119,9 +120,10 @@ No small (under 5B) open animation model with Wan-Animate-level quality; all goo
 - **What it does:** Pose, depth and camera-trajectory control; fp8 about 14-15 GB per expert.
 - **Good at:** Controlled motion.
 - **Weak at:** Two experts to swap.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that image-to-video runs fail with a channel-count mismatch in the default ComfyUI workflow, and the thread with several reports shows no confirmed fix. A 404 error occurs when cloning the repackaged files because an audio encoder filename differs from the one the workflow requests. One user reports a multi-part video hanging on rented GPUs after the first part.
 - **Links:** [Hugging Face](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2-Animate 14B](../generation-video-music-sound/image-to-video.md#wan22-animate-14b)
+- **Discussion:** [1](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/3) · [2](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/11) · [3](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/discussions/19)
 - **Popularity:** 1,053 Hugging Face likes · 11,337,672 recent downloads · licence on record: apache-2.0
 
 ### Wan-Animate-2

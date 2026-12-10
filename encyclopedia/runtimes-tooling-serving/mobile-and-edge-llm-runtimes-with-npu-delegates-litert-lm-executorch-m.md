@@ -51,8 +51,9 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** PyTorch on-device runtime that exports models to .pte files with backends for XNNPACK CPU, Core ML, Qualcomm, MediaTek, Samsung Exynos, Arm VGF and Vulkan, with LLM runners for C++, Python, Android and Apple and an experimental OpenAI-compatible server.
 - **Good at:** Broadest list of vendor delegates and platform targets from phone down to MCUs; text-generation export with quantisation and speculative decoding.
 - **Weak at:** A .pte is tied to one backend so each target needs its own export; several backends (MLX on iOS, WebGPU, Cortex-M, ESP32) are experimental; depends on torch.export coverage.
-- **Research note (no link, unverified):** Its tracker is dominated by release-tracker threads.
+- **What people say:** Several threads report setup and build trouble: an import error from torch.export when exporting Llama on macOS, a CMake generator error in the install script on Windows, and an undefined-symbol link error when building the iOS example in Xcode. One thread asks about a warning that mutated buffers have an uninitialized state in the exported model.
 - **Links:** [Repo](https://github.com/pytorch/executorch)
+- **Discussion:** [1](https://stackoverflow.com/questions/79303262) · [2](https://stackoverflow.com/questions/79323285) · [3](https://stackoverflow.com/questions/79670155) · [4](https://stackoverflow.com/questions/79295498)
 - **Popularity:** 5,209 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48655974) · [2](https://news.ycombinator.com/item?id=48459512) · [3](https://news.ycombinator.com/item?id=49248246)
 

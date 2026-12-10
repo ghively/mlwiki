@@ -41,8 +41,9 @@ Rule sets need constant tuning, and most ML detectors are trained on old dataset
 - **What it does:** A flow feature extractor that turns captured packets into per-flow statistics used as input to machine-learning intrusion models.
 - **Good at:** Produces standard flow features for training and testing detectors.
 - **Weak at:** Produces features only; the detector and labelling must be supplied, and feature definitions differ by port.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report build and setup trouble: a Gradle build fails because the jnetpcap 1.4.1 dependency cannot be found, and a Ubuntu beginner cannot run the Python cicflowmeter package. Others ask how to read the output CSV in real time, and one reports that a correlation matrix fails because text columns such as the flow ID are not numeric.
 - **Links:** [Home](https://pypi.org/project/cicflowmeter/)
+- **Discussion:** [1](https://stackoverflow.com/questions/61939324) · [2](https://stackoverflow.com/questions/75538820) · [3](https://stackoverflow.com/questions/73354125) · [4](https://stackoverflow.com/questions/71636025)
 
 ### CrowdSec Security Engine
 
@@ -108,8 +109,9 @@ Rule sets need constant tuning, and most ML detectors are trained on old dataset
 - **What it does:** A signature-based intrusion detection and prevention engine with a rule language and multi-threaded inspection.
 - **Good at:** Widely used rule format and a mature detection engine.
 - **Weak at:** Rule updates from the paid vendor feed are the best quality source; community rules need curation.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask what the R flag in a PCRE rule option means, since it is not a standard PCRE modifier. One beginner reports the error 'Could not find requested DAQ module: pcap' when testing the default configuration on Ubuntu 20.04, which was not fixed by installing tcpdump.
 - **Links:** [Repo](https://github.com/snort3/snort3) · [Home](https://www.snort.org)
+- **Discussion:** [1](https://stackoverflow.com/questions/57746710) · [2](https://stackoverflow.com/questions/66014641)
 - **Popularity:** 3,495 GitHub stars
 
 ### Suricata
@@ -150,8 +152,9 @@ Rule sets need constant tuning, and most ML detectors are trained on old dataset
 - **What it does:** A host and log monitoring platform with intrusion-detection rules, file integrity checks and a dashboard.
 - **Good at:** Combines host sensors, log analysis and rule-based alerts in one stack.
 - **Weak at:** Several components and licences to track; the indexer and dashboard need sizable memory.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the docker-compose file fails under Podman with a 'Link is not supported' error when bringing up the dashboard service.
 - **Links:** [Repo](https://github.com/wazuh/wazuh) · [Home](https://wazuh.com)
+- **Discussion:** [1](https://stackoverflow.com/questions/73359035)
 - **Popularity:** 18,041 GitHub stars
 
 ### Zeek

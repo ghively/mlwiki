@@ -317,11 +317,15 @@
      "does": "The smallest member of the first Falcon-H1 hybrid (attention plus Mamba-2) generation, aimed at long context at low memory.",
      "good_at": "Long-context handling for its size thanks to the hybrid design.",
      "weak_at": "Overtaken by Falcon-H1-Tiny and by Qwen3 at similar sizes; custom licence.",
-     "people_say": "No notable discussion found.",
+     "people_say": "One thread reports that the current transformers release did not load the model, and that it worked only after installing transformers from source at a development version. Another notes that the custom llama.cpp branch also failed for GGUF conversion. A user asks about the training data, and the maintainers point to the technical report.",
      "links": {
       "hf": "https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/3",
+      "https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Baguettotron (321M) and baguettotron-600m",
@@ -3273,11 +3277,14 @@
      "does": "A late-interaction retriever and reranker built on Liquid's hybrid LFM2.5 backbone, sold alongside an LFM2.5 embedding model of the same size.",
      "good_at": "On-device retrieval with long context at 350M.",
      "weak_at": "Custom licence; larger than the sub-100M options.",
-     "people_say": "No discussion found yet.",
+     "people_say": "One thread asks whether the model works for Russian, and the maintainers say it was not trained on Russian pairs but should generalise, with fine-tuning suggested if it underperforms.",
      "links": {
       "hf": "https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Tencent Yuanbao Reranker (0.4B / 0.6B / 2B)",

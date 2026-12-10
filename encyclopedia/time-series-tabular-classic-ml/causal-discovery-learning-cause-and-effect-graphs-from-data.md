@@ -49,7 +49,9 @@ No tool removes the need to check assumptions; results can change with sample si
 - **What it does:** A Python package for causal inference on graphs and on pairs of variables, covering graph structure recovery and dependency measures. It is built on Numpy, Scikit-learn, PyTorch and R, and represents graphs with networkx classes.
 - **Good at:** It bundles many algorithms in one place, including PC, GES, LiNGAM, CGNN and pairwise methods like ANM and IGCI, and wraps R packages such as bnlearn and pcalg. It also offers skeleton recovery, synthetic data generators, benchmark loaders and graph metrics like SHD and SID, and it detects hardware settings such as GPUs automatically.
 - **Weak at:** Many algorithms depend on an R installation with a long list of R packages, which makes full setup laborious. The neural methods need PyTorch and are best run on a GPU, and the project targets older Python versions, so it may not be well suited to newer environments.
+- **What people say:** Users report an ImportError when launching the CAM algorithm and an error when running the CCDr algorithm, which one user tried to address by changing the temporary directory.
 - **Links:** [Repo](https://github.com/FenTechSolutions/CausalDiscoveryToolbox) · [Home](https://fentechsolutions.github.io/CausalDiscoveryToolbox/html/index.html)
+- **Discussion:** [1](https://stackoverflow.com/questions/75171319) · [2](https://stackoverflow.com/questions/76462128)
 - **Popularity:** 1,243 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/70) · [2](https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/64) · [3](https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/82) · [4](https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/44) · [5](https://github.com/FenTechSolutions/CausalDiscoveryToolbox/issues/120)
 

@@ -330,7 +330,9 @@ The methods themselves (ETS, ARIMA, Theta, Croston) are decades old and settled;
 - **What it does:** BATS and TBATS models for series with several or non-integer seasonal periods (for example daily plus weekly plus yearly).
 - **Good at:** Multiple and fractional seasonality without manual feature work.
 - **Weak at:** Slow to fit on long series; StatsForecast and MSTL are faster alternatives.
+- **What people say:** Users ask how to add holiday effects to TBATS forecasts, noting that dummy variables treat all holidays alike. Another thread reports numerically unstable fits, with a very large fitted variance, in R forecast's tbats.
 - **Links:** [Repo](https://github.com/intive-DataScience/tbats)
+- **Discussion:** [1](https://stackoverflow.com/questions/46873899) · [2](https://stackoverflow.com/questions/34333967)
 - **Popularity:** 183 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/intive-DataScience/tbats/issues/23) · [2](https://github.com/intive-DataScience/tbats/issues/35) · [3](https://github.com/intive-DataScience/tbats/issues/5) · [4](https://github.com/intive-DataScience/tbats/issues/28) · [5](https://github.com/intive-DataScience/tbats/issues/19)
 

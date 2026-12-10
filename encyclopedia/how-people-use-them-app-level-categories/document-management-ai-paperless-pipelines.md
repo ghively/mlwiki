@@ -75,8 +75,9 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **What it does:** Vision-language model for document OCR that converts page images into text, with a Markdown or layout-style output. It is the follow-up to DeepSeek-OCR in the same repository line.
 - **Good at:** Document page parsing into text from a single open model card with a Transformers entry point.
 - **Weak at:** Needs custom code from its repository and a GPU-class setup; it is a page model, not a whole archive pipeline.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to run and fine-tune the model, and one asks about running it with vLLM on Kubernetes. A commenter argues the architecture is not novel because the SAM backbone is the real vision encoder, and another asks for a comparison with LightOnOCR-2-1B, which the authors say OmniDocBench does not suit. One thread reports that a community demo was slow until its backend added concurrency and GPUs.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2)
+- **Discussion:** [1](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/4) · [2](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/9) · [3](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/1) · [4](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2/discussions/2)
 - **Popularity:** 1,135 Hugging Face likes · 131,304 recent downloads · licence on record: apache-2.0
 
 ### Docling
@@ -190,8 +191,9 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **What it does:** Vision-language model fine-tuned from Qwen 2.5-VL 7B to turn documents into clean Markdown, producing reasoning tokens about page layout before the Markdown output. Its card aims it at RAG ingestion.
 - **Good at:** Documents with unusual layouts and complex tables, according to the card.
 - **Weak at:** Reasoning output makes it slower than non-thinking OCR models; its metadata lists NuExtract3 as a new version of the line.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that inference is very slow on large page renders, and maintainers suggest lowering the DPI or min_pixels and using vLLM instead of transformers. Users ask how to handle multi-page PDFs, and the answer given is to split each page and send it separately within the 32k context. One thread reports a vLLM import error that was resolved on the user's side.
 - **Links:** [Hugging Face](https://huggingface.co/numind/NuMarkdown-8B-Thinking)
+- **Discussion:** [1](https://huggingface.co/numind/NuMarkdown-8B-Thinking/discussions/4) · [2](https://huggingface.co/numind/NuMarkdown-8B-Thinking/discussions/7) · [3](https://huggingface.co/numind/NuMarkdown-8B-Thinking/discussions/6)
 
 ### olmOCR
 
@@ -280,8 +282,9 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **What it does:** End-to-end document intelligence model covering OCR and document parsing, released with a technical report on arXiv. The card describes it as a unified model rather than a detector plus recognizer pipeline.
 - **Good at:** Parsing scanned and digital documents to structured text in one pass.
 - **Weak at:** Larger than classic OCR engines, so it needs a GPU-class machine and is slower per page.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which transformers and vLLM versions to pin, and a maintainer explains that vLLM's default skip_special_tokens setting drops the grounding coordinate tokens from the output. One serve run fails with a tuple-division TypeError that a newer vLLM release resolves. Users also ask how to run it under Ollama or llama.cpp, one thread reports that a GGUF build does not accept images, and another reports weak Hindi and English recognition on handwriting-style images.
 - **Links:** [Hugging Face](https://huggingface.co/baidu/Qianfan-OCR) · [Paper](https://arxiv.org/abs/2603.13398)
+- **Discussion:** [1](https://huggingface.co/baidu/Qianfan-OCR/discussions/8) · [2](https://huggingface.co/baidu/Qianfan-OCR/discussions/15) · [3](https://huggingface.co/baidu/Qianfan-OCR/discussions/2) · [4](https://huggingface.co/baidu/Qianfan-OCR/discussions/7)
 - **Popularity:** 881 Hugging Face likes · 15,737 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5 9B

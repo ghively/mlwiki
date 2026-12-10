@@ -140,7 +140,9 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** Python convex optimisation package with its own dense and sparse matrix types and conic, QP and LP solvers.
 - **Good at:** Compact self-contained convex solving in Python.
 - **Weak at:** GPL; mostly replaced by CVXPY with newer solvers.
+- **What people say:** Users ask how to silence the solver's iteration log. One thread asks for a QP solver that needs only NumPy or SciPy so students avoid installing CVXOPT. Another reports a TypeError about the dimensions of the equality constraint matrix in an SVM dual problem.
 - **Links:** [Repo](https://github.com/cvxopt/cvxopt)
+- **Discussion:** [1](https://stackoverflow.com/questions/17009774) · [2](https://stackoverflow.com/questions/26416626) · [3](https://stackoverflow.com/questions/36510859)
 - **Popularity:** 1,043 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=8648416) · [2](https://news.ycombinator.com/item?id=7181839) · [3](https://news.ycombinator.com/item?id=5613593) · [4](https://github.com/cvxopt/cvxopt/issues/230) · [5](https://github.com/cvxopt/cvxopt/issues/127) · [6](https://github.com/cvxopt/cvxopt/issues/117)
 

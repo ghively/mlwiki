@@ -41,8 +41,9 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A mixture-of-experts model that reads images, video and text, using a small active set per token for faster generation.
 - **Good at:** Lower compute per token than dense models of the same total size.
 - **Weak at:** Local runtime support is uneven, and the memory needed for all experts is still large.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for llama.cpp support, and one reply notes that llama.cpp has been slow to add multimodal models. One thread reports that the model stopped starting in vLLM after a repository commit left an auto_map entry pointing at files that no longer exist. Another reports a flash-attn build failure on a Colab T4, and a reply suggests FlashAttention 2 is the cause on that card.
 - **Links:** [Hugging Face](https://huggingface.co/rhymes-ai/Aria) · [Paper](https://arxiv.org/abs/2410.05993)
+- **Discussion:** [1](https://huggingface.co/rhymes-ai/Aria/discussions/1) · [2](https://huggingface.co/rhymes-ai/Aria/discussions/16) · [3](https://huggingface.co/rhymes-ai/Aria/discussions/9) · [4](https://huggingface.co/rhymes-ai/Aria/discussions/2)
 
 ### Gemma 3 27B (vision, instruction-tuned)
 
@@ -86,9 +87,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A mixture-of-experts vision-language model with a small active parameter count for faster local generation.
 - **Good at:** MIT licence and fast generation for its total size.
 - **Weak at:** Community runtime support for its vision path varies; reasoning variant produces long outputs.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a KeyError for the 'eager' attention option, which the maintainers fixed on the main branch. Users ask how to prompt the model for grounding output, one reports that it returned boxes rather than points, and another reports that evaluation results differ from the official ones, with many outputs in Chinese even for English inputs.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct) · [Paper](https://arxiv.org/abs/2504.07491)
 - **Family** (as declared on Hugging Face): fine-tuned from [moonshotai/Moonlight-16B-A3B](https://huggingface.co/moonshotai/Moonlight-16B-A3B)
+- **Discussion:** [1](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5) · [2](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1) · [3](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32)
 - **Popularity:** 287 Hugging Face likes · 22,461 recent downloads · licence on record: mit
 
 ### Magistral Small 1.2 (2509, vision reasoning)
@@ -98,9 +100,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A 24-billion-parameter reasoning model that adds image input to its long reasoning traces.
 - **Good at:** Reasoning over images and text with an Apache-2.0 licence.
 - **Weak at:** The GGUF card says its recommended build does not use the vision encoder, so image input may fail in some runtimes; reasoning output is long and slow locally.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks for the chat template to be included with the model or its docs, complaining that the mistral-common code is hard to read. Another reports that the vLLM example in the README never sets the answer because of an elif check; the maintainer agreed and said the README would be updated.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Magistral-Small-2509)
 - **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://huggingface.co/mistralai/Magistral-Small-2509/discussions/2) · [2](https://huggingface.co/mistralai/Magistral-Small-2509/discussions/9)
 - **Popularity:** 306 Hugging Face likes · 20,553 recent downloads · licence on record: apache-2.0
 
 ### Mistral Small 3.2 24B Instruct (vision)
@@ -160,9 +163,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A 24-billion-parameter instruction model with a vision encoder that handles images and text.
 - **Good at:** Apache-2.0 licence and a size that fits a 24 GB GPU at 4-bit.
 - **Weak at:** Superseded by the 3.2 update in the same family.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report that the model hangs when served with vLLM. One reply says the startup was still downloading model files and that downloading them first with the Hugging Face CLI avoids the hang. Users also ask for FP8 quantized versions, and one thread reports wrong answers to a 9.9 versus 9.11 comparison, which a reply attributes to a tokenizer problem.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503)
 - **Family** (as declared on Hugging Face): others here built on it: [Devstral Small (24B) as a 16 GB coding model](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#devstral-small-24b-as-a-16-gb-coding-model)
+- **Discussion:** [1](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/72) · [2](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/45) · [3](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/44) · [4](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/38)
 
 ### Pixtral 12B
 

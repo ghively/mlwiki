@@ -283,7 +283,9 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** A small Python library for anomaly detection and correlation of time series, handy for finding what else moved at the same moment.
 - **Good at:** Simple API, correlation of series around an anomaly.
 - **Weak at:** Little development in recent years.
+- **What people say:** One thread asks for a working anomaly-detection example, reporting that example 1 from the README fails.
 - **Links:** [Repo](https://github.com/linkedin/luminol)
+- **Discussion:** [1](https://stackoverflow.com/questions/42068309)
 - **Popularity:** 1,232 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Luminol is a light weight python library for time series data analysis.” [source](https://github.com/linkedin/luminol)
 - **Discussions that name it:** [1](https://github.com/linkedin/luminol/issues/32)

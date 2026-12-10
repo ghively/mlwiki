@@ -61,8 +61,9 @@ No open, widely used model that reliably translates natural-language problems in
 - **What it does:** A Python probabilistic logic programming system: logic programs where facts carry probabilities, with marginal inference given evidence and learning from interpretations, via weighted model counting.
 - **Good at:** Mixing rules with uncertainty in small to medium relational models.
 - **Weak at:** Exact inference scales poorly with program size; the code base shows little recent activity.
-- **Research note (no link, unverified):** Widely cited in academic probabilistic-logic work.
+- **What people say:** Users ask how to write a constraint that exactly one element of a list is true in ProbLog or Prolog. One thread asks why a path probability computed by ProbLog differs from a hand calculation on a small probabilistic graph.
 - **Links:** [Repo](https://github.com/ML-KULeuven/problog)
+- **Discussion:** [1](https://stackoverflow.com/questions/36012947) · [2](https://stackoverflow.com/questions/53598659)
 - **Popularity:** 433 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The engine tackles several tasks such as computing the marginals given evidence and learning from (partial) interpretations.” [source](https://github.com/ML-KULeuven/problog)
 - **Discussions that name it:** [1](https://github.com/ML-KULeuven/problog/issues/65) · [2](https://github.com/ML-KULeuven/problog/issues/23) · [3](https://github.com/ML-KULeuven/problog/issues/78) · [4](https://github.com/ML-KULeuven/problog/issues/113)

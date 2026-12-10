@@ -174,7 +174,9 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Neural Network Compression Framework whose weight-compression path produces INT4 and INT8 LLMs for OpenVINO and is the backend for Hugging Face Optimum Intel exports such as --weight-format int4.
 - **Good at:** Best route to small LLMs on Intel CPUs, integrated GPUs and NPUs.
 - **Weak at:** Some paths (TorchFX, activation sparsity) are experimental; telemetry is on by default.
+- **What people say:** One thread asks how to exclude specific layers from INT8 quantisation in OpenVINO Workbench, and mentions that NNCF's ignored_scopes parameter did this.
 - **Links:** [Repo](https://github.com/openvinotoolkit/nncf)
+- **Discussion:** [1](https://stackoverflow.com/questions/74371046)
 - **Popularity:** 1,224 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/openvinotoolkit/nncf/pull/2197) · [2](https://github.com/openvinotoolkit/nncf/pull/542) · [3](https://github.com/openvinotoolkit/nncf/pull/682) · [4](https://github.com/openvinotoolkit/nncf/pull/2117)
 
@@ -210,9 +212,10 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Dense 32B LLM; the 19.8 GB Q4_K_M GGUF is the standard 32 GB-class quantised build (plus ~1-2 GB context).
 - **Good at:** Reasoning and general chat on a 24 GB GPU or 32 GB Mac.
 - **Weak at:** Little headroom for long context on 24 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the dense 32B build seems less capable than the 30B MoE model, and a reply asks whether a low context length caused looping. Users ask whether dynamic (UD) quants beat standard quants at the same size, and replies differ. Some report gibberish output in LM Studio that was resolved by a reupload and a runtime change, and others hit a Jinja template parse error with a workaround prompt.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/8) · [2](https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/6) · [3](https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/3) · [4](https://huggingface.co/unsloth/Qwen3-32B-GGUF/discussions/2)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-Coder-30B-A3B-Instruct (Q4_K_M GGUF)
@@ -274,8 +277,9 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Compact mixed-precision GGUF quantisation of Swift Inkling 2 Mini, a reasoning model trained to use fewer thinking tokens while keeping accuracy close to its base model.
 - **Good at:** Producing shorter reasoning traces with less overthinking, running locally in llama.cpp-compatible tools.
 - **Weak at:** Card reports benchmark results only for the BF16 model; the card gives no detailed quality figures for this quantised build.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that this quant gives worse output than the ISTA Daslab IQ3_S build, although it is faster, and advises leaving the thinking loop alone.
 - **Links:** [Hugging Face](https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF)
+- **Discussion:** [1](https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF/discussions/2)
 
 ### Tess-4.5-26B-A3B-GGUF
 

@@ -120,7 +120,9 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **What it does:** Lyrics-to-song LM, around 16-24 GB at bf16; quantized ports run less.
 - **Good at:** Full songs with vocals.
 - **Weak at:** Slow; long sessions need 24 GB.
+- **What people say:** Users ask why the output has low fidelity, and one asks whether the model would need retraining to improve it. Several ask for quantized builds, and community exl2 ports are linked. Users ask how to fine-tune the model, and one thread shares a tutorial for local installation.
 - **Links:** [Hugging Face](https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot) · [Repo](https://github.com/multimodal-art-projection/YuE)
+- **Discussion:** [1](https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot/discussions/8) · [2](https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot/discussions/7) · [3](https://huggingface.co/m-a-p/YuE-s1-7B-anneal-en-cot/discussions/6)
 - **Popularity:** 13,858 GitHub stars · 464 Hugging Face likes · 2,589 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/multimodal-art-projection/YuE/issues/8) · [2](https://github.com/multimodal-art-projection/YuE/issues/19)
 
@@ -131,9 +133,10 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **What it does:** Generates full songs from style lines and lyrics in several languages, growing YuE2-3B by adding ten new layers to 28 original ones.
 - **Good at:** Lyrics-to-song generation with sung vocals across many musical styles and languages, from a model that runs locally.
 - **Weak at:** Non-commercial licence only; the card gives no independent evaluation, and its listening samples are the authors' own selections.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model handles rap and spoken-word narration, which one commenter says the original YuE2 does weakly. Others ask for a LoRA fine-tuning recipe, which the authors say is possible, and one thread says a ComfyUI loader for the BF16 checkpoint was added in a community node pack.
 - **Links:** [Hugging Face](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B)
 - **Family** (as declared on Hugging Face): fine-tuned from [YuE2-3B](../generation-video-music-sound/song-generation-with-vocals.md#yue2-3b)
+- **Discussion:** [1](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/1) · [2](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/3) · [3](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B/discussions/2)
 - **Popularity:** 17 Hugging Face likes · 4,878 recent downloads · licence on record: cc-by-nc-sa-4.0
 
 ### AudioLDM 2 (music)

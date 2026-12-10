@@ -270,8 +270,9 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** Evaluation toolkit for LLM and RAG applications with metrics and test-set generation; judge metrics call an LLM you configure.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** The page's example uses a hosted OpenAI model; local judges are not described, and metrics were tuned on large judges. The repository page showed a different organisation name, so it may have moved.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether Ragas can run without an OpenAI key, since the default evaluation asks for one, and how to use local models instead. One thread reports a ModuleNotFoundError for ragas.metrics.critique after the import path changed.
 - **Links:** [Repo](https://github.com/explodinggradients/ragas) · [Home](https://pypi.org/project/ragas/)
+- **Discussion:** [1](https://stackoverflow.com/questions/77940468) · [2](https://stackoverflow.com/questions/79512981)
 
 ### RewardAnything-8B-v1
 
@@ -449,9 +450,10 @@ Very few judges under 2B are trained on modern data; most are 4B-8B. There is no
 - **What it does:** Scalar reward model for ranking responses (bf16 is 54.5 GB; Q4 footprint estimated).
 - **Good at:** Preference scoring.
 - **Weak at:** Superseded by Skywork-Reward-V2 line (smaller).
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the sample code did not reproduce the published scores and gave NaN values when loaded in float16. Maintainers replied that their results held on several machines and recommended pinned package versions and bfloat16 with flash attention.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-2-27b-it](https://huggingface.co/google/gemma-2-27b-it)
+- **Discussion:** [1](https://huggingface.co/Skywork/Skywork-Reward-Gemma-2-27B-v0.2/discussions/1)
 - **Popularity:** 34 Hugging Face likes · 3,792 recent downloads
 
 ## Where to watch

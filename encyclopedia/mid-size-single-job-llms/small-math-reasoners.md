@@ -103,8 +103,9 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Science-oriented multimodal reasoning model (chemistry, materials, maths) at 8B.
 - **Good at:** Handles science figures and formulas as well as text.
 - **Weak at:** Not a pure maths model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the tokenizer splits bracketed inorganic SMILES, such as ions, into fragments, and the maintainers reply that the vocabulary is built from word frequency rather than atomic units. Users ask whether FlashAttention 2 is supported, and the reply says the attention implementation can be set through the transformers attention interface.
 - **Links:** [Hugging Face](https://huggingface.co/internlm/Intern-S1-mini)
+- **Discussion:** [1](https://huggingface.co/internlm/Intern-S1-mini/discussions/8) · [2](https://huggingface.co/internlm/Intern-S1-mini/discussions/4)
 - **Popularity:** 114 Hugging Face likes · 14,640 recent downloads · licence on record: apache-2.0
 
 ### JustRL-DeepSeek-1.5B
@@ -215,9 +216,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Fully open 32B thinking model with open data and training recipe; Q4_K_M GGUF is 19.5 GB.
 - **Good at:** Transparent reasoning model for research and math.
 - **Weak at:** Behind Qwen3.5-class models on practical coding.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks why the chat template omits the opening thinking tag when earlier assistant turns are included, and a maintainer reply says the behaviour is intentional.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/Olmo-3.1-32B-Think)
 - **Family** (as declared on Hugging Face): fine-tuned from [allenai/Olmo-3-32B-Think-DPO](https://huggingface.co/allenai/Olmo-3-32B-Think-DPO)
+- **Discussion:** [1](https://huggingface.co/allenai/Olmo-3.1-32B-Think/discussions/3)
 - **Popularity:** 124 Hugging Face likes · 8,043 recent downloads · licence on record: apache-2.0
 
 ### OpenMath-Nemotron (1.5B, 7B, 14B)
@@ -295,8 +297,9 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** A 4B model post-trained to write natural-language mathematical proofs. It is built on Qwen3-4B-Thinking-2507 and its page describes an agent scaffold for longer inference.
 - **Good at:** Writing olympiad-style proofs in English at a small size.
 - **Weak at:** Aimed at proof writing rather than short numeric answers. The page says the scaffold matters for its best results.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model can write Lean 4 formal proofs or use tools, and the maintainers reply that it was trained only for natural-language proofs with no tool-calling fine-tune. One thread asks about training costs, which the maintainers answered by adding figures to the model card.
 - **Links:** [Hugging Face](https://huggingface.co/lm-provers/QED-Nano)
+- **Discussion:** [1](https://huggingface.co/lm-provers/QED-Nano/discussions/2) · [2](https://huggingface.co/lm-provers/QED-Nano/discussions/1)
 
 ### Qwen2.5-Math-PRM-7B
 
@@ -317,7 +320,9 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Thinking-only MoE; Q4_K_M GGUF is 18.6 GB.
 - **Good at:** Fast chain-of-thought reasoning thanks to 3B active parameters.
 - **Weak at:** Always thinks, so short answers cost extra tokens.
+- **What people say:** A DeepSpeed ZeRO-3 training run hangs at the first step with this MoE model, and one user reports it was solved with a code snippet. With vLLM 0.10.0, reasoning text appears in the content field instead of reasoning_content. One thread reports the model breaks into repeated output after it admits an error in a conversation, and another asks for a hybrid version.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/9) · [2](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/2) · [3](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/7) · [4](https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507/discussions/8)
 - **Popularity:** 382 Hugging Face likes · 66,439 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49165158) · [2](https://news.ycombinator.com/item?id=44815442) · [3](https://news.ycombinator.com/item?id=44735733)
 

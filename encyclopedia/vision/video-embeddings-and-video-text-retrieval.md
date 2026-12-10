@@ -100,8 +100,9 @@ Few small, permissively licensed PyTorch-native video encoders with long-clip su
 - **What it does:** Binds video, audio, depth and thermal to a language embedding space; the video encoder is usable for text-video retrieval and the thermal encoder for zero-shot thermal image matching.
 - **Good at:** One model family across several sensor modalities, including thermal.
 - **Weak at:** Thermal and depth are LoRA-tuned only and show weak separation in the README example; last news from January 2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to process more than 8 frames per video for longer clips. A maintainer reply says long videos are not handled well and the project focuses on short videos.
 - **Links:** [Hugging Face](https://huggingface.co/LanguageBind/LanguageBind_Video_merge) · [Repo](https://github.com/PKU-YuanGroup/LanguageBind) · [Paper](https://arxiv.org/abs/2310.01852)
+- **Discussion:** [1](https://huggingface.co/LanguageBind/LanguageBind_Video_merge/discussions/1)
 - **Popularity:** 887 GitHub stars · 6 Hugging Face likes · 9,253 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “LanguageBind is a language-centric multimodal pretraining approach, taking the language as the bind across different modalities because the language modality is well-explored and contains rich semantics.” [source](https://huggingface.co/LanguageBind/LanguageBind_Video_merge)
 

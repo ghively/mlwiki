@@ -145,10 +145,11 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Fork-based agentic coding platform in VS Code and CLI with local provider support.
 - **Good at:** Active; broad model support.
 - **Weak at:** Commercial platform alongside the MIT repo.
-- **Research note (no link, unverified):** Gaining users after Roo's archiving.
+- **What people say:** One commenter removed Kilo Code, along with OpenCode, after concluding that the security situation was poor. Another observes that Kilo Code gets little discussion on HN compared with similar tools.
 - **Links:** [Repo](https://github.com/Kilo-Org/kilocode)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50528739) · [2](https://news.ycombinator.com/item?id=50537994)
 - **Popularity:** 28,189 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50388891) · [2](https://news.ycombinator.com/item?id=50411076) · [3](https://news.ycombinator.com/item?id=50528739)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50388891) · [2](https://news.ycombinator.com/item?id=50411076)
 
 ### llama.cpp server tool-call parsing (--jinja and the peg-native parser)
 

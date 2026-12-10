@@ -281,9 +281,10 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Earlier 7B prover with proof-assistant feedback RL and a tree-search variant.
 - **Good at:** Historic baseline; many tutorials use it.
 - **Weak at:** Outclassed by V2 and later models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Discussion threads ask whether a vLLM demo exists; one reply notes the released prover runs a multi-step search rather than one-shot generation, so vLLM alone would not reproduce it. A config fix to the llama model type was accepted. One user asks for a 236B version.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL)
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-Prover-V1.5-SFT](https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-SFT)
+- **Discussion:** [1](https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/4) · [2](https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/2) · [3](https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL/discussions/9)
 - **Popularity:** 66 Hugging Face likes · 2,120 recent downloads · licence on record: other
 
 ### Leanabell-Prover-V2 7B

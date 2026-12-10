@@ -60,12 +60,18 @@
      "does": "GraphSAGE is an inductive framework for graph node embeddings that learns a function which samples and aggregates features from a node's local neighborhood, instead of training a separate embedding per node.",
      "good_at": "It generates embeddings for previously unseen nodes and even entirely unseen graphs by using node features such as text attributes. It was shown on node classification over citation, Reddit post and protein-protein interaction graphs.",
      "weak_at": "It depends on informative node features, so it is a poor fit when nodes have no attributes. Neighborhood sampling adds variance and can lose information from the full neighborhood, and models with attention-based or more expressive aggregation may suit some tasks better.",
-     "people_say": "",
+     "people_say": "Users ask why GraphSAGE results differ between runs in DGL and StellarGraph, how to predict links involving a new node with a PyG autoencoder, and whether StellarGraph's GraphSAGE can use weighted edges.",
      "links": {
       "paper": "https://arxiv.org/abs/1706.02216"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/64142041",
+      "https://stackoverflow.com/questions/76099383",
+      "https://stackoverflow.com/questions/57259920",
+      "https://stackoverflow.com/questions/58549321"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Graph attention network (GAT)",
@@ -83,12 +89,15 @@
      "does": "A graph neural network architecture that uses masked self-attention layers so each node attends over its neighbors' features. This lets it assign different weights to different neighbors when building node representations.",
      "good_at": "Learns different weights for different neighbors without costly matrix operations such as inversion or needing the graph structure upfront. It works on both transductive and inductive problems, including test graphs unseen during training.",
      "weak_at": "Attention over every neighbor adds computation and memory cost compared with simple convolution or mean aggregation, which can matter on very large or dense graphs. A simpler GCN or GraphSAGE may be enough when neighbors do not need distinct weights.",
-     "people_say": "",
+     "people_say": "One Stack Overflow question reports that a custom GAT layer runs on CPU but fails with a CUDA illegal address error on GPU.",
      "links": {
       "paper": "https://arxiv.org/abs/1710.10903"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/64289716"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Graph attention network v2 (GATv2)",
@@ -129,12 +138,16 @@
      "does": "GIN is a graph neural network architecture that updates each node by aggregating and transforming its neighbors' representation vectors. It is designed to be as discriminative as the Weisfeiler-Lehman graph isomorphism test.",
      "good_at": "It is provably the most expressive among message-passing GNNs, so it can tell apart simple graph structures that GCN and GraphSAGE cannot. It performed strongly on graph classification benchmarks.",
      "weak_at": "Its expressive power is capped by the Weisfeiler-Lehman test, so it cannot distinguish some non-isomorphic graphs. It has no built-in attention or edge-feature handling, so other architectures may suit tasks that need those.",
-     "people_say": "",
+     "people_say": "Users ask for learning material on GIN and GAT in PyTorch beyond the papers, and how to feed a fully connected network through Spektral's DisjointLoader to compare it with GIN.",
      "links": {
       "paper": "https://arxiv.org/abs/1810.00826"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/70801537",
+      "https://stackoverflow.com/questions/69476773"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Message passing neural network (MPNN)",
@@ -362,12 +375,15 @@
      "does": "A library for building Graph Neural Networks on TensorFlow. It provides a GraphTensor type for graphs with multiple node and edge types, data preparation tools including a graph sampler, ready-to-use Keras models and layers, and a training orchestration API.",
      "good_at": "Handles heterogeneous graphs natively and can sample subgraphs from very large graph databases into streams for training and inference using Apache Beam. It ships with ready-made models and Keras layers, and has Colab demos for molecular classification, OGBN-MAG and shortest paths.",
      "weak_at": "It requires legacy Keras v2 and does not work with multi-backend Keras v3, so TF 2.16+ users need extra setup. It is developed and tested mainly on Linux and is tied to the TensorFlow ecosystem, so PyTorch users are better served elsewhere.",
-     "people_say": "",
+     "people_say": "One Stack Overflow question reports an index error during model.fit for a skeleton-based GNN built from the TF-GNN example.",
      "links": {
       "repo": "https://github.com/tensorflow/gnn"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/75712151"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "StellarGraph",
@@ -412,12 +428,15 @@
      "does": "A temporal extension library for PyTorch Geometric that collects dynamic and temporal graph neural network layers and spatio-temporal regression methods from published papers. It also provides dataset loaders, a train-test splitter and a temporal snapshot iterator for dynamic graphs.",
      "good_at": "Offers many ready-made recurrent and attention-based temporal GNN models (e.g. DCRNN, GConvGRU, STGCN, MTGNN) with GPU support, benchmark datasets for epidemiology, web traffic, energy and sharing economy, and PyTorch Lightning integration. Index-batching and Dask-DDP distributed training help it scale to larger spatiotemporal datasets.",
      "weak_at": "Requires PyTorch and PyTorch Geometric and is tied to their versions. It is oriented toward discrete-time snapshot graphs and spatiotemporal forecasting, so it is a weaker fit for continuous-time event-stream graphs.",
-     "people_say": "",
+     "people_say": "One Stack Overflow question asks how to handle time-series graph data in PyTorch Geometric, and whether PyG Temporal is the better choice.",
      "links": {
       "repo": "https://github.com/benedekrozemberczki/pytorch_geometric_temporal"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/64838556"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Open Graph Benchmark (OGB)",
@@ -669,13 +688,17 @@
      "does": "A Python package for causal inference on graphs and on pairs of variables, covering graph structure recovery and dependency measures. It is built on Numpy, Scikit-learn, PyTorch and R, and represents graphs with networkx classes.",
      "good_at": "It bundles many algorithms in one place, including PC, GES, LiNGAM, CGNN and pairwise methods like ANM and IGCI, and wraps R packages such as bnlearn and pcalg. It also offers skeleton recovery, synthetic data generators, benchmark loaders and graph metrics like SHD and SID, and it detects hardware settings such as GPUs automatically.",
      "weak_at": "Many algorithms depend on an R installation with a long list of R packages, which makes full setup laborious. The neural methods need PyTorch and are best run on a GPU, and the project targets older Python versions, so it may not be well suited to newer environments.",
-     "people_say": "",
+     "people_say": "Users report an ImportError when launching the CAM algorithm and an error when running the CCDr algorithm, which one user tried to address by changing the temporary directory.",
      "links": {
       "repo": "https://github.com/FenTechSolutions/CausalDiscoveryToolbox",
       "home": "https://fentechsolutions.github.io/CausalDiscoveryToolbox/html/index.html"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/75171319",
+      "https://stackoverflow.com/questions/76462128"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DAGMA",
@@ -896,12 +919,18 @@
      "does": "An R package that estimates the causal effect of a designed intervention on a time series using a Bayesian structural time-series model. It predicts how the response metric would have evolved after the intervention had it not occurred, using control series as predictors.",
      "good_at": "Useful when a randomized experiment is not available, such as measuring extra daily clicks from an advertising campaign. It builds the counterfactual from control time series that were not affected by the intervention.",
      "weak_at": "Valid results depend on strong assumptions: the control series must be unaffected by the intervention, and their relation to the treated series must stay stable after it. It is built for a single treated time series with a pre/post intervention, so it fits poorly for many treated units or settings with no good control series.",
-     "people_say": "",
+     "people_say": "Users report install problems for the R package, including the Boom 0.9 dependency failing to compile on Ubuntu 18.04, and ask how to get R working from a Windows command prompt. Other questions ask how to constrain predictions from the model, and why summary() raises an AttributeError in a Python run on a grouped time series.",
      "links": {
       "repo": "https://github.com/google/CausalImpact"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/26020334",
+      "https://stackoverflow.com/questions/56636975",
+      "https://stackoverflow.com/questions/30303680",
+      "https://stackoverflow.com/questions/73021255"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "tfcausalimpact",
@@ -918,12 +947,17 @@
      "does": "A Python implementation of Google's CausalImpact built on TensorFlow Probability. It fits a Bayesian structural time-series model on pre-intervention data, predicts the counterfactual for the post-period, and compares it with what was observed to estimate the intervention's effect.",
      "good_at": "Gives a summary, a written report and a plot of absolute and relative effects with credible intervals from a simple call using the series, covariates and pre/post periods. Defaults to faster variational inference, with Hamiltonian Monte Carlo available when precision matters, and it produces results the authors describe as equivalent to the R package.",
      "weak_at": "Fitting can be slow: complex series can take minutes with variational inference, and HMC on long or seasonal series can take an hour or more even on a GPU. It also needs TensorFlow and TensorFlow Probability, which is heavy for a single analysis, and like any CausalImpact method it relies on covariates unaffected by the intervention and on stable pre-period relationships.",
-     "people_say": "",
+     "people_say": "Users ask how to make tfcausalimpact results reproducible across runs, how to save its plot from the Python package, and how to read the p-value as a variable rather than from the text summary.",
      "links": {
       "repo": "https://github.com/WillianFuks/tfcausalimpact"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/69257795",
+      "https://stackoverflow.com/questions/71168478",
+      "https://stackoverflow.com/questions/77872291"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MatchIt",
@@ -962,13 +996,16 @@
      "does": "An R package (with Stata and Python versions) that runs sensitivity analysis for OLS regression estimates, extending the omitted variable bias framework to show how much unobserved confounders could change a result.",
      "good_at": "Reports robustness values, partial R2 and bounds benchmarked against observed covariates, plus bias contour plots and ready-made LaTeX or HTML tables for reporting.",
      "weak_at": "It only covers linear regression (OLS) and does not estimate treatment effects or build comparison groups itself, so for matching, synthetic control or flexible effect estimation use MatchIt, grf or CausalImpact.",
-     "people_say": "",
+     "people_say": "One question asks how to run sensemakr's sensitivity analysis on a model fitted with fixest's feols rather than lm.",
      "links": {
       "repo": "https://github.com/carloscinelli/sensemakr",
       "home": "https://carloscinelli.com/sensemakr/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/78363310"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "synthdid",
@@ -1030,13 +1067,16 @@
      "does": "rdrobust is a package for Python, R and Stata that estimates and runs inference for regression discontinuity designs using local polynomial methods. It also includes data-driven bandwidth selection and RD plots based on binned means and local polynomial fits.",
      "good_at": "It offers robust bias-corrected inference and data-driven bandwidth selection, and it supports covariates in RD designs. It is available in three languages and comes with replication examples and sample data.",
      "weak_at": "It only covers regression discontinuity designs, so it does not suit other quasi-experimental settings such as synthetic control or matching. Its results depend on the RD assumptions holding, and it works best with enough observations near the cutoff.",
-     "people_say": "",
+     "people_say": "One thread reports a 'leading minor ... not positive definite' Cholesky error when state dummy variables are passed as covariates to rdrobust.",
      "links": {
       "repo": "https://github.com/rdpackages/rdrobust",
       "home": "https://rdpackages.github.io"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/64520211"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "zEpid",
@@ -1053,13 +1093,16 @@
      "does": "A Python epidemiology analysis package that works on pandas data frames. It computes basic epidemiologic measures, draws plots, and implements causal inference estimators such as IPTW, AIPTW, g-formula, TMLE and generalizability/transportability methods.",
      "good_at": "Covers a wide range of epidemiology and causal estimators in one package, including g-formula variants, doubly robust AIPTW and TMLE with optional sklearn learners, plus handy measures, forest plots and Table 1 tools. It has tutorials for epidemiologists.",
      "weak_at": "It is not built for quasi-experimental designs such as synthetic control, matching or causal forests, so grf, MatchIt or CausalImpact fit those better. Its scope is aimed at classic epidemiology workflows rather than general-purpose machine learning.",
-     "people_say": "",
+     "people_say": "One thread asks how to compute a p-value for a risk ratio from zEpid's RiskRatio results in Python, using the package's standard error output.",
      "links": {
       "repo": "https://github.com/pzivich/zEpid",
       "home": "http://zepid.readthedocs.org"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/70778082"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "StatsPAI",
@@ -1144,13 +1187,17 @@
      "does": "A Python library that extends statsmodels with panel data regression, instrumental variable estimators, system regression and linear factor asset pricing models. It works with NumPy, pandas or xarray data and supports formula-based model specification.",
      "good_at": "Covers a wide set of econometric estimators in one package: fixed and random effects panels, 2SLS, LIML, GMM and JIVE, and SUR/3SLS. It also includes specification tests such as Hausman and Cragg-Donald, and clustered covariance options.",
      "weak_at": "It only fits linear models, so it is not suited to flexible nonparametric or machine-learning estimation of heterogeneous treatment effects (grf-style). It also does not cover IV panel models or dynamic panel models, which are listed as not started.",
-     "people_say": "",
+     "people_say": "Users ask how to export linearmodels panel regression results to LaTeX with significance stars and without confidence intervals. One thread reports that stargazer rejects linearmodels fitted models with a 'Please use trained OLS models' error.",
      "links": {
       "repo": "https://github.com/bashtage/linearmodels",
       "home": "https://bashtage.github.io/linearmodels/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://stackoverflow.com/questions/46279576",
+      "https://stackoverflow.com/questions/60620142"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     }
    ]
   }

@@ -126,8 +126,9 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **What it does:** Two 48 kHz voice isolation models with one architecture: an offline model for recordings and a causal realtime model with 20 ms of look-ahead for live audio. Each separates the voice from background noise.
 - **Good at:** Cleaning recorded speech before publication and running on live calls or streams through the realtime variant, with CUDA, Apple Metal and CPU devices listed in the repository.
 - **Weak at:** It is not a speaker selector and not a restoration model, according to the model card. Restoration is described as planned for a later version.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that v1 leaves much of the room echo behind on reverberant audio, and the maintainers say dereverberation will be handled by a separate restoration model. Users report very slow runs on Windows, which a maintainer traces to a CPU-only PyTorch install, and one user says reinstalling a CUDA build fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator)
+- **Discussion:** [1](https://huggingface.co/inworld/voice-isolator/discussions/3) · [2](https://huggingface.co/inworld/voice-isolator/discussions/1)
 
 ### Inworld Voice Isolator (v1 and realtime)
 
@@ -136,8 +137,9 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **What it does:** Voice isolation model for 48 kHz speech recordings and live audio. The offline model works on whole recordings; the realtime model is causal with 20 ms of look-ahead for streams. Both separate the voice from background noise.
 - **Good at:** Keeping the speaker's voice intact while removing noise, and giving a residual signal that can be used for vocal and music separation, according to the model card.
 - **Weak at:** Built for speech. The card does not claim general sound separation.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that v1 leaves much of the room echo behind on reverberant audio, and the maintainers say dereverberation will be handled by a separate restoration model. Users report very slow runs on Windows, which a maintainer traces to a CPU-only PyTorch install, and one user says reinstalling a CUDA build fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator)
+- **Discussion:** [1](https://huggingface.co/inworld/voice-isolator/discussions/3) · [2](https://huggingface.co/inworld/voice-isolator/discussions/1)
 
 ### LocalVQE
 

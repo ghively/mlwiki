@@ -81,8 +81,9 @@ No fully open, small (under 8 GB) multi-reference model with strong identity fid
 - **What it does:** A LoRA for FLUX.2 klein 9B that improves consistency of a subject's appearance across generations and edits, without extra trigger words.
 - **Good at:** Keeping a subject consistent in edit and generation workflows without prompt cue words.
 - **Weak at:** The maker's notes list earlier issues with colour cast and oversaturation that a later version addressed. Check the base model licence before commercial use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the LoRA works with the -kv variant; the author says it is incompatible, though another user reports it works for them. Users ask for a 4B version or the dataset and settings, and one reports that text and labels on product packaging are not preserved, which a reply attributes to the model encoding text as an image.
 - **Links:** [Hugging Face](https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency)
+- **Discussion:** [1](https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency/discussions/3) · [2](https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency/discussions/10) · [3](https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency/discussions/11)
 
 ### OminiControl
 

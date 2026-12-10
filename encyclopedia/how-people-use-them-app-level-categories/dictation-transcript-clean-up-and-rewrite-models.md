@@ -55,8 +55,9 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Token-classification model that restores punctuation in transcribed speech for English, German, French and Italian via the deepmultilingualpunctuation package.
 - **Good at:** Most downloaded punctuation restorer; works on any length text.
 - **Weak at:** Trained on parliamentary speech so other domains vary; colons and hyphens are unreliable; no casing or filler removal.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether only sentence-ending full stops can be restored, since the model predicts all punctuation marks. One thread compares it with felflare/bert-restore-punctuation and says the other model worked better on Whisper transcripts. A German-language report says the model over-predicts periods in interview transcripts. One thread asks about hosted inference, which is answered.
 - **Links:** [Hugging Face](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large)
+- **Discussion:** [1](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/3) · [2](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/7) · [3](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/11) · [4](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/4)
 - **Popularity:** 182 Hugging Face likes · 670,429 recent downloads · licence on record: mit
 
 ### Glimpse C1 2B
@@ -117,8 +118,9 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 - **What it does:** Restores punctuation, true-case and sentence boundaries in one pass and runs from an ONNX file via the punctuators package; multilingual variants exist.
 - **Good at:** Light CPU-only step that can sit between an ASR engine and an LLM.
 - **Weak at:** Trained on news text so conversational input can go wrong; acronym handling is unpredictable.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Threads report that splitting long input into parts for distributed inference roughly doubled runtime, that several sentences sometimes come back as one element, and that already cased or punctuated input gives odd output. One user asks about NVIDIA Riva, and the author replies that the model will not load in mainline NeMo.
 - **Links:** [Hugging Face](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english)
+- **Discussion:** [1](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/6) · [2](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/5) · [3](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/4) · [4](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english/discussions/9)
 - **Popularity:** 18 Hugging Face likes · 8,972 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This model accepts as input lower-cased, unpunctuated English text and performs in one pass punctuation restoration, true-casing (capitalization), and sentence boundary detection (segmentation).” [source](https://huggingface.co/1-800-BAD-CODE/punctuation_fullstop_truecase_english)
 

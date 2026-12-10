@@ -167,8 +167,9 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Qwen2.5-VL-32B-based generalist medical multimodal model.
 - **Good at:** Medical VQA and report generation across radiology, pathology and more; Q4_K_M 19.9 GB plus 0.7-1.4 GB mmproj.
 - **Weak at:** Q8 is 34.8 GB so only Q4-Q5 fit; general vision tasks are secondary.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users reported missing preprocessor and vocab files, which the authors later uploaded. One thread reports the 32B weights failing to load with a safetensors header error, and others ask for fine-tuning scripts and why the smaller model scores higher on medical report benchmarks.
 - **Links:** [Hugging Face](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B)
+- **Discussion:** [1](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/2) · [2](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/5) · [3](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/1) · [4](https://huggingface.co/lingshu-medical-mllm/Lingshu-32B/discussions/4)
 - **Popularity:** 84 Hugging Face likes · 1,684 recent downloads · licence on record: mit
 
 ### Lingshu-7B
@@ -363,8 +364,9 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Whole-slide pathology model that turns UNI-style tile features into a slide vector and can write reports.
 - **Good at:** Slide-level retrieval and zero-shot classification.
 - **Weak at:** Non-commercial, no derivatives.
-- **Research note (no link, unverified):** Around 80,000 downloads, the same licence trap as UNI and CONCH.
+- **What people say:** Users ask how to load CONCH v1.5 with TITAN, since CONCH v1 features and the 768-dimensional TITAN input do not match. Other threads report a 403 error from the gated repository after access was granted, even with a token logged in, and ask whether the text encoder can produce text features; maintainers point to the built-in encoder and a zero-shot demo.
 - **Links:** [Hugging Face](https://huggingface.co/MahmoodLab/TITAN)
+- **Discussion:** [1](https://huggingface.co/MahmoodLab/TITAN/discussions/1) · [2](https://huggingface.co/MahmoodLab/TITAN/discussions/5) · [3](https://huggingface.co/MahmoodLab/TITAN/discussions/4)
 - **Popularity:** 143 Hugging Face likes · 76,703 recent downloads · licence on record: cc-by-nc-nd-4.0
 
 ### TotalSegmentator

@@ -51,7 +51,9 @@ No standard way to agree on whose explanation to trust; few options for explaini
 - **What it does:** Attribution methods for PyTorch models (integrated gradients, layer and neuron attributions, saliency) for vision, text and tabular networks.
 - **Good at:** The standard toolkit for explaining PyTorch networks; works with the tabular deep nets above.
 - **Weak at:** Deep-model attribution only; explanations can be hard to validate.
+- **What people say:** One thread reports an error when using Captum integrated gradients to find influential words in a BERT text classifier.
 - **Links:** [Repo](https://github.com/meta-pytorch/captum)
+- **Discussion:** [1](https://stackoverflow.com/questions/79247672)
 - **Popularity:** 5,728 GitHub stars · licence on record: BSD-3-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “Captum is a model interpretability and understanding library for PyTorch.” “Captum helps ML researchers more easily implement interpretability algorithms that can interact with PyTorch models.” [source](https://github.com/meta-pytorch/captum)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=31563314) · [2](https://news.ycombinator.com/item?id=29554620)
@@ -63,7 +65,9 @@ No standard way to agree on whose explanation to trust; few options for explaini
 - **What it does:** A model-agnostic toolbox for exploring a model: variable importance, partial dependence, break-down plots, fairness checks, with a Python and an R version.
 - **Good at:** A coherent explanation workflow with a book-length guide from the authors; also an R twin.
 - **Weak at:** GPL licence; less mindshare than SHAP.
+- **What people say:** Two threads ask how to get SHAP beeswarm-style contribution plots for ranger random forest models in R. The askers say DALEX and related packages produced only simpler plots.
 - **Links:** [Repo](https://github.com/ModelOriented/DALEX) · [Home](https://pypi.org/project/dalex/)
+- **Discussion:** [1](https://stackoverflow.com/questions/65391767) · [2](https://stackoverflow.com/questions/65005700)
 - **Popularity:** 1,490 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “DALEX is a set of tools that help to understand how complex models are working.” [source](https://github.com/ModelOriented/DALEX)
 - **Discussions that name it:** [1](https://github.com/ModelOriented/DALEX/issues/8) · [2](https://github.com/ModelOriented/DALEX/issues/367) · [3](https://github.com/ModelOriented/DALEX/pull/461) · [4](https://github.com/ModelOriented/DALEX/pull/210) · [5](https://github.com/ModelOriented/DALEX/pull/352)
@@ -141,7 +145,9 @@ No standard way to agree on whose explanation to trust; few options for explaini
 - **What it does:** Wraps SHAP and LIME into a web app and report that business users can read, with plain-language labels for features.
 - **Good at:** Presenting explanations to non-technical users with minimal code.
 - **Weak at:** Depends on SHAP underneath; opinionated layout.
+- **What people say:** Users ask how to export SHAP local explanations to a DataFrame and how to publish a Shapash web app on the public internet. A pip install on Windows fails with an access-denied (WinError 5) error on permissions.
 - **Links:** [Repo](https://github.com/MAIF/shapash) · [Home](https://pypi.org/project/shapash/)
+- **Discussion:** [1](https://stackoverflow.com/questions/73339138) · [2](https://stackoverflow.com/questions/71599628) · [3](https://stackoverflow.com/questions/76565782)
 - **Popularity:** 3,299 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Shapash is a Python library designed to make machine learning interpretable and comprehensible for everyone.” [source](https://github.com/MAIF/shapash)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Shapash is suitable for Regression, Binary Classification and Multiclass problems.” [source](https://github.com/MAIF/shapash)
@@ -177,7 +183,9 @@ No standard way to agree on whose explanation to trust; few options for explaini
 - **What it does:** Fits a sparse linear model over rules extracted from a tree ensemble, giving a short list of readable if-then rules.
 - **Good at:** Readable rule sets with decent accuracy; also available inside imodels.
 - **Weak at:** No push since 2023; imodels is the maintained route.
+- **What people say:** Users ask how to read the rules and linear terms that RuleFit outputs for a binary classifier, and how to get per-rule interpretations and variable importance from the H2O implementation.
 - **Links:** [Repo](https://github.com/christophM/rulefit)
+- **Discussion:** [1](https://stackoverflow.com/questions/75089762) · [2](https://stackoverflow.com/questions/79557805)
 - **Popularity:** 445 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/christophM/rulefit/pull/15) · [2](https://github.com/christophM/rulefit/pull/36) · [3](https://github.com/christophM/rulefit/pull/51) · [4](https://github.com/christophM/rulefit/issues/19)
 

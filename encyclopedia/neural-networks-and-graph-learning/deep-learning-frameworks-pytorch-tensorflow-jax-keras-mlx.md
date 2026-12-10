@@ -126,7 +126,9 @@ Serving a finished model is usually done with a separate runtime, listed under r
 - **What it does:** PyTorch is a Python package that provides NumPy-like tensor computation with GPU acceleration, plus a tape-based autograd system for building and training deep neural networks.
 - **Good at:** It builds networks dynamically, so model behavior can change freely and code runs line by line with readable stack traces. It works naturally with NumPy, SciPy and Cython, supports CUDA, ROCm and Intel GPUs, and lets you write custom layers in Python or C++.
 - **Weak at:** Building from source is heavy, needing a modern C++ compiler, lots of disk space and a long first build; prebuilt binaries are the easier route. Mobile and edge deployment goes through the separate ExecuTorch project, and there is no built-in high-level training loop.
+- **What people say:** Users ask how to check whether PyTorch is using the GPU, how to save and load a trained model, why zero_grad() is needed, and how to print a model summary.
 - **Links:** [Repo](https://github.com/pytorch/pytorch) · [Home](https://pytorch.org)
+- **Discussion:** [1](https://stackoverflow.com/questions/48152674) · [2](https://stackoverflow.com/questions/42703500) · [3](https://stackoverflow.com/questions/48001598) · [4](https://stackoverflow.com/questions/42480111)
 - **Popularity:** 105,942 GitHub stars
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50753053) · [2](https://news.ycombinator.com/item?id=50755824)
 
@@ -137,7 +139,9 @@ Serving a finished model is usually done with a separate runtime, listed under r
 - **What it does:** TensorFlow is an open source, end-to-end machine learning platform originally developed by Google Brain, used for research on neural networks and for building and deploying ML applications. It provides stable Python and C++ APIs and installs via pip, with CUDA GPU support and a smaller CPU-only package.
 - **Good at:** It offers a broad ecosystem of tools, libraries, tutorials and community resources covering both research and deployment. It runs on Linux, Windows and macOS, and targets Android through LiteRT.
 - **Weak at:** APIs for languages other than Python and C++ do not guarantee backward compatibility. GPU support in the standard package is for CUDA cards on Ubuntu and Windows, with other devices needing plugins; many researchers now prefer PyTorch or JAX for experimentation.
+- **What people say:** Users ask what the AVX/AVX2 CPU warning means, why pip cannot find TensorFlow, how to save and restore a trained model, and what logits means.
 - **Links:** [Repo](https://github.com/tensorflow/tensorflow) · [Home](https://tensorflow.org)
+- **Discussion:** [1](https://stackoverflow.com/questions/47068709) · [2](https://stackoverflow.com/questions/38896424) · [3](https://stackoverflow.com/questions/33759623) · [4](https://stackoverflow.com/questions/34240703)
 - **Popularity:** 201,658 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50749536) · [2](https://news.ycombinator.com/item?id=50743081) · [3](https://news.ycombinator.com/item?id=50742758)
 

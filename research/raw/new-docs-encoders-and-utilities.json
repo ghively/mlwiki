@@ -819,11 +819,15 @@
      "does": "C++ context-aware spell checker using an n-gram language model with bindings for Python and other languages; the paid JamSpellPro adds a gradient-boosted ranker.",
      "good_at": "Uses surrounding words to choose among candidates; fast.",
      "weak_at": "Open version unchanged since 2024; you must train or download a model per language; the improved Pro version is not the open release.",
-     "people_say": "No specific thread read.",
+     "people_say": "Users report pip installation failing on macOS Big Sur even with SWIG installed through Homebrew, and ask how to train it for a non-Latin language such as Hindi, including what to use in place of the English alphabet file.",
      "links": {
       "repo": "https://github.com/bakwc/JamSpell"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/68589256",
+      "https://stackoverflow.com/questions/65758602"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "autocorrect (Python)",
@@ -1304,11 +1308,14 @@
      "does": "Python port of the Java Boilerpipe boilerplate-removal algorithms with several extractor presets.",
      "good_at": "Simple, fast block classification.",
      "weak_at": "No release activity since 2024; weaker than newer extractors.",
-     "people_say": "No specific thread read.",
+     "people_say": "One thread reports HTTP 403 Forbidden errors on some sites, because the extractor fetches pages with urllib and no custom headers, and asks how to set headers.",
      "links": {
       "repo": "https://github.com/jmriebold/BoilerPy3"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/63181379"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "go-trafilatura and go-readability",
@@ -1352,11 +1359,14 @@
      "does": "Machine-learning (scikit-learn) block classifier for main-content extraction from a research line before neural methods.",
      "good_at": "Trainable on your own labelled pages.",
      "weak_at": "Dated Python dependencies and little recent activity.",
-     "people_say": "No specific thread read.",
+     "people_say": "One question asks how to debug a failed import after following the setup steps for dragnet.",
      "links": {
       "repo": "https://github.com/dragnet-org/dragnet"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/42916582"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1464,12 +1474,14 @@
      "does": "Edit-distance and string-similarity functions built on RapidFuzz's C++ core, the maintained successor to the old python-Levenshtein.",
      "good_at": "Fast Levenshtein, Jaro and edit operations.",
      "weak_at": "GPL licence can block commercial use; RapidFuzz exposes similar metrics under MIT.",
-     "people_say": "No specific thread read.",
+     "people_say": "One thread asks which approach is faster for spell-checking words against a large medical dictionary, Levenshtein or difflib.",
      "links": {
       "repo": "https://github.com/rapidfuzz/Levenshtein"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/6690739"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "jellyfish",
@@ -1486,12 +1498,14 @@
      "does": "Approximate and phonetic string matching: Jaro-Winkler, Soundex, Metaphone, NYSIIS.",
      "good_at": "Phonetic encodings for name matching.",
      "weak_at": "English-centric phonetics.",
-     "people_say": "No specific thread read.",
+     "people_say": "One question reports that jellyfish and pyjarowinkler return different Jaro-Winkler results for the same word pair.",
      "links": {
       "repo": "https://github.com/jamesturk/jellyfish"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/48428810"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "textdistance",

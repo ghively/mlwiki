@@ -6653,11 +6653,16 @@
      "does": "Python convex optimisation package with its own dense and sparse matrix types and conic, QP and LP solvers.",
      "good_at": "Compact self-contained convex solving in Python.",
      "weak_at": "GPL; mostly replaced by CVXPY with newer solvers.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "Users ask how to silence the solver's iteration log. One thread asks for a QP solver that needs only NumPy or SciPy so students avoid installing CVXOPT. Another reports a TypeError about the dimensions of the equality constraint matrix in an SVM dual problem.",
      "links": {
       "repo": "https://github.com/cvxopt/cvxopt"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/17009774",
+      "https://stackoverflow.com/questions/26416626",
+      "https://stackoverflow.com/questions/36510859"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CasADi",
@@ -6936,11 +6941,15 @@
      "does": "Polyglot (Python, Node.js, Ruby) rules micro-framework with a C core doing Rete-style forward chaining, flowcharts and statecharts; Redis is optional in version 2.",
      "good_at": "Event-driven rules and state machines with durable state.",
      "weak_at": "No maintenance statement; small contributor base.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "Users ask how to combine durable_rules with Django REST framework models. Another asks whether the library includes an HTTP server for its JSON rule API.",
      "links": {
       "repo": "https://github.com/jruizgit/rules"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/62631637",
+      "https://stackoverflow.com/questions/58004315"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "json-rules-engine",
@@ -7044,11 +7053,14 @@
      "does": "Go rule engine with its own rule language (GRL) for forward-chaining on Go structs.",
      "good_at": "Rules embedded in Go services.",
      "weak_at": "Last release in 2025; modest community.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One thread asks how to skip the remaining rules in a cycle and move to the next iteration, reporting that retract only affects later iterations.",
      "links": {
       "repo": "https://github.com/hyperjumptech/grule-rule-engine"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77410333"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SWI-Prolog",
@@ -7208,11 +7220,15 @@
      "does": "Probabilistic logic programming: Prolog-style rules whose facts carry probabilities, with exact inference by weighted model counting and learning from partial interpretations.",
      "good_at": "Uncertain-knowledge reasoning with readable rules.",
      "weak_at": "Inference cost grows with program complexity.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "Users ask how to write a constraint that exactly one element of a list is true in ProbLog or Prolog. One thread asks why a path probability computed by ProbLog differs from a hand calculation on a small probabilistic graph.",
      "links": {
       "repo": "https://github.com/ML-KULeuven/problog"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/36012947",
+      "https://stackoverflow.com/questions/53598659"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ansible-rulebook",
@@ -7229,11 +7245,14 @@
      "does": "Command-line event-driven automation: rulebooks watch event streams and run playbooks when rules match.",
      "good_at": "If-this-event-then-run-this-playbook infrastructure automation.",
      "weak_at": "Tied to Ansible; not a general rule engine.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One thread reports a Kafka connection error (SSL) when activating a rulebook that uses the ansible.eda.kafka source.",
      "links": {
       "repo": "https://github.com/ansible/ansible-rulebook"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78731810"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Home Assistant automations, Node-RED and openHAB rules",

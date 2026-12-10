@@ -91,7 +91,9 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** Fast video object remover that needs only 6 steps and no classifier-free guidance after distillation; stresses not regenerating the removed object inside the mask.
 - **Good at:** Quick object removal with few sampling steps.
 - **Weak at:** Non-commercial licence; hardware needs not documented on the card.
+- **What people say:** One thread reports a loader error ('AutoencoderKLWan' is not defined) when running the model in a node-based workflow. A reply says the workflow was not made by the reply's author and points to a Gradio demo instead.
 - **Links:** [Hugging Face](https://huggingface.co/zibojia/minimax-remover) · [Repo](https://github.com/zibojia/MiniMax-Remover) · [Paper](https://arxiv.org/abs/2505.24873) · [Home](https://minimax-remover.github.io)
+- **Discussion:** [1](https://huggingface.co/zibojia/minimax-remover/discussions/1)
 - **Popularity:** 630 GitHub stars · 51 Hugging Face likes · 7 recent downloads · licence on record: cc-by-nc-4.0
 - **Discussions that name it:** [1](https://github.com/zibojia/MiniMax-Remover/issues/17) · [2](https://github.com/zibojia/MiniMax-Remover/issues/47) · [3](https://github.com/zibojia/MiniMax-Remover/issues/32) · [4](https://github.com/zibojia/MiniMax-Remover/issues/18) · [5](https://github.com/zibojia/MiniMax-Remover/issues/33)
 
@@ -165,9 +167,10 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 - **What it does:** All-in-one video creation and editing, reference-to-video, inpaint.
 - **Good at:** One model for many edits.
 - **Weak at:** Heavy.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for support for multiple reference images and multiple control inputs, and for higher-resolution output suitable for production. One thread asks for FP32 weights to produce better FP16 and FP8 builds, and the maintainers reply that the FP32 weights were not kept.
 - **Links:** [Hugging Face](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
+- **Discussion:** [1](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/discussions/1) · [2](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B/discussions/2)
 - **Popularity:** 132 Hugging Face likes · 427,744 recent downloads · licence on record: apache-2.0
 
 ### Wan2.1 VACE 1.3B

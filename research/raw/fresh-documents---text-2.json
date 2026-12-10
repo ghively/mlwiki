@@ -75,12 +75,16 @@
      "does": "One encoder with task heads for named entity recognition, text classification, relation extraction and structured record extraction. Entity types, labels and extraction schemas are supplied at inference time.",
      "good_at": "Several extraction tasks from one checkpoint, with a layout-aware design that also accepts document-layout inputs.",
      "weak_at": "The model card reports English results only, and quality on other languages and on document-layout inputs is not established there. The footprint assumes full-precision weights.",
-     "people_say": "",
+     "people_say": "One thread reports that the documented predict_relations call did not work because the open_relex head was missing from the checkpoint; the maintainers replied that the joint_relex head was meant for that method. Another user asks which license applies, and the maintainers say it is Apache 2.0.",
      "links": {
       "hf": "https://huggingface.co/knowledgator/gliformer-large-v1",
       "home": "https://pypi.org/project/gliformer/"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/knowledgator/gliformer-large-v1/discussions/3",
+      "https://huggingface.co/knowledgator/gliformer-large-v1/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

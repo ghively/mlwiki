@@ -707,13 +707,18 @@
      "does": "4B-class end-to-end model that goes beyond transcription to chart understanding, document QA and key-information extraction in 192 languages from one prompt-driven backbone.",
      "good_at": "Understanding tasks (charts, KIE, DocQA) in the same model as parsing; GGUF builds from llama.cpp maintainers.",
      "weak_at": "Heavier than the 1B-class leaders; about 9.5 GB in BF16.",
-     "people_say": "A 2026 guide calls it the pick when you want extraction and understanding, not just transcription; no deeper forum thread found.",
+     "people_say": "Users ask which transformers and vLLM versions to pin, and a maintainer explains that vLLM's default skip_special_tokens setting drops the grounding coordinate tokens from the output. One serve run fails with a tuple-division TypeError that a newer vLLM release resolves. Users also ask how to run it under Ollama or llama.cpp, one thread reports that a GGUF build does not accept images, and another reports weak Hindi and English recognition on handwriting-style images.",
      "links": {
       "hf": "https://huggingface.co/baidu/Qianfan-OCR",
       "paper": "https://arxiv.org/abs/2603.13398"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-03"
+     "community_links": [
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/8",
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/15",
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/2",
+      "https://huggingface.co/baidu/Qianfan-OCR/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HunyuanOCR-1.5",
@@ -854,11 +859,14 @@
      "does": "Compact multilingual parser (17 languages) with a 0.1B ViT and 0.6B LLM exposed through a /parse endpoint; the B model has DFlash acceleration and CPU inference was added in August.",
      "good_at": "Very small, Apache licence, CLI plus FastAPI server.",
      "weak_at": "Self-reported results only; little third-party testing.",
-     "people_say": "No forum thread found.",
+     "people_say": "One thread asks whether it can be served with vLLM or SGLang, and a reply says yes, after registering the model with the server.",
      "links": {
       "hf": "https://huggingface.co/zenosai/MonkeyOCRv2-B-Parsing"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zenosai/MonkeyOCRv2-B-Parsing/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GOT-OCR2.0",
@@ -898,12 +906,14 @@
      "does": "Thai and English document OCR models; the 2B is fine-tuned from Infinity-Parser2-Flash and a 0.8B GGUF exists.",
      "good_at": "Thai documents, which general OCR models handle poorly.",
      "weak_at": "Language-specific.",
-     "people_say": "No forum thread found.",
+     "people_say": "One thread reports that a Thai abbreviation is read as a different word when it follows Thai text, because the language prior overrides the image.",
      "links": {
       "hf": "https://huggingface.co/typhoon-ai/typhoon-ocr2-2b"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-03"
+     "community_links": [
+      "https://huggingface.co/typhoon-ai/typhoon-ocr2-2b/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Docling",
@@ -1380,12 +1390,16 @@
      "does": "Early-fusion vision-language model where one Transformer handles image patches and text tokens together, producing plain text, LaTeX formulas or HTML tables by prompt.",
      "good_at": "Smallest learned page-level OCR with prompt-selected outputs; runs on CPU or small GPUs.",
      "weak_at": "Not the accuracy leader; little independent testing.",
-     "people_say": "A 2026 guide uses it to argue useful document OCR does not need billions of parameters; no forum thread found.",
+     "people_say": "Users ask whether the Arabic variant can be run on premises under its license, and ask for fine-tuning scripts, which the maintainers say are coming. One thread from a PaddleOCR researcher asks the project to credit the PP-DocLayoutV3 layout model it builds on.",
      "links": {
       "hf": "https://huggingface.co/tiiuae/Falcon-OCR"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-03"
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/17",
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/10",
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/11"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ocrs",
@@ -2266,12 +2280,16 @@
      "does": "Ultralytics YOLO fine-tunes on DocLayNet that detect 11 classes (text, title, section-header, table, picture, caption, list-item, formula, page header/footer, footnote). A YOLO26 version followed in 2026-03.",
      "good_at": "Very small and fast; permissive licence on the weights.",
      "weak_at": "Needs 1280 px input (quality drops at 640, especially footnotes and captions); note upstream Ultralytics code licence is AGPL.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask whether the YOLO26 version was fine-tuned on the same data, and the author later reports a YOLO26 fine-tune on DocLayNet v1.2. One thread reports an ImportError from a Colab notebook that the author says they do not recall sharing.",
      "links": {
       "hf": "https://huggingface.co/Armaggheddon/yolo11-document-layout",
       "hf_yolo26": "https://huggingface.co/Armaggheddon/yolo26-document-layout"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Armaggheddon/yolo11-document-layout/discussions/1",
+      "https://huggingface.co/Armaggheddon/yolo11-document-layout/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -2769,11 +2787,15 @@
      "does": "SATRN text recogniser plus two RTMDet segmenters (regions and lines), trained with MMOCR for Swedish cursive from the mid-1600s to late 1800s.",
      "good_at": "Swedish historical cursive in book layouts; MIT licence.",
      "weak_at": "Weak outside its period, on tables, newspapers, block letters; authors suggest fine-tuning on 50-100 transcribed pages.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask how to fine-tune it on their own transcriptions, and whether image and text pairs are both needed. One reports that loading the model through transformers fails with an unrecognised model type, and a reply says it is an MMOCR model best run with the htrflow library.",
      "links": {
       "hf": "https://huggingface.co/Riksarkivet/satrn_htr"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Riksarkivet/satrn_htr/discussions/1",
+      "https://huggingface.co/Riksarkivet/satrn_htr/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Warraq Arabic HTR 7B",
@@ -3223,11 +3245,16 @@
      "does": "Screenshot-parsing pre-trained model fine-tuned for DocVQA, ChartQA, AI2D and screen tasks, using variable-resolution input patches.",
      "good_at": "Handles screenshots, charts and UI as well as documents; permissive licence.",
      "weak_at": "Old; low downloads; replaced by general VLMs.",
-     "people_say": "No recent forum discussion found.",
+     "people_say": "Users ask how to deploy it on SageMaker and how to export it to ONNX, and one reply says the Optimum command line export works. One thread reports an AutoModel load error for the seq2seq class, and another notes the ONNX export of this model was changed recently.",
      "links": {
       "hf": "https://huggingface.co/google/pix2struct-docvqa-base"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/google/pix2struct-docvqa-base/discussions/1",
+      "https://huggingface.co/google/pix2struct-docvqa-base/discussions/3",
+      "https://huggingface.co/google/pix2struct-docvqa-base/discussions/5"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "UDOP",
@@ -3245,12 +3272,18 @@
      "does": "Unified document transformer that uses text, image and layout for classification, extraction and QA through one T5-style model.",
      "good_at": "Unified task interface and permissive licence compared with other Microsoft document models.",
      "weak_at": "Needs OCR input; replaced by VLMs.",
-     "people_say": "No recent forum discussion found.",
+     "people_say": "Users ask how to use it for structured extraction from images and scientific articles, and a reply points to tutorial notebooks. One thread reports it scores below LayoutLMv3 on NER, which a reply attributes to the encoder not being pre-trained for discriminative tasks. Another asks for FlashAttention support, and the reply suggests opening an issue on GitHub.",
      "links": {
       "hf": "https://huggingface.co/microsoft/udop-large",
       "repo": "https://github.com/microsoft/unilm"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/microsoft/udop-large/discussions/2",
+      "https://huggingface.co/microsoft/udop-large/discussions/7",
+      "https://huggingface.co/microsoft/udop-large/discussions/4",
+      "https://huggingface.co/microsoft/udop-large/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Florence-2 DocVQA fine-tune",
@@ -4262,12 +4295,17 @@
      "does": "GLiNER fine-tune detecting 55+ PII and PHI types, trained on NVIDIA Nemotron-PII.",
      "good_at": "Broad zero-shot-style PII label set, US and international formats.",
      "weak_at": "English only; the card advises threshold tuning and human review for high-stakes use.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask which entity labels are supported, and a reply says the model takes labels at inference time, so there is no fixed list. Others ask for a fine-tuning script, which a reply points to in the GLiNER repo, and for an ONNX export, which the GLiNER conversion example covers.",
      "links": {
       "hf": "https://huggingface.co/nvidia/gliner-PII"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-03"
+     "community_links": [
+      "https://huggingface.co/nvidia/gliner-PII/discussions/6",
+      "https://huggingface.co/nvidia/gliner-PII/discussions/9",
+      "https://huggingface.co/nvidia/gliner-PII/discussions/5",
+      "https://huggingface.co/nvidia/gliner-PII/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Piiranha-v1",
@@ -4307,12 +4345,14 @@
      "does": "Bidirectional Qwen3 encoder that tags nine PII categories in conversational text with a constrained decoder and adds a conversation-level sensitivity score.",
      "good_at": "Chat and prompt text, with a sensitivity head.",
      "weak_at": "Needs transformers 5.2+ and trust_remote_code; 4,096-token limit; no MLX loader.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks whether it can be served with vLLM or SGLang in production, and the authors say further versions will follow.",
      "links": {
       "hf": "https://huggingface.co/perplexity-ai/PII-Tracer"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-03"
+     "community_links": [
+      "https://huggingface.co/perplexity-ai/PII-Tracer/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM2.5-Encoder-350M-PII-Detector",
@@ -4330,11 +4370,14 @@
      "does": "40 PII types across 11 domains in 16 languages from a fine-tuned small encoder.",
      "good_at": "Wide type taxonomy and multilingual coverage in a small model.",
      "weak_at": "Needs custom decode helper code and trust_remote_code; exact-type labelling is weaker than detection alone; LFM licence terms.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports that the author's PII benchmark results could not be reproduced, and asks what the 18-locale filter and the source datasets are. The authors reply that the card does not say enough to reproduce them and promise details.",
      "links": {
       "hf": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLiNER-Guard Omni",
@@ -4374,11 +4417,14 @@
      "does": "GLiNER-medium fine-tuned on synthetic AskNews-NER data for long-context news entity extraction.",
      "good_at": "News text and light production use.",
      "weak_at": "Dataset biased toward western languages and countries, inherits Llama biases.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask for the fine-tuning code and data format, and a reply says the authors' own repo is not yet released and points to the GLiNER example fine-tune script.",
      "links": {
       "hf": "https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

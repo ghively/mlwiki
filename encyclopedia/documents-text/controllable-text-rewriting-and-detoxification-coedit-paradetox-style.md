@@ -129,9 +129,10 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** T5-base paraphraser, one of the most downloaded paraphrase models, with an ONNX port for browsers.
 - **Good at:** Quick local paraphrase with diverse outputs.
 - **Weak at:** Not meaning-controlled; no formal or tone control.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a CPU and CUDA device mismatch error, which a reply resolved with device-placement code. Users report that parameters sent to a hosted inference endpoint are not applied, and ask for the exact generation settings behind the demo, since the model card gives no ranges. A citation request was answered in the discussion.
 - **Links:** [Hugging Face](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base)
 - **Family** (as declared on Hugging Face): fine-tuned from [google-t5/t5-base](https://huggingface.co/google-t5/t5-base)
+- **Discussion:** [1](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/15) · [2](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/12) · [3](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/4) · [4](https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base/discussions/2)
 - **Popularity:** 197 Hugging Face likes · 11,236 recent downloads · licence on record: openrail
 
 ### CoEdIT (large / xl / xxl)
@@ -178,8 +179,9 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **What it does:** Community T5 models that take a sentence and return a corrected one. vennify/t5-base-grammar-correction is among the most downloaded grammar models on Hugging Face.
 - **Good at:** Easy drop-in grammar fixing with transformers or in-browser runtimes.
 - **Weak at:** Licence tags vary and several are non-commercial; short-sentence training; may over-rewrite.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to extract the types and locations of grammar errors with this model, and a reply suggests a rule-based checker such as LanguageTool instead. One thread reports that the model flags word choices, such as synonyms, as spelling errors.
 - **Links:** [Hugging Face](https://huggingface.co/vennify/t5-base-grammar-correction)
+- **Discussion:** [1](https://huggingface.co/vennify/t5-base-grammar-correction/discussions/1) · [2](https://huggingface.co/vennify/t5-base-grammar-correction/discussions/9)
 - **Popularity:** 187 Hugging Face likes · 331,981 recent downloads · licence on record: cc-by-nc-sa-4.0
 
 ## Where to watch

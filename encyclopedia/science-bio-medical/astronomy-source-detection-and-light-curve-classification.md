@@ -99,7 +99,9 @@ Few well-maintained open pretrained transient classifiers with documented licenc
 - **What it does:** Python package to download, clean and analyse Kepler and TESS light curves: flattening, periodograms, folding, and basic transit searches.
 - **Good at:** Friendly, well documented; the standard entry for exoplanet and variable-star analysis.
 - **Weak at:** No built-in deep classifier; large downloads.
+- **What people say:** Users report NaN values in most of a light curve after binning to a fixed number of points, a NoneType attribute error when a search returns no results for a list of Kepler IDs, and blank images when saving lightkurve plots to a NumPy array through BytesIO.
 - **Links:** [Repo](https://github.com/lightkurve/lightkurve)
+- **Discussion:** [1](https://stackoverflow.com/questions/66533025) · [2](https://stackoverflow.com/questions/72940643) · [3](https://stackoverflow.com/questions/56706944)
 - **Popularity:** 550 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=23010397) · [2](https://github.com/lightkurve/lightkurve/pull/163)
 

@@ -77,9 +77,10 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 - **What it does:** Image to 3D mesh then PBR texturing; shape DiT fp16 is 7.4 GB (measured), the texture stage is what pushes memory up. Total is an estimate from reports, not measured.
 - **Good at:** Textured game-ready meshes.
 - **Weak at:** Texture stage is the heavy part; footprint figure is approximate.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks when newer versions such as 2.5 or 3.0 will be open-sourced, and says the output quality of 2.1 is only average.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hunyuan3D-2.1)
 - **Family** (as declared on Hugging Face): others here built on it: [Hunyuan3D-Part (P3-SAM and X-Part)](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#hunyuan3d-part-p3-sam-and-x-part)
+- **Discussion:** [1](https://huggingface.co/tencent/Hunyuan3D-2.1/discussions/13)
 - **Popularity:** 1,422 Hugging Face likes · 146,235 recent downloads · licence on record: other
 
 ### Hunyuan3D-2.0 / 2mv (multi-view)

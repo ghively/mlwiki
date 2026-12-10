@@ -102,8 +102,9 @@ There is still no simple, fully open tool that versions millions of small files 
 - **What it does:** Python suites of checks for data integrity, train-test drift and model performance on tabular, NLP and vision data.
 - **Good at:** Ready-made suites with HTML reports; covers data and model checks together.
 - **Weak at:** No release since December 2024; AGPL is a hurdle for some companies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to pull the problematic columns out of failed checks in a suite result, and report an AttributeError ('Styler' object has no attribute 'render') when running full_suite in a notebook.
 - **Links:** [Repo](https://github.com/deepchecks/deepchecks) · [Home](https://pypi.org/project/deepchecks/)
+- **Discussion:** [1](https://stackoverflow.com/questions/75803720) · [2](https://stackoverflow.com/questions/76419410)
 - **Popularity:** 4,070 GitHub stars
 
 ## Where to watch

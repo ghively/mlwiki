@@ -113,9 +113,10 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Audio-video generation transformer; UD-Q4_K_M GGUF is 16.5 GB, plus text encoder and VAE. The fp8 build is 29 GB and misses this band.
 - **Good at:** Joint audio and video clips on 24 GB.
 - **Weak at:** Needs quantised build; high-res runs need offload.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask what changed when the UD GGUF dev builds were re-uploaded, and one thread reports glitch frames and overexposed skin texture in the UD dev output at high frame counts. Others ask whether the GGUF can do image-to-video and share ComfyUI workflows.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/LTX-2.3-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [LTX-2.3](../generation-video-music-sound/text-to-video.md#ltx-23)
+- **Discussion:** [1](https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/16) · [2](https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/7) · [3](https://huggingface.co/unsloth/LTX-2.3-GGUF/discussions/8)
 - **Popularity:** 597 Hugging Face likes · 560,555 recent downloads · licence on record: other
 
 ### mflux
@@ -177,9 +178,10 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** Video model with high-noise and low-noise 14B experts; each Q8_0 GGUF is 15.4 GB, swapped in turn, plus T5 and VAE.
 - **Good at:** Open video at high quality on 24 GB via offload (ComfyUI, Wan2GP).
 - **Weak at:** Slow; expert swapping needs system RAM.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask what the high-noise and low-noise expert files do, and replies say the high-noise model sets layout and motion while the low-noise model refines detail, so both are needed. Several beginners report that the GGUF files do not show up in ComfyUI, and replies point to installing the ComfyUI-GGUF node and using its GGUF loader nodes.
 - **Links:** [Hugging Face](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
+- **Discussion:** [1](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/2) · [2](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/1) · [3](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/3)
 - **Popularity:** 328 Hugging Face likes · 561,210 recent downloads · licence on record: apache-2.0
 
 ### WanGP (Wan2GP)

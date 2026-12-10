@@ -65,7 +65,9 @@ Optuna is the usual first choice for hyperparameter tuning, with its imperative 
 - **What it does:** A minimal pure-Python Gaussian-process Bayesian optimiser for low-dimensional continuous problems.
 - **Good at:** Getting started quickly with a handful of continuous parameters.
 - **Weak at:** Limited to simple spaces; no pruning or multi-objective features.
+- **What people say:** One thread asks how to make the optimiser search integer-valued parameters, since it samples floats by default. Other threads in the set concern Keras Tuner's class with the same name rather than this package.
 - **Links:** [Repo](https://github.com/bayesian-optimization/BayesianOptimization)
+- **Discussion:** [1](https://stackoverflow.com/questions/57182358)
 - **Popularity:** 8,739 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Bayesian optimization works by constructing a posterior distribution of functions (gaussian process) that best describes the function you want to optimize.” [source](https://github.com/bayesian-optimization/BayesianOptimization)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Therefore Bayesian Optimization is most adequate for situations where sampling the function to be optimized is a very expensive endeavor.” [source](https://github.com/bayesian-optimization/BayesianOptimization)

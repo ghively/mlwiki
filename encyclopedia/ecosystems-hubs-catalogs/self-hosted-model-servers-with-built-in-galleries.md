@@ -111,8 +111,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** Self-hosted engine with OpenAI and Anthropic-compatible APIs and over 80 installable backends (llama.cpp, vLLM, whisper.cpp and its own).
 - **Good at:** Wide modality coverage in one server; pulls from HF, Ollama and OCI registries.
 - **Weak at:** Large surface area; backends are separate images that pull on demand.
-- **Research note (no link, unverified):** About 50.7k stars; used as the all-in-one self-hosting option.
+- **What people say:** Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.
 - **Links:** [Repo](https://github.com/mudler/LocalAI)
+- **Discussion:** [1](https://stackoverflow.com/questions/77096001) · [2](https://stackoverflow.com/questions/77257074)
 - **Popularity:** 50,664 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “LocalAI runs open models for chat, images, speech and video on your own machines.” [source](https://github.com/mudler/LocalAI)
 - **Discussions that name it:** [1](https://github.com/mudler/LocalAI/issues/1592) · [2](https://github.com/mudler/LocalAI/issues/771)
@@ -148,8 +149,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A model serving framework with a built-in model list covering language, embedding, image, audio and rerank models, plus custom model registration.
 - **Good at:** Covers many model types in one server with a single launch command.
 - **Weak at:** Built-in model list is long and uneven, so each entry needs its own footprint and licence check.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports slow responses, around 16 seconds even for simple prompts, and extra unwanted text in the output when serving Llama 3 8B through Xinference, and asks which configuration to change.
 - **Links:** [Repo](https://github.com/xorbitsai/inference) · [Home](https://inference.readthedocs.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/78440609)
 
 ### GPT4All
 
@@ -170,8 +172,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A command-line tool that started as a model gallery and serving wrapper, later reduced to a vLLM-based backend.
 - **Good at:** Gives a repeatable way to serve a few supported open models behind an API.
 - **Weak at:** Its docs now point to the BentoVLLM route, so it is not a good starting point for new setups; check the current BentoML pages before use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report install and startup errors: a 'bad marshal data' error after installing on Python 3.11, a build failure on RHEL ppc64le about a missing optimum version file, and a connection-refused error when calling the local HTTP client. One user asks how to expose a LangChain PDF chatbot as an API using OpenLLM or vLLM.
 - **Links:** [Repo](https://github.com/bentoml/OpenLLM) · [Home](https://pypi.org/project/openllm/)
+- **Discussion:** [1](https://stackoverflow.com/questions/77779488) · [2](https://stackoverflow.com/questions/77155775) · [3](https://stackoverflow.com/questions/76794069) · [4](https://stackoverflow.com/questions/77223081)
 
 ## Where to watch
 

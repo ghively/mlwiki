@@ -56,7 +56,9 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Command-line event-driven automation: rulebooks watch event streams and run playbooks when rules match.
 - **Good at:** If-this-event-then-run-this-playbook infrastructure automation.
 - **Weak at:** Tied to Ansible; not a general rule engine.
+- **What people say:** One thread reports a Kafka connection error (SSL) when activating a rulebook that uses the ansible.eda.kafka source.
 - **Links:** [Repo](https://github.com/ansible/ansible-rulebook)
+- **Discussion:** [1](https://stackoverflow.com/questions/78731810)
 - **Popularity:** 226 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40496456) · [2](https://news.ycombinator.com/item?id=39514569)
 
@@ -159,7 +161,9 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Polyglot (Python, Node.js, Ruby) rules micro-framework with a C core doing Rete-style forward chaining, flowcharts and statecharts; Redis is optional in version 2.
 - **Good at:** Event-driven rules and state machines with durable state.
 - **Weak at:** No maintenance statement; small contributor base.
+- **What people say:** Users ask how to combine durable_rules with Django REST framework models. Another asks whether the library includes an HTTP server for its JSON rule API.
 - **Links:** [Repo](https://github.com/jruizgit/rules)
+- **Discussion:** [1](https://stackoverflow.com/questions/62631637) · [2](https://stackoverflow.com/questions/58004315)
 - **Popularity:** 1,303 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “A full forward chaining implementation (Rete) is used to evaluate facts and events in real time.” [source](https://github.com/jruizgit/rules)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40215502) · [2](https://news.ycombinator.com/item?id=25164636) · [3](https://github.com/jruizgit/rules/issues/17) · [4](https://github.com/jruizgit/rules/issues/36)
@@ -183,7 +187,9 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Go rule engine with its own rule language (GRL) for forward-chaining on Go structs.
 - **Good at:** Rules embedded in Go services.
 - **Weak at:** Last release in 2025; modest community.
+- **What people say:** One thread asks how to skip the remaining rules in a cycle and move to the next iteration, reporting that retract only affects later iterations.
 - **Links:** [Repo](https://github.com/hyperjumptech/grule-rule-engine)
+- **Discussion:** [1](https://stackoverflow.com/questions/77410333)
 - **Popularity:** 2,540 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Grule is a Rule Engine library for the Go (Golang) programming language.” [source](https://github.com/hyperjumptech/grule-rule-engine)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41944497) · [2](https://github.com/hyperjumptech/grule-rule-engine/issues/463)
@@ -288,7 +294,9 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Probabilistic logic programming: Prolog-style rules whose facts carry probabilities, with exact inference by weighted model counting and learning from partial interpretations.
 - **Good at:** Uncertain-knowledge reasoning with readable rules.
 - **Weak at:** Inference cost grows with program complexity.
+- **What people say:** Users ask how to write a constraint that exactly one element of a list is true in ProbLog or Prolog. One thread asks why a path probability computed by ProbLog differs from a hand calculation on a small probabilistic graph.
 - **Links:** [Repo](https://github.com/ML-KULeuven/problog)
+- **Discussion:** [1](https://stackoverflow.com/questions/36012947) · [2](https://stackoverflow.com/questions/53598659)
 - **Popularity:** 433 GitHub stars · licence on record: Apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The engine tackles several tasks such as computing the marginals given evidence and learning from (partial) interpretations.” [source](https://github.com/ML-KULeuven/problog)
 - **Discussions that name it:** [1](https://github.com/ML-KULeuven/problog/issues/78) · [2](https://github.com/ML-KULeuven/problog/issues/113) · [3](https://github.com/ML-KULeuven/problog/issues/65) · [4](https://github.com/ML-KULeuven/problog/issues/23)

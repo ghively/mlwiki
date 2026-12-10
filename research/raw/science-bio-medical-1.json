@@ -2044,12 +2044,16 @@
      "does": "Whole-slide pathology model that turns UNI-style tile features into a slide vector and can write reports.",
      "good_at": "Slide-level retrieval and zero-shot classification.",
      "weak_at": "Non-commercial, no derivatives.",
-     "people_say": "Around 80,000 downloads, the same licence trap as UNI and CONCH.",
+     "people_say": "Users ask how to load CONCH v1.5 with TITAN, since CONCH v1 features and the 768-dimensional TITAN input do not match. Other threads report a 403 error from the gated repository after access was granted, even with a token logged in, and ask whether the text encoder can produce text features; maintainers point to the built-in encoder and a zero-shot demo.",
      "links": {
       "hf": "https://huggingface.co/MahmoodLab/TITAN"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/1",
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/5",
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Cellpose",
@@ -2289,11 +2293,15 @@
      "does": "Reads, writes and plots PhysioNet waveform and annotation files and offers resampling and QRS detection.",
      "good_at": "Direct physionet:// reads of public ECG datasets such as MIT-BIH.",
      "weak_at": "Data I/O, not modelling.",
-     "people_say": "No thread read.",
+     "people_say": "Users report a Python 2.7 'non-ASCII character' SyntaxError when importing wfdb's processing module on macOS. Another asks how to read an EEG .rec file that has no .hea header.",
      "links": {
       "repo": "https://github.com/MIT-LCP/wfdb-python"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/54388973",
+      "https://stackoverflow.com/questions/75663099"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "YASA",
@@ -2356,11 +2364,14 @@
      "does": "Standard Python package for EEG, MEG, sEEG and ECoG: loading, preprocessing, source estimation, time-frequency analysis and decoding.",
      "good_at": "De facto base layer for EEG; large documentation.",
      "weak_at": "Needs Python 3.11 or newer; steep learning curve.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks whether a 3D NumPy array of epochs should be loaded as RawArray or EpochsArray in MNE.",
      "links": {
       "repo": "https://github.com/mne-tools/mne-python"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/31954245"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Braindecode",

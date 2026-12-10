@@ -39,14 +39,19 @@
      "does": "A small pairwise ranker built on DeBERTa-v3-Large. It reads an instruction and two candidate answers and says which is better, so it can pick the best of several answers from other models.",
      "good_at": "Cheap best-of-N reranking of candidate answers; usable as a light evaluator or as a preference signal for RLHF tooling; runs on a laptop.",
      "weak_at": "Total context is only 2048 tokens (about 1224 for the prompt and 412 per candidate), so long answers get cut. Model card has no dedicated limitations section.",
-     "people_say": "No practitioner reports found.",
+     "people_say": "Users ask how PairRM differs from the pair-ranker model, and a reply says the architecture is the same while the training data and context length differ. Other questions cover running the model directly with transformers instead of the llm-blender library, which a reply says is hard because of custom layers, and whether the pairwise training data will be released, with a pointer to an existing processed dataset.",
      "links": {
       "repo": "https://github.com/yuchenlin/LLM-Blender",
       "hf": "https://huggingface.co/llm-blender/PairRM",
       "paper": "https://arxiv.org/abs/2306.02561",
       "home": null
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/llm-blender/PairRM/discussions/3",
+      "https://huggingface.co/llm-blender/PairRM/discussions/2",
+      "https://huggingface.co/llm-blender/PairRM/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LLM-Blender (PairRanker and GenFuser)",

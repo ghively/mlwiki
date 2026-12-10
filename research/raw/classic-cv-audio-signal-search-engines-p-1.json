@@ -2518,11 +2518,14 @@
      "does": "Pixel-level change detectors that combine colour and local binary similarity patterns with self-adjusting thresholds; strong pre-deep-learning references for tough scenes.",
      "good_at": "Handle illumination change and camouflage better than basic mixture models, available in BGSLibrary for OpenCV 4.",
      "weak_at": "Heavier on CPU than MOG2 and no longer developed.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "One Stack Overflow question asks how to feed a six-channel image, made from a frame and its SuBSENSE background, into a Keras CNN, after OpenCV could not save such an image.",
      "links": {
       "repo": "https://github.com/andrewssobral/bgslibrary"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/60425531"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Motion (the motion daemon)",

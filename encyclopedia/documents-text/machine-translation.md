@@ -256,8 +256,9 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** T5-style translation model covering 400+ languages including rare ones.
 - **Good at:** Rare-language coverage.
 - **Weak at:** Older; bf16 is 21 GB, quantised GGUF exists (cstr) but smaller.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to run the published GGUF files with llama.cpp, and one reply says the files lacked required metadata and that converting and quantizing the model locally worked. Users also ask how to set the source and target languages, and a reply says only the target is set, through a leading token, with no source-language option.
 - **Links:** [Hugging Face](https://huggingface.co/google/madlad400-10b-mt)
+- **Discussion:** [1](https://huggingface.co/google/madlad400-10b-mt/discussions/3) · [2](https://huggingface.co/google/madlad400-10b-mt/discussions/2)
 - **Popularity:** 138 Hugging Face likes · 5,640 recent downloads · licence on record: apache-2.0
 
 ### MiniTranslator-2B
@@ -407,9 +408,10 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.
 - **Good at:** Highest-quality open translation that fits 24 GB; image text translation.
 - **Weak at:** Needs its specific prompt format; larger than Hy-MT2 7B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which languages are supported, and maintainers point to the chat template file for the list. Requests recur for an FP8 build for vLLM and for smaller MoE or E3B variants. One user asks for a step-by-step way to run it with mlx-lm on a Mac, and a reply describes the required single-message template format.
 - **Links:** [Hugging Face](https://huggingface.co/google/translategemma-27b-it)
 - **Family** (as declared on Hugging Face): others here built on it: [TranslateGemma 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#translategemma-27b-it-q4_k_m)
+- **Discussion:** [1](https://huggingface.co/google/translategemma-27b-it/discussions/1) · [2](https://huggingface.co/google/translategemma-27b-it/discussions/5) · [3](https://huggingface.co/google/translategemma-27b-it/discussions/4) · [4](https://huggingface.co/google/translategemma-27b-it/discussions/7)
 - **Popularity:** 415 Hugging Face likes · 4,724 recent downloads · licence on record: gemma
 
 ### Wren-Translate-270M-6L
@@ -431,8 +433,9 @@ No open small model matches frontier systems on long documents, rare languages a
 - **What it does:** A translation model from Tencent that covers mutual translation among 33 languages, including five ethnic minority languages of China. It is the first release of the Hunyuan-MT line.
 - **Good at:** Broad multilingual coverage in a single 7B model, as described on its model card.
 - **Weak at:** Licence excludes several regions. Newer releases in the same Tencent line (HY-MT1.5 and later) supersede it, so new projects should start from those.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a GGUF conversion failure with llama.cpp, an assertion about RoPE scaling, which was resolved after the maintainers updated max_position_embeddings in config.json. Users also complain that the license excludes people in the EU, and ask for ONNX weights, which a commenter answered with an export script.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hunyuan-MT-7B) · [Home](https://hunyuan.tencent.com)
+- **Discussion:** [1](https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/1) · [2](https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/3) · [3](https://huggingface.co/tencent/Hunyuan-MT-7B/discussions/5)
 
 ### HY-MT1.5 (1.8B, 7B)
 

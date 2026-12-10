@@ -141,8 +141,9 @@ No permissively licensed real-time open-vocabulary detector at nano size with ca
 - **What it does:** A 51M model that returns boxes, attributes and masks for described objects on phones and wearables.
 - **Good at:** Absolute size.
 - **Weak at:** New and untested independently.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the model can be fine-tuned; a reply says it was reportedly possible but no fine-tuning code has been released.
 - **Links:** [Hugging Face](https://huggingface.co/Cactus-Compute/mirage) · [Home](https://cactuscompute.com/blog/mirage)
+- **Discussion:** [1](https://huggingface.co/Cactus-Compute/mirage/discussions/3)
 - **Popularity:** 372 Hugging Face likes · 104,708 recent downloads · licence on record: apache-2.0
 
 ### MM-Grounding-DINO (tiny, base, large)

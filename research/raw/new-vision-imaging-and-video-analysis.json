@@ -944,13 +944,16 @@
      "does": "Binds video, audio, depth and thermal to a language embedding space; the video encoder is usable for text-video retrieval and the thermal encoder for zero-shot thermal image matching.",
      "good_at": "One model family across several sensor modalities, including thermal.",
      "weak_at": "Thermal and depth are LoRA-tuned only and show weak separation in the README example; last news from January 2024.",
-     "people_say": "Not checked.",
+     "people_say": "One thread asks how to process more than 8 frames per video for longer clips. A maintainer reply says long videos are not handled well and the project focuses on short videos.",
      "links": {
       "repo": "https://github.com/PKU-YuanGroup/LanguageBind",
       "hf": "https://huggingface.co/LanguageBind/LanguageBind_Video_merge",
       "paper": "https://arxiv.org/abs/2310.01852"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LanguageBind/LanguageBind_Video_merge/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-VL-Embedding (2B)",
@@ -1158,11 +1161,16 @@
      "does": "General vision-language model with text-timestamp alignment for second-level event localisation in long video; GGUF and FP8 builds are published.",
      "good_at": "Zero-shot moment finding plus describing the video in the same model.",
      "weak_at": "Less specialised than TimeLens fine-tunes; long video needs frame and context budgeting.",
-     "people_say": "Not checked beyond heavy download counts (over a million for the 4B).",
+     "people_say": "Users ask whether the 4B model can run on CPU after 4-bit quantization and whether smaller models will be released. One thread reports a 'header too large' safetensors error when loading the official example, and a reply attributes it to a non-model file being read. Community GGUF conversions have drawn complaints about duplicate copies.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/discussions/6",
+      "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/discussions/8",
+      "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1277,11 +1285,15 @@
      "does": "Two-stage OCR library with swappable detection and recognition architectures, with a Hugging Face demo.",
      "good_at": "Choosing architectures freely; clean Python API.",
      "weak_at": "Needs Python 3.11 or later; aimed more at documents than street scenes.",
-     "people_say": "Not checked.",
+     "people_say": "Users ask how to recognise text in PDFs rotated at arbitrary angles, since the library only handles upright text well. One thread reports a DLL load failure for onnx_cpp2py_export on Windows.",
      "links": {
       "repo": "https://github.com/mindee/doctr"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/76702297",
+      "https://stackoverflow.com/questions/78996950"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PARSeq",
@@ -1415,11 +1427,14 @@
      "does": "Classic OCR engine with an LSTM recogniser for 100+ languages; line-based and best with clean, well-lit text.",
      "good_at": "Ubiquitous and light; good on scans and screenshots.",
      "weak_at": "The project does not address natural scenes; clutter, curved text and perspective need preprocessing.",
-     "people_say": "Not checked beyond the README advice that you often need to improve image quality first.",
+     "people_say": "One thread asks which image-processing steps improve Tesseract accuracy on pixelated, fax-like scans. A Gaussian blur gave only a small gain.",
      "links": {
       "repo": "https://github.com/tesseract-ocr/tesseract"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/9480013"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

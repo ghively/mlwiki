@@ -390,8 +390,9 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** A 51M-parameter vision model (about 22 MB in 2-bit) that writes scene descriptions, boxes, masks, Latin-script OCR and label decisions for phones and wearables.
 - **Good at:** Extreme size: structured scene extraction on a phone NPU or CPU in a browser sandbox; seven-language descriptions.
 - **Weak at:** OCR only for Latin scripts; not a conversational VLM; brand new with no independent testing yet.
-- **Research note (no link, unverified):** It shot to over 100k downloads within weeks.
+- **What people say:** One thread asks whether the model can be fine-tuned; a reply says it was reportedly possible but no fine-tuning code has been released.
 - **Links:** [Hugging Face](https://huggingface.co/Cactus-Compute/mirage) · [Repo](https://github.com/cactus-compute/cactus) · [Home](https://cactuscompute.com/blog/mirage)
+- **Discussion:** [1](https://huggingface.co/Cactus-Compute/mirage/discussions/3)
 - **Popularity:** 15,050 GitHub stars · 372 Hugging Face likes · 104,708 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A vision model for image understanding and structured extraction.” [source](https://huggingface.co/Cactus-Compute/mirage)
 
@@ -831,9 +832,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE VLM with MoonViT encoder and Thinking variants; its MoonViT also lives inside NVIDIA's LocateAnything.
 - **Good at:** Fast generation for its quality because only 3B are active; MIT.
 - **Weak at:** Needs the whole 16B in memory; limited quant support; overtaken by Qwen3.5.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which prompt reproduces ScreenSpot-Pro grounding, since the model returns a point instead of a box, and one thread reports a KeyError on 'eager' attention that was fixed in the main branch. Another reports benchmark scores (MMMU, MMStar) below the official numbers when run with lmms-eval, with many English-prompt outputs in Chinese.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [moonshotai/Moonlight-16B-A3B](https://huggingface.co/moonshotai/Moonlight-16B-A3B)
+- **Discussion:** [1](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1) · [2](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5) · [3](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32)
 - **Popularity:** 287 Hugging Face likes · 22,461 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “We present Kimi-VL, an efficient open-source Mixture-of-Experts (MoE) vision-language model (VLM) that offers advanced multimodal reasoning, long-context understanding, and strong agent capabilities—all while activating only 2.8B parameters in its language decoder (Kimi-VL-A3B).” [source](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “As an efficient model, Kimi-VL can robustly handle diverse tasks (fine-grained perception, math, college-level problems, OCR, agent, etc) across a broad spectrum of input forms (single-image, multi-image, video, long-document, etc).” [source](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct)
@@ -930,9 +932,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Mistral's first open vision model: a 12B decoder with a from-scratch vision encoder that handles images at native size and aspect ratio.
 - **Good at:** Multi-image prompts, charts and documents, English and European languages.
 - **Weak at:** Older; newer 4-9B models (Qwen3-VL, Gemma 4) match it at lower memory. Ships in Mistral's own format, not plain transformers.
-- **Research note (no link, unverified):** Still has 700 Hub likes and runs in vLLM and llama.cpp.
+- **What people say:** Two commenters compare it with other models. One says Pixtral handles long context better than Gemma 3 12B but is weaker at natural language. Another notes it understands images rather than generating them, and that it benchmarks below Qwen2-VL.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Pixtral-12B-2409)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Pixtral-12B-Base-2409](https://huggingface.co/mistralai/Pixtral-12B-Base-2409)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45179776) · [2](https://news.ycombinator.com/item?id=41517292)
 - **Popularity:** 700 Hugging Face likes · 8,372 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Pixtral-12B-2409 is a Multimodal Model of 12B parameters plus a 400M parameter vision encoder.” [source](https://huggingface.co/mistralai/Pixtral-12B-2409)
 

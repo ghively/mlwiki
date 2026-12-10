@@ -262,8 +262,9 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **What it does:** Long-form speech synthesis with multiple speakers in one pass.
 - **Good at:** Podcast-style or chaptered narration with consistent voices.
 - **Weak at:** Heavy for its output; the original Microsoft release was restricted, so rely on mirrors; CUDA-centric.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether this release is the same as an earlier version, and a reply says it is the same model. A thread reports background noise and music artifacts in generated speech, including with custom voices, and one reply says raising the CFG value sometimes helps.
 - **Links:** [Hugging Face](https://huggingface.co/vibevoice/VibeVoice-7B)
+- **Discussion:** [1](https://huggingface.co/vibevoice/VibeVoice-7B/discussions/2) · [2](https://huggingface.co/vibevoice/VibeVoice-7B/discussions/1)
 - **Popularity:** 218 Hugging Face likes · 19,073 recent downloads · licence on record: mit
 
 ### Voice Dream Reader

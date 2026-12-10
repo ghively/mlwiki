@@ -179,8 +179,9 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Open speech recognition model that the maker describes as handling Mandarin, English and Cantonese, including quiet or low-volume speech.
 - **Good at:** Chinese and Cantonese dialect speech and very quiet audio, according to the model card.
 - **Weak at:** Covers only English and Chinese in its card; the card's own benchmark claims are not repeated here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users welcome the MIT-licensed release and ask for a larger model in the series. One thread asked for a Jinja template file, and the maintainers say it was added.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/2) · [2](https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/3)
 - **Popularity:** 389 Hugging Face likes · 22,898 recent downloads · licence on record: mit
 
 ### Granite 4.0 1B Speech
@@ -190,9 +191,10 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Compact multilingual speech-language model for speech recognition and speech translation in English, French, German, Spanish, Portuguese and Japanese. It is built by aligning the Granite 4.0 1B base model to speech.
 - **Good at:** Multilingual transcription and speech translation in one small model, with keyword-biased recognition mentioned in the card.
 - **Weak at:** Covers fewer languages than the Cohere models; the card does not give a runtime for dictation apps.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports empty transcripts on long recordings, and a reply suggests segmenting with voice activity detection instead of fixed-length chunks. Users note that output from the vLLM setup has no punctuation or capitalization, which the maintainers say is not yet supported.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-1b-speech)
 - **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-1b-base](https://huggingface.co/ibm-granite/granite-4.0-1b-base)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/3) · [2](https://huggingface.co/ibm-granite/granite-4.0-1b-speech/discussions/2)
 - **Popularity:** 251 Hugging Face likes · 123,630 recent downloads · licence on record: apache-2.0
 
 ### Handy

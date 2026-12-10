@@ -3096,11 +3096,14 @@
      "does": "Image classifier with six classes: crack, scratch, flat tire, dent, glass shatter, lamp broken.",
      "good_at": "Simple whole-image labelling; 31 likes make it the most-liked classifier",
      "weak_at": "No metrics or dataset in the card; the example code prints a raw logit as a probability",
-     "people_say": "No threads found.",
+     "people_say": "Users ask whether the car damage classifier can be retrained or used in a mobile app for real-time camera detection, and the author says others are welcome to use it.",
      "links": {
       "hf": "https://huggingface.co/beingamit99/car_damage_detection"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/beingamit99/car_damage_detection/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Florence-2 car-damage fine-tunes",

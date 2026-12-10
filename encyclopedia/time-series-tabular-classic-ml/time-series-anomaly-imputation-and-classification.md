@@ -234,7 +234,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Extracts hundreds of statistical features from each series and selects the relevant ones for a downstream classifier or regressor.
 - **Good at:** Feeding a gradient-boosted model with interpretable time-series features.
 - **Weak at:** Feature extraction is slow on large datasets; superseded by ROCKET for pure accuracy.
+- **What people say:** Several threads report that extract_relevant_features runs for many hours on large sensor datasets. Users ask how to limit extraction to specific features, such as variance and standard deviation, and how to keep only the N most relevant features. One thread reports a neural-network regression that predicts a constant value after tsfresh feature generation.
 - **Links:** [Repo](https://github.com/blue-yonder/tsfresh)
+- **Discussion:** [1](https://stackoverflow.com/questions/41148099) · [2](https://stackoverflow.com/questions/43253461) · [3](https://stackoverflow.com/questions/50426458) · [4](https://stackoverflow.com/questions/62991201)
 - **Popularity:** 9,497 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The package provides systematic time-series feature extraction by combining established algorithms from statistics, time-series analysis, signal processing, and nonlinear dynamics with a robust feature selection algorithm.” [source](https://github.com/blue-yonder/tsfresh)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=33449945) · [2](https://news.ycombinator.com/item?id=33448645) · [3](https://news.ycombinator.com/item?id=33448397) · [4](https://news.ycombinator.com/item?id=32398559)
@@ -246,7 +248,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Time-series machine learning with dynamic time warping (DTW) k-means clustering, kNN classification, shapelets and piecewise-aggregate representations.
 - **Good at:** DTW-based clustering and nearest-neighbour classification of short series.
 - **Weak at:** DTW is quadratic in length; older design than aeon.
+- **What people say:** Users ask how to cluster series of different lengths with DTW and whether zero-padding is valid. Other questions concern converting pandas rows or R data frames into the nested format that to_time_series_dataset expects, with one R reticulate thread reporting a TypeError.
 - **Links:** [Repo](https://github.com/tslearn-team/tslearn)
+- **Discussion:** [1](https://stackoverflow.com/questions/56478455) · [2](https://stackoverflow.com/questions/58577600) · [3](https://stackoverflow.com/questions/77157476) · [4](https://stackoverflow.com/questions/55662705)
 - **Popularity:** 3,197 GitHub stars · licence on record: BSD-2-Clause
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Depending on the use case, tslearn supports different tasks: classification, clustering and regression.” [source](https://github.com/tslearn-team/tslearn)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39344409) · [2](https://news.ycombinator.com/item?id=36434135) · [3](https://news.ycombinator.com/item?id=36433346) · [4](https://github.com/tslearn-team/tslearn/pull/152)
@@ -274,7 +278,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Rule-based and unsupervised time-series detectors (threshold, quantile, persist, seasonal, level-shift) that you chain into pipelines.
 - **Good at:** Transparent, explainable detectors an operator can tune.
 - **Weak at:** No releases since 2024; pandas compatibility may lag.
+- **What people say:** Users report a matplotlib style error (seaborn-whitegrid not valid) when running ADTK plots. Others hit a 'Series does not follow any known frequency' error with SeasonalAD after resampling, and ask how to filter the boolean anomaly output.
 - **Links:** [Repo](https://github.com/arundo/adtk)
+- **Discussion:** [1](https://stackoverflow.com/questions/78019854) · [2](https://stackoverflow.com/questions/62391189) · [3](https://stackoverflow.com/questions/71476726)
 - **Popularity:** 1,215 GitHub stars · licence on record: MPL-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=21559543) · [2](https://github.com/arundo/adtk/issues/99) · [3](https://github.com/arundo/adtk/issues/152)
 

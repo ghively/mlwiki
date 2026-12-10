@@ -119,7 +119,9 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What it does:** A state-space encoder with a functional-basis decoder that forecasts in a continuous, time-scale-adjustable way so one model adapts to different sampling rates.
 - **Good at:** Handling data at different sampling rates without retraining; tiny footprint; synthetic-data pretraining in r1.1.
 - **Weak at:** Univariate; less known than Chronos or TimesFM.
+- **What people say:** One thread asks whether FlowState supports multivariate input. A maintainer reply says the model supports several channels but the released code only demonstrates univariate use and raises an error for more than one channel.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1) · [Repo](https://github.com/ibm-granite/granite-tsfm) · [Paper](https://arxiv.org/abs/2508.05287)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1/discussions/1)
 - **Popularity:** 929 GitHub stars · 29 Hugging Face likes · 33,704 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “FlowState is the first time-scale adjustable Time Series Foundation Model (TSFM), open-sourced by IBM Research.” “FlowState: We present an SSM-based time series foundation model that can be dynamically adjusted to the specific characteristics of the time series during evaluation.” [source](https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1)
 - **Discussions that name it:** [1](https://github.com/ibm-granite/granite-tsfm/issues/118)

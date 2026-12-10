@@ -277,7 +277,9 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** The standard PyTorch library for assembling U-Net, UNet++, DeepLab, FPN and SegFormer-style segmenters from hundreds of pretrained backbones.
 - **Good at:** Fastest route to a custom aerial segmentation model; underlies many Hub checkpoints.
 - **Weak at:** You still need labelled data and a training loop.
+- **What people say:** Users ask why pip cannot find the package in Kaggle notebooks, with installs reporting no matching distribution. Others ask about assertion errors when mask and prediction shapes differ, and attribute errors when building a Unet model.
 - **Links:** [Repo](https://github.com/qubvel-org/segmentation_models.pytorch)
+- **Discussion:** [1](https://stackoverflow.com/questions/67277719) · [2](https://stackoverflow.com/questions/72600354) · [3](https://stackoverflow.com/questions/75842262)
 - **Popularity:** 11,822 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/qubvel-org/segmentation_models.pytorch/pull/757) · [2](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1079) · [3](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1095) · [4](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1057) · [5](https://github.com/qubvel-org/segmentation_models.pytorch/pull/1004)
 

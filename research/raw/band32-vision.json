@@ -633,11 +633,16 @@
      "does": "One-step diffusion-transformer restorer for images and video. fp16 weights 16.5 GB plus 0.5 GB VAE (numz repo, measured); fp8 is 8.2 GB and Q4 GGUF 4.8 GB, below the band.",
      "good_at": "Sharp one-pass restoration of degraded photos and video.",
      "weak_at": "Hallucinates texture; tiled VAE needed for large frames.",
-     "people_say": "no thread read",
+     "people_say": "Users report that the ComfyUI SeedVR2 nodes stopped working after a ComfyUI update, and a maintainer points to the native ComfyUI implementation. One thread reports the DiT loader re-downloads a model file that is already present, and another reports misaligned enlargements on certain images.",
      "links": {
       "hf": "https://huggingface.co/numz/SeedVR2_comfyUI"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/numz/SeedVR2_comfyUI/discussions/6",
+      "https://huggingface.co/numz/SeedVR2_comfyUI/discussions/3",
+      "https://huggingface.co/numz/SeedVR2_comfyUI/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FLUX.1 Kontext dev (bf16)",
@@ -655,11 +660,17 @@
      "does": "Instruction-based image editing; transformer is 23.8 GB bf16 (measured), text encoders can be offloaded.",
      "good_at": "Prompted restoration, recolouring and retouch.",
      "weak_at": "Non-commercial licence; GGUF Q8 fits smaller.",
-     "people_say": "no thread read",
+     "people_say": "Users ask how to transfer the style of one image to another and how to pass several input images so that one is the base and the others are added to it. One user reports it does not fit a 4090 at bf16 and used a 4-bit quant instead. One thread reports that the first pipe.to('cuda') call is very slow, while later calls are fast.",
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/53",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/44",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/52",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/discussions/60"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -687,11 +698,16 @@
      "does": "Diffusion super-resolution; 16.5 GB fp16 transformer (measured).",
      "good_at": "Photo and video upscaling.",
      "weak_at": "Slow; invents detail.",
-     "people_say": "no thread read",
+     "people_say": "Users report that the ComfyUI SeedVR2 nodes stopped working after a ComfyUI update, and a maintainer points to the native ComfyUI implementation. One thread reports the DiT loader re-downloads a model file that is already present, and another reports misaligned enlargements on certain images.",
      "links": {
       "hf": "https://huggingface.co/numz/SeedVR2_comfyUI"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/numz/SeedVR2_comfyUI/discussions/6",
+      "https://huggingface.co/numz/SeedVR2_comfyUI/discussions/3",
+      "https://huggingface.co/numz/SeedVR2_comfyUI/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -719,11 +735,15 @@
      "does": "Image to textured PBR mesh at up to 1536^3; model card requires an NVIDIA GPU with at least 24 GB.",
      "good_at": "High-fidelity single-object 3D with PBR materials.",
      "weak_at": "NVIDIA only, Linux tested; small holes in meshes.",
-     "people_say": "no thread read",
+     "people_say": "Users report ComfyUI errors about an invalid repo id, and one thread traces it to mixing a community TRELLIS.2 build with the Microsoft release, which was resolved. Some threads mention partial downloads that were fixed by downloading the files manually. One thread reports internal parallel faces in the generated GLB meshes, and the poster says they found a solution.",
      "links": {
       "hf": "https://huggingface.co/microsoft/TRELLIS.2-4B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/11",
+      "https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/12"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hunyuan3D 2.1 (shape + texture)",
@@ -740,11 +760,14 @@
      "does": "Image to 3D mesh then PBR texturing; shape DiT fp16 is 7.4 GB (measured), the texture stage is what pushes memory up. Total is my estimate from reports, not measured.",
      "good_at": "Textured game-ready meshes.",
      "weak_at": "Texture stage is the heavy part; footprint figure is approximate.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks when newer versions such as 2.5 or 3.0 will be open-sourced, and says the output quality of 2.1 is only average.",
      "links": {
       "hf": "https://huggingface.co/tencent/Hunyuan3D-2.1"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/tencent/Hunyuan3D-2.1/discussions/13"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

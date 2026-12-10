@@ -1567,11 +1567,14 @@
      "does": "Enterprise-tuned small models with strong instruction following and tool calling used for background tasks.",
      "good_at": "Apache-2.0, structured output, long context in the hybrid versions.",
      "weak_at": "Larger than 0.6B-class task models so slower for per-message calls.",
-     "people_say": "No practitioner thread has been read yet.",
+     "people_say": "Users ask why the dense Granite 4.0 Micro reports the GraniteMoeHybridForCausalLM architecture, and report that optimized runtimes such as exllamav2 reject that name. The maintainer agrees the name is confusing for the dense variants.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-4.0-micro"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-4.0-micro/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM2.5 350M",
@@ -2093,11 +2096,16 @@
      "does": "Token-classification model fine-tuned on the Inspec dataset to pull keyphrases from English abstracts.",
      "good_at": "Small supervised extractor.",
      "weak_at": "Trained on scientific abstracts; last updated 2023.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports a postprocess TypeError after a transformers update renamed the model_outputs argument, and a replacement function fixes it. Users ask how to get more keyphrases from the pipeline, and one asks why the hidden states have 25 layers rather than 24.",
      "links": {
       "hf": "https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/3",
+      "https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/6",
+      "https://huggingface.co/ml6team/keyphrase-extraction-kbir-inspec/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "t5-base-tag-generation",
@@ -3218,12 +3226,16 @@
      "does": "Very small vision-language OCR and document-understanding model that loads through Transformers with custom code.",
      "good_at": "Small enough for CPU or edge GPUs.",
      "weak_at": "New and thinly documented; I read only the Hub card.",
-     "people_say": "No forum thread read this pass; listing and model card only.",
+     "people_say": "Users ask whether the Arabic variant can be run on premises under its license, and ask for fine-tuning scripts, which the maintainers say are coming. One thread from a PaddleOCR researcher asks the project to credit the PP-DocLayoutV3 layout model it builds on.",
      "links": {
       "hf": "https://huggingface.co/tiiuae/Falcon-OCR"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/17",
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/10",
+      "https://huggingface.co/tiiuae/Falcon-OCR/discussions/11"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -3616,12 +3628,18 @@
      "does": "Frigate docs name embeddinggemma-2 and qwen3-vl-embedding for the embeddings role; using a chat model there returns vectors but poor matches with no error.",
      "good_at": "Small multilingual embeddings for text search over event descriptions.",
      "weak_at": "Wrong model type silently degrades search.",
-     "people_say": "",
+     "people_say": "Users report weaker retrieval than bge-base, including on long chunks, where one thread says it favours shorter passages that resemble the query, and on Korean retrieval tasks. One thread reports that similarity scores differ from the demo values, and another asks why the head has two linear layers with an identity activation. Users ask for ONNX and PyTorch weights, and a community ONNX build is pointed to.",
      "links": {
       "hf": "https://huggingface.co/google/embeddinggemma-300m",
       "home": "https://docs.frigate.video/configuration/genai/genai_config"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/google/embeddinggemma-300m/discussions/8",
+      "https://huggingface.co/google/embeddinggemma-300m/discussions/3",
+      "https://huggingface.co/google/embeddinggemma-300m/discussions/13",
+      "https://huggingface.co/google/embeddinggemma-300m/discussions/25"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

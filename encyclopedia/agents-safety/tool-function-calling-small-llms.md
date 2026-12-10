@@ -71,8 +71,9 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** A 4B-parameter agent model from the Agents-A1 family, released after the 35B-A3B version, for multi-step agentic tasks run on a local machine. Its maker also publishes quantized variants of the family.
 - **Good at:** Long multi-step agent workflows at a size that fits a single consumer GPU or a Mac with unified memory.
 - **Weak at:** Smaller than the 35B-A3B sibling, so it is expected to be less capable on long or complex tasks; the model card gives no independent evaluation here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether the reported retry@5 metric is the same as pass@5, arguing that it may not measure context management. The authors reply that the figure is a pass@5 sampling metric.
 - **Links:** [Hugging Face](https://huggingface.co/InternScience/Agents-A1-4B) · [Paper](https://arxiv.org/abs/2606.30616)
+- **Discussion:** [1](https://huggingface.co/InternScience/Agents-A1-4B/discussions/3)
 
 ### Arch-Function and Arch-Function-Chat (1.5B, 3B, 7B)
 

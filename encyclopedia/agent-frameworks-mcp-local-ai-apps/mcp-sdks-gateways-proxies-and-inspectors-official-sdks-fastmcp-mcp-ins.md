@@ -56,8 +56,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** Python framework that turns decorated functions into MCP tools, resources and prompts, generating schemas from type hints, with client and testing helpers.
 - **Good at:** Very short server code; widely used for quick local tool servers.
 - **Weak at:** Major version changes have broken pinned code, so pin the version.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to test a FastMCP server with a REST call from Postman or curl instead of an MCP client. Other threads report 'SSE connection not established' errors in MCP Inspector and a client timing out during session initialization.
 - **Links:** [Repo](https://github.com/PrefectHQ/fastmcp) · [Home](https://pypi.org/project/fastmcp/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79713188) · [2](https://stackoverflow.com/questions/79582846) · [3](https://stackoverflow.com/questions/79692462)
 
 ### IBM ContextForge MCP Gateway
 
@@ -138,8 +139,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** The official Python SDK for writing MCP clients and servers, with the protocol types and the stdio, SSE and streamable HTTP transports from the specification.
 - **Good at:** Closest to the reference protocol; the base that many other Python tools build on.
 - **Weak at:** Lower level than FastMCP, so a simple server takes more code.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to check a bearer token on an SSE server built with the MCP Python SDK and FastMCP.
 - **Links:** [Repo](https://github.com/modelcontextprotocol/python-sdk) · [Home](https://pypi.org/project/mcp/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79556268)
 
 ### MCP Rust SDK (rmcp)
 

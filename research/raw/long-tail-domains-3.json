@@ -844,12 +844,15 @@
      "does": "A non-local means denoiser in OpenCV for gray and colour images and image sequences, a permissively licensed classical option you can call in one line.",
      "good_at": "Dependency-free denoise inside any OpenCV pipeline; fine for light noise and for preprocessing before OCR or detection.",
      "weak_at": "Softens fine detail and needs a hand-tuned strength.",
-     "people_say": "No substantial fresh community discussion found.",
+     "people_say": "Users report that the output looks unchanged after calling fastNlMeansDenoising on a grayscale image, and ask whether a faster alternative such as Gaussian blur would work for real-time use.",
      "links": {
       "repo": "https://github.com/opencv/opencv"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/37915358",
+      "https://stackoverflow.com/questions/36254219"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Intel Open Image Denoise (OIDN)",

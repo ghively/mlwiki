@@ -40,7 +40,9 @@ Tooling, pretrained weights and community experience are thinner than for mainst
 - **What it does:** Diffrax is a JAX library of numerical differential equation solvers for ODEs, SDEs and CDEs, installed with pip. It runs on GPU, is autodifferentiable, and supports neural differential equations.
 - **Good at:** Offers many solvers (Tsit5, Dopri8, symplectic, implicit), dense solutions, PyTree states, multiple adjoint methods for backpropagation, and vmappable everything including the integration region. It solves all equation types in one unified, compact design.
 - **Weak at:** It requires JAX and Python 3.10+, so it suits people working in the JAX ecosystem rather than PyTorch users. It is a solver toolkit, not a ready-made pretrained model, so you must build and train the neural differential equation models yourself.
+- **What people say:** One thread reports a question about declaring abstract attributes through the constructor when subclassing a Diffrax wrapped-solver dataclass.
 - **Links:** [Repo](https://github.com/patrick-kidger/diffrax)
+- **Discussion:** [1](https://stackoverflow.com/questions/79894693)
 - **Popularity:** 2,137 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42669775) · [2](https://news.ycombinator.com/item?id=41525716)
 
@@ -51,8 +53,9 @@ Tooling, pretrained weights and community experience are thinner than for mainst
 - **What it does:** A reasoning-tuned variant of Falcon-H1-7B, a hybrid decoder that combines Transformer attention layers with Mamba2 state-space blocks. It was trained with cold-start supervised fine-tuning on long reasoning traces followed by GRPO reinforcement learning.
 - **Good at:** Long chain-of-thought reasoning in a model whose hybrid design keeps some sequence-length costs lower than an all-attention model of the same size.
 - **Weak at:** The licence is custom rather than a standard open-source licence, so read its terms before commercial use. Running it needs transformers, vLLM or SGLang, or a GGUF conversion for llama.cpp-style runtimes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to enable function calling and tool use in Open WebUI, and a reply points to the model and chat parameter settings. Requests for an FP8 build were met with a published FP8 version, and maintainers advise using a recent vLLM nightly for the FP8 path.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1R-7B) · [Paper](https://arxiv.org/abs/2601.02346)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-H1R-7B/discussions/17) · [2](https://huggingface.co/tiiuae/Falcon-H1R-7B/discussions/19)
 
 ### Mamba (state-space models)
 
@@ -108,7 +111,9 @@ Tooling, pretrained weights and community experience are thinner than for mainst
 - **What it does:** A PyTorch library of differentiable ordinary differential equation solvers, with a main odeint interface for initial value problems and gradients for its main arguments. It runs on the GPU and can backpropagate either through the solver internals or via the adjoint method.
 - **Good at:** The adjoint method (odeint_adjoint) backpropagates with O(1) memory, so solves can use as many steps as needed. It offers many adaptive and fixed-step solvers (default dopri5), SciPy solver wrappers, and differentiable event handling for terminating a solve.
 - **Weak at:** The adjoint method needs the function to be an nn.Module, or its parameters passed explicitly, and backpropagating through solver internals is not numerically stable for all solvers. The released package offers mostly explicit solvers, so stiff problems may need the SciPy wrapper or the newer implicit solvers in the repository.
+- **What people say:** Users ask how to switch on the adaptive solver, since the step size stayed fixed in one example. Another asks how to use a neural ODE to classify two concentric rings, where a tensor shape error appears.
 - **Links:** [Repo](https://github.com/rtqichen/torchdiffeq)
+- **Discussion:** [1](https://stackoverflow.com/questions/78152635) · [2](https://stackoverflow.com/questions/75973552)
 - **Popularity:** 6,505 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=33835778) · [2](https://news.ycombinator.com/item?id=27928624) · [3](https://news.ycombinator.com/item?id=22232726)
 

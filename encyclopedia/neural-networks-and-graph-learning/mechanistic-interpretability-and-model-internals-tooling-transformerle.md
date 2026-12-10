@@ -44,8 +44,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A PyTorch library implementing attribution methods such as integrated gradients and layer-wise relevance for model interpretability.
 - **Good at:** Feature-attribution baselines for classification and tabular or vision models in PyTorch.
 - **Weak at:** Attribution methods are not circuit-level; results need careful interpretation for generative models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports an error when using Captum integrated gradients to find influential words in a BERT text classifier.
 - **Links:** [Repo](https://pypi.org/project/captum/) · [Home](https://captum.ai)
+- **Discussion:** [1](https://stackoverflow.com/questions/79247672)
 
 ### circuit-tracer
 
@@ -65,8 +66,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A public suite of JumpReLU sparse autoencoders trained on the layers of Gemma 2 base models.
 - **Good at:** Feature analysis on Gemma 2 without training SAEs from scratch.
 - **Weak at:** Covers Gemma 2 models only, so it does not transfer to other architectures.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which SAE checkpoint to use, since the canonical default folder was removed and file names are hard to match to a configuration. One thread asks for release IDs or hashes so that a downloaded params file can be traced to its variant.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-scope) · [Paper](https://arxiv.org/abs/2408.05147) · [Home](https://deepmind.google/models/gemma/gemma-scope/)
+- **Discussion:** [1](https://huggingface.co/google/gemma-scope/discussions/9) · [2](https://huggingface.co/google/gemma-scope/discussions/10)
 
 ### Gemma Scope 2 (Gemma 3 SAEs and transcoders)
 
@@ -75,8 +77,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** SAEs and transcoders for Gemma 3 base and instruction-tuned models at several sizes, with skip and cross-layer transcoders.
 - **Good at:** Analysis of Gemma 3 internals with a SAELens-compatible format.
 - **Weak at:** The repository holds metadata and links rather than model weights for every variant; check the model card for exact file layouts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the example release name for Gemma SAEs in the documentation fails, and says the correct name differs.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-scope-2) · [Home](https://ai.google.dev/gemma/docs/gemma_scope)
+- **Discussion:** [1](https://huggingface.co/google/gemma-scope-2/discussions/2)
 - **Popularity:** 97 Hugging Face likes · licence on record: cc-by-4.0
 
 ### Goodfire open SAEs for Llama 3
@@ -106,8 +109,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A set of top-k sparse autoencoders covering the residual stream and sublayers of Llama-3.1-8B, at two feature widths.
 - **Good at:** Reusing published features for Llama-3.1-8B without training a full SAE suite.
 - **Weak at:** Covers one base model; the model card advises against some attention-output checkpoints.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether SAELens supports Llama Scope; the reply points to the pretrained names list and says SAE.from_pretrained should work.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMOSS-Team/Llama-Scope) · [Paper](https://huggingface.co/papers/2410.20526)
+- **Discussion:** [1](https://huggingface.co/OpenMOSS-Team/Llama-Scope/discussions/1)
 
 ### Netron
 
@@ -116,8 +120,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A viewer that draws the graph, layers, tensors and attributes of saved neural network model files in many formats.
 - **Good at:** Inspecting exported ONNX, TensorFlow, PyTorch and other model files without writing code.
 - **Weak at:** Shows structure rather than activations; large graphs can be slow to render.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to read the input and output node names and shapes of converted TFLite, ONNX and TensorFlow files, and Netron is often named as the way to see them. One thread reports that the graph Netron displays changes with the save method used for a TensorFlow model.
 - **Links:** [Repo](https://pypi.org/project/netron/) · [Home](https://netron.app)
+- **Discussion:** [1](https://stackoverflow.com/questions/65824714) · [2](https://stackoverflow.com/questions/50646958) · [3](https://stackoverflow.com/questions/64794378) · [4](https://stackoverflow.com/questions/57264865)
 
 ### Neuronpedia
 

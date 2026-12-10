@@ -88,8 +88,9 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 - **What it does:** Text-video-to-audio foley; MLX 8-bit port exists.
 - **Good at:** Synced sound effects for video.
 - **Weak at:** Heavy encoders; footprint estimated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users asked for ComfyUI support, and a community custom node was released. Several threads report background music in the output even when prompts say no music, and maintainers say a negative prompt such as background music reduces it. Users ask for a safetensors release and a fine-tuning script, and the replies say only inference is currently available.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanVideo-Foley)
+- **Discussion:** [1](https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/1) · [2](https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/5) · [3](https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/3) · [4](https://huggingface.co/tencent/HunyuanVideo-Foley/discussions/2)
 - **Popularity:** 182 Hugging Face likes · 1,342 recent downloads · licence on record: other
 
 ### MMAudio (small / medium / large)

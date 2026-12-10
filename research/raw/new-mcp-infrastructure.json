@@ -45,12 +45,15 @@
      "does": "The official Python SDK for writing MCP clients and servers, with the protocol types and the stdio, SSE and streamable HTTP transports from the specification.",
      "good_at": "Closest to the reference protocol; the base that many other Python tools build on.",
      "weak_at": "Lower level than FastMCP, so a simple server takes more code.",
-     "people_say": "",
+     "people_say": "One thread asks how to check a bearer token on an SSE server built with the MCP Python SDK and FastMCP.",
      "links": {
       "repo": "https://github.com/modelcontextprotocol/python-sdk",
       "home": "https://pypi.org/project/mcp/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79556268"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MCP TypeScript SDK (@modelcontextprotocol/sdk)",
@@ -220,12 +223,17 @@
      "does": "Python framework that turns decorated functions into MCP tools, resources and prompts, generating schemas from type hints, with client and testing helpers.",
      "good_at": "Very short server code; widely used for quick local tool servers.",
      "weak_at": "Major version changes have broken pinned code, so pin the version.",
-     "people_say": "",
+     "people_say": "Users ask how to test a FastMCP server with a REST call from Postman or curl instead of an MCP client. Other threads report 'SSE connection not established' errors in MCP Inspector and a client timing out during session initialization.",
      "links": {
       "repo": "https://github.com/PrefectHQ/fastmcp",
       "home": "https://pypi.org/project/fastmcp/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79713188",
+      "https://stackoverflow.com/questions/79582846",
+      "https://stackoverflow.com/questions/79692462"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MCP Inspector",

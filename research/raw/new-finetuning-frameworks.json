@@ -44,13 +44,19 @@
      "does": "Fine-tuning library built around hand-written GPU kernels that aim to cut training memory and time for LoRA, QLoRA and reinforcement-learning runs on common open-weight models.",
      "good_at": "Single-GPU LoRA and QLoRA runs on consumer NVIDIA cards, notebook-style examples, export of trained adapters to GGUF for local runtimes.",
      "weak_at": "Its speed and memory gains are tied to its own kernels and supported model families; multi-node training and non-NVIDIA hardware are not its focus.",
-     "people_say": "",
+     "people_say": "Users ask how to create embeddings from a 4-bit Unsloth model with LangChain, and one reports the error \"LlamaForCausalLM has no attribute max_seq_length\" when loading a saved PEFT model for streaming. Other questions cover saving and loading a PEFT model with resized token embeddings, and one reports that save_pretrained_gguf does not find llama.cpp on an Azure VM.",
      "links": {
       "repo": "https://github.com/unslothai/unsloth",
       "home": "https://unsloth.ai/docs",
       "paper": "https://arxiv.org/abs/2305.14314"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78634439",
+      "https://stackoverflow.com/questions/78763914",
+      "https://stackoverflow.com/questions/79633111",
+      "https://stackoverflow.com/questions/79630930"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Axolotl",
@@ -124,12 +130,15 @@
      "does": "Hugging Face library of trainers for supervised fine-tuning, preference optimisation (DPO and related methods), reward modelling and reinforcement learning with GRPO or PPO.",
      "good_at": "Writing training scripts on top of Transformers and PEFT, and trying newer preference methods that the Hugging Face ecosystem implements.",
      "weak_at": "Large RL runs need several GPUs and external inference servers; the API changes between releases, so pinning versions matters.",
-     "people_say": "",
+     "people_say": "One Stack Overflow question reports a TypeError because SFTTrainer does not accept a tokenizer keyword argument in the installed version.",
      "links": {
       "home": "https://huggingface.co/docs/trl/index",
       "paper": "https://arxiv.org/abs/2305.18290"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79546910"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PEFT (Parameter-Efficient Fine-Tuning)",

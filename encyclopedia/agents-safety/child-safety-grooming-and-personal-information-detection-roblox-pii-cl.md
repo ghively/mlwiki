@@ -66,9 +66,10 @@ There are no open, multilingual grooming classifiers with released training data
 - **What it does:** A token-classification fine-tune of LFM2.5-Encoder-350M that finds personal information across 40 PII types and 16 languages, for spotting and removing such data in text.
 - **Good at:** Covering many PII types and several languages in one small encoder that runs on a CPU.
 - **Weak at:** Labels are fixed by its training set, so unusual identifiers may be missed, and its custom licence has terms to read before commercial use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the author's PII benchmark results could not be reproduced, and asks what the 18-locale filter and the source datasets are. The authors reply that the card does not say enough to reproduce them and promise details.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector) · [Home](https://docs.liquid.ai/lfm/getting-started/welcome)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m)
+- **Discussion:** [1](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector/discussions/2)
 - **Popularity:** 48 Hugging Face likes · 4,050 recent downloads · licence on record: other
 
 ### Meta PDQ perceptual hashing (ThreatExchange)
@@ -104,8 +105,9 @@ There are no open, multilingual grooming classifiers with released training data
 - **What it does:** A bidirectional Qwen3-based encoder that marks personal-information spans in conversational text across nine categories, such as person names, emails, phone numbers, addresses and secrets, and masks them. It also has a conversation-level sensitivity output.
 - **Good at:** Masking personal data in chat transcripts with token-level spans, and a single model that does both span detection and a document-level sensitivity score.
 - **Weak at:** Only the nine listed categories are covered, and it is a detector that can miss or over-flag spans, so it does not guarantee that no personal data remains.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether it can be served with vLLM or SGLang in production, and the authors say further versions will follow.
 - **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/PII-Tracer) · [Paper](https://arxiv.org/abs/2609.22200)
+- **Discussion:** [1](https://huggingface.co/perplexity-ai/PII-Tracer/discussions/2)
 - **Popularity:** 98 Hugging Face likes · 8,236 recent downloads · licence on record: mit
 
 ### Roblox PII Classifier v2

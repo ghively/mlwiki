@@ -366,8 +366,9 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** Text-to-speech for Modern Standard Arabic with English words mixed in, with two synthetic voices (male and female). Runs from PyTorch or as an ONNX graph with Python text front end.
 - **Good at:** Reading Arabic sentences with embedded English terms such as tech and work words, with the Arabic article attached to English words; small enough for CPU use.
 - **Weak at:** English is spoken with an Arabic accent; long all-English sentences are outside training; pauses run longer than in the recordings; the front end depends on a diacritizer that sometimes picks the wrong vowelling.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how it differs from tiny-voca-arabic v2.1. The reply says this version can mix English words into Arabic text.
 - **Links:** [Hugging Face](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
+- **Discussion:** [1](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching/discussions/1)
 
 ### VelvetVoice
 
@@ -416,8 +417,9 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **What it does:** A compact multilingual text-to-speech model with voice cloning, described by its maker as having 100 million active parameters. It ships as GGUF files for llama.cpp-style runners and as WebGPU shards for an in-browser build.
 - **Good at:** Multilingual speech with voice cloning in a small active-parameter footprint. The maker documents CPU, CUDA, Metal, Vulkan and WebGPU paths, which makes it one of the few cloning-capable TTS models with a browser route.
 - **Weak at:** The voice-cloning path needs a separate speaker encoder file of about 4 GB, which sets the footprint figure above. The maker's real-time claim for phones and laptops is the maker's own and has not been measured here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the model drops straight apostrophes, so contractions are read wrongly, and the maintainers plan a text-normalization fix. Users report uneven Urdu pronunciation even though Urdu is listed as supported, and ask for a fine-tuning recipe to add Persian, which the maintainers say is in progress.
 - **Links:** [Hugging Face](https://huggingface.co/Zyphra/ZONOS3-Mini) · [Paper](https://arxiv.org/abs/2611.16525)
+- **Discussion:** [1](https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/4) · [2](https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/3) · [3](https://huggingface.co/Zyphra/ZONOS3-Mini/discussions/2)
 - **Popularity:** 477 Hugging Face likes · 286,488 recent downloads · licence on record: apache-2.0
 
 ### Bark (small)

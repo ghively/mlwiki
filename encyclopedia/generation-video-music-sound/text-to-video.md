@@ -80,7 +80,9 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Dual-stream video DiT with an LLaVA-LLaMA3 text encoder; fp8 transformer 13.2 GB plus fp8 encoder 9.1 GB.
 - **Good at:** Cinematic look, good physics and people.
 - **Weak at:** Older than Wan 2.2/HunyuanVideo 1.5; licence excludes EU/UK/SK.
+- **What people say:** Users ask whether the model runs on Apple hardware, and replies say MPS support is missing, that it is very slow, and that very large memory is needed. Another thread reports a missing EmptyHunyuanLatentVideo node in ComfyUI, which was fixed by updating ComfyUI, and users ask when the image-to-video model will be released. A diffusers load fails with a missing config.json, and a revision workaround is offered.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanVideo)
+- **Discussion:** [1](https://huggingface.co/tencent/HunyuanVideo/discussions/13) · [2](https://huggingface.co/tencent/HunyuanVideo/discussions/24) · [3](https://huggingface.co/tencent/HunyuanVideo/discussions/29) · [4](https://huggingface.co/tencent/HunyuanVideo/discussions/27)
 - **Popularity:** 2,365 Hugging Face likes · 61,107 recent downloads · licence on record: other
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43954561)
 
@@ -102,8 +104,9 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Distilled Lite model, 26.6 GB repo in bf16, runs on 24 GB with offload; footprint estimated.
 - **Good at:** Fast few-step generation.
 - **Weak at:** Params and footprint not verified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One detailed thread reports that the Diffusers checkpoint stores a duplicate copy of the vocoder inside the audio VAE, so each load downloads and discards it and prints a long warning. The commenter says the embedded tensors match the separate vocoder files and that the diffusers releases checked do not use them.
 - **Links:** [Hugging Face](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers)
+- **Discussion:** [1](https://huggingface.co/kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers/discussions/2)
 - **Popularity:** 34 Hugging Face likes · 2,162 recent downloads · licence on record: mit
 
 ### Kandinsky 6.0 Video Lite
@@ -139,9 +142,10 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Unified T2V/I2V/continuation DiT; checkpoint is shipped large (about 54 GB), so run a fp8 or GGUF quant.
 - **Good at:** Minutes-long coherent continuation.
 - **Weak at:** Official repo is unquantized; footprint is an estimate.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to run the model on Apple's MPS backend, since the autocast code casts to float32 which MPS does not support, and a reply suggests dropping the fp32 casting with minor impact expected. Another reports that torchrun fails on Windows without libuv, and a workaround disables libuv and runs with python instead. A comment notes that a ComfyUI wrapper branch works.
 - **Links:** [Hugging Face](https://huggingface.co/meituan-longcat/LongCat-Video)
 - **Family** (as declared on Hugging Face): others here built on it: [LongCat-Video-Avatar (quantized)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#longcat-video-avatar-quantized), [LongCat-Video-Avatar 1.5 / 1.6](../generation-video-music-sound/talking-head-video.md#longcat-video-avatar-15--16)
+- **Discussion:** [1](https://huggingface.co/meituan-longcat/LongCat-Video/discussions/5) · [2](https://huggingface.co/meituan-longcat/LongCat-Video/discussions/1)
 - **Popularity:** 614 Hugging Face likes · 6,609 recent downloads · licence on record: mit
 
 ### LTX-2.3
@@ -166,7 +170,9 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Fast latent video DiT, fp8 checkpoint 15.7 GB plus T5-XXL; bf16 is 28.6 GB, over the band.
 - **Good at:** Much faster than Wan at similar size; multiscale upsampling.
 - **Weak at:** Less coherent on complex motion.
+- **What people say:** Several threads report that diffusers fails to load the 0.9.7 checkpoints with a tensor shape mismatch, and users say the GGUF and fp8 variants hit the same error. A tokenizer loading error is fixed by installing sentencepiece, and ComfyUI users report missing LTX nodes that appear only after following the custom node's install instructions. One thread reports running the smaller 2B model on a small laptop GPU.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-Video) · [Repo](https://github.com/Lightricks/LTX-Video)
+- **Discussion:** [1](https://huggingface.co/Lightricks/LTX-Video/discussions/82) · [2](https://huggingface.co/Lightricks/LTX-Video/discussions/112) · [3](https://huggingface.co/Lightricks/LTX-Video/discussions/96) · [4](https://huggingface.co/Lightricks/LTX-Video/discussions/98)
 - **Popularity:** 11,587 GitHub stars · 2,427 Hugging Face likes · 1,559,453 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The model works on resolutions that are divisible by 32 and number of frames that are divisible by 8 + 1 (e.g. 257).” [source](https://huggingface.co/Lightricks/LTX-Video)
 - **Discussions that name it:** [1](https://github.com/Lightricks/LTX-Video/issues/4) · [2](https://github.com/Lightricks/LTX-Video/issues/162) · [3](https://github.com/Lightricks/LTX-Video/issues/173)
@@ -240,8 +246,10 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 - **What it does:** Two-expert MoE video DiT (high-noise then low-noise) plus UMT5-XXL encoder; experts load one at a time.
 - **Good at:** Strongest open prompt following and motion at 480p-720p; huge LoRA and ComfyUI ecosystem.
 - **Weak at:** Slow; needs expert swapping to fit; 5s clips.
+- **What people say:** Users ask what the high-noise and low-noise expert files do, and replies say the high-noise model sets layout and motion while the low-noise model refines detail, so both are needed. Several beginners report that the GGUF files do not show up in ComfyUI, and replies point to installing the ComfyUI-GGUF node and using its GGUF loader nodes.
 - **Links:** [Hugging Face](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF) · [Repo](https://github.com/Wan-Video/Wan2.2)
 - **Family** (as declared on Hugging Face): quantized from [Wan2.2 A14B (T2V and I2V)](../generation-video-music-sound/text-to-video.md#wan22-a14b-t2v-and-i2v)
+- **Discussion:** [1](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/2) · [2](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/3) · [3](https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/discussions/1)
 - **Popularity:** 19,133 GitHub stars · 328 Hugging Face likes · 561,210 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44717051) · [2](https://github.com/Wan-Video/Wan2.2/issues/69)
 

@@ -123,8 +123,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A Go server that acts as an OpenAI-compatible drop-in API and loads pluggable backends, including llama.cpp, vLLM, transformers, whisper, diffusers and MLX. It also covers image, audio and embedding endpoints.
 - **Good at:** Pointing existing OpenAI SDK code at a self-hosted endpoint, mixing text, image and speech models behind one URL, and container deployment.
 - **Weak at:** Feature breadth means each backend is only as deep as its upstream project; configuration spans many files and backends.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.
 - **Links:** [Repo](https://github.com/mudler/LocalAI) · [Home](https://localai.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/77096001) · [2](https://stackoverflow.com/questions/77257074)
 - **Popularity:** 50,664 GitHub stars · licence on record: MIT
 
 ### mistral.rs
@@ -190,8 +191,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** NVIDIA's Python API and runtime for building compiled, GPU-specific inference engines from LLM definitions, with an OpenAI-compatible serving path via Triton or trtllm-serve.
 - **Good at:** Squeezing maximum throughput from NVIDIA GPUs with compiled kernels, FP8 and in-flight batching.
 - **Weak at:** Engines are compiled for a specific GPU architecture and must be rebuilt for another; setup is heavy; NVIDIA-only.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report install and build trouble, including a Poetry install that fails to find installation candidates for pywin32 on Ubuntu. One thread reports that CMake cannot find ucx/libucx when compiling from source in a Docker image.
 - **Links:** [Repo](https://github.com/NVIDIA/TensorRT-LLM) · [Home](https://nvidia.github.io/TensorRT-LLM/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79238821) · [2](https://stackoverflow.com/questions/79319212)
 
 ### Text Generation Inference (TGI)
 

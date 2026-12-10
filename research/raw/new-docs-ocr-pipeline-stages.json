@@ -2776,11 +2776,17 @@
      "does": "GLiNER variant trained for multiple tasks (NER, relation extraction, summarisation-style spans) with one checkpoint.",
      "good_at": "More tasks from one encoder than plain GLiNER.",
      "weak_at": "Low download count; overlapped by GLiNER2.",
-     "people_say": "Little independent discussion.",
+     "people_say": "One thread reports an error running the relation-extraction snippet in token-level span mode, which the maintainers say needs a newer GLiNER package. Another reports a runtime error when fine-tuning with the project notebook. Users also ask for the synthetic training data, which was later published, and ask whether the model will be supported in transformers, given slow activity on the GLiNER repository.",
      "links": {
       "hf": "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/2",
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/5",
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/1",
+      "https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/9"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LangExtract",
@@ -2911,12 +2917,14 @@
      "does": "Python library that uses Pydantic models as the extraction schema and retries until the LLM's reply validates; works with local servers such as Ollama and llama.cpp.",
      "good_at": "Very simple developer experience for typed extraction.",
      "weak_at": "Retries cost tokens; relies on the model following the schema.",
-     "people_say": "One of the most common libraries recommended for schema extraction with any LLM backend.",
+     "people_say": "One commenter reports using Instructor to force model output into a predefined Pydantic model, and says the output is guaranteed to fit that model.",
      "links": {
       "repo": "https://github.com/567-labs/instructor"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46349308"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "spacy-llm",

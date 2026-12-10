@@ -80,8 +80,9 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** One encoder with task heads for named entity recognition, text classification, relation extraction and structured record extraction. Entity types, labels and extraction schemas are supplied at inference time.
 - **Good at:** Several extraction tasks from one checkpoint, with a layout-aware design that also accepts document-layout inputs.
 - **Weak at:** The model card reports English results only, and quality on other languages and on document-layout inputs is not established there. The footprint assumes full-precision weights.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the documented predict_relations call did not work because the open_relex head was missing from the checkpoint; the maintainers replied that the joint_relex head was meant for that method. Another user asks which license applies, and the maintainers say it is Apache 2.0.
 - **Links:** [Hugging Face](https://huggingface.co/knowledgator/gliformer-large-v1) · [Home](https://pypi.org/project/gliformer/)
+- **Discussion:** [1](https://huggingface.co/knowledgator/gliformer-large-v1/discussions/3) · [2](https://huggingface.co/knowledgator/gliformer-large-v1/discussions/1)
 
 ### GLiNER (original v2.1 family)
 
@@ -116,8 +117,9 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** GLiNER-medium fine-tuned on synthetic AskNews-NER data for long-context news entity extraction.
 - **Good at:** News text and light production use.
 - **Weak at:** Dataset biased toward western languages and countries, inherits Llama biases.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for the fine-tuning code and data format, and a reply says the authors' own repo is not yet released and points to the GLiNER example fine-tune script.
 - **Links:** [Hugging Face](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1)
+- **Discussion:** [1](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1/discussions/2)
 - **Popularity:** 85 Hugging Face likes · 16,479 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Although the goal of the dataset is to reduce bias, and improve diversity, it is still biased to western languages and countries.” [source](https://huggingface.co/EmergentMethods/gliner_medium_news-v2.1)
 
@@ -204,9 +206,10 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** 40 PII types across 11 domains in 16 languages from a fine-tuned small encoder.
 - **Good at:** Wide type taxonomy and multilingual coverage in a small model.
 - **Weak at:** Needs custom decode helper code and trust_remote_code; exact-type labelling is weaker than detection alone; LFM licence terms.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the author's PII benchmark results could not be reproduced, and asks what the 18-locale filter and the source datasets are. The authors reply that the card does not say enough to reproduce them and promise details.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
 - **Family** (as declared on Hugging Face): fine-tuned from [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m)
+- **Discussion:** [1](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector/discussions/2)
 - **Popularity:** 48 Hugging Face likes · 4,050 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “A full fine-tune of LFM2.5-Encoder-350M with a token-classification head, covering 40 PII types across 16 languages.” [source](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “A full fine-tune of LFM2.5-Encoder-350M with a token-classification head, covering 40 PII types across 16 languages.” [source](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector)
@@ -229,8 +232,9 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** GLiNER fine-tune detecting 55+ PII and PHI types, trained on NVIDIA Nemotron-PII.
 - **Good at:** Broad zero-shot-style PII label set, US and international formats.
 - **Weak at:** English only; the card advises threshold tuning and human review for high-stakes use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which entity labels are supported, and a reply says the model takes labels at inference time, so there is no fixed list. Others ask for a fine-tuning script, which a reply points to in the GLiNER repo, and for an ONNX export, which the GLiNER conversion example covers.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/gliner-PII)
+- **Discussion:** [1](https://huggingface.co/nvidia/gliner-PII/discussions/6) · [2](https://huggingface.co/nvidia/gliner-PII/discussions/9) · [3](https://huggingface.co/nvidia/gliner-PII/discussions/5) · [4](https://huggingface.co/nvidia/gliner-PII/discussions/4)
 - **Popularity:** 172 Hugging Face likes · 15,598 recent downloads · licence on record: other
 
 ### OpenAI Privacy Filter
@@ -264,8 +268,9 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Bidirectional Qwen3 encoder that tags nine PII categories in conversational text with a constrained decoder and adds a conversation-level sensitivity score.
 - **Good at:** Chat and prompt text, with a sensitivity head.
 - **Weak at:** Needs transformers 5.2+ and trust_remote_code; 4,096-token limit; no MLX loader.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether it can be served with vLLM or SGLang in production, and the authors say further versions will follow.
 - **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/PII-Tracer)
+- **Discussion:** [1](https://huggingface.co/perplexity-ai/PII-Tracer/discussions/2)
 - **Popularity:** 98 Hugging Face likes · 8,236 recent downloads · licence on record: mit
 
 ### Regex, gazetteers and CRF taggers (FlashText, pyahocorasick, sklearn-crfsuite)

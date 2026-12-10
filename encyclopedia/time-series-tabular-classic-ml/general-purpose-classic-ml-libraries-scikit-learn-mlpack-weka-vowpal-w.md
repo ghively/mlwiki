@@ -255,7 +255,9 @@ scikit-learn is the default Python choice and is still shipping regular releases
 - **What it does:** GPU- and multicore-accelerated SVM training with a LIBSVM-compatible interface.
 - **Good at:** Speeding up kernel SVMs on mid-size data when you have a CUDA GPU.
 - **Weak at:** No pushes since early 2024; CUDA build issues are likely on current toolchains.
+- **What people say:** Users ask how to install CUDA on Windows so ThunderSVM can use the GPU, and one reports a CUDA installer conflict with an existing NVIDIA Frameview SDK. Build questions cover AVX512 detection with MSVC, and one asks how to run ThunderSVM from PyCharm on Windows.
 - **Links:** [Repo](https://github.com/Xtra-Computing/thundersvm)
+- **Discussion:** [1](https://stackoverflow.com/questions/65925387) · [2](https://stackoverflow.com/questions/54695779) · [3](https://stackoverflow.com/questions/58386041)
 - **Popularity:** 1,627 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=25325071) · [2](https://github.com/Xtra-Computing/thundersvm/issues/93) · [3](https://github.com/Xtra-Computing/thundersvm/issues/168) · [4](https://github.com/Xtra-Computing/thundersvm/issues/157) · [5](https://github.com/Xtra-Computing/thundersvm/issues/159)
 

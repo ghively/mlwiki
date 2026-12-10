@@ -1001,12 +1001,15 @@
      "does": "A Qwen3-8B based long-reasoning model trained with GPPO, which keeps gradients from clipped tokens, on about 30K maths and 15K code problems with open data.",
      "good_at": "Reproducible open RL recipe for maths and code.",
      "weak_at": "Little independent feedback.",
-     "people_say": "No practitioner threads found.",
+     "people_say": "One thread asks whether the reported scores assume a long inference budget with YaRN, since the config.json has no rope_scaling entry. The authors reply that RoPE is set at inference time and point to the repository's evaluation scripts.",
      "links": {
       "hf": "https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B",
       "paper": "https://arxiv.org/pdf/2508.07629"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Kwai-Klear/Klear-Reasoner-8B/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MiMo-7B-RL (and RL-0530)",
@@ -1102,12 +1105,16 @@
      "does": "Qwen3 base models post-trained with sequential domain-wise RL (Cascade RL), including a code stage; the card notes RL for alignment boosts reasoning.",
      "good_at": "General reasoning plus contest code in a single model.",
      "weak_at": "Custom licence; a general model, not a pure contest specialist.",
-     "people_say": "No practitioner threads found.",
+     "people_say": "Users question the benchmark chart on the model card, saying it compares against different models. One thread reports that its LiveCodeBench reproduction falls well short of the reported score and asks for the exact evaluation setup.",
      "links": {
       "hf": "https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking",
       "paper": "https://arxiv.org/abs/2512.13607"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/discussions/1",
+      "https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "VibeThinker-1.5B",

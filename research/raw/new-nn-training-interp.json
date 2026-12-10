@@ -275,8 +275,11 @@
      "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://stackoverflow.com/questions/76924239",
+      "https://stackoverflow.com/questions/76921201"
+     ],
+     "people_say": "Users report an ImportError asking for Accelerate when loading a model with 8-bit quantisation, even after installing both packages and restarting the kernel. Another reports CUDA out-of-memory errors that appear only when evaluation runs during Trainer fine-tuning, while training alone works.",
      "name": "bitsandbytes",
      "org": "bitsandbytes-foundation (Hugging Face ecosystem)",
      "kind": "library",
@@ -296,7 +299,8 @@
       "home": "https://huggingface.co/docs/bitsandbytes",
       "repo": "https://github.com/bitsandbytes-foundation/bitsandbytes",
       "paper": "https://arxiv.org/abs/2110.02861"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],
@@ -630,8 +634,11 @@
      }
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://huggingface.co/google/gemma-scope/discussions/9",
+      "https://huggingface.co/google/gemma-scope/discussions/10"
+     ],
+     "people_say": "Users ask which SAE checkpoint to use, since the canonical default folder was removed and file names are hard to match to a configuration. One thread asks for release IDs or hashes so that a downloaded params file can be traced to its variant.",
      "name": "Gemma Scope (Gemma 2 SAEs)",
      "org": "Google DeepMind",
      "kind": "neural-model",
@@ -651,11 +658,14 @@
       "hf": "https://huggingface.co/google/gemma-scope",
       "paper": "https://arxiv.org/abs/2408.05147",
       "home": "https://deepmind.google/models/gemma/gemma-scope/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://huggingface.co/google/gemma-scope-2/discussions/2"
+     ],
+     "people_say": "One thread reports that the example release name for Gemma SAEs in the documentation fails, and says the correct name differs.",
      "name": "Gemma Scope 2 (Gemma 3 SAEs and transcoders)",
      "org": "Google DeepMind",
      "kind": "neural-model",
@@ -674,11 +684,14 @@
      "links": {
       "hf": "https://huggingface.co/google/gemma-scope-2",
       "home": "https://ai.google.dev/gemma/docs/gemma_scope"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://huggingface.co/OpenMOSS-Team/Llama-Scope/discussions/1"
+     ],
+     "people_say": "One thread asks whether SAELens supports Llama Scope; the reply points to the pretrained names list and says SAE.from_pretrained should work.",
      "name": "Llama Scope",
      "org": "OpenMOSS-Team (Fudan University)",
      "kind": "neural-model",
@@ -697,7 +710,8 @@
      "links": {
       "hf": "https://huggingface.co/OpenMOSS-Team/Llama-Scope",
       "paper": "https://huggingface.co/papers/2410.20526"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],
@@ -775,8 +789,10 @@
      "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://stackoverflow.com/questions/79247672"
+     ],
+     "people_say": "One thread reports an error when using Captum integrated gradients to find influential words in a BERT text classifier.",
      "name": "Captum",
      "org": "PyTorch",
      "kind": "library",
@@ -796,7 +812,8 @@
      "links": {
       "home": "https://captum.ai",
       "repo": "https://pypi.org/project/captum/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],
@@ -847,8 +864,13 @@
      }
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://stackoverflow.com/questions/65824714",
+      "https://stackoverflow.com/questions/50646958",
+      "https://stackoverflow.com/questions/64794378",
+      "https://stackoverflow.com/questions/57264865"
+     ],
+     "people_say": "Users ask how to read the input and output node names and shapes of converted TFLite, ONNX and TensorFlow files, and Netron is often named as the way to see them. One thread reports that the graph Netron displays changes with the save method used for a TensorFlow model.",
      "name": "Netron",
      "org": "Lutz Roeder (community)",
      "kind": "tool-app",
@@ -869,7 +891,8 @@
      "links": {
       "home": "https://netron.app",
       "repo": "https://pypi.org/project/netron/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [

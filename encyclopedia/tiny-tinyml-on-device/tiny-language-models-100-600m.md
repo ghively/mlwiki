@@ -87,9 +87,10 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** The smallest member of the first Falcon-H1 hybrid (attention plus Mamba-2) generation, aimed at long context at low memory.
 - **Good at:** Long-context handling for its size thanks to the hybrid design.
 - **Weak at:** Overtaken by Falcon-H1-Tiny and by Qwen3 at similar sizes; custom licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the current transformers release did not load the model, and that it worked only after installing transformers from source at a development version. Another notes that the custom llama.cpp branch also failed for GGUF conversion. A user asks about the training data, and the maintainers point to the technical report.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [tiiuae/Falcon-H1-0.5B-Base](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Base)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/3) · [2](https://huggingface.co/tiiuae/Falcon-H1-0.5B-Instruct/discussions/5)
 - **Popularity:** 35 Hugging Face likes · 7,316 recent downloads · licence on record: other
 
 ### Falcon-H1-Tiny (90M family)
@@ -193,9 +194,10 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** Small English chat model with tool calling and a 32K context window, built as a hybrid of Gated DeltaNet-2 and attention layers and tuned for conversation, instruction following and reasoning.
 - **Good at:** Following detailed instructions and multi-turn chat, and making function calls, for a model of its size.
 - **Weak at:** Knowledge-heavy and arithmetic tasks such as MMLU and GSM8K, and some harder instruction benchmarks; it is English-only and can still fall into repetitive loops on some prompts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for GGUF builds for Ollama or llama.cpp, and a reply says there are no plans yet and suggests a fork. One thread reports that the KV cache was not allocated when run on Kaggle T4 GPUs, and the authors reply by thanking the reporter. One commenter calls it the best small chat model they have tried.
 - **Links:** [Hugging Face](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
 - **Family** (as declared on Hugging Face): fine-tuned from [MinimaLabs/KLM-1.6](https://huggingface.co/MinimaLabs/KLM-1.6)
+- **Discussion:** [1](https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/2) · [2](https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/3) · [3](https://huggingface.co/MinimaLabs/KLM-1.6-Chat/discussions/1)
 - **Popularity:** 72 Hugging Face likes · 1,060 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It is a 99M-parameter hybrid of Gated DeltaNet-2 and attention with tool calling and a 32K context window.” [source](https://huggingface.co/MinimaLabs/KLM-1.6-Chat)
 
@@ -390,8 +392,9 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** A 100M-parameter instruction-tuned English chat model, pretrained from scratch on web text with a Qwen3-style architecture and a 32,768-token tokenizer. A GGUF export is published alongside the safetensors weights.
 - **Good at:** Very small download and memory use for simple English chat and short answers, with a GGUF file for llama.cpp-style runners.
 - **Weak at:** The context window is 2K tokens and the pretraining is English-focused, so long documents and other languages are outside what the model card describes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask which datasets were used for fine-tuning, and a reply names FineWeb-Edu and DCLM as the pretraining text. One thread calls the model poor at coding, and the maintainers reply that it is aimed at efficiency rather than code. Another user asks for benchmarks or an eval harness to compare against their own 100M model.
 - **Links:** [Hugging Face](https://huggingface.co/SupraLabs/Supra2-100M-Instruct)
+- **Discussion:** [1](https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/1) · [2](https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/2) · [3](https://huggingface.co/SupraLabs/Supra2-100M-Instruct/discussions/4)
 
 ### AMD-Llama-135m
 

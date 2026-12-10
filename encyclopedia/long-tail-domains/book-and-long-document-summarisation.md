@@ -57,9 +57,10 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Hybrid attention plus Mamba family with a 262,144-token context in its config, including tiny 90M and 0.5B variants.
 - **Good at:** Very small and long-context-friendly variants.
 - **Weak at:** Custom licence terms.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A long third-party write-up benchmarks Falcon-H1-7B against Falcon3-7B on a single 24 GB GPU and shares a vLLM max-sequences tip. A reply notes that Arabic text uses more tokens with most tokenizers.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [tiiuae/Falcon-H1-7B-Base](https://huggingface.co/tiiuae/Falcon-H1-7B-Base)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-H1-7B-Instruct/discussions/4)
 - **Popularity:** 36 Hugging Face likes · 9,059 recent downloads · licence on record: other
 
 ### Gemma 4 26B-A4B-it (UD-Q4_K_M)
@@ -108,8 +109,9 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **What it does:** Hybrid Mamba and transformer MoE model with a 131,072-token context in its config; its memory use grows slowly with context.
 - **Good at:** Long documents with a light KV cache; enterprise-friendly licence.
 - **Weak at:** Less community tooling than Qwen or Gemma.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that mlx-lm benchmarks use about 24 GB of RAM even on a short prompt, and the discussion links the cause to the SSD prefill method, with a pull request that chunks context. Another thread reports that LM Studio ended a session with a model failure, and the maintainers ask for the prompt and settings. One review praises speed on a 24 GB laptop but finds answers too long.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-h-tiny)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/1) · [2](https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/2) · [3](https://huggingface.co/ibm-granite/granite-4.0-h-tiny/discussions/7)
 - **Popularity:** 219 Hugging Face likes · 43,104 recent downloads · licence on record: apache-2.0
 
 ### PyTextRank and summa

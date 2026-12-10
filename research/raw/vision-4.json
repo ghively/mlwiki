@@ -802,11 +802,14 @@
      "does": "Anime upscaler from bilibili's AI lab with selectable denoise levels, widely bundled in video tools.",
      "good_at": "Clean anime and cartoon upscaling with adjustable denoise.",
      "weak_at": "Anime-focused; the repo has not been updated since August 2023.",
-     "people_say": "Shipped inside Waifu2x-Extension-GUI and Video2X rather than discussed on its own.",
+     "people_say": "One commenter, who used the anime upscalers in a video tool, says realcugan-ncnn-vulkan has given them pretty great results.",
      "links": {
       "repo": "https://github.com/bilibili/ailab"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32633251"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Anime4K",
@@ -1710,11 +1713,16 @@
      "does": "Self-hosted network video recorder with real-time object detection and motion zones; events such as person, car or package are the practical 'action' layer for many home setups, with optional generative descriptions.",
      "good_at": "Turns camera streams into timed events locally, with accelerator support; huge community.",
      "weak_at": "Detects objects and motion, not fine-grained actions; you add pose or a VLM for that.",
-     "people_say": "38k GitHub stars and active daily (last push December 2026); the usual starting point for local camera analytics.",
+     "people_say": "Commenters use Frigate for home camera object detection on a range of hardware. One says Docker on macOS keeps Frigate from reaching the Apple Neural Engine and GPU, leaving CPU use high. Another uses an older Coral TPU, which they call more efficient but less flexible than a GPU, and a third says Frigate can share an Intel Arc GPU with other workloads.",
      "links": {
       "repo": "https://github.com/blakeblackshear/frigate"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48357319",
+      "https://news.ycombinator.com/item?id=47621084",
+      "https://news.ycombinator.com/item?id=48587925"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Frame differencing and optical flow (OpenCV)",
@@ -2175,11 +2183,17 @@
      "does": "Video-centric 8B VLM from a short-video company, tuned for video comprehension.",
      "good_at": "Short-video content understanding.",
      "weak_at": "Preview release; custom code.",
-     "people_say": "No substantial community threads read.",
+     "people_say": "Users request GGUF and mmproj files, and one reply notes llama.cpp does not support the model yet, with vLLM support being integrated. Other threads ask for release of the base or ViT weights and report unsatisfactory Screenspot results, with the team saying the GUI tasks were not specifically optimised. One thread reports the technical report link in the model card is broken.",
      "links": {
       "hf": "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/1",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/6",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/4",
+      "https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LLaVA-Video / LLaVA-NeXT-Video (7B)",
@@ -2316,12 +2330,17 @@
      "does": "Mixture-of-experts vision-language model that activates only about 3B parameters per token; tagged for video, long context and screen agents.",
      "good_at": "Fast generation for its quality because few parameters are active; long context; MIT licence.",
      "weak_at": "All 16B weights must be in memory, so quantised it needs around 10 GB; custom code.",
-     "people_say": "A WebGPU GGUF demo space exists, showing people run it in-browser; no forum thread read.",
+     "people_say": "One thread reports a KeyError for the 'eager' attention option, which the maintainers fixed on the main branch. Users ask how to prompt the model for grounding output, one reports that it returned boxes rather than points, and another reports that evaluation results differ from the official ones, with many outputs in Chinese even for English inputs.",
      "links": {
       "hf": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
       "paper": "https://arxiv.org/abs/2504.07491"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1",
+      "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "InternVideo2.5 Chat (8B)",

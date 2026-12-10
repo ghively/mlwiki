@@ -153,8 +153,9 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 - **What it does:** ECMWF's operational AI ensemble: many perturbed forecast members for probabilistic outputs, trained with a CRPS loss.
 - **Good at:** Native probabilistic forecasts with open weights.
 - **Weak at:** Larger than the single-run model; hardware requirement unpublished on the card.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that AIFS ENS 2.0 fails with the ERA5 complete reanalysis dataset while v1.0 worked, and the maintainer attributes it to checkpoint metadata that sets a default stream, advising that the stream be set in the input configuration.
 - **Links:** [Hugging Face](https://huggingface.co/ecmwf/aifs-ens-2.0)
+- **Discussion:** [1](https://huggingface.co/ecmwf/aifs-ens-2.0/discussions/1)
 - **Popularity:** 8 Hugging Face likes · 3,844 recent downloads · licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The AIFS is ECMWF's Artificial Intelligence Forecasting System.” “It is run operationally by ECMWF, generating a 51-member 15-day (6-hourly) global forecast four times per day.” “AIFS ENS v2 is based on a graph neural network (GNN) encoder and decoder, and a sliding window transformer processor.” [source](https://huggingface.co/ecmwf/aifs-ens-2.0)
 
@@ -386,8 +387,9 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 - **What it does:** Precipitation nowcasting (next 90 minutes of radar) with a generative model that samples several plausible futures; weights on the Hub are trained only on the sample dataset.
 - **Good at:** Open reimplementation with data on the Hub (UK radar and US MRMS).
 - **Weak at:** Pretrained weights are sample-trained, not full-scale; the full UK dataset is about 1 TB; last Hub update 2022.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a TypeError when calling from_pretrained, caused by a missing use_auth_token argument in the hub mixin, and the reporter says a local edit to the hub mixin fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/openclimatefix/dgmr) · [Repo](https://github.com/openclimatefix/skillful_nowcasting)
+- **Discussion:** [1](https://huggingface.co/openclimatefix/dgmr/discussions/1)
 - **Popularity:** 301 GitHub stars · 1 Hugging Face likes · 2,304 recent downloads · licence on record: mit
 
 ### ECMWF AIFS Single v1.1

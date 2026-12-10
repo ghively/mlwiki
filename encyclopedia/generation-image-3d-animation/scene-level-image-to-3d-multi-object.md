@@ -64,8 +64,9 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 - **What it does:** Feed-forward reconstruction model that takes multi-view images or a casual video and predicts depth, normals, camera parameters, point clouds and 3D Gaussian splat attributes in one pass. It is the reconstruction stage of the HY-World 2.0 world-model release, which also covers panorama and world generation stages.
 - **Good at:** Turning a set of photos or a video into a 3D scene in one forward pass, with several output types together. The model card says it supports a range of input resolutions.
 - **Weak at:** The licence excludes the EU, UK and South Korea. The maker recommends CUDA 12.8 and Python 3.11 or newer, so it is a CUDA-first install.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how the model is so small and for a runnable demo; a reply attributes the small size to long training runs. A broken link to the model folder returned a 404 page until the maintainers fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/HY-World-2.0) · [Paper](https://arxiv.org/abs/2604.14268)
+- **Discussion:** [1](https://huggingface.co/tencent/HY-World-2.0/discussions/3) · [2](https://huggingface.co/tencent/HY-World-2.0/discussions/1) · [3](https://huggingface.co/tencent/HY-World-2.0/discussions/7)
 
 ### LingBot-Map
 

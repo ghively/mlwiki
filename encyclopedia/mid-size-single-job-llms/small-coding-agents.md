@@ -117,8 +117,9 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Dense 32B chat and code model; Q4_K_M GGUF is 19.7 GB.
 - **Good at:** Code generation and function calling in an MIT licence.
 - **Weak at:** Superseded by GLM-4.7 and Qwen3.5 for agent work.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users praise its coding and creative writing, and one reports strong meeting-minute summaries in Portuguese. Threads report stray Chinese characters and ask for better multilingual support, and one disputes a SimpleQA score that used retrieval. Users ask for GPTQ or AWQ builds, and replies point to GGUF with llama.cpp and a community GPTQ.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-4-32B-0414)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/3) · [2](https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/11) · [3](https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/12) · [4](https://huggingface.co/zai-org/GLM-4-32B-0414/discussions/7)
 - **Popularity:** 488 Hugging Face likes · 12,515 recent downloads · licence on record: mit
 
 ### GLM-4.7-Flash (Q4_K_M)
@@ -326,9 +327,10 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Dense 32B with switchable thinking mode; Q4_K_M GGUF is 19.8 GB.
 - **Good at:** Reliable general reasoning and coding baseline at 24 GB.
 - **Weak at:** Dense and slower than A3B MoE; older than Qwen3.5.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-Coder-30B-A3B-Instruct
@@ -432,8 +434,9 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Dense 36B instruct model with a configurable thinking budget; Q4_K_M GGUF is 21.8 GB.
 - **Good at:** Long-context reasoning and coding with a controllable reasoning length.
 - **Weak at:** Largest dense model in this band; leaves little room on 24 GB GPUs.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask why the chat template mixes Chinese and English comments and whether a line is intended, and replies say it is intentional. A vLLM startup error about a missing kernel operator is reported, and a workaround removes an environment variable. Others ask about the training lineage, and a reply says the instruct model was trained on the base model.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
+- **Discussion:** [1](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/8) · [2](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/17) · [3](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/4) · [4](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/27)
 - **Popularity:** 506 Hugging Face likes · 51,085 recent downloads · licence on record: apache-2.0
 
 ### SWE-agent and SWE-smith

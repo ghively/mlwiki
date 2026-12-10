@@ -61,8 +61,9 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** GLiNER variant trained for multiple tasks (NER, relation extraction, summarisation-style spans) with one checkpoint.
 - **Good at:** More tasks from one encoder than plain GLiNER.
 - **Weak at:** Low download count; overlapped by GLiNER2.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports an error running the relation-extraction snippet in token-level span mode, which the maintainers say needs a newer GLiNER package. Another reports a runtime error when fine-tuning with the project notebook. Users also ask for the synthetic training data, which was later published, and ask whether the model will be supported in transformers, given slow activity on the GLiNER repository.
 - **Links:** [Hugging Face](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5)
+- **Discussion:** [1](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/2) · [2](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/5) · [3](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/1) · [4](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5/discussions/9)
 - **Popularity:** 142 Hugging Face likes · 680 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Named Entity Recognition (NER): Identifies and categorizes entities such as names, organizations, dates, and other specific items in the text.” [source](https://huggingface.co/knowledgator/gliner-multitask-large-v0.5)
 
@@ -111,8 +112,9 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** Python library that uses Pydantic models as the extraction schema and retries until the LLM's reply validates; works with local servers such as Ollama and llama.cpp.
 - **Good at:** Very simple developer experience for typed extraction.
 - **Weak at:** Retries cost tokens; relies on the model following the schema.
-- **Research note (no link, unverified):** One of the most common libraries recommended for schema extraction with any LLM backend.
+- **What people say:** One commenter reports using Instructor to force model output into a predefined Pydantic model, and says the output is guaranteed to fit that model.
 - **Links:** [Repo](https://github.com/567-labs/instructor)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46349308)
 - **Popularity:** 14,168 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/567-labs/instructor/pull/916) · [2](https://github.com/567-labs/instructor/pull/1392) · [3](https://github.com/567-labs/instructor/pull/135) · [4](https://github.com/567-labs/instructor/pull/439)
 
@@ -217,9 +219,10 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **What it does:** Dense general model with thinking mode, usable for summarisation, extraction and rewriting.
 - **Good at:** Long document summaries, JSON extraction.
 - **Weak at:** Dense 32B is slower than the A3B MoE.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0
 
 ### ReaderLM-v2

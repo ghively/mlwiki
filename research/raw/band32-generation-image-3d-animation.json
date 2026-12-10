@@ -108,12 +108,18 @@
      "does": "17B sparse-MoE diffusion transformer; Q8_0 GGUF is 18.7 GB (bf16 34 GB). Uses several text encoders including a Llama, which add memory.",
      "good_at": "MIT-licensed, strong prompt following and style range.",
      "weak_at": "Many large text encoders; slower than FLUX.1-dev at equal size.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether the model is censored, and maintainers say the training data was filtered and that users must follow the license terms. Some ask for a version without the Llama 3.1 text encoder under a permissive license, and maintainers say there is no short-term plan to replace it. Speed complaints about the hosted demo get a reply that queue time and low-end hardware explain much of the delay.",
      "links": {
       "hf": "https://huggingface.co/HiDream-ai/HiDream-I1-Full",
       "repo": "https://huggingface.co/city96/HiDream-I1-Full-gguf"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/2",
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/7",
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/8",
+      "https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/21"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FLUX.2 [dev] (Q4_K_M GGUF)",
@@ -200,11 +206,17 @@
      "does": "Inpainting and outpainting model on the 12B FLUX transformer.",
      "good_at": "Clean mask inpainting and outpainting.",
      "weak_at": "Non-commercial; single-task.",
-     "people_say": "no thread read",
+     "people_say": "Users ask how to train LoRAs or fine-tune the fill model, and one reply reports a community trainer working on a consumer GPU, while another reports blurrier inpainting from a home-made training script. Requests for LoRA extracts and GGUF quants recur. One thread reports a state_dict loading error that was fixed by updating ComfyUI.",
      "links": {
       "hf": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/26",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/31",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/2",
+      "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen-Image-Edit-2509 (Q8_0 GGUF)",
@@ -296,11 +308,17 @@
      "does": "Unified multimodal model that understands, generates and edits images; 14.7B total params means ~29 GB at bf16, so use an 8-bit or compressed build to land under 28 GB (not verified here).",
      "good_at": "One model for chat, generation and editing.",
      "weak_at": "bf16 just exceeds the band; quantised builds not verified.",
-     "people_say": "no thread read",
+     "people_say": "Users ask for a smaller 1.5B variant for development, and maintainers say it is not planned because it was not well optimized. Several threads ask for a GGUF version and a hosted demo, and one user says the official hosted demo lacked features. One thread claims the model is malware with no supporting evidence, and commenters ask for proof.",
      "links": {
       "hf": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/1",
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/21",
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/5",
+      "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -399,14 +417,18 @@
      "does": "Image-to-3D flow-matching transformer on sparse O-Voxel latents producing PBR textured meshes up to 1536^3; README requires an NVIDIA GPU with at least 24 GB, Linux only.",
      "good_at": "Arbitrary topology and PBR materials with transparency.",
      "weak_at": "CUDA/Linux only; small holes in raw meshes.",
-     "people_say": "no thread read",
+     "people_say": "Users report ComfyUI errors about an invalid repo id, and one thread traces it to mixing a community TRELLIS.2 build with the Microsoft release, which was resolved. Some threads mention partial downloads that were fixed by downloading the files manually. One thread reports internal parallel faces in the generated GLB meshes, and the poster says they found a solution.",
      "links": {
       "hf": "https://huggingface.co/microsoft/TRELLIS.2-4B",
       "repo": "https://github.com/microsoft/TRELLIS.2",
       "paper": "https://arxiv.org/abs/2512.14692",
       "home": "https://microsoft.github.io/TRELLIS.2"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/11",
+      "https://huggingface.co/microsoft/TRELLIS.2-4B/discussions/12"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

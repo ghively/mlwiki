@@ -116,12 +116,15 @@
      "does": "LLM evaluation toolkit with an mcp provider that connects a test config directly to one or more MCP servers, so tools can be called and checked from YAML-based test cases; it can also run as an MCP server that exposes its own validation and red-team generation tools.",
      "good_at": "Declarative test configs for MCP tools, with tool allowlists and denylists, local and remote server setup, adjustable per-call timeouts, and a red-team plugin for MCP. Its docs show the config shape directly.",
      "weak_at": "Its model-driven evals call whichever provider the config names, so a local run needs a local model configured. The provider calls tools directly, so it does not emulate a full agent loop. Config key names differ between doc versions, so check the current page. Also listed in the red-teaming category of this catalog.",
-     "people_say": "",
+     "people_say": "One thread asks how to escape double curly braces so that Promptfoo passes them to the prompt verbatim instead of substituting variables.",
      "links": {
       "repo": "https://github.com/promptfoo/promptfoo",
       "home": "https://www.promptfoo.dev/docs/providers/mcp/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79599765"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mcp-evals",

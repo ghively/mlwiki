@@ -54,8 +54,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Agent framework whose teams run in one of four modes: coordinate (leader delegates and merges), route (leader picks one specialist and returns its reply), broadcast, and tasks.
 - **Good at:** Mode choice is explicit, and route mode skips the synthesis call to save model calls.
 - **Weak at:** Local-model setup on Ollama was not confirmed; mode behaviour is taken from its changelog and docs search results.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that an Agno agent returns correct Unix timestamps but wrong dd-mm-yyyy dates when using YFinanceTools. Another asks why a PDFUrlKnowledgeBase with LanceDB fails.
 - **Links:** [Repo](https://github.com/agno-agi/agno) · [Home](https://pypi.org/project/agno/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79441522) · [2](https://stackoverflow.com/questions/79482125)
 
 ### AWS Agent Squad
 
@@ -107,8 +108,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Graph runtime for stateful, multi-actor LLM applications where nodes are agents or functions and edges, including conditional ones, decide control flow; multi-agent patterns are built on top of it.
 - **Good at:** Explicit state and routing that the developer owns; checkpointing and persistence for long-running agent threads; the same graph can host supervisor, swarm or hand-written topologies.
 - **Weak at:** Lower-level than the prebuilt libraries, so more code to write; tied to the LangChain ecosystem; the docs now favour building the supervisor pattern directly with tools for most cases.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that Llama 3.2 served through Ollama returns only tool-call output once tools are bound in LangGraph, and ask how to raise the recursion limit and how to stream LLM tokens from a custom node. One thread reports a Mermaid render timeout for a node named 'A'.
 - **Links:** [Repo](https://github.com/langchain-ai/langgraph) · [Home](https://docs.langchain.com/oss/python/multi-agent)
+- **Discussion:** [1](https://stackoverflow.com/questions/79110089) · [2](https://stackoverflow.com/questions/78337975) · [3](https://stackoverflow.com/questions/78354163) · [4](https://stackoverflow.com/questions/79575640)
 
 ### LangGraph supervisor and swarm libraries
 
@@ -149,8 +151,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Lightweight Python SDK whose main multi-agent primitive is the handoff: one agent transfers the conversation to another, and a loop runs until the task is complete.
 - **Good at:** Very small set of concepts (agents, handoffs, guardrails, tools); handoff filters control what context the next agent receives.
 - **Weak at:** Ollama support is not confirmed in the docs opened; the docs list third-party adapters such as LiteLLM and an any-LLM adapter, which are the route to local servers; handoffs are a chain, not a shared group chat.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One 2025 thread reports that tools and subagents stop being called once output_type (structured outputs) is set. Another asks about a 'No existing trace found' error when following the JavaScript SDK tracing guide.
 - **Links:** [Repo](https://github.com/openai/openai-agents-python) · [Home](https://openai.github.io/openai-agents-python/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79769419) · [2](https://stackoverflow.com/questions/79679844)
 
 ### PocketFlow
 

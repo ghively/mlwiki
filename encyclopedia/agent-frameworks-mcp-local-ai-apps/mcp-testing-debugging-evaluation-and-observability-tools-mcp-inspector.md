@@ -145,8 +145,9 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 - **What it does:** LLM evaluation toolkit with an mcp provider that connects a test config directly to one or more MCP servers, so tools can be called and checked from YAML-based test cases; it can also run as an MCP server that exposes its own validation and red-team generation tools.
 - **Good at:** Declarative test configs for MCP tools, with tool allowlists and denylists, local and remote server setup, adjustable per-call timeouts, and a red-team plugin for MCP. Its docs show the config shape directly.
 - **Weak at:** Its model-driven evals call whichever provider the config names, so a local run needs a local model configured. The provider calls tools directly, so it does not emulate a full agent loop. Config key names differ between doc versions, so check the current page. Also listed in the red-teaming category of this catalog.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to escape double curly braces so that Promptfoo passes them to the prompt verbatim instead of substituting variables.
 - **Links:** [Repo](https://github.com/promptfoo/promptfoo) · [Home](https://www.promptfoo.dev/docs/providers/mcp/)
+- **Discussion:** [1](https://stackoverflow.com/questions/79599765)
 - **Popularity:** 27,947 GitHub stars · licence on record: MIT
 
 ### pytest-mcp-plugin

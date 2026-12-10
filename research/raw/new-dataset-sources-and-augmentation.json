@@ -88,12 +88,18 @@
      "does": "General-purpose research archive where datasets, model weights and code are published as versioned records, each with its own DataCite DOI, and reachable by open APIs and OAI-PMH.",
      "good_at": "Citable, permanent copies of research datasets and weights; versioning so a cited version never changes; accepts any format and discipline.",
      "weak_at": "Discovery and search are basic; no previews or loaders for ML; in 2026 slowdowns and failed downloads from heavy bot traffic led to tighter rate limits for automated use.",
-     "people_say": "",
+     "people_say": "Users ask how to archive a new GitHub release so the Zenodo record shows the latest version, and how to get a DOI for a non-GitHub repository. One thread reports HTTP 429 errors when using wget on a large Zenodo download.",
      "links": {
       "home": "https://about.zenodo.org/",
       "repo": "https://github.com/zenodo/zenodo"
      },
-     "params": "n/a"
+     "params": "n/a",
+     "community_links": [
+      "https://stackoverflow.com/questions/69879847",
+      "https://stackoverflow.com/questions/33882099",
+      "https://stackoverflow.com/questions/67983375"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Google Dataset Search",
@@ -253,11 +259,15 @@
      "does": "Python library of about 40 waveform and spectrogram transforms (noise, filters, pitch shift, time stretch, room simulation, MP3 compression and more) with an Albumentations-style API, for mono or multichannel audio.",
      "good_at": "Easy drop-in augmentation for speech, keyword-spotting and sound-event training in PyTorch or TensorFlow pipelines; broad set of realistic degradations.",
      "weak_at": "CPU only (the project points to torch-audiomentations for GPU); last release 0.43.1 was in September 2025.",
-     "people_say": "",
+     "people_say": "One question reports a ModuleNotFoundError after installing audiomentations in an IDE.",
      "links": {
       "repo": "https://github.com/iver56/audiomentations"
      },
-     "params": "n/a"
+     "params": "n/a",
+     "community_links": [
+      "https://stackoverflow.com/questions/76136382"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "torch-audiomentations",
@@ -295,11 +305,18 @@
      "does": "Text, audio and spectrogram augmentation: character-level typo and OCR noise, word-level synonym, embedding and BERT-style contextual substitution, back-translation and sentence generation, chained with Flow pipelines.",
      "good_at": "Many text augmentation styles in one API; cheap rule-based augmenters run on a CPU, model-based ones use Hugging Face models.",
      "weak_at": "The revived 2.0 line (October 2026, Python 3.12+) is on GitHub while PyPI still serves 1.1.11 from 2022; contextual and back-translation augmenters need large downloads and a GPU to be fast.",
-     "people_say": "",
+     "people_say": "Users report a ModuleNotFoundError in PyCharm, an 'index_to_key' attribute error when using word2vec embeddings, a DataLoader worker crash in back-translation on macOS, and a '50256 is not in list' error from the GPT-2 sentence augmenter on Colab.",
      "links": {
       "repo": "https://github.com/makcedward/nlpaug"
      },
-     "params": "n/a"
+     "params": "n/a",
+     "community_links": [
+      "https://stackoverflow.com/questions/68416717",
+      "https://stackoverflow.com/questions/71032760",
+      "https://stackoverflow.com/questions/75649422",
+      "https://stackoverflow.com/questions/75214031"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TextAttack (augmentation)",

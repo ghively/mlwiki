@@ -41,7 +41,9 @@ No tool detects backdoors in LLM weights reliably, no scanner understands custom
 - **What it does:** Python library of attacks and defences, including detectors for poisoned training data and backdoored models.
 - **Good at:** Reference implementations of several detection methods for classifiers.
 - **Weak at:** Mostly for image and tabular classifiers; backdoor detection for LLM fine-tunes is still a research topic.
+- **What people say:** Users ask why DeepFool and Elastic Net attacks in ART with TensorFlow emit a GradientTape efficiency warning, and why KerasClassifier fails with a missing backend placeholder attribute on TensorFlow 2. Another reports failing to generate PGD adversarial examples for PyTorch models, with both ART and torchattacks raising the same error.
 - **Links:** [Repo](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
+- **Discussion:** [1](https://stackoverflow.com/questions/63223579) · [2](https://stackoverflow.com/questions/79463660) · [3](https://stackoverflow.com/questions/79328497) · [4](https://stackoverflow.com/questions/72167912)
 - **Popularity:** 6,336 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=31089321) · [2](https://news.ycombinator.com/item?id=28388870)
 

@@ -175,7 +175,9 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** On-device runtime that continues TensorFlow Lite (now in maintenance mode) with GPU acceleration through ML Drift and NPU delegates on Qualcomm, MediaTek, Google Tensor and, on desktop, Broadcom and Intel.
 - **Good at:** A common runtime target across phone and edge vendors; Raspberry Pi and Intel NPU (via OpenVINO) guides were published in 2026.
 - **Weak at:** Apple Neural Engine support is listed as coming soon; Linux and Windows NPU support is limited.
+- **What people say:** Users ask how to convert PyTorch models to quantized LiteRT format. One thread reports that the ai-edge-litert nightly package needed for the conversion was not installable on Windows, and that the Colab notebook crashed at the ai_edge_torch import. Another asks how to call TFLite model signatures after moving to the Play Services InterpreterApi, which exposes no runSignature method.
 - **Links:** [Repo](https://github.com/google-ai-edge/LiteRT)
+- **Discussion:** [1](https://stackoverflow.com/questions/79710042) · [2](https://stackoverflow.com/questions/79914968)
 - **Popularity:** 3,642 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50482633) · [2](https://news.ycombinator.com/item?id=49435608)
 
@@ -197,7 +199,9 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** About 300 models optimized for Snapdragon devices (vision, audio, generative and multimodal) with export through Qualcomm AI Engine Direct, LiteRT and ONNX.
 - **Good at:** Ready-made phone and Snapdragon X deployments.
 - **Weak at:** Tied to Qualcomm hardware and its toolchain.
+- **What people say:** One thread asks how to get a .tflite file from Qualcomm AI Hub models, reporting that the export command offers no tflite target.
 - **Links:** [Repo](https://github.com/quic/ai-hub-models)
+- **Discussion:** [1](https://stackoverflow.com/questions/78909848)
 - **Popularity:** 1,280 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39539393) · [2](https://github.com/qualcomm/ai-hub-models/issues/164) · [3](https://github.com/qualcomm/ai-hub-models/issues/237)
 

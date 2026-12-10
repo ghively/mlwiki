@@ -149,7 +149,9 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 - **What it does:** Approximate and phonetic string matching: Jaro-Winkler, Soundex, Metaphone, NYSIIS.
 - **Good at:** Phonetic encodings for name matching.
 - **Weak at:** English-centric phonetics.
+- **What people say:** One question reports that jellyfish and pyjarowinkler return different Jaro-Winkler results for the same word pair.
 - **Links:** [Repo](https://github.com/jamesturk/jellyfish)
+- **Discussion:** [1](https://stackoverflow.com/questions/48428810)
 - **Popularity:** 2,234 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/jamesturk/jellyfish/pull/62) · [2](https://github.com/jamesturk/jellyfish/pull/137) · [3](https://github.com/jamesturk/jellyfish/pull/76) · [4](https://github.com/jamesturk/jellyfish/pull/110)
 
@@ -160,7 +162,9 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 - **What it does:** Edit-distance and string-similarity functions built on RapidFuzz's C++ core, the maintained successor to the old python-Levenshtein.
 - **Good at:** Fast Levenshtein, Jaro and edit operations.
 - **Weak at:** GPL licence can block commercial use; RapidFuzz exposes similar metrics under MIT.
+- **What people say:** One thread asks which approach is faster for spell-checking words against a large medical dictionary, Levenshtein or difflib.
 - **Links:** [Repo](https://github.com/rapidfuzz/Levenshtein)
+- **Discussion:** [1](https://stackoverflow.com/questions/6690739)
 - **Popularity:** 400 GitHub stars
 - **Discussions that name it:** [1](https://github.com/rapidfuzz/Levenshtein/issues/39) · [2](https://github.com/rapidfuzz/Levenshtein/issues/22) · [3](https://news.ycombinator.com/item?id=9915654)
 

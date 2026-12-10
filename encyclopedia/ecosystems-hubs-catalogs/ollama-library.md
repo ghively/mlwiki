@@ -191,9 +191,10 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **What it does:** Open-weight mixture-of-experts reasoning and general chat model from OpenAI, published as a 20B variant that can be pulled from the Ollama library. The Hugging Face repository lists the weights as MXFP4 quantized safetensors under Apache-2.0.
 - **Good at:** General chat, step-by-step reasoning and tool use at a small active parameter count per token.
 - **Weak at:** The full set of weights must fit in memory even though only a fraction is active per token.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Two posts from one author report agentic coding tests of gpt-oss 20B against other local models, finding it strong on console tasks and weaker on GUI tasks, and noting template issues that affect agent runs. Another user asks when a successor model will arrive, and a third praises its quality on 16 GB consumer cards.
 - **Links:** [Hugging Face](https://huggingface.co/openai/gpt-oss-20b) · [Paper](https://arxiv.org/abs/2508.10925) · [Home](https://ollama.com/library/gpt-oss)
 - **Family** (as declared on Hugging Face): others here built on it: [gpt-oss-safeguard-20b](../agents-safety/safety-and-content-moderation-guards.md#gpt-oss-safeguard-20b)
+- **Discussion:** [1](https://huggingface.co/openai/gpt-oss-20b/discussions/278) · [2](https://huggingface.co/openai/gpt-oss-20b/discussions/279) · [3](https://huggingface.co/openai/gpt-oss-20b/discussions/265)
 - **Popularity:** 5,270 Hugging Face likes · 5,330,788 recent downloads · licence on record: apache-2.0
 
 ### granite-embedding 30M

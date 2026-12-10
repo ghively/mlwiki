@@ -139,9 +139,10 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Llama-3.1-8B-Instruct with continued pretraining on the Primus security corpus and a merge to keep instruction following; companion open datasets (Primus-Seed, FineWeb, Instruct, Reasoning).
 - **Good at:** Open security training data and a documented recipe; good for building your own security tune.
 - **Weak at:** Gated access form; the MIT label does not cancel Llama's licence; the 70B Nemotron variants are too large for 16 GB.
-- **Research note (no link, unverified):** Modest uptake (hundreds of downloads); used mainly for the datasets.
+- **What people say:** One thread reports about 30 minutes to load and about 40 minutes per response, much slower than Llama 3.1 8B. A maintainer asks for reproducible code and environment details.
 - **Links:** [Hugging Face](https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged) · [Paper](https://arxiv.org/abs/2502.11191)
 - **Family** (as declared on Hugging Face): fine-tuned from [trendmicro-ailab/Llama-Primus-Base](https://huggingface.co/trendmicro-ailab/Llama-Primus-Base)
+- **Discussion:** [1](https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged/discussions/1)
 - **Popularity:** 16 Hugging Face likes · 699 recent downloads · licence on record: mit
 
 ### Qwensploit and other abliterated cyber merges (community)
@@ -175,9 +176,10 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** Abliterated Qwen3.6-35B-A3B MoE tuned for pentesting, bug-bounty and tool calling; Q4_K_M GGUF is 21.7 GB.
 - **Good at:** Agentic security workflows with tool calling; fast decode since only ~3B active.
 - **Weak at:** Abliterated community model; safety removed, claims unverified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the GGUF fails to load in Ollama with a missing-tensor error. Users ask for a 27B dense variant and an F16 build, and the authors reply that they ship only Q4_K_M and Q8_0. One thread questions whether a pentest report from the model is a hallucination.
 - **Links:** [Hugging Face](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-Claude-4.7-Opus-abliterated)
+- **Discussion:** [1](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/3) · [2](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/7) · [3](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/6) · [4](https://huggingface.co/deadbydawn101/RavenX-CyberAgent-Qwen3.6-35B-A3B-Opus-4.7-OpenMythos-Pentester-BugHunter-RATH-GGUF/discussions/9)
 - **Popularity:** 232 Hugging Face likes · 14,940 recent downloads · licence on record: apache-2.0
 
 ### SecGPT (1.5B, 7B, 14B)
@@ -198,8 +200,9 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** A 1.5B reasoning model fine-tuned from a DeepSeek-R1 distill of Qwen 1.5B for security questions such as penetration-testing and threat-analysis prompts. It ships as a GGUF file for llama.cpp and Ollama.
 - **Good at:** Small footprint for an offline security assistant on modest hardware; the card points to its chain-of-thought style of answers.
 - **Weak at:** A 1.5B model has limited depth. The card reports its own internal evaluation only, with no independent evaluation found.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the repository holds two model files that do not match its name, and the maintainer points to the final fine-tuned GGUF file as the one to use.
 - **Links:** [Hugging Face](https://huggingface.co/Nguuma/security-slm-unsloth-1.5b)
+- **Discussion:** [1](https://huggingface.co/Nguuma/security-slm-unsloth-1.5b/discussions/1)
 
 ### Titus-CybersecurityLLM-v1.0
 
@@ -208,8 +211,9 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **What it does:** A Turkish-first cybersecurity assistant fine-tuned from Qwen3.6-35B-A3B for SOC alert triage, DFIR checklists, threat hunting and detection-logic drafting. The Q4_K_M GGUF file is for llama.cpp-compatible runtimes; an MLX 4-bit build is also published.
 - **Good at:** Turkish-language security assistance alongside English; the Q4_K_M file is about 20 GB and fits a 32 GB-class machine.
 - **Weak at:** Specialised for Turkish and SOC-style prompts; broader coverage of other languages and tasks is not described in the card.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask why the BF16 build is not in the repository, and replies speculate that it was withheld to limit abliterated derivatives, while the Q4_K_M build is described as a proof of concept.
 - **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Titus-CybersecurityLLM-v1.0-Q4_K_M-No-MTP-GGUF)
+- **Discussion:** [1](https://huggingface.co/AlicanKiraz0/Titus-CybersecurityLLM-v1.0-Q4_K_M-No-MTP-GGUF/discussions/1)
 
 ### Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)
 

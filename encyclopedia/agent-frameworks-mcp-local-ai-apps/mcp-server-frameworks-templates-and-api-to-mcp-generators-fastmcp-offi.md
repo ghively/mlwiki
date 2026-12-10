@@ -58,8 +58,9 @@ No single framework yet covers every 2026-07-28 feature in every language; exten
 - **What it does:** Python framework for writing MCP servers and clients with decorators; the current major line is version 4, which the project describes as sessionless-protocol aware.
 - **Good at:** Decorator API for tools, resources and prompts; an OpenAPI provider; Skills served from a server through a skill catalog provider (FastMCP 4.2 release notes); background tasks through a tasks extension package.
 - **Weak at:** Moves quickly: version 4 changed the protocol handling underneath its APIs and ships separate upgrade guides from version 3 and 4.1; durable background tasks need an extra backend such as Redis or Valkey.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to test a FastMCP server with a REST call from Postman or curl instead of an MCP client. Other threads report 'SSE connection not established' errors in MCP Inspector and a client timing out during session initialization.
 - **Links:** [Repo](https://github.com/PrefectHQ/fastmcp) · [Home](https://gofastmcp.com)
+- **Discussion:** [1](https://stackoverflow.com/questions/79713188) · [2](https://stackoverflow.com/questions/79582846) · [3](https://stackoverflow.com/questions/79692462)
 
 ### Java SDK
 
@@ -239,8 +240,9 @@ No single framework yet covers every 2026-07-28 feature in every language; exten
 - **What it does:** Exposes an existing FastAPI application's endpoints as MCP tools, using the app's own routes and schemas.
 - **Good at:** Minimal change to an existing FastAPI app; reuses request and response models.
 - **Weak at:** Last release on the index is 2025-07, so check compatibility with current MCP revisions before relying on it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that n8n's MCP Client node cannot connect to a FastAPI-MCP server, although the server works in MCP Inspector and Cursor.
 - **Links:** [Home](https://fastapi-mcp.tadata.com)
+- **Discussion:** [1](https://stackoverflow.com/questions/79641296)
 
 ## Where to watch
 

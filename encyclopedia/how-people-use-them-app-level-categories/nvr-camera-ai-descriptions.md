@@ -42,9 +42,10 @@ No open tiny model is trained for security-camera scenes with a false-alarm yes/
 - **What it does:** Frigate docs name embeddinggemma-2 and qwen3-vl-embedding for the embeddings role; using a chat model there returns vectors but poor matches with no error.
 - **Good at:** Small multilingual embeddings for text search over event descriptions.
 - **Weak at:** Wrong model type silently degrades search.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report weaker retrieval than bge-base, including on long chunks, where one thread says it favours shorter passages that resemble the query, and on Korean retrieval tasks. One thread reports that similarity scores differ from the demo values, and another asks why the head has two linear layers with an identity activation. Users ask for ONNX and PyTorch weights, and a community ONNX build is pointed to.
 - **Links:** [Hugging Face](https://huggingface.co/google/embeddinggemma-300m) · [Home](https://docs.frigate.video/configuration/genai/genai_config)
 - **Family** (as declared on Hugging Face): others here built on it: [Sony Interactive grooming-risk-classifier](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#sony-interactive-grooming-risk-classifier)
+- **Discussion:** [1](https://huggingface.co/google/embeddinggemma-300m/discussions/8) · [2](https://huggingface.co/google/embeddinggemma-300m/discussions/3) · [3](https://huggingface.co/google/embeddinggemma-300m/discussions/13) · [4](https://huggingface.co/google/embeddinggemma-300m/discussions/25)
 - **Popularity:** 2,110 Hugging Face likes · 854,433 recent downloads · licence on record: gemma
 
 ### Frigate GenAI (object and review descriptions)

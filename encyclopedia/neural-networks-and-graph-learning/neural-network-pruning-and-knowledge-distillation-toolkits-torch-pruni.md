@@ -112,8 +112,9 @@ Pruned models usually need a distillation or fine-tuning pass to recover accurac
 - **What it does:** An AutoML toolkit with pruning, quantisation, distillation and architecture search modules, plus hyperparameter tuning.
 - **Good at:** Running several compression or search experiments with one configuration system.
 - **Weak at:** The latest PyPI release dates from September 2023, so compatibility with newer PyTorch versions should be tested first.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the NNI web UI shows nothing once a trial finishes and asks where to find the output afterwards.
 - **Links:** [Home](https://nni.readthedocs.io/en/stable/)
+- **Discussion:** [1](https://stackoverflow.com/questions/58190002)
 
 ### SparseGPT
 

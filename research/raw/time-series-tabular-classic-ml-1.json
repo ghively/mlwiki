@@ -307,11 +307,15 @@
      "does": "BATS and TBATS models for series with several or non-integer seasonal periods (for example daily plus weekly plus yearly).",
      "good_at": "Multiple and fractional seasonality without manual feature work.",
      "weak_at": "Slow to fit on long series; StatsForecast and MSTL are faster alternatives.",
-     "people_say": "No community thread read in this pass.",
+     "people_say": "Users ask how to add holiday effects to TBATS forecasts, noting that dummy variables treat all holidays alike. Another thread reports numerically unstable fits, with a very large fitted variance, in R forecast's tbats.",
      "links": {
       "repo": "https://github.com/intive-DataScience/tbats"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/46873899",
+      "https://stackoverflow.com/questions/34333967"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Orbit",
@@ -1087,14 +1091,16 @@
      "does": "A state-space encoder with a functional-basis decoder that forecasts in a continuous, time-scale-adjustable way so one model adapts to different sampling rates.",
      "good_at": "Handling data at different sampling rates without retraining; tiny footprint; synthetic-data pretraining in r1.1.",
      "weak_at": "Univariate; less known than Chronos or TimesFM.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One thread asks whether FlowState supports multivariate input. A maintainer reply says the model supports several channels but the released code only demonstrates univariate use and raises an error for more than one channel.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1",
       "repo": "https://github.com/ibm-granite/granite-tsfm",
       "paper": "https://arxiv.org/abs/2508.05287"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Granite Timeseries Ensemble r1",
@@ -1583,11 +1589,17 @@
      "does": "Time-series machine learning with dynamic time warping (DTW) k-means clustering, kNN classification, shapelets and piecewise-aggregate representations.",
      "good_at": "DTW-based clustering and nearest-neighbour classification of short series.",
      "weak_at": "DTW is quadratic in length; older design than aeon.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Users ask how to cluster series of different lengths with DTW and whether zero-padding is valid. Other questions concern converting pandas rows or R data frames into the nested format that to_time_series_dataset expects, with one R reticulate thread reporting a TypeError.",
      "links": {
       "repo": "https://github.com/tslearn-team/tslearn"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/56478455",
+      "https://stackoverflow.com/questions/58577600",
+      "https://stackoverflow.com/questions/77157476",
+      "https://stackoverflow.com/questions/55662705"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "tsfresh",
@@ -1604,11 +1616,17 @@
      "does": "Extracts hundreds of statistical features from each series and selects the relevant ones for a downstream classifier or regressor.",
      "good_at": "Feeding a gradient-boosted model with interpretable time-series features.",
      "weak_at": "Feature extraction is slow on large datasets; superseded by ROCKET for pure accuracy.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Several threads report that extract_relevant_features runs for many hours on large sensor datasets. Users ask how to limit extraction to specific features, such as variance and standard deviation, and how to keep only the N most relevant features. One thread reports a neural-network regression that predicts a constant value after tsfresh feature generation.",
      "links": {
       "repo": "https://github.com/blue-yonder/tsfresh"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/41148099",
+      "https://stackoverflow.com/questions/43253461",
+      "https://stackoverflow.com/questions/50426458",
+      "https://stackoverflow.com/questions/62991201"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "tsai",
@@ -1740,11 +1758,16 @@
      "does": "Rule-based and unsupervised time-series detectors (threshold, quantile, persist, seasonal, level-shift) that you chain into pipelines.",
      "good_at": "Transparent, explainable detectors an operator can tune.",
      "weak_at": "No releases since 2024; pandas compatibility may lag.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Users report a matplotlib style error (seaborn-whitegrid not valid) when running ADTK plots. Others hit a 'Series does not follow any known frequency' error with SeasonalAD after resampling, and ask how to filter the boolean anomaly output.",
      "links": {
       "repo": "https://github.com/arundo/adtk"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78019854",
+      "https://stackoverflow.com/questions/62391189",
+      "https://stackoverflow.com/questions/71476726"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ruptures (change-point detection)",
@@ -2062,11 +2085,14 @@
      "does": "A linear-time forecaster using causal convolution and variate pooling, pretrained on a synthetic financial corpus that reproduces heavy tails, volatility clustering, jumps and regime shifts.",
      "good_at": "Robust to missing spans; scales linearly with sequence length and variate count.",
      "weak_at": "Non-commercial licence; inference code lives in a separate repository.",
-     "people_say": "No community discussion found.",
+     "people_say": "One thread asks for a live forward-only evaluation and questions a model card claim that the model is the only finance-pretrained time-series model. The maintainers reply that the claim needs a correction.",
      "links": {
       "hf": "https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "General time-series foundation models on price series (Chronos-2, TimesFM, Timestral)",
@@ -2200,11 +2226,17 @@
      "does": "Deep reinforcement learning environments and agents for trading and portfolio allocation using Stable-Baselines-style algorithms.",
      "good_at": "Teaching and experimenting with RL trading pipelines.",
      "weak_at": "Research-grade; RL policies overfit backtests easily.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Users report import errors where the finrl modules cannot be found after cloning the repository. Others hit a keyword-argument error in FeatureEngineer and a pickle error ('Can't pickle local object') when saving a trained agent. One thread reports a yfinance JSON decode error during data download.",
      "links": {
       "repo": "https://github.com/AI4Finance-Foundation/FinRL"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/71074868",
+      "https://stackoverflow.com/questions/66641928",
+      "https://stackoverflow.com/questions/74452018",
+      "https://stackoverflow.com/questions/70376524"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Freqtrade (with FreqAI)",
@@ -2245,12 +2277,17 @@
      "does": "A LoRA fine-tune of Llama-2 7B that reads company news and basic financials and writes a market commentary and next-week direction guess (text, not candles).",
      "good_at": "Adjacent text-based approach that runs quantised in about 5 GB; GGUF community conversions exist.",
      "weak_at": "Old base model; not a price-bar model; commentary is not validated trading signal.",
-     "people_say": "No community thread read in this pass.",
+     "people_say": "Users report that AutoTokenizer loading fails because the repository has no config.json, and one reply suggests using the base Llama tokenizer. Others ask what inputs the inference API expects and where the data for the demo notebook can be found.",
      "links": {
       "hf": "https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora",
       "repo": "https://github.com/AI4Finance-Foundation/FinGPT"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora/discussions/3",
+      "https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora/discussions/2",
+      "https://huggingface.co/FinGPT/fingpt-forecaster_dow30_llama2-7b_lora/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "yfinance",
@@ -2267,11 +2304,17 @@
      "does": "Downloads historical bars from Yahoo Finance for experiments; the usual data source for open candlestick demos.",
      "good_at": "Fast zero-cost access to OHLCV data for research.",
      "weak_at": "Unofficial scraper of Yahoo; terms of use restrict personal use; can break without notice.",
-     "people_say": "No community thread read in this pass.",
+     "people_say": "Users report SSL certificate verification errors on macOS and recurring JSONDecodeError failures when downloading history. Other questions ask why Ticker.info shows bid and ask but no actual price, and how to remove weekend gaps from Plotly candlestick charts built from its data.",
      "links": {
       "repo": "https://github.com/ranaroussi/yfinance"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/68275857",
+      "https://stackoverflow.com/questions/68331065",
+      "https://stackoverflow.com/questions/61104362",
+      "https://stackoverflow.com/questions/63780293"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -2454,11 +2497,14 @@
      "does": "Natural-gradient boosting that predicts a full probability distribution for each row rather than a single value.",
      "good_at": "Probabilistic regression with calibrated uncertainty from tree ensembles.",
      "weak_at": "Slower than standard boosters; limited distribution families.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One thread asks whether NGBoost handles missing values automatically, and reports a NaN input error.",
      "links": {
       "repo": "https://github.com/stanfordmlgroup/ngboost"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/62812276"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "InterpretML Explainable Boosting Machine (EBM)",
@@ -3302,11 +3348,16 @@
      "does": "A Llama-3-8B fine-tune on a large corpus of tables for few-shot and zero-shot tabular prediction by prompting with serialised rows.",
      "good_at": "Language-model-style tabular prediction with the ability to read text; community GGUF quantisations run in about 5 GB.",
      "weak_at": "Much heavier and slower than the in-context tabular transformers; no maintenance.",
-     "people_say": "No community discussion found.",
+     "people_say": "One thread reports that the Hugging Face version gave near-random accuracy on a toy classification task, while the llama.cpp GGUF build did well on the same problem. Users ask for example inference code, which the maintainers say is pending. A separate thread concerns the required Llama 3 name prefix in the model name.",
      "links": {
       "hf": "https://huggingface.co/mlfoundations/tabula-8b"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/mlfoundations/tabula-8b/discussions/3",
+      "https://huggingface.co/mlfoundations/tabula-8b/discussions/2",
+      "https://huggingface.co/mlfoundations/tabula-8b/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TabTune and tabpfn-extensions",
@@ -3461,11 +3512,17 @@
      "does": "Trains and cross-validates GBM, random forest, GLM, deep nets and stacked ensembles, with a leaderboard.",
      "good_at": "Mature leaderboard workflow with exportable Java MOJO scoring artefacts.",
      "weak_at": "JVM dependency; heavier than pure-Python tools.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Users ask how to plot feature importance for an AutoML leader model and how to recover its best hyperparameters for retraining. Others report a categorical-column mismatch error when predicting with a reloaded model, and ask how to save every model in an AutoML run rather than only the leader.",
      "links": {
       "repo": "https://github.com/h2oai/h2o-3"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/51640086",
+      "https://stackoverflow.com/questions/55081358",
+      "https://stackoverflow.com/questions/57524459",
+      "https://stackoverflow.com/questions/52298858"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PyCaret",
@@ -3506,11 +3563,14 @@
      "does": "Fast AutoML with presets for tabular data, text and time series, built on boosters and linear models with automatic feature handling.",
      "good_at": "Fast preset-driven runs; includes interpretation reports.",
      "weak_at": "Smaller community; last release December 2025.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One thread reports that the library rejects input with null values and asks how to preprocess NaN values.",
      "links": {
       "repo": "https://github.com/sb-ai-lab/LightAutoML"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/71120633"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLJAR AutoML (mljar-supervised)",
@@ -3599,11 +3659,16 @@
      "does": "Bayesian optimisation with random-forest surrogates for hyperparameter tuning, used inside auto-sklearn.",
      "good_at": "Handles mixed categorical and numeric search spaces.",
      "weak_at": "Less popular than Optuna.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Users report import errors from SciPy internals (a missing sobol_seq module) when importing SMAC3 under conda. Others ask how to run SMAC3 on Windows, since it is primarily built for Linux, and whether installing via pip in a venv is safe compared with the conda route the docs recommend.",
      "links": {
       "repo": "https://github.com/automl/SMAC3"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/68176331",
+      "https://stackoverflow.com/questions/51254986",
+      "https://stackoverflow.com/questions/79207322"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hyperopt",
@@ -3641,11 +3706,17 @@
      "does": "AutoML with objective-aware search for classification, regression and time-series.",
      "good_at": "Objective-driven search with business-cost metrics.",
      "weak_at": "Slowing releases; last push January 2026.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Several threads report errors. Users hit a DataTable AttributeError when splitting data, a worker crash when EvalML runs under Redis Queue on an Ubuntu server, and a vowpalwabbit build failure during pip install on Windows. Another thread reports an import error for a featuretools primitive when importing EvalML.",
      "links": {
       "repo": "https://github.com/alteryx/evalml"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/67447825",
+      "https://stackoverflow.com/questions/76177390",
+      "https://stackoverflow.com/questions/76184497",
+      "https://stackoverflow.com/questions/76329456"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ludwig",
@@ -3908,11 +3979,14 @@
      "does": "A fast C++ implementation of Isolation Forest and its variants (extended hyperplane splits, SCiForest, FCF) with categorical and missing-value support, plus imputation and distance outputs.",
      "good_at": "Handles categoricals and missing values natively; multi-threaded; R, Python and C++ interfaces.",
      "weak_at": "Smaller community; many options to choose among.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One thread asks how to subset the top N outliers from the scores of an isotree model in R.",
      "links": {
       "repo": "https://github.com/david-cortes/isotree"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/71759414"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Extended Isolation Forest (eif)",
@@ -4389,11 +4463,15 @@
      "does": "Projects data onto directions of maximum variance; randomized and incremental variants handle big matrices, and TruncatedSVD works on sparse text matrices.",
      "good_at": "Fast, deterministic compression and denoising; the usual first step before UMAP or clustering.",
      "weak_at": "Linear only; the first components may not reveal cluster structure.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Users ask which Python implementation of PCA to use for high-dimensional data, with one thread asking whether NumPy or SciPy provide a ready-made version beyond SVD. Another asks how to identify which original features matter after PCA, since components mix the inputs.",
      "links": {
       "repo": "https://github.com/scikit-learn/scikit-learn"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/1730600",
+      "https://stackoverflow.com/questions/50796024"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BERTopic",
@@ -4456,11 +4534,14 @@
      "does": "Clusters time series with dynamic time warping and soft-DTW so shifted shapes still match.",
      "good_at": "Shape-based clustering of short time series.",
      "weak_at": "Quadratic cost with series length.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One thread asks how to cluster series of different lengths with DTW k-means and whether zero-padding is an appropriate fix.",
      "links": {
       "repo": "https://github.com/tslearn-team/tslearn"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/56478455"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "scikit-learn-extra (k-medoids) and kmodes",
@@ -4498,11 +4579,14 @@
      "does": "The Leiden algorithm for clustering graphs and neighbour networks, widely used for single-cell and network data.",
      "good_at": "High-quality graph clusters at scale.",
      "weak_at": "GPL licence; needs a graph, not raw features.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One thread asks why Leiden fails to find clusters on the iris dataset, while the documented example on a graph works.",
      "links": {
       "repo": "https://github.com/vtraag/leidenalg"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/76270413"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

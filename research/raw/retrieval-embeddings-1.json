@@ -1398,11 +1398,15 @@
      "does": "An omni-modal embedder converted to bidirectional attention from a decoder, shipped with Sentence Transformers support.",
      "good_at": "Mid-size multimodal embedder that loads with the standard library.",
      "weak_at": "Little community validation (about 1.4k downloads).",
-     "people_say": "No thread read.",
+     "people_say": "Users ask whether a ggml or GGUF version exists and whether vLLM support is planned. A reply mentions a third-party ggml port, and the maintainers say there are no vLLM plans.",
      "links": {
       "hf": "https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding/discussions/3",
+      "https://huggingface.co/BidirLM/BidirLM-Omni-2.5B-Embedding/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "multi-modal-embed-small",

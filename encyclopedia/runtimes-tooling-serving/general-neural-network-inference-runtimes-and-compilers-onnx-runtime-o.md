@@ -92,8 +92,9 @@ Operator coverage still lags for newly released architectures, so exports often 
 - **What it does:** Extension of Transformers that exports and optimises models for ONNX Runtime, OpenVINO, TensorRT and other backends.
 - **Good at:** Exports Hub models to ONNX and applies graph optimisation or quantisation for a chosen backend.
 - **Weak at:** Each backend has its own export path and coverage limits; it is a wrapper rather than a runtime.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a CSV parsing error, with pyarrow failing to read a value as int64, when running an Optimum Graphcore text-classification example on a local dataset.
 - **Links:** [Repo](https://github.com/huggingface/optimum) · [Home](https://huggingface.co/docs/optimum/index)
+- **Discussion:** [1](https://stackoverflow.com/questions/73292528)
 - **Popularity:** 3,541 GitHub stars · licence on record: Apache-2.0
 
 ### IREE
@@ -115,8 +116,9 @@ Operator coverage still lags for newly released architectures, so exports often 
 - **What it does:** Google's on-device runtime for TensorFlow Lite-format and converted models, with delegates for GPU and NPU hardware.
 - **Good at:** Standard path to run models on Android and embedded devices with NPU delegates.
 - **Weak at:** Conversion from other frameworks adds steps; the LLM-specific path is a separate runtime.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to convert and quantise custom YOLOX models to TFLite, and one reports that the ai-edge-torch tooling needed for this is only available on Linux, which blocks Windows users. Another asks how to call TFLite model signatures such as serving_default through InterpreterApi from Google Play Services, which exposes only run methods.
 - **Links:** [Home](https://ai.google.dev/edge/litert)
+- **Discussion:** [1](https://stackoverflow.com/questions/79710042) · [2](https://stackoverflow.com/questions/79914968)
 
 ### MNN
 

@@ -1574,11 +1574,14 @@
      "does": "A Llama-based cybersecurity model with continued pretraining on security text plus instruction tuning, with community GGUF builds and a reasoning variant.",
      "good_at": "General security Q and A and log or alert explanation.",
      "weak_at": "Less activity than Foundation-Sec; licence stacking is ambiguous.",
-     "people_say": "No independent threads read.",
+     "people_say": "One thread reports about 30 minutes to load and about 40 minutes per response, much slower than Llama 3.1 8B. A maintainer asks for reproducible code and environment details.",
      "links": {
       "hf": "https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Lily-Cybersecurity-7B and ZySec-7B",

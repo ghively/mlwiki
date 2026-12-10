@@ -105,8 +105,9 @@ No open model handles C++, ARM or stripped real-world binaries well; open weight
 - **What it does:** Assembly LLM with BCR (binary code recovery) variants that decompile optimised assembly to source.
 - **Good at:** Designed explicitly for optimised assembly.
 - **Weak at:** Less tooling than LLM4Decompile; low download counts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the bundled utility code stopped working with a newer transformers release, and that the maintainers added a requirements file with pinned versions.
 - **Links:** [Hugging Face](https://huggingface.co/lt-asset/nova-1.3b-bcr) · [Repo](https://github.com/lt-asset/nova)
+- **Discussion:** [1](https://huggingface.co/lt-asset/nova-1.3b-bcr/discussions/1)
 - **Popularity:** 4 GitHub stars · 7 Hugging Face likes · 77 recent downloads · licence on record: bsd-3-clause-clear
 
 ### Qwen3.5-4B-SFT-decompiler-O0 (community fine-tune)

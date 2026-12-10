@@ -40,8 +40,9 @@ No tiny recursive model that generalises across puzzle families without per-task
 - **What it does:** Training method (curriculum-guided adaptive recursion) that the repo says makes training of tiny recursive models faster.
 - **Good at:** Aims to cut the compute cost of reproducing TRM-style results.
 - **Weak at:** Small community; one author.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a quick-start script to load the checkpoint and evaluate it, since the repo covers data generation and pretraining but not loading. One reporter says that following the git instructions from scratch leaves modules missing.
 - **Links:** [Hugging Face](https://huggingface.co/Kaleemullah/trm-cgar-sudoku) · [Repo](https://github.com/Kaleemullahqasim/CGAR)
+- **Discussion:** [1](https://huggingface.co/Kaleemullah/trm-cgar-sudoku/discussions/1)
 - **Popularity:** 8 GitHub stars · 4 Hugging Face likes · 10 recent downloads · licence on record: MIT
 
 ### looped mdlARC

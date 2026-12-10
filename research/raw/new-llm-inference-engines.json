@@ -303,12 +303,16 @@
      "does": "A Go server that acts as an OpenAI-compatible drop-in API and loads pluggable backends, including llama.cpp, vLLM, transformers, whisper, diffusers and MLX. It also covers image, audio and embedding endpoints.",
      "good_at": "Pointing existing OpenAI SDK code at a self-hosted endpoint, mixing text, image and speech models behind one URL, and container deployment.",
      "weak_at": "Feature breadth means each backend is only as deep as its upstream project; configuration spans many files and backends.",
-     "people_say": "",
+     "people_say": "Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.",
      "links": {
       "home": "https://localai.io",
       "repo": "https://github.com/mudler/LocalAI"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77096001",
+      "https://stackoverflow.com/questions/77257074"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "KTransformers",
@@ -378,12 +382,16 @@
      "does": "NVIDIA's Python API and runtime for building compiled, GPU-specific inference engines from LLM definitions, with an OpenAI-compatible serving path via Triton or trtllm-serve.",
      "good_at": "Squeezing maximum throughput from NVIDIA GPUs with compiled kernels, FP8 and in-flight batching.",
      "weak_at": "Engines are compiled for a specific GPU architecture and must be rebuilt for another; setup is heavy; NVIDIA-only.",
-     "people_say": "",
+     "people_say": "Users report install and build trouble, including a Poetry install that fails to find installation candidates for pywin32 on Ubuntu. One thread reports that CMake cannot find ucx/libucx when compiling from source in a Docker image.",
      "links": {
       "home": "https://nvidia.github.io/TensorRT-LLM/",
       "repo": "https://github.com/NVIDIA/TensorRT-LLM"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79238821",
+      "https://stackoverflow.com/questions/79319212"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Text Generation Inference (TGI)",

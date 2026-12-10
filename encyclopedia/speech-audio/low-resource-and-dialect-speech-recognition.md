@@ -84,8 +84,9 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **What it does:** Compact speech recognition model for real-world audio. The model card puts its focus on Mandarin, English and Cantonese, and on very quiet speech.
 - **Good at:** Cantonese and other Chinese dialects, and low-volume speech, according to the model card.
 - **Weak at:** The card covers Mandarin, English and Cantonese. Other languages are not documented there, so check each one before use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users welcome the MIT-licensed release and ask for a larger model in the series. One thread asked for a Jinja template file, and the maintainers say it was added.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/2) · [2](https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/3)
 - **Popularity:** 389 Hugging Face likes · 22,898 recent downloads · licence on record: mit
 
 ### Kotoba-Whisper v2.x (Japanese)

@@ -89,9 +89,10 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Heretic-processed Gemma 4 31B; Q4_K_M GGUF is 18.7 GB.
 - **Good at:** Uncensored chat on a 32 GB machine.
 - **Weak at:** Community conversion; quality varies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users praise the model for roleplay, and a comment notes that a QAT variant performs worse for that. One user reports that the newest upload gives problems and asks for the previous version, and a request for an NVFP4 build recurs. A question about whether the MTP layer is intact gets a reply describing a change in the uploads.
 - **Links:** [Hugging Face](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [llmfan46/gemma-4-31B-it-uncensored-heretic-v1](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1)
+- **Discussion:** [1](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/11) · [2](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/5) · [3](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/7) · [4](https://huggingface.co/llmfan46/gemma-4-31B-it-uncensored-heretic-v1-GGUF/discussions/9)
 - **Popularity:** 214 Hugging Face likes · 130,319 recent downloads · licence on record: apache-2.0
 
 ### gpt-oss-20b abliterated NEO-Imatrix (DavidAU)
@@ -126,9 +127,10 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Refusal-direction-ablated Qwen3.5 27B; Q4_K_M GGUF is 16.5 GB.
 - **Good at:** Removes most refusals while keeping the base model's skills.
 - **Weak at:** Abliteration can reduce quality slightly.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report that the abliterated model still refuses many prompts, and one user measured a high refusal rate on a public set of harmful prompts. Maintainers say the ablation only partly worked on cases outside their dataset. Users ask for smaller versions, and one thread points to a community tool for measuring refusal rates.
 - **Links:** [Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
+- **Discussion:** [1](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated/discussions/2) · [2](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated/discussions/1) · [3](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-27B-abliterated/discussions/4)
 - **Popularity:** 173 Hugging Face likes · 21,422 recent downloads · licence on record: apache-2.0
 
 ### Huihui-Qwen3.5-9B-abliterated (and 4B)
@@ -163,8 +165,9 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Qwen3.8-27B with refusal behaviour reduced by abliteration, distributed as GGUF files at several quantization levels.
 - **Good at:** Local chat on requests the base model declines, at the same footprint as the base model at Q4_K.
 - **Weak at:** Abliteration can change behaviour beyond refusals, so output quality is not guaranteed to match the base model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for abliterated versions of other Qwen3.8 derivatives, such as Swift or ISTA quantizations, and maintainers reply that some cannot be built without an imatrix file. Users ask which file to choose among the MTP and non-MTP variants inside Unsloth Studio. One thread reports that the patch did not cover a layer type in a newer Unsloth quant, and the maintainers say some quant files work with the current patch while a new one is planned.
 - **Links:** [Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF)
+- **Discussion:** [1](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/discussions/27) · [2](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/discussions/31) · [3](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF/discussions/39)
 
 ### Inkling-2-Mini Uncensored (AtomicChat)
 
@@ -235,8 +238,9 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** An uncensored Qwen3.8-27B build in GGUF form, with a multi-token prediction variant among its files and several quantization levels.
 - **Good at:** Local use with fewer refusals at a size that fits a 24 GB GPU at Q4.
 - **Weak at:** Behaviour changes are made by the maker and are not documented in detail on the page. Check the file list before choosing a quantization.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the reasoning trace stays in English even when the final answer is written in the user's own language, and that system prompts and chat templates did not change this in their tests. One thread reports that loading the MTP variant in llama.cpp failed until a FastMTP-patched build was compiled, and users are pointed to the model README. Users ask how it compares with the huihui build and ask for a Qwen4-35B-A3B version.
 - **Links:** [Hugging Face](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF)
+- **Discussion:** [1](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/12) · [2](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/69) · [3](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/40) · [4](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF/discussions/39)
 
 ### Qwen4-35B-A3B abliterated-Strata
 
@@ -245,8 +249,9 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** An uncensored chat and reasoning model made by abliterating a Qwen4-based MoE model with a tensor-transplant method, with the refusal-related dense writers and routed expert down projections re-encoded in Strata's quantised block format. Also offered as llama.cpp-compatible GGUF builds at several quantisation tiers.
 - **Good at:** General chat and reasoning with long context, with fewer refusals than the base model. Quantised GGUF tiers allow running on consumer GPUs and CPUs.
 - **Weak at:** The native .strata packs are slower at prompt processing and have some engine feature limits, so the GGUF releases are recommended. Output quality depends on the chosen quantisation tier.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports reasoning loops in long agentic and tool-call contexts on the compact tier. Several report trouble loading local files in the Strata desktop app, where a renamed file fails a pinned SHA-256 check and the app fetches the default model instead of an installed one. One thread notes that vision does not work with MTP drafting.
 - **Links:** [Hugging Face](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata)
+- **Discussion:** [1](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/8) · [2](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/4) · [3](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/12) · [4](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-Strata/discussions/2)
 
 ### Qwen4-35B-A3B-Heretic-GGUF
 
@@ -255,8 +260,9 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **What it does:** Runs a Heretic-abliterated Qwen 4 mixture-of-experts model in several GGUF quantisations, including two hardware-aware mixed-precision builds, plus an optional small dense-only LoRA that further reduces refusals.
 - **Good at:** General chat and reasoning with far fewer refusals than the stock model, usable locally through llama.cpp at a range of memory sizes.
 - **Weak at:** The card says the LoRA version is not lossless: unfinished thinking blocks, some repetition loops and a small drop on hard science questions. Early V1 refusal counts were underestimated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** The maintainers post a write-up saying the first version still refused often in chat, and describe a V2 in response. One thread reports that MTP drafting freezes output after the first token inside the thinking block. Another shares a hybrid CPU and GPU llama.cpp run on an 8 GB laptop GPU.
 - **Links:** [Hugging Face](https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF)
+- **Discussion:** [1](https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF/discussions/3) · [2](https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF/discussions/1) · [3](https://huggingface.co/synthetic0x/Qwen4-35B-A3B-Heretic-GGUF/discussions/2)
 
 ### Qwen4-35B-A3B-UNCENSORED-GGUF
 

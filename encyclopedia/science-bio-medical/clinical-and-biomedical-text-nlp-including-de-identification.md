@@ -46,9 +46,10 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Qwen2.5-32B-based medical reasoning LLM with patient-simulation RL training.
 - **Good at:** Medical reasoning and consultation-style dialogue; Q4_K_M 19.9 GB (bartowski).
 - **Weak at:** Large for 24 GB GPUs with long context; weaker outside medicine.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports irrelevant output after deployment, which the authors attribute to a wrong chat-template concatenation. Users ask which prompt format and sampling parameters to use.
 - **Links:** [Hugging Face](https://huggingface.co/baichuan-inc/Baichuan-M2-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-32B](https://huggingface.co/Qwen/Qwen2.5-32B)
+- **Discussion:** [1](https://huggingface.co/baichuan-inc/Baichuan-M2-32B/discussions/1) · [2](https://huggingface.co/baichuan-inc/Baichuan-M2-32B/discussions/2)
 - **Popularity:** 128 Hugging Face likes · 3,864 recent downloads · licence on record: apache-2.0
 
 ### Bio_ClinicalBERT
@@ -106,9 +107,10 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Zero-shot named-entity recognition: you give any entity label in plain text and it tags matching spans, tuned for biomedical text.
 - **Good at:** No fine-tuning for new labels; bi-encoder variants for many labels.
 - **Weak at:** Generally less accurate than a fine-tuned single-type model; handling of long text is limited.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether bi-encoder variants are planned; a reply points to a collection that already includes bi-encoder models in small, base and large sizes.
 - **Links:** [Hugging Face](https://huggingface.co/Ihor/gliner-biomed-large-v1.0)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/deberta-v3-large](https://huggingface.co/microsoft/deberta-v3-large)
+- **Discussion:** [1](https://huggingface.co/Ihor/gliner-biomed-large-v1.0/discussions/3)
 - **Popularity:** 19 Hugging Face likes · 3,391 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “GLiNER is a Named Entity Recognition (NER) model capable of identifying any entity type using a bidirectional transformer encoders (BERT-like).” “GLiNER-biomed, developed in collaboration with DS4DH from the University of Geneva, introduces a specialized suite of efficient open biomedical NER models based on the GLiNER framework.” [source](https://huggingface.co/Ihor/gliner-biomed-large-v1.0)
 
@@ -143,7 +145,9 @@ Clinical de-identification models that are open, small, validated on non-US and 
 - **What it does:** Clinical NLP toolkit on spaCy with rule-based components for negation and context (ConText), section detection, and target matching.
 - **Good at:** Transparent rules for negation, family history and uncertainty in notes; no GPU.
 - **Weak at:** Rule maintenance burden; needs spaCy compatibility attention.
+- **What people say:** Users ask how to extract symptoms from a live transcript, noting that the rules need the terms defined in advance. Other questions cover pulling patient names from clinical reports, a ModuleNotFoundError when installing medspaCy on Colab, and a default pipeline that finds no entities in a simple sentence.
 - **Links:** [Repo](https://github.com/medspacy/medspacy)
+- **Discussion:** [1](https://stackoverflow.com/questions/79768147) · [2](https://stackoverflow.com/questions/74042169) · [3](https://stackoverflow.com/questions/74567295) · [4](https://stackoverflow.com/questions/79028498)
 - **Popularity:** 690 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/medspacy/medspacy/issues/320) · [2](https://github.com/medspacy/medspacy/issues/261) · [3](https://github.com/medspacy/medspacy/issues/167) · [4](https://github.com/medspacy/medspacy/issues/136) · [5](https://github.com/medspacy/medspacy/issues/115)
 

@@ -166,8 +166,9 @@ Most high-throughput paths still need NVIDIA GPUs, and AMD and Apple support var
 - **What it does:** Hugging Face library of trainers for supervised fine-tuning, preference optimisation (DPO and related methods), reward modelling and reinforcement learning with GRPO or PPO.
 - **Good at:** Writing training scripts on top of Transformers and PEFT, and trying newer preference methods that the Hugging Face ecosystem implements.
 - **Weak at:** Large RL runs need several GPUs and external inference servers; the API changes between releases, so pinning versions matters.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One Stack Overflow question reports a TypeError because SFTTrainer does not accept a tokenizer keyword argument in the installed version.
 - **Links:** [Paper](https://arxiv.org/abs/2305.18290) · [Home](https://huggingface.co/docs/trl/index)
+- **Discussion:** [1](https://stackoverflow.com/questions/79546910)
 
 ### Unsloth
 
@@ -176,8 +177,9 @@ Most high-throughput paths still need NVIDIA GPUs, and AMD and Apple support var
 - **What it does:** Fine-tuning library built around hand-written GPU kernels that aim to cut training memory and time for LoRA, QLoRA and reinforcement-learning runs on common open-weight models.
 - **Good at:** Single-GPU LoRA and QLoRA runs on consumer NVIDIA cards, notebook-style examples, export of trained adapters to GGUF for local runtimes.
 - **Weak at:** Its speed and memory gains are tied to its own kernels and supported model families; multi-node training and non-NVIDIA hardware are not its focus.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to create embeddings from a 4-bit Unsloth model with LangChain, and one reports the error "LlamaForCausalLM has no attribute max_seq_length" when loading a saved PEFT model for streaming. Other questions cover saving and loading a PEFT model with resized token embeddings, and one reports that save_pretrained_gguf does not find llama.cpp on an Azure VM.
 - **Links:** [Repo](https://github.com/unslothai/unsloth) · [Paper](https://arxiv.org/abs/2305.14314) · [Home](https://unsloth.ai/docs)
+- **Discussion:** [1](https://stackoverflow.com/questions/78634439) · [2](https://stackoverflow.com/questions/78763914) · [3](https://stackoverflow.com/questions/79633111) · [4](https://stackoverflow.com/questions/79630930)
 - **Popularity:** 80,694 GitHub stars · licence on record: Apache-2.0
 
 ### verl (Volcano Engine Reinforcement Learning for LLMs)

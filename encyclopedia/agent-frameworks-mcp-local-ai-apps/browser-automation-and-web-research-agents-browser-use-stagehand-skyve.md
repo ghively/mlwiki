@@ -75,8 +75,9 @@ Small local models often struggle with long multi-step browser plans and with re
 - **What it does:** A web crawling and scraping service that can be run on one's own machine with Docker and returns page content as Markdown or JSON for agents.
 - **Good at:** Gives agents a single endpoint for crawling a site and getting clean content; the SDKs are MIT-licensed.
 - **Weak at:** The self-hosted edition omits several hosted features (for example some anti-bot service, screenshots and the agent and browser products), and the AGPL-3.0 core applies to modified network-served copies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report an import error (circular import) in the Python SDK, a self-hosted instance refusing to crawl an internal site with a 'Connection violated security rules' error, and an API key in .env not being picked up. Others ask whether Firecrawl can take screenshots instead of Playwright.
 - **Links:** [Repo](https://github.com/firecrawl/firecrawl) · [Home](https://docs.firecrawl.dev)
+- **Discussion:** [1](https://stackoverflow.com/questions/78804600) · [2](https://stackoverflow.com/questions/79743468) · [3](https://stackoverflow.com/questions/79843436) · [4](https://stackoverflow.com/questions/79797485)
 - **Popularity:** 215,599 GitHub stars · licence on record: AGPL-3.0
 
 ### GPT Researcher

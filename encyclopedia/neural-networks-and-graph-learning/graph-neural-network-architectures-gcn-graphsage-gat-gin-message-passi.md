@@ -49,7 +49,9 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** A graph neural network architecture that uses masked self-attention layers so each node attends over its neighbors' features. This lets it assign different weights to different neighbors when building node representations.
 - **Good at:** Learns different weights for different neighbors without costly matrix operations such as inversion or needing the graph structure upfront. It works on both transductive and inductive problems, including test graphs unseen during training.
 - **Weak at:** Attention over every neighbor adds computation and memory cost compared with simple convolution or mean aggregation, which can matter on very large or dense graphs. A simpler GCN or GraphSAGE may be enough when neighbors do not need distinct weights.
+- **What people say:** One Stack Overflow question reports that a custom GAT layer runs on CPU but fails with a CUDA illegal address error on GPU.
 - **Links:** [Paper](https://arxiv.org/abs/1710.10903)
+- **Discussion:** [1](https://stackoverflow.com/questions/64289716)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46332481) · [2](https://news.ycombinator.com/item?id=42470817) · [3](https://news.ycombinator.com/item?id=22523771)
 
 ### Graph attention network v2 (GATv2)
@@ -79,8 +81,9 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** GIN is a graph neural network architecture that updates each node by aggregating and transforming its neighbors' representation vectors. It is designed to be as discriminative as the Weisfeiler-Lehman graph isomorphism test.
 - **Good at:** It is provably the most expressive among message-passing GNNs, so it can tell apart simple graph structures that GCN and GraphSAGE cannot. It performed strongly on graph classification benchmarks.
 - **Weak at:** Its expressive power is capped by the Weisfeiler-Lehman test, so it cannot distinguish some non-isomorphic graphs. It has no built-in attention or edge-feature handling, so other architectures may suit tasks that need those.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for learning material on GIN and GAT in PyTorch beyond the papers, and how to feed a fully connected network through Spektral's DisjointLoader to compare it with GIN.
 - **Links:** [Paper](https://arxiv.org/abs/1810.00826)
+- **Discussion:** [1](https://stackoverflow.com/questions/70801537) · [2](https://stackoverflow.com/questions/69476773)
 
 ### GraphSAGE
 
@@ -89,7 +92,9 @@ These are methods, not pretrained models: each is trained on your own graph.
 - **What it does:** GraphSAGE is an inductive framework for graph node embeddings that learns a function which samples and aggregates features from a node's local neighborhood, instead of training a separate embedding per node.
 - **Good at:** It generates embeddings for previously unseen nodes and even entirely unseen graphs by using node features such as text attributes. It was shown on node classification over citation, Reddit post and protein-protein interaction graphs.
 - **Weak at:** It depends on informative node features, so it is a poor fit when nodes have no attributes. Neighborhood sampling adds variance and can lose information from the full neighborhood, and models with attention-based or more expressive aggregation may suit some tasks better.
+- **What people say:** Users ask why GraphSAGE results differ between runs in DGL and StellarGraph, how to predict links involving a new node with a PyG autoencoder, and whether StellarGraph's GraphSAGE can use weighted edges.
 - **Links:** [Paper](https://arxiv.org/abs/1706.02216)
+- **Discussion:** [1](https://stackoverflow.com/questions/64142041) · [2](https://stackoverflow.com/questions/76099383) · [3](https://stackoverflow.com/questions/57259920) · [4](https://stackoverflow.com/questions/58549321)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=29272352) · [2](https://news.ycombinator.com/item?id=26014864)
 
 ### Heterogeneous graph transformer (HGT)

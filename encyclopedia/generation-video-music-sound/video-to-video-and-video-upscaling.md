@@ -117,8 +117,9 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** Upscales video in the MiniMax-H3 latent space, so it works on H3 latents rather than on decoded pixels. The 2D variant offers six selectable sharpness tiers, and a 3D variant is also released.
 - **Good at:** Very small footprint and a choice of sharpness tiers in the 2D variant.
 - **Weak at:** It only acts on MiniMax-H3 latents, so it does nothing alone. It is a community release, and the companion ComfyUI node is the documented way to run it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a sample ComfyUI workflow, and the author shares one that needs custom nodes. One user reports faster and sharper results than an 8-step native run, while another reports a VRAM spike that nearly halts generation for a 15-second video. Others report shape mismatch errors when a reference image is added, and one commenter says the face looks less clear than the original.
 - **Links:** [Hugging Face](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler)
+- **Discussion:** [1](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/4) · [2](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/8) · [3](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/6) · [4](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/discussions/3)
 
 ### Open-H3-Regenerate-2K
 
@@ -164,8 +165,9 @@ No open model yet restores very long footage without large system RAM or flicker
 - **What it does:** Streaming video super-resolution that uses a large generative model to produce sparse reference frames and a lightweight network to upscale the rest of the video. The ComfyUI repackage ships int8 files for a 4x model and a 2x variant.
 - **Good at:** Streaming operation, because the heavy generator only runs on sparse reference frames rather than on every frame.
 - **Weak at:** The reference generator is a 5B model, so a full run needs more than the quantized file alone. Hardware support is not listed on the model card.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One user asks for a workflow to run the model, and a reply points to a ComfyUI pull request.
 - **Links:** [Hugging Face](https://huggingface.co/kopper/RelayVSR)
+- **Discussion:** [1](https://huggingface.co/kopper/RelayVSR/discussions/2)
 
 ### SeedVR2 (3B and 7B)
 

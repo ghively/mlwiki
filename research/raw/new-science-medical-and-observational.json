@@ -202,12 +202,17 @@
      "does": "Two-stage model: a giant tile encoder plus a LongNet slide encoder that aggregates thousands of tiles into one slide embedding.",
      "good_at": "Gives a slide-level embedding out of the box, which most tile-only encoders do not; Apache-2.0 licence on the Hub card.",
      "weak_at": "4.5 GB checkpoint; long-sequence slide encoder needs care and memory; gated download.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Users ask about access to the gated repository, and one thread reports a pending access request that was later approved. Other questions cover whether a smaller 23M-parameter model and a vision-language model will be released, a flash-attention assertion error when running the slide encoder, and whether the PCam embeddings were computed after converting HSV images to RGB.",
      "links": {
       "hf": "https://huggingface.co/prov-gigapath/prov-gigapath"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/prov-gigapath/prov-gigapath/discussions/6",
+      "https://huggingface.co/prov-gigapath/prov-gigapath/discussions/1",
+      "https://huggingface.co/prov-gigapath/prov-gigapath/discussions/16",
+      "https://huggingface.co/prov-gigapath/prov-gigapath/discussions/13"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hibou-B and Hibou-L",
@@ -248,12 +253,16 @@
      "does": "Slide-level multimodal model that turns a bag of CONCH 1.5 tile features into one slide embedding and aligns it with pathology reports.",
      "good_at": "Slide embeddings for retrieval and zero-shot slide classification without training a MIL head.",
      "weak_at": "Depends on CONCH 1.5 tile features first; same non-commercial gated licence.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Users ask how to load CONCH v1.5 with TITAN, since CONCH v1 features and the 768-dimensional TITAN input do not match. Other threads report a 403 error from the gated repository after access was granted, even with a token logged in, and ask whether the text encoder can produce text features; maintainers point to the built-in encoder and a zero-shot demo.",
      "links": {
       "hf": "https://huggingface.co/MahmoodLab/TITAN"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/1",
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/5",
+      "https://huggingface.co/MahmoodLab/TITAN/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PLIP",
@@ -298,11 +307,14 @@
      "does": "CLIP model trained on Quilt-1M, a set of histopathology images with captions drawn from educational YouTube videos.",
      "good_at": "MIT-licensed, ungated vision-language pathology model; OpenCLIP compatible.",
      "weak_at": "Older and smaller than current pathology encoders; no recent updates.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One thread asks which weight file to load for QuiltNet-B-32; a reply says the weights can be loaded through Hugging Face or open_clip's hub identifier.",
      "links": {
       "hf": "https://huggingface.co/wisdomik/QuiltNet-B-32"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/wisdomik/QuiltNet-B-32/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CLAM and TRIDENT",
@@ -737,11 +749,17 @@
      "does": "Extracts hand-crafted shape, intensity and texture features from a scan and a mask; a classic non-neural route to tumour characterisation with a standard classifier on top.",
      "good_at": "Reproducible, interpretable features; runs anywhere on CPU.",
      "weak_at": "Features are sensitive to resolution and segmentation differences; development has slowed.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Users ask why a package installed with pip cannot be imported under its package name, since the module is imported as radiomics. Other threads report Windows compile failures when building from source with MSVC, Slicer 3D extension errors on macOS, and how to use NIfTI (.nii.gz) masks when the examples expect NRRD files.",
      "links": {
       "repo": "https://github.com/AIM-Harvard/pyradiomics"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/51715784",
+      "https://stackoverflow.com/questions/46016385",
+      "https://stackoverflow.com/questions/48856874",
+      "https://stackoverflow.com/questions/50845524"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1447,11 +1465,17 @@
      "does": "Clinical NLP toolkit on spaCy with rule-based components for negation and context (ConText), section detection, and target matching.",
      "good_at": "Transparent rules for negation, family history and uncertainty in notes; no GPU.",
      "weak_at": "Rule maintenance burden; needs spaCy compatibility attention.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Users ask how to extract symptoms from a live transcript, noting that the rules need the terms defined in advance. Other questions cover pulling patient names from clinical reports, a ModuleNotFoundError when installing medspaCy on Colab, and a default pipeline that finds no entities in a simple sentence.",
      "links": {
       "repo": "https://github.com/medspacy/medspacy"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79768147",
+      "https://stackoverflow.com/questions/74042169",
+      "https://stackoverflow.com/questions/74567295",
+      "https://stackoverflow.com/questions/79028498"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MedCAT",
@@ -1562,11 +1586,14 @@
      "does": "Zero-shot named-entity recognition: you give any entity label in plain text and it tags matching spans, tuned for biomedical text.",
      "good_at": "No fine-tuning for new labels; bi-encoder variants for many labels.",
      "weak_at": "Generally less accurate than a fine-tuned single-type model; handling of long text is limited.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One thread asks whether bi-encoder variants are planned; a reply points to a collection that already includes bi-encoder models in small, base and large sizes.",
      "links": {
       "hf": "https://huggingface.co/Ihor/gliner-biomed-large-v1.0"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Ihor/gliner-biomed-large-v1.0/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "d4data biomedical-ner-all",
@@ -1699,11 +1726,14 @@
      "does": "The standard Python toolbox for EEG and MEG: I/O, filtering, epoching, ICA artifact removal, source estimation and decoding (CSP, scikit-learn pipelines).",
      "good_at": "Reads almost every format; classical decoding included; excellent docs; the base for most EEG ML projects.",
      "weak_at": "Not a deep-learning framework; steep learning curve for newcomers.",
-     "people_say": "No community thread read; most EEG models on the Hub assume MNE-style data.",
+     "people_say": "One thread asks whether a 3D NumPy array of epochs should be loaded as RawArray or EpochsArray in MNE.",
      "links": {
       "repo": "https://github.com/mne-tools/mne-python"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/31954245"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Braindecode",
@@ -2783,11 +2813,16 @@
      "does": "Python package to download, clean and analyse Kepler and TESS light curves: flattening, periodograms, folding, and basic transit searches.",
      "good_at": "Friendly, well documented; the standard entry for exoplanet and variable-star analysis.",
      "weak_at": "No built-in deep classifier; large downloads.",
-     "people_say": "No community thread read.",
+     "people_say": "Users report NaN values in most of a light curve after binning to a fixed number of points, a NoneType attribute error when a search returns no results for a list of Kepler IDs, and blank images when saving lightkurve plots to a NumPy array through BytesIO.",
      "links": {
       "repo": "https://github.com/lightkurve/lightkurve"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/66533025",
+      "https://stackoverflow.com/questions/72940643",
+      "https://stackoverflow.com/questions/56706944"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Box Least Squares and Lomb-Scargle (astropy.timeseries)",

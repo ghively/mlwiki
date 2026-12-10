@@ -90,8 +90,9 @@ Coral's software has not kept pace with newer Python releases; PyCoral is distri
 - **What it does:** Python library for running TensorFlow Lite models on Edge TPU devices; Coral's documented replacement for the deprecated Edge TPU Python API.
 - **Good at:** Simple inference calls for classification and detection models on Coral hardware.
 - **Weak at:** On Debian it is installed from Coral's apt repository rather than pip, and the PyPI package named pycoral is an unrelated project.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that installing the PyCoral package on Ubuntu 20.04 failed with unmet dependency errors, and asks whether PyCoral is needed to run Frigate in Docker.
 - **Links:** [Home](https://coral.ai/software/)
+- **Discussion:** [1](https://stackoverflow.com/questions/72639213)
 
 ### blobconverter
 
@@ -142,8 +143,9 @@ Coral's software has not kept pace with newer Python releases; PyCoral is distri
 - **What it does:** Minimal TensorFlow Lite interpreter package for Python, used by Coral and Frigate setups that load TensorFlow Lite models.
 - **Good at:** Small install footprint for running TensorFlow Lite models on Linux.
 - **Weak at:** Last released in late 2023; third-party guides describe it as deprecated and point to Google's LiteRT packages, which Coral's own docs do not fully confirm.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that pip could not find tflite-runtime 2.11.0 on Ubuntu with Python 3.10, and asks why the latest version is not found.
 - **Links:** [Home](https://www.tensorflow.org/lite/)
+- **Discussion:** [1](https://stackoverflow.com/questions/74968761)
 
 ## Where to watch
 

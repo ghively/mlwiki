@@ -1412,12 +1412,18 @@
      "does": "General-purpose outlier detectors trained on 'normal' feature vectors (spectral bands, RMS, crest factor); PyOD 3 bundles dozens of algorithms and now ships agentic helpers.",
      "good_at": "Strong baseline for vibration features on a cheap gateway; trivial to run and explain.",
      "weak_at": "Needs sensible features; not directly an MCU deployment.",
-     "people_say": "No forum threads read this pass.",
+     "people_say": "Users ask how to interpret the -1 and 1 labels from scikit-learn's Isolation Forest and how to tune it. Others ask whether training data must be outlier-free, and one reports that GridSearchCV fails because the estimator has no score method. One thread asks how to convert threshold arrays to float32 in a fitted tree.",
      "links": {
       "repo": "https://github.com/yzhao062/pyod",
       "home": "https://github.com/scikit-learn/scikit-learn"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/45955186",
+      "https://stackoverflow.com/questions/43063031",
+      "https://stackoverflow.com/questions/58186702",
+      "https://stackoverflow.com/questions/41111084"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "emlearn outlier detection on microcontrollers",
@@ -2747,11 +2753,14 @@
      "does": "Open translation and multilingual LLM for translation-related tasks such as post-editing, with GGUF builds.",
      "good_at": "Strong translation-focused fine-tune that fits a 16 GB machine when quantised.",
      "weak_at": "Non-commercial and share-alike licence.",
-     "people_say": "No threads read.",
+     "people_say": "One thread praises the open translation-focused model and says small LLMs often underperform on targets other than English or Chinese. A later post reports promising first results on a long passage.",
      "links": {
       "hf": "https://huggingface.co/Unbabel/Tower-Plus-9B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Unbabel/Tower-Plus-9B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Seed-X-PPO-7B",
@@ -2770,11 +2779,17 @@
      "does": "7B multilingual translation model tuned with reinforcement learning, with GGUF builds.",
      "good_at": "High interest (hundreds of likes) as a dedicated translator.",
      "weak_at": "Custom licence terms.",
-     "people_say": "No thread read.",
+     "people_say": "Several threads report vLLM compatibility trouble, including PyTorch version conflicts and a BeamSearchParams error on a recent vLLM release. Other threads say that long inputs produce only a short output and that chain-of-thought output cannot be switched off through the prompt; the maintainers advise keeping inputs near 1k tokens. One thread asks which data the model was trained on.",
      "links": {
       "hf": "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/20",
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/17",
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/10",
+      "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SalamandraTA-7B",
@@ -2793,11 +2808,14 @@
      "does": "A 7B translation specialist for Iberian and European languages with GGUF builds.",
      "good_at": "Strong for Catalan, Spanish, Portuguese and other Iberian languages.",
      "weak_at": "GPL-3.0 copyleft; small user base.",
-     "people_say": "No threads read.",
+     "people_say": "One thread reports that the model repeats the user's messages when run in LM Studio and GPT4All. The maintainers say it was tested with Transformers and vLLM and suspect the chat template in the local app; a later reply says LM Studio on macOS gave correct results.",
      "links": {
       "hf": "https://huggingface.co/BSC-LT/salamandraTA-7B-instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/BSC-LT/salamandraTA-7B-instruct/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma Translator (offline voice translator appliance)",

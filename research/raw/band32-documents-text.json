@@ -251,11 +251,14 @@
      "does": "Dense general model with thinking mode, usable for summarisation, extraction and rewriting.",
      "good_at": "Long document summaries, JSON extraction.",
      "weak_at": "Dense 32B is slower than the A3B MoE.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Small 3.2 24B Instruct (Q8_0)",
@@ -436,11 +439,17 @@
      "does": "Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.",
      "good_at": "Highest-quality open translation that fits 24 GB; image text translation.",
      "weak_at": "Needs its specific prompt format; larger than Hy-MT2 7B.",
-     "people_say": "no thread read",
+     "people_say": "Users ask which languages are supported, and maintainers point to the chat template file for the list. Requests recur for an FP8 build for vLLM and for smaller MoE or E3B variants. One user asks for a step-by-step way to run it with mlx-lm on a Mac, and a reply describes the required single-message template format.",
      "links": {
       "hf": "https://huggingface.co/google/translategemma-27b-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/google/translategemma-27b-it/discussions/1",
+      "https://huggingface.co/google/translategemma-27b-it/discussions/5",
+      "https://huggingface.co/google/translategemma-27b-it/discussions/4",
+      "https://huggingface.co/google/translategemma-27b-it/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MADLAD-400 10B MT (bf16)",
@@ -459,11 +468,15 @@
      "does": "T5-style translation model covering 400+ languages including rare ones.",
      "good_at": "Rare-language coverage.",
      "weak_at": "Older; bf16 is 21 GB, quantised GGUF exists (cstr) but smaller.",
-     "people_say": "no thread read",
+     "people_say": "Users ask how to run the published GGUF files with llama.cpp, and one reply says the files lacked required metadata and that converting and quantizing the model locally worked. Users also ask how to set the source and target languages, and a reply says only the target is set, through a leading token, with no source-language option.",
      "links": {
       "hf": "https://huggingface.co/google/madlad400-10b-mt"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/google/madlad400-10b-mt/discussions/3",
+      "https://huggingface.co/google/madlad400-10b-mt/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Aya Expanse 32B (Q4_K_M)",
@@ -546,11 +559,17 @@
      "does": "Gemma 3 fine-tuned for translation across about 55 languages; accepts images so it can translate text inside pictures.",
      "good_at": "Highest-quality open translation that fits 24 GB; image text translation.",
      "weak_at": "Needs its specific prompt format; larger than Hy-MT2 7B.",
-     "people_say": "no thread read",
+     "people_say": "Users ask which languages are supported, and maintainers point to the chat template file for the list. Requests recur for an FP8 build for vLLM and for smaller MoE or E3B variants. One user asks for a step-by-step way to run it with mlx-lm on a Mac, and a reply describes the required single-message template format.",
      "links": {
       "hf": "https://huggingface.co/google/translategemma-27b-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/google/translategemma-27b-it/discussions/1",
+      "https://huggingface.co/google/translategemma-27b-it/discussions/5",
+      "https://huggingface.co/google/translategemma-27b-it/discussions/4",
+      "https://huggingface.co/google/translategemma-27b-it/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
@@ -636,11 +655,14 @@
      "does": "Dense general model with thinking mode, usable for summarisation, extraction and rewriting.",
      "good_at": "Long document summaries, JSON extraction.",
      "weak_at": "Dense 32B is slower than the A3B MoE.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Small 3.2 24B Instruct (Q8_0)",

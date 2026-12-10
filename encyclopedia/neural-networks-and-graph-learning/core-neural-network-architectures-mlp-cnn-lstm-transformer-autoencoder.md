@@ -42,7 +42,9 @@ These are methods, not pretrained models.
 - **What it does:** A neural network that learns from unlabeled data by training an encoder to compress inputs into a lower-dimensional code and a decoder to reconstruct the input from that code. The codes serve as embeddings for other machine learning algorithms.
 - **Good at:** Learns compact representations for dimensionality reduction without labels, and has variants for specific goals: sparse, denoising and contractive for classification features, and variational for generating new data. It is also applied to anomaly detection and feature detection, and deep versions compress better than shallow or linear ones.
 - **Weak at:** If the code is as large as the input or the model has too much capacity, it can learn the identity function and become useless. A single-layer linear autoencoder learns the same subspace as PCA, so it adds little over PCA, and deep versions depend on regularization and training strategy.
+- **What people say:** Users ask how to build LSTM autoencoders that compress a sequence into a fixed-size vector. Other questions include a Keras error where a model receives two input tensors instead of one, the choice of binary cross-entropy as a reconstruction loss, and why a numpy implementation of sparse autoencoder backpropagation runs slower than the MATLAB version.
 - **Links:** [Home](https://en.wikipedia.org/wiki/Autoencoder)
+- **Discussion:** [1](https://stackoverflow.com/questions/44647258) · [2](https://stackoverflow.com/questions/61586981) · [3](https://stackoverflow.com/questions/52441877) · [4](https://stackoverflow.com/questions/18516605)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9518982) · [2](https://news.ycombinator.com/item?id=9314495) · [3](https://news.ycombinator.com/item?id=9302761) · [4](https://news.ycombinator.com/item?id=9248240)
 
 ### Convolutional neural network (CNN)
@@ -87,7 +89,9 @@ These are methods, not pretrained models.
 - **What it does:** A generative adversarial network trains two neural networks against each other in a zero-sum game: a generator that produces candidate samples from random latent input, and a discriminator that judges whether samples are real or generated. It learns to produce new data with the same statistics as its training set, such as realistic-looking photographs.
 - **Good at:** Generates a complete sample in a single pass and places no restriction on the type of function the networks use. It learns without labels, since the generator is trained only to fool the discriminator, and it has also proved useful for semi-supervised, supervised and reinforcement learning.
 - **Weak at:** Training is unstable, since gradient descent often fails to reach equilibrium and the game can collapse. It is prone to mode collapse, where the generator covers only part of the data, and to vanishing gradients when the discriminator gets too strong. As an implicit model it gives no likelihood and no way to find the latent code for a given sample, which flow-based models do provide.
+- **What people say:** Several threads report DCGAN-style models that produce poor output or collapse on MNIST, even after common stabilisation tricks. One TensorFlow thread asks how to restore only some variables when the generator and discriminator are trained with separate optimisers.
 - **Links:** [Home](https://en.wikipedia.org/wiki/Generative_adversarial_network)
+- **Discussion:** [1](https://stackoverflow.com/questions/60421475) · [2](https://stackoverflow.com/questions/41621071)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50392291) · [2](https://news.ycombinator.com/item?id=50242848) · [3](https://news.ycombinator.com/item?id=49458980)
 
 ### Hopfield network
@@ -97,7 +101,9 @@ These are methods, not pretrained models.
 - **What it does:** A recurrent network of binary threshold neurons with symmetric connections that works as a content-addressable (associative) memory. Patterns are stored with a Hebbian rule, and the network recalls them by updating its units until it settles into a local energy minimum.
 - **Good at:** Recovers a complete stored pattern from a partial or noisy input, and its energy-function dynamics are well understood and converge to stable states. It can also be used for optimization by writing a cost function as the Hopfield energy.
 - **Weak at:** Classical versions are rarely used in modern machine learning because of binary neurons, limited scalability and incompatibility with gradient-based learning. They can settle in spurious local minima, and optimization with them does not guarantee a solution, so modern Hopfield networks (dense associative memories) or other architectures are better for large memory capacity.
+- **What people say:** Users ask how to implement the binary threshold activation of a Hopfield network in TensorFlow, since a hard threshold removes gradients and training fails with a no-gradients error. Another asks whether it can be built in Keras or TensorFlow at all.
 - **Links:** [Home](https://en.wikipedia.org/wiki/Hopfield_network)
+- **Discussion:** [1](https://stackoverflow.com/questions/37743574) · [2](https://stackoverflow.com/questions/44395673)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9255758) · [2](https://news.ycombinator.com/item?id=9171227) · [3](https://news.ycombinator.com/item?id=9170293) · [4](https://news.ycombinator.com/item?id=9169953)
 
 ### Long short-term memory (LSTM)
@@ -155,7 +161,9 @@ These are methods, not pretrained models.
 - **What it does:** ResNet is a deep learning architecture in which stacked layers learn residual functions relative to their inputs, using skip connections that add the input to the block output. It was developed in 2015 for image recognition and won that year's ImageNet challenge.
 - **Good at:** Residual connections stabilize training and convergence of networks with hundreds of layers and ease the degradation problem seen when stacking many plain layers. The motif is widely reused, including in transformers, and comes in basic, bottleneck and pre-activation block variants.
 - **Weak at:** Originally designed for computer vision, so it is not a general fit for sequence tasks by itself. Very deep versions are costly to train, and later variants such as Wide ResNet, ResNeXt and SE-ResNet reported improvements over the original design.
+- **What people say:** Several threads are TensorFlow questions where a residual network is part of the code. Reported problems include an EagerTensor capture runtime error in a tf.data pipeline, an undefined channel dimension in a dilated residual network, and lower multi-GPU throughput than in MXNet.
 - **Links:** [Home](https://en.wikipedia.org/wiki/Residual_neural_network)
+- **Discussion:** [1](https://stackoverflow.com/questions/57968999) · [2](https://stackoverflow.com/questions/48264676) · [3](https://stackoverflow.com/questions/36047937)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50411120) · [2](https://news.ycombinator.com/item?id=46453920) · [3](https://news.ycombinator.com/item?id=47452081)
 
 ### Transformer

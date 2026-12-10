@@ -136,8 +136,9 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Open audio foundation model that takes speech/audio in and returns text or speech, covering ASR, audio QA, captioning and spoken conversation.
 - **Good at:** One model for recognition, audio understanding and spoken chat.
 - **Weak at:** Needs a CUDA-style stack; little quantised or Apple support.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for example prompts for audio question answering, captioning, emotion recognition and sound classification. One thread reports that long (about a minute) spoken output ignores the start of the text and the style controls. Others ask which languages are supported and what the Whisper encoder weights in the repo are for.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct)
+- **Discussion:** [1](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/3) · [2](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/2) · [3](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/12) · [4](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct/discussions/11)
 - **Popularity:** 422 Hugging Face likes · 7,893 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Universal Capabilities: Handles diverse tasks like speech recognition (ASR), audio question answering (AQA), audio captioning (AAC), speech emotion recognition (SER), sound event/scene classification (SEC/ASC) and end-to-end speech conversation.” [source](https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct)
 
@@ -314,8 +315,9 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Open end-to-end audio model for speech understanding and speech-to-speech conversation, with tool calling.
 - **Good at:** Strong open licence; speech and paralinguistic understanding.
 - **Weak at:** bf16 sits just above 16 GB; quantised paths are not mainstream.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how the audio codec and token rate work, whether common toolkits can fine-tune it or add languages such as Hindi, and whether it runs under vLLM or SGLang, which the authors point to the GitHub readme for. A question about real-time chat code is answered with a future release.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/Step-Audio-2-mini)
+- **Discussion:** [1](https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/1) · [2](https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/9) · [3](https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/11) · [4](https://huggingface.co/stepfun-ai/Step-Audio-2-mini/discussions/7)
 - **Popularity:** 274 Hugging Face likes · 2,872 recent downloads · licence on record: apache-2.0
 
 ### Step-Audio-R1 (33B, 4-bit estimate)
@@ -325,8 +327,9 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Audio reasoning model built on a 32B-class LLM that reasons over speech, sound and music before answering.
 - **Good at:** Deliberate audio reasoning; open weights.
 - **Weak at:** bf16 is ~67 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a modeling file missing from the repo, which the user copied from the Step-Audio-2-mini repo. The same user reports running an NVFP4 quant on a single RTX 5090 with a custom vLLM image.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/Step-Audio-R1)
+- **Discussion:** [1](https://huggingface.co/stepfun-ai/Step-Audio-R1/discussions/1)
 - **Popularity:** 147 Hugging Face likes · 49 recent downloads · licence on record: apache-2.0
 
 ### Ultravox v0.5 (Llama-3.2-1B)

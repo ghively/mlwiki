@@ -1152,11 +1152,14 @@
      "does": "7B multi-dialect SQL model from the Chat2DB database client project.",
      "good_at": "Multi-dialect training for MySQL, PostgreSQL and similar.",
      "weak_at": "No updates since 2024.",
-     "people_say": "No practitioner thread read.",
+     "people_say": "One thread reports that the sample code needed several fixes before it ran: a stray blank line caused a syntax error, the pipeline call needed a pad_token_id argument, and the example's table schema had to be edited before it generated SQL. A commenter also criticizes the sample code as rushed, and a later reply reports success after the changes.",
      "links": {
       "hf": "https://huggingface.co/Chat2DB/Chat2DB-SQL-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Chat2DB/Chat2DB-SQL-7B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "distil-qwen3-4b-text2sql",
@@ -2506,11 +2509,14 @@
      "does": "Classifiers trained on real user-to-LLM chats (ToxicChat) rather than comments, aimed at moderating prompts.",
      "good_at": "Prompt-style toxicity and jailbreak-adjacent text, with open licences.",
      "weak_at": "Small download counts; narrower than guard models.",
-     "people_say": "No thread read.",
+     "people_say": "One thread reports that the model card rendered incorrectly, and the maintainers say a later pull request fixed it.",
      "links": {
       "hf": "https://huggingface.co/Intel/toxic-prompt-roberta"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Intel/toxic-prompt-roberta/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLiGuard-300M",
@@ -2655,11 +2661,16 @@
      "does": "Fast Python profanity censoring with leetspeak and unicode variant handling from a word list.",
      "good_at": "Predictable word-list behaviour and masking.",
      "weak_at": "List-based false positives (the Scunthorpe problem); last push 2024-05.",
-     "people_say": "No thread read.",
+     "people_say": "Users ask for faster alternatives when checking very large datasets, since per-row checking took days on a million-row frame. Others ask how to change the library's internals, such as the replacement function, by monkeypatching it. One Discord bot thread reports an error when the library is used in an auto-moderation cog.",
      "links": {
       "repo": "https://github.com/snguyenthanh/better_profanity"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/73630207",
+      "https://stackoverflow.com/questions/75221569",
+      "https://stackoverflow.com/questions/68795507"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "obscenity (Node.js) and rustrict (Rust)",

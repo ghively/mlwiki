@@ -155,8 +155,9 @@ Few open scanners give trustworthy results with a small local judge; the field l
 - **What it does:** CLI and library for declarative evals and red teaming: YAML configs define providers, tests and assertions, with plugins that generate attacks and compare models; works in CI.
 - **Good at:** Easy start; excellent for regression-testing prompts and guards; supports Ollama and OpenAI-compatible servers.
 - **Weak at:** Some red-team generators lean on a strong LLM; there have been reports of options not passed to Ollama and of reasoning settings dropped for unrecognised local models.
-- **Research note (no link, unverified):** Very widely used (28k stars); local-provider option bugs recur in the tracker.
+- **What people say:** One Stack Overflow question asks how to keep literal double curly braces in a prompt from being replaced by promptfoo's template variables.
 - **Links:** [Repo](https://github.com/promptfoo/promptfoo)
+- **Discussion:** [1](https://stackoverflow.com/questions/79599765)
 - **Popularity:** 27,947 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50706906) · [2](https://news.ycombinator.com/item?id=50518800) · [3](https://news.ycombinator.com/item?id=49574889) · [4](https://news.ycombinator.com/item?id=49523815)
 

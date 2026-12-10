@@ -1594,11 +1594,14 @@
      "does": "CLI and library for declarative evals and red teaming: YAML configs define providers, tests and assertions, with plugins that generate attacks and compare models; works in CI.",
      "good_at": "Easy start; excellent for regression-testing prompts and guards; supports Ollama and OpenAI-compatible servers.",
      "weak_at": "Some red-team generators lean on a strong LLM; there have been reports of options not passed to Ollama and of reasoning settings dropped for unrecognised local models.",
-     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Very widely used (28k stars); local-provider option bugs recur in the tracker.",
+     "people_say": "One Stack Overflow question asks how to keep literal double curly braces in a prompt from being replaced by promptfoo's template variables.",
      "links": {
       "repo": "https://github.com/promptfoo/promptfoo"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79599765"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Inspect AI",
@@ -2096,12 +2099,16 @@
      "does": "Minimal KVM-based microVM monitor that boots in well under a second, used for serverless and agent code sandboxes.",
      "good_at": "Hardware-level isolation with small overhead.",
      "weak_at": "Needs KVM; guest image management.",
-     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Base for many hosted agent-sandbox products.",
+     "people_say": "Users ask how Firecracker differs from gVisor and Ignite, and how to build a custom kernel and ext4 root filesystem for a microVM. One question asks whether Firecracker can replace Docker in GitLab CI.",
      "links": {
       "repo": "https://github.com/firecracker-microvm/firecracker"
      },
-     "community_links": [],
-     "voices_checked": "2026-12-02"
+     "community_links": [
+      "https://stackoverflow.com/questions/56996602",
+      "https://stackoverflow.com/questions/53938944",
+      "https://stackoverflow.com/questions/59549662"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "microsandbox",
@@ -3102,11 +3109,15 @@
      "does": "Fork-based agentic coding platform in VS Code and CLI with local provider support.",
      "good_at": "Active; broad model support.",
      "weak_at": "Commercial platform alongside the MIT repo.",
-     "people_say": "No forum or issue thread read for this entry. General reputation or signal only: Gaining users after Roo's archiving.",
+     "people_say": "One commenter removed Kilo Code, along with OpenCode, after concluding that the security situation was poor. Another observes that Kilo Code gets little discussion on HN compared with similar tools.",
      "links": {
       "repo": "https://github.com/Kilo-Org/kilocode"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50528739",
+      "https://news.ycombinator.com/item?id=50537994"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Goose",

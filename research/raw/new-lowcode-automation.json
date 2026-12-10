@@ -30,8 +30,13 @@
    "entries": [
     {
      "footprint_gb": null,
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://stackoverflow.com/questions/79746586",
+      "https://stackoverflow.com/questions/79476435",
+      "https://stackoverflow.com/questions/61228036",
+      "https://stackoverflow.com/questions/75109822"
+     ],
+     "people_say": "One thread reports that n8n's Microsoft nodes still show 'Need admin approval' after admin consent, and another asks why the LinkedIn rw_organization_admin scope is unavailable for OAuth. Other questions ask about deploying n8n to Heroku and about a custom node's credential test function.",
      "name": "n8n",
      "org": "n8n GmbH",
      "kind": "tool-app",
@@ -48,7 +53,8 @@
      "weak_at": "The fair-code licence limits offering it as a paid hosted service, so it is not plain open source. Model serving is a separate process, so the flow engine alone does not make a local model run.",
      "links": {
       "home": "https://docs.n8n.io/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "footprint_gb": null,
@@ -79,8 +85,13 @@
     },
     {
      "footprint_gb": null,
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://stackoverflow.com/questions/78663098",
+      "https://stackoverflow.com/questions/79185191",
+      "https://stackoverflow.com/questions/76848383",
+      "https://stackoverflow.com/questions/78672027"
+     ],
+     "people_say": "Users ask how to authenticate a Vertex AI model, with one thread reporting an 'Unable to authenticate' error, and whether custom Python modules can be used in the hosted version, which cannot install them. Other threads report a basic chat flow stuck at 'thinking' and vectors that are not stored in Weaviate.",
      "name": "Langflow",
      "org": "Langflow project (langflow-ai)",
      "kind": "tool-app",
@@ -98,7 +109,8 @@
      "links": {
       "home": "https://docs.langflow.org/",
       "repo": "https://github.com/langflow-ai/langflow"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "footprint_gb": null,

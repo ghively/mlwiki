@@ -182,14 +182,17 @@
      "does": "Fast video object remover that needs only 6 steps and no classifier-free guidance after distillation; stresses not regenerating the removed object inside the mask.",
      "good_at": "Quick object removal with few sampling steps.",
      "weak_at": "Non-commercial licence; hardware needs not documented on the card.",
-     "people_say": "No substantial community thread read.",
+     "people_say": "One thread reports a loader error ('AutoencoderKLWan' is not defined) when running the model in a node-based workflow. A reply says the workflow was not made by the reply's author and points to a Gradio demo instead.",
      "links": {
       "hf": "https://huggingface.co/zibojia/minimax-remover",
       "repo": "https://github.com/zibojia/MiniMax-Remover",
       "paper": "https://arxiv.org/abs/2505.24873",
       "home": "https://minimax-remover.github.io"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zibojia/minimax-remover/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DiffuEraser",

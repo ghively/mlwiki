@@ -73,13 +73,16 @@
      "does": "Hugging Face evaluation toolkit with a command-line entry point that runs tasks over local transformers models, vLLM, or hosted endpoints.",
      "good_at": "Close fit with the Hugging Face Hub and datasets; supports custom task definitions.",
      "weak_at": "The command set and backend list have changed between versions; the latest PyPI release is from late 2025, so check the repository for current activity.",
-     "people_say": "",
+     "people_say": "One Stack Overflow question reports errors when running a custom-task evaluation with lighteval on Windows, with the same failure on Python 3.10 and 3.11.",
      "links": {
       "home": "https://huggingface.co/docs/lighteval/index",
       "repo": "https://github.com/huggingface/lighteval",
       "hf": "https://huggingface.co/docs/lighteval/index"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79681038"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Inspect AI",
@@ -144,12 +147,16 @@
      "does": "Metrics and test-set generation for retrieval-augmented generation pipelines, such as faithfulness and context relevance, usually computed with an LLM used as judge.",
      "good_at": "Focused on RAG and agent pipelines; metrics can use a local judge model served over an OpenAI-compatible API.",
      "weak_at": "Metric results depend on the judge model; judge calls are slow on modest local hardware; the API changed across 0.x releases.",
-     "people_say": "",
+     "people_say": "Users ask whether Ragas can run without an OpenAI key, since the default evaluation asks for one, and how to use local models instead. One thread reports a ModuleNotFoundError for ragas.metrics.critique after the import path changed.",
      "links": {
       "home": "https://docs.ragas.io",
       "pypi": "https://pypi.org/project/ragas/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77940468",
+      "https://stackoverflow.com/questions/79512981"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DeepEval",
@@ -167,12 +174,15 @@
      "does": "Test-style LLM evaluation framework that runs metrics such as answer relevance, hallucination and tool-use checks inside a pytest-like workflow, with a local judge option.",
      "good_at": "Fits unit-test and continuous-integration workflows; many prebuilt metrics; can run against a local judge endpoint.",
      "weak_at": "Some features are designed around a companion hosted service, which is optional; metric quality depends on the judge model used locally.",
-     "people_say": "",
+     "people_say": "One question asks how to run DeepEval with free or local models. The reporter says a local Llama 3.1 8B model returns invalid JSON on many questions, and that a hosted free tier hits rate limits because DeepEval makes several calls per question.",
      "links": {
       "home": "https://deepeval.com",
       "pypi": "https://pypi.org/project/deepeval/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79939816"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "promptfoo",
@@ -189,13 +199,16 @@
      "does": "Config-driven command-line tool that compares prompts, models and outputs with assertions and LLM-based graders, and runs red-team style scans; also cross-listed under safety testing.",
      "good_at": "Config files that fit continuous integration; side-by-side comparisons; works with local model endpoints that speak the OpenAI API format.",
      "weak_at": "Needs a Node.js toolchain; complex reasoning checks need custom graders; first public release date not verified.",
-     "people_say": "",
+     "people_say": "One Stack Overflow question asks how to keep literal double curly braces in a prompt from being replaced by promptfoo's template variables.",
      "links": {
       "home": "https://www.promptfoo.dev",
       "docs": "https://www.promptfoo.dev/docs/",
       "npm": "https://registry.npmjs.org/promptfoo"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/79599765"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "lmms-eval",
@@ -283,12 +296,15 @@
      "does": "Library that traces LLM application calls and evaluates them with feedback functions such as groundedness and answer relevance, viewed in a local dashboard.",
      "good_at": "Local dashboard for traces and feedback; instrumentation for common app frameworks; feedback functions can use a local judge.",
      "weak_at": "Overlaps with Phoenix and DeepEval; many integrations are optional extras; first release date not verified.",
-     "people_say": "",
+     "people_say": "One Stack Overflow question reports that importing trulens_eval fails with a Pydantic error, while the llama-index part of the same tutorial code works.",
      "links": {
       "home": "https://trulens.org/getting_started/",
       "pypi": "https://pypi.org/project/trulens/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/78113462"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Arize Phoenix",
@@ -399,12 +415,18 @@
      "does": "Python framework that wraps a model and its pre- and post-processing into an HTTP service, then packages it as a container or deployable bundle.",
      "good_at": "Short path from a classic model or Python function to an HTTP endpoint; request batching; container packaging; works with scikit-learn, PyTorch and others.",
      "weak_at": "Built bundles can be large; the commercial cloud offering is separate and not needed for local use.",
-     "people_say": "",
+     "people_say": "Users ask how BentoML compares with KServe and Seldon for model serving. Other questions report a ModuleNotFoundError when running a BentoML project from a terminal, pip install failures on Windows where an installed module is reported missing, and a 'RunnerMethod' object is not callable error when calling a runner from a service.",
      "links": {
       "home": "https://pypi.org/project/bentoml/",
       "repo": "https://github.com/bentoml/bentoml"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/74232893",
+      "https://stackoverflow.com/questions/74180540",
+      "https://stackoverflow.com/questions/62680281",
+      "https://stackoverflow.com/questions/74549909"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "NVIDIA Triton Inference Server",
@@ -684,12 +706,15 @@
      "does": "Python library that wraps a model function in a web interface and an API endpoint, for demos and internal tools.",
      "good_at": "Fastest route to a browser demo with an automatic API; runs in notebooks; built on FastAPI.",
      "weak_at": "UI-first; not designed for high-throughput production serving; custom front ends need more work.",
-     "people_say": "",
+     "people_say": "One question asks how to build a fuller login system with access and refresh tokens on Gradio, since its built-in authentication is limited.",
      "links": {
       "home": "https://www.gradio.app/docs",
       "repo": "https://github.com/gradio-app/gradio"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77082602"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FastAPI",
@@ -708,12 +733,18 @@
      "does": "Python web framework for typed HTTP APIs; a small FastAPI app is the usual base for hand-written model endpoints.",
      "good_at": "Automatic request validation and interactive API docs; async handling; widely known.",
      "weak_at": "Not a model server: no batching, model loading or GPU scheduling, so those must be built by hand.",
-     "people_say": "",
+     "people_say": "Users ask why uvicorn reports 'Could not import module' for their app file, why POST requests with a plain parameter return 422 errors, how to return an image response, and why a synchronous endpoint that sleeps blocks other requests from parallel browser tabs.",
      "links": {
       "home": "https://fastapi.tiangolo.com/",
       "repo": "https://github.com/fastapi/fastapi"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/60819376",
+      "https://stackoverflow.com/questions/59929028",
+      "https://stackoverflow.com/questions/55873174",
+      "https://stackoverflow.com/questions/71516140"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   }

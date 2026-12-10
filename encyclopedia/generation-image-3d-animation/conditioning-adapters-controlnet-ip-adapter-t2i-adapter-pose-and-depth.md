@@ -95,8 +95,9 @@ No official controlnet from the base-model labs for the newest families (Qwen-Im
 - **What it does:** Extracts a depth image from an input image and generates a new image with the same 3D structure and composition, with new content and style set by the prompt.
 - **Good at:** Keeping the layout and depth structure of a source image while changing its content and style.
 - **Weak at:** Inherits the base model licence terms. The card's setup route goes through a third-party ComfyUI node guide.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for training details and the training code. The author says the training script has issues that are being fixed, and that a LoRA ControlNet will not match a full ControlNet. One user on NVFP4 models reports that the output follows the depth map but not the pose.
 - **Links:** [Hugging Face](https://huggingface.co/Patil/Krea-2-depth-controlnet)
+- **Discussion:** [1](https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/3) · [2](https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/4) · [3](https://huggingface.co/Patil/Krea-2-depth-controlnet/discussions/2)
 
 ### Krea 2 Turbo OpenPose ControlNet LoRA
 
@@ -105,8 +106,9 @@ No official controlnet from the base-model labs for the newest families (Qwen-Im
 - **What it does:** A LoRA that makes Krea 2 Turbo follow an OpenPose or DWPose skeleton image. The body pose comes from the control image and the appearance, outfit and style come from the prompt.
 - **Good at:** Keeping a body pose from a skeleton image while the prompt sets appearance and scene.
 - **Weak at:** The card says it was trained mainly on humans. It is a plain pose control LoRA, not a reference plus pose model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One user reports that the LoRA did not change the pose when used with ComfyUI's native nodes, and a reply suggests the workflow file the author posted.
 - **Links:** [Hugging Face](https://huggingface.co/thedeoxen/Krea-2-pose-controlnet)
+- **Discussion:** [1](https://huggingface.co/thedeoxen/Krea-2-pose-controlnet/discussions/2)
 
 ### xinsir SDXL controlnets (openpose, canny, depth, tile)
 

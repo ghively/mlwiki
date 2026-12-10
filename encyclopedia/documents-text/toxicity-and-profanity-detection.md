@@ -289,7 +289,9 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Fast Python profanity censoring with leetspeak and unicode variant handling from a word list.
 - **Good at:** Predictable word-list behaviour and masking.
 - **Weak at:** List-based false positives (the Scunthorpe problem); last push 2024-05.
+- **What people say:** Users ask for faster alternatives when checking very large datasets, since per-row checking took days on a million-row frame. Others ask how to change the library's internals, such as the replacement function, by monkeypatching it. One Discord bot thread reports an error when the library is used in an auto-moderation cog.
 - **Links:** [Repo](https://github.com/snguyenthanh/better_profanity)
+- **Discussion:** [1](https://stackoverflow.com/questions/73630207) · [2](https://stackoverflow.com/questions/75221569) · [3](https://stackoverflow.com/questions/68795507)
 - **Popularity:** 235 GitHub stars · licence on record: MIT
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Any word in wordlist that have non-space separators cannot be recognised, such as s & m, and therefore, it won't be filtered out.” [source](https://github.com/snguyenthanh/better_profanity)
 - **Discussions that name it:** [1](https://github.com/snguyenthanh/better_profanity/issues/19) · [2](https://github.com/snguyenthanh/better_profanity/issues/50)
@@ -312,9 +314,10 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Classifiers trained on real user-to-LLM chats (ToxicChat) rather than comments, aimed at moderating prompts.
 - **Good at:** Prompt-style toxicity and jailbreak-adjacent text, with open licences.
 - **Weak at:** Small download counts; narrower than guard models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the model card rendered incorrectly, and the maintainers say a later pull request fixed it.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/toxic-prompt-roberta)
 - **Family** (as declared on Hugging Face): quantized from [RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#roberta-base-large)
+- **Discussion:** [1](https://huggingface.co/Intel/toxic-prompt-roberta/discussions/3)
 - **Popularity:** 12 Hugging Face likes · 179 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Toxic Prompt RoBERTa 1.0 is a text classification model that can be used as a guardrail to protect against toxic prompts and responses in conversational AI systems.” [source](https://huggingface.co/Intel/toxic-prompt-roberta)
 

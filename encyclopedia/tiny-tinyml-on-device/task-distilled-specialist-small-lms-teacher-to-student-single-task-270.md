@@ -188,8 +188,9 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **What it does:** A fine-tuning and local-run toolkit (now with a local UI) that makes LoRA/QLoRA and full tuning of 270M-4B models fit on consumer GPUs; publishes quantized GGUF/MLX builds of the small bases above.
 - **Good at:** Getting a small student trained on a single consumer GPU with low memory use.
 - **Weak at:** It is a trainer, not a teacher-data pipeline; you still need to generate the synthetic task data.
-- **Research note (no link, unverified):** The repo is among the most-starred in this category.
+- **What people say:** Users ask how to create embeddings from a 4-bit Unsloth model with LangChain, and one reports the error "LlamaForCausalLM has no attribute max_seq_length" when loading a saved PEFT model for streaming. Other questions cover saving and loading a PEFT model with resized token embeddings, and one reports that save_pretrained_gguf does not find llama.cpp on an Azure VM.
 - **Links:** [Repo](https://github.com/unslothai/unsloth)
+- **Discussion:** [1](https://stackoverflow.com/questions/78634439) · [2](https://stackoverflow.com/questions/78763914) · [3](https://stackoverflow.com/questions/79633111) · [4](https://stackoverflow.com/questions/79630930)
 - **Popularity:** 80,694 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50724576) · [2](https://news.ycombinator.com/item?id=50736824)
 

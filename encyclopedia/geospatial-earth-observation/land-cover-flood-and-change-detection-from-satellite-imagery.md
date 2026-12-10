@@ -224,8 +224,9 @@ No open, globally trained land-cover model with released weights comparable to D
 - **What it does:** Earlier Prithvi checkpoint fine-tuned for surface-water and flood segmentation on the Sen1Floods11 dataset.
 - **Good at:** A small, ready checkpoint for water mapping from Sentinel-2 bands.
 - **Weak at:** Superseded by Prithvi-EO-2.0 and TerraMind-based flood models; Hub download counts are near zero.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A question asks how to preprocess HLS and Sentinel inputs for the model, and a reply says to stack the six input bands and apply the HLS scale factor. One thread reports that the demo Space was not working until it was restored.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11)
+- **Discussion:** [1](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/3) · [2](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11/discussions/5)
 - **Popularity:** 58 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The pretrained Prithvi-EO-1.0-100m model is finetuned to segment the extent of floods on Sentinel-2 images from the Sen1Floods11 dataset.” [source](https://huggingface.co/ibm-nasa-geospatial/Prithvi-EO-1.0-100M-sen1floods11)
 

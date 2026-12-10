@@ -310,11 +310,14 @@
      "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
      "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
      "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -346,11 +349,17 @@
      "does": "Multimodal safety classifier that labels prompts and replies against a hazard taxonomy.",
      "good_at": "Moderating text and images against a configurable policy.",
      "weak_at": "Policy is adult-oriented, not tuned for children; heavy next to 1-4B filters.",
-     "people_say": "no thread read",
+     "people_say": "Several threads report errors running Llama Guard 4 with vLLM and with transformers, including a ZeroDivisionError and a TypeError in the cache code, and one thread says a specific preview build of transformers got the example running. Users ask how to apply custom safety categories, since the category-passing method used with the earlier Llama Guard 3 appears to no longer work as expected. One thread asks whether it can classify image-only inputs, and maintainers say it is not meant for that.",
      "links": {
       "hf": "https://huggingface.co/meta-llama/Llama-Guard-4-12B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/14",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/17",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/21",
+      "https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/15"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -378,11 +387,15 @@
      "does": "Long-form speech synthesis with multiple speakers in one pass.",
      "good_at": "Podcast-style or chaptered narration with consistent voices.",
      "weak_at": "Heavy for its output; the original Microsoft release was restricted, so rely on mirrors; CUDA-centric.",
-     "people_say": "no thread read",
+     "people_say": "Users ask whether this release is the same as an earlier version, and a reply says it is the same model. A thread reports background noise and music artifacts in generated speech, including with custom voices, and one reply says raising the CFG value sometimes helps.",
      "links": {
       "hf": "https://huggingface.co/vibevoice/VibeVoice-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/vibevoice/VibeVoice-7B/discussions/2",
+      "https://huggingface.co/vibevoice/VibeVoice-7B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -574,11 +587,14 @@
      "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
      "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
      "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-27B (Q4_K_M)",
@@ -667,11 +683,14 @@
      "does": "Dense LLM with a thinking mode; 19.8 GB Q4_K_M file.",
      "good_at": "Step-by-step explanations, rubric-style judging, reasoning.",
      "weak_at": "Slow on Apple Silicon versus MoE; thinking mode costs tokens.",
-     "people_say": "no thread read",
+     "people_say": "One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-32B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-27B (Q4_K_M)",

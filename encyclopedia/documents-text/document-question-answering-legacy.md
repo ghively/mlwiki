@@ -130,7 +130,9 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** Screenshot-parsing pre-trained model fine-tuned for DocVQA, ChartQA, AI2D and screen tasks, using variable-resolution input patches.
 - **Good at:** Handles screenshots, charts and UI as well as documents; permissive licence.
 - **Weak at:** Old; low downloads; replaced by general VLMs.
+- **What people say:** Users ask how to deploy it on SageMaker and how to export it to ONNX, and one reply says the Optimum command line export works. One thread reports an AutoModel load error for the seq2seq class, and another notes the ONNX export of this model was changed recently.
 - **Links:** [Hugging Face](https://huggingface.co/google/pix2struct-docvqa-base)
+- **Discussion:** [1](https://huggingface.co/google/pix2struct-docvqa-base/discussions/1) · [2](https://huggingface.co/google/pix2struct-docvqa-base/discussions/3) · [3](https://huggingface.co/google/pix2struct-docvqa-base/discussions/5)
 - **Popularity:** 43 Hugging Face likes · 955 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35341739) · [2](https://news.ycombinator.com/item?id=33169126) · [3](https://news.ycombinator.com/item?id=43591823)
 
@@ -141,7 +143,9 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **What it does:** Unified document transformer that uses text, image and layout for classification, extraction and QA through one T5-style model.
 - **Good at:** Unified task interface and permissive licence compared with other Microsoft document models.
 - **Weak at:** Needs OCR input; replaced by VLMs.
+- **What people say:** Users ask how to use it for structured extraction from images and scientific articles, and a reply points to tutorial notebooks. One thread reports it scores below LayoutLMv3 on NER, which a reply attributes to the encoder not being pre-trained for discriminative tasks. Another asks for FlashAttention support, and the reply suggests opening an issue on GitHub.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/udop-large) · [Repo](https://github.com/microsoft/unilm)
+- **Discussion:** [1](https://huggingface.co/microsoft/udop-large/discussions/2) · [2](https://huggingface.co/microsoft/udop-large/discussions/7) · [3](https://huggingface.co/microsoft/udop-large/discussions/4) · [4](https://huggingface.co/microsoft/udop-large/discussions/8)
 - **Popularity:** 22,254 GitHub stars · 126 Hugging Face likes · 3,049 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “UDOP adopts an encoder-decoder Transformer architecture based on T5 for document AI tasks like document image classification, document parsing and document visual question answering.” [source](https://huggingface.co/microsoft/udop-large)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “UDOP adopts an encoder-decoder Transformer architecture based on T5 for document AI tasks like document image classification, document parsing and document visual question answering.” “You can use the model for document image classification, document parsing and document visual question answering (DocVQA).” [source](https://huggingface.co/microsoft/udop-large)

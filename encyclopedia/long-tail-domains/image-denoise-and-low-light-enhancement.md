@@ -197,8 +197,9 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **What it does:** A non-local means denoiser in OpenCV for gray and colour images and image sequences, a permissively licensed classical option you can call in one line.
 - **Good at:** Dependency-free denoise inside any OpenCV pipeline; fine for light noise and for preprocessing before OCR or detection.
 - **Weak at:** Softens fine detail and needs a hand-tuned strength.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report that the output looks unchanged after calling fastNlMeansDenoising on a grayscale image, and ask whether a faster alternative such as Gaussian blur would work for real-time use.
 - **Links:** [Repo](https://github.com/opencv/opencv)
+- **Discussion:** [1](https://stackoverflow.com/questions/37915358) · [2](https://stackoverflow.com/questions/36254219)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
 
 ### RawNIND and nind-denoise (Natural Image Noise Dataset models)

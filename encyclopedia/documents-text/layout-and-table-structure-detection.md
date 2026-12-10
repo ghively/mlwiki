@@ -358,9 +358,10 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 - **What it does:** Ultralytics YOLO fine-tunes on DocLayNet that detect 11 classes (text, title, section-header, table, picture, caption, list-item, formula, page header/footer, footnote). A YOLO26 version followed in 2026-03.
 - **Good at:** Very small and fast; permissive licence on the weights.
 - **Weak at:** Needs 1280 px input (quality drops at 640, especially footnotes and captions); note upstream Ultralytics code licence is AGPL.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the YOLO26 version was fine-tuned on the same data, and the author later reports a YOLO26 fine-tune on DocLayNet v1.2. One thread reports an ImportError from a Colab notebook that the author says they do not recall sharing.
 - **Links:** [Hugging Face](https://huggingface.co/Armaggheddon/yolo11-document-layout)
 - **Family** (as declared on Hugging Face): fine-tuned from [Ultralytics/YOLO11](https://huggingface.co/Ultralytics/YOLO11); superseded by [Armaggheddon/yolo26-document-layout](https://huggingface.co/Armaggheddon/yolo26-document-layout)
+- **Discussion:** [1](https://huggingface.co/Armaggheddon/yolo11-document-layout/discussions/1) · [2](https://huggingface.co/Armaggheddon/yolo11-document-layout/discussions/2)
 - **Popularity:** 17 Hugging Face likes · 3,800 recent downloads · licence on record: mit
 
 ### LayoutLMv3 and LayoutXLM

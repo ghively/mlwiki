@@ -61,8 +61,9 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** Flax is a neural network library and ecosystem for JAX. Its NNX API lets you define models as regular Python objects with reference sharing and mutability, and it includes layers, utilities and examples for research.
 - **Good at:** It offers flexibility: you fork an example and modify the training loop rather than add features to a framework. It ships common layers (Linear, Conv, norms, attention, LSTM/GRU cells, Dropout) plus utilities for checkpointing, metrics and replicated training, and it runs on CPUs, GPUs and TPUs through JAX.
 - **Weak at:** It requires JAX and a recent Python (3.12 or later), so it is not a drop-in choice for PyTorch-based workflows. It has two APIs, Linen and the newer NNX, so older tutorials and code may not match current guidance.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how Flax differs from dm-haiku. Others report a 'module flax has no attribute nn' error after version changes, and a JAX GRU that runs much slower than the PyTorch equivalent.
 - **Links:** [Repo](https://github.com/google/flax) · [Home](https://flax.readthedocs.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/67319350) · [2](https://stackoverflow.com/questions/73924768) · [3](https://stackoverflow.com/questions/69767707)
 - **Popularity:** 7,373 GitHub stars · licence on record: Apache-2.0
 
 ### Hugging Face Accelerate
@@ -85,7 +86,9 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** Optax is a gradient processing and optimization library for JAX. It supplies optimizers, loss functions and small composable building blocks for turning gradients into parameter updates.
 - **Good at:** Combining low-level pieces into custom optimizers or other gradient-processing steps, with simple, well-tested implementations that follow the standard equations. It includes many popular optimizers and loss functions that work with jax.grad.
 - **Weak at:** It is not a full training framework: it has no model definitions or training loop, so you pair it with a JAX library such as Flax. It only works within JAX, so PyTorch users need other tools.
+- **What people say:** Users ask how to jit a training step that uses an Optax optimizer defined outside it, and how to freeze part of a Flax nnx model while optimizing the rest. One thread asks how to compute a Hessian-vector product of a Flax network's output.
 - **Links:** [Repo](https://github.com/google-deepmind/optax) · [Home](https://optax.readthedocs.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/73621269) · [2](https://stackoverflow.com/questions/79580101) · [3](https://stackoverflow.com/questions/72479294)
 - **Popularity:** 2,377 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45248105)
 
@@ -96,7 +99,9 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** A high-level library for training and evaluating neural networks in PyTorch. It supplies an engine and event system that replaces hand-written epoch and iteration loops, plus built-in metrics and handlers.
 - **Good at:** Cuts boilerplate compared with pure PyTorch while leaving the user in control, since it works as a library rather than inverting program control. Handlers can be any function and can be filtered, stacked or fired on custom events. It ships ready-made metrics (precision, recall, accuracy, confusion matrix, IoU, regression metrics) that can be composed arithmetically.
 - **Weak at:** It only works with PyTorch, so it is no help for JAX or Flax projects. Users still write their own training step, so it is less turnkey than frameworks that automate the whole loop.
+- **What people say:** Users ask how to train with optimizers such as torch.optim LBFGS inside Ignite's engine. Other questions cover reloading an Ignite checkpoint to run single images when the saved model fails on a batch-sized input shape, and how to use a scikit-learn F1 score as a custom metric.
 - **Links:** [Repo](https://github.com/pytorch/ignite) · [Home](https://pytorch-ignite.ai)
+- **Discussion:** [1](https://stackoverflow.com/questions/57806980) · [2](https://stackoverflow.com/questions/79925632) · [3](https://stackoverflow.com/questions/68159503)
 - **Popularity:** 4,809 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=23820682) · [2](https://news.ycombinator.com/item?id=20621660) · [3](https://news.ycombinator.com/item?id=24241837) · [4](https://news.ycombinator.com/item?id=24538527)
 
@@ -120,7 +125,9 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** skorch is a scikit-learn compatible neural network library that wraps PyTorch, so PyTorch modules can be trained through familiar estimator classes such as NeuralNetClassifier with fit and predict_proba.
 - **Good at:** It works inside scikit-learn Pipelines and GridSearchCV, and adds built-in callbacks for learning rate scheduling, early stopping, checkpointing, parameter freezing, custom scoring and progress bars. It also integrates with GPyTorch for Gaussian processes and with Hugging Face.
 - **Weak at:** The project is in a low development stage, with feature development stopped and only occasional additions, so it is not the pick for the newest training features. It also needs a separately installed PyTorch, and for large-scale or distributed training a dedicated trainer such as Lightning is usually a better fit.
+- **What people say:** Users ask how to pass a PyTorch TensorDataset to skorch with cross-validation, which raises a stratified CV error unless y is passed explicitly. Others report a TypeError from take() when passing numpy arrays, and ask how to pass the input dimension through fit.
 - **Links:** [Repo](https://github.com/skorch-dev/skorch)
+- **Discussion:** [1](https://stackoverflow.com/questions/56490278) · [2](https://stackoverflow.com/questions/57179394) · [3](https://stackoverflow.com/questions/60005715)
 - **Popularity:** 6,186 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=30474281) · [2](https://news.ycombinator.com/item?id=30491568)
 

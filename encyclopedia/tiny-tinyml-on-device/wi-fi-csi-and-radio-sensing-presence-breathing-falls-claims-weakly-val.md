@@ -90,7 +90,9 @@ No independently validated open model for breathing, fall detection or pose; no 
 - **What it does:** Firmware patch to extract CSI from Broadcom Wi-Fi chips such as the Raspberry Pi's built-in radio, with community decoders (nexcsi, picsi) and a visualiser.
 - **Good at:** Cheap CSI capture on Raspberry Pi 4 and phone-class Broadcom chips for research.
 - **Weak at:** Chip- and firmware-version specific; tooling is research-grade.
+- **What people say:** One thread asks how to stream Nexmon CSI captures live from a phone to a PC over USB instead of writing tcpdump captures to a file.
 - **Links:** [Repo](https://github.com/seemoo-lab/nexmon_csi)
+- **Discussion:** [1](https://stackoverflow.com/questions/76502973)
 - **Popularity:** 485 GitHub stars
 - **Discussions that name it:** [1](https://github.com/seemoo-lab/nexmon_csi/issues/137) · [2](https://github.com/seemoo-lab/nexmon_csi/issues/350) · [3](https://github.com/seemoo-lab/nexmon_csi/issues/133)
 

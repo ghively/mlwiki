@@ -115,8 +115,9 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** General-purpose research archive where datasets, model weights and code are published as versioned records, each with its own DataCite DOI, and reachable by open APIs and OAI-PMH.
 - **Good at:** Citable, permanent copies of research datasets and weights; versioning so a cited version never changes; accepts any format and discipline.
 - **Weak at:** Discovery and search are basic; no previews or loaders for ML; in 2026 slowdowns and failed downloads from heavy bot traffic led to tighter rate limits for automated use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to archive a new GitHub release so the Zenodo record shows the latest version, and how to get a DOI for a non-GitHub repository. One thread reports HTTP 429 errors when using wget on a large Zenodo download.
 - **Links:** [Repo](https://github.com/zenodo/zenodo) · [Home](https://about.zenodo.org/)
+- **Discussion:** [1](https://stackoverflow.com/questions/69879847) · [2](https://stackoverflow.com/questions/33882099) · [3](https://stackoverflow.com/questions/67983375)
 
 ## Where to watch
 

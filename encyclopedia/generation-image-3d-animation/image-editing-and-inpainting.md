@@ -60,9 +60,10 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Unified multimodal model that understands, generates and edits images; 14.7B total params means ~29 GB at bf16, so use an 8-bit or compressed build to land under 28 GB (not verified here).
 - **Good at:** One model for chat, generation and editing.
 - **Weak at:** bf16 just exceeds the band; quantised builds not verified.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a smaller 1.5B variant for development, and maintainers say it is not planned because it was not well optimized. Several threads ask for a GGUF version and a hosted demo, and one user says the official hosted demo lacked features. One thread claims the model is malware with no supporting evidence, and commenters ask for proof.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
+- **Discussion:** [1](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/1) · [2](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/21) · [3](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/5) · [4](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/discussions/3)
 - **Popularity:** 1,225 Hugging Face likes · 10,014 recent downloads · licence on record: apache-2.0
 
 ### BFS Best Face/Head Swap LoRAs
@@ -119,9 +120,10 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Inpainting and outpainting model on the 12B FLUX transformer.
 - **Good at:** Clean mask inpainting and outpainting.
 - **Weak at:** Non-commercial; single-task.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to train LoRAs or fine-tune the fill model, and one reply reports a community trainer working on a consumer GPU, while another reports blurrier inpainting from a home-made training script. Requests for LoRA extracts and GGUF quants recur. One thread reports a state_dict loading error that was fixed by updating ComfyUI.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [CatVTON-FLUX](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#catvton-flux)
+- **Discussion:** [1](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/26) · [2](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/31) · [3](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/2) · [4](https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev/discussions/1)
 - **Popularity:** 1,410 Hugging Face likes · 52,482 recent downloads · licence on record: other
 
 ### FLUX.1-Kontext-dev (bf16)

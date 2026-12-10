@@ -27,8 +27,11 @@
    ],
    "entries": [
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "Users ask whether NVIDIA DeepStream can run on Windows Server, or whether models trained with it can run inference on Windows. The questions are about Docker and non-Docker options.",
+     "community_links": [
+      "https://stackoverflow.com/questions/63031851",
+      "https://stackoverflow.com/questions/69296455"
+     ],
      "name": "NVIDIA DeepStream SDK",
      "org": "NVIDIA",
      "kind": "tool-app",
@@ -45,7 +48,8 @@
      "weak_at": "Works only on NVIDIA hardware. Parts of the stack remain closed binaries, so behaviour cannot be fully inspected.",
      "links": {
       "home": "https://docs.nvidia.com/metropolis/deepstream/9.1/index.html"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "people_say": "",
@@ -121,8 +125,10 @@
      }
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "One thread asks how to pass numpy frames, rather than a video path, device id or RTSP stream, as the video_reference of an InferencePipeline.",
+     "community_links": [
+      "https://stackoverflow.com/questions/78155915"
+     ],
      "name": "Roboflow Inference",
      "org": "Roboflow",
      "kind": "tool-app",
@@ -141,7 +147,8 @@
      "links": {
       "repo": "https://github.com/roboflow/inference",
       "home": "https://inference.roboflow.com/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "people_say": "",
@@ -367,8 +374,10 @@
      }
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "One thread reports that the NNI web UI shows nothing once a trial finishes and asks where to find the output afterwards.",
+     "community_links": [
+      "https://stackoverflow.com/questions/58190002"
+     ],
      "name": "Microsoft NNI (Neural Network Intelligence)",
      "org": "Microsoft",
      "kind": "library",
@@ -386,7 +395,8 @@
      "weak_at": "The latest PyPI release dates from September 2023, so compatibility with newer PyTorch versions should be tested first.",
      "links": {
       "home": "https://nni.readthedocs.io/en/stable/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "people_say": "",

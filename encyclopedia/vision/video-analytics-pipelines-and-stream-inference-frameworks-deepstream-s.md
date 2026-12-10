@@ -91,8 +91,9 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 - **What it does:** A GStreamer-based SDK for multi-stream video inference on NVIDIA GPUs and Jetson boards, with reference applications and plugins.
 - **Good at:** Many camera streams per GPU, hardware decode and encode, and a large library of sample applications.
 - **Weak at:** Works only on NVIDIA hardware. Parts of the stack remain closed binaries, so behaviour cannot be fully inspected.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether NVIDIA DeepStream can run on Windows Server, or whether models trained with it can run inference on Windows. The questions are about Docker and non-Docker options.
 - **Links:** [Home](https://docs.nvidia.com/metropolis/deepstream/9.1/index.html)
+- **Discussion:** [1](https://stackoverflow.com/questions/63031851) · [2](https://stackoverflow.com/questions/69296455)
 
 ### Roboflow Inference
 
@@ -101,8 +102,9 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 - **What it does:** A self-hosted server and Python package that runs computer-vision models and multi-step workflows behind an HTTP API.
 - **Good at:** Turning a trained model into a local endpoint with a workflow layer for detection, tracking and filtering.
 - **Weak at:** Model licences differ from the code licence, so each model must be checked before commercial use. Some features need the Enterprise add-on.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how to pass numpy frames, rather than a video path, device id or RTSP stream, as the video_reference of an InferencePipeline.
 - **Links:** [Repo](https://github.com/roboflow/inference) · [Home](https://inference.roboflow.com/)
+- **Discussion:** [1](https://stackoverflow.com/questions/78155915)
 - **Popularity:** 2,506 GitHub stars
 
 ### Savant

@@ -98,9 +98,10 @@ No small open model with a published, independent track record on real alert str
 - **What it does:** A Llama-based cybersecurity model with continued pretraining on security text plus instruction tuning, with community GGUF builds and a reasoning variant.
 - **Good at:** General security Q and A and log or alert explanation.
 - **Weak at:** Less activity than Foundation-Sec; licence stacking is ambiguous.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports about 30 minutes to load and about 40 minutes per response, much slower than Llama 3.1 8B. A maintainer asks for reproducible code and environment details.
 - **Links:** [Hugging Face](https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged)
 - **Family** (as declared on Hugging Face): fine-tuned from [trendmicro-ailab/Llama-Primus-Base](https://huggingface.co/trendmicro-ailab/Llama-Primus-Base)
+- **Discussion:** [1](https://huggingface.co/trendmicro-ailab/Llama-Primus-Merged/discussions/1)
 - **Popularity:** 16 Hugging Face likes · 699 recent downloads · licence on record: mit
 
 ### OpenSearch Anomaly Detection

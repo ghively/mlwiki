@@ -45,12 +45,17 @@
      "does": "Audio language model with an instruction-tuned variant. It takes speech, sound and music as input and answers text instructions about them. The maker describes its pretraining as covering more than one hundred million hours of audio.",
      "good_at": "Following written instructions across a range of audio tasks, according to the maker's model card and demo page.",
      "weak_at": "At 7B it is large for a laptop. The footprint is the bf16 weight estimate; no quantized build was checked.",
-     "people_say": "",
+     "people_say": "Users ask whether training code is released, and a reply links a separate training repository. One thread reports that the Gradio web UI on Linux shows no microphone and keeps the record button disabled, and the suggested fix is an SSL setup for non-localhost access. Users also ask when vision support will arrive.",
      "links": {
       "hf": "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct",
       "home": "https://xiaomimimo.github.io/MiMo-Audio-Demo"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/2",
+      "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/5",
+      "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Music Flamingo (2601 release)",
@@ -67,13 +72,16 @@
      "does": "Large audio-language model for music understanding. It answers questions about songs and instrumentals and writes captions that cover harmony, structure, timbre and lyrics.",
      "good_at": "Long-form songs and reasoning over music, according to the model card.",
      "weak_at": "Non-commercial research licence only. It is focused on music, so speech questions fall outside its scope.",
-     "people_say": "",
+     "people_say": "Users ask whether the model still works after the transformers pull request was closed, and the reply says the install must use a specific branch while the changes sit in two open pull requests.",
      "links": {
       "hf": "https://huggingface.co/nvidia/music-flamingo-2601-hf",
       "paper": "https://arxiv.org/abs/2511.10289",
       "home": "https://research.nvidia.com/labs/adlr/MF/"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/nvidia/music-flamingo-2601-hf/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -128,12 +136,15 @@
      "does": "Speech-language model that aligns text tokens one to one with acoustic tokens in a single stream, used here for text-to-speech generation. The Hub collection also holds a codec and a multilingual 3B variant.",
      "good_at": "Keeping text and speech synchronised in one stream, according to the maker's paper summary.",
      "weak_at": "Carries Llama usage terms rather than a plain open-source licence. No quantized build was checked.",
-     "people_say": "",
+     "people_say": "One thread raises a licensing question, because the TADA models derive from Llama 3.2 and the README may not state that the Llama 3.2 Community License applies alongside MIT. The thread asks for clearer licence wording in the README.",
      "links": {
       "hf": "https://huggingface.co/HumeAI/tada-1b",
       "paper": "https://arxiv.org/abs/2602.23068"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/HumeAI/tada-1b/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLM-TTS",
@@ -150,13 +161,17 @@
      "does": "Zero-shot text-to-speech that clones a voice from a short prompt recording. A language model produces speech tokens and a flow-matching model renders the waveform. It supports streaming inference and phoneme input for pronunciation control.",
      "good_at": "Emotional control through reinforcement-learning rewards and pronunciation control with phoneme input, according to the model card.",
      "weak_at": "The model card read here does not state the weight size, so memory needs are unknown.",
-     "people_say": "",
+     "people_say": "Users ask whether GLM-TTS runs on Windows, and one reply points to a community install script through Pinokio. One thread reports that a file was flagged as suspicious by a scanner, and the reply calls it a false positive.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-TTS",
       "paper": "https://arxiv.org/abs/2512.14291",
       "home": "https://audio.z.ai/"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zai-org/GLM-TTS/discussions/6",
+      "https://huggingface.co/zai-org/GLM-TTS/discussions/8"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -181,11 +196,15 @@
      "does": "Voice isolation model for 48 kHz speech recordings and live audio. The offline model works on whole recordings; the realtime model is causal with 20 ms of look-ahead for streams. Both separate the voice from background noise.",
      "good_at": "Keeping the speaker's voice intact while removing noise, and giving a residual signal that can be used for vocal and music separation, according to the model card.",
      "weak_at": "Built for speech. The card does not claim general sound separation.",
-     "people_say": "",
+     "people_say": "One thread reports that v1 leaves much of the room echo behind on reverberant audio, and the maintainers say dereverberation will be handled by a separate restoration model. Users report very slow runs on Windows, which a maintainer traces to a CPU-only PyTorch install, and one user says reinstalling a CUDA build fixed it.",
      "links": {
       "hf": "https://huggingface.co/inworld/voice-isolator"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/inworld/voice-isolator/discussions/3",
+      "https://huggingface.co/inworld/voice-isolator/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -209,11 +228,15 @@
      "does": "Compact speech recognition model for real-world audio. The model card puts its focus on Mandarin, English and Cantonese, and on very quiet speech.",
      "good_at": "Cantonese and other Chinese dialects, and low-volume speech, according to the model card.",
      "weak_at": "The card covers Mandarin, English and Cantonese. Other languages are not documented there, so check each one before use.",
-     "people_say": "",
+     "people_say": "Users welcome the MIT-licensed release and ask for a larger model in the series. One thread asked for a Jinja template file, and the maintainers say it was added.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/2",
+      "https://huggingface.co/zai-org/GLM-ASR-Nano-2512/discussions/3"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

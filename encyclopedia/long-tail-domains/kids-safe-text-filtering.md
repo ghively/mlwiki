@@ -170,8 +170,9 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **What it does:** Multimodal safety classifier that labels prompts and replies against a hazard taxonomy.
 - **Good at:** Moderating text and images against a configurable policy.
 - **Weak at:** Policy is adult-oriented, not tuned for children; heavy next to 1-4B filters.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report errors running Llama Guard 4 with vLLM and with transformers, including a ZeroDivisionError and a TypeError in the cache code, and one thread says a specific preview build of transformers got the example running. Users ask how to apply custom safety categories, since the category-passing method used with the earlier Llama Guard 3 appears to no longer work as expected. One thread asks whether it can classify image-only inputs, and maintainers say it is not meant for that.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
+- **Discussion:** [1](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/14) · [2](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/17) · [3](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/21) · [4](https://huggingface.co/meta-llama/Llama-Guard-4-12B/discussions/15)
 - **Popularity:** 141 Hugging Face likes · 169,163 recent downloads · licence on record: other
 
 ### Microsoft Presidio

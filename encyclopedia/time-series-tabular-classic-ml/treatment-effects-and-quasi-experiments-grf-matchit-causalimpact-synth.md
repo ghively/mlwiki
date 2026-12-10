@@ -42,7 +42,9 @@ Every estimate rests on assumptions about the design that software cannot verify
 - **What it does:** An R package that estimates the causal effect of a designed intervention on a time series using a Bayesian structural time-series model. It predicts how the response metric would have evolved after the intervention had it not occurred, using control series as predictors.
 - **Good at:** Useful when a randomized experiment is not available, such as measuring extra daily clicks from an advertising campaign. It builds the counterfactual from control time series that were not affected by the intervention.
 - **Weak at:** Valid results depend on strong assumptions: the control series must be unaffected by the intervention, and their relation to the treated series must stay stable after it. It is built for a single treated time series with a pre/post intervention, so it fits poorly for many treated units or settings with no good control series.
+- **What people say:** Users report install problems for the R package, including the Boom 0.9 dependency failing to compile on Ubuntu 18.04, and ask how to get R working from a Windows command prompt. Other questions ask how to constrain predictions from the model, and why summary() raises an AttributeError in a Python run on a grouped time series.
 - **Links:** [Repo](https://github.com/google/CausalImpact)
+- **Discussion:** [1](https://stackoverflow.com/questions/26020334) · [2](https://stackoverflow.com/questions/56636975) · [3](https://stackoverflow.com/questions/30303680) · [4](https://stackoverflow.com/questions/73021255)
 - **Popularity:** 1,868 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/google/CausalImpact/issues/22) · [2](https://github.com/google/CausalImpact/issues/32) · [3](https://github.com/google/CausalImpact/issues/11) · [4](https://github.com/google/CausalImpact/pull/29)
 
@@ -97,7 +99,9 @@ Every estimate rests on assumptions about the design that software cannot verify
 - **What it does:** A Python library that extends statsmodels with panel data regression, instrumental variable estimators, system regression and linear factor asset pricing models. It works with NumPy, pandas or xarray data and supports formula-based model specification.
 - **Good at:** Covers a wide set of econometric estimators in one package: fixed and random effects panels, 2SLS, LIML, GMM and JIVE, and SUR/3SLS. It also includes specification tests such as Hausman and Cragg-Donald, and clustered covariance options.
 - **Weak at:** It only fits linear models, so it is not suited to flexible nonparametric or machine-learning estimation of heterogeneous treatment effects (grf-style). It also does not cover IV panel models or dynamic panel models, which are listed as not started.
+- **What people say:** Users ask how to export linearmodels panel regression results to LaTeX with significance stars and without confidence intervals. One thread reports that stargazer rejects linearmodels fitted models with a 'Please use trained OLS models' error.
 - **Links:** [Repo](https://github.com/bashtage/linearmodels) · [Home](https://bashtage.github.io/linearmodels/)
+- **Discussion:** [1](https://stackoverflow.com/questions/46279576) · [2](https://stackoverflow.com/questions/60620142)
 - **Popularity:** 1,087 GitHub stars · licence on record: NCSA
 - **Discussions that name it:** [1](https://github.com/bashtage/linearmodels/issues/130) · [2](https://github.com/bashtage/linearmodels/issues/176) · [3](https://github.com/bashtage/linearmodels/issues/477)
 
@@ -119,7 +123,9 @@ Every estimate rests on assumptions about the design that software cannot verify
 - **What it does:** rdrobust is a package for Python, R and Stata that estimates and runs inference for regression discontinuity designs using local polynomial methods. It also includes data-driven bandwidth selection and RD plots based on binned means and local polynomial fits.
 - **Good at:** It offers robust bias-corrected inference and data-driven bandwidth selection, and it supports covariates in RD designs. It is available in three languages and comes with replication examples and sample data.
 - **Weak at:** It only covers regression discontinuity designs, so it does not suit other quasi-experimental settings such as synthetic control or matching. Its results depend on the RD assumptions holding, and it works best with enough observations near the cutoff.
+- **What people say:** One thread reports a 'leading minor ... not positive definite' Cholesky error when state dummy variables are passed as covariates to rdrobust.
 - **Links:** [Repo](https://github.com/rdpackages/rdrobust) · [Home](https://rdpackages.github.io)
+- **Discussion:** [1](https://stackoverflow.com/questions/64520211)
 - **Popularity:** 100 GitHub stars
 - **Discussions that name it:** [1](https://github.com/rdpackages/rdrobust/issues/20) · [2](https://github.com/rdpackages/rdrobust/pull/11)
 
@@ -130,7 +136,9 @@ Every estimate rests on assumptions about the design that software cannot verify
 - **What it does:** An R package (with Stata and Python versions) that runs sensitivity analysis for OLS regression estimates, extending the omitted variable bias framework to show how much unobserved confounders could change a result.
 - **Good at:** Reports robustness values, partial R2 and bounds benchmarked against observed covariates, plus bias contour plots and ready-made LaTeX or HTML tables for reporting.
 - **Weak at:** It only covers linear regression (OLS) and does not estimate treatment effects or build comparison groups itself, so for matching, synthetic control or flexible effect estimation use MatchIt, grf or CausalImpact.
+- **What people say:** One question asks how to run sensemakr's sensitivity analysis on a model fitted with fixest's feols rather than lm.
 - **Links:** [Repo](https://github.com/carloscinelli/sensemakr) · [Home](https://carloscinelli.com/sensemakr/)
+- **Discussion:** [1](https://stackoverflow.com/questions/78363310)
 - **Popularity:** 100 GitHub stars
 - **Discussions that name it:** [1](https://github.com/carloscinelli/sensemakr/issues/8) · [2](https://github.com/carloscinelli/sensemakr/pull/53) · [3](https://github.com/carloscinelli/sensemakr/issues/3) · [4](https://github.com/carloscinelli/sensemakr/issues/51) · [5](https://github.com/carloscinelli/sensemakr/issues/14)
 
@@ -152,7 +160,9 @@ Every estimate rests on assumptions about the design that software cannot verify
 - **What it does:** A Python implementation of Google's CausalImpact built on TensorFlow Probability. It fits a Bayesian structural time-series model on pre-intervention data, predicts the counterfactual for the post-period, and compares it with what was observed to estimate the intervention's effect.
 - **Good at:** Gives a summary, a written report and a plot of absolute and relative effects with credible intervals from a simple call using the series, covariates and pre/post periods. Defaults to faster variational inference, with Hamiltonian Monte Carlo available when precision matters, and it produces results the authors describe as equivalent to the R package.
 - **Weak at:** Fitting can be slow: complex series can take minutes with variational inference, and HMC on long or seasonal series can take an hour or more even on a GPU. It also needs TensorFlow and TensorFlow Probability, which is heavy for a single analysis, and like any CausalImpact method it relies on covariates unaffected by the intervention and on stable pre-period relationships.
+- **What people say:** Users ask how to make tfcausalimpact results reproducible across runs, how to save its plot from the Python package, and how to read the p-value as a variable rather than from the text summary.
 - **Links:** [Repo](https://github.com/WillianFuks/tfcausalimpact)
+- **Discussion:** [1](https://stackoverflow.com/questions/69257795) · [2](https://stackoverflow.com/questions/71168478) · [3](https://stackoverflow.com/questions/77872291)
 - **Popularity:** 683 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/WillianFuks/tfcausalimpact/issues/98) · [2](https://github.com/WillianFuks/tfcausalimpact/issues/55) · [3](https://github.com/WillianFuks/tfcausalimpact/issues/21)
 
@@ -185,7 +195,9 @@ Every estimate rests on assumptions about the design that software cannot verify
 - **What it does:** A Python epidemiology analysis package that works on pandas data frames. It computes basic epidemiologic measures, draws plots, and implements causal inference estimators such as IPTW, AIPTW, g-formula, TMLE and generalizability/transportability methods.
 - **Good at:** Covers a wide range of epidemiology and causal estimators in one package, including g-formula variants, doubly robust AIPTW and TMLE with optional sklearn learners, plus handy measures, forest plots and Table 1 tools. It has tutorials for epidemiologists.
 - **Weak at:** It is not built for quasi-experimental designs such as synthetic control, matching or causal forests, so grf, MatchIt or CausalImpact fit those better. Its scope is aimed at classic epidemiology workflows rather than general-purpose machine learning.
+- **What people say:** One thread asks how to compute a p-value for a risk ratio from zEpid's RiskRatio results in Python, using the package's standard error output.
 - **Links:** [Repo](https://github.com/pzivich/zEpid) · [Home](http://zepid.readthedocs.org)
+- **Discussion:** [1](https://stackoverflow.com/questions/70778082)
 - **Popularity:** 160 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/pzivich/zEpid/issues/101) · [2](https://github.com/pzivich/zEpid/pull/131)
 

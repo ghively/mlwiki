@@ -69,8 +69,9 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **What it does:** A time-series foundation model for finance that replaces attention with a causal 1D convolution for time mixing and a pooling MLP for variate mixing, so cost grows linearly with length and number of series; pretrained on a synthetic financial corpus with heavy tails and regime shifts.
 - **Good at:** Zero-shot forecasting of many series at once with low compute.
 - **Weak at:** Custom non-Apache licence; brand new.
-- **Research note (no link, unverified):** Too recent for community threads; the card positions it against Chronos, Moirai, TimesFM and TiRex.
+- **What people say:** One thread asks for a live forward-only evaluation and questions a model card claim that the model is the only finance-pretrained time-series model. The maintainers reply that the claim needs a correction.
 - **Links:** [Hugging Face](https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0) · [Repo](https://github.com/LGAI-Research/EXAONE-Forecast) · [Paper](https://arxiv.org/abs/2609.04239)
+- **Discussion:** [1](https://huggingface.co/LG-AI-Research/EXAONE-Forecast-for-Finance-1.0/discussions/1)
 - **Popularity:** 16 GitHub stars · 11 Hugging Face likes · 3,043 recent downloads · licence on record: other
 
 ### Fin-R1

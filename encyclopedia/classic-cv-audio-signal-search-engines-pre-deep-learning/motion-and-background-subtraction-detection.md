@@ -271,7 +271,9 @@ No open, general neural background subtractor works across cameras without per-s
 - **What it does:** Pixel-level change detectors that combine colour and local binary similarity patterns with self-adjusting thresholds; strong pre-deep-learning references for tough scenes.
 - **Good at:** Handle illumination change and camouflage better than basic mixture models, available in BGSLibrary for OpenCV 4.
 - **Weak at:** Heavier on CPU than MOG2 and no longer developed.
+- **What people say:** One Stack Overflow question asks how to feed a six-channel image, made from a frame and its SuBSENSE background, into a Keras CNN, after OpenCV could not save such an image.
 - **Links:** [Repo](https://github.com/andrewssobral/bgslibrary)
+- **Discussion:** [1](https://stackoverflow.com/questions/60425531)
 - **Popularity:** 2,279 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The BGSLibrary (Background Subtraction Library) is a comprehensive C++ framework designed for background subtraction in computer vision applications, particularly for detecting moving objects in video streams.” [source](https://github.com/andrewssobral/bgslibrary)
 - **Discussions that name it:** [1](https://github.com/andrewssobral/bgslibrary/issues/181) · [2](https://github.com/andrewssobral/bgslibrary/issues/44) · [3](https://github.com/andrewssobral/bgslibrary/issues/104) · [4](https://github.com/andrewssobral/bgslibrary/issues/72) · [5](https://github.com/andrewssobral/bgslibrary/issues/39)

@@ -303,8 +303,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Compact MIT-licensed instruct model aimed at reasoning and instruction following.
 - **Good at:** Short-document summaries and extraction on CPU or small GPUs.
 - **Weak at:** Older than the 2026 families; weaker on multilingual input.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report load failures tied to the rope scaling config, including a ValueError in Hugging Face Inference Endpoints, and one reports a similar error in llama.cpp. Others report an ImportError for LossKwargs with some transformers versions, and a SageMaker TGI deployment failing its health check.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-4-mini-instruct)
+- **Discussion:** [1](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/1) · [2](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/22) · [3](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/39) · [4](https://huggingface.co/microsoft/Phi-4-mini-instruct/discussions/30)
 - **Popularity:** 889 Hugging Face likes · 300,316 recent downloads · licence on record: mit
 
 ### PyTextRank
@@ -354,9 +355,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Dense general model with thinking mode, usable for summarisation, extraction and rewriting.
 - **Good at:** Long document summaries, JSON extraction.
 - **Weak at:** Dense 32B is slower than the A3B MoE.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks whether vLLM can load Qwen3 GGUF files and reports a validation error that the GGUF architecture is not supported in that vLLM version. The thread has no confirmed fix.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-32B-GGUF/discussions/3)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-4B-Instruct-2507
@@ -444,8 +446,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BART-large-CNN further tuned on the SAMSum chat-summary dataset; a standard example in Hugging Face and SageMaker tutorials.
 - **Good at:** Messenger-style conversation summaries.
 - **Weak at:** Short chat only; not meant for long documents.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users report a truncated final sentence when a max length is set, and an 'index out of range' error on large inputs. Others ask how to load the model offline behind a firewall, which a reply answers by saving the repository to a local directory.
 - **Links:** [Hugging Face](https://huggingface.co/philschmid/bart-large-cnn-samsum)
+- **Discussion:** [1](https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/8) · [2](https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/12) · [3](https://huggingface.co/philschmid/bart-large-cnn-samsum/discussions/5)
 - **Popularity:** 268 Hugging Face likes · 44,574 recent downloads · licence on record: mit
 
 ### BertSum / bert-extractive-summarizer
@@ -504,8 +507,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** AllenAI's 16K-token LED fine-tuned on BookSum; AllenAI also published LED checkpoints for arXiv and PubMed.
 - **Good at:** Long-input abstractive summaries where a long-context seq2seq is wanted.
 - **Weak at:** Heavier than LongT5-base and superseded by LLMs with longer context.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask about the hardware needed to run it, and one reports out-of-memory errors when partitioning training across four V100 GPUs with DeepSpeed. Another reports that summaries of financial reports get key numbers wrong after fine-tuning, and asks for workarounds.
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/led-large-book-summary) · [Paper](https://arxiv.org/abs/2004.05150)
+- **Discussion:** [1](https://huggingface.co/pszemraj/led-large-book-summary/discussions/1) · [2](https://huggingface.co/pszemraj/led-large-book-summary/discussions/20) · [3](https://huggingface.co/pszemraj/led-large-book-summary/discussions/19)
 - **Popularity:** 121 Hugging Face likes · 4,557 recent downloads · licence on record: apache-2.0
 
 ### MEETING_SUMMARY (BART-large fine-tune)
@@ -515,8 +519,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BART-large tuned on dialogue and meeting-style data; sibling checkpoints combine SAMSum, DialogSum and AMI.
 - **Good at:** Short dialogue and meeting-chat summaries on CPU.
 - **Weak at:** Short context, no speaker or action-item structure, outclassed by LFM2-Transcript and 4B+ LLMs.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several threads report a token-length error on inputs longer than the model's 1024-token limit, including one where the same text works in the hosted inference API. Users also ask how to lengthen summaries, and a reply says the output length would need retraining.
 - **Links:** [Hugging Face](https://huggingface.co/knkarthick/MEETING_SUMMARY)
+- **Discussion:** [1](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/12) · [2](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/6) · [3](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/9) · [4](https://huggingface.co/knkarthick/MEETING_SUMMARY/discussions/2)
 - **Popularity:** 199 Hugging Face likes · 52,135 recent downloads · licence on record: apache-2.0
 
 ### mT5 multilingual XL-Sum

@@ -96,9 +96,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 3B hybrid model from IBM Granite 4.0 that mixes state-space and attention layers.
 - **Good at:** Permissive licence, low memory use and lower memory growth on long inputs than a pure transformer of the same size.
 - **Weak at:** Small model; hybrid architecture needs a runtime that supports it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports weak German summarization of long inputs with a GGUF Q8 build, including repeated text and answers in English.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-h-micro)
 - **Family** (as declared on Hugging Face): others here built on it: [Sentinel PII Redaction (Granite 4.0 Micro)](../documents-text/pii-detection-and-scrubbing.md#sentinel-pii-redaction-granite-40-micro)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-h-micro/discussions/2)
 
 ### Granite 4.0 Micro
 
@@ -107,8 +108,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 3B dense transformer from IBM Granite 4.0.
 - **Good at:** Permissive licence and enterprise-oriented instruction following at a small size.
 - **Weak at:** Limited depth on open-ended reasoning.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks why the model uses the GraniteMoeHybridForCausalLM architecture, since the reporter found that faster inference frameworks such as optimum-nvidia and exllamav2 reject it while plain transformers runs.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-micro)
+- **Discussion:** [1](https://huggingface.co/ibm-granite/granite-4.0-micro/discussions/4)
 - **Popularity:** 275 Hugging Face likes · 19,441 recent downloads · licence on record: apache-2.0
 
 ### Hermes 4 14B
@@ -118,8 +120,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 14B fine-tune of a Qwen3 base with a hybrid reasoning style and a focus on steerable chat.
 - **Good at:** Steerable instruction following and tool use under Apache-2.0.
 - **Weak at:** Fine-tune of a base model, so inherits that model's limits; quality depends on the system prompt.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread questions the refusal behavior, arguing that the card's claims about not refusing prompts do not match the model's behavior, and questions the benchmark the card uses. Other threads ask whether a 30B-A3B version is planned and whether a coder variant will be released; one reports repeated text in generated code.
 - **Links:** [Hugging Face](https://huggingface.co/NousResearch/Hermes-4-14B)
+- **Discussion:** [1](https://huggingface.co/NousResearch/Hermes-4-14B/discussions/4) · [2](https://huggingface.co/NousResearch/Hermes-4-14B/discussions/2) · [3](https://huggingface.co/NousResearch/Hermes-4-14B/discussions/1)
 
 ### LFM2-8B-A1B
 
@@ -162,8 +165,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 7B instruction model in the OLMo 3 family, released with open training details.
 - **Good at:** Apache-2.0 licence with published training information; suitable for research and private use.
 - **Weak at:** Smaller models in other families are often stronger at chat for their size.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that save_pretrained failed until the generation config included do_sample set to true, and the maintainers say this was fixed.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/Olmo-3-7B-Instruct)
+- **Discussion:** [1](https://huggingface.co/allenai/Olmo-3-7B-Instruct/discussions/4)
 
 ### Phi-4-reasoning-plus
 
@@ -395,9 +399,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 12B chat model from Mistral AI, released with NVIDIA, under Apache-2.0.
 - **Good at:** Permissive licence and a 12B size that fits a 12 GB card in 4-bit form.
 - **Weak at:** Older generation; newer models in the 12B to 14B range are generally preferred.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the system prompt should go in the last user message, since the model seems confused by it. One thread reports that the chat template fails for user-assistant-user sequences after tool-calling support was added. Others report hosted inference timeouts and a bitsandbytes error when loading a merged model in Colab.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407)
 - **Family** (as declared on Hugging Face): others here built on it: [Rocinante-X-12B-v1](../mid-size-single-job-llms/creative-writing-and-roleplay.md#rocinante-x-12b-v1)
+- **Discussion:** [1](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/47) · [2](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/83) · [3](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/61) · [4](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/78)
 
 ### OLMo 2 7B Instruct (1124)
 
@@ -406,8 +411,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** The earlier 7B OLMo 2 instruction model with open training data and code.
 - **Good at:** Permissive licence and transparent training documentation.
 - **Weak at:** Superseded by OLMo 3; footprint not measured here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports a 'Unrecognized model' ValueError with a specific transformers and torch version, which the reporter found to be an environment problem in the evaluation setup.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct)
+- **Discussion:** [1](https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct/discussions/1)
 
 ## Where to watch
 

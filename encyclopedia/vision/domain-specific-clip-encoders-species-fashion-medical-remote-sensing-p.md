@@ -71,8 +71,9 @@ No fine-tuned open CLIP for several domains (food, art, industrial parts, retail
 - **What it does:** A 3D vision and language encoder trained on chest CT scans and their radiology reports. It supports text-prompted classification and other chest CT downstream tasks.
 - **Good at:** Joint encoding of chest CT volumes and report text for zero-shot style classification.
 - **Weak at:** The card states it is for research only and not for clinical practice. Limited to chest CT.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask how to reproduce the CT-RATE retrieval results, and the maintainers describe the report-filtering steps for the validation split. A Hydra initialization conflict when the package runs inside other applications was fixed in a newer release. Users ask about report generation and probe weights, and the maintainers say neither will be released.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/colipri)
+- **Discussion:** [1](https://huggingface.co/microsoft/colipri/discussions/6) · [2](https://huggingface.co/microsoft/colipri/discussions/5) · [3](https://huggingface.co/microsoft/colipri/discussions/4) · [4](https://huggingface.co/microsoft/colipri/discussions/8)
 
 ### CONCH / CONCH-Z
 

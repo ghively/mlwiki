@@ -366,11 +366,16 @@
      "does": "Python suites of checks for data integrity, train-test drift and model performance on tabular, NLP and vision data.",
      "good_at": "Ready-made suites with HTML reports; covers data and model checks together.",
      "weak_at": "No release since December 2024; AGPL is a hurdle for some companies.",
-     "people_say": "",
+     "people_say": "Users ask how to pull the problematic columns out of failed checks in a suite result, and report an AttributeError ('Styler' object has no attribute 'render') when running full_suite in a notebook.",
      "links": {
       "repo": "https://github.com/deepchecks/deepchecks",
       "home": "https://pypi.org/project/deepchecks/"
-     }
+     },
+     "community_links": [
+      "https://stackoverflow.com/questions/75803720",
+      "https://stackoverflow.com/questions/76419410"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   }

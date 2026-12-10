@@ -54,8 +54,9 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** A text model for maths, code and reasoning, designed to stay efficient over long inputs (up to about 64K tokens). It mixes Mamba-2 state-space layers, sparse mixture-of-experts layers and attention.
 - **Good at:** Efficient handling of long contexts, with speed advantages that grow as the input gets longer. Its tokenizer suits morphologically rich Indian and other Global South languages.
 - **Weak at:** The reinforcement learning phase is not yet done. Native vLLM support is still in progress, so it needs a patch to run there. Quantized it still needs a fair amount of memory for its size.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for a GGUF build for Ollama or LM Studio and for API access, and the authors say both are coming. One thread asks for independent benchmarking, and the authors say they will add it.
 - **Links:** [Hugging Face](https://huggingface.co/soketlabs/EKA-1)
+- **Discussion:** [1](https://huggingface.co/soketlabs/EKA-1/discussions/1) · [2](https://huggingface.co/soketlabs/EKA-1/discussions/2) · [3](https://huggingface.co/soketlabs/EKA-1/discussions/4)
 
 ### Falcon-H1 (0.5B to 7B instruct)
 
@@ -180,8 +181,9 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Dense 36B model advertised with very long native context; Q4_K_M GGUF is 21.8 GB.
 - **Good at:** Long-context reasoning with a thinking budget.
 - **Weak at:** Leaves little room for KV cache on 24 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask why the chat template mixes Chinese and English comments and whether a line is intended, and replies say it is intentional. A vLLM startup error about a missing kernel operator is reported, and a workaround removes an environment variable. Others ask about the training lineage, and a reply says the instruct model was trained on the base model.
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
+- **Discussion:** [1](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/8) · [2](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/17) · [3](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/4) · [4](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/27)
 - **Popularity:** 506 Hugging Face likes · 51,085 recent downloads · licence on record: apache-2.0
 
 ### Llama-3.1-Nemotron-8B-UltraLong (1M / 2M / 4M)

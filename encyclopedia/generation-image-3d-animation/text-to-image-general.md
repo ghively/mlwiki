@@ -263,8 +263,9 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Text-to-image model that pairs an autoregressive stage with a diffusion decoder. It loads through the diffusers library and is published with a text-to-image pipeline.
 - **Good at:** Text rendering inside images and prompts that need a lot of specific factual content, according to the maker's model card.
 - **Weak at:** The maker says inference optimisations for this architecture are still limited, so runtime is high. The card suggests CPU offload on smaller GPUs, which runs slower.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users complain that output quality is weaker than some other image models and that generation is slow. Several ask for ComfyUI support; a reply says the model is served through sglang with an OpenAI-compatible API, and a commenter says that path does not work on macOS. One thread on Ascend NPUs reports a delay of about two minutes before every generation, and a warmup run was suggested.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-Image) · [Home](https://z.ai/blog/glm-image)
+- **Discussion:** [1](https://huggingface.co/zai-org/GLM-Image/discussions/1) · [2](https://huggingface.co/zai-org/GLM-Image/discussions/14) · [3](https://huggingface.co/zai-org/GLM-Image/discussions/8) · [4](https://huggingface.co/zai-org/GLM-Image/discussions/7)
 
 ### HiDream-I1 (Full / Dev / Fast)
 
@@ -286,9 +287,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 17B sparse-MoE diffusion transformer; Q8_0 GGUF is 18.7 GB (bf16 34 GB). Uses several text encoders including a Llama, which add memory.
 - **Good at:** MIT-licensed, strong prompt following and style range.
 - **Weak at:** Many large text encoders; slower than FLUX.1-dev at equal size.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model is censored, and maintainers say the training data was filtered and that users must follow the license terms. Some ask for a version without the Llama 3.1 text encoder under a permissive license, and maintainers say there is no short-term plan to replace it. Speed complaints about the hosted demo get a reply that queue time and low-end hardware explain much of the delay.
 - **Links:** [Hugging Face](https://huggingface.co/HiDream-ai/HiDream-I1-Full) · [Repo](https://huggingface.co/city96/HiDream-I1-Full-gguf)
 - **Family** (as declared on Hugging Face): others here built on it: [HiDream-E1.1 (Q8-class)](../generation-image-3d-animation/image-editing-and-inpainting.md#hidream-e11-q8-class)
+- **Discussion:** [1](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/2) · [2](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/7) · [3](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/8) · [4](https://huggingface.co/HiDream-ai/HiDream-I1-Full/discussions/21)
 - **Popularity:** 1,005 Hugging Face likes · 860 recent downloads · licence on record: mit
 
 ### HiDream-O1-Image
@@ -495,8 +497,9 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Text-to-image model from NVIDIA, documented in the model card as Nemotron-Labs-VisualCreation. The official weights are roughly 65 GB in bf16, so local use depends on a community GGUF quantization; the footprint figure is the IQ4_XS GGUF file size (19.07 GB) times 1.2.
 - **Good at:** Agentic visual creation and generation with a language-model backbone, according to the model card.
 - **Weak at:** Too large to run unquantized on consumer hardware. Local use relies on community GGUF builds, whose llama.cpp support was not tested here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model supports editing with reference images, and a reply says this release has no edit path, with the editing harness planned as a separate release. A demo Space thread reports an error when requesting a 2400-second GPU duration, which is above the maximum allowed.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) · [Home](https://huggingface.co/mradermacher/Nemotron-Labs-Image-30B-A3B-GGUF)
+- **Discussion:** [1](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/discussions/2) · [2](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/discussions/1)
 
 ### Nucleus-Image
 

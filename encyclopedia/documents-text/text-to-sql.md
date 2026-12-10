@@ -245,8 +245,9 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** 7B multi-dialect SQL model from the Chat2DB database client project.
 - **Good at:** Multi-dialect training for MySQL, PostgreSQL and similar.
 - **Weak at:** No updates since 2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the sample code needed several fixes before it ran: a stray blank line caused a syntax error, the pipeline call needed a pad_token_id argument, and the example's table schema had to be edited before it generated SQL. A commenter also criticizes the sample code as rushed, and a later reply reports success after the changes.
 - **Links:** [Hugging Face](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)
+- **Discussion:** [1](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B/discussions/1)
 - **Popularity:** 56 Hugging Face likes · 62 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Chat2DB-GLM is a part of the open-source project Chat2DB, aimed at providing an efficient way to convert natural language queries into structured SQL statements.” [source](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Although the model can provide basic conversion capabilities for other SQL dialects, inaccuracies may occur when dealing with special functions of specific dialects (such as date functions, string functions, etc.).” [source](https://huggingface.co/Chat2DB/Chat2DB-SQL-7B)

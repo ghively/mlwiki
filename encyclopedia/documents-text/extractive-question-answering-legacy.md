@@ -44,8 +44,9 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** DeBERTa-v3 fine-tuned on SQuAD 2.0, deepset's most accurate English reader.
 - **Good at:** Best extractive accuracy in the deepset line when GPU or fast CPU is available.
 - **Weak at:** Slower; DeBERTa fine-tunes can be touchy about hyperparameters.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks what score threshold to use for no answer, and the thread shows no reply to it.
 - **Links:** [Hugging Face](https://huggingface.co/deepset/deberta-v3-large-squad2)
+- **Discussion:** [1](https://huggingface.co/deepset/deberta-v3-large-squad2/discussions/7)
 - **Popularity:** 52 Hugging Face likes · 13,567 recent downloads · licence on record: cc-by-4.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It's been trained on question-answer pairs, including unanswerable questions, for the task of Extractive Question Answering.” [source](https://huggingface.co/deepset/deberta-v3-large-squad2)
 
@@ -167,8 +168,9 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** Multilingual extractive reader fine-tuned on English SQuAD 2.0 that transfers zero-shot to other languages.
 - **Good at:** Non-English extractive QA when no local-language SQuAD model exists.
 - **Weak at:** Transfer quality varies by language; large variant is heavier.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask whether the model is case sensitive, and a reply points to do_lower_case being false in the tokenizer config. Another asks which German data was used, and the authors say it was fine-tuned on English SQuAD 2.0 and evaluated on German.
 - **Links:** [Hugging Face](https://huggingface.co/deepset/xlm-roberta-base-squad2)
+- **Discussion:** [1](https://huggingface.co/deepset/xlm-roberta-base-squad2/discussions/3) · [2](https://huggingface.co/deepset/xlm-roberta-base-squad2/discussions/6)
 - **Popularity:** 26 Hugging Face likes · 60,917 recent downloads · licence on record: cc-by-4.0
 
 ### bert-large-uncased-whole-word-masking-finetuned-squad
@@ -212,8 +214,9 @@ No maintained modern-encoder (ModernBERT, mmBERT, Ettin) SQuAD 2.0 reader from a
 - **What it does:** Encoder pre-trained with recurring-span selection so it needs very few labelled QA examples to become a reader.
 - **Good at:** Building a reader for a new domain from a handful of labelled examples.
 - **Weak at:** Research checkpoint with minimal maintenance.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks why the tokenizer orders the question and context differently from the paper, and a reply explains the default tokenization.
 - **Links:** [Hugging Face](https://huggingface.co/tau/splinter-base-qass)
+- **Discussion:** [1](https://huggingface.co/tau/splinter-base-qass/discussions/1)
 - **Popularity:** 1 Hugging Face likes · 185 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The prime use for this model is few-shot extractive QA.” [source](https://huggingface.co/tau/splinter-base-qass)
 

@@ -358,8 +358,9 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **What it does:** Universal multimodal embedding models built on Qwen3.5 that accept text, images, video, visual documents and interleaved inputs and return normalized vectors, 2048 dimensions for the 2B model and 4096 for the 9B model. Audio input is not supported. The footprint shown is for the 9B model at bf16.
 - **Good at:** Text, image, video and document inputs in one embedding space, as described on the model card.
 - **Weak at:** No audio input. The 9B model needs about 19 GB for bf16 weights alone.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks why the card pins SGLang 0.5.9, and the maintainers reply that it is the minimum verified version and newer releases also work.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/WeMM-Embedding-9B)
+- **Discussion:** [1](https://huggingface.co/tencent/WeMM-Embedding-9B/discussions/3)
 
 ### ColPali v1.3
 

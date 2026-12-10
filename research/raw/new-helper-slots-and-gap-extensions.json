@@ -161,12 +161,16 @@
      "does": "Evaluation toolkit for LLM and RAG applications with metrics and test-set generation; judge metrics call an LLM you configure.",
      "good_at": "Open source and self-hostable.",
      "weak_at": "The page's example uses a hosted OpenAI model; local judges are not described, and metrics were tuned on large judges. The repository page showed a different organisation name, so it may have moved.",
-     "people_say": "No practitioner reports gathered for this entry.",
+     "people_say": "Users ask whether Ragas can run without an OpenAI key, since the default evaluation asks for one, and how to use local models instead. One thread reports a ModuleNotFoundError for ragas.metrics.critique after the import path changed.",
      "links": {
       "repo": "https://github.com/explodinggradients/ragas",
       "home": "https://pypi.org/project/ragas/"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/77940468",
+      "https://stackoverflow.com/questions/79512981"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   },

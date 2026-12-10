@@ -144,8 +144,9 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **What it does:** A Turkish legal-domain model built on Qwen3.6-27B and distributed as a Q4_K_M GGUF file.
 - **Good at:** Turkish legal text at a size that fits a 24 GB GPU or a 32 GB unified-memory machine.
 - **Weak at:** The licence is non-commercial. This review did not check its legal output against Turkish sources.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the GGUF failed to load in LM Studio with a missing-tensor error, and the maintainer says a corrected file was published on the main branch. Users ask what data the fine-tune used, and the discussion gives only a brief description.
 - **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF)
+- **Discussion:** [1](https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF/discussions/1) · [2](https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF/discussions/3)
 
 ### qwen-32B-legal (Q4_K_M)
 

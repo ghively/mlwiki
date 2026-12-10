@@ -193,8 +193,9 @@ Almost no drafter exists for non-Qwen, non-Gemma, non-Liquid families at 7-14B e
 - **What it does:** A draft model that proposes several tokens in parallel, which the larger Qwen4-35B-A3B target model then verifies, speeding up generation in SGLang. It has five causal attention layers and ships as one BF16 safetensors file; the target model must be served alongside it.
 - **Good at:** Raising output speed for the Qwen4-35B-A3B target on SGLang, with strong acceptance on math and coding prompts and weaker acceptance on multi-turn chat.
 - **Weak at:** It cannot generate useful text alone, needs the target model and an SGLang build with Qwen4 support, and acceptance quality at the full configured context length is not established.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users asked for a license file, which the authors added as Apache-2.0. One thread points to a llama.cpp pull request for support, and another reports a port to the Gufo engine on AMD Strix Halo hardware.
 - **Links:** [Hugging Face](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
+- **Discussion:** [1](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/1) · [2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/7) · [3](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/5) · [4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/discussions/4)
 
 ### Same-family small draft models (Qwen3-0.6B for Qwen3, Qwen3.5-0.8B for Qwen3.5, Llama-3.2-1B for Llama-3.1-8B)
 

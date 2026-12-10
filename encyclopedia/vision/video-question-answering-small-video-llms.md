@@ -118,8 +118,9 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Multimodal model from the Kwai Keye team for video and image understanding. The card describes a slow-fast video encoding strategy and a context window of up to 128K tokens.
 - **Good at:** Long video understanding and reasoning, according to the model card, which describes a post-training pipeline focused on reasoning.
 - **Weak at:** It loads with custom model code from its repository rather than a plain transformers class. The 8.7B bf16 weights are about 17 GB before quantisation.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask for ONNX weights and for llama.cpp support, since the model is built on Qwen3 and SigLIP parts that llama.cpp already implements. Users also ask how it compares with ARC-Hunyuan-Video-7B, and the replies so far are holding responses saying the team is looking into it.
 - **Links:** [Hugging Face](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B) · [Paper](https://arxiv.org/abs/2509.01563)
+- **Discussion:** [1](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/1) · [2](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/4) · [3](https://huggingface.co/Kling-Keye-Official/Keye-VL-1_5-8B/discussions/2)
 
 ### Kimi-VL-A3B (Instruct / Thinking)
 
@@ -128,9 +129,10 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Mixture-of-experts vision-language model that activates only about 3B parameters per token; tagged for video, long context and screen agents.
 - **Good at:** Fast generation for its quality because few parameters are active; long context; MIT licence.
 - **Weak at:** All 16B weights must be in memory, so quantised it needs around 10 GB; custom code.
-- **Research note (no link, unverified):** A WebGPU GGUF demo space exists, showing people run it in-browser.
+- **What people say:** One thread reports a KeyError for the 'eager' attention option, which the maintainers fixed on the main branch. Users ask how to prompt the model for grounding output, one reports that it returned boxes rather than points, and another reports that evaluation results differ from the official ones, with many outputs in Chinese even for English inputs.
 - **Links:** [Hugging Face](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct) · [Paper](https://arxiv.org/abs/2504.07491)
 - **Family** (as declared on Hugging Face): fine-tuned from [moonshotai/Moonlight-16B-A3B](https://huggingface.co/moonshotai/Moonlight-16B-A3B)
+- **Discussion:** [1](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/5) · [2](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/1) · [3](https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct/discussions/32)
 - **Popularity:** 287 Hugging Face likes · 22,461 recent downloads · licence on record: mit
 
 ### LFM3-VL-2B
@@ -354,8 +356,9 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** Video-centric 8B VLM from a short-video company, tuned for video comprehension.
 - **Good at:** Short-video content understanding.
 - **Weak at:** Preview release; custom code.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users request GGUF and mmproj files, and one reply notes llama.cpp does not support the model yet, with vLLM support being integrated. Other threads ask for release of the base or ViT weights and report unsatisfactory Screenspot results, with the team saying the GUI tasks were not specifically optimised. One thread reports the technical report link in the model card is broken.
 - **Links:** [Hugging Face](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview)
+- **Discussion:** [1](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/1) · [2](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/6) · [3](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/4) · [4](https://huggingface.co/Kling-Keye-Official/Keye-VL-8B-Preview/discussions/3)
 - **Popularity:** 87 Hugging Face likes · 2,598 recent downloads · licence on record: apache-2.0
 
 ### LLaVA-Video / LLaVA-NeXT-Video (7B)

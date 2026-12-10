@@ -434,11 +434,17 @@
      "does": "A 12B chat model from Mistral AI, released with NVIDIA, under Apache-2.0.",
      "good_at": "Permissive licence and a 12B size that fits a 12 GB card in 4-bit form.",
      "weak_at": "Older generation; newer models in the 12B to 14B range are generally preferred.",
-     "people_say": "",
+     "people_say": "Users ask whether the system prompt should go in the last user message, since the model seems confused by it. One thread reports that the chat template fails for user-assistant-user sequences after tool-calling support was added. Others report hosted inference timeouts and a bitsandbytes error when loading a merged model in Colab.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/47",
+      "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/83",
+      "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/61",
+      "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407/discussions/78"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ministral 8B Instruct 2410",
@@ -485,11 +491,14 @@
      "does": "A 3B hybrid model from IBM Granite 4.0 that mixes state-space and attention layers.",
      "good_at": "Permissive licence, low memory use and lower memory growth on long inputs than a pure transformer of the same size.",
      "weak_at": "Small model; hybrid architecture needs a runtime that supports it.",
-     "people_say": "",
+     "people_say": "One thread reports weak German summarization of long inputs with a GGUF Q8 build, including repeated text and answers in English.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-4.0-h-micro"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-4.0-h-micro/discussions/2"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Granite 4.0 Micro",
@@ -509,11 +518,14 @@
      "does": "A 3B dense transformer from IBM Granite 4.0.",
      "good_at": "Permissive licence and enterprise-oriented instruction following at a small size.",
      "weak_at": "Limited depth on open-ended reasoning.",
-     "people_say": "",
+     "people_say": "One thread asks why the model uses the GraniteMoeHybridForCausalLM architecture, since the reporter found that faster inference frameworks such as optimum-nvidia and exllamav2 reject it while plain transformers runs.",
      "links": {
       "hf": "https://huggingface.co/ibm-granite/granite-4.0-micro"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ibm-granite/granite-4.0-micro/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SmolLM3-3B",
@@ -561,11 +573,14 @@
      "does": "A 7B instruction model in the OLMo 3 family, released with open training details.",
      "good_at": "Apache-2.0 licence with published training information; suitable for research and private use.",
      "weak_at": "Smaller models in other families are often stronger at chat for their size.",
-     "people_say": "",
+     "people_say": "One thread reports that save_pretrained failed until the generation config included do_sample set to true, and the maintainers say this was fixed.",
      "links": {
       "hf": "https://huggingface.co/allenai/Olmo-3-7B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/allenai/Olmo-3-7B-Instruct/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OLMo 2 7B Instruct (1124)",
@@ -585,11 +600,14 @@
      "does": "The earlier 7B OLMo 2 instruction model with open training data and code.",
      "good_at": "Permissive licence and transparent training documentation.",
      "weak_at": "Superseded by OLMo 3; footprint not measured here.",
-     "people_say": "",
+     "people_say": "One thread reports a 'Unrecognized model' ValueError with a specific transformers and torch version, which the reporter found to be an environment problem in the evaluation setup.",
      "links": {
       "hf": "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM2-8B-A1B",
@@ -718,11 +736,16 @@
      "does": "A 14B fine-tune of a Qwen3 base with a hybrid reasoning style and a focus on steerable chat.",
      "good_at": "Steerable instruction following and tool use under Apache-2.0.",
      "weak_at": "Fine-tune of a base model, so inherits that model's limits; quality depends on the system prompt.",
-     "people_say": "",
+     "people_say": "One thread questions the refusal behavior, arguing that the card's claims about not refusing prompts do not match the model's behavior, and questions the benchmark the card uses. Other threads ask whether a 30B-A3B version is planned and whether a coder variant will be released; one reports repeated text in generated code.",
      "links": {
       "hf": "https://huggingface.co/NousResearch/Hermes-4-14B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/NousResearch/Hermes-4-14B/discussions/4",
+      "https://huggingface.co/NousResearch/Hermes-4-14B/discussions/2",
+      "https://huggingface.co/NousResearch/Hermes-4-14B/discussions/1"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -821,11 +844,17 @@
      "does": "The reasoning-focused 2507 Qwen3 mixture-of-experts model that writes long thinking traces.",
      "good_at": "Multi-step maths, planning and code reasoning on a 24 GB card in 4-bit form.",
      "weak_at": "Long traces make responses slow; uses many tokens per answer.",
-     "people_say": "",
+     "people_say": "Users report that a 4-bit quant scored low on a benchmark until the maximum output token limit was raised, and discuss whether Unsloth's dynamic quant performs better. One thread reports missing think tags when the jinja chat template is not used, and another reports gibberish output from an IQ4_NL build in llama.cpp on several backends. After a re-upload that removed a think token, the maintainers say other inference engines should work.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/3",
+      "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/1",
+      "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/2",
+      "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF/discussions/4"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-32B",
@@ -845,11 +874,16 @@
      "does": "A dense 32B Qwen3 model with thinking and direct modes.",
      "good_at": "A capable general dense model that fits a 24 GB card in 4-bit form with a short context.",
      "weak_at": "Heavy for a 24 GB card at long context; slower per token than the mixture-of-experts sibling.",
-     "people_say": "",
+     "people_say": "One thread reports that a very large prompt was answered by the 30B-A3B model but not by the 32B model, and asks for confirmation. Users ask for GPTQ, AWQ and int8 releases for local hardware. One thread criticizes answers on Chinese political topics as censored.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-32B"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/Qwen/Qwen3-32B/discussions/18",
+      "https://huggingface.co/Qwen/Qwen3-32B/discussions/10",
+      "https://huggingface.co/Qwen/Qwen3-32B/discussions/15"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 3 27B-it",
@@ -869,11 +903,17 @@
      "does": "A 27B instruction-tuned Gemma 3 model with image input.",
      "good_at": "Mature chat model with broad runtime support.",
      "weak_at": "Succeeded by Gemma 4 in this size band; Gemma terms apply and the Hugging Face files are gated.",
-     "people_say": "",
+     "people_say": "Users report vLLM setups that fail with gemma-3-27b-it on multiple GPUs, and one thread reports no output or repeated English output when translating with Gemma 3 12B and 27B on vLLM. Others ask for a status update on a Gemma 4 release, and ask what the it and pt suffixes mean; the answer is that it is instruction-tuned and pt is pretrained.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-3-27b-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/google/gemma-3-27b-it/discussions/70",
+      "https://huggingface.co/google/gemma-3-27b-it/discussions/100",
+      "https://huggingface.co/google/gemma-3-27b-it/discussions/81",
+      "https://huggingface.co/google/gemma-3-27b-it/discussions/79"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Small 3.2 24B Instruct 2506",
@@ -893,11 +933,17 @@
      "does": "A 24B dense instruction model from Mistral AI with image input in some builds.",
      "good_at": "Permissive licence and a dense 24B model that leaves room for context on a 24 GB card.",
      "weak_at": "Dense models at this size are slower than the 3B-active mixture-of-experts options.",
-     "people_say": "",
+     "people_say": "Users ask for an AWQ quantization, and a reply says the AWQ tools do not yet support vision models. One thread reports that VRAM use is higher than the prior 3.1 release, needing two H100s instead of one. Other threads cover multi-image chat with different image sizes, which config files to copy from 3.1, and loading in vLLM with the mistral tokenizer mode.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/8",
+      "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/32",
+      "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/14",
+      "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/discussions/7"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Magistral Small 2509",
@@ -944,11 +990,16 @@
      "does": "An open-weight mixture-of-experts model with adjustable reasoning effort, released by OpenAI.",
      "good_at": "Light memory use for the class; runs on a 16 GB machine with the weights alone.",
      "weak_at": "Usage policy applies on top of Apache-2.0; output style differs from other open chat models.",
-     "people_say": "",
+     "people_say": "Two 2026 threads share self-run agentic coding tests of this model, reporting stronger results on console-app tasks than on GUI (WinForms) tasks when run through Ollama. One thread praises the model as a strong choice for 16 GB consumer cards and asks when a successor will arrive.",
      "links": {
       "hf": "https://huggingface.co/openai/gpt-oss-20b"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/openai/gpt-oss-20b/discussions/278",
+      "https://huggingface.co/openai/gpt-oss-20b/discussions/279",
+      "https://huggingface.co/openai/gpt-oss-20b/discussions/265"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OLMo 3.1 32B Instruct",
@@ -1019,11 +1070,17 @@
      "does": "A 36B dense instruction model with an adjustable thinking budget, released by ByteDance Seed.",
      "good_at": "Permissive licence and long-context support in a 36B dense model.",
      "weak_at": "At 21.8 GB for the 4-bit file, it leaves the least headroom in this list on a 24 GB card.",
-     "people_say": "",
+     "people_say": "Users ask why the chat template mixes Chinese and English, and a maintainer says the Chinese text is in comments and is intended. Questions ask about the training lineage (a maintainer says Instruct was trained on top of Base), a vLLM error about a marlin_qqq_gemm operator, and where the inference scripts are (in the companion GitHub repository).",
      "links": {
       "hf": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/8",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/17",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/4",
+      "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/discussions/27"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLM-4-32B-0414",

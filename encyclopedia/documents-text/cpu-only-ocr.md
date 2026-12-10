@@ -60,8 +60,9 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** Early-fusion vision-language model where one Transformer handles image patches and text tokens together, producing plain text, LaTeX formulas or HTML tables by prompt.
 - **Good at:** Smallest learned page-level OCR with prompt-selected outputs; runs on CPU or small GPUs.
 - **Weak at:** Not the accuracy leader; little independent testing.
-- **Research note (no link, unverified):** A 2026 guide uses it to argue useful document OCR does not need billions of parameters.
+- **What people say:** Users ask whether the Arabic variant can be run on premises under its license, and ask for fine-tuning scripts, which the maintainers say are coming. One thread from a PaddleOCR researcher asks the project to credit the PP-DocLayoutV3 layout model it builds on.
 - **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-OCR)
+- **Discussion:** [1](https://huggingface.co/tiiuae/Falcon-OCR/discussions/17) · [2](https://huggingface.co/tiiuae/Falcon-OCR/discussions/10) · [3](https://huggingface.co/tiiuae/Falcon-OCR/discussions/11)
 - **Popularity:** 180 Hugging Face likes · 5,250 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Falcon OCR is a 270M parameter early-fusion vision-language model for document OCR.” “Falcon OCR takes a different approach: a single Transformer processes image patches and text tokens in a shared parameter space from the first layer, using a hybrid attention mask where image tokens attend bidirectionally and text tokens decode causally conditioned on the image.” [source](https://huggingface.co/tiiuae/Falcon-OCR)
 

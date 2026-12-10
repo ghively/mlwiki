@@ -952,11 +952,14 @@
      "does": "A small Python library for anomaly detection and correlation of time series, handy for finding what else moved at the same moment.",
      "good_at": "Simple API, correlation of series around an anomaly.",
      "weak_at": "Little development in recent years.",
-     "people_say": "No thread read.",
+     "people_say": "One thread asks for a working anomaly-detection example, reporting that example 1 from the README fails.",
      "links": {
       "repo": "https://github.com/linkedin/luminol"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/42068309"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "grafana/augurs",
@@ -2922,11 +2925,14 @@
      "does": "A 20-million-sample malware dataset with features, labels and baseline models: feed-forward network checkpoints and LightGBM models; the roughly 8 TB of binaries are disarmed (headers altered to prevent execution) and no benign files are provided.",
      "good_at": "Large, labelled, with the models published.",
      "weak_at": "The repo was last pushed in 2021 and has no benign binaries; data terms need reading before use.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One thread asks how to list and process the roughly 13 million keys under one prefix of the public SOREL-20M S3 bucket efficiently.",
      "links": {
       "repo": "https://github.com/sophos/SOREL-20M"
      },
-     "community_links": []
+     "community_links": [
+      "https://stackoverflow.com/questions/75759423"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MalConv and MalConv2",

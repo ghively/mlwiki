@@ -145,8 +145,9 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **What it does:** Lightweight scientific multimodal reasoning model (Qwen3-8B plus InternViT) further pretrained on 5T tokens, over half of them scientific, with a dynamic tokenizer for molecular formulas and protein sequences; a GGUF exists.
 - **Good at:** Reading chemical structures, protein sequences and synthesis planning in one general model.
 - **Weak at:** Generalist rather than a chemistry specialist; newer Sage-S2.1 science models from the same lab are being rolled out.
-- **Research note (no link, unverified):** Used as the compact entry point to the Intern-S family.
+- **What people say:** One thread reports that the tokenizer splits bracketed inorganic SMILES, such as ions, into fragments, and the maintainers reply that the vocabulary is built from word frequency rather than atomic units. Users ask whether FlashAttention 2 is supported, and the reply says the attention implementation can be set through the transformers attention interface.
 - **Links:** [Hugging Face](https://huggingface.co/internlm/Intern-S1-mini) · [Paper](https://arxiv.org/abs/2508.15763)
+- **Discussion:** [1](https://huggingface.co/internlm/Intern-S1-mini/discussions/8) · [2](https://huggingface.co/internlm/Intern-S1-mini/discussions/4)
 - **Popularity:** 114 Hugging Face likes · 14,640 recent downloads · licence on record: apache-2.0
 
 ### RDKit

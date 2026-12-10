@@ -119,8 +119,9 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Gemma-2-9B-based multilingual dense text embedder.
 - **Good at:** Multilingual and cross-lingual retrieval; fits a 24 GB GPU at bf16 (about 18.5 GB weights).
 - **Weak at:** Heavy for an embedder; slow indexing; Gemma licence terms; older than Qwen3-Embedding. The hub copy is stored in fp32 (37 GB download).
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports NaN embeddings with the example code, and a commenter says setting float16 through model kwargs avoided the problem. Another reports that a custom inference endpoint did not recognize the gemma2 architecture, and a pull request adds a pinned transformers version. A Chinese-language thread reports an import error that is fixed by installing FlagEmbedding from git.
 - **Links:** [Hugging Face](https://huggingface.co/BAAI/bge-multilingual-gemma2)
+- **Discussion:** [1](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/2) · [2](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/9) · [3](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/5) · [4](https://huggingface.co/BAAI/bge-multilingual-gemma2/discussions/12)
 - **Popularity:** 204 Hugging Face likes · 63,189 recent downloads · licence on record: gemma
 
 ### bge-small-en-v1.5
@@ -290,8 +291,9 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** The largest size in the Microsoft harrier-oss-v1 multilingual embedding family, a decoder-only model with last-token pooling and normalized output. Community GGUF builds exist, and a Q4_K_M build is about 16.6 GB on disk.
 - **Good at:** Multilingual text embeddings across a wide language list on its model card, including retrieval and reranking-style tasks.
 - **Weak at:** The full-precision weights are about 54 GB, so a quantized build is needed on a 24 to 32 GB machine.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread reports that the 27B model fails to load in sentence-transformers v5, while the 0.6B and 270M models load. The reporter traces it to a tokenizer configuration difference that makes the Gemma3 processor load without the image settings it needs.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/harrier-oss-v1-27b)
+- **Discussion:** [1](https://huggingface.co/microsoft/harrier-oss-v1-27b/discussions/3)
 
 ### Infinity (embedding server)
 
@@ -324,8 +326,9 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** A compact English and Chinese embedding model based on Qwen2.5-0.5B, published with an arXiv technical report and used through the sentence-transformers interface.
 - **Good at:** A small footprint for English and Chinese retrieval and similarity tasks.
 - **Weak at:** Covers English and Chinese only, so other languages need a broader multilingual model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One thread asks how this release relates to the earlier v2 model, and the maintainers reply that v2.5 was obtained by further training on top of v2.
 - **Links:** [Hugging Face](https://huggingface.co/KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5) · [Paper](https://arxiv.org/abs/2506.20923)
+- **Discussion:** [1](https://huggingface.co/KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5/discussions/2)
 
 ### LFM2.5-Embedding-350M
 
@@ -521,9 +524,10 @@ Truly tiny (under 30M) multilingual models and good small embedders for low-reso
 - **What it does:** Vision-language embedding model that maps text, images and screenshots into one vector space.
 - **Good at:** Multimodal and visual-document retrieval from a single model; about 16.3 GB of bf16 weights.
 - **Weak at:** Weights alone exceed 16 GB at bf16; quantised GGUF support for the multimodal path is less mature than for text-only embedders.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Users ask in Chinese whether the model accepts multiple images per input, and replies say it does. A follow-up asks about a maximum number of images, which the thread does not answer.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 2B / 4B / 8B](../vision/small-vision-language-models-image-chat.md#qwen3-vl-2b--4b--8b)
+- **Discussion:** [1](https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B/discussions/7)
 - **Popularity:** 501 Hugging Face likes · 196,993 recent downloads · licence on record: apache-2.0
 
 ### sentence-transformers (library)

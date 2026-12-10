@@ -116,7 +116,9 @@ Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in
 - **What it does:** Self-hosted drop-in OpenAI-style API engine that serves LLMs, vision, voice, image and video models on whatever hardware is available.
 - **Good at:** One server covering several modalities behind a familiar API.
 - **Weak at:** Broad scope means many backends of varying maturity.
+- **What people say:** Users report a Docker error, 'no matching manifest for windows/amd64', when starting LocalAI on Windows. One thread reports a Java LocalAiChatModel client that times out with InterruptedIOException even after the timeout was raised.
 - **Links:** [Repo](https://github.com/mudler/LocalAI)
+- **Discussion:** [1](https://stackoverflow.com/questions/77096001) · [2](https://stackoverflow.com/questions/77257074)
 - **Popularity:** 50,664 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “LocalAI runs open models for chat, images, speech and video on your own machines.” [source](https://github.com/mudler/LocalAI)
 - **Discussions that name it:** [1](https://github.com/mudler/LocalAI/issues/1592) · [2](https://github.com/mudler/LocalAI/issues/771)
@@ -141,8 +143,9 @@ Nearly every desktop app is a wrapper around llama.cpp (with MLX added on Mac in
 - **What it does:** Self-hosted browser UI that talks to Ollama and any OpenAI-compatible server, with accounts, RAG, tools and agent support; Docker images come in main, slim, cuda and ollama-bundled variants.
 - **Good at:** Multi-user home or team chat front end for a local server; large feature set.
 - **Weak at:** Branding clause in the licence; the full image carries local embedding dependencies so it is heavier than a plain chat page.
-- **Research note (no link, unverified):** Very widely deployed in self-hosting circles.
+- **What people say:** Commenters run Open WebUI as the front end for local models, often as a Docker container on a home server with llama.cpp or LiteLLM behind it. One calls a customized setup pretty great, and another says it has replaced most of their conversational cloud use.
 - **Links:** [Repo](https://github.com/open-webui/open-webui)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50698593) · [2](https://news.ycombinator.com/item?id=50604665) · [3](https://news.ycombinator.com/item?id=50594364) · [4](https://news.ycombinator.com/item?id=50562661)
 - **Popularity:** 160,100 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud models, or add agents through Agent Client Protocol (ACP) .” [source](https://github.com/open-webui/open-webui)
 - **Discussions that name it:** [1](https://github.com/open-webui/open-webui/issues/8074)

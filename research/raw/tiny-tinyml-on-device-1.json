@@ -858,7 +858,7 @@
      "org": "Andrej Karpathy",
      "kind": "neural-model",
      "params": "about 2B (d32)",
-     "footprint_gb": null,
+     "footprint_gb": 8.7,
      "runs_on": [
       "nvidia",
       "apple",
@@ -2370,7 +2370,9 @@
      "good_at": "A strong, debuggable baseline that practitioners recommend before reaching for an LLM.",
      "weak_at": "Needs labelled data and a reject threshold.",
      "people_say": "In the Qwen3-0.6B classification thread, several HN users say embedding+classifier head or ModernBERT beats LLM fine-tuning for categorisation, and one says scikit-learn SGD on 2-grams would do about as well in under 1 MB.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=48623434"
      ]
@@ -2838,7 +2840,9 @@
      "good_at": "Stateless, streaming-friendly features for linear classifiers; no vocabulary to ship to a device.",
      "weak_at": "Collisions blur features and there is no semantic similarity.",
      "people_say": "A long-standing recommended pattern for large text-classification jobs; an HN piece on feature hashing walks through its sparse-matrix use.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=10920045"
      ]
@@ -2859,7 +2863,9 @@
      "good_at": "The production-proven hash-embedding recipe behind spaCy's CPU pipelines.",
      "weak_at": "No pretrained transformer-level semantics; not a standalone embedding product.",
      "people_say": "Widely used but rarely discussed as a distinct choice.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io/api/architectures"
+     },
      "community_links": []
     },
     {
@@ -2878,7 +2884,9 @@
      "good_at": "Fuzzy dedup of huge text collections and online learning in tiny memory.",
      "weak_at": "Surface similarity only, not meaning.",
      "people_say": "Standard fare in data-pipeline work; no single thread read.",
-     "links": {},
+     "links": {
+      "home": "https://vowpalwabbit.org/"
+     },
      "community_links": []
     },
     {

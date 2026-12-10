@@ -23,7 +23,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 | [Distil-Whisper (distil-small.en)](#distil-whisper-distil-smallen) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [Distil-Whisper large-v3.5](#distil-whisper-large-v35) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [faster-whisper](#faster-whisper) | library | 0.3 GB | ≤16 GB | cpu, nvidia | MIT | active |
-| [Fun-ASR-Nano](#fun-asr-nano) | neural-model | ? | ? | cpu, nvidia | Apache-2.0 | active |
+| [Fun-ASR-Nano](#fun-asr-nano) | neural-model | 2.4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [GigaAM-v3](#gigaam-v3) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Granite Speech 3.3 2B](#granite-speech-33-2b) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Kroko ASR (community English/Spanish/French/German/Portuguese models)](#kroko-asr-community-englishspanishfrenchgermanportuguese-models) | neural-model | 0.1 GB | ≤16 GB | cpu, phone, browser, mcu | Community models CC-BY-SA; separate paid commercial/OEM models | active |
@@ -114,7 +114,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 
 ### Fun-ASR-Nano
 
-**neural-model** · by Alibaba (FunAudioLLM) · nano-class (size not stated on the page read) params · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-12 · active
+**neural-model** · by Alibaba (FunAudioLLM) · nano-class (size not stated on the page read) params · needs about 2.4 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-12 · active
 
 - **What it does:** A small multilingual speech-LLM recogniser from the FunASR team that follows SenseVoice and Paraformer.
 - **Good at:** Chinese and English speech with an Apache licence.

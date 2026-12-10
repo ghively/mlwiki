@@ -1276,7 +1276,9 @@
      "good_at": "Exact endgame results with tiny RAM use because files are memory-mapped.",
      "weak_at": "Disk space is the cost: the 6-piece sets are around 150 GB and 7-piece sets are far larger, so only 3-5 piece sets are casual-friendly (sizes from prior knowledge).",
      "people_say": "Practitioners note the tables respect the 50-move rule but do not always give the fewest moves to mate, and that they ignore threefold repetition. One suggested a fast drive array to serve the 7-piece set.",
-     "links": {},
+     "links": {
+      "home": "https://syzygy-tables.info/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=46792454",
       "https://news.ycombinator.com/item?id=20779186"
@@ -2413,7 +2415,9 @@
      "good_at": "Reference implementations of puzzle generators and solvers in compact C code.",
      "weak_at": "Not verified in this session; not a general-purpose solver.",
      "people_say": "Not researched this session.",
-     "links": {},
+     "links": {
+      "home": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
+     },
      "community_links": []
     },
     {

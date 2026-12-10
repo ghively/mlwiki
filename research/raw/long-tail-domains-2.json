@@ -2619,7 +2619,9 @@
      "good_at": "Polished reading experience that many people compare open tools against.",
      "weak_at": "Paid and closed; commenters say its voices are dated and the price jumped.",
      "people_say": "On the Kokoro audiobook HN thread, commenters called it a solid reader but complained about an $80 per year subscription and said Apple's free voices are now similar.",
-     "links": {},
+     "links": {
+      "home": "https://www.voicedream.com/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=42708773"
      ]

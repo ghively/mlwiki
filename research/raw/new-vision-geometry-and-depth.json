@@ -47,7 +47,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "small (derived from the ViT-small model)",
-     "footprint_gb": null,
+     "footprint_gb": 1.1,
      "runs_on": [
       "nvidia"
      ],
@@ -701,7 +701,7 @@
      "org": "Insta360 Research Team",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 1.8,
      "runs_on": [
       "nvidia"
      ],
@@ -846,7 +846,7 @@
      "org": "Eyeline Labs",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 4.9,
      "runs_on": [
       "nvidia"
      ],

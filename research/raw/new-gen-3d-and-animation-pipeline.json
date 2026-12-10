@@ -454,7 +454,7 @@
      "org": "Tencent Hunyuan",
      "kind": "neural-model",
      "params": "0.45 GB weights (p3sam.safetensors)",
-     "footprint_gb": null,
+     "footprint_gb": 11.4,
      "runs_on": [
       "nvidia"
      ],
@@ -481,7 +481,7 @@
      "org": "NVIDIA / University of Toronto",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "nvidia"
      ],
@@ -626,7 +626,7 @@
      "org": "czvvd (academic)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 11.8,
      "runs_on": [
       "nvidia"
      ],
@@ -765,7 +765,7 @@
      "org": "Xiaoxiao Long et al.",
      "kind": "neural-model",
      "params": "SD-based",
-     "footprint_gb": null,
+     "footprint_gb": 3.1,
      "runs_on": [
       "nvidia"
      ],
@@ -856,7 +856,7 @@
      "org": "Stability AI",
      "kind": "neural-model",
      "params": "SVD-based (SV3D) / SD-based",
-     "footprint_gb": null,
+     "footprint_gb": 11.2,
      "runs_on": [
       "nvidia"
      ],
@@ -1047,7 +1047,7 @@
      "org": "Asher-1 (community)",
      "kind": "neural-model",
      "params": "SAM 3D Objects stages in GGUF f16 / q8_0 / q4_k",
-     "footprint_gb": null,
+     "footprint_gb": 5.4,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -1679,7 +1679,7 @@
      "org": "Lingting Zhu et al.",
      "kind": "neural-model",
      "params": "diffusion transformer",
-     "footprint_gb": null,
+     "footprint_gb": 0.2,
      "runs_on": [
       "nvidia"
      ],
@@ -2289,7 +2289,9 @@
      "good_at": "Predictable, controllable colouring with no model weights and no GPU.",
      "weak_at": "Manual hints required; gaps in line art cause leaks.",
      "people_say": "BasicPBC offers trapped-ball as a segmentation option and users hit errors when selecting it; the Krita tool is the standard no-AI approach.",
-     "links": {},
+     "links": {
+      "home": "https://krita.org/en/"
+     },
      "community_links": [
       "https://github.com/ykdai/BasicPBC/issues/12"
      ]

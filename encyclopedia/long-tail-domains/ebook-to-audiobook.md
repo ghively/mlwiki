@@ -246,6 +246,7 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **Good at:** Polished reading experience that many people compare open tools against.
 - **Weak at:** Paid and closed; commenters say its voices are dated and the price jumped.
 - **What people say:** On the Kokoro audiobook HN thread, commenters called it a solid reader but complained about an $80 per year subscription and said Apple's free voices are now similar.
+- **Links:** [Home](https://www.voicedream.com/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42708773)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42709035) · [2](https://news.ycombinator.com/item?id=42728235) · [3](https://news.ycombinator.com/item?id=42083349) · [4](https://news.ycombinator.com/item?id=9546500)
 

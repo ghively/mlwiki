@@ -1990,7 +1990,7 @@
      "org": "Tavernari",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "cpu",
       "nvidia",

@@ -51,6 +51,7 @@ No open model handles regional species well out of the box without fine-tuning; 
 - **What it does:** Free software and models that classify European mammals and birds in camera-trap photos and videos.
 - **Good at:** Regional specialisation for European fauna.
 - **Weak at:** Facts here come from general knowledge: the research could not read the project page, so size, licence and species list are unverified.
+- **Links:** [Hugging Face](https://huggingface.co/Addax-Data-Science/Deepfaune_v1.3) · [Home](https://www.deepfaune.cnrs.fr/en)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=37841232)
 
 ### MegaDetector (MDv5 and the MDv1000 family)

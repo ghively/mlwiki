@@ -115,6 +115,7 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **Good at:** Learning latent states (home, away, asleep) from noisy sensor sequences.
 - **Weak at:** Requires data collection and tuning; no ready Home Assistant integration found.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://pypi.org/project/hmmlearn/)
 
 ### Home Assistant Bayesian binary sensor
 

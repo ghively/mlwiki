@@ -286,7 +286,7 @@ AlphaEarth Foundations weights are not released; only the Earth Engine embedding
 
 ### TESSERA (and GeoTessera)
 
-**neural-model** · by University of Cambridge (ucam-eo) · not stated params · memory need unknown · runs on cpu, nvidia · licence: MIT for the code and GeoTessera library; embedding-data licence not stated on the pages read · released unknown · active
+**neural-model** · by University of Cambridge (ucam-eo) · not stated params · memory need unknown · runs on cpu, nvidia · licence: MIT for the code and GeoTessera library; embedding-data licence not stated on the pages read · released 2025-06 · active
 
 - **What it does:** A foundation model that compresses a full year of Sentinel-1 and Sentinel-2 time series into a 128-channel, 10 m embedding map. The GeoTessera library downloads precomputed global tiles for 2017 to 2025 on demand, so most users never run the model.
 - **Good at:** Wall-to-wall global embeddings you can just download; Zarr and browser explorers for land-cover classification with a few labels.

@@ -184,6 +184,7 @@ No small open model reliably says 'I do not know that command'; every open inten
 - **Good at:** A strong, debuggable baseline that practitioners recommend before reaching for an LLM.
 - **Weak at:** Needs labelled data and a reject threshold.
 - **What people say:** In the Qwen3-0.6B classification thread, several HN users say embedding+classifier head or ModernBERT beats LLM fine-tuning for categorisation, and one says scikit-learn SGD on 2-grams would do about as well in under 1 MB.
+- **Links:** [Home](https://scikit-learn.org/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48623434)
 
 ### SetFit

@@ -94,6 +94,7 @@ There is no small open pretrained reranker that learns from your click logs out 
 - **Good at:** Still a top baseline for feature-based ranking and tiny at serving time.
 - **Weak at:** Needs engineered features and labelled judgments or click-derived labels.
 - **What people say:** XGBoost and LightGBM users regularly discuss which objective is the real LambdaMART.
+- **Links:** [Paper](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/)
 - **Discussion:** [1](https://github.com/dmlc/xgboost/issues/4177)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44588983) · [2](https://news.ycombinator.com/item?id=30497647) · [3](https://news.ycombinator.com/item?id=26983877)
 

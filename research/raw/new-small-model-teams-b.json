@@ -114,7 +114,7 @@
       "apple"
      ],
      "licence": "unknown",
-     "released": "unknown",
+     "released": "2024-06",
      "status": null,
      "does": "Gradio chat app that runs a Mixture-of-Agents setup on local models through MLC. The example config uses small reference models (Qwen2 0.5B and 1.5B, Phi-3 mini) and an 8B aggregator; rounds and models are set in a .env file.",
      "good_at": "A ready local MoA demo that mixes small reference models with one aggregator.",

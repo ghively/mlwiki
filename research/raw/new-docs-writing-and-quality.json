@@ -200,7 +200,7 @@
      "org": "Meta (FAIR)",
      "kind": "neural-model",
      "params": "small scorer on top of SONAR embeddings (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "cpu",
       "nvidia"

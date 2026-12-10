@@ -38,7 +38,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 | [MiniCPM-RobotManip / MiniCPM-RobotTrack](#minicpm-robotmanip--minicpm-robottrack) | neural-model | 4 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [MolmoAct / MolmoAct2](#molmoact--molmoact2) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 on MolmoAct-7B-D; the MolmoAct2 metadata states no licence, check the card | active |
 | [MoveIt 2 with OMPL and Pinocchio](#moveit-2-with-ompl-and-pinocchio) | classical-method | 1 GB | ≤16 GB | cpu | BSD-style (OMPL 3-clause BSD; Pinocchio BSD-2-Clause; MoveIt 2 is open source for commercial use) | active |
-| [openpie-0.6](#openpie-06) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [openpie-0.6](#openpie-06) | neural-model | 18.5 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [pi0 / pi0.5 (openpi)](#pi0--pi05-openpi) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 (openpi code and base weights); LeRobot ports (lerobot/pi0_base, pi05_base) are tagged 'gemma' on Hugging Face because they derive from PaliGemma | active |
 | [pi0-FAST and the FAST action tokenizer](#pi0-fast-and-the-fast-action-tokenizer) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [RDT-1B and RDT2](#rdt-1b-and-rdt2) | neural-model | 8 GB | ≤16 GB | nvidia | MIT (RDT-1B); Apache-2.0 (RDT2) | maintained |
@@ -46,7 +46,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 | [SmolVLA](#smolvla) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [SpatialVLA, UniVLA, NORA, FLOWER, MiniVLA, TinyVLA](#spatialvla-univla-nora-flower-minivla-tinyvla) | neural-model | 3 GB | ≤16 GB | nvidia | SpatialVLA MIT; UniVLA Apache-2.0; MiniVLA and FLOWER MIT; NORA card says 'More Information Needed' | maintained |
 | [TurboVLA](#turbovla) | neural-model | 1 GB | ≤16 GB | nvidia | unknown (paper states none; check the GitHub repository) | active |
-| [UnifoLM-VLA-Base and UnifoLM-WMA-0](#unifolm-vla-base-and-unifolm-wma-0) | neural-model | ? | ? | nvidia | UnifoLM-WMA-0 is tagged Apache-2.0 (gated); UnifoLM-VLA-Base shows no licence tag | active |
+| [UnifoLM-VLA-Base and UnifoLM-WMA-0](#unifolm-vla-base-and-unifolm-wma-0) | neural-model | 22.8 GB | 32 GB class | nvidia | UnifoLM-WMA-0 is tagged Apache-2.0 (gated); UnifoLM-VLA-Base shows no licence tag | active |
 | [VITRA-VLA-3B](#vitra-vla-3b) | neural-model | 7 GB | ≤16 GB | nvidia | MIT | maintained |
 | [VLA-0-Smol](#vla-0-smol) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [VLA-Adapter](#vla-adapter) | neural-model | 3 GB | ≤16 GB | nvidia | MIT | maintained |
@@ -302,7 +302,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 
 ### openpie-0.6
 
-**neural-model** · by exla-ai · unknown (pi0-style) params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-01 · active
+**neural-model** · by exla-ai · unknown (pi0-style) params · needs about 18.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-01 · active
 
 - **What it does:** A community pi0-style policy with RL-from-experience (RECAP) training, shown on the ALOHA sim transfer-cube task.
 - **Good at:** An example of applying reinforcement learning on top of a VLA.
@@ -409,7 +409,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 
 ### UnifoLM-VLA-Base and UnifoLM-WMA-0
 
-**neural-model** · by Unitree Robotics · unknown params · memory need unknown · runs on nvidia · licence: UnifoLM-WMA-0 is tagged Apache-2.0 (gated); UnifoLM-VLA-Base shows no licence tag · released 2026-01 · active
+**neural-model** · by Unitree Robotics · unknown params · needs about 22.8 GB of memory (estimate) · runs on nvidia · licence: UnifoLM-WMA-0 is tagged Apache-2.0 (gated); UnifoLM-VLA-Base shows no licence tag · released 2026-01 · active
 
 - **What it does:** Unitree's open VLA and world-model-action checkpoints for its own humanoid and arm hardware.
 - **Good at:** Tied to Unitree robots, the most common low-cost humanoid platform.

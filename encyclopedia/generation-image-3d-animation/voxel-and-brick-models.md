@@ -20,7 +20,7 @@ No small open model makes coloured, high-resolution voxel models from text, and 
 |---|---|---|---|---|---|---|
 | [BrickGPT](#brickgpt) | neural-model | 3 GB | ≤16 GB | nvidia, cpu, apple | MIT (repo and card); base Llama 3.2 Community Licence also applies | active |
 | [Goxel](#goxel) | tool-app | 0.2 GB | ≤16 GB | cpu, phone | GPL-3.0 | maintained |
-| [LegoACE](#legoace) | neural-model | ? | ? | nvidia | MIT | active |
+| [LegoACE](#legoace) | neural-model | 2.3 GB | ≤16 GB | nvidia | MIT | active |
 | [Minecraft Structure Generator](#minecraft-structure-generator) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [vengi (voxedit)](#vengi-voxedit) | tool-app | 0.5 GB | ≤16 GB | cpu | NOASSERTION (mixed, see repo) | active |
 | [Voxel-art style adapters (Fictiverse Voxel Art, Qwen-Image Voxel Style)](#voxel-art-style-adapters-fictiverse-voxel-art-qwen-image-voxel-style) | neural-model | 4 GB | ≤16 GB | nvidia, apple, amd | CreativeML OpenRAIL-M (Fictiverse); other (Qwen-Image LoRA) | maintained |
@@ -60,7 +60,7 @@ No small open model makes coloured, high-resolution voxel models from text, and 
 
 ### LegoACE
 
-**neural-model** · by VAST-AI Research · 32-layer Llama-style transformer, hidden 768, about 16K vocabulary (text and 4-view variants) params · memory need unknown · runs on nvidia · licence: MIT · released 2026-05 · active
+**neural-model** · by VAST-AI Research · 32-layer Llama-style transformer, hidden 768, about 16K vocabulary (text and 4-view variants) params · needs about 2.3 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2026-05 · active
 
 - **What it does:** An autoregressive transformer that generates LEGO assemblies as sequences of placed bricks, conditioned on four multi-view images (DINOv2) or text (CLIP), with Blender LDR-to-GLB export (SIGGRAPH Asia 2025).
 - **Good at:** More expressive assemblies than BrickGPT, with image-conditioned and text-conditioned checkpoints.

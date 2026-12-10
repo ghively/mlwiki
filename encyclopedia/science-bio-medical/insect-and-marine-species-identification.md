@@ -74,6 +74,7 @@ No general-purpose small marine-species classifier at BioCLIP 2 quality that is 
 - **Good at:** Transparent and well understood; no training; runs on a laptop with a local database.
 - **Weak at:** Database must be downloaded and kept current; slower than learned embeddings for huge searches.
 - **Research note (no link, unverified):** Treated as the reference method against which BarcodeBERT is compared.
+- **Links:** [Home](https://blast.ncbi.nlm.nih.gov/)
 
 ### EcoTaxa
 

@@ -19,12 +19,12 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [AudioX / AudioX-Turbo](#audiox--audiox-turbo) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial) | active |
-| [ControlFoley](#controlfoley) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial) | active |
+| [ControlFoley](#controlfoley) | neural-model | 19.9 GB | 32 GB class | nvidia | CC-BY-NC-4.0 (non-commercial) | active |
 | [Foley-Omni](#foley-omni) | neural-model | ? | ? | nvidia | MIT | active |
 | [HunyuanVideo-Foley (XL and XXL)](#hunyuanvideo-foley-xl-and-xxl) | neural-model | 8 GB | ≤16 GB | nvidia, apple | Tencent Hunyuan community licence ('other' on HF) | active |
 | [HunyuanVideo-Foley XXL](#hunyuanvideo-foley-xxl) | neural-model | 24 GB | 32 GB class | nvidia, apple | Tencent Hunyuan community licence | active |
 | [MMAudio (small / medium / large)](#mmaudio-small--medium--large) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | Checkpoints CC-BY-NC-4.0 (non-commercial); code MIT | maintained |
-| [PrismAudio](#prismaudio) | neural-model | ? | ? | nvidia | MIT | active |
+| [PrismAudio](#prismaudio) | neural-model | 7.4 GB | ≤16 GB | nvidia | MIT | active |
 | [ThinkSound (and thinksound.cpp)](#thinksound-and-thinksoundcpp) | neural-model | 8 GB | ≤16 GB | nvidia, amd, apple | Apache-2.0 (the bundled VAE comes from Stable Audio Open under the Stability Community licence) | active |
 | [Woosh-VFlow and Woosh-DVFlow](#woosh-vflow-and-woosh-dvflow) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | Weights CC-BY-NC-4.0 on the mirrors read; code Apache-2.0 | active |
 | [FoleyCrafter](#foleycrafter) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
@@ -45,7 +45,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 
 ### ControlFoley
 
-**neural-model** · by Xiaomi MiLM Plus · about 2.8B (11 GB fp32 checkpoint) params · memory need unknown · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-04 · active
+**neural-model** · by Xiaomi MiLM Plus · about 2.8B (11 GB fp32 checkpoint) params · needs about 19.9 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-04 · active
 
 - **What it does:** Unified controllable V2A model that accepts text, a reference audio clip and video, and handles conflicts between those signals; accepted at ACM MM 2026.
 - **Good at:** Reference-audio control for matching a specific sound; audio.cpp port with F32/Q8.
@@ -107,7 +107,7 @@ Almost every capable open V2A model is non-commercial or under a custom licence,
 
 ### PrismAudio
 
-**neural-model** · by Alibaba Tongyi / FunAudioLLM · about 1.3B (2.7 GB checkpoint) params · memory need unknown · runs on nvidia · licence: MIT · released 2026-03 · active
+**neural-model** · by Alibaba Tongyi / FunAudioLLM · about 1.3B (2.7 GB checkpoint) params · needs about 7.4 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2026-03 · active
 
 - **What it does:** Successor to ThinkSound that splits reasoning into semantic, temporal, aesthetic and spatial chains-of-thought and trains each with reinforcement-learning rewards.
 - **Good at:** MIT licence; smaller checkpoint than ThinkSound; RL-tuned for several quality aspects.

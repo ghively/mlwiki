@@ -192,7 +192,7 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 
 ### regex (Python module)
 
-**library** · by Matthew Barnett (mrab) · needs about 50 MB of memory (estimate) · runs on cpu · licence: Apache-2.0 AND CNRI-Python · released unknown · active
+**library** · by Matthew Barnett (mrab) · needs about 50 MB of memory (estimate) · runs on cpu · licence: Apache-2.0 AND CNRI-Python · released 2010-02 · active
 
 - **What it does:** Drop-in superset of Python's re module with approximate (fuzzy) matching, Unicode properties and nested sets.
 - **Good at:** Fuzzy substring matching with error limits inside a regex.

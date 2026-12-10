@@ -1254,7 +1254,9 @@
      "good_at": "Strong cheap baseline and a way to quantify uncertainty for one region.",
      "weak_at": "Saturates in dense forest; spatial autocorrelation makes naive validation optimistic.",
      "people_say": "Dozens of small repos on GitHub follow this recipe (for example Sentinel-1/2 plus GEDI biomass pipelines), which shows it is the common first approach.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/"
+     },
      "community_links": []
     }
    ],
@@ -2137,7 +2139,9 @@
      "good_at": "Gets a first routable graph out of any segmentation model with a few lines of code.",
      "weak_at": "Spurs, gaps and false junctions need manual cleanup; no learning of topology.",
      "people_say": "Standard final stage in CRESI-style pipelines.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-image.org/docs/stable/api/skimage.morphology.html"
+     },
      "community_links": []
     }
    ],

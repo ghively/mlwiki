@@ -18,9 +18,9 @@ Almost no practical open unified generator: current options are 16 kHz or short-
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [AudioX](#audiox) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial) | active |
+| [AudioX](#audiox) | neural-model | 7.1 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | active |
 | [Foley-Omni](#foley-omni) | neural-model | 12 GB | ≤16 GB | nvidia | MIT weights; some third-party parts non-commercial | active |
-| [HunyuanVideo-Foley](#hunyuanvideo-foley) | neural-model | ? | ? | nvidia, apple | Tencent Hunyuan community licence (not OSI; EU excluded) | maintained |
+| [HunyuanVideo-Foley](#hunyuanvideo-foley) | neural-model | 22.3 GB | 32 GB class | nvidia, apple | Tencent Hunyuan community licence (not OSI; EU excluded) | maintained |
 | [MiDashengLM-Gen](#midashenglm-gen) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 plus use restrictions in the card | active |
 | [AudioLDM 2](#audioldm-2) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-SA-4.0 (non-commercial) | stale |
 
@@ -28,7 +28,7 @@ Almost no practical open unified generator: current options are 16 kHz or short-
 
 ### AudioX
 
-**neural-model** · by HKUST (HKUSTAudio) · diffusion transformer (size not stated on card) params · memory need unknown · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-04 · active
+**neural-model** · by HKUST (HKUSTAudio) · diffusion transformer (size not stated on card) params · needs about 7.1 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-04 · active
 
 - **What it does:** Anything-to-audio and music generation: takes text, video, image, music or audio prompts and produces general audio or music in one diffusion transformer. Newer MAF and Turbo variants exist.
 - **Good at:** Video-to-music and video-to-audio, plus text prompts, in one model.
@@ -54,7 +54,7 @@ Almost no practical open unified generator: current options are 16 kHz or short-
 
 ### HunyuanVideo-Foley
 
-**neural-model** · by Tencent Hunyuan · XL and standard variants (size not stated on card) params · memory need unknown · runs on nvidia, apple · licence: Tencent Hunyuan community licence (not OSI; EU excluded) · released 2025-08 · maintained
+**neural-model** · by Tencent Hunyuan · XL and standard variants (size not stated on card) params · needs about 22.3 GB of memory (estimate) · runs on nvidia, apple · licence: Tencent Hunyuan community licence (not OSI; EU excluded) · released 2025-08 · maintained
 
 - **What it does:** Generates synchronized sound effects from video, text or both. Not a unified speech and music model, but included as the closest widely used neighbour; the XL release added offload inference to cut memory and an 8-bit MLX port exists.
 - **Good at:** Video-synced sound effects and ambience.

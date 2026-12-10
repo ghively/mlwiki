@@ -744,7 +744,7 @@
      "org": "Alibaba (FunAudioLLM)",
      "kind": "neural-model",
      "params": "nano-class (size not stated on the page read)",
-     "footprint_gb": null,
+     "footprint_gb": 2.4,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -1265,7 +1265,7 @@
      "org": "Software Mansion AI Labs",
      "kind": "neural-model",
      "params": "297M",
-     "footprint_gb": null,
+     "footprint_gb": 0.7,
      "runs_on": [
       "cpu",
       "nvidia",

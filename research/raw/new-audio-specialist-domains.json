@@ -615,7 +615,7 @@
      "org": "Google (Health AI Developer Foundations)",
      "kind": "neural-model",
      "params": "n/a (ViT-based; size not confirmed)",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "cpu",
       "nvidia"

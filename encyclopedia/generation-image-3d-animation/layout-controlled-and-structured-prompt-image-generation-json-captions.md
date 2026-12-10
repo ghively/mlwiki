@@ -24,7 +24,7 @@ No small open model offers drag-and-drop palette or box control with a local JSO
 | [MOSS-Image (Base and SFT)](#moss-image-base-and-sft) | neural-model | 10 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [Regional Prompter (sd-webui-regional-prompter)](#regional-prompter-sd-webui-regional-prompter) | tool-app | 4 GB | ≤16 GB | nvidia, amd, apple | AGPL-3.0 | maintained |
 | [GLIGEN](#gligen) | neural-model | 6 GB | ≤16 GB | nvidia, cpu | MIT | stale |
-| [InstanceDiffusion](#instancediffusion) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
+| [InstanceDiffusion](#instancediffusion) | neural-model | 16.3 GB | 32 GB class | nvidia | Apache-2.0 | stale |
 | [MIGC / MIGC++](#migc--migc) | neural-model | ? | ? | nvidia | not clearly stated in the repo | stale |
 
 ## Entries
@@ -109,7 +109,7 @@ No small open model offers drag-and-drop palette or box control with a local JSO
 
 ### InstanceDiffusion
 
-**neural-model** · by UC Berkeley / Meta (frank-xwang) · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-02 · stale
+**neural-model** · by UC Berkeley / Meta (frank-xwang) · unknown params · needs about 16.3 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2024-02 · stale
 
 - **What it does:** Instance-level control: each object gets its own prompt plus a box, point, scribble or mask.
 - **Good at:** Per-object prompts and shapes in crowded scenes.

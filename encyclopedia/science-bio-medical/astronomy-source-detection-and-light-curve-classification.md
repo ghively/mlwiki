@@ -64,6 +64,7 @@ Few well-maintained open pretrained transient classifiers with documented licenc
 - **Good at:** Fast, standard, no training; the base of transit detection pipelines.
 - **Weak at:** Struggles with high noise and stellar variability; many false positives.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://docs.astropy.org/en/stable/timeseries/)
 
 ### DeepDISC
 

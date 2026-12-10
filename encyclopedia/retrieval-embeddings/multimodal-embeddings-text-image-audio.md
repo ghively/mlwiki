@@ -26,7 +26,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 | [LAION-CLAP (htsat-fused, larger_clap)](#laion-clap-htsat-fused-larger_clap) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
 | [LCO-Embedding-Omni (3B / 7B, 2605 update)](#lco-embedding-omni-3b--7b-2605-update) | neural-model | 9.4 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
 | [Mistral Multimodal Embed 1B (Clipstral)](#mistral-multimodal-embed-1b-clipstral) | neural-model | 2.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
-| [MobileCLIP / MobileCLIP2](#mobileclip--mobileclip2) | neural-model | ? | ? | phone, apple, cpu, nvidia, browser | Apple Machine Learning Research Model licence (check terms before commercial use) | maintained |
+| [MobileCLIP / MobileCLIP2](#mobileclip--mobileclip2) | neural-model | 0.5 GB | ≤16 GB | phone, apple, cpu, nvidia, browser | Apple Machine Learning Research Model licence (check terms before commercial use) | maintained |
 | [multi-modal-embed-small](#multi-modal-embed-small) | neural-model | 1.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Nemotron-3.5-Embed-1B](#nemotron-35-embed-1b) | neural-model | 3.1 GB | ≤16 GB | nvidia, cpu | OpenMDW-1.1 (open model licence; commercial use allowed) | active |
 | [OmniEVIE-4B](#omnievie-4b) | neural-model | 9 GB | ≤16 GB | nvidia, apple | Apache-2.0 on the model card (the GitHub repo licence is flagged as non-standard) | active |
@@ -141,7 +141,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 
 ### MobileCLIP / MobileCLIP2
 
-**neural-model** · by Apple · S0 to S4 sizes (tens of millions to ~100M+) params · memory need unknown · runs on phone, apple, cpu, nvidia, browser · licence: Apple Machine Learning Research Model licence (check terms before commercial use) · released 2024-06 · maintained
+**neural-model** · by Apple · S0 to S4 sizes (tens of millions to ~100M+) params · needs about 0.5 GB of memory (estimate) · runs on phone, apple, cpu, nvidia, browser · licence: Apple Machine Learning Research Model licence (check terms before commercial use) · released 2024-06 · maintained
 
 - **What it does:** Fast mobile-optimised image-text encoders with Core ML and OpenCLIP/timm builds.
 - **Good at:** On-phone and Mac image search; very small and fast.

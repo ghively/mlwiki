@@ -224,7 +224,7 @@
       "nvidia"
      ],
      "licence": "unknown",
-     "released": null,
+     "released": "2026",
      "status": "active",
      "does": "Routing framework for pools of small models that each produce candidate answers independently, with a router combining cached outputs. It unifies existing non-interactive orchestration methods and exposes their design choices as parameters to study how results depend on task structure, pool makeup and consensus. The authors argue that debate and iterative verification may be too heavy for small context windows.",
      "good_at": "A way to compare orchestration choices for small-model pools instead of guessing.",
@@ -273,7 +273,7 @@
       "nvidia"
      ],
      "licence": "unknown",
-     "released": null,
+     "released": "2026-01",
      "status": "active",
      "does": "Workshop paper testing one orchestrator plus a few specialised sub-agents with restricted communication on tool-heavy GAIA-style tasks. The authors report that reasoning in the orchestrator gives the biggest gains, reasoning in sub-agents helps little or hurts, and that results depend mainly on orchestrator capacity.",
      "good_at": "Useful design hint: spend the capacity on the orchestrator, keep workers plain.",

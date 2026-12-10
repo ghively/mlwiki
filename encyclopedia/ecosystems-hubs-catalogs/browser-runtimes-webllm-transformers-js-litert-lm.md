@@ -141,6 +141,7 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **Good at:** Broadest operator coverage for browser inference; custom operators such as fused attention.
 - **Weak at:** Models must be exported to ONNX first.
 - **Research note (no link, unverified):** Its link is shown only via the Transformers.js release notes.
+- **Links:** [Home](https://onnxruntime.ai/docs/tutorials/web/)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50478410)
 
 ### TensorFlow.js

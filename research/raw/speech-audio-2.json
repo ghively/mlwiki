@@ -1696,7 +1696,9 @@
      "good_at": "Lossless-faithful, instant, no GPU; the right choice when you only need a different sample rate.",
      "weak_at": "Cannot restore bandwidth that was never recorded; neural methods are needed for that.",
      "people_say": "Used as the sanity baseline in super-resolution papers and workflows.",
-     "links": {},
+     "links": {
+      "home": "https://ffmpeg.org/"
+     },
      "community_links": []
     }
    ],

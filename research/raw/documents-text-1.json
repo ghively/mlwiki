@@ -2776,7 +2776,7 @@
      "org": "community (mabdulaziz499)",
      "kind": "neural-model",
      "params": "7B base with 40M QLoRA adapter",
-     "footprint_gb": null,
+     "footprint_gb": 19.9,
      "runs_on": [
       "nvidia"
      ],

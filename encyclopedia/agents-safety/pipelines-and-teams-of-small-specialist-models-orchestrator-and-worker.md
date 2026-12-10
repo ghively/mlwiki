@@ -33,7 +33,7 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 ### Can Small Agents Collaborate to Beat a Single Large Language Model?
 
-**classical-method** · by Agata Zywot, Xinyi Chen, Yifei Yuan, Anders Sogaard, Maarten de Rijke · small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · active
+**classical-method** · by Agata Zywot, Xinyi Chen, Yifei Yuan, Anders Sogaard, Maarten de Rijke · small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · released 2026-01 · active
 
 - **What it does:** Workshop paper testing one orchestrator plus a few specialised sub-agents with restricted communication on tool-heavy GAIA-style tasks. The authors report that reasoning in the orchestrator gives the biggest gains, reasoning in sub-agents helps little or hurts, and that results depend mainly on orchestrator capacity.
 - **Good at:** Useful design hint: spend the capacity on the orchestrator, keep workers plain.
@@ -85,7 +85,7 @@ Independent evidence that stacks of small models beat one larger model: none fou
 
 ### OrchSLM
 
-**classical-method** · by Chengxi Zhang, Yu Yao, Zhenting Qi, Hanjun Luo, Yilun Du (NeurIPS 2026 workshop poster) · heterogeneous small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · active
+**classical-method** · by Chengxi Zhang, Yu Yao, Zhenting Qi, Hanjun Luo, Yilun Du (NeurIPS 2026 workshop poster) · heterogeneous small models (sizes not stated on the page) params · memory need unknown · runs on nvidia · licence: unknown · released 2026 · active
 
 - **What it does:** Routing framework for pools of small models that each produce candidate answers independently, with a router combining cached outputs. It unifies existing non-interactive orchestration methods and exposes their design choices as parameters to study how results depend on task structure, pool makeup and consensus. The authors argue that debate and iterative verification may be too heavy for small context windows.
 - **Good at:** A way to compare orchestration choices for small-model pools instead of guessing.

@@ -18,27 +18,27 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [CamCloneMaster](#camclonemaster) | neural-model | ? | ? | nvidia | not stated on the model card | maintained |
+| [CamCloneMaster](#camclonemaster) | neural-model | 7.5 GB | ≤16 GB | nvidia | not stated on the model card | maintained |
 | [ChronoEdit 14B (fp8)](#chronoedit-14b-fp8) | neural-model | 22 GB | 32 GB class | nvidia, amd | see repo | active |
 | [CLEAR (mask-free video subtitle removal)](#clear-mask-free-video-subtitle-removal) | neural-model | ? | ? | nvidia | Apache-2.0 tag; card says research use and defers to the Wan2.1 community licence | active |
 | [Lucy Edit 1.1 Dev](#lucy-edit-11-dev) | neural-model | 24 GB | 32 GB class | nvidia | Lucy Edit Dev non-commercial licence | active |
 | [MiniMax-Remover](#minimax-remover) | neural-model | 2.7 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [OpenCV inpainting (Telea and Navier-Stokes)](#opencv-inpainting-telea-and-navier-stokes) | classical-method | 0.1 GB | ≤16 GB | cpu, mcu, browser | Apache-2.0 (OpenCV) | maintained |
 | [ProPainter](#propainter) | neural-model | 7 GB | ≤16 GB | nvidia | NTU S-Lab License 1.0 (non-commercial) | maintained |
-| [ReCamMaster](#recammaster) | neural-model | ? | ? | nvidia | MIT (code); Apache-2.0 on the HF checkpoint | maintained |
+| [ReCamMaster](#recammaster) | neural-model | 3.6 GB | ≤16 GB | nvidia | MIT (code); Apache-2.0 on the HF checkpoint | maintained |
 | [video-subtitle-remover](#video-subtitle-remover) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [VOID (Video Object and Interaction Deletion)](#void-video-object-and-interaction-deletion) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Wan 2.2 VACE Fun A14B (fp8/GGUF)](#wan-22-vace-fun-a14b-fp8gguf) | neural-model | 22 GB | 32 GB class | nvidia, amd | Apache-2.0 | active |
 | [Wan2.1 VACE 1.3B](#wan21-vace-13b) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Wan2.1 VACE 14B (GGUF builds)](#wan21-vace-14b-gguf-builds) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Wan2.2 VACE-Fun A14B](#wan22-vace-fun-a14b) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | active |
-| [DiffuEraser](#diffueraser) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
+| [DiffuEraser](#diffueraser) | neural-model | 10.6 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 
 ## Entries
 
 ### CamCloneMaster
 
-**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1 base plus conditioning params · memory need unknown · runs on nvidia · licence: not stated on the model card · released 2025-10 · maintained
+**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1 base plus conditioning params · needs about 7.5 GB of memory (estimate) · runs on nvidia · licence: not stated on the model card · released 2025-10 · maintained
 
 - **What it does:** Copies the camera movement of a reference video onto new generated content, without needing explicit camera parameters.
 - **Good at:** Reusing a real camera move (for example a handheld dolly) in a generated clip.
@@ -120,7 +120,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### ReCamMaster
 
-**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1-T2V-1.3B base plus conditioning params · memory need unknown · runs on nvidia · licence: MIT (code); Apache-2.0 on the HF checkpoint · released 2025-04 · maintained
+**neural-model** · by Kling AI Research (Kuaishou) · Wan2.1-T2V-1.3B base plus conditioning params · needs about 3.6 GB of memory (estimate) · runs on nvidia · licence: MIT (code); Apache-2.0 on the HF checkpoint · released 2025-04 · maintained
 
 - **What it does:** Re-renders a single existing video from a new camera path (ten presets: pans, tilts, zooms, arcs) while keeping the content and motion. The public checkpoint is a re-implementation on Wan 2.1 1.3B, not the internal model from the paper.
 - **Good at:** Simple camera moves on short clips.
@@ -211,7 +211,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### DiffuEraser
 
-**neural-model** · by Alibaba (Li et al.) · Stable Diffusion-based video inpainter params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-01 · stale
+**neural-model** · by Alibaba (Li et al.) · Stable Diffusion-based video inpainter params · needs about 10.6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-01 · stale
 
 - **What it does:** Video inpainting with a diffusion model that uses ProPainter-style propagation as a prior, aiming for more complete fills and steadier motion than ProPainter alone. ONNX and TensorRT ports exist from third parties.
 - **Good at:** Fills large holes with more plausible texture than flow-only methods.

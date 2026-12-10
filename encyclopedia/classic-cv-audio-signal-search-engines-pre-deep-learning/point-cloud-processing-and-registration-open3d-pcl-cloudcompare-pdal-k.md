@@ -87,6 +87,7 @@ Learned registration models are not widely packaged for easy install; most usefu
 - **Good at:** Fine alignment of overlapping scans.
 - **Weak at:** ICP needs a good starting pose and fails with little overlap; FPFH+RANSAC is slow on big clouds.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://www.open3d.org/docs/latest/tutorial/pipelines/global_registration.html)
 
 ### KISS-ICP
 

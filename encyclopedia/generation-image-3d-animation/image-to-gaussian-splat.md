@@ -18,7 +18,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [AnySplat](#anysplat) | neural-model | ? | ? | nvidia | MIT | maintained |
+| [AnySplat](#anysplat) | neural-model | 3.5 GB | ≤16 GB | nvidia | MIT | maintained |
 | [Brush](#brush) | tool-app | ? | ? | nvidia, amd, apple, phone, browser | Apache-2.0 | active |
 | [DepthSplat and MVSplat](#depthsplat-and-mvsplat) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [FreeSplatter](#freesplatter) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 (HF card) | maintained |
@@ -28,15 +28,15 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 | [SHARP (ml-sharp)](#sharp-ml-sharp) | neural-model | ? | ? | cpu, nvidia, apple | Apple ML Research Model licence (research only) | active |
 | [StereoSplat](#stereosplat) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial); FoundationStereo carries NVIDIA terms | active |
 | [SuperSplat Editor](#supersplat-editor) | tool-app | 0.5 GB | ≤16 GB | browser, cpu | MIT | active |
-| [TripoSplat](#triposplat) | neural-model | ? | ? | nvidia, apple, amd | MIT | active |
-| [Splatter Image](#splatter-image) | neural-model | ? | ? | nvidia | BSD-3-Clause | stale |
-| [TriplaneGaussian](#triplanegaussian) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
+| [TripoSplat](#triposplat) | neural-model | 5.4 GB | ≤16 GB | nvidia, apple, amd | MIT | active |
+| [Splatter Image](#splatter-image) | neural-model | 4.9 GB | ≤16 GB | nvidia | BSD-3-Clause | stale |
+| [TriplaneGaussian](#triplanegaussian) | neural-model | 1.2 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 
 ## Entries
 
 ### AnySplat
 
-**neural-model** · by InternRobotics / Sage Physical AI · unknown params · memory need unknown · runs on nvidia · licence: MIT · released 2025-06 · maintained
+**neural-model** · by InternRobotics / Sage Physical AI · unknown params · needs about 3.5 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-06 · maintained
 
 - **What it does:** Feed-forward 3D Gaussian splatting from unposed images, predicting splats and camera poses together (SIGGRAPH Asia 2025).
 - **Good at:** Pose-free reconstruction from casual photo sets.
@@ -161,7 +161,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 
 ### TripoSplat
 
-**neural-model** · by VAST-AI (Tripo) · flow transformer 0.74 GB fp16 plus VAE decoder 0.58 GB (MLX port) with DINOv3 encoder params · memory need unknown · runs on nvidia, apple, amd · licence: MIT · released 2026-05 · active
+**neural-model** · by VAST-AI (Tripo) · flow transformer 0.74 GB fp16 plus VAE decoder 0.58 GB (MLX port) with DINOv3 encoder params · needs about 5.4 GB of memory (estimate) · runs on nvidia, apple, amd · licence: MIT · released 2026-05 · active
 
 - **What it does:** Converts a single image into a variable number (up to 262,144) of 3D Gaussians; minimal two-file inference code, official ComfyUI template and an MLX port for Apple Silicon.
 - **Good at:** Tiny dependency footprint and an MIT licence; arbitrary Gaussian count lets you trade quality for speed.
@@ -174,7 +174,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 
 ### Splatter Image
 
-**neural-model** · by Oxford VGG (Szymanowicz et al.) · small U-Net (single view) params · memory need unknown · runs on nvidia · licence: BSD-3-Clause · released 2023-12 · stale
+**neural-model** · by Oxford VGG (Szymanowicz et al.) · small U-Net (single view) params · needs about 4.9 GB of memory (estimate) · runs on nvidia · licence: BSD-3-Clause · released 2023-12 · stale
 
 - **What it does:** Ultra-fast single-view object reconstruction that outputs one Gaussian per pixel of a U-Net feature map (CVPR 2024).
 - **Good at:** Very fast and simple; a reference design for later splat predictors.
@@ -186,7 +186,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 
 ### TriplaneGaussian
 
-**neural-model** · by VAST-AI · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-01 · stale
+**neural-model** · by VAST-AI · unknown params · needs about 1.2 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2024-01 · stale
 
 - **What it does:** Single-view reconstruction with a hybrid point-cloud and triplane Gaussian representation.
 - **Good at:** Permissive licence and early feed-forward single-view splat.

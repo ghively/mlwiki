@@ -20,7 +20,7 @@ Strong open antibody and enzyme designers that run in 16 GB remain few and mostl
 |---|---|---|---|---|---|---|
 | [Ankh / Ankh3](#ankh--ankh3) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [BindCraft](#bindcraft) | tool-app | 16 GB | ≤16 GB | nvidia | MIT | active |
-| [BoltzGen](#boltzgen) | neural-model | ? | ? | nvidia | MIT | active |
+| [BoltzGen](#boltzgen) | neural-model | 12.3 GB | ≤16 GB | nvidia | MIT | active |
 | [ESM C (ESMC)](#esm-c-esmc) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT plus a custom ESM licence (check card per size) | active |
 | [ESM-2](#esm-2) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [ESM3-open (small)](#esm3-open-small) | neural-model | 6 GB | ≤16 GB | nvidia | non-commercial community licence (check card) | maintained |
@@ -66,7 +66,7 @@ Strong open antibody and enzyme designers that run in 16 GB remain few and mostl
 
 ### BoltzGen
 
-**neural-model** · by MIT / Boltz team · not stated params · memory need unknown · runs on nvidia · licence: MIT · released 2025-10 · active
+**neural-model** · by MIT / Boltz team · not stated params · needs about 12.3 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-10 · active
 
 - **What it does:** Boltz-based generative model that designs binders for proteins, peptides and small molecules and includes its own filtering step.
 - **Good at:** End-to-end binder design including nanobodies and small-molecule binders

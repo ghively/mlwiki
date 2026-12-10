@@ -24,7 +24,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 | [PartCrafter (multi-part / multi-object generation)](#partcrafter-multi-part--multi-object-generation) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [SAM 3D Objects](#sam-3d-objects) | neural-model | 16 GB | ≤16 GB | nvidia | SAM Licence (custom; gated on HF) | active |
 | [SAM 3D Objects for Apple silicon (MLX bf16)](#sam-3d-objects-for-apple-silicon-mlx-bf16) | neural-model | 9.4 GB | ≤16 GB | apple | SAM Licence | active |
-| [SAM 3D Objects GGUF (sam-3d-objects-ggml)](#sam-3d-objects-gguf-sam-3d-objects-ggml) | neural-model | ? | ? | cpu, nvidia, amd | inherits the SAM Licence for weights | active |
+| [SAM 3D Objects GGUF (sam-3d-objects-ggml)](#sam-3d-objects-gguf-sam-3d-objects-ggml) | neural-model | 5.4 GB | ≤16 GB | cpu, nvidia, amd | inherits the SAM Licence for weights | active |
 | [sam3d.cpp](#sam3dcpp) | library | ? | ? | cpu, amd, nvidia | Apache-2.0 for the code; weights not relicensed (SAM Licence) | active |
 | [SceneGen](#scenegen) | neural-model | 16 GB | ≤16 GB | nvidia | MIT | maintained |
 
@@ -110,7 +110,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 
 ### SAM 3D Objects GGUF (sam-3d-objects-ggml)
 
-**neural-model** · by Asher-1 (community) · SAM 3D Objects stages in GGUF f16 / q8_0 / q4_k params · memory need unknown · runs on cpu, nvidia, amd · licence: inherits the SAM Licence for weights · released 2026-09 · active
+**neural-model** · by Asher-1 (community) · SAM 3D Objects stages in GGUF f16 / q8_0 / q4_k params · needs about 5.4 GB of memory (estimate) · runs on cpu, nvidia, amd · licence: inherits the SAM Licence for weights · released 2026-09 · active
 
 - **What it does:** A ggml/GGUF conversion of SAM 3D Objects with quantised stage files (for example the structure generator shrinks from about 3.0 GB at f16 to about 0.9 GB at q4_k) and Vulkan or CPU inference, with a CUDA PBR step.
 - **Good at:** Trims memory so SAM 3D can run on smaller or non-CUDA GPUs; exports Gaussian PLY and textured GLB.

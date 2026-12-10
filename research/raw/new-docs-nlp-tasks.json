@@ -383,7 +383,9 @@
      "good_at": "Extremely small and fast; the default document-level ID in many data pipelines.",
      "weak_at": "No span or token-level output; limited to 176 languages.",
      "people_say": "No threads read in this pass; GlotLID positions itself as the wider-coverage successor.",
-     "links": {},
+     "links": {
+      "home": "https://fasttext.cc/docs/en/language-identification.html"
+     },
      "community_links": []
     }
    ],
@@ -1441,7 +1443,9 @@
      "good_at": "Long texts, small corpora, interpretable results.",
      "weak_at": "Topic confounds and short texts.",
      "people_say": "Stylo and faststylometry both build on this family.",
-     "links": {},
+     "links": {
+      "home": "https://cran.r-project.org/package=stylo"
+     },
      "community_links": []
     },
     {
@@ -1744,7 +1748,9 @@
      "good_at": "Mixing rules with part-of-speech and dictionary lookups; combining with statistical NER.",
      "weak_at": "Not a normaliser: you write the value conversion yourself.",
      "people_say": "Common complement to Duckling or dateparser in spaCy stacks.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io/usage/rule-based-matching"
+     },
      "community_links": []
     }
    ],

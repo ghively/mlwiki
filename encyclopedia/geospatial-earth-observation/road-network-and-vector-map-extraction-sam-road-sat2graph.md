@@ -47,6 +47,7 @@ No open model is maintained to take arbitrary new imagery to an OSM-ready routab
 - **Good at:** Gets a first routable graph out of any segmentation model with a few lines of code.
 - **Weak at:** Spurs, gaps and false junctions need manual cleanup; no learning of topology.
 - **Research note (no link, unverified):** Standard final stage in CRESI-style pipelines.
+- **Links:** [Home](https://scikit-image.org/docs/stable/api/skimage.morphology.html)
 
 ### D-LinkNet
 

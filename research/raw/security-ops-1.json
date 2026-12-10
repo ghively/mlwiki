@@ -771,7 +771,9 @@
      "good_at": "Tiny, dependable, and the default choice when you build features yourself.",
      "weak_at": "No notion of time; you must engineer window features.",
      "people_say": "PyOD users repeatedly ask what to do with IForest when the training window has no true anomalies, a common situation with metrics.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+     },
      "community_links": [
       "https://github.com/yzhao062/pyod/issues/482"
      ]

@@ -21,8 +21,8 @@ No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces wi
 | [AccuRig](#accurig) | tool-app | ? | ? | cpu, nvidia | free download, closed source; terms not stated on the product page | active |
 | [Blender automatic weights and Rigify](#blender-automatic-weights-and-rigify) | classical-method | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | GPL (Blender) | active |
 | [MagicArticulate](#magicarticulate) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
-| [Make-It-Animatable](#make-it-animatable) | neural-model | ? | ? | nvidia | MIT (code), Apache-2.0 (HF weights) | active |
-| [Puppeteer](#puppeteer) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Make-It-Animatable](#make-it-animatable) | neural-model | 10.3 GB | ≤16 GB | nvidia | MIT (code), Apache-2.0 (HF weights) | active |
+| [Puppeteer](#puppeteer) | neural-model | 22.6 GB | 32 GB class | nvidia | Apache-2.0 | maintained |
 | [QtMeshEditor](#qtmesheditor) | tool-app | 2 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Rig-Tool (browser geodesic rigging)](#rig-tool-browser-geodesic-rigging) | classical-method | 0.2 GB | ≤16 GB | browser, cpu | MIT | maintained |
 | [RigAnything](#riganything) | neural-model | ? | ? | nvidia | NOASSERTION (not stated on HF card) | maintained |
@@ -52,6 +52,7 @@ No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces wi
 - **Good at:** Predictable results for humanoid and well-prepared meshes with no model downloads.
 - **Weak at:** Needs clean meshes and manual setup; not automatic for arbitrary creatures.
 - **Research note (no link, unverified):** Referenced in UniRig and Make-It-Animatable workflows, which use Blender (bpy) for rig export and post-processing.
+- **Links:** [Home](https://docs.blender.org/manual/en/latest/addons/index.html)
 
 ### MagicArticulate
 
@@ -68,7 +69,7 @@ No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces wi
 
 ### Make-It-Animatable
 
-**neural-model** · by jasongzy and co-authors (CVPR 2025) · unknown params · memory need unknown · runs on nvidia · licence: MIT (code), Apache-2.0 (HF weights) · released 2024-12 · active
+**neural-model** · by jasongzy and co-authors (CVPR 2025) · unknown params · needs about 10.3 GB of memory (estimate) · runs on nvidia · licence: MIT (code), Apache-2.0 (HF weights) · released 2024-12 · active
 
 - **What it does:** A fast framework that makes humanoid 3D characters (meshes or 3D Gaussian splats) animation-ready, trained with Mixamo-style data and Blender-based motion pairing (CVPR 2025 Highlight).
 - **Good at:** Humanoid characters of any shape, including splats; updated in November 2026 with better skin-weight post-processing and Blender integration.
@@ -81,7 +82,7 @@ No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces wi
 
 ### Puppeteer
 
-**neural-model** · by ByteDance Seed3D · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-08 · maintained
+**neural-model** · by ByteDance Seed3D · unknown params · needs about 22.6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-08 · maintained
 
 - **What it does:** A pipeline that rigs a mesh (skeleton and skinning) and then animates it using video-guided optimization (NeurIPS 2025 Spotlight).
 - **Good at:** Rig plus animation in one open framework with an Apache-2.0 licence.

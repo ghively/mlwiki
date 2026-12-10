@@ -37,7 +37,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 | [Piper](#piper) | neural-model | 0.1 GB | ≤16 GB | cpu, phone, browser, mcu | GPL-3.0 (engine); individual voices carry their own licences | maintained |
 | [Pocket TTS](#pocket-tts) | neural-model | 0.5 GB | ≤16 GB | cpu, apple, browser | CC-BY-4.0 (gated model; prohibited-use terms) | active |
 | [Qwen3-TTS 12Hz 0.6B](#qwen3-tts-12hz-06b) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
-| [Reverb-TTS](#reverb-tts) | neural-model | ? | ? | cpu, nvidia, apple, phone, npu | CC-BY-NC-4.0 (non-commercial) | active |
+| [Reverb-TTS](#reverb-tts) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple, phone, npu | CC-BY-NC-4.0 (non-commercial) | active |
 | [Sesame CSM-1B](#sesame-csm-1b) | neural-model | 4 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 (gated download) | maintained |
 | [Soprano-80M](#soprano-80m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Supertonic 3](#supertonic-3) | neural-model | 0.3 GB | ≤16 GB | cpu, apple, browser, phone | OpenRAIL-family licence (use restrictions); check LICENSE | maintained |
@@ -288,7 +288,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 
 ### Reverb-TTS
 
-**neural-model** · by Software Mansion AI Labs · 297M params · memory need unknown · runs on cpu, nvidia, apple, phone, npu · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-11 · active
+**neural-model** · by Software Mansion AI Labs · 297M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple, phone, npu · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-11 · active
 
 - **What it does:** A pruned and re-trained OmniVoice derivative (28 layers cut to 24) for zero-shot voice cloning in seven languages, with int8/int4 weights and ExecuTorch programs for Apple GPUs, Android Vulkan and Qualcomm NPUs.
 - **Good at:** A phone-targeted cloning model with ready on-device export paths.

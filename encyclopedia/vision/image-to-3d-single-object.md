@@ -26,8 +26,8 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 | [Hunyuan3D-2mini (0.6B shape)](#hunyuan3d-2mini-06b-shape) | neural-model | 6 GB | ≤16 GB | nvidia, apple, cpu | Tencent Hunyuan Community License (Hub tag "other"; not valid in the EU, UK and South Korea) | maintained |
 | [Hunyuan3D-Part (P3-SAM + X-Part)](#hunyuan3d-part-p3-sam--x-part) | neural-model | 12 GB | ≤16 GB | nvidia | Not stated on the Hub card | maintained |
 | [PartCrafter](#partcrafter) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
-| [Pixal3D](#pixal3d) | neural-model | ? | ? | nvidia, amd, browser | MIT (with DINOv3 terms) | active |
-| [Step1X-3D](#step1x-3d) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Pixal3D](#pixal3d) | neural-model | 13.2 GB | ≤16 GB | nvidia, amd, browser | MIT (with DINOv3 terms) | active |
+| [Step1X-3D](#step1x-3d) | neural-model | 13 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [TRELLIS (v1, image-large)](#trellis-v1-image-large) | neural-model | 16 GB | ≤16 GB | nvidia | MIT | maintained |
 | [trellis-mac](#trellis-mac) | tool-app | ? | ? | apple | MIT | maintained |
 | [TRELLIS.2 (4B)](#trellis2-4b) | neural-model | 6 GB | ≤16 GB | nvidia, amd, apple, cpu | MIT (weights and code; dependencies such as nvdiffrast carry NVIDIA licences, RMBG-2.0 and DINOv3 their own terms) | active |
@@ -36,7 +36,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 | [TripoSG](#triposg) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [TripoSR](#triposr) | neural-model | 6 GB | ≤16 GB | nvidia, cpu, apple | MIT | maintained |
 | [Hi3DGen / Stable3DGen (normal bridging)](#hi3dgen--stable3dgen-normal-bridging) | neural-model | ? | ? | nvidia | MIT | stale |
-| [InstantMesh](#instantmesh) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
+| [InstantMesh](#instantmesh) | neural-model | 3.9 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [LGM and Wonder3D (earlier generation)](#lgm-and-wonder3d-earlier-generation) | neural-model | 2 GB | ≤16 GB | nvidia | MIT (LGM); MIT code but AGPL-3.0 on the Hub weights (Wonder3D) | superseded |
 | [OpenLRM (mix-large-1.1)](#openlrm-mix-large-11) | neural-model | 3 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
 | [Stable Fast 3D (SF3D) and SPAR3D](#stable-fast-3d-sf3d-and-spar3d) | neural-model | 4.8 GB | ≤16 GB | nvidia, apple | Stability AI Community License (free under a revenue threshold); weights gated | stale |
@@ -145,7 +145,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 
 ### Pixal3D
 
-**neural-model** · by Tencent ARC · unknown params · memory need unknown · runs on nvidia, amd, browser · licence: MIT (with DINOv3 terms) · released 2026-08 · active
+**neural-model** · by Tencent ARC · unknown params · needs about 13.2 GB of memory (estimate) · runs on nvidia, amd, browser · licence: MIT (with DINOv3 terms) · released 2026-08 · active
 
 - **What it does:** SIGGRAPH 2026 pixel-aligned 3D generation from images that builds on the TRELLIS.2 architecture, with a multiview, camera-aware backbone; GGUF q8_0 builds run in trellis.cpp and a pixal3d.cpp fork adds a WebGPU/WASM browser target.
 - **Good at:** Newest permissive model in the TRELLIS line with ComfyUI nodes and GGML support within weeks.
@@ -158,7 +158,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 
 ### Step1X-3D
 
-**neural-model** · by StepFun · unknown (separate geometry and texture models) params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-05 · maintained
+**neural-model** · by StepFun · unknown (separate geometry and texture models) params · needs about 13 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-05 · maintained
 
 - **What it does:** Two-part geometry plus texture generation pipeline with controllable style; Apache-2.0 repo.
 - **Good at:** Fully permissive licence for a textured pipeline.
@@ -272,7 +272,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 
 ### InstantMesh
 
-**neural-model** · by Tencent ARC · unknown (multi-view diffusion plus reconstruction model) params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-04 · stale
+**neural-model** · by Tencent ARC · unknown (multi-view diffusion plus reconstruction model) params · needs about 3.9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2024-04 · stale
 
 - **What it does:** Generates six views with a diffusion model then reconstructs a mesh with a large reconstruction model in about ten seconds.
 - **Good at:** Permissive licence; widely integrated in 3D pipelines (over 500k downloads).

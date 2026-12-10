@@ -543,7 +543,9 @@
      "good_at": "Sensitive family detection with well understood statistics; runs in tiny memory.",
      "weak_at": "Slower than MMseqs2 for huge searches; no learned embeddings.",
      "people_say": "No thread read; still the reference method that new protein language models are compared against in papers.",
-     "links": {},
+     "links": {
+      "home": "http://hmmer.org/"
+     },
      "community_links": []
     },
     {
@@ -729,7 +731,7 @@
      "org": "Boltz (MIT and others)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 5.2,
      "runs_on": [
       "nvidia",
       "apple",
@@ -807,7 +809,7 @@
      "org": "OpenFold consortium (AlQuraishi Lab)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 14.5,
      "runs_on": [
       "nvidia"
      ],
@@ -855,7 +857,7 @@
      "org": "Microsoft Research",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 0.2,
      "runs_on": [
       "nvidia"
      ],
@@ -1817,7 +1819,7 @@
      "org": "Microsoft",
      "kind": "neural-model",
      "params": "not stated on the Hub card",
-     "footprint_gb": null,
+     "footprint_gb": 5.4,
      "runs_on": [
       "nvidia"
      ],
@@ -2405,7 +2407,7 @@
      "org": "Peking University Digital Health",
      "kind": "neural-model",
      "params": "not stated in README",
-     "footprint_gb": null,
+     "footprint_gb": 0.9,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -3284,7 +3286,10 @@
      "good_at": "Regional specialisation for European fauna.",
      "weak_at": "Facts here come from general knowledge: I could not read the project page, so size, licence and species list are unverified.",
      "people_say": "No thread read.",
-     "links": {},
+     "links": {
+      "home": "https://www.deepfaune.cnrs.fr/en",
+      "hf": "https://huggingface.co/Addax-Data-Science/Deepfaune_v1.3"
+     },
      "community_links": []
     },
     {
@@ -3738,7 +3743,9 @@
      "good_at": "Standard Python pipeline step before statmorph; well documented.",
      "weak_at": "Not a classifier; facts here are from general knowledge, not a page I read.",
      "people_say": "No thread read.",
-     "links": {},
+     "links": {
+      "home": "https://pypi.org/project/photutils/"
+     },
      "community_links": []
     },
     {

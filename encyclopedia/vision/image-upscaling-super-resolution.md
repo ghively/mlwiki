@@ -237,12 +237,13 @@ No open video upscaler that matches paid tools on temporal consistency; no stand
 
 ### Topaz Gigapixel / Photo / Video
 
-**tool-app** · by Topaz Labs · n/a (proprietary) params · needs about 4 GB of memory (estimate) · runs on nvidia, amd, apple · licence: proprietary, paid (runs locally) · released unknown · active
+**tool-app** · by Topaz Labs · n/a (proprietary) params · needs about 4 GB of memory (estimate) · runs on nvidia, amd, apple · licence: proprietary, paid (runs locally) · released 2019-02 · active
 
 - **What it does:** Commercial local desktop upscaling and restoration suite; included because open-source users compare everything against it.
 - **Good at:** Polished UI and, per users, the best consistency on video.
 - **Weak at:** Paid and closed; not part of the open catalogue beyond reference.
 - **What people say:** Repeatedly named on Hacker News as the quality bar open tools are measured against, particularly for video.
+- **Links:** [Home](https://www.topazlabs.com/gigapixel-ai)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=39887931)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=36424013)
 

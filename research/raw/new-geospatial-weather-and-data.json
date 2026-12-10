@@ -598,7 +598,7 @@
      "org": "Microsoft Research",
      "kind": "neural-model",
      "params": "1.3B-class fine-tunes (exact counts not on the pages read)",
-     "footprint_gb": null,
+     "footprint_gb": 6.1,
      "runs_on": [
       "nvidia"
      ],
@@ -658,7 +658,9 @@
      "good_at": "Trivial to run on any device, widely used on public air-quality maps.",
      "weak_at": "Calibrated for US conditions and one sensor family; high-smoke episodes need the extended form.",
      "people_say": "Described from the published method; no thread read this session.",
-     "links": {},
+     "links": {
+      "home": "https://www.epa.gov/air-sensor-toolbox/"
+     },
      "community_links": []
     },
     {

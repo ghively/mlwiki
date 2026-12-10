@@ -76,6 +76,7 @@ No open model reliably estimates biomass in dense tropical forest or transfers b
 - **Good at:** Strong cheap baseline and a way to quantify uncertainty for one region.
 - **Weak at:** Saturates in dense forest; spatial autocorrelation makes naive validation optimistic.
 - **Research note (no link, unverified):** Dozens of small repos on GitHub follow this recipe (for example Sentinel-1/2 plus GEDI biomass pipelines), which shows it is the common first approach.
+- **Links:** [Home](https://scikit-learn.org/)
 
 ### HighResCanopyHeight (Meta and WRI)
 

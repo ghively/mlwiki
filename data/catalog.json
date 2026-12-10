@@ -16243,7 +16243,7 @@
       "apple",
       "amd"
      ],
-     "licence": "unknown",
+     "licence": "MIT",
      "released": "2024-07",
      "status": "active",
      "does": "llama.cpp can load several GGUF LoRA adapters (--lora, --lora-scaled), keep them unmerged, and change their scale at runtime; the library API adds and removes adapters on a context without touching model weights. The server completion endpoint takes a per-request lora list of id and scale.",
@@ -16273,7 +16273,7 @@
       "cpu",
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "unknown",
      "status": "active",
      "does": "In PEFT you load several LoRA adapters on one base model with load_adapter, switch with set_adapter, remove with delete_adapter, and run a mixed batch where each sample uses a different adapter through adapter_names. hotswap_adapter replaces a loaded adapter's weights in place and avoids recompiling under torch.compile.",
@@ -16441,7 +16441,7 @@
       "apple"
      ],
      "licence": "unknown",
-     "released": "unknown",
+     "released": "2024-06",
      "status": null,
      "does": "Gradio chat app that runs a Mixture-of-Agents setup on local models through MLC. The example config uses small reference models (Qwen2 0.5B and 1.5B, Phi-3 mini) and an 8B aggregator; rounds and models are set in a .env file.",
      "good_at": "A ready local MoA demo that mixes small reference models with one aggregator.",
@@ -16852,7 +16852,7 @@
       "nvidia"
      ],
      "licence": "unknown",
-     "released": null,
+     "released": "2026",
      "status": "active",
      "does": "Routing framework for pools of small models that each produce candidate answers independently, with a router combining cached outputs. It unifies existing non-interactive orchestration methods and exposes their design choices as parameters to study how results depend on task structure, pool makeup and consensus. The authors argue that debate and iterative verification may be too heavy for small context windows.",
      "good_at": "A way to compare orchestration choices for small-model pools instead of guessing.",
@@ -16901,7 +16901,7 @@
       "nvidia"
      ],
      "licence": "unknown",
-     "released": null,
+     "released": "2026-01",
      "status": "active",
      "does": "Workshop paper testing one orchestrator plus a few specialised sub-agents with restricted communication on tool-heavy GAIA-style tasks. The authors report that reasoning in the orchestrator gives the biggest gains, reasoning in sub-agents helps little or hurts, and that results depend mainly on orchestrator capacity.",
      "good_at": "Useful design hint: spend the capacity on the orchestrator, keep workers plain.",
@@ -21153,7 +21153,7 @@
      "org": "Meta FAIR / Oxford VGG",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -24489,7 +24489,9 @@
      "good_at": "Exact endgame results with tiny RAM use because files are memory-mapped.",
      "weak_at": "Disk space is the cost: the 6-piece sets are around 150 GB and 7-piece sets are far larger, so only 3-5 piece sets are casual-friendly (sizes from prior knowledge).",
      "people_say": "Practitioners note the tables respect the 50-move rule but do not always give the fewest moves to mate, and that they ignore threefold repetition. One suggested a fast drive array to serve the 7-piece set.",
-     "links": {},
+     "links": {
+      "home": "https://syzygy-tables.info/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=46792454",
       "https://news.ycombinator.com/item?id=20779186"
@@ -26237,7 +26239,9 @@
      "good_at": "Reference implementations of puzzle generators and solvers in compact C code.",
      "weak_at": "Not verified; not a general-purpose solver.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -27459,7 +27463,9 @@
      "good_at": "Cheap, repeatable single-camera calibration with a printed board.",
      "weak_at": "Needs varied board poses to be accurate; weak on very wide fisheye lenses unless a fisheye model is used.",
      "people_say": "It is the baseline that the newer tools above are compared against in their own documentation.",
-     "links": {},
+     "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/a-flexible-new-technique-for-camera-calibration/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -28926,7 +28932,9 @@
      "good_at": "Fine alignment of overlapping scans.",
      "weak_at": "ICP needs a good starting pose and fails with little overlap; FPFH+RANSAC is slow on big clouds.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://www.open3d.org/docs/latest/tutorial/pipelines/global_registration.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -30034,7 +30042,9 @@
      "good_at": "Reliable convergence in two-player zero-sum imperfect-information games.",
      "weak_at": "Memory explodes with game size; multiplayer guarantees are weak.",
      "people_say": "ReBeL's README notes CFR-based training is pretty slow.",
-     "links": {},
+     "links": {
+      "paper": "https://arxiv.org/abs/1809.04040"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -35879,7 +35889,7 @@
      "org": "community (mabdulaziz499)",
      "kind": "neural-model",
      "params": "7B base with 40M QLoRA adapter",
-     "footprint_gb": null,
+     "footprint_gb": 19.9,
      "runs_on": [
       "nvidia"
      ],
@@ -41983,7 +41993,9 @@
      "good_at": "Catches spoofed brands and bulk sources that no text-only model can see.",
      "weak_at": "Cannot judge message content; a properly authenticated sender can still send scams, as one HN thread on forged-looking mail shows.",
      "people_say": "A practitioner HN thread notes that failing authentication does not trigger abuse feedback loops while user spam reports do.",
-     "links": {},
+     "links": {
+      "home": "https://dmarc.org/overview/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=31591393"
      ],
@@ -43393,7 +43405,7 @@
      "org": "HPLT project (University of Oslo and partners)",
      "kind": "neural-model",
      "params": "fastText, 256-dim character n-grams",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "cpu",
       "mcu",
@@ -61160,7 +61172,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 AND CNRI-Python",
-     "released": "unknown",
+     "released": "2010-02",
      "status": "active",
      "does": "Drop-in superset of Python's re module with approximate (fuzzy) matching, Unicode properties and nested sets.",
      "good_at": "Fuzzy substring matching with error limits inside a regex.",
@@ -61868,7 +61880,9 @@
      "good_at": "Extremely small and fast; the default document-level ID in many data pipelines.",
      "weak_at": "No span or token-level output; limited to 176 languages.",
      "people_say": "GlotLID positions itself as the wider-coverage successor.",
-     "links": {},
+     "links": {
+      "home": "https://fasttext.cc/docs/en/language-identification.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -63575,7 +63589,9 @@
      "good_at": "Long texts, small corpora, interpretable results.",
      "weak_at": "Topic confounds and short texts.",
      "people_say": "Stylo and faststylometry both build on this family.",
-     "links": {},
+     "links": {
+      "home": "https://cran.r-project.org/package=stylo"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -64067,7 +64083,9 @@
      "good_at": "Mixing rules with part-of-speech and dictionary lookups; combining with statistical NER.",
      "weak_at": "Not a normaliser: you write the value conversion yourself.",
      "people_say": "Common complement to Duckling or dateparser in spaCy stacks.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io/usage/rule-based-matching"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -71621,7 +71639,7 @@
      "org": "Meta (FAIR)",
      "kind": "neural-model",
      "params": "small scorer on top of SONAR embeddings (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -79738,7 +79756,9 @@
      "good_at": "Broadest operator coverage for browser inference; custom operators such as fused attention.",
      "weak_at": "Models must be exported to ONNX first.",
      "people_say": "Its link is shown only via the Transformers.js release notes.",
-     "links": {},
+     "links": {
+      "home": "https://onnxruntime.ai/docs/tutorials/web/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -83601,7 +83621,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 2.1,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -103853,7 +103873,9 @@
      "good_at": "Tiny, dependable, and the default choice when you build features yourself.",
      "weak_at": "No notion of time; you must engineer window features.",
      "people_say": "PyOD users repeatedly ask what to do with IForest when the training window has no true anomalies, a common situation with metrics.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+     },
      "community_links": [
       "https://github.com/yzhao062/pyod/issues/482"
      ],
@@ -116925,7 +116947,7 @@
      "org": "Tavernari",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -123090,7 +123112,7 @@
      "org": "LG AI Research",
      "kind": "neural-model",
      "params": "see card",
-     "footprint_gb": null,
+     "footprint_gb": 1.0,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -126455,7 +126477,7 @@
      "org": "WhaletechAI",
      "kind": "neural-model",
      "params": "4B",
-     "footprint_gb": null,
+     "footprint_gb": 9.0,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -138654,7 +138676,7 @@
      "org": "Hsieh, Zhang, Yan (research)",
      "kind": "neural-model",
      "params": "SD 1.5-family UNets (AnimateAnyone style)",
-     "footprint_gb": null,
+     "footprint_gb": 8.3,
      "runs_on": [
       "nvidia"
      ],
@@ -139201,7 +139223,7 @@
      "org": "3DTopia",
      "kind": "neural-model",
      "params": "DiT 1.8 GB fp16",
-     "footprint_gb": null,
+     "footprint_gb": 2.3,
      "runs_on": [
       "nvidia"
      ],
@@ -139305,7 +139327,7 @@
      "org": "chenguolin (research)",
      "kind": "neural-model",
      "params": "unknown (repurposes a 2D image diffusion model)",
-     "footprint_gb": null,
+     "footprint_gb": 11.9,
      "runs_on": [
       "nvidia"
      ],
@@ -139865,7 +139887,7 @@
      "org": "VAST-AI (Tripo)",
      "kind": "neural-model",
      "params": "flow transformer 0.74 GB fp16 plus VAE decoder 0.58 GB (MLX port) with DINOv3 encoder",
-     "footprint_gb": null,
+     "footprint_gb": 5.4,
      "runs_on": [
       "nvidia",
       "apple",
@@ -140005,7 +140027,7 @@
      "org": "Oxford VGG (Szymanowicz et al.)",
      "kind": "neural-model",
      "params": "small U-Net (single view)",
-     "footprint_gb": null,
+     "footprint_gb": 4.9,
      "runs_on": [
       "nvidia"
      ],
@@ -140035,7 +140057,7 @@
      "org": "VAST-AI",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia"
      ],
@@ -140065,7 +140087,7 @@
      "org": "InternRobotics / Sage Physical AI",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.5,
      "runs_on": [
       "nvidia"
      ],
@@ -140452,7 +140474,7 @@
      "org": "HKU MMLab",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.6,
      "runs_on": [
       "nvidia"
      ],
@@ -140536,7 +140558,7 @@
      "org": "Tencent",
      "kind": "neural-model",
      "params": "X-Part model 6.6 GB; P3-SAM 0.45 GB",
-     "footprint_gb": null,
+     "footprint_gb": 11.4,
      "runs_on": [
       "nvidia"
      ],
@@ -140584,7 +140606,7 @@
      "org": "NVIDIA / Toronto",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "nvidia"
      ],
@@ -140623,7 +140645,7 @@
      "org": "Roblox",
      "kind": "neural-model",
      "params": "multi-part DiT plus VAE (size not stated)",
-     "footprint_gb": null,
+     "footprint_gb": 11.9,
      "runs_on": [
       "nvidia"
      ],
@@ -140734,7 +140756,7 @@
      "org": "Tencent Hunyuan",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],
@@ -140794,7 +140816,7 @@
      "org": "AlayaLab",
      "kind": "neural-model",
      "params": "unknown (vertex and topology diffusion checkpoints)",
-     "footprint_gb": null,
+     "footprint_gb": 25.3,
      "runs_on": [
       "nvidia",
       "amd"
@@ -140837,7 +140859,7 @@
      "org": "InternRobotics",
      "kind": "neural-model",
      "params": "LLM-based (size not verified)",
-     "footprint_gb": null,
+     "footprint_gb": 7.9,
      "runs_on": [
       "nvidia"
      ],
@@ -141044,7 +141066,7 @@
      "org": "VAST-AI Research",
      "kind": "neural-model",
      "params": "32-layer Llama-style transformer, hidden 768, about 16K vocabulary (text and 4-view variants)",
-     "footprint_gb": null,
+     "footprint_gb": 2.3,
      "runs_on": [
       "nvidia"
      ],
@@ -142050,7 +142072,7 @@
      "org": "ByteDance Seed3D",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 22.6,
      "runs_on": [
       "nvidia"
      ],
@@ -142179,7 +142201,7 @@
      "org": "jasongzy and co-authors (CVPR 2025)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 10.3,
      "runs_on": [
       "nvidia"
      ],
@@ -142337,7 +142359,9 @@
      "good_at": "Predictable results for humanoid and well-prepared meshes with no model downloads.",
      "weak_at": "Needs clean meshes and manual setup; not automatic for arbitrary creatures.",
      "people_say": "Referenced in UniRig and Make-It-Animatable workflows, which use Blender (bpy) for rig export and post-processing.",
-     "links": {},
+     "links": {
+      "home": "https://docs.blender.org/manual/en/latest/addons/index.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -143746,7 +143770,9 @@
      "good_at": "Industry standard with a large model and tutorial ecosystem.",
      "weak_at": "Proprietary format and SDK terms; PSD2Live's README stresses it is not affiliated and tells users to check Live2D terms before commercial release.",
      "people_say": "Auto-rig projects explicitly route around the editor but still depend on it to validate output.",
-     "links": {},
+     "links": {
+      "home": "https://www.live2d.com/en/cubism/"
+     },
      "community_links": [
       "https://github.com/tsunehimatoi/psd2live"
      ],
@@ -145863,7 +145889,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-08",
      "status": "maintained",
      "does": "Customizes one or several identities in the same image with a face-aware adapter, targeting multi-person scenes.",
      "good_at": "Multi-ID composition that InstantID and PuLID lack.",
@@ -146646,7 +146672,7 @@
      "org": "Ant Group",
      "kind": "neural-model",
      "params": "motion-space diffusion with ONNX/TensorRT",
-     "footprint_gb": null,
+     "footprint_gb": 5.8,
      "runs_on": [
       "nvidia"
      ],
@@ -147911,7 +147937,7 @@
      "org": "Tencent Hunyuan",
      "kind": "neural-model",
      "params": "0.45 GB weights (p3sam.safetensors)",
-     "footprint_gb": null,
+     "footprint_gb": 11.4,
      "runs_on": [
       "nvidia"
      ],
@@ -147962,7 +147988,7 @@
      "org": "NVIDIA / University of Toronto",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "nvidia"
      ],
@@ -148206,7 +148232,7 @@
      "org": "czvvd (academic)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 11.8,
      "runs_on": [
       "nvidia"
      ],
@@ -148424,7 +148450,7 @@
      "org": "Xiaoxiao Long et al.",
      "kind": "neural-model",
      "params": "SD-based",
-     "footprint_gb": null,
+     "footprint_gb": 3.1,
      "runs_on": [
       "nvidia"
      ],
@@ -148586,7 +148612,7 @@
      "org": "Stability AI",
      "kind": "neural-model",
      "params": "SVD-based (SV3D) / SD-based",
-     "footprint_gb": null,
+     "footprint_gb": 11.2,
      "runs_on": [
       "nvidia"
      ],
@@ -148898,7 +148924,7 @@
      "org": "Asher-1 (community)",
      "kind": "neural-model",
      "params": "SAM 3D Objects stages in GGUF f16 / q8_0 / q4_k",
-     "footprint_gb": null,
+     "footprint_gb": 5.4,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -149899,7 +149925,7 @@
      "org": "Lingting Zhu et al.",
      "kind": "neural-model",
      "params": "diffusion transformer",
-     "footprint_gb": null,
+     "footprint_gb": 0.2,
      "runs_on": [
       "nvidia"
      ],
@@ -150930,7 +150956,9 @@
      "good_at": "Predictable, controllable colouring with no model weights and no GPU.",
      "weak_at": "Manual hints required; gaps in line art cause leaks.",
      "people_say": "BasicPBC offers trapped-ball as a segmentation option and users hit errors when selecting it; the Krita tool is the standard no-AI approach.",
-     "links": {},
+     "links": {
+      "home": "https://krita.org/en/"
+     },
      "community_links": [
       "https://github.com/ykdai/BasicPBC/issues/12"
      ],
@@ -152548,7 +152576,7 @@
      "org": "UC Berkeley / Meta (frank-xwang)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 16.3,
      "runs_on": [
       "nvidia"
      ],
@@ -155446,7 +155474,7 @@
      "org": "Microsoft / HKU (iamNCJ)",
      "kind": "neural-model",
      "params": "controlnet-style network on SD",
-     "footprint_gb": null,
+     "footprint_gb": 1.8,
      "runs_on": [
       "nvidia"
      ],
@@ -155488,7 +155516,7 @@
      "org": "Adobe / Zheng et al.",
      "kind": "neural-model",
      "params": "SD-based intrinsic decomposition and rendering",
-     "footprint_gb": null,
+     "footprint_gb": 6.2,
      "runs_on": [
       "nvidia"
      ],
@@ -156261,7 +156289,7 @@
      "org": "Boyuan Jiang et al. (commercial route via Tencent Cloud)",
      "kind": "neural-model",
      "params": "DiT-based (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia"
      ],
@@ -156417,7 +156445,7 @@
      "org": "TML Lab authors (tmllab)",
      "kind": "neural-model",
      "params": "n/a (not stated in the abstract or card)",
-     "footprint_gb": null,
+     "footprint_gb": 4.5,
      "runs_on": [
       "phone"
      ],
@@ -159175,7 +159203,7 @@
      "org": "community (Peking University / Kuaishou / Beijing University of Posts and Telecommunications authors)",
      "kind": "neural-model",
      "params": "not stated on card",
-     "footprint_gb": null,
+     "footprint_gb": 25.0,
      "runs_on": [
       "nvidia"
      ],
@@ -161665,7 +161693,9 @@
      "good_at": "Predictable, no hallucination, essentially free in CPU/GPU cost, stable for batch pipelines.",
      "weak_at": "Cannot recover detail; looks soft at 2x or more and shows ringing on sharp edges.",
      "people_say": "In the Anime4K Hacker News thread commenters compare every neural upscaler against plain bilinear or pixel-doubling, which is why Lanczos/bicubic stays the control baseline.",
-     "links": {},
+     "links": {
+      "home": "https://ffmpeg.org/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=20698721"
      ],
@@ -162267,7 +162297,9 @@
      "good_at": "Real-time playback at 60+ fps with a choice of engines.",
      "weak_at": "Interpolation artefacts at scene changes and with overlays; commercial Pro tier.",
      "people_say": "A Practical-RIFE thread shows SVP users testing RIFE versions in the player and noting that artefacts remain on tricky shots.",
-     "links": {},
+     "links": {
+      "home": "https://svp-team.com/"
+     },
      "community_links": [
       "https://github.com/hzwer/Practical-RIFE/issues/34"
      ],
@@ -163925,7 +163957,7 @@
      "org": "Kling Team / HKUST",
      "kind": "neural-model",
      "params": "Wan2.1-1.3B base plus 2.8 GB adapter",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia"
      ],
@@ -164099,7 +164131,9 @@
      "good_at": "Handles every container layout and VR projection, scriptable, CPU only.",
      "weak_at": "Does not create depth or a second view; only repackages existing stereo content.",
      "people_say": "Standard tooling for repackaging stereo files after conversion.",
-     "links": {},
+     "links": {
+      "home": "https://ffmpeg.org/ffmpeg-filters.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -164996,7 +165030,7 @@
      "org": "Tencent AI Lab",
      "kind": "neural-model",
      "params": "about 5B (large)",
-     "footprint_gb": null,
+     "footprint_gb": 15.5,
      "runs_on": [
       "nvidia",
       "apple"
@@ -165075,7 +165109,7 @@
      "org": "ASLP-lab (Northwestern Polytechnical University)",
      "kind": "neural-model",
      "params": "about 1B-class (base checkpoint 2.2 GB)",
-     "footprint_gb": null,
+     "footprint_gb": 2.7,
      "runs_on": [
       "nvidia"
      ],
@@ -165118,7 +165152,7 @@
      "org": "Cypress Yang et al. (community research release)",
      "kind": "neural-model",
      "params": "about 2B (150 s checkpoint 7.8 GB fp32)",
-     "footprint_gb": null,
+     "footprint_gb": 10.2,
      "runs_on": [
       "nvidia"
      ],
@@ -165698,7 +165732,7 @@
      "org": "declare-lab",
      "kind": "neural-model",
      "params": "unknown (about 12 GB of files)",
-     "footprint_gb": null,
+     "footprint_gb": 14.9,
      "runs_on": [
       "nvidia"
      ],
@@ -167624,7 +167658,7 @@
      "org": "Alibaba Tongyi / FunAudioLLM",
      "kind": "neural-model",
      "params": "about 1.3B (2.7 GB checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 7.4,
      "runs_on": [
       "nvidia"
      ],
@@ -167676,7 +167710,7 @@
      "org": "Xiaomi MiLM Plus",
      "kind": "neural-model",
      "params": "about 2.8B (11 GB fp32 checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 19.9,
      "runs_on": [
       "nvidia"
      ],
@@ -169905,7 +169939,7 @@
      "org": "Kling AI Research (Kuaishou)",
      "kind": "neural-model",
      "params": "Wan2.1-T2V-1.3B base plus conditioning",
-     "footprint_gb": null,
+     "footprint_gb": 3.6,
      "runs_on": [
       "nvidia"
      ],
@@ -169950,7 +169984,7 @@
      "org": "Kling AI Research (Kuaishou)",
      "kind": "neural-model",
      "params": "Wan2.1 base plus conditioning",
-     "footprint_gb": null,
+     "footprint_gb": 7.5,
      "runs_on": [
       "nvidia"
      ],
@@ -170076,7 +170110,7 @@
      "org": "Alibaba (Li et al.)",
      "kind": "neural-model",
      "params": "Stable Diffusion-based video inpainter",
-     "footprint_gb": null,
+     "footprint_gb": 10.6,
      "runs_on": [
       "nvidia"
      ],
@@ -171946,7 +171980,7 @@
      "org": "ACE Studio and StepFun",
      "kind": "neural-model",
      "params": "3.5B",
-     "footprint_gb": null,
+     "footprint_gb": 9.2,
      "runs_on": [
       "nvidia",
       "apple"
@@ -172397,7 +172431,7 @@
      "org": "HKUST (HKUSTAudio)",
      "kind": "neural-model",
      "params": "diffusion transformer (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 7.1,
      "runs_on": [
       "nvidia"
      ],
@@ -172478,7 +172512,7 @@
      "org": "Tencent Hunyuan",
      "kind": "neural-model",
      "params": "XL and standard variants (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 22.3,
      "runs_on": [
       "nvidia",
       "apple"
@@ -173130,7 +173164,7 @@
       "nvidia"
      ],
      "licence": "MIT for the code and GeoTessera library; embedding-data licence not stated on the pages read",
-     "released": "unknown",
+     "released": "2025-06",
      "status": "active",
      "does": "A foundation model that compresses a full year of Sentinel-1 and Sentinel-2 time series into a 128-channel, 10 m embedding map. The GeoTessera library downloads precomputed global tiles for 2017 to 2025 on demand, so most users never run the model.",
      "good_at": "Wall-to-wall global embeddings you can just download; Zarr and browser explorers for land-cover classification with a few labels.",
@@ -174963,7 +174997,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022",
      "status": "maintained",
      "does": "Individual tree crown delineation in optical remote sensing images combining a neural network with classical post-processing; recent commits in 2026.",
      "good_at": "Open MIT implementation aimed at forestry practitioners.",
@@ -175378,7 +175412,7 @@
      "org": "ECMWF",
      "kind": "neural-model",
      "params": "graph neural network encoder/decoder with a sliding-window transformer processor (994 MB checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia"
      ],
@@ -175456,7 +175490,7 @@
      "org": "ECMWF",
      "kind": "neural-model",
      "params": "similar GNN-transformer, earlier training data",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia"
      ],
@@ -175743,7 +175777,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "2.84 GB checkpoint; spherical convolutional architecture",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia"
      ],
@@ -175986,7 +176020,7 @@
      "org": "Microsoft Research and UCLA",
      "kind": "neural-model",
      "params": "not stated on the repo page",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "nvidia"
      ],
@@ -176012,7 +176046,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "diffusion downscaling checkpoints (sizes not read)",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],
@@ -176248,7 +176282,7 @@
      "org": "Allen Institute for AI",
      "kind": "neural-model",
      "params": "n/a (spherical Fourier neural operator)",
-     "footprint_gb": null,
+     "footprint_gb": 2.2,
      "runs_on": [
       "nvidia"
      ],
@@ -180876,7 +180910,9 @@
      "good_at": "Strong cheap baseline and a way to quantify uncertainty for one region.",
      "weak_at": "Saturates in dense forest; spatial autocorrelation makes naive validation optimistic.",
      "people_say": "Dozens of small repos on GitHub follow this recipe (for example Sentinel-1/2 plus GEDI biomass pipelines), which shows it is the common first approach.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -182203,7 +182239,9 @@
      "good_at": "Gets a first routable graph out of any segmentation model with a few lines of code.",
      "weak_at": "Spurs, gaps and false junctions need manual cleanup; no learning of topology.",
      "people_say": "Standard final stage in CRESI-style pipelines.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-image.org/docs/stable/api/skimage.morphology.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -184253,7 +184291,7 @@
      "org": "Microsoft Research",
      "kind": "neural-model",
      "params": "1.3B-class fine-tunes (exact counts not on the pages read)",
-     "footprint_gb": null,
+     "footprint_gb": 6.1,
      "runs_on": [
       "nvidia"
      ],
@@ -184346,7 +184384,9 @@
      "good_at": "Trivial to run on any device, widely used on public air-quality maps.",
      "weak_at": "Calibrated for US conditions and one sensor family; high-smoke episodes need the extended form.",
      "people_say": "Described from the published method.",
-     "links": {},
+     "links": {
+      "home": "https://www.epa.gov/air-sensor-toolbox/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -198909,7 +198949,7 @@
      "org": "community (lenamerkli)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -205155,7 +205195,9 @@
      "good_at": "Polished reading experience that many people compare open tools against.",
      "weak_at": "Paid and closed; commenters say its voices are dated and the price jumped.",
      "people_say": "On the Kokoro audiobook HN thread, commenters called it a solid reader but complained about an $80 per year subscription and said Apple's free voices are now similar.",
-     "links": {},
+     "links": {
+      "home": "https://www.voicedream.com/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=42708773"
      ],
@@ -223912,7 +223954,7 @@
      "org": "Google (Health AI Developer Foundations)",
      "kind": "neural-model",
      "params": "n/a (ViT-based; size not confirmed)",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -230478,7 +230520,7 @@
      "org": "Meta AI",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 9.6,
      "runs_on": [
       "nvidia"
      ],
@@ -244438,7 +244480,9 @@
      "good_at": "Lossless-faithful, instant, no GPU; the right choice when you only need a different sample rate.",
      "weak_at": "Cannot restore bandwidth that was never recorded; neural methods are needed for that.",
      "people_say": "Used as the sanity baseline in super-resolution papers and workflows.",
-     "links": {},
+     "links": {
+      "home": "https://ffmpeg.org/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -274466,7 +274510,9 @@
      "good_at": "Learning latent states (home, away, asleep) from noisy sensor sequences.",
      "weak_at": "Requires data collection and tuning; no ready Home Assistant integration found.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://pypi.org/project/hmmlearn/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -305932,7 +305978,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "small (derived from the ViT-small model)",
-     "footprint_gb": null,
+     "footprint_gb": 1.1,
      "runs_on": [
       "nvidia"
      ],
@@ -306926,7 +306972,7 @@
      "org": "Insta360 Research Team",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 1.8,
      "runs_on": [
       "nvidia"
      ],
@@ -307131,7 +307177,7 @@
      "org": "Eyeline Labs",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 4.9,
      "runs_on": [
       "nvidia"
      ],
@@ -318052,7 +318098,7 @@
      "org": "NVIDIA (NVlabs)",
      "kind": "neural-model",
      "params": "checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion",
-     "footprint_gb": null,
+     "footprint_gb": 8.6,
      "runs_on": [
       "nvidia"
      ],
@@ -328928,7 +328974,7 @@
      "org": "Prama LLC (BackgroundErase)",
      "kind": "neural-model",
      "params": "unknown (DINOv3 encoder based)",
-     "footprint_gb": null,
+     "footprint_gb": 0.6,
      "runs_on": [
       "nvidia"
      ],
@@ -330570,7 +330616,7 @@
      "org": "academic (Xu et al.)",
      "kind": "neural-model",
      "params": "500M",
-     "footprint_gb": null,
+     "footprint_gb": 2.4,
      "runs_on": [
       "nvidia"
      ],
@@ -332568,7 +332614,7 @@
      "org": "academic (Kwak et al.)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.6,
      "runs_on": [
       "nvidia"
      ],
@@ -332596,7 +332642,7 @@
      "org": "academic (Junyi42 reimplementation)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 6.0,
      "runs_on": [
       "nvidia"
      ],
@@ -340227,13 +340273,15 @@
       "apple"
      ],
      "licence": "proprietary, paid (runs locally)",
-     "released": "unknown",
+     "released": "2019-02",
      "status": "active",
      "does": "Commercial local desktop upscaling and restoration suite; included because open-source users compare everything against it.",
      "good_at": "Polished UI and, per users, the best consistency on video.",
      "weak_at": "Paid and closed; not part of the open catalogue beyond reference.",
      "people_say": "Repeatedly named on Hacker News as the quality bar open tools are measured against, particularly for video.",
-     "links": {},
+     "links": {
+      "home": "https://www.topazlabs.com/gigapixel-ai"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=39887931"
      ],
@@ -340624,7 +340672,7 @@
      "org": "XPixelGroup / Xinqi Lin et al.",
      "kind": "neural-model",
      "params": "SD 2.1-sized UNet plus restoration modules",
-     "footprint_gb": null,
+     "footprint_gb": 16.8,
      "runs_on": [
       "nvidia"
      ],
@@ -342695,7 +342743,7 @@
      "org": "arthuryeti",
      "kind": "neural-model",
      "params": "unknown (object detector)",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -343722,7 +343770,7 @@
      "org": "Tencent ARC",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 13.2,
      "runs_on": [
       "nvidia",
       "amd",
@@ -344009,7 +344057,7 @@
      "org": "StepFun",
      "kind": "neural-model",
      "params": "unknown (separate geometry and texture models)",
-     "footprint_gb": null,
+     "footprint_gb": 13.0,
      "runs_on": [
       "nvidia"
      ],
@@ -344046,7 +344094,7 @@
      "org": "Tencent ARC",
      "kind": "neural-model",
      "params": "unknown (multi-view diffusion plus reconstruction model)",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "nvidia"
      ],
@@ -349183,7 +349231,9 @@
      "good_at": "Still a top baseline for feature-based ranking and tiny at serving time.",
      "weak_at": "Needs engineered features and labelled judgments or click-derived labels.",
      "people_say": "XGBoost and LightGBM users regularly discuss which objective is the real LambdaMART.",
-     "links": {},
+     "links": {
+      "paper": "https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/"
+     },
      "community_links": [
       "https://github.com/dmlc/xgboost/issues/4177"
      ],
@@ -352065,7 +352115,7 @@
      "org": "Apple",
      "kind": "neural-model",
      "params": "S0 to S4 sizes (tens of millions to ~100M+)",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "phone",
       "apple",
@@ -358009,7 +358059,7 @@
      "org": "Tencent AI Lab (OpenMuQ)",
      "kind": "neural-model",
      "params": "large (not stated on the card)",
-     "footprint_gb": null,
+     "footprint_gb": 3.2,
      "runs_on": [
       "nvidia",
       "cpu",
@@ -366853,7 +366903,7 @@
      "org": "exla-ai",
      "kind": "neural-model",
      "params": "unknown (pi0-style)",
-     "footprint_gb": null,
+     "footprint_gb": 18.5,
      "runs_on": [
       "nvidia"
      ],
@@ -366880,7 +366930,7 @@
      "org": "Unitree Robotics",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 22.8,
      "runs_on": [
       "nvidia"
      ],
@@ -370513,7 +370563,7 @@
      "org": "DKFZ (MIC)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "nvidia"
      ],
@@ -370692,7 +370742,7 @@
      "org": "Microsoft Research",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 7.5,
      "runs_on": [
       "nvidia"
      ],
@@ -370950,7 +371000,7 @@
      "org": "Google (Health AI Developer Foundations)",
      "kind": "neural-model",
      "params": "unknown (TensorFlow SavedModel)",
-     "footprint_gb": null,
+     "footprint_gb": 1.8,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -371725,7 +371775,9 @@
      "good_at": "No training, tiny footprint, easy to explain.",
      "weak_at": "Breaks down on dense, touching or low-contrast cells.",
      "people_say": "Often used as the baseline to check a deep model is actually needed.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-image.org/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -373995,7 +374047,9 @@
      "good_at": "Transparent and well understood; no training; runs on a laptop with a local database.",
      "weak_at": "Database must be downloaded and kept current; slower than learned embeddings for huge searches.",
      "people_say": "Treated as the reference method against which BarcodeBERT is compared.",
-     "links": {},
+     "links": {
+      "home": "https://blast.ncbi.nlm.nih.gov/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -374277,7 +374331,9 @@
      "good_at": "Fast, standard, no training; the base of transit detection pipelines.",
      "weak_at": "Struggles with high noise and stellar variability; many false positives.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://docs.astropy.org/en/stable/timeseries/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -374821,7 +374877,9 @@
      "good_at": "Reliable, verifiable and often fast enough for single runs; no training data needed.",
      "weak_at": "Each new geometry or parameter needs a new solve, which is what surrogates try to avoid.",
      "people_say": "neural-surrogate papers use classical solvers as ground truth.",
-     "links": {},
+     "links": {
+      "home": "https://fenicsproject.org/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -375018,7 +375076,7 @@
      "org": "OpenFold consortium (AlQuraishi lab)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 14.5,
      "runs_on": [
       "nvidia"
      ],
@@ -375057,7 +375115,7 @@
      "org": "Chai Discovery",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 1.4,
      "runs_on": [
       "nvidia"
      ],
@@ -375682,7 +375740,7 @@
      "org": "MIT / Boltz team",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 12.3,
      "runs_on": [
       "nvidia"
      ],
@@ -378391,7 +378449,9 @@
      "good_at": "Glue between potentials, optimisers and MD",
      "weak_at": "No GPU engine of its own",
      "people_say": "Everything above ships an ASE calculator.",
-     "links": {},
+     "links": {
+      "home": "https://wiki.fysik.dtu.dk/ase/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -382306,7 +382366,9 @@
      "good_at": "Sensitive family detection with well understood statistics; runs in tiny memory.",
      "weak_at": "Slower than MMseqs2 for huge searches; no learned embeddings.",
      "people_say": "Still the reference method that new protein language models are compared against in papers.",
-     "links": {},
+     "links": {
+      "home": "http://hmmer.org/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -382593,7 +382655,7 @@
      "org": "Boltz (MIT and others)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 5.2,
      "runs_on": [
       "nvidia",
       "apple",
@@ -382729,7 +382791,7 @@
      "org": "OpenFold consortium (AlQuraishi Lab)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 14.5,
      "runs_on": [
       "nvidia"
      ],
@@ -382798,7 +382860,7 @@
      "org": "Microsoft Research",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 0.2,
      "runs_on": [
       "nvidia"
      ],
@@ -384126,7 +384188,7 @@
      "org": "Microsoft",
      "kind": "neural-model",
      "params": "not stated on the Hub card",
-     "footprint_gb": null,
+     "footprint_gb": 5.4,
      "runs_on": [
       "nvidia"
      ],
@@ -385164,7 +385226,7 @@
      "org": "Peking University Digital Health",
      "kind": "neural-model",
      "params": "not stated in README",
-     "footprint_gb": null,
+     "footprint_gb": 0.9,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -386523,7 +386585,10 @@
      "good_at": "Regional specialisation for European fauna.",
      "weak_at": "Facts here come from general knowledge: the research could not read the project page, so size, licence and species list are unverified.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://www.deepfaune.cnrs.fr/en",
+      "hf": "https://huggingface.co/Addax-Data-Science/Deepfaune_v1.3"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -387184,7 +387249,9 @@
      "good_at": "Standard Python pipeline step before statmorph; well documented.",
      "weak_at": "Not a classifier; facts here are from general knowledge, not a page read.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://pypi.org/project/photutils/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -388282,7 +388349,7 @@
      "org": "Andrej Karpathy",
      "kind": "neural-model",
      "params": "d32 (depth-32 nanochat; size on card)",
-     "footprint_gb": null,
+     "footprint_gb": 8.7,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -392501,7 +392568,7 @@
      "org": "Andrej Karpathy",
      "kind": "neural-model",
      "params": "about 2B (d32)",
-     "footprint_gb": null,
+     "footprint_gb": 8.7,
      "runs_on": [
       "nvidia",
       "apple",
@@ -394901,7 +394968,9 @@
      "good_at": "A strong, debuggable baseline that practitioners recommend before reaching for an LLM.",
      "weak_at": "Needs labelled data and a reject threshold.",
      "people_say": "In the Qwen3-0.6B classification thread, several HN users say embedding+classifier head or ModernBERT beats LLM fine-tuning for categorisation, and one says scikit-learn SGD on 2-grams would do about as well in under 1 MB.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=48623434"
      ],
@@ -395649,7 +395718,9 @@
      "good_at": "Stateless, streaming-friendly features for linear classifiers; no vocabulary to ship to a device.",
      "weak_at": "Collisions blur features and there is no semantic similarity.",
      "people_say": "A long-standing recommended pattern for large text-classification jobs; an HN piece on feature hashing walks through its sparse-matrix use.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=10920045"
      ],
@@ -395676,7 +395747,9 @@
      "good_at": "The production-proven hash-embedding recipe behind spaCy's CPU pipelines.",
      "weak_at": "No pretrained transformer-level semantics; not a standalone embedding product.",
      "people_say": "Widely used but rarely discussed as a distinct choice.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io/api/architectures"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -395701,7 +395774,9 @@
      "good_at": "Fuzzy dedup of huge text collections and online learning in tiny memory.",
      "weak_at": "Surface similarity only, not meaning.",
      "people_say": "Standard fare in data-pipeline work.",
-     "links": {},
+     "links": {
+      "home": "https://vowpalwabbit.org/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -399628,7 +399703,7 @@
      "org": "Alibaba (FunAudioLLM)",
      "kind": "neural-model",
      "params": "nano-class (size not stated on the page read)",
-     "footprint_gb": null,
+     "footprint_gb": 2.4,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -400397,7 +400472,7 @@
      "org": "Software Mansion AI Labs",
      "kind": "neural-model",
      "params": "297M",
-     "footprint_gb": null,
+     "footprint_gb": 0.7,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -404751,7 +404826,7 @@
       "mcu"
      ],
      "licence": "ST proprietary freeware desktop tool (closed source, generates a static library)",
-     "released": "unknown",
+     "released": "2020-02",
      "status": "active",
      "does": "Desktop AutoML tool that benchmarks many small classical and neural models on your sensor data and emits a compact library for an STM32 or other MCU, with anomaly detection, classification and regression modes.",
      "good_at": "Very small generated libraries and no-code workflow for vibration, motion and current signals.",

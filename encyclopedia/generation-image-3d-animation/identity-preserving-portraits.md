@@ -157,7 +157,7 @@ No licence-clean, small open face encoder: nearly every strong adapter depends o
 
 ### UniPortrait
 
-**neural-model** · by hejunjie9666 · adapter params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released unknown · maintained
+**neural-model** · by hejunjie9666 · adapter params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-08 · maintained
 
 - **What it does:** Customizes one or several identities in the same image with a face-aware adapter, targeting multi-person scenes.
 - **Good at:** Multi-ID composition that InstantID and PuLID lack.

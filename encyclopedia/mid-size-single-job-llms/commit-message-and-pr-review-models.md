@@ -33,7 +33,7 @@ No actively maintained open small model trained on real review comments, no eval
 | [PR-Agent](#pr-agent) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Semgrep and reviewdog](#semgrep-and-reviewdog) | classical-method | ? | ? | cpu | LGPL-2.1 (Semgrep) / MIT (reviewdog) | active |
 | [CodeReviewer](#codereviewer) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
-| [git-commit-message (reasoning version)](#git-commit-message-reasoning-version) | neural-model | ? | ? | cpu, nvidia, amd, apple | not stated on card | stale |
+| [git-commit-message (reasoning version)](#git-commit-message-reasoning-version) | neural-model | 3.9 GB | ≤16 GB | cpu, nvidia, amd, apple | not stated on card | stale |
 | [JetBrains CMG CodeReviewer models](#jetbrains-cmg-codereviewer-models) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
 
 ## Entries
@@ -218,7 +218,7 @@ No actively maintained open small model trained on real review comments, no eval
 
 ### git-commit-message (reasoning version)
 
-**neural-model** · by Tavernari · unknown params · memory need unknown · runs on cpu, nvidia, amd, apple · licence: not stated on card · released 2024-04 · stale
+**neural-model** · by Tavernari · unknown params · needs about 3.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: not stated on card · released 2024-04 · stale
 
 - **What it does:** Turns a diff into a commit message and shows its reasoning first. Beta; also published through the Ollama library.
 - **Good at:** Explains why it chose a message, in a fixed structured format.

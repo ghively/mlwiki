@@ -20,7 +20,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 |---|---|---|---|---|---|---|
 | [Community fine-tunes of AST and wav2vec2 for heart sounds](#community-fine-tunes-of-ast-and-wav2vec2-for-heart-sounds) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Varies by upload; not checked | active |
 | [General audio taggers as cough detectors (YAMNet, PANNs)](#general-audio-taggers-as-cough-detectors-yamnet-panns) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, phone, browser | YAMNet in Apache-2.0 TensorFlow Models; PANNs code MIT | maintained |
-| [HeAR (Health Acoustic Representations)](#hear-health-acoustic-representations) | neural-model | ? | ? | cpu, nvidia | Gated; Health AI Developer Foundations terms of use (not an OSI licence) | maintained |
+| [HeAR (Health Acoustic Representations)](#hear-health-acoustic-representations) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Gated; Health AI Developer Foundations terms of use (not an OSI licence) | maintained |
 | [OPERA (OPEn Respiratory Acoustic foundation models)](#opera-open-respiratory-acoustic-foundation-models) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Code MIT; weights CC-BY-NC-4.0 (non-commercial) per the Hugging Face repo | maintained |
 | [Patch-Mix Contrastive Learning with AST (ICBHI lung sounds)](#patch-mix-contrastive-learning-with-ast-icbhi-lung-sounds) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [Wavelet or MFCC features with an SVM or gradient boosting](#wavelet-or-mfcc-features-with-an-svm-or-gradient-boosting) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Varies by repo (libraries such as librosa and scikit-learn are permissive) | maintained |
@@ -55,7 +55,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 
 ### HeAR (Health Acoustic Representations)
 
-**neural-model** · by Google (Health AI Developer Foundations) · n/a (ViT-based; size not confirmed) params · memory need unknown · runs on cpu, nvidia · licence: Gated; Health AI Developer Foundations terms of use (not an OSI licence) · released 2024-12 · maintained
+**neural-model** · by Google (Health AI Developer Foundations) · n/a (ViT-based; size not confirmed) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Gated; Health AI Developer Foundations terms of use (not an OSI licence) · released 2024-12 · maintained
 
 - **What it does:** Embedding model trained on more than 300 million 2-second clips of coughs, breathing, throat clearing, laughs and speech, meant for classifiers on small labelled sets such as TB, COPD or cough detection.
 - **Good at:** Starting point for health-sound classifiers when you have little labelled data; Google lists event detection (coughs, wheezes, snores) and respiratory severity as intended uses.

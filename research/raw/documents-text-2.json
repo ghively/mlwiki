@@ -2078,7 +2078,9 @@
      "good_at": "Catches spoofed brands and bulk sources that no text-only model can see.",
      "weak_at": "Cannot judge message content; a properly authenticated sender can still send scams, as one HN thread on forged-looking mail shows.",
      "people_say": "A practitioner HN thread notes that failing authentication does not trigger abuse feedback loops while user spam reports do.",
-     "links": {},
+     "links": {
+      "home": "https://dmarc.org/overview/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=31591393"
      ]
@@ -2894,7 +2896,7 @@
      "org": "HPLT project (University of Oslo and partners)",
      "kind": "neural-model",
      "params": "fastText, 256-dim character n-grams",
-     "footprint_gb": null,
+     "footprint_gb": 1.5,
      "runs_on": [
       "cpu",
       "mcu",

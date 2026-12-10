@@ -21,13 +21,13 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 | [AlphaFold 2](#alphafold-2) | neural-model | ? | ? | nvidia | Apache-2.0 code; weights CC-BY-4.0 | maintained |
 | [AlphaFold 3](#alphafold-3) | neural-model | ? | ? | nvidia | code CC-BY-NC-SA; weights on request, non-commercial only (gated) | maintained |
 | [Boltz-2](#boltz-2) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | active |
-| [Chai-1](#chai-1) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Chai-1](#chai-1) | neural-model | 1.4 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [ColabFold](#colabfold) | tool-app | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [ESMFold2 / ESMFold2-Fast](#esmfold2--esmfold2-fast) | neural-model | 14 GB | ≤16 GB | nvidia | MIT (weights on HF) | active |
 | [Foldseek](#foldseek) | classical-method | 4 GB | ≤16 GB | cpu | GPL-3.0 | active |
 | [ImmuneBuilder (ABodyBuilder2, NanoBodyBuilder2, TCRBuilder2)](#immunebuilder-abodybuilder2-nanobodybuilder2-tcrbuilder2) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
 | [MMseqs2](#mmseqs2) | classical-method | 4 GB | ≤16 GB | cpu | MIT | active |
-| [OpenFold3](#openfold3) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [OpenFold3](#openfold3) | neural-model | 14.5 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Protenix](#protenix) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
 | [RoseTTAFold3 (RF3, in Foundry)](#rosettafold3-rf3-in-foundry) | neural-model | ? | ? | nvidia | see repo (not SPDX-detected) | active |
 | [Boltz-1](#boltz-1) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
@@ -75,7 +75,7 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 
 ### Chai-1
 
-**neural-model** · by Chai Discovery · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-09 · maintained
+**neural-model** · by Chai Discovery · not stated params · needs about 1.4 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2024-09 · maintained
 
 - **What it does:** Multimodal structure predictor for proteins, nucleic acids and ligands that can run with or without MSAs and accepts restraints.
 - **Good at:** Complex prediction with optional restraints, runs single-sequence
@@ -152,7 +152,7 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 
 ### OpenFold3
 
-**neural-model** · by OpenFold consortium (AlQuraishi lab) · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-06 · active
+**neural-model** · by OpenFold consortium (AlQuraishi lab) · not stated params · needs about 14.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-06 · active
 
 - **What it does:** Open reproduction of the AlphaFold3 architecture and training for proteins, nucleic acids and ligands, with a low-memory inference mode.
 - **Good at:** Fully permissive AF3-style modelling, training and fine-tuning on your own data

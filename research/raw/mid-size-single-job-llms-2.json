@@ -1354,7 +1354,7 @@
      "org": "LG AI Research",
      "kind": "neural-model",
      "params": "see card",
-     "footprint_gb": null,
+     "footprint_gb": 1.0,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -3270,7 +3270,7 @@
      "org": "WhaletechAI",
      "kind": "neural-model",
      "params": "4B",
-     "footprint_gb": null,
+     "footprint_gb": 9.0,
      "runs_on": [
       "cpu",
       "nvidia",

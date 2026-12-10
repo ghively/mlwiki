@@ -93,6 +93,7 @@ No open model yet restores very long footage without large system RAM or flicker
 - **Good at:** Predictable, no hallucination, essentially free in CPU/GPU cost, stable for batch pipelines.
 - **Weak at:** Cannot recover detail; looks soft at 2x or more and shows ringing on sharp edges.
 - **What people say:** In the Anime4K Hacker News thread commenters compare every neural upscaler against plain bilinear or pixel-doubling, which is why Lanczos/bicubic stays the control baseline.
+- **Links:** [Home](https://ffmpeg.org/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=20698721)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43225542) · [2](https://news.ycombinator.com/item?id=14715096)
 

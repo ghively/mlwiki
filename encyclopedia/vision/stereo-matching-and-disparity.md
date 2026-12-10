@@ -18,7 +18,7 @@ No small, permissively licensed, fully open learned stereo model matches Foundat
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [C-FoundationStereo (small, commercial-use checkpoint)](#c-foundationstereo-small-commercial-use-checkpoint) | neural-model | ? | ? | nvidia | other (NVIDIA model licence; HF tag 'other') - published as the commercial-use option | active |
+| [C-FoundationStereo (small, commercial-use checkpoint)](#c-foundationstereo-small-commercial-use-checkpoint) | neural-model | 1.1 GB | ≤16 GB | nvidia | other (NVIDIA model licence; HF tag 'other') - published as the commercial-use option | active |
 | [FoundationStereo](#foundationstereo) | neural-model | ? | ? | nvidia | NVIDIA custom source-code licence (GitHub shows NOASSERTION; read LICENSE) - research use; a separate NVIDIA-TAO checkpoint is offered for commercial use | active |
 | [IGEV-Stereo / IGEV++](#igev-stereo--igev) | neural-model | 2 GB | ≤16 GB | nvidia | MIT | maintained |
 | [libSGM](#libsgm) | library | 1 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
@@ -33,7 +33,7 @@ No small, permissively licensed, fully open learned stereo model matches Foundat
 
 ### C-FoundationStereo (small, commercial-use checkpoint)
 
-**neural-model** · by NVIDIA · small (derived from the ViT-small model) params · memory need unknown · runs on nvidia · licence: other (NVIDIA model licence; HF tag 'other') - published as the commercial-use option · released 2026-09 · active
+**neural-model** · by NVIDIA · small (derived from the ViT-small model) params · needs about 1.1 GB of memory (estimate) · runs on nvidia · licence: other (NVIDIA model licence; HF tag 'other') - published as the commercial-use option · released 2026-09 · active
 
 - **What it does:** A TensorRT-packaged FoundationStereo variant NVIDIA positions for commercial deployment, adapted from the ViT-small model.
 - **Good at:** A lighter, deployable FoundationStereo path with TensorRT packaging.

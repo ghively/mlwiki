@@ -297,7 +297,7 @@
      "org": "NVIDIA (NVlabs)",
      "kind": "neural-model",
      "params": "checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion",
-     "footprint_gb": null,
+     "footprint_gb": 8.6,
      "runs_on": [
       "nvidia"
      ],

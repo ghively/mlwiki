@@ -20,7 +20,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 |---|---|---|---|---|---|---|
 | [4D-Humans / HMR 2.0](#4d-humans--hmr-20) | neural-model | ? | ? | nvidia | MIT code; SMPL body model non-commercial | maintained |
 | [FreeMoCap](#freemocap) | tool-app | 2 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | active |
-| [GEM-X](#gem-x) | neural-model | ? | ? | nvidia | Code Apache-2.0; weights NVIDIA Open Model License | active |
+| [GEM-X](#gem-x) | neural-model | 8.6 GB | ≤16 GB | nvidia | Code Apache-2.0; weights NVIDIA Open Model License | active |
 | [GENMO / GEM (SMPL variant)](#genmo--gem-smpl-variant) | neural-model | ? | ? | nvidia | NVIDIA noncommercial terms for the SMPL variant (repo not auto-detected) | maintained |
 | [GVHMR](#gvhmr) | neural-model | ? | ? | nvidia | non-commercial research and educational use only (ZJU licence; derivatives must be open source); also depends on SMPL terms | maintained |
 | [MediaPipe Pose (BlazePose)](#mediapipe-pose-blazepose) | neural-model | 50 MB | ≤16 GB | cpu, phone, browser, apple, nvidia | Apache-2.0 | maintained |
@@ -63,7 +63,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 
 ### GEM-X
 
-**neural-model** · by NVIDIA (NVlabs) · checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion params · memory need unknown · runs on nvidia · licence: Code Apache-2.0; weights NVIDIA Open Model License · released 2026-03 · active
+**neural-model** · by NVIDIA (NVlabs) · checkpoints ~3.5 GB body, 3.4 GB hand/ViTPose, 0.2 GB motion params · needs about 8.6 GB of memory (estimate) · runs on nvidia · licence: Code Apache-2.0; weights NVIDIA Open Model License · released 2026-03 · active
 
 - **What it does:** Monocular body pose, hand pose and temporal body motion (camera-space and world-space) on the SOMA body model, with 77-joint output, BVH export and retargeting to a Unitree G1 humanoid.
 - **Good at:** Video-to-animation with world-space trajectories; a commercially oriented licence (a rare thing for this class of model).

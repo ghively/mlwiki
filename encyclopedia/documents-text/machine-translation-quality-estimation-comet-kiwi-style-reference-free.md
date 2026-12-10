@@ -18,7 +18,7 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [BLASER 2.0 QE](#blaser-20-qe) | neural-model | ? | ? | cpu, nvidia | CC-BY-NC-4.0, non-commercial | maintained |
+| [BLASER 2.0 QE](#blaser-20-qe) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0, non-commercial | maintained |
 | [CometKiwi (wmt22-cometkiwi-da)](#cometkiwi-wmt22-cometkiwi-da) | neural-model | 3 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0, non-commercial, gated (accept terms on Hugging Face) | maintained |
 | [CometKiwi XL / XXL (wmt23-cometkiwi-da)](#cometkiwi-xl--xxl-wmt23-cometkiwi-da) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0, non-commercial, gated | maintained |
 | [LaBSE source-translation similarity](#labse-source-translation-similarity) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
@@ -33,7 +33,7 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 
 ### BLASER 2.0 QE
 
-**neural-model** · by Meta (FAIR) · small scorer on top of SONAR embeddings (size not stated on card) params · memory need unknown · runs on cpu, nvidia · licence: CC-BY-NC-4.0, non-commercial · released 2023 · maintained
+**neural-model** · by Meta (FAIR) · small scorer on top of SONAR embeddings (size not stated on card) params · needs about 0.1 GB of memory (estimate) · runs on cpu, nvidia · licence: CC-BY-NC-4.0, non-commercial · released 2023 · maintained
 
 - **What it does:** Takes SONAR sentence embeddings of the source and the translation and predicts a similarity score on the XSTS 1-5 scale. Text and speech embeddings are interchangeable, so it also scores speech translation.
 - **Good at:** The one open QE option that works for speech translation as well as text; fast once embeddings are computed.

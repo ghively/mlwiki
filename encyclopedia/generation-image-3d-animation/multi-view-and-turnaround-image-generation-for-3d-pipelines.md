@@ -26,8 +26,8 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 | [CharacterGen](#charactergen) | neural-model | ? | ? | nvidia | Apache-2.0 (HF card) | stale |
 | [Era3D](#era3d) | neural-model | 2.3 GB | ≤16 GB | nvidia | AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) | stale |
 | [MVDream](#mvdream) | neural-model | ? | ? | nvidia | MIT | superseded |
-| [Stable Video 3D (SV3D) and Stable Zero123](#stable-video-3d-sv3d-and-stable-zero123) | neural-model | ? | ? | nvidia | Stability AI custom terms ('other' on HF); check commercial use | superseded |
-| [Wonder3D / Wonder3D++](#wonder3d--wonder3d) | neural-model | ? | ? | nvidia | MIT (GitHub) but AGPL-3.0 on the HF cards | stale |
+| [Stable Video 3D (SV3D) and Stable Zero123](#stable-video-3d-sv3d-and-stable-zero123) | neural-model | 11.2 GB | ≤16 GB | nvidia | Stability AI custom terms ('other' on HF); check commercial use | superseded |
+| [Wonder3D / Wonder3D++](#wonder3d--wonder3d) | neural-model | 3.1 GB | ≤16 GB | nvidia | MIT (GitHub) but AGPL-3.0 on the HF cards | stale |
 | [Zero123++](#zero123) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 (repo); HF card lists no licence | stale |
 
 ## Entries
@@ -132,7 +132,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 
 ### Stable Video 3D (SV3D) and Stable Zero123
 
-**neural-model** · by Stability AI · SVD-based (SV3D) / SD-based params · memory need unknown · runs on nvidia · licence: Stability AI custom terms ('other' on HF); check commercial use · released 2023-12 · superseded
+**neural-model** · by Stability AI · SVD-based (SV3D) / SD-based params · needs about 11.2 GB of memory (estimate) · runs on nvidia · licence: Stability AI custom terms ('other' on HF); check commercial use · released 2023-12 · superseded
 
 - **What it does:** SV3D makes orbital video views of an object from one image; Stable Zero123 generates novel views at chosen camera poses.
 - **Good at:** Orbit-style turntables for reconstruction.
@@ -144,7 +144,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 
 ### Wonder3D / Wonder3D++
 
-**neural-model** · by Xiaoxiao Long et al. · SD-based params · memory need unknown · runs on nvidia · licence: MIT (GitHub) but AGPL-3.0 on the HF cards · released 2023-10 · stale
+**neural-model** · by Xiaoxiao Long et al. · SD-based params · needs about 3.1 GB of memory (estimate) · runs on nvidia · licence: MIT (GitHub) but AGPL-3.0 on the HF cards · released 2023-10 · stale
 
 - **What it does:** Generates consistent colour images and normal maps from one image with a cross-domain diffusion model and fuses them into a textured mesh.
 - **Good at:** Normal maps alongside colour views improve geometry detail.

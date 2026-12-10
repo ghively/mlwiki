@@ -117,6 +117,7 @@ No open music-quality bandwidth extension that is both fast and trained on clear
 - **Good at:** Lossless-faithful, instant, no GPU; the right choice when you only need a different sample rate.
 - **Weak at:** Cannot restore bandwidth that was never recorded; neural methods are needed for that.
 - **Research note (no link, unverified):** Used as the sanity baseline in super-resolution papers and workflows.
+- **Links:** [Home](https://ffmpeg.org/)
 
 ### FLowHigh
 

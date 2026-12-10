@@ -222,7 +222,7 @@ There is no open, commercially licensed aerial mammal counter (HerdNet weights a
 
 ### TreeCrownDelineation (AWF-GAUG)
 
-**neural-model** · by Forest research institute Goettingen (AWF) · U-Net based (size not read) params · memory need unknown · runs on nvidia, cpu · licence: MIT · released unknown · maintained
+**neural-model** · by Forest research institute Goettingen (AWF) · U-Net based (size not read) params · memory need unknown · runs on nvidia, cpu · licence: MIT · released 2022 · maintained
 
 - **What it does:** Individual tree crown delineation in optical remote sensing images combining a neural network with classical post-processing; recent commits in 2026.
 - **Good at:** Open MIT implementation aimed at forestry practitioners.

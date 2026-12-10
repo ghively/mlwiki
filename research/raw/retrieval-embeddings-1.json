@@ -1534,7 +1534,7 @@
      "org": "Apple",
      "kind": "neural-model",
      "params": "S0 to S4 sizes (tens of millions to ~100M+)",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "phone",
       "apple",

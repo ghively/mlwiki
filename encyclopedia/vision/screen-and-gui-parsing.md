@@ -18,7 +18,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [advnt-screen-parser](#advnt-screen-parser) | neural-model | ? | ? | cpu, nvidia | AGPL-3.0 | active |
+| [advnt-screen-parser](#advnt-screen-parser) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | active |
 | [AgentCPM-GUI (8B)](#agentcpm-gui-8b) | neural-model | 6 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
 | [Fara1.5 (4B / 9B)](#fara15-4b--9b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Florence-2 (base 0.23B / large 0.77B)](#florence-2-base-023b--large-077b) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
@@ -46,7 +46,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 
 ### advnt-screen-parser
 
-**neural-model** · by arthuryeti · unknown (object detector) params · memory need unknown · runs on cpu, nvidia · licence: AGPL-3.0 · released 2026-11 · active
+**neural-model** · by arthuryeti · unknown (object detector) params · needs about 0.1 GB of memory (estimate) · runs on cpu, nvidia · licence: AGPL-3.0 · released 2026-11 · active
 
 - **What it does:** Object-detection model for screen elements uploaded in late November 2026.
 - **Good at:** Another open detector option.

@@ -213,6 +213,7 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **Good at:** Tiny, dependable, and the default choice when you build features yourself.
 - **Weak at:** No notion of time; you must engineer window features.
 - **What people say:** PyOD users repeatedly ask what to do with IForest when the training window has no true anomalies, a common situation with metrics.
+- **Links:** [Home](https://scikit-learn.org/stable/modules/outlier_detection.html)
 - **Discussion:** [1](https://github.com/yzhao062/pyod/issues/482)
 
 ### Skyline (earthgecko)

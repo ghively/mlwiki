@@ -118,6 +118,7 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 - **Good at:** Industry standard with a large model and tutorial ecosystem.
 - **Weak at:** Proprietary format and SDK terms; PSD2Live's README stresses it is not affiliated and tells users to check Live2D terms before commercial release.
 - **What people say:** Auto-rig projects explicitly route around the editor but still depend on it to validate output.
+- **Links:** [Home](https://www.live2d.com/en/cubism/)
 - **Discussion:** [1](https://github.com/tsunehimatoi/psd2live)
 
 ### nijigenerate / nijilive

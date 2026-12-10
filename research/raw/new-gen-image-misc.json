@@ -128,7 +128,7 @@
      "org": "Boyuan Jiang et al. (commercial route via Tencent Cloud)",
      "kind": "neural-model",
      "params": "DiT-based (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia"
      ],
@@ -205,7 +205,7 @@
      "org": "TML Lab authors (tmllab)",
      "kind": "neural-model",
      "params": "n/a (not stated in the abstract or card)",
-     "footprint_gb": null,
+     "footprint_gb": 4.5,
      "runs_on": [
       "phone"
      ],

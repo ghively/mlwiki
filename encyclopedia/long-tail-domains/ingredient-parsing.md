@@ -28,7 +28,7 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 | [potion-retrieval-32M](#potion-retrieval-32m) | neural-model | 0.2 GB | ≤16 GB | cpu, mcu, browser | MIT | active |
 | [bert-fda-nutrition-ner](#bert-fda-nutrition-ner) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [FoodBaseBERT-NER](#foodbasebert-ner) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [ingredient-scanner (German GGUF)](#ingredient-scanner-german-gguf) | neural-model | ? | ? | cpu, nvidia | unknown | stale |
+| [ingredient-scanner (German GGUF)](#ingredient-scanner-german-gguf) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | unknown | stale |
 | [NYT ingredient-phrase-tagger](#nyt-ingredient-phrase-tagger) | classical-method | 0.1 GB | ≤16 GB | cpu | unspecified on GitHub (Apache-style) | superseded |
 | [nyt-ingredient-tagger (napsternxg)](#nyt-ingredient-tagger-napsternxg) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [xlm-roberta-base-finetuned-recipe-all](#xlm-roberta-base-finetuned-recipe-all) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
@@ -160,7 +160,7 @@ Non-English and mixed-language ingredient lines remain weak; no open small LLM p
 
 ### ingredient-scanner (German GGUF)
 
-**neural-model** · by community (lenamerkli) · unknown params · memory need unknown · runs on cpu, nvidia · licence: unknown · released 2024-07 · stale
+**neural-model** · by community (lenamerkli) · unknown params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: unknown · released 2024-07 · stale
 
 - **What it does:** Image-to-text GGUF model for reading ingredient labels, tagged German.
 - **Good at:** German-language label reading.

@@ -854,7 +854,9 @@
      "good_at": "Industry standard with a large model and tutorial ecosystem.",
      "weak_at": "Proprietary format and SDK terms; PSD2Live's README stresses it is not affiliated and tells users to check Live2D terms before commercial release.",
      "people_say": "Auto-rig projects explicitly route around the editor but still depend on it to validate output.",
-     "links": {},
+     "links": {
+      "home": "https://www.live2d.com/en/cubism/"
+     },
      "community_links": [
       "https://github.com/tsunehimatoi/psd2live"
      ]
@@ -2208,7 +2210,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-08",
      "status": "maintained",
      "does": "Customizes one or several identities in the same image with a face-aware adapter, targeting multi-person scenes.",
      "good_at": "Multi-ID composition that InstantID and PuLID lack.",
@@ -2673,7 +2675,7 @@
      "org": "Ant Group",
      "kind": "neural-model",
      "params": "motion-space diffusion with ONNX/TensorRT",
-     "footprint_gb": null,
+     "footprint_gb": 5.8,
      "runs_on": [
       "nvidia"
      ],

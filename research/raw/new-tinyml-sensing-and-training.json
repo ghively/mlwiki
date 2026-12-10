@@ -443,7 +443,7 @@
      "org": "Andrej Karpathy",
      "kind": "neural-model",
      "params": "d32 (depth-32 nanochat; size on card)",
-     "footprint_gb": null,
+     "footprint_gb": 8.7,
      "runs_on": [
       "cpu",
       "nvidia",

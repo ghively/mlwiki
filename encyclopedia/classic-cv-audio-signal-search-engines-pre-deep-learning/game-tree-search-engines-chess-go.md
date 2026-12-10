@@ -466,6 +466,7 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 - **Good at:** Exact endgame results with tiny RAM use because files are memory-mapped.
 - **Weak at:** Disk space is the cost: the 6-piece sets are around 150 GB and 7-piece sets are far larger, so only 3-5 piece sets are casual-friendly (sizes from prior knowledge).
 - **What people say:** Practitioners note the tables respect the 50-move rule but do not always give the fewest moves to mate, and that they ignore threefold repetition. One suggested a fast drive array to serve the 7-piece set.
+- **Links:** [Home](https://syzygy-tables.info/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46792454) · [2](https://news.ycombinator.com/item?id=20779186)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=18624481)
 

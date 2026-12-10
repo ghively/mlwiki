@@ -22,7 +22,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 | [AssetFurnace (image-to-3dlab)](#assetfurnace-image-to-3dlab) | tool-app | ? | ? | apple, nvidia, amd | Apache-2.0 (app); records licences of every bundled asset | active |
 | [AstraForge](#astraforge) | tool-app | 8 GB | ≤16 GB | nvidia, amd, apple | MIT for the archived 0.3.0 source; newer builds free for personal use, commercial licence US $9.49/month or $99/year | maintained |
 | [Cube 3D v0.5](#cube-3d-v05) | neural-model | 16 GB | ≤16 GB | nvidia, apple | OpenRAIL | maintained |
-| [DiffSplat](#diffsplat) | neural-model | ? | ? | nvidia | MIT | maintained |
+| [DiffSplat](#diffsplat) | neural-model | 11.9 GB | ≤16 GB | nvidia | MIT | maintained |
 | [Hunyuan3D-2 mini (text via image)](#hunyuan3d-2-mini-text-via-image) | neural-model | 6 GB | ≤16 GB | nvidia, apple, amd | Tencent Hunyuan Community Licence (custom; does not apply in the EU, UK and South Korea) | maintained |
 | [Hunyuan3D-2.1 (shape stage)](#hunyuan3d-21-shape-stage) | neural-model | 10 GB | ≤16 GB | nvidia | Tencent Hunyuan 3D 2.1 Community Licence (custom; expressly does not apply in the EU, UK and South Korea; the licence text also treats distilled or synthetic-data derivatives as Model Derivatives) | maintained |
 | [Inkling 2 Mini-3D-Coder](#inkling-2-mini-3d-coder) | neural-model | 15 GB | ≤16 GB | nvidia, apple, cpu | apache-2.0 | active |
@@ -33,7 +33,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 | [Stable Point-Aware 3D (SPAR3D)](#stable-point-aware-3d-spar3d) | neural-model | 7 GB | ≤16 GB | cpu, nvidia, apple | Stability AI Community Licence (same revenue terms as SF3D; HF repo is gated) | maintained |
 | [TRELLIS text (base / large / xlarge)](#trellis-text-base--large--xlarge) | neural-model | 16 GB | ≤16 GB | nvidia | MIT | maintained |
 | [TRELLIS.2-4B](#trellis2-4b) | neural-model | 24 GB | 32 GB class | nvidia | MIT | active |
-| [3DTopia-XL](#3dtopia-xl) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
+| [3DTopia-XL](#3dtopia-xl) | neural-model | 2.3 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [GaussianDreamer and Kiss3DGen](#gaussiandreamer-and-kiss3dgen) | neural-model | ? | ? | nvidia | Apache-2.0 (GaussianDreamer) / MIT (Kiss3DGen) | stale |
 | [ldm3d-4c](#ldm3d-4c) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | CreativeML OpenRAIL-M | stale |
 | [LGM (Large Multi-View Gaussian Model)](#lgm-large-multi-view-gaussian-model) | neural-model | 10 GB | ≤16 GB | nvidia | MIT | stale |
@@ -95,7 +95,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 
 ### DiffSplat
 
-**neural-model** · by chenguolin (research) · unknown (repurposes a 2D image diffusion model) params · memory need unknown · runs on nvidia · licence: MIT · released 2025 · maintained
+**neural-model** · by chenguolin (research) · unknown (repurposes a 2D image diffusion model) params · needs about 11.9 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025 · maintained
 
 - **What it does:** Generates 3D Gaussian splats directly from text or images by repurposing an image diffusion model (ICLR 2025).
 - **Good at:** Text-to-splat in one pass using a standard 2D diffusion backbone.
@@ -232,7 +232,7 @@ No small model reliably makes clean-topology, watertight, well-textured meshes f
 
 ### 3DTopia-XL
 
-**neural-model** · by 3DTopia · DiT 1.8 GB fp16 params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2024-08 · stale
+**neural-model** · by 3DTopia · DiT 1.8 GB fp16 params · needs about 2.3 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2024-08 · stale
 
 - **What it does:** A primitive-diffusion model that generates PBR 3D assets from images (and, per its card, text).
 - **Good at:** Permissive licence and a compact checkpoint.

@@ -1723,7 +1723,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 AND CNRI-Python",
-     "released": "unknown",
+     "released": "2010-02",
      "status": "active",
      "does": "Drop-in superset of Python's re module with approximate (fuzzy) matching, Unicode properties and nested sets.",
      "good_at": "Fuzzy substring matching with error limits inside a regex.",

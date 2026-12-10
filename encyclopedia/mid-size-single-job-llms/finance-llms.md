@@ -20,7 +20,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 |---|---|---|---|---|---|---|
 | [DianJin-R1-32B (Q4_K_M)](#dianjin-r1-32b-q4_k_m) | neural-model | 21.5 GB | 32 GB class | nvidia, apple, amd, cpu | MIT | maintained |
 | [DianJin-R1-7B](#dianjin-r1-7b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT | maintained |
-| [EXAONE Forecast for Finance 1.0](#exaone-forecast-for-finance-10) | neural-model | ? | ? | nvidia, cpu | EXAONE licence (custom; code under a different licence) | active |
+| [EXAONE Forecast for Finance 1.0](#exaone-forecast-for-finance-10) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | EXAONE licence (custom; code under a different licence) | active |
 | [Fin-R1](#fin-r1) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple, amd | Apache-2.0 per badge; Hub licence field was blank (a thread asks for one) | maintained |
 | [FinanceGemma-E4B](#financegemma-e4b) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, apple, amd, phone | Apache-2.0 | active |
 | [FinBERT (ProsusAI)](#finbert-prosusai) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple, browser, phone | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
@@ -64,7 +64,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 
 ### EXAONE Forecast for Finance 1.0
 
-**neural-model** · by LG AI Research · see card params · memory need unknown · runs on nvidia, cpu · licence: EXAONE licence (custom; code under a different licence) · released 2026-10 · active
+**neural-model** · by LG AI Research · see card params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: EXAONE licence (custom; code under a different licence) · released 2026-10 · active
 
 - **What it does:** A time-series foundation model for finance that replaces attention with a causal 1D convolution for time mixing and a pooling MLP for variate mixing, so cost grows linearly with length and number of series; pretrained on a synthetic financial corpus with heavy tails and regime shifts.
 - **Good at:** Zero-shot forecasting of many series at once with low compute.

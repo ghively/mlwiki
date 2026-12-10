@@ -21,7 +21,7 @@ NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 202
 | [Canary family (canary-1b-v2, canary-qwen-2.5b, canary-1b-flash, canary-180m-flash)](#canary-family-canary-1b-v2-canary-qwen-25b-canary-1b-flash-canary-180m-flash) | neural-model | 0.6 GB | ≤16 GB | nvidia, cpu | CC-BY-4.0 | active |
 | [EgoHand v1 and Cosmos-Reason2-2B](#egohand-v1-and-cosmos-reason2-2b) | neural-model | 5 GB | ≤16 GB | nvidia | EgoHand OpenMDW-1.1; Cosmos-Reason2-2B NVIDIA Open Model License and gated on Hugging Face | active |
 | [Jetson AI Lab and DeepStream TAO apps](#jetson-ai-lab-and-deepstream-tao-apps) | tool-app | ? | ? | nvidia | deepstream_tao_apps MIT; Jetson AI Lab repo has no detected licence | active |
-| [Kumo Tabular (tabular foundation model)](#kumo-tabular-tabular-foundation-model) | neural-model | ? | ? | nvidia, cpu | OpenMDW-1.1 | active |
+| [Kumo Tabular (tabular foundation model)](#kumo-tabular-tabular-foundation-model) | neural-model | 2.1 GB | ≤16 GB | nvidia, cpu | OpenMDW-1.1 | active |
 | [LPRNet, BodyPoseNet and other NGC TAO recognisers](#lprnet-bodyposenet-and-other-ngc-tao-recognisers) | neural-model | 0.5 GB | ≤16 GB | nvidia | NVIDIA NGC terms (cards say ready for commercial use; no named open licence) | maintained |
 | [MagpieTTS Multilingual 357M and legacy FastPitch plus HiFi-GAN](#magpietts-multilingual-357m-and-legacy-fastpitch-plus-hifi-gan) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MagpieTTS NVIDIA Open Model License; FastPitch CC-BY-4.0 | active |
 | [NeMo Speech (NVIDIA-NeMo/Speech framework)](#nemo-speech-nvidia-nemospeech-framework) | library | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
@@ -79,7 +79,7 @@ NGC TAO models are encrypted, NVIDIA-only and mostly last updated in 2024 or 202
 
 ### Kumo Tabular (tabular foundation model)
 
-**neural-model** · by NVIDIA · unknown params · memory need unknown · runs on nvidia, cpu · licence: OpenMDW-1.1 · released 2026-09 · active
+**neural-model** · by NVIDIA · unknown params · needs about 2.1 GB of memory (estimate) · runs on nvidia, cpu · licence: OpenMDW-1.1 · released 2026-09 · active
 
 - **What it does:** Pretrained in-context model for classification and regression on a table: you pass labelled rows as context and it returns class probabilities, through the structured-data-models package.
 - **Good at:** Zero-training predictions on small tables; fits the TabPFN-style workflow.

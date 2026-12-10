@@ -264,7 +264,7 @@
      "org": "Meta AI",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 9.6,
      "runs_on": [
       "nvidia"
      ],

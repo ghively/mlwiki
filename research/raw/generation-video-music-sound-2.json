@@ -538,7 +538,7 @@
      "org": "Tencent AI Lab",
      "kind": "neural-model",
      "params": "about 5B (large)",
-     "footprint_gb": null,
+     "footprint_gb": 15.5,
      "runs_on": [
       "nvidia",
       "apple"
@@ -584,7 +584,7 @@
      "org": "ASLP-lab (Northwestern Polytechnical University)",
      "kind": "neural-model",
      "params": "about 1B-class (base checkpoint 2.2 GB)",
-     "footprint_gb": null,
+     "footprint_gb": 2.7,
      "runs_on": [
       "nvidia"
      ],
@@ -609,7 +609,7 @@
      "org": "Cypress Yang et al. (community research release)",
      "kind": "neural-model",
      "params": "about 2B (150 s checkpoint 7.8 GB fp32)",
-     "footprint_gb": null,
+     "footprint_gb": 10.2,
      "runs_on": [
       "nvidia"
      ],
@@ -981,7 +981,7 @@
      "org": "declare-lab",
      "kind": "neural-model",
      "params": "unknown (about 12 GB of files)",
-     "footprint_gb": null,
+     "footprint_gb": 14.9,
      "runs_on": [
       "nvidia"
      ],
@@ -2126,7 +2126,7 @@
      "org": "Alibaba Tongyi / FunAudioLLM",
      "kind": "neural-model",
      "params": "about 1.3B (2.7 GB checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 7.4,
      "runs_on": [
       "nvidia"
      ],
@@ -2148,7 +2148,7 @@
      "org": "Xiaomi MiLM Plus",
      "kind": "neural-model",
      "params": "about 2.8B (11 GB fp32 checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 19.9,
      "runs_on": [
       "nvidia"
      ],

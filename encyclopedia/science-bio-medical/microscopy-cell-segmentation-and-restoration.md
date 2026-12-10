@@ -152,6 +152,7 @@ Cellpose and StarDist remain the two standard local tools; Cellpose-SAM (Cellpos
 - **Good at:** No training, tiny footprint, easy to explain.
 - **Weak at:** Breaks down on dense, touching or low-contrast cells.
 - **Research note (no link, unverified):** Often used as the baseline to check a deep model is actually needed.
+- **Links:** [Home](https://scikit-image.org/)
 
 ### StarDist
 

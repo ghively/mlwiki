@@ -21,7 +21,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 | [Braindecode](#braindecode) | library | 2 GB | ≤16 GB | cpu, nvidia | mostly BSD-3-Clause with some CC BY-NC components | active |
 | [CBraMod](#cbramod) | neural-model | ? | ? | cpu, nvidia | MIT (repo) and Apache-2.0 (Hub weights card) | maintained |
 | [ECG-FM](#ecg-fm) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
-| [ECGFounder](#ecgfounder) | neural-model | ? | ? | cpu, nvidia | MIT | maintained |
+| [ECGFounder](#ecgfounder) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [EEGPT (Braindecode port)](#eegpt-braindecode-port) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | BSD-3-Clause | active |
 | [HuBERT-ECG (base and small)](#hubert-ecg-base-and-small) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [LaBraM](#labram) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT (repo) | maintained |
@@ -78,7 +78,7 @@ No well-documented, commercially usable foundation model for wrist PPG on consum
 
 ### ECGFounder
 
-**neural-model** · by Peking University Digital Health · not stated in README params · memory need unknown · runs on cpu, nvidia · licence: MIT · released 2024-10 · maintained
+**neural-model** · by Peking University Digital Health · not stated in README params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2024-10 · maintained
 
 - **What it does:** ECG foundation model trained on more than 10 million recordings with a 150-class classification head and fine-tuning examples.
 - **Good at:** Permissive licence; checkpoint on Hugging Face.

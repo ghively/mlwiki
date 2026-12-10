@@ -95,7 +95,7 @@
      "org": "Kling AI Research (Kuaishou)",
      "kind": "neural-model",
      "params": "Wan2.1-T2V-1.3B base plus conditioning",
-     "footprint_gb": null,
+     "footprint_gb": 3.6,
      "runs_on": [
       "nvidia"
      ],
@@ -122,7 +122,7 @@
      "org": "Kling AI Research (Kuaishou)",
      "kind": "neural-model",
      "params": "Wan2.1 base plus conditioning",
-     "footprint_gb": null,
+     "footprint_gb": 7.5,
      "runs_on": [
       "nvidia"
      ],
@@ -196,7 +196,7 @@
      "org": "Alibaba (Li et al.)",
      "kind": "neural-model",
      "params": "Stable Diffusion-based video inpainter",
-     "footprint_gb": null,
+     "footprint_gb": 10.6,
      "runs_on": [
       "nvidia"
      ],
@@ -1121,7 +1121,7 @@
      "org": "ACE Studio and StepFun",
      "kind": "neural-model",
      "params": "3.5B",
-     "footprint_gb": null,
+     "footprint_gb": 9.2,
      "runs_on": [
       "nvidia",
       "apple"
@@ -1390,7 +1390,7 @@
      "org": "HKUST (HKUSTAudio)",
      "kind": "neural-model",
      "params": "diffusion transformer (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 7.1,
      "runs_on": [
       "nvidia"
      ],
@@ -1437,7 +1437,7 @@
      "org": "Tencent Hunyuan",
      "kind": "neural-model",
      "params": "XL and standard variants (size not stated on card)",
-     "footprint_gb": null,
+     "footprint_gb": 22.3,
      "runs_on": [
       "nvidia",
       "apple"

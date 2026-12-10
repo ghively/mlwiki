@@ -30,7 +30,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 | [Marigold depth v1.1](#marigold-depth-v11) | neural-model | 6 GB | ≤16 GB | nvidia, apple, amd | OpenRAIL++ (LCM v1.0 variant is Apache-2.0) | maintained |
 | [Marigold V2](#marigold-v2) | neural-model | 17 GB | 32 GB class | nvidia | Apache-2.0 (adapters; base model has its own licence) | active |
 | [On-device Depth Anything ports (Core ML, Qualcomm AI Hub, LiteRT, ONNX)](#on-device-depth-anything-ports-core-ml-qualcomm-ai-hub-litert-onnx) | neural-model | 0.3 GB | ≤16 GB | apple, phone, npu, browser, cpu | Apache-2.0 / MIT (per port) | active |
-| [Pixel-Perfect Depth](#pixel-perfect-depth) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Pixel-Perfect Depth](#pixel-perfect-depth) | neural-model | 2.4 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [TIPSv2 DPT heads](#tipsv2-dpt-heads) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [Video Depth Anything](#video-depth-anything) | neural-model | 3 GB | ≤16 GB | nvidia, apple | Apache-2.0 (Small), CC-BY-NC-4.0 (Large) | maintained |
 | [Depth Anything V1](#depth-anything-v1) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 (small), CC-BY-NC (large) | superseded |
@@ -188,7 +188,7 @@ Open diffusion-based depth models are heading above 16 GB (Marigold V2, Lotus-2,
 
 ### Pixel-Perfect Depth
 
-**neural-model** · by academic (Xu et al.) · 500M params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-09 · maintained
+**neural-model** · by academic (Xu et al.) · 500M params · needs about 2.4 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-09 · maintained
 
 - **What it does:** Pixel-space diffusion transformer that avoids VAE artefacts and produces flying-pixel-free depth, with metric point clouds produced via MoGe.
 - **Good at:** Clean object boundaries and point clouds without edge smear.

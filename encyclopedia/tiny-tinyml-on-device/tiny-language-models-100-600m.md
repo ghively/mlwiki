@@ -34,7 +34,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 | [LFM2.5-350M](#lfm25-350m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, npu | LFM Open License v1.0 (custom; free below a US$10M annual-revenue threshold, separate terms above it) | active |
 | [Llama 3.2 1B Instruct](#llama-32-1b-instruct) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Llama 3.2 Community Licence (custom; gated) | maintained |
 | [MobileLLM-R1 360M / 950M](#mobilellm-r1-360m--950m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone | FAIR Noncommercial Research License (gated; manual approval) | maintained |
-| [nanochat d32](#nanochat-d32) | neural-model | ? | ? | nvidia, apple, cpu, browser | MIT | maintained |
+| [nanochat d32](#nanochat-d32) | neural-model | 8.7 GB | ≤16 GB | nvidia, apple, cpu, browser | MIT | maintained |
 | [Pleias-RAG-350M](#pleias-rag-350m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Qwen3-0.6B](#qwen3-06b) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
 | [Qwen3-1.7B](#qwen3-17b) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
@@ -267,7 +267,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 
 ### nanochat d32
 
-**neural-model** · by Andrej Karpathy · about 2B (d32) params · memory need unknown · runs on nvidia, apple, cpu, browser · licence: MIT · released 2025-10 · maintained
+**neural-model** · by Andrej Karpathy · about 2B (d32) params · needs about 8.7 GB of memory (estimate) · runs on nvidia, apple, cpu, browser · licence: MIT · released 2025-10 · maintained
 
 - **What it does:** A full-stack minimal ChatGPT-style training and inference repo; the d32 checkpoint is the released model, with WebGPU browser demos.
 - **Good at:** Teaching and reproducing the whole pretrain-to-chat pipeline cheaply.

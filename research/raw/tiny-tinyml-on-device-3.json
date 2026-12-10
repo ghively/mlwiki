@@ -365,7 +365,7 @@
       "mcu"
      ],
      "licence": "ST proprietary freeware desktop tool (closed source, generates a static library)",
-     "released": "unknown",
+     "released": "2020-02",
      "status": "active",
      "does": "Desktop AutoML tool that benchmarks many small classical and neural models on your sensor data and emits a compact library for an STM32 or other MCU, with anomaly detection, classification and regression modes.",
      "good_at": "Very small generated libraries and no-code workflow for vibration, motion and current signals.",

@@ -25,7 +25,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 | [Seed-VC](#seed-vc) | neural-model | ? | ? | nvidia, apple | GPL-3.0 | active |
 | [Ultimate Vocal Remover and Demucs](#ultimate-vocal-remover-and-demucs) | tool-app | ? | ? | nvidia, amd, apple, cpu | MIT | maintained |
 | [YuE2-3B](#yue2-3b) | neural-model | 11 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 weights with creator permission (companies need a licence); Apache-2.0 code | active |
-| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | ? | ? | nvidia, apple | Apache-2.0 | superseded |
+| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | 9.2 GB | ≤16 GB | nvidia, apple | Apache-2.0 | superseded |
 | [MusicGen Melody](#musicgen-melody) | neural-model | 7.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 | superseded |
 | [YuE (v1, with exllamav2)](#yue-v1-with-exllamav2) | neural-model | 8 GB | ≤16 GB | nvidia | see the YuE-v1 branch of the repo | superseded |
 
@@ -121,7 +121,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 
 ### ACE-Step v1 (3.5B)
 
-**neural-model** · by ACE Studio and StepFun · 3.5B params · memory need unknown · runs on nvidia, apple · licence: Apache-2.0 · released 2025-05 · superseded
+**neural-model** · by ACE Studio and StepFun · 3.5B params · needs about 9.2 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2025-05 · superseded
 
 - **What it does:** The first ACE-Step release; open text-to-music with editing features such as repainting and lyric editing. Superseded by 1.5.
 - **Good at:** Established ComfyUI and LoRA ecosystem.

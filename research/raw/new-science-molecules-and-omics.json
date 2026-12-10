@@ -120,7 +120,7 @@
      "org": "OpenFold consortium (AlQuraishi lab)",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 14.5,
      "runs_on": [
       "nvidia"
      ],
@@ -144,7 +144,7 @@
      "org": "Chai Discovery",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 1.4,
      "runs_on": [
       "nvidia"
      ],
@@ -515,7 +515,7 @@
      "org": "MIT / Boltz team",
      "kind": "neural-model",
      "params": "not stated",
-     "footprint_gb": null,
+     "footprint_gb": 12.3,
      "runs_on": [
       "nvidia"
      ],
@@ -2118,7 +2118,9 @@
      "good_at": "Glue between potentials, optimisers and MD",
      "weak_at": "No GPU engine of its own",
      "people_say": "Everything above ships an ASE calculator.",
-     "links": {},
+     "links": {
+      "home": "https://wiki.fysik.dtu.dk/ase/"
+     },
      "community_links": []
     }
    ],

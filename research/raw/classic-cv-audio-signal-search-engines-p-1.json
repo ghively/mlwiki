@@ -2768,7 +2768,7 @@
      "org": "Meta FAIR / Oxford VGG",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 0.1,
      "runs_on": [
       "nvidia",
       "cpu"

@@ -871,7 +871,7 @@
      "org": "Prama LLC (BackgroundErase)",
      "kind": "neural-model",
      "params": "unknown (DINOv3 encoder based)",
-     "footprint_gb": null,
+     "footprint_gb": 0.6,
      "runs_on": [
       "nvidia"
      ],
@@ -2025,7 +2025,7 @@
      "org": "academic (Xu et al.)",
      "kind": "neural-model",
      "params": "500M",
-     "footprint_gb": null,
+     "footprint_gb": 2.4,
      "runs_on": [
       "nvidia"
      ],
@@ -3366,7 +3366,7 @@
      "org": "academic (Kwak et al.)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.6,
      "runs_on": [
       "nvidia"
      ],
@@ -3388,7 +3388,7 @@
      "org": "academic (Junyi42 reimplementation)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 6.0,
      "runs_on": [
       "nvidia"
      ],

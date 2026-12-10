@@ -412,7 +412,7 @@
       "nvidia"
      ],
      "licence": "MIT for the code and GeoTessera library; embedding-data licence not stated on the pages read",
-     "released": "unknown",
+     "released": "2025-06",
      "status": "active",
      "does": "A foundation model that compresses a full year of Sentinel-1 and Sentinel-2 time series into a 128-channel, 10 m embedding map. The GeoTessera library downloads precomputed global tiles for 2017 to 2025 on demand, so most users never run the model.",
      "good_at": "Wall-to-wall global embeddings you can just download; Zarr and browser explorers for land-cover classification with a few labels.",
@@ -1561,7 +1561,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022",
      "status": "maintained",
      "does": "Individual tree crown delineation in optical remote sensing images combining a neural network with classical post-processing; recent commits in 2026.",
      "good_at": "Open MIT implementation aimed at forestry practitioners.",
@@ -1802,7 +1802,7 @@
      "org": "ECMWF",
      "kind": "neural-model",
      "params": "graph neural network encoder/decoder with a sliding-window transformer processor (994 MB checkpoint)",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia"
      ],
@@ -1848,7 +1848,7 @@
      "org": "ECMWF",
      "kind": "neural-model",
      "params": "similar GNN-transformer, earlier training data",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia"
      ],
@@ -2042,7 +2042,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "2.84 GB checkpoint; spherical convolutional architecture",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia"
      ],
@@ -2205,7 +2205,7 @@
      "org": "Microsoft Research and UCLA",
      "kind": "neural-model",
      "params": "not stated on the repo page",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "nvidia"
      ],
@@ -2226,7 +2226,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "diffusion downscaling checkpoints (sizes not read)",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],
@@ -2357,7 +2357,7 @@
      "org": "Allen Institute for AI",
      "kind": "neural-model",
      "params": "n/a (spherical Fourier neural operator)",
-     "footprint_gb": null,
+     "footprint_gb": 2.2,
      "runs_on": [
       "nvidia"
      ],

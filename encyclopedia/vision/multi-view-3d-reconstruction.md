@@ -27,7 +27,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 | [HunyuanWorld-Mirror (WorldMirror)](#hunyuanworld-mirror-worldmirror) | neural-model | 8 GB | ≤16 GB | nvidia | Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) | active |
 | [LingBot-Map](#lingbot-map) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 (v1) | active |
 | [LingBot-Map 2.0 (base streaming)](#lingbot-map-20-base-streaming) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
-| [LoGeR](#loger) | neural-model | ? | ? | nvidia | no licence stated | active |
+| [LoGeR](#loger) | neural-model | 6 GB | ≤16 GB | nvidia | no licence stated | active |
 | [MapAnything](#mapanything) | neural-model | 8 GB | ≤16 GB | nvidia, apple | Apache-2.0 (map-anything-apache) or CC-BY-NC-4.0 (map-anything) | active |
 | [MASt3R and MASt3R-SfM / MASt3R-SLAM](#mast3r-and-mast3r-sfm--mast3r-slam) | neural-model | 5 GB | ≤16 GB | nvidia | CC-BY-NC-SA 4.0 | maintained |
 | [Meshroom / AliceVision](#meshroom--alicevision) | tool-app | 4 GB | ≤16 GB | cpu, nvidia | MPL-2.0 | active |
@@ -36,7 +36,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 | [Pi3 (pi-cubed)](#pi3-pi-cubed) | neural-model | 6 GB | ≤16 GB | nvidia, apple | BSD-2-Clause (weights), BSD-3-Clause (code) | active |
 | [Pi3X](#pi3x) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
 | [Pi4](#pi4) | neural-model | 4 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
-| [SOLV3R](#solv3r) | neural-model | ? | ? | nvidia | other (see model card) | active |
+| [SOLV3R](#solv3r) | neural-model | 0.6 GB | ≤16 GB | nvidia | other (see model card) | active |
 | [StreamVGGT](#streamvggt) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-SA 4.0 | maintained |
 | [SURGE](#surge) | neural-model | 3 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (weights); MIT code | active |
 | [VGG-T3](#vgg-t3) | neural-model | 8 GB | ≤16 GB | nvidia | NVIDIA OneWay Noncommercial | active |
@@ -161,7 +161,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 
 ### LoGeR
 
-**neural-model** · by academic (Junyi42 reimplementation) · unknown params · memory need unknown · runs on nvidia · licence: no licence stated · released 2026-03 · active
+**neural-model** · by academic (Junyi42 reimplementation) · unknown params · needs about 6 GB of memory (estimate) · runs on nvidia · licence: no licence stated · released 2026-03 · active
 
 - **What it does:** Long-context geometric reconstruction with hybrid memory for long videos.
 - **Good at:** Targets very long sequences.
@@ -270,7 +270,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 
 ### SOLV3R
 
-**neural-model** · by academic (Kwak et al.) · unknown params · memory need unknown · runs on nvidia · licence: other (see model card) · released 2026-11 · active
+**neural-model** · by academic (Kwak et al.) · unknown params · needs about 0.6 GB of memory (estimate) · runs on nvidia · licence: other (see model card) · released 2026-11 · active
 
 - **What it does:** Feed-forward multi-view structure-from-motion model producing camera poses and point clouds with a Gradio demo.
 - **Good at:** Recent entry with weights and demo on the Hub.

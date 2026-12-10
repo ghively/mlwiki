@@ -22,9 +22,9 @@ No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, an
 | [FLUX.1 Kontext relighting LoRAs](#flux1-kontext-relighting-loras) | neural-model | 12 GB | ≤16 GB | nvidia, apple | FLUX.1-dev non-commercial licence (and 'other' on the community repo) | maintained |
 | [LBM relighting (Latent Bridge Matching)](#lbm-relighting-latent-bridge-matching) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | maintained |
 | [Qwen-Image-Edit relight LoRA](#qwen-image-edit-relight-lora) | neural-model | 14 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
-| [DiLightNet](#dilightnet) | neural-model | ? | ? | nvidia | MIT | stale |
+| [DiLightNet](#dilightnet) | neural-model | 1.8 GB | ≤16 GB | nvidia | MIT | stale |
 | [IC-Light (v1, SD1.5)](#ic-light-v1-sd15) | neural-model | 6 GB | ≤16 GB | nvidia, apple | Apache-2.0 repo; weights CreativeML OpenRAIL-M | stale |
-| [RGB<->X](#rgb-x) | neural-model | ? | ? | nvidia | not clearly stated (GitHub reports non-standard licence) | stale |
+| [RGB<->X](#rgb-x) | neural-model | 6.2 GB | ≤16 GB | nvidia | not clearly stated (GitHub reports non-standard licence) | stale |
 
 ## Entries
 
@@ -77,7 +77,7 @@ No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, an
 
 ### DiLightNet
 
-**neural-model** · by Microsoft / HKU (iamNCJ) · controlnet-style network on SD params · memory need unknown · runs on nvidia · licence: MIT · released 2024-03 · stale
+**neural-model** · by Microsoft / HKU (iamNCJ) · controlnet-style network on SD params · needs about 1.8 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2024-03 · stale
 
 - **What it does:** Fine-grained lighting control for diffusion models using radiance hints rendered from a proxy geometry, so you can specify exact light positions.
 - **Good at:** Precise lighting direction and material cues.
@@ -103,7 +103,7 @@ No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, an
 
 ### RGB<->X
 
-**neural-model** · by Adobe / Zheng et al. · SD-based intrinsic decomposition and rendering params · memory need unknown · runs on nvidia · licence: not clearly stated (GitHub reports non-standard licence) · released 2024-09 · stale
+**neural-model** · by Adobe / Zheng et al. · SD-based intrinsic decomposition and rendering params · needs about 6.2 GB of memory (estimate) · runs on nvidia · licence: not clearly stated (GitHub reports non-standard licence) · released 2024-09 · stale
 
 - **What it does:** Decomposes an image into intrinsic maps (albedo, normals, roughness, irradiance) and can re-synthesise the image under new lighting.
 - **Good at:** Explicit lighting and material control.

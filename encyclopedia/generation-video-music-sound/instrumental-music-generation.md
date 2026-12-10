@@ -30,7 +30,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 | [JASCO (chords, drums, melody conditioned)](#jasco-chords-drums-melody-conditioned) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 (non-commercial) | stale |
 | [MusicGen (small / medium / large / melody / stereo)](#musicgen-small--medium--large--melody--stereo) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, apple, browser | CC-BY-NC-4.0 weights; MIT code (non-commercial for the weights) | superseded |
 | [MusicLDM / MAGNeT / QA-MDT (older research models)](#musicldm--magnet--qa-mdt-older-research-models) | neural-model | ? | ? | nvidia | Mostly CC-BY-NC or CC-BY-NC-SA | stale |
-| [Mustango](#mustango) | neural-model | ? | ? | nvidia | Apache-2.0 (HF tag) | stale |
+| [Mustango](#mustango) | neural-model | 14.9 GB | ≤16 GB | nvidia | Apache-2.0 (HF tag) | stale |
 | [Stable Audio Open 1.0](#stable-audio-open-10) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Stability AI Community Licence (HF tag 'other'; repo is gated, accept terms before download) | superseded |
 
 ## Entries
@@ -185,7 +185,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 
 ### Mustango
 
-**neural-model** · by declare-lab · unknown (about 12 GB of files) params · memory need unknown · runs on nvidia · licence: Apache-2.0 (HF tag) · released 2023-11 · stale
+**neural-model** · by declare-lab · unknown (about 12 GB of files) params · needs about 14.9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (HF tag) · released 2023-11 · stale
 
 - **What it does:** Text-to-music with explicit control over chords, beats, key and tempo.
 - **Good at:** Music-theory style prompting; permissive tag on the weights.

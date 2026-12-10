@@ -291,7 +291,7 @@
       "apple",
       "amd"
      ],
-     "licence": "unknown",
+     "licence": "MIT",
      "released": "2024-07",
      "status": "active",
      "does": "llama.cpp can load several GGUF LoRA adapters (--lora, --lora-scaled), keep them unmerged, and change their scale at runtime; the library API adds and removes adapters on a context without touching model weights. The server completion endpoint takes a per-request lora list of id and scale.",
@@ -316,7 +316,7 @@
       "cpu",
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "unknown",
      "status": "active",
      "does": "In PEFT you load several LoRA adapters on one base model with load_adapter, switch with set_adapter, remove with delete_adapter, and run a mixed batch where each sample uses a different adapter through adapter_names. hotswap_adapter replaces a loaded adapter's weights in place and avoids recompiling under torch.compile.",

@@ -19,7 +19,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [BiomedCLIP](#biomedclip) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
-| [BiomedParse](#biomedparse) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0, gated | maintained |
+| [BiomedParse](#biomedparse) | neural-model | 5.4 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0, gated | maintained |
 | [Cellpose](#cellpose) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu | BSD-3-Clause | active |
 | [CheXagent-2-3b](#chexagent-2-3b) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [CONCH, UNI2-h and Virchow2 (pathology foundation models)](#conch-uni2-h-and-virchow2-pathology-foundation-models) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-ND-4.0, gated, non-commercial and no derivatives | active |
@@ -64,7 +64,7 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 
 ### BiomedParse
 
-**neural-model** · by Microsoft · not stated on the Hub card params · memory need unknown · runs on nvidia · licence: CC-BY-NC-SA-4.0, gated · released 2024-11 · maintained
+**neural-model** · by Microsoft · not stated on the Hub card params · needs about 5.4 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-SA-4.0, gated · released 2024-11 · maintained
 
 - **What it does:** Text-prompted segmentation, detection and recognition across nine biomedical modalities.
 - **Good at:** Segment by naming the structure rather than drawing a box.

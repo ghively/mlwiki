@@ -135,7 +135,7 @@ No permissive, well-maintained, pretrained IMU activity foundation model with a 
 
 ### NanoEdge AI Studio
 
-**tool-app** · by STMicroelectronics · needs about 0 MB of memory (estimate) · runs on mcu · licence: ST proprietary freeware desktop tool (closed source, generates a static library) · released unknown · active
+**tool-app** · by STMicroelectronics · needs about 0 MB of memory (estimate) · runs on mcu · licence: ST proprietary freeware desktop tool (closed source, generates a static library) · released 2020-02 · active
 
 - **What it does:** Desktop AutoML tool that benchmarks many small classical and neural models on your sensor data and emits a compact library for an STM32 or other MCU, with anomaly detection, classification and regression modes.
 - **Good at:** Very small generated libraries and no-code workflow for vibration, motion and current signals.

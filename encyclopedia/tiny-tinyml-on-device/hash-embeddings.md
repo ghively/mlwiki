@@ -161,6 +161,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 - **Good at:** Stateless, streaming-friendly features for linear classifiers; no vocabulary to ship to a device.
 - **Weak at:** Collisions blur features and there is no semantic similarity.
 - **What people say:** A long-standing recommended pattern for large text-classification jobs; an HN piece on feature hashing walks through its sparse-matrix use.
+- **Links:** [Home](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=10920045)
 
 ### Sentence-Transformers static embedding models
@@ -182,6 +183,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 - **Good at:** The production-proven hash-embedding recipe behind spaCy's CPU pipelines.
 - **Weak at:** No pretrained transformer-level semantics; not a standalone embedding product.
 - **Research note (no link, unverified):** Widely used but rarely discussed as a distinct choice.
+- **Links:** [Home](https://spacy.io/api/architectures)
 
 ### txtai
 
@@ -204,6 +206,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 - **Good at:** Fuzzy dedup of huge text collections and online learning in tiny memory.
 - **Weak at:** Surface similarity only, not meaning.
 - **Research note (no link, unverified):** Standard fare in data-pipeline work.
+- **Links:** [Home](https://vowpalwabbit.org/)
 
 ### WordLlama
 

@@ -18,8 +18,8 @@ Most serving papers and docs target 7B+ bases on datacentre GPUs, and archived r
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Hugging Face PEFT adapter switching and hotswap](#hugging-face-peft-adapter-switching-and-hotswap) | library | ? | ? | cpu, nvidia | unknown | active |
-| [llama.cpp LoRA adapters (llama-server hot-swap)](#llamacpp-lora-adapters-llama-server-hot-swap) | library | ? | ? | cpu, nvidia, apple, amd | unknown | active |
+| [Hugging Face PEFT adapter switching and hotswap](#hugging-face-peft-adapter-switching-and-hotswap) | library | ? | ? | cpu, nvidia | Apache-2.0 | active |
+| [llama.cpp LoRA adapters (llama-server hot-swap)](#llamacpp-lora-adapters-llama-server-hot-swap) | library | ? | ? | cpu, nvidia, apple, amd | MIT | active |
 | [SGLang multi-LoRA serving](#sglang-multi-lora-serving) | library | ? | ? | nvidia | unknown | active |
 | [vLLM multi-LoRA serving](#vllm-multi-lora-serving) | library | ? | ? | nvidia | unknown | active |
 | [X-LoRA and mistral.rs per-request adapters](#x-lora-and-mistralrs-per-request-adapters) | library | ? | ? | cpu, nvidia, apple | Apache-2.0 (xlora), MIT (mistral.rs) | maintained |
@@ -31,7 +31,7 @@ Most serving papers and docs target 7B+ bases on datacentre GPUs, and archived r
 
 ### Hugging Face PEFT adapter switching and hotswap
 
-**library** · by Hugging Face · base model dependent params · memory need unknown · runs on cpu, nvidia · licence: unknown · released unknown · active
+**library** · by Hugging Face · base model dependent params · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · active
 
 - **What it does:** In PEFT you load several LoRA adapters on one base model with load_adapter, switch with set_adapter, remove with delete_adapter, and run a mixed batch where each sample uses a different adapter through adapter_names. hotswap_adapter replaces a loaded adapter's weights in place and avoids recompiling under torch.compile.
 - **Good at:** The simplest Python route to many adapters on one small model, also for diffusers.
@@ -41,7 +41,7 @@ Most serving papers and docs target 7B+ bases on datacentre GPUs, and archived r
 
 ### llama.cpp LoRA adapters (llama-server hot-swap)
 
-**library** · by ggml-org · base model dependent params · memory need unknown · runs on cpu, nvidia, apple, amd · licence: unknown · released 2024-07 · active
+**library** · by ggml-org · base model dependent params · memory need unknown · runs on cpu, nvidia, apple, amd · licence: MIT · released 2024-07 · active
 
 - **What it does:** llama.cpp can load several GGUF LoRA adapters (--lora, --lora-scaled), keep them unmerged, and change their scale at runtime; the library API adds and removes adapters on a context without touching model weights. The server completion endpoint takes a per-request lora list of id and scale.
 - **Good at:** The practical way to run one small quantized base with swappable adapters on CPU or consumer GPUs.

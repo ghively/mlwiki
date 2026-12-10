@@ -461,7 +461,7 @@
      "org": "community (Peking University / Kuaishou / Beijing University of Posts and Telecommunications authors)",
      "kind": "neural-model",
      "params": "not stated on card",
-     "footprint_gb": null,
+     "footprint_gb": 25.0,
      "runs_on": [
       "nvidia"
      ],
@@ -1656,7 +1656,9 @@
      "good_at": "Predictable, no hallucination, essentially free in CPU/GPU cost, stable for batch pipelines.",
      "weak_at": "Cannot recover detail; looks soft at 2x or more and shows ringing on sharp edges.",
      "people_say": "In the Anime4K Hacker News thread commenters compare every neural upscaler against plain bilinear or pixel-doubling, which is why Lanczos/bicubic stays the control baseline.",
-     "links": {},
+     "links": {
+      "home": "https://ffmpeg.org/"
+     },
      "community_links": [
       "https://news.ycombinator.com/item?id=20698721"
      ]
@@ -2033,7 +2035,9 @@
      "good_at": "Real-time playback at 60+ fps with a choice of engines.",
      "weak_at": "Interpolation artefacts at scene changes and with overlays; commercial Pro tier.",
      "people_say": "A Practical-RIFE thread shows SVP users testing RIFE versions in the player and noting that artefacts remain on tricky shots.",
-     "links": {},
+     "links": {
+      "home": "https://svp-team.com/"
+     },
      "community_links": [
       "https://github.com/hzwer/Practical-RIFE/issues/34"
      ]
@@ -3084,7 +3088,7 @@
      "org": "Kling Team / HKUST",
      "kind": "neural-model",
      "params": "Wan2.1-1.3B base plus 2.8 GB adapter",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia"
      ],
@@ -3186,7 +3190,9 @@
      "good_at": "Handles every container layout and VR projection, scriptable, CPU only.",
      "weak_at": "Does not create depth or a second view; only repackages existing stereo content.",
      "people_say": "No thread read; standard tooling for repackaging stereo files after conversion.",
-     "links": {},
+     "links": {
+      "home": "https://ffmpeg.org/ffmpeg-filters.html"
+     },
      "community_links": []
     }
    ],

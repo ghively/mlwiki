@@ -20,7 +20,7 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 |---|---|---|---|---|---|---|
 | [ADetailer](#adetailer) | tool-app | ? | ? | nvidia, apple, amd | AGPL-3.0 | active |
 | [CodeFormer](#codeformer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple, amd | S-Lab License 1.0 (non-commercial) | maintained |
-| [DiffBIR](#diffbir) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [DiffBIR](#diffbir) | neural-model | 16.8 GB | 32 GB class | nvidia | Apache-2.0 | maintained |
 | [GFPGAN](#gfpgan) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 (with listed third-party components) | maintained |
 | [GPEN](#gpen) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | unclear (no LICENSE file; README says one 2048 px model was taken down for commercial reasons) | maintained |
 | [PMRF (Posterior-Mean Rectified Flow)](#pmrf-posterior-mean-rectified-flow) | neural-model | 1.2 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
@@ -57,7 +57,7 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 
 ### DiffBIR
 
-**neural-model** · by XPixelGroup / Xinqi Lin et al. · SD 2.1-sized UNet plus restoration modules params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2023-08 · maintained
+**neural-model** · by XPixelGroup / Xinqi Lin et al. · SD 2.1-sized UNet plus restoration modules params · needs about 16.8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2023-08 · maintained
 
 - **What it does:** Two-stage blind image and face restoration: a cleaner removes degradations, then a Stable Diffusion prior regenerates detail; includes a dedicated face-restoration mode.
 - **Good at:** Strong results on heavily degraded faces and whole images; tiled inference keeps memory moderate.

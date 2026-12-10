@@ -4876,7 +4876,9 @@
      "good_at": "Learning latent states (home, away, asleep) from noisy sensor sequences.",
      "weak_at": "Requires data collection and tuning; no ready Home Assistant integration found.",
      "people_say": "No community thread read in this pass.",
-     "links": {},
+     "links": {
+      "home": "https://pypi.org/project/hmmlearn/"
+     },
      "community_links": []
     },
     {

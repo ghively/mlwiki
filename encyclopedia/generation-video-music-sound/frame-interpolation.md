@@ -115,6 +115,7 @@ No open model handles animation timing (holds, ones/twos) or fast occluding moti
 - **Good at:** Real-time playback at 60+ fps with a choice of engines.
 - **Weak at:** Interpolation artefacts at scene changes and with overlays; commercial Pro tier.
 - **What people say:** A Practical-RIFE thread shows SVP users testing RIFE versions in the player and noting that artefacts remain on tricky shots.
+- **Links:** [Home](https://svp-team.com/)
 - **Discussion:** [1](https://github.com/hzwer/Practical-RIFE/issues/34)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=4955712)
 

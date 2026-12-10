@@ -34,7 +34,7 @@ No open model reaches the level people report from closed models (for example Ge
 | [Riksarkivet SATRN HTR](#riksarkivet-satrn-htr) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [Surya OCR (handwriting use)](#surya-ocr-handwriting-use) | neural-model | 1.5 GB | ≤16 GB | nvidia, apple, cpu | OpenRAIL-M style (modified); code Apache-2.0 | active |
 | [Tesseract (for comparison: not for handwriting)](#tesseract-for-comparison-not-for-handwriting) | library | 0.2 GB | ≤16 GB | cpu | Apache-2.0 | active |
-| [Warraq Arabic HTR 7B](#warraq-arabic-htr-7b) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [Warraq Arabic HTR 7B](#warraq-arabic-htr-7b) | neural-model | 19.9 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [xournalpp_htr and OnlineHTR](#xournalpp_htr-and-onlinehtr) | tool-app | 0.5 GB | ≤16 GB | cpu | GPL-2.0 (xournalpp_htr); MIT (OnlineHTR) | active |
 | [SimpleHTR](#simplehtr) | neural-model | 0.2 GB | ≤16 GB | cpu | MIT | stale |
 | [TrOCR (small, base, large handwritten)](#trocr-small-base-large-handwritten) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, browser | MIT (base); small and large cards list none | stale |
@@ -253,7 +253,7 @@ No open model reaches the level people report from closed models (for example Ge
 
 ### Warraq Arabic HTR 7B
 
-**neural-model** · by community (mabdulaziz499) · 7B base with 40M QLoRA adapter params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-07 · active
+**neural-model** · by community (mabdulaziz499) · 7B base with 40M QLoRA adapter params · needs about 19.9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-07 · active
 
 - **What it does:** QLoRA adapter on QCRI Fanar-2-Oryx-IVU that reads everyday handwritten Arabic (notebooks, phone photos, forms, cheque amounts), with a line splitter and grammar-constrained cheque decoding.
 - **Good at:** Everyday Arabic handwriting at line level.

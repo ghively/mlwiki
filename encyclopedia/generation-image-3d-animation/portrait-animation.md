@@ -18,7 +18,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Ditto](#ditto) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Ditto](#ditto) | neural-model | 5.8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [EchoMimicV3 (1.3B)](#echomimicv3-13b) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [FantasyPortrait](#fantasyportrait) | neural-model | 5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [FantasyTalking](#fantasytalking) | neural-model | 5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
@@ -45,7 +45,7 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 
 ### Ditto
 
-**neural-model** · by Ant Group · motion-space diffusion with ONNX/TensorRT params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-01 · maintained
+**neural-model** · by Ant Group · motion-space diffusion with ONNX/TensorRT params · needs about 5.8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-01 · maintained
 
 - **What it does:** ACM MM 2025 real-time talking-head synthesis: audio-driven diffusion in a motion space that drives a renderer; weights on Hugging Face in ONNX, TensorRT and PyTorch (July 2025).
 - **Good at:** Apache-2.0 and real-time oriented; training code released Nov 2025.

@@ -3337,7 +3337,9 @@
      "good_at": "Broadest operator coverage for browser inference; custom operators such as fused attention.",
      "weak_at": "Models must be exported to ONNX first.",
      "people_say": "No thread read; its link is shown only via the Transformers.js release notes.",
-     "links": {},
+     "links": {
+      "home": "https://onnxruntime.ai/docs/tutorials/web/"
+     },
      "community_links": []
     },
     {

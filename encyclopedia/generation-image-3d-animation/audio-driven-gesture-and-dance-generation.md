@@ -19,7 +19,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [AtomicDance](#atomicdance) | neural-model | ? | ? | nvidia | MIT | active |
-| [DiffGesture](#diffgesture) | neural-model | ? | ? | nvidia | GPL-3.0 | maintained |
+| [DiffGesture](#diffgesture) | neural-model | 0.2 GB | ≤16 GB | nvidia | GPL-3.0 | maintained |
 | [DiffuseStyleGesture](#diffusestylegesture) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [EMAGE (PantoMatrix / character-policy)](#emage-pantomatrix--character-policy) | neural-model | ? | ? | nvidia, cpu | Apache-2.0 (HF weights); repo licence not stated | active |
 | [GestureLSM](#gesturelsm) | neural-model | ? | ? | nvidia | MIT / Apache-2.0 per repo | active |
@@ -46,7 +46,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 
 ### DiffGesture
 
-**neural-model** · by Lingting Zhu et al. · diffusion transformer params · memory need unknown · runs on nvidia · licence: GPL-3.0 · released 2023-03 · maintained
+**neural-model** · by Lingting Zhu et al. · diffusion transformer params · needs about 0.2 GB of memory (estimate) · runs on nvidia · licence: GPL-3.0 · released 2023-03 · maintained
 
 - **What it does:** The first diffusion approach to audio-driven co-speech gesture generation (CVPR 2023), taming temporal coherence with cross-attention.
 - **Good at:** A clear baseline implementation.

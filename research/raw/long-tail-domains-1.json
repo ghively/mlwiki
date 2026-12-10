@@ -2106,7 +2106,7 @@
      "org": "community (lenamerkli)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "cpu",
       "nvidia"

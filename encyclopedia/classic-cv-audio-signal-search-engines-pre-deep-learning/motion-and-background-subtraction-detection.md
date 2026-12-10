@@ -19,7 +19,7 @@ No open, general neural background subtractor works across cameras without per-s
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [BGSLibrary](#bgslibrary) | library | 0.2 GB | ≤16 GB | cpu | MIT | maintained |
-| [CoTracker3](#cotracker3) | neural-model | ? | ? | nvidia, cpu | CC-BY-NC (mostly; some parts MIT/Apache-2.0) | active |
+| [CoTracker3](#cotracker3) | neural-model | 0.1 GB | ≤16 GB | nvidia, cpu | CC-BY-NC (mostly; some parts MIT/Apache-2.0) | active |
 | [Frame differencing and running-average background](#frame-differencing-and-running-average-background) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu, browser | Free (public methods) | maintained |
 | [Frigate](#frigate) | tool-app | 4 GB | ≤16 GB | cpu, nvidia, amd, npu | MIT | active |
 | [Kerberos Agent (kerberos.io)](#kerberos-agent-kerberosio) | tool-app | 0.2 GB | ≤16 GB | cpu, phone | MIT | active |
@@ -56,7 +56,7 @@ No open, general neural background subtractor works across cameras without per-s
 
 ### CoTracker3
 
-**neural-model** · by Meta FAIR / Oxford VGG · memory need unknown · runs on nvidia, cpu · licence: CC-BY-NC (mostly; some parts MIT/Apache-2.0) · released 2024-10 · active
+**neural-model** · by Meta FAIR / Oxford VGG · needs about 0.1 GB of memory (estimate) · runs on nvidia, cpu · licence: CC-BY-NC (mostly; some parts MIT/Apache-2.0) · released 2024-10 · active
 
 - **What it does:** Transformer that tracks any pixel or a grid of points through a video, in offline or sliding-window online mode.
 - **Good at:** Long-range point tracking through occlusion.

@@ -44,7 +44,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 | [Mochi 1 preview](#mochi-1-preview) | neural-model | 12 GB | ≤16 GB | nvidia, apple | Apache-2.0 | superseded |
 | [Mochi 1 preview (10B, bf16 with offload)](#mochi-1-preview-10b-bf16-with-offload) | neural-model | 24 GB | 32 GB class | nvidia | Apache-2.0 | stale |
 | [ModelScope text-to-video 1.7B and Zeroscope v2](#modelscope-text-to-video-17b-and-zeroscope-v2) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | CC-BY-NC-4.0 (both ModelScope and Zeroscope: non-commercial) | superseded |
-| [Pyramid Flow (SD3 and miniFLUX)](#pyramid-flow-sd3-and-miniflux) | neural-model | ? | ? | nvidia | Stability AI Community licence (card tag stabilityai-ai-community) | superseded |
+| [Pyramid Flow (SD3 and miniFLUX)](#pyramid-flow-sd3-and-miniflux) | neural-model | 25 GB | 32 GB class | nvidia | Stability AI Community licence (card tag stabilityai-ai-community) | superseded |
 
 ## Entries
 
@@ -384,7 +384,7 @@ No open model yet gives 15 s 1080p audio-video quality in 16 GB without offload 
 
 ### Pyramid Flow (SD3 and miniFLUX)
 
-**neural-model** · by community (Peking University / Kuaishou / Beijing University of Posts and Telecommunications authors) · not stated on card params · memory need unknown · runs on nvidia · licence: Stability AI Community licence (card tag stabilityai-ai-community) · released 2024-10 · superseded
+**neural-model** · by community (Peking University / Kuaishou / Beijing University of Posts and Telecommunications authors) · not stated on card params · needs about 25 GB of memory (estimate) · runs on nvidia · licence: Stability AI Community licence (card tag stabilityai-ai-community) · released 2024-10 · superseded
 
 - **What it does:** Autoregressive flow-matching video generator that does T2V and I2V, up to 10 s at 768p/24 fps (5 s at 384p); a miniFLUX variant gives 1024p images and 384p video.
 - **Good at:** Long clips from a training-efficient design; bf16 with VAE tiling and sequential CPU offload keeps memory low.

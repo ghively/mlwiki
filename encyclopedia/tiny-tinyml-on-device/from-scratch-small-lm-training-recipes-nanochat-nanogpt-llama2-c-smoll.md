@@ -23,7 +23,7 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 | [MobileLLM (training code and R1 recipes)](#mobilellm-training-code-and-r1-recipes) | library | 0.6 GB | ≤16 GB | cpu, phone, nvidia, apple | code licence not detected; weights on Hugging Face under a custom licence (check card) | active |
 | [modded-nanogpt (NanoGPT speedrun)](#modded-nanogpt-nanogpt-speedrun) | library | ? | ? | nvidia | MIT | active |
 | [nanochat](#nanochat) | library | 16 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
-| [nanochat d32 weights (karpathy/nanochat-d32)](#nanochat-d32-weights-karpathynanochat-d32) | neural-model | ? | ? | cpu, nvidia, apple, browser | MIT | maintained |
+| [nanochat d32 weights (karpathy/nanochat-d32)](#nanochat-d32-weights-karpathynanochat-d32) | neural-model | 8.7 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [nanoGPT](#nanogpt) | library | 8 GB | ≤16 GB | nvidia, apple, cpu | MIT | maintained |
 | [nanotron](#nanotron) | library | ? | ? | nvidia | Apache-2.0 | maintained |
 | [SmolLM3 training recipe (SmolLM family)](#smollm3-training-recipe-smollm-family) | neural-model | 2.2 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
@@ -96,7 +96,7 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 
 ### nanochat d32 weights (karpathy/nanochat-d32)
 
-**neural-model** · by Andrej Karpathy · d32 (depth-32 nanochat; size on card) params · memory need unknown · runs on cpu, nvidia, apple, browser · licence: MIT · released 2025-10 · maintained
+**neural-model** · by Andrej Karpathy · d32 (depth-32 nanochat; size on card) params · needs about 8.7 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: MIT · released 2025-10 · maintained
 
 - **What it does:** Released checkpoint from the nanochat pipeline, with community ONNX conversions for browser/CPU use. Mostly an educational artefact.
 - **Good at:** Seeing what a few-hundred-dollar from-scratch run produces; loading in transformers-style tooling via community ports.

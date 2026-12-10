@@ -88,6 +88,7 @@ No permissively licensed paint-bucket model equivalent to BasicPBC; reference-di
 - **Good at:** Predictable, controllable colouring with no model weights and no GPU.
 - **Weak at:** Manual hints required; gaps in line art cause leaks.
 - **What people say:** BasicPBC offers trapped-ball as a segmentation option and users hit errors when selecting it; the Krita tool is the standard no-AI approach.
+- **Links:** [Home](https://krita.org/en/)
 - **Discussion:** [1](https://github.com/ykdai/BasicPBC/issues/12)
 
 ### manga-colorization-v2

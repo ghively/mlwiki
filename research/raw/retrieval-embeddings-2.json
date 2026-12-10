@@ -1641,7 +1641,7 @@
      "org": "Tencent AI Lab (OpenMuQ)",
      "kind": "neural-model",
      "params": "large (not stated on the card)",
-     "footprint_gb": null,
+     "footprint_gb": 3.2,
      "runs_on": [
       "nvidia",
       "cpu",

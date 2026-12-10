@@ -30,7 +30,7 @@ No open simultaneous speech-to-speech translator that covers non-European source
 | [Voxtral Mini 3B](#voxtral-mini-3b) | neural-model | 9.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [Voxtral Small 24B (8-bit)](#voxtral-small-24b-8-bit) | neural-model | 26 GB | 32 GB class | nvidia, apple | Apache-2.0 | active |
 | [Whisper translate-to-English task](#whisper-translate-to-english-task) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | MIT | active |
-| [SeamlessStreaming](#seamlessstreaming) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
+| [SeamlessStreaming](#seamlessstreaming) | neural-model | 9.6 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
 
 ## Entries
 
@@ -191,7 +191,7 @@ No open simultaneous speech-to-speech translator that covers non-European source
 
 ### SeamlessStreaming
 
-**neural-model** · by Meta AI · memory need unknown · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2023-11 · stale
+**neural-model** · by Meta AI · needs about 9.6 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2023-11 · stale
 
 - **What it does:** Simultaneous speech-to-text and speech-to-speech translation that starts emitting output before the speaker has finished.
 - **Good at:** Early open example of streaming translation with an explicit latency policy; many source languages.

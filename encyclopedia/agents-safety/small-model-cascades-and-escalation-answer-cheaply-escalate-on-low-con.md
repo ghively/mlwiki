@@ -63,8 +63,9 @@ Almost no open cascade tooling is tested with models of 4B or less as the first 
 - **What it does:** The original paper on LLM cascades: query a cheap model first, score the answer, and only pass the query to a pricier model when the score is low. It also covers prompt adaptation and LLM approximation as other cost cuts.
 - **Good at:** A clear description of the cascade idea and the learned choice of which models to chain.
 - **Weak at:** The arXiv page links no code, so there is no official implementation to run. It was written around paid commercial APIs, not local small models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter summarises it as a simple but flexible LLM cascade that learns which model combinations to use for different queries, and says its experiments show it can match the best individual model while reducing cost.
 - **Links:** [Paper](https://arxiv.org/abs/2305.05176)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=35912402)
 
 ### Inter-Cascade (interactive LLM cascade)
 

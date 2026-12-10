@@ -165,12 +165,15 @@
      "does": "Framework for structuring data science code as a pipeline of nodes, with a data catalog that maps datasets to files.",
      "good_at": "Project structure and reproducible pipelines that run on a laptop with plain files.",
      "weak_at": "Not a tracking server; experiment comparison depends on plugins or a companion tool.",
-     "people_say": "",
+     "people_say": "One commenter, from a game studio's ML platform team, says Kedro is a core tool there, valued for standardizing ML pipeline development, easy plugin extension, sharing pipeline components across projects, and its data catalog.",
      "links": {
       "home": "https://docs.kedro.org",
       "repo": "https://github.com/kedro-org/kedro"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30042442"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TensorBoard",
@@ -189,12 +192,16 @@
      "does": "Local web dashboard that plots scalars, images, histograms and graphs from log files written by training code.",
      "good_at": "Reads log files from disk, so a single machine needs no server.",
      "weak_at": "Comparison across many runs is basic, and there is no model registry.",
-     "people_say": "",
+     "people_say": "Commenters find TensorBoard dated: one says it seems to be on life support and has been extending their own log reader with Claude. Another, the author of a competing tracker, says that past a few hundred experiments the limit is structure for managing many runs, not speed.",
      "links": {
       "home": "https://www.tensorflow.org/tensorboard",
       "repo": "https://github.com/tensorflow/tensorboard"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50214501",
+      "https://news.ycombinator.com/item?id=47076503"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Weights & Biases client (wandb)",
@@ -261,12 +268,15 @@
      "does": "Python library that records the configuration, metrics and artifacts of a run and stores them through pluggable observers.",
      "good_at": "Simple decorator-based capture of configuration.",
      "weak_at": "Little recent release activity; the latest PyPI release is from 2024-11.",
-     "people_say": "",
+     "people_say": "One commenter, replying to a discussion of paid tracking services, recommends Sacred as a helpful open-source tool for organizing experiments, mentioning the SacredBoard frontend.",
      "links": {
       "home": "https://pypi.org/project/sacred/",
       "repo": "https://github.com/IDSIA/sacred"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=16766811"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Guild AI",
@@ -307,12 +317,15 @@
      "does": "Platform for scheduling experiments, builds and pipelines on a Kubernetes cluster, with tracking of their results.",
      "good_at": "Multi-user scheduling on a shared cluster.",
      "weak_at": "Designed around Kubernetes, so a one-machine setup is heavy compared with a Python tracker.",
-     "people_say": "",
+     "people_say": "One commenter contrasts it with Pachyderm, describing Polyaxon as the tool that makes it easy to schedule parallel training runs on a Kubernetes cluster.",
      "links": {
       "home": "https://polyaxon.com",
       "repo": "https://github.com/polyaxon/polyaxon"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=17277276"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Kubeflow Pipelines (single node via kind)",
@@ -329,11 +342,14 @@
      "does": "Pipeline system that runs ML workflow steps as containers on Kubernetes, with a web UI for run history.",
      "good_at": "Container-based steps and a UI for run history.",
      "weak_at": "Needs a Kubernetes cluster; the documented single-machine route is a kind cluster, which adds setup work and resource use.",
-     "people_say": "",
+     "people_say": "One commenter found Kubeflow Pipelines worse than plain Argo, citing poor documentation for its Python DSL and some operations that are hard to express. They say vanilla Argo with RBAC works well.",
      "links": {
       "home": "https://www.kubeflow.org/docs/started/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27468154"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Dagster",
@@ -376,12 +392,15 @@
      "does": "Python workflow orchestrator in which plain functions become tasks and flows, with a local server for run history.",
      "good_at": "Adds retries and scheduling to a Python function with little code.",
      "weak_at": "A general orchestrator rather than an ML tracker; experiment comparison is left to another tool.",
-     "people_say": "",
+     "people_say": "One commenter, who previously used Temporal and now uses Prefect, says both are similar for durable and traced runs, but Prefect seems tailored to AI use cases.",
      "links": {
       "home": "https://docs.prefect.io",
       "repo": "https://github.com/PrefectHQ/prefect"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45252103"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLRun",
@@ -594,12 +613,16 @@
      "does": "Python port of the reactive model of R Shiny, for building data apps from reactive inputs and outputs.",
      "good_at": "A reactive programming model familiar to R Shiny users.",
      "weak_at": "Fewer third-party examples than Streamlit or Gradio.",
-     "people_say": "",
+     "people_say": "One commenter welcomed the 1.0 release and says Shiny's ease of use suits newcomers. Another notes it compiles to WebAssembly, so apps can be deployed standalone.",
      "links": {
       "home": "https://shiny.posit.co/py/",
       "repo": "https://github.com/posit-dev/py-shiny"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41045712",
+      "https://news.ycombinator.com/item?id=41109104"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Voila",

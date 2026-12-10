@@ -151,9 +151,10 @@ ComfyUI is the common host: it manages VRAM and RAM automatically and streams we
 - **What it does:** 20B image diffusion transformer; Q8_0 GGUF is 22.4 GB (Q4 and Nunchaku SVDQuant fit under 16 GB).
 - **Good at:** Accurate in-image text rendering at near-lossless quality.
 - **Weak at:** Q8 needs a 24 GB card; smaller quants trade quality.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter finds this model has much better prompt understanding than a smaller model, but its images look unnaturally smooth, so they prefer that smaller model as a refiner after it.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen-Image-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen-Image (original / 2512)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-original--2512)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46175068)
 - **Popularity:** 37 Hugging Face likes · 188,278 recent downloads · licence on record: apache-2.0
 
 ### stable-diffusion.cpp

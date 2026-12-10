@@ -105,9 +105,10 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **What it does:** Safety reasoning model built on gpt-oss that classifies text against a written policy supplied in the prompt. It returns its reasoning along with the decision.
 - **Good at:** Custom policies without retraining, so one model can cover different moderation rules. Reasoning effort can be set to low, medium or high.
 - **Weak at:** Generation-based, so it is slower than a small encoder classifier. It only works with the harmony response format, and its reasoning output is meant for developers and safety practitioners.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says they use it for some tasks, and expects it could see wide use given its low price.
 - **Links:** [Hugging Face](https://huggingface.co/openai/gpt-oss-safeguard-20b) · [Paper](https://arxiv.org/abs/2508.10925)
 - **Family** (as declared on Hugging Face): fine-tuned from [gpt-oss-20b as a local agent model](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#gpt-oss-20b-as-a-local-agent-model)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49819683)
 - **Popularity:** 284 Hugging Face likes · 49,316 recent downloads · licence on record: apache-2.0
 
 ### Horizon-Labs multilingual-toxicity (small and base)

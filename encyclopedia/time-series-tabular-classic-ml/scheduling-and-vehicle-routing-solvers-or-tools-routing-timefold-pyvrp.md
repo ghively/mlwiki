@@ -105,7 +105,9 @@ No open neural model reliably beats tuned classical metaheuristics for productio
 - **What it does:** A solver-independent constraint modelling language that compiles to FlatZinc so that many solvers (Gecode, Chuffed, CBC and others) can be tried on the same model.
 - **Good at:** Trying several solvers on scheduling and rostering models without rewriting; good for teaching and prototyping.
 - **Weak at:** Not a routing engine; performance depends on the chosen back-end solver.
+- **What people say:** Commenters are generally positive. One long-time user says it has come a long way since the 0.6 era, and another says they prefer it for combinatorial problems, illustrating with a small puzzle model. A commenter also describes it as popular among optimisation researchers.
 - **Links:** [Repo](https://github.com/MiniZinc/libminizinc)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=8433847) · [2](https://news.ycombinator.com/item?id=9609542) · [3](https://news.ycombinator.com/item?id=9679700)
 - **Popularity:** 709 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “MiniZinc is a free and open-source constraint modeling language.” [source](https://github.com/MiniZinc/libminizinc)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9848515) · [2](https://github.com/MiniZinc/libminizinc/issues/994) · [3](https://github.com/MiniZinc/libminizinc/issues/266)

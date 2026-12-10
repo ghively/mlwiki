@@ -174,10 +174,11 @@ No modern open speech model built for voice control: Talon's engine is closed, a
 - **What it does:** Webcam eye-tracking in the browser that learns the mapping from eye features to screen position from your clicks.
 - **Good at:** No server or hardware; runs locally in JavaScript.
 - **Weak at:** Maintainers say updates are no longer guaranteed; accuracy varies by setup and calibration.
+- **What people say:** Commenters describe WebGazer.js as more complete than newer iris-landmark models, since it reports where on the screen someone is looking, but say it is not very precise with a single webcam. One person with RSI found it has no click mechanism, so a click would have to be added.
 - **Links:** [Repo](https://github.com/brownhci/WebGazer)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=25297776) · [2](https://news.ycombinator.com/item?id=23183533) · [3](https://news.ycombinator.com/item?id=23863669)
 - **Popularity:** 3,923 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “WebGazer.js is an eye tracking library that uses common webcams to infer the eye-gaze locations of web visitors on a page in real time.” [source](https://github.com/brownhci/WebGazer)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=23183533) · [2](https://news.ycombinator.com/item?id=23863669)
 
 ## Where to watch
 

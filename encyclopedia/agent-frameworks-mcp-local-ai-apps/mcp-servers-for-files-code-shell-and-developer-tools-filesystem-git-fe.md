@@ -108,8 +108,9 @@ Nothing here is a sandbox. Shell, command and Desktop Commander style servers ru
 - **What it does:** The official GitHub server, written in Go, that gives an MCP client tools for repositories, issues, pull requests and code search on GitHub. It runs locally or from a Docker image.
 - **Good at:** Working with issues and pull requests from a local agent; well documented authentication.
 - **Weak at:** Needs a GitHub token or an OAuth login, so it is not offline; it reaches a cloud service, and its write tools can change remote repositories.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter has the GitHub server connected to an assistant with access to a few repos, using it to file summaries of discussions. Another turns off most of its tools, noting it covers everything from gists to team management, when they may only need repository search or issue reading.
 - **Links:** [Repo](https://github.com/github/github-mcp-server) · [Home](https://pkg.go.dev/github.com/github/github-mcp-server)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50128580) · [2](https://news.ycombinator.com/item?id=45180841)
 
 ### kubectl-mcp-server
 
@@ -128,8 +129,9 @@ Nothing here is a sandbox. Shell, command and Desktop Commander style servers ru
 - **What it does:** A Kubernetes and OpenShift server that talks to the API server directly rather than wrapping kubectl or helm, shipped as a binary, npm package or Docker image.
 - **Good at:** Works against a local kind or minikube cluster through kubeconfig; a read-only mode blocks create, update and delete operations.
 - **Weak at:** A kubeconfig with write rights lets the agent change the cluster; read-only mode must be turned on deliberately.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter found the Kubernetes MCP server useful for restricting an LLM's access to tools such as exec and delete, which they say is hard to do with the kubectl CLI. They use it in an IDE chat with write tools disabled.
 - **Links:** [Repo](https://github.com/containers/kubernetes-mcp-server) · [Home](https://pypi.org/project/kubernetes-mcp-server/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47209298)
 
 ### mcp-server-docker
 
@@ -208,8 +210,9 @@ Nothing here is a sandbox. Shell, command and Desktop Commander style servers ru
 - **What it does:** Gives a coding agent IDE-style tools that work on symbols (functions, classes, methods) rather than whole files. It uses open-source language servers by default and can also use a JetBrains IDE backend.
 - **Good at:** Symbol lookup, replacing or inserting a symbol body, references, and refactors such as move and rename; the agent reads only what it needs.
 - **Weak at:** Quality depends on the language server installed for each language; the strongest refactors are described as JetBrains-only; GPL licence limits embedding in closed products.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports a crash during project indexing and used Claude Code to diagnose it by running Serena on its own codebase, which pointed to a cause other than large files.
 - **Links:** [Repo](https://github.com/oraios/Serena) · [Home](https://oraios.github.io/serena/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44634307)
 
 ### Time server (reference MCP server)
 
@@ -238,8 +241,9 @@ Nothing here is a sandbox. Shell, command and Desktop Commander style servers ru
 - **What it does:** A Go program that exposes an existing language server (gopls, pyright, rust-analyzer and others) through MCP tools such as definitions, references, rename and diagnostics.
 - **Good at:** Gives an agent the same semantic answers an editor gets, for any language with a stdio language server.
 - **Weak at:** Needs a separate language server per language; the latest release shown on pkg.go.dev is from May 2025, and upstream activity after that is unclear; several forks exist.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use it with Claude Code to give the agent language-server features. One says it works with clojure-lsp, unlike the limited set of available plugins, and another uses it for clangd.
 - **Links:** [Repo](https://github.com/isaacphi/mcp-language-server) · [Home](https://pkg.go.dev/github.com/isaacphi/mcp-language-server)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46358109) · [2](https://news.ycombinator.com/item?id=44887981)
 
 ## Where to watch
 

@@ -133,8 +133,9 @@ There is no reliable way to predict from the recipe alone whether a merge will k
 - **What it does:** Method that forms a task vector as the difference between a fine-tuned model and its base, then adds, subtracts or scales these vectors to edit model behaviour.
 - **Good at:** Adding or removing a single skill from a model by weight arithmetic, and building multi-task models with simple sums.
 - **Weak at:** Vectors from unrelated tasks can interfere, and negation edits can damage general ability.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter suggests task arithmetic as a way to combine task-specific models after training, pointing to the NeurIPS 2023 paper.
 - **Links:** [Paper](https://arxiv.org/abs/2212.04089)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42294516)
 
 ### TIES-Merging
 

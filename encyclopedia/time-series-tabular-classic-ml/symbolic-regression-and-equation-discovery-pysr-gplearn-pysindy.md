@@ -115,7 +115,9 @@ Pretrained transformers cover only small, clean inputs; there is no widely adopt
 - **What it does:** Physics-inspired symbolic regression that uses dimensional analysis and symmetries to break a problem into easier parts.
 - **Good at:** Rediscovering physics formulas from clean data; influential method.
 - **Weak at:** Slow and tied to clean, low-noise data; no push since July 2024.
+- **What people say:** One commenter reports unreliable results, saying a small change to a code snippet broke it, and that they had a similar experience with AI Feynman.
 - **Links:** [Repo](https://github.com/SJ001/AI-Feynman) · [Paper](https://arxiv.org/abs/1905.11481)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37119189)
 - **Popularity:** 789 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48833439) · [2](https://github.com/SJ001/AI-Feynman/issues/26) · [3](https://github.com/SJ001/AI-Feynman/issues/13) · [4](https://github.com/SJ001/AI-Feynman/issues/57) · [5](https://github.com/SJ001/AI-Feynman/issues/50) · [6](https://github.com/SJ001/AI-Feynman/issues/39)
 

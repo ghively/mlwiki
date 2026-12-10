@@ -44,12 +44,18 @@
      "does": "Command-line harness that runs a large catalogue of language-model tasks from one config, against local Hugging Face-format checkpoints or a local serving backend, and writes per-task results.",
      "good_at": "Very large task catalogue; reproducible YAML task configs; widely used as a common reference runner.",
      "weak_at": "Setup for many tasks needs care; results depend on prompt templates and few-shot settings, so runs only compare when configs match; some tasks download large or gated datasets.",
-     "people_say": "",
+     "people_say": "One commenter says it measures output quality, which speed tools such as llama-bench do not, but that it is not built around local runtimes such as Ollama. Others use it to score local or served models, often alongside vLLM.",
      "links": {
       "repo": "https://github.com/EleutherAI/lm-evaluation-harness",
       "home": "https://pypi.org/project/lm_eval/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49166309",
+      "https://news.ycombinator.com/item?id=48912824",
+      "https://news.ycombinator.com/item?id=47433883",
+      "https://news.ycombinator.com/item?id=39986471"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "lighteval",
@@ -416,12 +422,17 @@
      "does": "Model server that loads models from several frameworks (TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL) and serves them over HTTP and gRPC with batching and concurrent model instances.",
      "good_at": "Multi-model, multi-framework serving on one box; dynamic batching; strong on NVIDIA GPUs; mature in production settings.",
      "weak_at": "Configuration is heavy for one small model; best value is on NVIDIA hardware; production support is sold separately through NVIDIA AI Enterprise.",
-     "people_say": "",
+     "people_say": "One commenter says deploying a model to it was tough, with documentation and config files taking hours, and built a CLI to automate the glue code. Another wrote a guide to scaling it on Kubernetes with GPU metrics, saying complete tutorials were hard to find. A third sees it as a possible production option, especially for its C++ API.",
      "links": {
       "home": "https://docs.nvidia.com/deeplearning/triton-inference-server/",
       "pypi": "https://pypi.org/project/tritonclient/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40871899",
+      "https://news.ycombinator.com/item?id=46181152",
+      "https://news.ycombinator.com/item?id=39782940"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ray Serve",
@@ -439,12 +450,16 @@
      "does": "Serving library built on the Ray distributed runtime for online inference, with autoscaling, model composition and request batching across machines.",
      "good_at": "Scales a Python inference app over several GPUs or machines; composes multiple models into one service; supports response streaming.",
      "weak_at": "Needs the Ray runtime and cluster concepts; heavier than a single-process server for one small model.",
-     "people_say": "",
+     "people_say": "One commenter describes running many models in parallel on Ray in production on KubeRay, using custom resource isolation so batch work does not starve inference replicas. Another suggests running vLLM on top of it with KubeRay.",
      "links": {
       "home": "https://ray.io",
       "pypi": "https://pypi.org/project/ray/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47153228",
+      "https://news.ycombinator.com/item?id=48101330"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LitServe",
@@ -462,12 +477,16 @@
      "does": "Lightweight Python server in which each model is one class with setup and prediction steps, providing batching, streaming and multi-worker GPU handling.",
      "good_at": "Small code footprint; batching and streaming; suits both classic and neural models.",
      "weak_at": "Smaller ecosystem than Triton or Ray Serve; many 0.x releases, so the interface is still moving.",
-     "people_say": "",
+     "people_say": "Commenters point to a tutorial showing how to deploy Llama models with it, including on Apple GPUs.",
      "links": {
       "docs": "https://lightning.ai/docs/litserve",
       "pypi": "https://pypi.org/project/litserve/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41657116",
+      "https://news.ycombinator.com/item?id=41657105"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "KServe",
@@ -485,12 +504,16 @@
      "does": "Kubernetes custom-resource platform that deploys models behind an InferenceService with autoscaling, traffic splitting for canary rollouts and pluggable serving runtimes.",
      "good_at": "Common standard for model deployment on Kubernetes; canary and traffic-split control; many runtimes.",
      "weak_at": "Needs a Kubernetes cluster; not a fit for a single workstation; many components to operate.",
-     "people_say": "",
+     "people_say": "One commenter says KServe is broader than LLM-only serving, and that llm-d, an LLM-focused alternative, suits only very large setups. Another would rather have a system manage models centrally, with KServe or something else.",
      "links": {
       "home": "https://kserve.github.io/website/",
       "pypi": "https://pypi.org/project/kserve/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44042496",
+      "https://news.ycombinator.com/item?id=47936045"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLServer",
@@ -531,12 +554,15 @@
      "does": "Kubernetes platform for deploying models and inference graphs, with a Python wrapper that exposes a model as a microservice.",
      "good_at": "Inference graphs of several steps; Kubernetes-native deployment; integrates with the Open Inference Protocol.",
      "weak_at": "Kubernetes required; the Business Source License limits some commercial uses without a licence; not a fit for one workstation.",
-     "people_say": "",
+     "people_say": "One commenter notes that Seldon Core's license changed from Apache 2.0 to a Business Source License.",
      "links": {
       "home": "https://docs.seldon.ai",
       "site": "https://seldon.io"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39089970"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TorchServe",
@@ -554,12 +580,17 @@
      "does": "Model server for PyTorch models with REST and gRPC endpoints, model archive packaging and multi-worker handling.",
      "good_at": "Familiar to PyTorch teams; packages TorchScript and eager models as archives.",
      "weak_at": "Repository archived in August 2025 and the docs carry a limited-maintenance notice; last PyPI release is from September 2024; avoid for new deployments.",
-     "people_say": "",
+     "people_say": "One commenter reports that TorchServe was the older, JVM-based option and that a Triton-based setup was nicer. Others list it among practical serving choices for multiple adapters on one LLM backbone, and one team says it uses TorchServe in production to serve embedding models.",
      "links": {
       "home": "https://docs.pytorch.org/serve/",
       "pypi": "https://pypi.org/project/torchserve/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43406645",
+      "https://news.ycombinator.com/item?id=41741118",
+      "https://news.ycombinator.com/item?id=37133794"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TensorFlow Serving",
@@ -577,12 +608,17 @@
      "does": "Model server for TensorFlow SavedModel models with gRPC and REST APIs and model version management.",
      "good_at": "Mature for TensorFlow; versioned models can be swapped without restarting; gRPC and REST interfaces.",
      "weak_at": "Mainly for TensorFlow models; other frameworks need conversion; container-first in practice.",
-     "people_say": "",
+     "people_say": "Commenters are split. One praises TensorFlow Serving as nice because it is tightly integrated with TensorFlow, but warns that this couples the serving stack to TensorFlow. Another calls it hard to control and reports heavy tuning needed to match PyTorch serving performance.",
      "links": {
       "home": "https://www.tensorflow.org/tfx/guide/serving",
       "pypi": "https://pypi.org/project/tensorflow-serving-api/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34400771",
+      "https://news.ycombinator.com/item?id=33291290",
+      "https://news.ycombinator.com/item?id=41704546"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLflow model serving (mlflow models serve)",

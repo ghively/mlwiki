@@ -64,11 +64,14 @@
      "does": "Windows runtime for running custom ONNX models, built on ONNX Runtime, with hardware abstraction across CPU, GPU and NPU.",
      "good_at": "One Windows-side API for several hardware targets; works with ONNX models that an app ships itself.",
      "weak_at": "Windows only. The CLI for converting, optimising and benchmarking models is in preview.",
-     "people_say": "",
+     "people_say": "One commenter says the newer Windows ML tooling still has a better C++ and Python story than C#, which they read as a sign that the Windows team favours native code and Python over .NET.",
      "links": {
       "home": "https://learn.microsoft.com/en-us/windows/ai/overview"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50639480"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Foundry Local Python SDK (foundry-local-sdk)",
@@ -115,11 +118,14 @@
      "does": "The generative-AI loop for ONNX models: logits processing, search and sampling, and key-value cache management, on top of ONNX Runtime.",
      "good_at": "Runs LLMs exported to ONNX on whichever execution provider is installed, through a small API.",
      "weak_at": "Needs models exported in its expected format; the package covers the loop, not model conversion.",
-     "people_say": "",
+     "people_say": "One commenter describes using it from .NET to run the Phi-3-vision multimodal model, in a blog write-up.",
      "links": {
       "home": "https://pypi.org/pypi/onnxruntime-genai/json"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40584009"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Olive (olive-ai)",
@@ -139,12 +145,15 @@
      "does": "Optimisation toolchain that fine-tunes, converts and quantises models into formats for CPU, GPU and NPU targets.",
      "good_at": "One command-line workflow that chains export, quantisation and hardware-specific passes.",
      "weak_at": "Many passes depend on the target hardware and the installed execution providers, so results vary by machine.",
-     "people_say": "",
+     "people_say": "One 2023 commenter, while Olive was still pre-release, found its documentation decent though its educational material was thin.",
      "links": {
       "repo": "https://github.com/microsoft/Olive",
       "home": "https://pypi.org/pypi/olive-ai/json"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37284007"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "AI Toolkit for Visual Studio Code",
@@ -491,11 +500,14 @@
      "does": "Command-line tool that compiles a quantised TensorFlow Lite model into a file the Edge TPU can execute.",
      "good_at": "Makes the operator support decision explicit, so the output shows which parts run on the TPU.",
      "weak_at": "Needs a 64-bit Debian-based Linux host; models must be int8-quantised and use supported operators.",
-     "people_say": "",
+     "people_say": "One commenter reports that the Edge TPU compiler now fails to convert larger models, where older versions fell back to the CPU for some layers. They doubt it beats a well-trained MobileNet SSD, and find quantised TensorFlow training tricky.",
      "links": {
       "home": "https://coral.ai/docs/edgetpu/compiler/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31918646"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PyCoral library",

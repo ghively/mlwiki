@@ -117,11 +117,15 @@
      "does": "A single-executable llama.cpp fork with a bundled web UI; vision works by loading an MMProj file in the launcher or passing --mmproj.",
      "good_at": "Zero-install use on Windows, Linux and Apple Silicon, with Termux and Raspberry Pi source builds.",
      "weak_at": "Image token settings are not documented on the README page; you need the matching projector for the model.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Commenters are generally positive about the wider ecosystem. One likes koboldcpp with its koboldlite front end and its presets for text, voice, music and images, though with a jack-of-all-trades risk. Another reports that a model needed prodding before it would use the web search being tested in KoboldCPP.",
      "links": {
       "repo": "https://github.com/LostRuins/koboldcpp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50252072",
+      "https://news.ycombinator.com/item?id=49732549"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ollama",
@@ -164,11 +168,16 @@
      "does": "A Rust inference engine with CLI, Python SDK and OpenAI-compatible server handling text, image, video and audio input, with in-situ quantization of Hugging Face weights and GGUF, GPTQ, AWQ, HQQ and FP8 support.",
      "good_at": "Loading vision models straight from Hugging Face weights without a separate projector file, and Metal PagedAttention.",
      "weak_at": "Large open-issue and open-PR backlog; smaller community than llama.cpp.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Commenters describe mistral.rs as a full inference library written in Rust that, like llama.cpp, supports many model families and hardware backends rather than only Mistral models. Some question its name, since it does not explain the link to Mistral AI, and one says the website was unreachable when they tried it.",
      "links": {
       "repo": "https://github.com/EricLBuehler/mistral.rs"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46956428",
+      "https://news.ycombinator.com/item?id=46956127",
+      "https://news.ycombinator.com/item?id=43840925"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLX-VLM",
@@ -186,11 +195,17 @@
      "does": "Runs and fine-tunes vision-language, OCR and audio models on Apple Silicon with MLX, with an OpenAI-compatible server, continuous batching, prefix caching, KV-cache quantization and speculative decoding.",
      "good_at": "Mac-native VLM and OCR models (Qwen, Gemma 4, PaliGemma, Molmo, DeepSeek-OCR, PaddleOCR-VL and others) with 4-bit conversion built in.",
      "weak_at": "Mac-first; an optional CUDA backend exists but is newer. Memory budgeting is up to you.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Users run it on Macs with their own harnesses, and one asks how the speed of its multi-token-prediction draft setup compares with Ollama's MLX backend. Another wishes it supported audio and omni models, and another is waiting on a pending branch for a newer model.",
      "links": {
       "repo": "https://github.com/Blaizzy/mlx-vlm"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50013940",
+      "https://news.ycombinator.com/item?id=49373391",
+      "https://news.ycombinator.com/item?id=50264968",
+      "https://news.ycombinator.com/item?id=48999012"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "vLLM multimodal inputs",
@@ -259,11 +274,15 @@
      "does": "A compiler-based deployment engine (MLCEngine) with an OpenAI-compatible API for iOS, Android, WebGPU, Vulkan, CUDA, ROCm and Metal.",
      "good_at": "Running the same model in a browser tab, on a phone GPU and on a desktop.",
      "weak_at": "The repo page does not mention vision-language support, so check per model; the compile step adds friction.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter says it has been mostly abandoned since NVIDIA acquired OctoAI in late 2024. Another notes its catch is that models must be defined and compiled with TVM, so only listed architectures work.",
      "links": {
       "repo": "https://github.com/mlc-ai/mlc-llm"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49547311",
+      "https://news.ycombinator.com/item?id=42501857"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LiteRT-LM",
@@ -283,11 +302,15 @@
      "does": "Google's on-device LLM framework with Python, Kotlin and C++ APIs, vision and audio input, tool calling, GPU and NPU acceleration and MTP speculative drafters; examples use Gemma 4 E4B and Gemma 3n E2B.",
      "good_at": "Phones and Raspberry Pi-class devices with Gemma-family models.",
      "weak_at": "Swift and JavaScript APIs are early preview; Python 3.10 support ends after 0.20.0.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter reports running a Gemma model locally on a Mac with the command-line tool and its GPU backend. Another argues that for an iOS app, MLX Swift is a better fit than generalist frameworks such as llama.cpp and LiteRT-LM.",
      "links": {
       "repo": "https://github.com/google-ai-edge/LiteRT-LM"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48416486",
+      "https://news.ycombinator.com/item?id=49435608"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MiniCPM-V",
@@ -308,11 +331,15 @@
      "does": "A vision-language family designed for phones and edge chips, using 4x and 16x visual token compression so an image costs few tokens. Ships GGUF, int4, AWQ and GPTQ builds and llama.cpp and Ollama guides.",
      "good_at": "Cheap per-image token cost, OCR variants (MiniCPM-OCR), and broad chip support including Rockchip.",
      "weak_at": "The 35B-A3B variant will not fit 16 GB at usable quantization on most machines; the 1B variant is the practical small one.",
-     "people_say": "No thread read in this pass; the README states a phone decoding claim for the MoE variant that I could not verify.",
+     "people_say": "One commenter tested 13 models for generating alt-text and found MiniCPM-V reliable but prone to missing some details. Another says local vision models including MiniCPM-V seemed resistant to a basic prompt-injection test.",
      "links": {
       "repo": "https://github.com/OpenBMB/MiniCPM-V"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42920904",
+      "https://news.ycombinator.com/item?id=43162341"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PrismML Bonsai-demo vision setup",
@@ -675,11 +702,15 @@
      "does": "GUI and CLI trainer for full fine-tune, LoRA and embeddings on Flux, Qwen Image, Z-Image, Chroma, SD 1.5 to 3.5, SDXL, PixArt, Sana and HunyuanVideo.",
      "good_at": "A single desktop app covering many image models.",
      "weak_at": "The README gives no VRAM figures; AGPL licence matters if you build services on it.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter says it used to be the industry standard for a solid local LoRA trainer, though many people now use CivitAI's online training tools. Another calls it an easy option.",
      "links": {
       "repo": "https://github.com/Nerogar/OneTrainer"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48358079",
+      "https://news.ycombinator.com/item?id=44137806"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SimpleTuner",
@@ -698,11 +729,15 @@
      "does": "Fine-tuning kit for image, video and audio diffusion models (LTX Video, Wan, Hunyuan Video, Sana Video, ACE-Step, Flux, Qwen Image and about 40 more) with a web UI, LoRA, LyCORIS and DeepSpeed or FSDP2.",
      "good_at": "States VRAM tiers: under 2B models need 12 GB+, 2B to 8B LoRA 16 GB+, 12B+ LoRA 24 GB+; also verified on AMD 7900 XTX and Apple M3 Max.",
      "weak_at": "Several supported models carry non-commercial or conditional licences.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Setup reports are mixed. One says it depends on DeepSpeed, which does not work on Windows, so another toolkit is the better choice there. Another found it easy enough to train a LoRA without learning the underlying Python libraries.",
      "links": {
       "repo": "https://github.com/bghira/SimpleTuner"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44130971",
+      "https://news.ycombinator.com/item?id=44129221"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "finetrainers",
@@ -908,12 +943,16 @@
      "does": "A 40 TOPS accelerator with 8 GB of onboard memory that supports LLM, VLM and speech workloads, with example apps in hailo-apps.",
      "good_at": "The Hailo option for small generative models on a Pi 5.",
      "weak_at": "Smaller model and example set than GPU runtimes; compile-side tooling is vendor-gated.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "One commenter reports that Hailo's Raspberry Pi examples had not been updated for this HAT and that model files would not load, and says an earlier Hailo board needed a kernel module recompiled before it worked. Another doubts that the vision workloads it is advertised for need dedicated silicon, since software computer vision already handles them.",
      "links": {
       "repo": "https://github.com/hailo-ai/hailo-apps",
       "home": "https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46629987",
+      "https://news.ycombinator.com/item?id=46630326"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "HailoRT and PCIe driver",

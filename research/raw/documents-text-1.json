@@ -1531,11 +1531,15 @@
      "does": "Packaged CRAFT detector and Keras CRNN recogniser for scene text.",
      "good_at": "Simple API for scene text in TensorFlow projects.",
      "weak_at": "Last push September 2025; TensorFlow-bound.",
-     "people_say": "No recent discussion found.",
+     "people_say": "In one OCR comparison on mixed 1960s documents, one commenter ranks keras-ocr near the bottom, well behind the cloud services and especially weak on handwriting. Another, who is the package's developer, suggests it for turning word boxes into paragraphs if a deep-learning approach is acceptable.",
      "links": {
       "repo": "https://github.com/faustomorales/keras-ocr"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43048326",
+      "https://news.ycombinator.com/item?id=23273076"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MMOCR",

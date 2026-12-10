@@ -206,11 +206,13 @@ DeepLabCut, SLEAP and Lightning Pose form the open core of pose estimation; all 
 - **What it does:** General pose-estimation toolbox with many models including real-time RTMPose; used for animals through animal datasets.
 - **Good at:** Fast real-time models; large model catalogue; Apache licence.
 - **Weak at:** Last push in 2025-08; not designed around lab workflows; more setup for custom keypoints.
+- **What people say:** One commenter shared a demo video produced with MMPose.
 - **Links:** [Repo](https://github.com/open-mmlab/mmpose)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=24716357)
 - **Popularity:** 8,106 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MMPose is an open-source toolbox for pose estimation based on PyTorch.” [source](https://github.com/open-mmlab/mmpose)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “We support a wide spectrum of mainstream pose analysis tasks in current research community, including 2d multi-person human pose estimation, 2d hand pose estimation, 2d face landmark detection, 133 keypoint whole-body human pose estimation, 3d human mesh recovery, fashion landmark detection and animal pose estimation.” [source](https://github.com/open-mmlab/mmpose)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35226619) · [2](https://news.ycombinator.com/item?id=27518107) · [3](https://news.ycombinator.com/item?id=24716357) · [4](https://news.ycombinator.com/item?id=24684912)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35226619) · [2](https://news.ycombinator.com/item?id=27518107) · [3](https://news.ycombinator.com/item?id=24684912)
 
 ## Where to watch
 

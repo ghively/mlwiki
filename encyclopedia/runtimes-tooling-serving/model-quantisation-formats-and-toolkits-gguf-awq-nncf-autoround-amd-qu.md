@@ -196,10 +196,12 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** MoE LLM; 18.6 GB Q4_K_M GGUF with only ~3B active params, so fast even partly on CPU.
 - **Good at:** Speed per GB; good test model for quant and offload tooling.
 - **Weak at:** Weaker than dense 32B on hard tasks.
+- **What people say:** On an 8 GB M1 Air one commenter reports only a few tokens per second from this model, and another reports good speeds on a used server with a P40 GPU and CPU offload.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-30b-a3b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50679137) · [2](https://news.ycombinator.com/item?id=50611398)
 - **Popularity:** 295 Hugging Face likes · 94,579 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50611398) · [2](https://news.ycombinator.com/item?id=50679137) · [3](https://news.ycombinator.com/item?id=50679408)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50679408)
 
 ### Qwen3-32B (Q4_K_M GGUF)
 
@@ -220,10 +222,12 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Coding-tuned MoE; 18.6 GB Q4_K_M GGUF.
 - **Good at:** Local coding agents on 32 GB machines.
 - **Weak at:** General chat is weaker than the base instruct model.
+- **What people say:** One commenter criticises it as an outdated non-reasoning model with a weak score on an independent index and a high hallucination rate. Another uses it as the coding agent in a two-model setup, with a planning model directing it through vLLM.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-Coder-30B-A3B-Instruct](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen3-coder-30b-a3b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=48522459)
 - **Popularity:** 1,214 Hugging Face likes · 1,225,804 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=49918498) · [3](https://news.ycombinator.com/item?id=50178271) · [4](https://news.ycombinator.com/item?id=48522459)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498) · [2](https://news.ycombinator.com/item?id=50178271)
 
 ### Qwen4-35B-A3B GGUF (Unsloth)
 
@@ -232,9 +236,10 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **What it does:** Provides GGUF quantised builds of the Qwen4-35B-A3B image-and-text model, a mixture-of-experts language model with a vision encoder and a 1 million token context window, for local use with llama.cpp or Unsloth Desktop.
 - **Good at:** Running a large sparse model locally at reduced memory cost, with optional multi-token prediction for faster generation and long-context work.
 - **Weak at:** Benchmark results were not yet published on the card, so its quality versus other models is unverified; the card's memory claim comes from the vendor.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter ran a small quant with the vision encoder on the CPU to categorise thousands of photos and found it fine for visual tasks. Another finds it feels very fast on a MacBook Pro with the Unsloth Q4 build.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50794455) · [2](https://news.ycombinator.com/item?id=50756539)
 
 ### REAP (Router-weighted Expert Activation Pruning)
 

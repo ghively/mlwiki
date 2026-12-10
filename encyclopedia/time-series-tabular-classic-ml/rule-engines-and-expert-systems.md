@@ -195,7 +195,9 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Home-automation platforms whose trigger-condition-action automations, flow editors and rule engines are the everyday rule engines on local servers.
 - **Good at:** Local, readable rules for devices and events on a Raspberry Pi-class machine.
 - **Weak at:** General business-rule features such as large decision tables are not their focus.
+- **What people say:** One commenter uses an AI coding tool to update their Home Assistant automations. Another says controlling a TV through Home Assistant automations works much better after rooting it.
 - **Links:** [Repo](https://github.com/home-assistant/core) · [Home](https://github.com/node-red/node-red)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50373734) · [2](https://news.ycombinator.com/item?id=50329240)
 - **Popularity:** 92,694 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/home-assistant/core/pull/156090) · [2](https://github.com/home-assistant/core/pull/176238)
 
@@ -347,9 +349,11 @@ No maintained, permissively licensed Python Rete engine comparable to Drools or 
 - **What it does:** Full Prolog system with modules, threads, a debugger and tooling, and a WebAssembly build with an npm JavaScript API; the practical default for logic programming and knowledge-based rules.
 - **Good at:** Expert-system style backward chaining and symbolic reasoning, increasingly used to give LLMs a deterministic reasoning back end.
 - **Weak at:** Prolog's declarative style takes learning; performance tuning needs care.
+- **What people say:** Commenters note that SWI-Prolog, like GNU Prolog, has a bidirectional C interface, so Prolog can be used as a mini-language under C. One commenter says they use SWI-Prolog themselves.
 - **Links:** [Repo](https://github.com/SWI-Prolog/swipl-devel) · [Home](https://github.com/SWI-Prolog/swipl-devel)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9248404) · [2](https://news.ycombinator.com/item?id=9280640)
 - **Popularity:** 1,323 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9280640) · [2](https://news.ycombinator.com/item?id=9275314) · [3](https://news.ycombinator.com/item?id=9275040)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9275314) · [2](https://news.ycombinator.com/item?id=9275040)
 
 ### business-rules (Venmo)
 

@@ -54,7 +54,9 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **What it does:** Cross-language library that streams, parses and does basic filtering for dozens of EEG, EMG and ECG headsets (OpenBCI, Muse and others).
 - **Good at:** One API across consumer and research headsets; bindings for many languages.
 - **Weak at:** Acquisition and basic analysis rather than modelling.
+- **What people say:** One reviewer of its Java wrapper reports that it leaks file handles and does not check the result of a file delete call. Other commenters ask whether particular headsets, such as Biosemi and Neurosky, are supported.
 - **Links:** [Repo](https://github.com/brainflow-dev/brainflow)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=27740157) · [2](https://news.ycombinator.com/item?id=27740652) · [3](https://news.ycombinator.com/item?id=32847236)
 - **Popularity:** 1,810 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “BrainFlow is a library intended to obtain, parse and analyze EEG, EMG, ECG, and other kinds of data from biosensors.” [source](https://github.com/brainflow-dev/brainflow)
 - **Discussions that name it:** [1](https://github.com/brainflow-dev/brainflow/pull/342) · [2](https://github.com/brainflow-dev/brainflow/pull/716) · [3](https://github.com/brainflow-dev/brainflow/issues/327) · [4](https://github.com/brainflow-dev/brainflow/issues/150)

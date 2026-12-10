@@ -109,8 +109,9 @@ Whisper hallucination on silence and music is still handled with filters rather 
 - **What it does:** Cache-aware streaming speech recognition model that transcribes audio in many languages with automatic language identification, so it can produce a subtitle track from a video or live feed.
 - **Good at:** Streaming transcription with low latency across a wide set of languages, using a small footprint.
 - **Weak at:** The model card reports word error rates per language and frame size; accuracy varies by language and by audio quality, so check against your own material.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter used the streaming model locally as the speech engine for a closed-caption overlay on Linux, built with AI help.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50532784)
 - **Popularity:** 1,285 Hugging Face likes · 392,012 recent downloads · licence on record: other
 
 ### Parakeet-TDT 0.6B v3

@@ -77,7 +77,9 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** Choco is a Java CP library, CPMpy is a numpy-style Python CP modelling layer over several solvers and Pumpkin is a Rust lazy-clause-generation CP solver that can produce proofs.
 - **Good at:** Python-friendly constraint models (CPMpy) and a modern Rust CP engine.
 - **Weak at:** Smaller communities than OR-Tools.
+- **What people say:** One commenter who has not used Choco personally says they have seen it used successfully in hybrid optimisation studies.
 - **Links:** [Repo](https://github.com/CPMpy/cpmpy) · [Home](https://github.com/ConSol-Lab/Pumpkin)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=22632844)
 - **Popularity:** 380 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/CPMpy/cpmpy/pull/413) · [2](https://github.com/CPMpy/cpmpy/pull/220)
 
@@ -88,7 +90,9 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** Grounder and solver for answer set programming: you describe a combinatorial problem as a logic program and clingo enumerates or optimises answer sets.
 - **Good at:** Declarative planning, configuration and knowledge-heavy search with a concise language.
 - **Weak at:** Grounding can blow up on large domains; a different mindset from MIP.
+- **What people say:** One commenter calls clingo one of the best open-source answer set programming implementations, citing strong performance from its conflict-driven learning.
 - **Links:** [Repo](https://github.com/potassco/clingo) · [Home](https://github.com/potassco/clasp)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=35889349)
 - **Popularity:** 869 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42040703) · [2](https://news.ycombinator.com/item?id=36090614) · [3](https://news.ycombinator.com/item?id=36118253)
 
@@ -123,7 +127,9 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** Alternative SMT solvers: cvc5 is general purpose with proof production and string/quantifier theories, Bitwuzla specialises in bit-vectors and floating point, Yices 2 is a fast, compact solver.
 - **Good at:** Cross-checking Z3 and specialised theory reasoning.
 - **Weak at:** Smaller ecosystems and fewer tutorials than Z3.
+- **What people say:** Commenters are split on these SMT solvers. One says CVC5 or Bitwuzla do much better than Z3 on complex problems, while a software verification practitioner reports Z3 is consistently but only noticeably better than CVC5 on their generated problems.
 - **Links:** [Repo](https://github.com/cvc5/cvc5) · [Home](https://github.com/bitwuzla/bitwuzla)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47815522) · [2](https://news.ycombinator.com/item?id=47816313)
 - **Popularity:** 1,415 GitHub stars
 - **Discussions that name it:** [1](https://github.com/cvc5/cvc5/pull/1697) · [2](https://github.com/cvc5/cvc5/pull/3299) · [3](https://github.com/cvc5/cvc5/pull/1204)
 
@@ -145,7 +151,9 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** Python-embedded modelling language for convex optimisation that checks convexity (disciplined convex programming) and calls solvers like OSQP, SCS, Clarabel, ECOS and HiGHS.
 - **Good at:** Writing convex problems almost like the maths.
 - **Weak at:** Only convex problems; model-building overhead for tiny problems.
+- **What people say:** Commenters recommend CVXPY over hand-built constraint code, saying its API is much nicer, it accepts numpy arrays directly, and it can be wrapped as a TensorFlow layer through cvxlayers.
 - **Links:** [Repo](https://github.com/cvxpy/cvxpy)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=31293249) · [2](https://news.ycombinator.com/item?id=31292769)
 - **Popularity:** 6,414 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “CVXPY is a Python-embedded modeling language for convex optimization problems.” “It allows you to express your problem in a natural way that follows the math, rather than in the restrictive standard form required by solvers.” [source](https://github.com/cvxpy/cvxpy)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9679631) · [2](https://news.ycombinator.com/item?id=45624074)
@@ -226,7 +234,9 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** Solver-independent constraint modelling language with an IDE and a compiler that targets many solvers (Gecode, Chuffed, OR-Tools CP-SAT, HiGHS and others).
 - **Good at:** Trying several solvers on one declarative model; popular in teaching and competitions.
 - **Weak at:** A modelling language to learn; solver performance depends on the target.
+- **What people say:** One commenter says they prefer MiniZinc for modelling combinatorial optimisation problems. A former early contributor notes that it has come a long way since its early versions.
 - **Links:** [Repo](https://github.com/MiniZinc/libminizinc) · [Home](https://github.com/Gecode/gecode)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9609542) · [2](https://news.ycombinator.com/item?id=8433847)
 - **Popularity:** 709 GitHub stars
 - **Discussions that name it:** [1](https://github.com/MiniZinc/libminizinc/issues/266) · [2](https://github.com/MiniZinc/libminizinc/issues/994)
 
@@ -237,9 +247,11 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** GPU-accelerated optimisation engine for linear and quadratic programs and vehicle routing, with beta support for mixed-integer, cone and quadratically constrained problems.
 - **Good at:** Large LPs and routing problems when an NVIDIA GPU (Volta or newer) is available.
 - **Weak at:** Needs an NVIDIA GPU, recent CUDA and Linux (Windows only via WSL2); the MIP solver is beta and better at good feasible solutions than proofs; GPU memory needs are not stated.
+- **What people say:** One commenter describes NVIDIA cuOpt as ridiculously fast for combinatorial optimisation.
 - **Links:** [Repo](https://github.com/NVIDIA/cuopt)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=33271144)
 - **Popularity:** 1,139 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=33271144) · [2](https://news.ycombinator.com/item?id=43779511) · [3](https://news.ycombinator.com/item?id=31112527) · [4](https://news.ycombinator.com/item?id=31112377)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=43779511) · [2](https://news.ycombinator.com/item?id=31112527) · [3](https://news.ycombinator.com/item?id=31112377)
 
 ### OSQP, Clarabel and SCS (convex solvers)
 
@@ -248,7 +260,9 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** Open solvers for quadratic programs (OSQP, which can generate embedded code), conic programs (Clarabel interior point in Rust) and large conic problems (SCS).
 - **Good at:** Embedded and real-time model predictive control, plus default solvers inside CVXPY.
 - **Weak at:** Accuracy trade-offs of first-order methods; OSQP's last release was in 2025.
+- **What people say:** One commenter calls OSQP the most impressive open-source solver of its type seen in recent years.
 - **Links:** [Repo](https://github.com/osqp/osqp) · [Home](https://github.com/oxfordcontrol/Clarabel.rs)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=31214766)
 - **Popularity:** 2,241 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/osqp/osqp/pull/352) · [2](https://github.com/osqp/osqp/pull/349) · [3](https://github.com/osqp/osqp/pull/482)
 
@@ -333,9 +347,10 @@ No open GPU solver matches the best commercial MIP engines on hard integer probl
 - **What it does:** The earlier JVM planning solver; its original authors moved to Timefold, and the repository now sits as a midstream fork inside the Apache KIE family.
 - **Good at:** Existing projects already built on it.
 - **Weak at:** New work has largely moved to Timefold.
+- **What people say:** Commenters call OptaPlanner an incredibly useful and underrated framework, and one reports using its TSP solver configuration. Another points to it as a fit for cloud-balancing problems.
 - **Links:** [Repo](https://github.com/kiegroup/optaplanner)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9260550) · [2](https://news.ycombinator.com/item?id=9288843) · [3](https://news.ycombinator.com/item?id=9855237)
 - **Popularity:** 501 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9855237) · [2](https://news.ycombinator.com/item?id=9288843) · [3](https://news.ycombinator.com/item?id=9260550)
 
 ## Where to watch
 

@@ -46,9 +46,10 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Quantisation-aware-trained 27B VLM; Q4_0 GGUF is 15.6 GB, ~17 GB with mmproj and context.
 - **Good at:** QAT keeps quality at Q4; fits a 24 GB GPU with room.
 - **Weak at:** Gemma licence terms, not OSI open.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter likes it for README generation. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
 
 ### Gemma 4 26B-A4B IT (UD-Q4_K_M GGUF)
@@ -58,9 +59,10 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** MoE Gemma 4; UD-Q4_K_M GGUF is 16.9 GB, ~19 GB with context.
 - **Good at:** Fast MoE on 24 GB GPUs; fits with long context.
 - **Weak at:** Quantising KV cache can disable MTP speculative decoding.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses it as a daily driver on a 16 GB RTX 4080, valuing its speed as a mixture-of-experts model. On a RISC-V single-board computer another reports that it runs slowly but efficiently, at low power.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50337615) · [2](https://news.ycombinator.com/item?id=49151178)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 31B IT (Q4_K_M GGUF)
@@ -70,9 +72,10 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Dense Gemma 4 multimodal model; 18.3 GB Q4_K_M GGUF.
 - **Good at:** Strong dense model for 24 GB GPUs and 32 GB Macs.
 - **Weak at:** Needs a runtime build that supports Gemma 4 and its MTP drafter correctly.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter used it for a camera task at very low cost, but found it missed distant objects at lower resolution, which pushed the setup to costlier settings. Another reports slow generation on an M1 Max laptop, and a third points to a possible chat-template problem.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49527182) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 vision (E2B, E4B, 12B, 26B-A4B) with token budgets
@@ -93,11 +96,13 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** A single-executable llama.cpp fork with a bundled web UI; vision works by loading an MMProj file in the launcher or passing --mmproj.
 - **Good at:** Zero-install use on Windows, Linux and Apple Silicon, with Termux and Raspberry Pi source builds.
 - **Weak at:** Image token settings are not documented on the README page; you need the matching projector for the model.
+- **What people say:** Commenters are generally positive about the wider ecosystem. One likes koboldcpp with its koboldlite front end and its presets for text, voice, music and images, though with a jack-of-all-trades risk. Another reports that a model needed prodding before it would use the web search being tested in KoboldCPP.
 - **Links:** [Repo](https://github.com/LostRuins/koboldcpp)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50252072) · [2](https://news.ycombinator.com/item?id=49732549)
 - **Popularity:** 12,442 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “KoboldCpp is free and open-source software for running GGUF large language models (LLMs) on your own computer.” [source](https://github.com/LostRuins/koboldcpp)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Chat with an AI assistant, write stories, roleplay, or connect other apps to a local API.” “Local text generation: Run any GGUF language model to generate text in chat, adventure, instruct, or story writing modes.” [source](https://github.com/LostRuins/koboldcpp)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50252072) · [2](https://news.ycombinator.com/item?id=50115398)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50115398)
 
 ### LiteRT-LM
 
@@ -106,7 +111,9 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Google's on-device LLM framework with Python, Kotlin and C++ APIs, vision and audio input, tool calling, GPU and NPU acceleration and MTP speculative drafters; examples use Gemma 4 E4B and Gemma 3n E2B.
 - **Good at:** Phones and Raspberry Pi-class devices with Gemma-family models.
 - **Weak at:** Swift and JavaScript APIs are early preview; Python 3.10 support ends after 0.20.0.
+- **What people say:** One commenter reports running a Gemma model locally on a Mac with the command-line tool and its GPU backend. Another argues that for an iOS app, MLX Swift is a better fit than generalist frameworks such as llama.cpp and LiteRT-LM.
 - **Links:** [Repo](https://github.com/google-ai-edge/LiteRT-LM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48416486) · [2](https://news.ycombinator.com/item?id=49435608)
 - **Popularity:** 6,982 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50482633) · [2](https://github.com/google-ai-edge/LiteRT-LM/issues/3508) · [3](https://github.com/google-ai-edge/LiteRT-LM/issues/3913) · [4](https://github.com/google-ai-edge/LiteRT-LM/issues/3165)
 
@@ -143,7 +150,9 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** A vision-language family designed for phones and edge chips, using 4x and 16x visual token compression so an image costs few tokens. Ships GGUF, int4, AWQ and GPTQ builds and llama.cpp and Ollama guides.
 - **Good at:** Cheap per-image token cost, OCR variants (MiniCPM-OCR), and broad chip support including Rockchip.
 - **Weak at:** The 35B-A3B variant will not fit 16 GB at usable quantization on most machines; the 1B variant is the practical small one.
+- **What people say:** One commenter tested 13 models for generating alt-text and found MiniCPM-V reliable but prone to missing some details. Another says local vision models including MiniCPM-V seemed resistant to a basic prompt-injection test.
 - **Links:** [Repo](https://github.com/OpenBMB/MiniCPM-V)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42920904) · [2](https://news.ycombinator.com/item?id=43162341)
 - **Popularity:** 27,226 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49330376) · [2](https://news.ycombinator.com/item?id=48628512) · [3](https://github.com/OpenBMB/MiniCPM-V/issues/447)
 
@@ -154,9 +163,11 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** A Rust inference engine with CLI, Python SDK and OpenAI-compatible server handling text, image, video and audio input, with in-situ quantization of Hugging Face weights and GGUF, GPTQ, AWQ, HQQ and FP8 support.
 - **Good at:** Loading vision models straight from Hugging Face weights without a separate projector file, and Metal PagedAttention.
 - **Weak at:** Large open-issue and open-PR backlog; smaller community than llama.cpp.
+- **What people say:** Commenters describe mistral.rs as a full inference library written in Rust that, like llama.cpp, supports many model families and hardware backends rather than only Mistral models. Some question its name, since it does not explain the link to Mistral AI, and one says the website was unreachable when they tried it.
 - **Links:** [Repo](https://github.com/EricLBuehler/mistral.rs)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46956428) · [2](https://news.ycombinator.com/item?id=46956127) · [3](https://news.ycombinator.com/item?id=43840925)
 - **Popularity:** 7,890 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46956127) · [2](https://news.ycombinator.com/item?id=46956428) · [3](https://news.ycombinator.com/item?id=46956010)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46956010)
 
 ### MLC LLM
 
@@ -165,10 +176,11 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** A compiler-based deployment engine (MLCEngine) with an OpenAI-compatible API for iOS, Android, WebGPU, Vulkan, CUDA, ROCm and Metal.
 - **Good at:** Running the same model in a browser tab, on a phone GPU and on a desktop.
 - **Weak at:** The repo page does not mention vision-language support, so check per model; the compile step adds friction.
+- **What people say:** One commenter says it has been mostly abandoned since NVIDIA acquired OctoAI in late 2024. Another notes its catch is that models must be defined and compiled with TVM, so only listed architectures work.
 - **Links:** [Repo](https://github.com/mlc-ai/mlc-llm)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49547311) · [2](https://news.ycombinator.com/item?id=42501857)
 - **Popularity:** 23,495 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MLC LLM is a machine learning compiler and high-performance deployment engine for large language models.” [source](https://github.com/mlc-ai/mlc-llm)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49547311) · [2](https://news.ycombinator.com/item?id=42501857)
 
 ### MLX-VLM
 
@@ -177,9 +189,10 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** Runs and fine-tunes vision-language, OCR and audio models on Apple Silicon with MLX, with an OpenAI-compatible server, continuous batching, prefix caching, KV-cache quantization and speculative decoding.
 - **Good at:** Mac-native VLM and OCR models (Qwen, Gemma 4, PaliGemma, Molmo, DeepSeek-OCR, PaddleOCR-VL and others) with 4-bit conversion built in.
 - **Weak at:** Mac-first; an optional CUDA backend exists but is newer. Memory budgeting is up to you.
+- **What people say:** Users run it on Macs with their own harnesses, and one asks how the speed of its multi-token-prediction draft setup compares with Ollama's MLX backend. Another wishes it supported audio and omni models, and another is waiting on a pending branch for a newer model.
 - **Links:** [Repo](https://github.com/Blaizzy/mlx-vlm)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50013940) · [2](https://news.ycombinator.com/item?id=49373391) · [3](https://news.ycombinator.com/item?id=50264968) · [4](https://news.ycombinator.com/item?id=48999012)
 - **Popularity:** 5,961 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50264968) · [2](https://news.ycombinator.com/item?id=50013940)
 
 ### MNN and MNN Chat
 
@@ -222,9 +235,10 @@ No single, maintained reference that maps each model to its safe image-token ran
 - **What it does:** MoE vision-language model; 18.6 GB Q4_K_M plus mmproj.
 - **Good at:** Fast VLM on 32 GB Macs.
 - **Weak at:** Less accurate than the dense 32B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-VL-32B-Instruct (Q4_K_M + mmproj)

@@ -96,7 +96,9 @@ No open, permissively licensed end-to-end audio-to-tab model that is accurate on
 - **What it does:** Multi-task multitrack transcription that produces MIDI for several instruments from one recording.
 - **Good at:** Multi-instrument transcription as a starting point before assigning guitar notes to frets.
 - **Weak at:** Not guitar specific; T5X stack.
+- **What people say:** One commenter calls MT3 a fantastic model. The comments are brief and give no further detail.
 - **Links:** [Repo](https://github.com/magenta/mt3)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47722360)
 - **Popularity:** 1,782 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MT3 is a multi-instrument automatic music transcription model that uses the T5X framework.” [source](https://github.com/magenta/mt3)
 - **Discussions that name it:** [1](https://github.com/magenta/mt3/issues/134) · [2](https://github.com/magenta/mt3/issues/117)

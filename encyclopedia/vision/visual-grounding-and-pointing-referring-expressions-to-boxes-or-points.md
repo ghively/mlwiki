@@ -174,10 +174,12 @@ UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is
 - **What it does:** Newer dense Qwen with the same box and point output style.
 - **Good at:** Grounding without a separate detector.
 - **Weak at:** Less documented for grounding than Qwen3-VL.
+- **What people say:** Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50134730) · [2](https://news.ycombinator.com/item?id=49902883) · [3](https://news.ycombinator.com/item?id=49898703)
 - **Popularity:** 973 Hugging Face likes · 299,980 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337717) · [2](https://news.ycombinator.com/item?id=50134730) · [3](https://news.ycombinator.com/item?id=50066138)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337717) · [2](https://news.ycombinator.com/item?id=50066138)
 
 ### Rex-Omni
 

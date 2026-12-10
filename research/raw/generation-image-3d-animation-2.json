@@ -2100,12 +2100,15 @@
      "does": "Generates structured, editable Blender-style code from a point cloud so an object is returned as parts with parameters; a 2026 follow-up (MegaParts) scales this to part-aware objects with up to 300 parts.",
      "good_at": "Editable, structured part code rather than frozen triangles.",
      "weak_at": "Licence conflict between repo and HF card; needs point-cloud input.",
-     "people_say": "No practitioner threads read.",
+     "people_say": "One commenter who works on CAD AI reports that MeshCoder seems to work mainly on shapes close to its training data, and that the current projects lack enough training to handle arbitrary models.",
      "links": {
       "hf": "https://huggingface.co/InternRobotics/MeshCoder",
       "repo": "https://github.com/InternRobotics/MeshCoder"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48177431"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Instant Meshes",

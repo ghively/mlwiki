@@ -393,11 +393,16 @@
      "does": "Probabilistic time-series modelling toolkit with deep models (DeepAR, TFT, N-BEATS-style) plus simple baselines and evaluation metrics.",
      "good_at": "Probabilistic forecasts over many series and a standard evaluation harness.",
      "weak_at": "Deep models need GPU for larger jobs; classical methods are thin compared with StatsForecast.",
-     "people_say": "No community thread read in this pass.",
+     "people_say": "Commenters find GluonTS easy to use from Python and enjoyable to work with, and one says it includes other time-series models beyond its deep ones. A commenter says its documentation is not great.",
      "links": {
       "repo": "https://github.com/awslabs/gluonts"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27700194",
+      "https://news.ycombinator.com/item?id=40136445",
+      "https://news.ycombinator.com/item?id=23042206"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ETS / Holt-Winters exponential smoothing",
@@ -1532,11 +1537,14 @@
      "does": "A scikit-learn-style toolkit for time-series classification, regression, clustering, anomaly detection and forecasting, including ROCKET, MiniRocket, HYDRA and InceptionTime.",
      "good_at": "The widest set of modern time-series classifiers and distance measures in one permissively licensed package.",
      "weak_at": "Fast-moving API; overlaps with sktime.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One commenter says aeon's advantage is a friendly deep-learning interface, with many models from a review of deep time-series classification included and with adjustable architecture settings.",
      "links": {
       "repo": "https://github.com/aeon-toolkit/aeon"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36435940"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ROCKET family (MiniRocket, MultiRocket, HYDRA)",
@@ -1753,11 +1761,14 @@
      "does": "Offline change-point detection with PELT, binary segmentation, window and dynamic-programming search over several cost functions.",
      "good_at": "Locating where a series changes regime with a clear algorithmic choice.",
      "weak_at": "Offline only; you must pick a penalty or number of changes.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One commenter reports using ruptures alongside numpy, scipy and pandas to automate analysis of thousands of related signals when alerting systems flag problems.",
      "links": {
       "repo": "https://github.com/deepcharles/ruptures"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=19789608"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Twitter AnomalyDetection (S-H-ESD)",
@@ -2528,11 +2539,17 @@
      "does": "GPU versions of scikit-learn algorithms, including random forests and a forest inference library that serves XGBoost and LightGBM models fast on GPU.",
      "good_at": "Very high-throughput tree inference and large-table training on an NVIDIA card.",
      "weak_at": "NVIDIA only; memory-bound on 16 GB cards for big tables.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "Commenters recommend cuML's GPU versions for larger workloads, especially UMAP, which one says can now run on big data without great expense, and HDBSCAN on a GPU. One commenter argues it is a much faster alternative to scikit-learn for serious work.",
      "links": {
       "repo": "https://github.com/rapidsai/cuml"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45397458",
+      "https://news.ycombinator.com/item?id=43965121",
+      "https://news.ycombinator.com/item?id=43965043",
+      "https://news.ycombinator.com/item?id=43452954"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Treelite",
@@ -2752,11 +2769,15 @@
      "does": "An attention-based tabular network that selects features step by step for built-in interpretability.",
      "good_at": "Historic interpretable deep tabular baseline.",
      "weak_at": "No release since July 2023; later benchmarks favour boosters and newer nets.",
-     "people_say": "No community thread read in this pass.",
+     "people_say": "One commenter is unsure whether TabNet is state of the art, and another criticises a comparison in which TabNet came out ahead without tuning both models.",
      "links": {
       "repo": "https://github.com/dreamquark-ai/tabnet"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30635636",
+      "https://news.ycombinator.com/item?id=41894905"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Decision-tree and random-forest classics (CART, ExtraTrees)",
@@ -3530,11 +3551,15 @@
      "does": "Neural-architecture-search AutoML on Keras for images, text and structured data.",
      "good_at": "Easy deep-learning model search in Keras.",
      "weak_at": "Slow; usually worse than boosters on plain tables; version 3 came in November 2025.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One self-described amateur found AutoKeras very helpful and got decent results nearly out of the box, though tuning it for a specific use case took considerable work. Another commenter says AutoKeras is the kind of high-level interface that neural-network users need.",
      "links": {
       "repo": "https://github.com/keras-team/autokeras"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32900169",
+      "https://news.ycombinator.com/item?id=29129007"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Optuna",
@@ -4247,11 +4272,14 @@
      "does": "Dimensionality reduction using triplet constraints to keep global structure better than t-SNE.",
      "good_at": "Global structure preservation on large data.",
      "weak_at": "Less used than UMAP.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One commenter says TriMap does quite well in comparisons, while PaCMAP is faster, and points to a paper comparing UMAP, t-SNE, PaCMAP and TriMap.",
      "links": {
       "repo": "https://github.com/eamid/trimap"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40281532"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PHATE",
@@ -4675,11 +4703,15 @@
      "does": "A Node service for Raspberry Pis that tracks Bluetooth and other devices by room and reports to Home Assistant over MQTT.",
      "good_at": "Reusing spare Raspberry Pis as room sensors.",
      "weak_at": "Heavier than ESP32 nodes; more recent projects (Bermuda, ESPresense) attract more activity.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One commenter suggests room-assistant to someone looking for room-level Bluetooth tracking. Another says it sounds cool but they have not had time to try it.",
      "links": {
       "repo": "https://github.com/mKeRix/room-assistant"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37137518",
+      "https://news.ycombinator.com/item?id=30379656"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FilterPy",
@@ -4831,11 +4863,14 @@
      "does": "A Home Assistant thermostat that adds presets, window and motion handling and a time-proportional control algorithm that adapts to your heating system.",
      "good_at": "Fuses window, presence and power signals into heating decisions; about 1,300 GitHub stars and frequent updates.",
      "weak_at": "Many settings to tune; control algorithm needs calibration.",
-     "people_say": "No dedicated community thread read in this pass.",
+     "people_say": "One commenter recommends Versatile Thermostat to Home Assistant users who have room temperature sensors near air-conditioning units, saying it gives very good target temperatures.",
      "links": {
       "repo": "https://github.com/jmcollin78/versatile_thermostat"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44632761"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Low-pass, median (Hampel) and moving-average smoothing (methods)",

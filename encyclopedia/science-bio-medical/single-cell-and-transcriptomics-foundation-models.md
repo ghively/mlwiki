@@ -71,8 +71,9 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 - **What it does:** Predicts how a cell's gene expression responds to a perturbation, starting from a baseline single-cell expression profile. It is built on the Gemma 4 E4B architecture and extends the tokenizer with human gene symbols.
 - **Good at:** Perturbation response prediction on top of a baseline expression profile, with per-context decoders shipped in the same repository.
 - **Weak at:** Not a conversational model. Predictions cover only the contexts the decoders were trained on, and the model card describes it as research use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who read the paper argues CellGemma gets an advantage from being given mean expression values in its context, and that several compared models fail to beat a simple mean baseline.
 - **Links:** [Hugging Face](https://huggingface.co/google/cellgemma-e4b) · [Home](https://gemma.ai/models/cellgemma/model-card/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50731162)
 
 ### CellTypist
 

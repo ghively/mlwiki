@@ -288,8 +288,9 @@ No permissively licensed small model matches the soft-alpha quality of RMBG-3.0-
 - **What it does:** Real-time high-resolution matting that needs a second photo of the empty background.
 - **Good at:** Excellent edges when you can take a clean-plate photo; real-time at 4K.
 - **Weak at:** The clean plate requirement rules out most casual use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that a fixed background is an easier problem and points to this 2020 project as capable of high-resolution real-time matting.
 - **Links:** [Repo](https://github.com/PeterL1n/BackgroundMattingV2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50256768)
 - **Popularity:** 7,219 GitHub stars · licence on record: MIT
 
 ### BEN (v1, Background Erase Network)

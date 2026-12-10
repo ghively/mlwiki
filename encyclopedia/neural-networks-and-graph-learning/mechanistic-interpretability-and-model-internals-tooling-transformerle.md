@@ -54,8 +54,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A library for building attribution graphs of cross-layer transcoder features that explain how a model reached a particular output.
 - **Good at:** Producing and sharing attribution graphs for supported open-weight models, including Gemma-family transcoders.
 - **Weak at:** Needs enough GPU memory for attribution passes; graphs are tied to the transcoders available for each model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter links an arXiv paper that applies Circuit Tracer to Gemma-2-2b to analyse how a model detects software vulnerabilities.
 - **Links:** [Repo](https://pypi.org/project/circuit-tracer/) · [Home](https://www.anthropic.com/research/open-source-circuit-tracing)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48666585)
 
 ### Gemma Scope (Gemma 2 SAEs)
 
@@ -125,8 +126,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A web platform for exploring SAE features and attribution graphs, which can also be self-hosted with your own models and data.
 - **Good at:** Browsing feature explanations and interactive attribution graphs without local setup; self-hosting for private work.
 - **Weak at:** Self-hosting needs a server and GPU for model inference; the hosted service has its own limits.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter lists Neuronpedia as the hosting site for interactive demos of an explanation method and an attribution-graph tool.
 - **Links:** [Repo](https://pypi.org/project/neuronpedia/) · [Home](https://docs.neuronpedia.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49761900)
 
 ### nnsight
 
@@ -165,8 +167,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A local dashboard for scalars, histograms, graphs and embeddings logged during training.
 - **Good at:** Logging and comparing training runs and inspecting embedding projections on one machine.
 - **Weak at:** Not designed for activation-level interpretability; the graph view is for training graphs.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters find TensorBoard dated: one says it seems to be on life support and has been extending their own log reader with Claude. Another, the author of a competing tracker, says that past a few hundred experiments the limit is structure for managing many runs, not speed.
 - **Links:** [Home](https://pypi.org/project/tensorboard/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50214501) · [2](https://news.ycombinator.com/item?id=47076503)
 
 ### TransformerLens
 
@@ -175,8 +178,9 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 - **What it does:** A transformer implementation that exposes every internal activation through named hooks so that activations can be read, cached and edited.
 - **Good at:** Activation caching and patching on the open architectures it supports; a common starting point for interpretability notebooks.
 - **Weak at:** Model support is limited to implemented architectures; it is not built for sharded or very large models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls TransformerLens the leading open-source tool for model-internals work, noting it loads dozens of models and supports hooks for activations. Another paper author notes their attribution-graph tool builds on similar introspection libraries such as TransformerLens.
 - **Links:** [Repo](https://pypi.org/project/transformer-lens/) · [Home](https://transformerlensorg.github.io/TransformerLens/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40107782) · [2](https://news.ycombinator.com/item?id=44131329)
 
 ### Tuned lens
 

@@ -146,10 +146,12 @@ Omni models that speak and fit 16 GB are still few. Qwen3-Omni 30B-A3B (Q4_K_M G
 - **What it does:** MoE omni model: text, image, audio, video in; text and speech out, with only about 3B parameters active per token.
 - **Good at:** Fast for its size because few parameters are active; broad modality coverage.
 - **Weak at:** bf16 is ~70 GB; 21 GB assumes a 4-bit quant; speech-output path is poorly supported outside the reference stack.
+- **What people say:** A company that deploys it for low-latency speech-to-speech describes it as one of the leading open speech models. Another notes that the open weights are slightly behind the closed Flash variant.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen3-Omni-30B-A3B-Instruct (Q4_K_M GGUF)](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#qwen3-omni-30b-a3b-instruct-q4_k_m-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46279196) · [2](https://news.ycombinator.com/item?id=46222530)
 - **Popularity:** 1,060 Hugging Face likes · 295,527 recent downloads · licence on record: other
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46279196) · [2](https://news.ycombinator.com/item?id=46222530) · [3](https://news.ycombinator.com/item?id=46222499)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46222499)
 
 ### EMOVA (Qwen2.5-3B)
 

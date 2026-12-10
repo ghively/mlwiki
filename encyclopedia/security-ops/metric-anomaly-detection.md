@@ -223,7 +223,9 @@ No small model that handles sparse, zero-heavy counters and level shifts after d
 - **What it does:** A real-time metrics anomaly detection system with multi-algorithm ensembles and pattern recognition, reading from Graphite, InfluxDB, Prometheus or VictoriaMetrics, with no per-metric thresholds.
 - **Good at:** Long production history ('11 years' per its own repo description) and runs on a small VPS with no GPU.
 - **Weak at:** Heavy setup; documentation lives separately; Etsy's original repository was archived in 2016.
+- **What people say:** One commenter who evaluated anomaly detectors advises against trying to install Skyline, suggesting that re-implementing its ensemble of simple detectors would get most of the way there. Another, comparing it with the Banshee tool, calls Skyline great work but says its algorithms are simple and its web app a basic results viewer.
 - **Links:** [Repo](https://github.com/earthgecko/skyline)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=8847128) · [2](https://news.ycombinator.com/item?id=10994553)
 - **Popularity:** 595 GitHub stars
 - **Discussions that name it:** [1](https://github.com/earthgecko/skyline/issues/651) · [2](https://github.com/earthgecko/skyline/issues/652) · [3](https://github.com/earthgecko/skyline/issues/25) · [4](https://github.com/earthgecko/skyline/issues/470) · [5](https://news.ycombinator.com/item?id=9935918)
 

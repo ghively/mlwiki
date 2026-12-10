@@ -105,8 +105,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** Browser UI and command-line tool that connects to an MCP server, lists its tools, prompts and resources, and calls them by hand.
 - **Good at:** Quick manual testing of a server before it is used by a model.
 - **Weak at:** Its local proxy can start processes, so it should not be exposed to untrusted networks.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters point to MCP Inspector as a useful interactive and command-line tool for probing servers. One says it is handy for seeing how a client discovers and calls capabilities, and another says few developers actually use it.
 - **Links:** [Repo](https://github.com/modelcontextprotocol/inspector) · [Home](https://registry.npmjs.org/@modelcontextprotocol/inspector)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49178388) · [2](https://news.ycombinator.com/item?id=48767873) · [3](https://news.ycombinator.com/item?id=49183047)
 
 ### MCP Java SDK
 
@@ -115,8 +116,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** The official Java SDK for MCP clients and servers, aimed at JVM applications.
 - **Good at:** Fits existing Java and Spring services that need to expose tools.
 - **Weak at:** Tier and maturity labels differ between sources, so check the official SDK page.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One project reports using the official Java SDK to run an MCP server inside a single process, without a separate Python bridge.
 - **Links:** [Home](https://central.sonatype.com/artifact/io.modelcontextprotocol.sdk/mcp)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44544520)
 
 ### MCP Kotlin SDK
 
@@ -155,8 +157,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** The official TypeScript and JavaScript SDK for MCP clients and servers on Node and other runtimes.
 - **Good at:** Same protocol surface as the Python SDK; the usual choice for Node-based servers.
 - **Weak at:** Requires writing schemas and wiring by hand compared with higher-level wrappers.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports building a product-design MCP server on the TypeScript SDK, with SQLite storage.
 - **Links:** [Home](https://registry.npmjs.org/@modelcontextprotocol/sdk)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50220420)
 
 ### mcp-proxy (sparfenyuk)
 
@@ -165,8 +168,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** Bridge that runs a stdio MCP server behind a streamable HTTP or SSE endpoint, and lets stdio clients reach remote MCP servers.
 - **Good at:** Simple transport bridge that fits into existing client configs.
 - **Weak at:** Only moves protocol traffic; it adds no auth or access control.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter suggests mcp-proxy as a way to expose a local stdio MCP server over HTTP, so a phone client can reach it through a tailnet.
 - **Links:** [Repo](https://github.com/sparfenyuk/mcp-proxy) · [Home](https://pypi.org/project/mcp-proxy/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49759114)
 
 ### mcp-remote
 
@@ -175,8 +179,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** Local proxy that lets clients which only support local stdio servers connect to remote MCP servers, including ones that require OAuth.
 - **Good at:** Covers the OAuth flow for remote servers in clients that lack it.
 - **Weak at:** Adds a local process per connection; credentials are handled by the proxy and its cache.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use mcp-remote to connect stdio-only clients to remote servers. One calls bearer tokens through it the pragmatic route past early OAuth hurdles. Setup trips people up: a common fix is adding the /mcp path to the server URL when a client shows it is not connected.
 - **Links:** [Repo](https://github.com/punkpeye/mcp-remote) · [Home](https://registry.npmjs.org/mcp-remote)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48169879) · [2](https://news.ycombinator.com/item?id=45148779) · [3](https://news.ycombinator.com/item?id=45148770)
 
 ### mcpo (MCP-to-OpenAPI proxy)
 
@@ -206,8 +211,9 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What it does:** Manager that runs each MCP server in its own locked-down container, with a CLI (thv), a desktop app, a Kubernetes operator and a registry of curated servers.
 - **Good at:** Per-server isolation and secret handling; can configure several desktop clients automatically.
 - **Weak at:** Needs a container runtime; the Kubernetes and enterprise features are separate from the core CLI.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters see ToolHive as a practical way to sandbox MCP servers in containers. One calls it handy after discovering it, and another says enforcing permissions through an authorization proxy, as ToolHive does, is the right approach.
 - **Links:** [Repo](https://github.com/stacklok/toolhive) · [Home](https://pkg.go.dev/github.com/stacklok/toolhive)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44220416) · [2](https://news.ycombinator.com/item?id=44186616) · [3](https://news.ycombinator.com/item?id=44142455)
 
 ## Where to watch
 

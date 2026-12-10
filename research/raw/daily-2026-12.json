@@ -467,7 +467,7 @@
      "does": "Provides GGUF quantised builds of the Qwen4-35B-A3B image-and-text model, a mixture-of-experts language model with a vision encoder and a 1 million token context window, for local use with llama.cpp or Unsloth Desktop.",
      "good_at": "Running a large sparse model locally at reduced memory cost, with optional multi-token prediction for faster generation and long-context work.",
      "weak_at": "Benchmark results were not yet published on the card, so its quality versus other models is unverified; the card's memory claim comes from the vendor.",
-     "people_say": "New; no community discussion read yet.",
+     "people_say": "One commenter ran a small quant with the vision encoder on the CPU to categorise thousands of photos and found it fine for visual tasks. Another finds it feels very fast on a MacBook Pro with the Unsloth Q4 build.",
      "kind": "neural-model",
      "status": "active",
      "footprint_gb": 18,
@@ -480,9 +480,13 @@
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
      },
-     "community_links": [],
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50794455",
+      "https://news.ycombinator.com/item?id=50756539"
+     ],
      "added": "2026-12-04",
-     "drafted_by": "claude-haiku-5-5/77cdc76b"
+     "drafted_by": "claude-haiku-5-5/77cdc76b",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Swift Inkling 2 Mini GSQ-RCO GGUF",

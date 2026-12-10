@@ -285,8 +285,9 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **What it does:** A roughly 110M-parameter chat model that implements the DeepSeek-V4 architecture at miniature scale, with multi-head latent attention and a small mixture of experts. It was trained from scratch and then fine-tuned on a public chat dataset.
 - **Good at:** A compact example of a recent mixture-of-experts attention design that can be run and studied locally at very small size.
 - **Weak at:** The repository ships its own modelling files for the DeepSeek-V4-style layers, so loading it depends on that custom code. It is a research-scale chat model rather than a general assistant.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says they enjoy the DeepSeek-V4-style architecture at this scale on modest hardware and has tried the base version, though they are still early in understanding it. Another asked whether a model this small can produce logical English.
 - **Links:** [Hugging Face](https://huggingface.co/HuggingFaceTB/nanowhale-100m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48142260) · [2](https://news.ycombinator.com/item?id=48504032)
 
 ### Pleias-RAG-350M
 

@@ -28,11 +28,16 @@
      "does": "Dense natively multimodal image+text model; 16.7 GB Q4_K_M class file (Qwen3.5-27B GGUF measured) plus context.",
      "good_at": "General image chat, documents, charts, screenshots on one 24 GB GPU or 32 GB Mac.",
      "weak_at": "Slow prompt processing on Macs; thinking output is long.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50134730",
+      "https://news.ycombinator.com/item?id=49902883",
+      "https://news.ycombinator.com/item?id=49898703"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-27B (Q4_K_M)",
@@ -52,11 +57,15 @@
      "does": "Previous-generation dense multimodal Qwen; Q4_K_M file is 16.7 GB (measured on unsloth repo).",
      "good_at": "Image chat and OCR-style reading at 24 GB.",
      "weak_at": "Superseded by Qwen3.6-27B.",
-     "people_say": "no thread read",
+     "people_say": "One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.5-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50789820",
+      "https://news.ycombinator.com/item?id=50755787"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.6-35B-A3B (Q4_K_M, MoE)",
@@ -76,11 +85,18 @@
      "does": "MoE multimodal model; UD-Q4_K_M file is 22.1 GB (measured), only about 3B active so decoding is fast.",
      "good_at": "Fast image chat on a 32 GB Mac or 24 GB GPU with partial offload.",
      "weak_at": "Tight on 24 GB once context and vision tower are added; all experts must be resident.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report fast generation on modest hardware, including a 16 GB laptop GPU, a 48 GB MacBook used all day for simple tasks, and speculative decoding on a 48 GB laptop. One commenter fine-tuning a grammar-correction adapter says their adapter still trails this model slightly, and another considers it dated now that newer Qwen releases are out.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50806807",
+      "https://news.ycombinator.com/item?id=50786859",
+      "https://news.ycombinator.com/item?id=50783297",
+      "https://news.ycombinator.com/item?id=50757521",
+      "https://news.ycombinator.com/item?id=50635894"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-35B-A3B (Q4_K_M, MoE)",
@@ -100,11 +116,15 @@
      "does": "Earlier MoE multimodal Qwen; Q4_K_M file 22.0 GB (measured).",
      "good_at": "Fast decoding for its size.",
      "weak_at": "Superseded by Qwen3.6-35B-A3B.",
-     "people_say": "no thread read",
+     "people_say": "One commenter finds it fast and reliable for routine copy-and-paste style coding tasks and suggests a fine-tune could suit HTMX work. Another notes that it scores above the newer Qwen3.6 model on some tests.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49483277",
+      "https://news.ycombinator.com/item?id=49945971"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-VL-32B-Instruct (Q4_K_M)",
@@ -148,11 +168,15 @@
      "does": "MoE Qwen3-VL; Q4_K_M 18.6 GB (measured).",
      "good_at": "Quick image and video chat on 24 GB.",
      "weak_at": "Less accurate than the dense 32B on hard reasoning.",
-     "people_say": "no thread read",
+     "people_say": "One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46130801",
+      "https://news.ycombinator.com/item?id=46008969"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 31B-it (Q4_K_M)",
@@ -172,11 +196,17 @@
      "does": "Dense multimodal Gemma; Q4_K_M 18.3 GB (measured).",
      "good_at": "Multilingual image chat, documents.",
      "weak_at": "Large for 24 GB once context is long.",
-     "people_say": "no thread read",
+     "people_say": "Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48560960",
+      "https://news.ycombinator.com/item?id=49100850",
+      "https://news.ycombinator.com/item?id=48727874",
+      "https://news.ycombinator.com/item?id=49527182"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 26B-A4B-it (UD-Q4_K_M, MoE)",
@@ -196,11 +226,15 @@
      "does": "MoE Gemma 4; UD-Q4_K_M 16.9 GB (measured), roughly 19 GB with context.",
      "good_at": "Fast multimodal chat on 24 GB cards.",
      "weak_at": "Fine-grained OCR weaker than the dense 31B.",
-     "people_say": "no thread read",
+     "people_say": "One commenter uses it as a daily driver on a 16 GB RTX 4080, valuing its speed as a mixture-of-experts model. On a RISC-V single-board computer another reports that it runs slowly but efficiently, at low power.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50337615",
+      "https://news.ycombinator.com/item?id=49151178"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 3 27B-it (Q4_K_M)",
@@ -220,11 +254,14 @@
      "does": "Dense multimodal Gemma 3; Q4_K_M 16.5 GB (measured). QAT q4_0 build exists.",
      "good_at": "Widely supported across llama.cpp/Ollama/MLX; good multilingual captions.",
      "weak_at": "Older than Gemma 4.",
-     "people_say": "no thread read",
+     "people_say": "One commenter, looking at hosted prices, argues that this model leads the cheapest end of the market on price against quality, a segment they see as overlooked.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-3-27b-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47618653"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Small 3.2 24B Instruct (Q6_K / Q8_0)",
@@ -244,11 +281,15 @@
      "does": "Vision-capable 24B; Q6_K 19.3 GB, Q8_0 25.1 GB (measured). Q4_K_M is 14.3 GB so only the higher quants are in band.",
      "good_at": "Clean instruction following with image input.",
      "weak_at": "Weaker vision than Qwen3-VL.",
-     "people_say": "no thread read",
+     "people_say": "One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46752256",
+      "https://news.ycombinator.com/item?id=46742667"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "InternVL3.5-38B (Q4_K_M)",
@@ -316,11 +357,16 @@
      "does": "Full-precision 12B (Q8_0 is 12.7 GB, so only bf16 is in band).",
      "good_at": "Highest-fidelity 12B for people who dislike quantisation.",
      "weak_at": "Q8 gives nearly the same quality at half the memory.",
-     "people_say": "no thread read",
+     "people_say": "One commenter uses the QAT build for photo tagging and headline generation with structured outputs, and another runs it without trouble on a MacBook Air M4 with llama.cpp. Another reports that newer chat templates led to looping in the Gemma 4 family and recommends the template shipped with the original release.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49267925",
+      "https://news.ycombinator.com/item?id=48998371",
+      "https://news.ycombinator.com/item?id=49308155"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-VL-8B-Instruct (bf16)",
@@ -339,11 +385,16 @@
      "does": "Full-precision 8B (safetensors total about 17.5 GB, measured).",
      "good_at": "Unquantised vision work on 24 GB GPUs.",
      "weak_at": "Q8 is the better value.",
-     "people_say": "no thread read",
+     "people_say": "One commenter runs a Q4 build with llama.cpp for OCR and translation in a document archive, and another reports it works well on video. A third says it is not the fastest model, at roughly 15 to 30 seconds per image, but the output is quite good if verbose.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47619455",
+      "https://news.ycombinator.com/item?id=49858568",
+      "https://news.ycombinator.com/item?id=48117409"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -398,11 +449,16 @@
      "does": "Newer dense Qwen with the same box and point output style.",
      "good_at": "Grounding without a separate detector.",
      "weak_at": "Less documented for grounding than Qwen3-VL.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.6-27B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50134730",
+      "https://news.ycombinator.com/item?id=49902883",
+      "https://news.ycombinator.com/item?id=49898703"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -514,11 +570,18 @@
      "does": "MoE multimodal model with video input.",
      "good_at": "Fast clip Q&A.",
      "weak_at": "Memory is tight with video context.",
-     "people_say": "no thread read",
+     "people_say": "Commenters report fast generation on modest hardware, including a 16 GB laptop GPU, a 48 GB MacBook used all day for simple tasks, and speculative decoding on a 48 GB laptop. One commenter fine-tuning a grammar-correction adapter says their adapter still trails this model slightly, and another considers it dated now that newer Qwen releases are out.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50806807",
+      "https://news.ycombinator.com/item?id=50786859",
+      "https://news.ycombinator.com/item?id=50783297",
+      "https://news.ycombinator.com/item?id=50757521",
+      "https://news.ycombinator.com/item?id=50635894"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "InternVL3.5-38B (Q4_K_M)",

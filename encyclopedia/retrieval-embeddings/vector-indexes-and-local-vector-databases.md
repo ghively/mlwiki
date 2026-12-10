@@ -158,8 +158,9 @@ No single embedded engine does filtered approximate search, incremental updates 
 - **What it does:** The lightweight local edition of the Milvus vector database, published on PyPI and described there as intended for local development and testing. Its 3.0 line began in May 2026, and the 3.2 line was current on PyPI at the time of writing.
 - **Good at:** Local development and testing without running a Milvus cluster.
 - **Weak at:** Its PyPI description positions it for development and testing rather than large production clusters, which need the full Milvus deployment.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe Milvus Lite as an in-process, SQLite-like option that is easy to run locally, including with LlamaIndex.
 - **Links:** [Repo](https://github.com/milvus-io/milvus-lite) · [Home](https://pypi.org/project/milvus-lite/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37771042) · [2](https://news.ycombinator.com/item?id=40535007)
 
 ### NextPlaid and fast-plaid
 
@@ -323,8 +324,9 @@ No single embedded engine does filtered approximate search, incremental updates 
 - **What it does:** A vector database engine with a native C++ backend and Python bindings, published on PyPI by the zvec project. It is a library-level engine that a local application can call directly.
 - **Good at:** Installs with pip and offers a native C++ core behind a Python interface.
 - **Weak at:** Short public release history, since the first PyPI release dates from April 2026, so it has less track record than the long-established engines in this category.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter suggests it as a good fit for a local corpus, since it runs in-process with no separate server.
 - **Links:** [Repo](https://github.com/alibaba/zvec) · [Home](https://zvec.org)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48681548)
 
 ### sqlite-vss
 

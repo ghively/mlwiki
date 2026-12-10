@@ -480,11 +480,17 @@
      "does": "Hands-free computing tool for writing, coding, browsing and gaming by voice, plus mouse control by eye tracking and noises; behaviour is scripted with .talon files on macOS, Windows and Linux (X11).",
      "good_at": "Command-driven voice coding and accessibility rather than free-form dictation.",
      "weak_at": "Closed source; Linux is X11 only; the page does not name its speech engine.",
-     "people_say": "I did not read a thread on it this pass.",
+     "people_say": "Commenters recommend Talon Voice to people with RSI or typing injuries, and one pairs it with the Cursorless extension. One who tried it with an eye tracker found it worked decently well, though gaze was not very stable. Users share starter command packs and often choose short one-syllable words as voice triggers.",
      "links": {
       "home": "https://talonvoice.com/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49986831",
+      "https://news.ycombinator.com/item?id=49057091",
+      "https://news.ycombinator.com/item?id=49004770",
+      "https://news.ycombinator.com/item?id=47372417"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Parakeet TDT 0.6B v3 (as dictation engine)",
@@ -1252,11 +1258,15 @@
      "does": "On-device speech-to-text SDK for Linux, macOS, Windows, Android, iOS, browsers and Raspberry Pi in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.",
      "good_at": "Small commercial-grade SDK with broad platform coverage.",
      "weak_at": "Needs an AccessKey validated against Picovoice servers and has trial limits, so it is not freely redistributable.",
-     "people_say": "Not covered in a practitioner thread this pass.",
+     "people_say": "Commenters describe Leopard as a fully on-device speech-to-text engine. One developer used it in an Express.js app for transcription, and another wrote a tutorial on creating subtitle files with its Python SDK.",
      "links": {
       "repo": "https://github.com/Picovoice/leopard"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31435437",
+      "https://news.ycombinator.com/item?id=32666871"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "april-asr",
@@ -1956,11 +1966,16 @@
      "does": "Lightweight model Linkwarden's docs suggest for its Ollama tagging worker.",
      "good_at": "Small and sufficient for tag lists.",
      "weak_at": "Older; superseded by Phi-4-mini, Qwen3 and Gemma 3/4 class models.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter says Phi-3 mini runs on a CPU but is not yet good enough for most on-device uses. Another notes that Phi models have leaned on synthetic training data, and a third describes running it through a local OpenAI-compatible server as a drop-in for Ollama.",
      "links": {
       "home": "https://docs.linkwarden.app/self-hosting/ai-worker"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40644046",
+      "https://news.ycombinator.com/item?id=41048541",
+      "https://news.ycombinator.com/item?id=45145747"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "KeyBERT",
@@ -3105,11 +3120,16 @@
      "does": "Built-in Windows 10 and later OCR API returning lines, words and positions using the OCR languages installed on the device.",
      "good_at": "No install, on-device.",
      "weak_at": "Only languages with an installed OCR pack; no layout or table understanding.",
-     "people_say": "Not covered in the threads I read.",
+     "people_say": "Commenters note that Windows has shipped this OCR API since Windows 10 and that PowerToys' text extractor uses it. One complains that Windows does not expose it to users without a third-party program, and an older commenter said the earlier OCR runtime licence barred server use, which they believed Windows 10 had dropped.",
      "links": {
       "home": "https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40773688",
+      "https://news.ycombinator.com/item?id=40660605",
+      "https://news.ycombinator.com/item?id=10411664"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Google ML Kit Text Recognition v2",
@@ -3459,11 +3479,16 @@
      "does": "Small vision-language model for captions, queries and pointing; the card says the newer Moondream 3 Preview is the latest generation.",
      "good_at": "Captioning and simple visual questions at small size.",
      "weak_at": "Previous generation; not in Frigate's recommended list.",
-     "people_say": "Not mentioned in the camera threads I read.",
+     "people_say": "Practitioners report Moondream 2 as fast and accurate for describing images, and one uses it to auto-label object detection datasets. That commenter found later releases improved recall but lowered precision. Another asked whether the Moondream 3 preview's move to a more restrictive licence than version 2's Apache 2.0 was permanent.",
      "links": {
       "hf": "https://huggingface.co/vikhyatk/moondream2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45392782",
+      "https://news.ycombinator.com/item?id=45392508",
+      "https://news.ycombinator.com/item?id=45395014"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Viseron",

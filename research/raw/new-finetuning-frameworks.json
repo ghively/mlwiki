@@ -68,12 +68,17 @@
      "does": "YAML-configured fine-tuning framework that wraps Hugging Face training code and covers full fine-tuning, LoRA, QLoRA, preference tuning and GRPO from one config format.",
      "good_at": "Reproducible runs described in a single config file, multi-GPU training, sample packing, and a wide menu of preference-optimisation methods.",
      "weak_at": "The configuration surface is large and needs reading the docs; it expects a working CUDA or ROCm Python environment.",
-     "people_say": "",
+     "people_say": "Practitioners describe Axolotl as a good configuration-driven fine-tuning tool. One regular user reports that its FSDP support was broken while its DeepSpeed path was solid, and another says they prefer its config approach and slightly prefer it to Unsloth.",
      "links": {
       "repo": "https://github.com/axolotl-ai-cloud/axolotl",
       "home": "https://docs.axolotl.ai/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39638548",
+      "https://news.ycombinator.com/item?id=39094184",
+      "https://news.ycombinator.com/item?id=44724887"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LLaMA-Factory",
@@ -90,13 +95,16 @@
      "does": "Fine-tuning toolkit with a command-line interface and a browser web UI (LlamaBoard) that drives many open-weight model families through one set of training recipes.",
      "good_at": "Users who prefer a point-and-click interface, wide model-family coverage, and LoRA or full-parameter runs with a single launcher.",
      "weak_at": "Model weights carry their own licences that the code licence does not cover; the web UI is convenient but hides some lower-level options.",
-     "people_say": "",
+     "people_say": "One commenter reports that LLaMA-Factory also covers pre-training, reward-model training and RL, not only SFT, and says a team built a managed training service on top of it that is well supported. The same commenter notes that good results on that setup need serious hardware.",
      "links": {
       "repo": "https://github.com/hiyouga/LLaMA-Factory",
       "home": "https://pypi.org/project/llamafactory/",
       "paper": "https://arxiv.org/abs/2403.13372"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45297112"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TRL (Transformer Reinforcement Learning)",
@@ -141,13 +149,18 @@
      "does": "Hugging Face library that attaches small trainable adapter modules, such as LoRA, to a frozen base model so that only a small share of weights is updated.",
      "good_at": "Producing small adapter files for a base model, switching between adapters, and combining the library with quantised loading.",
      "weak_at": "It does not change the base model's memory need for inference; adapter quality depends on the chosen rank and training data.",
-     "people_say": "",
+     "people_say": "Commenters report that LoRA-style PEFT fine-tuning of LLaMA-class models ran on a consumer GPU or a free Colab instance, and that 8-bit PEFT training needed little memory. One commenter finds that even with PEFT or LoRA, managing smaller open models remains annoying.",
      "links": {
       "repo": "https://github.com/huggingface/peft",
       "home": "https://huggingface.co/docs/peft/index",
       "paper": "https://arxiv.org/abs/2106.09685"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35133825",
+      "https://news.ycombinator.com/item?id=35106692",
+      "https://news.ycombinator.com/item?id=40599724"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "torchtune",
@@ -165,13 +178,16 @@
      "does": "Native PyTorch library of recipes for fine-tuning and post-training open-weight LLMs, with configs written as plain Python and YAML.",
      "good_at": "Readable reference recipes for LoRA and full fine-tuning in pure PyTorch, and as a teaching codebase for training internals.",
      "weak_at": "Its README says it is no longer actively maintained, and the latest PyPI release is from 2025-04, so it is a poor base for new projects.",
-     "people_say": "",
+     "people_say": "One commenter recommends torchtune for fine-tuning LLMs in memory-constrained setups, saying it can run on a single consumer GPU.",
      "links": {
       "repo": "https://github.com/meta-pytorch/torchtune",
       "home": "https://pytorch.org/torchtune/main/index.html",
       "paper": "https://arxiv.org/abs/2605.21442"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41690788"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ms-swift (Scalable lightWeight Infrastructure for Fine-Tuning)",
@@ -210,13 +226,16 @@
      "does": "Ray-based framework for reinforcement learning from human feedback and verifier-based RL, placing actor, reward, reference and critic models on separate GPUs.",
      "good_at": "Multi-GPU RLHF and GRPO-style runs on models that do not fit a single card, with vLLM generation during training.",
      "weak_at": "It targets clusters rather than one workstation, and the Ray setup adds operational overhead.",
-     "people_say": "",
+     "people_say": "One commenter reports running OpenRLHF-based DPO training on AMD hardware with recent ROCm and PyTorch, with results that seemed to be doing fine for small runs.",
      "links": {
       "repo": "https://github.com/OpenRLHF/OpenRLHF",
       "home": "https://openrlhf.readthedocs.io/",
       "paper": "https://arxiv.org/abs/2405.11143"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44280695"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "verl (Volcano Engine Reinforcement Learning for LLMs)",
@@ -278,11 +297,15 @@
      "does": "Apple-silicon library for running and fine-tuning language models with the MLX array framework, including LoRA and QLoRA training on the unified memory of a Mac.",
      "good_at": "Fine-tuning a small or mid-sized model directly on a Mac and exporting the adapter for the same runtime.",
      "weak_at": "It runs only on Apple silicon, and the largest models need a Mac with a large unified memory pool.",
-     "people_say": "",
+     "people_say": "One commenter argues that on a Mac the baseline to beat is MLX rather than llama.cpp, since llama.cpp is not the fast path on Apple Silicon for most models. Another reports waiting for an mlx-lm branch to add support for a newer model.",
      "links": {
       "home": "https://pypi.org/project/mlx-lm/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49918132",
+      "https://news.ycombinator.com/item?id=48999012"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LitGPT",
@@ -300,12 +323,16 @@
      "does": "Command-line and Python toolkit with readable implementations of many open LLM architectures, supporting pretraining, fine-tuning and inference.",
      "good_at": "Inspecting and modifying model code, and running LoRA or full fine-tuning with a small set of CLI commands.",
      "weak_at": "Its released model list is curated rather than broad, and the largest runs need multi-GPU hardware.",
-     "people_say": "",
+     "people_say": "One hobbyist reports using LitGPT to pretrain small models at home on consumer GPUs and calls it pretty awesome. Another says QLoRA with FSDP did not work in an earlier version and finds a later fix useful.",
      "links": {
       "repo": "https://github.com/Lightning-AI/litgpt",
       "home": "https://pypi.org/project/litgpt/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39638108",
+      "https://news.ycombinator.com/item?id=39638127"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "H2O LLM Studio",
@@ -344,12 +371,16 @@
      "does": "Desktop app and Python library for building datasets, evaluations and synthetic data for LLM tasks, with a path to fine-tune models through hosted providers.",
      "good_at": "Assembling a task-specific dataset and eval set, then exporting it for a fine-tune on a local or hosted runtime.",
      "weak_at": "The fine-tune launch step calls third-party hosted providers, so the local-only path is dataset and eval work; the desktop app licence is not an open-source licence.",
-     "people_say": "",
+     "people_say": "One commenter uses Kiln to build datasets for a fine-tuning task and has contributed to the repository. Another recommends it as a tool that covers synthetic data generation, fine-tuning and evals.",
      "links": {
       "repo": "https://github.com/Kiln-AI/Kiln",
       "home": "https://kiln-ai.github.io/Kiln/kiln_core_docs/kiln_ai.html"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44151791",
+      "https://news.ycombinator.com/item?id=43435078"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "AutoTrain Advanced",
@@ -367,12 +398,15 @@
      "does": "Command-line and web tool from Hugging Face that runs fine-tuning jobs for text, image and tabular tasks with a few CLI arguments.",
      "good_at": "Quick baseline fine-tunes of a Hub model on a local GPU without writing a training script.",
      "weak_at": "Its latest PyPI release is from 2025-01, and the hosted AutoTrain service is a separate product outside this catalog's scope.",
-     "people_say": "",
+     "people_say": "One commenter reports training a 7B model with AutoTrain Advanced on Colab using its install-and-run setup.",
      "links": {
       "repo": "https://github.com/huggingface/autotrain-advanced",
       "home": "https://huggingface.co/docs/autotrain/index"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38426104"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Liger Kernel",
@@ -389,12 +423,16 @@
      "does": "Collection of Triton GPU kernels that replace common transformer layers, such as fused cross-entropy and normalisation, to lower memory use during training.",
      "good_at": "Drop-in speed and memory gains for existing Hugging Face or custom training loops on NVIDIA GPUs.",
      "weak_at": "It helps only the kernels it covers, so the gain depends on the model family and batch size.",
-     "people_say": "",
+     "people_say": "One commenter says Liger Kernel support was merged into Axolotl with an example config, which made it easy to try. Another suggests that anyone writing a custom training loop should use a third-party kernel such as Liger for fused losses.",
      "links": {
       "repo": "https://github.com/linkedin/Liger-Kernel",
       "home": "https://pypi.org/project/liger-kernel/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41333693",
+      "https://news.ycombinator.com/item?id=47693224"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -669,11 +707,14 @@
      "does": "Method that forms a task vector as the difference between a fine-tuned model and its base, then adds, subtracts or scales these vectors to edit model behaviour.",
      "good_at": "Adding or removing a single skill from a model by weight arithmetic, and building multi-task models with simple sums.",
      "weak_at": "Vectors from unrelated tasks can interfere, and negation edits can damage general ability.",
-     "people_say": "",
+     "people_say": "One commenter suggests task arithmetic as a way to combine task-specific models after training, pointing to the NeurIPS 2023 paper.",
      "links": {
       "paper": "https://arxiv.org/abs/2212.04089"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42294516"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Model soups",

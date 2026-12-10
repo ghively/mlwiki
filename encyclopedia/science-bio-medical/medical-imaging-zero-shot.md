@@ -284,11 +284,13 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **What it does:** Self-configuring segmentation framework that analyses your dataset and builds a U-Net pipeline end to end.
 - **Good at:** Strong default for supervised medical segmentation; TotalSegmentator is built on it.
 - **Weak at:** Needs labelled training data; README gives no VRAM numbers.
+- **What people say:** A medical imaging user calls nnU-Net the current gold standard for 3D volume segmentation, and says SAM 2 was not competitive with it in their tests. Another reports using a trained nnU-Net model for MRI segmentation in a cortical surface reconstruction pipeline.
 - **Links:** [Repo](https://github.com/MIC-DKFZ/nnUNet)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45989026) · [2](https://news.ycombinator.com/item?id=45870903)
 - **Popularity:** 9,095 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “It analyzes the training data, creates a dataset fingerprint, configures suitable U-Net variants, and provides an end-to-end workflow from preprocessing to training, model selection, and inference.” [source](https://github.com/MIC-DKFZ/nnUNet)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It is primarily designed for supervised biomedical image segmentation, but it also works well as a strong baseline and development framework for researchers working on new segmentation methods.” [source](https://github.com/MIC-DKFZ/nnUNet)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45989026) · [2](https://news.ycombinator.com/item?id=45870903) · [3](https://github.com/MIC-DKFZ/nnUNet/issues/2251) · [4](https://github.com/MIC-DKFZ/nnUNet/issues/239) · [5](https://github.com/MIC-DKFZ/nnUNet/issues/1384)
+- **Discussions that name it:** [1](https://github.com/MIC-DKFZ/nnUNet/issues/2251) · [2](https://github.com/MIC-DKFZ/nnUNet/issues/239) · [3](https://github.com/MIC-DKFZ/nnUNet/issues/1384)
 
 ### NV-Reason-CXR-3B
 

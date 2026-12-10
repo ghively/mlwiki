@@ -121,8 +121,9 @@ Ready-made components cover common inputs and outputs well, but custom layouts, 
 - **What it does:** Python port of the reactive model of R Shiny, for building data apps from reactive inputs and outputs.
 - **Good at:** A reactive programming model familiar to R Shiny users.
 - **Weak at:** Fewer third-party examples than Streamlit or Gradio.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter welcomed the 1.0 release and says Shiny's ease of use suits newcomers. Another notes it compiles to WebAssembly, so apps can be deployed standalone.
 - **Links:** [Repo](https://github.com/posit-dev/py-shiny) · [Home](https://shiny.posit.co/py/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41045712) · [2](https://news.ycombinator.com/item?id=41109104)
 
 ### Solara
 

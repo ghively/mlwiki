@@ -236,8 +236,10 @@ No classic (non-VLM) engine reads handwriting well; Tesseract has no real photo 
 - **What it does:** Built-in Windows 10 and later OCR API returning lines, words and positions using the OCR languages installed on the device.
 - **Good at:** No install, on-device.
 - **Weak at:** Only languages with an installed OCR pack; no layout or table understanding.
+- **What people say:** Commenters note that Windows has shipped this OCR API since Windows 10 and that PowerToys' text extractor uses it. One complains that Windows does not expose it to users without a third-party program, and an older commenter said the earlier OCR runtime licence barred server use, which they believed Windows 10 had dropped.
 - **Links:** [Home](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40773688) · [2](https://news.ycombinator.com/item?id=40660605) · [3](https://news.ycombinator.com/item?id=40557755) · [4](https://news.ycombinator.com/item?id=23436306) · [5](https://news.ycombinator.com/item?id=10411664)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40773688) · [2](https://news.ycombinator.com/item?id=40660605) · [3](https://news.ycombinator.com/item?id=10411664)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40557755) · [2](https://news.ycombinator.com/item?id=23436306)
 
 ### EasyOCR
 

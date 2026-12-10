@@ -49,8 +49,9 @@ Typical memory use of the server processes was not measured or published in the 
 - **What it does:** MCP server for Anki flashcards that talks to the desktop app through the AnkiConnect add-on, covering decks, notes and some GUI actions.
 - **Good at:** Creating and reviewing flashcards from an agent while Anki stays on the same machine.
 - **Weak at:** Labelled beta by its authors; Anki must run in the background with AnkiConnect installed.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses it with Claude to turn a tutor's assignment into cloze-style flashcards, which they say takes a couple of minutes instead of a slog.
 - **Links:** [Repo](https://github.com/ankimcp/anki-mcp-server) · [Home](https://ankimcp.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46876826)
 
 ### chroma-mcp
 
@@ -69,8 +70,9 @@ Typical memory use of the server processes was not measured or published in the 
 - **What it does:** Gives a coding agent access to a Chrome instance through DevTools: performance traces, network and console inspection, DOM snapshots and page actions.
 - **Good at:** Debugging a running web page, performance and network analysis, checking what a local dev server renders.
 - **Weak at:** Built around Chrome specifically; it starts or attaches to a browser on the same machine, so remote or headless-server setups need extra configuration.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that an open model driving chrome-devtools-mcp hallucinated tool calls, which they call a blocker, while a closed model made valid calls.
 - **Links:** [Repo](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [Home](https://developer.chrome.com/blog/chrome-devtools-mcp)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49936051)
 
 ### FreeCAD MCP (neka-nat)
 
@@ -79,8 +81,9 @@ Typical memory use of the server processes was not measured or published in the 
 - **What it does:** Two-part setup: a FreeCAD add-on that runs a local RPC server, and an MCP server that lets an agent create documents and objects in FreeCAD.
 - **Good at:** Parametric part modelling driven by text instructions inside FreeCAD.
 - **Weak at:** RPC server listens on localhost by default; FreeCAD must be running with the add-on started. Not the same project as freecad-robust-mcp.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters say freecad-mcp works well with careful prompting. One reports it built a parametric jig part, while noting that with little guidance the model tends to hard-code dimensions as constants.
 - **Links:** [Repo](https://github.com/neka-nat/freecad-mcp) · [Home](https://pypi.org/project/freecad-mcp/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50792958) · [2](https://news.ycombinator.com/item?id=50792682)
 
 ### ha-mcp (homeassistant-ai)
 
@@ -199,8 +202,9 @@ Typical memory use of the server processes was not measured or published in the 
 - **What it does:** Lets an AI client drive a real browser through Playwright, using the page's accessibility tree as structured text instead of screenshots.
 - **Good at:** Form filling, navigation, extracting text from pages, repeatable test-style browser steps; works without a vision model.
 - **Weak at:** Heavy pages and canvas-only apps are harder to read than a DOM tree; the server can run arbitrary JavaScript in the browser context, so it should only be given to trusted clients.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Two commenters are fans of the Playwright MCP server: one has Claude use it to verify that its work functions, and the other says they use it a lot.
 - **Links:** [Repo](https://github.com/microsoft/playwright-mcp) · [Home](https://playwright.dev/mcp/introduction)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50538971) · [2](https://news.ycombinator.com/item?id=50528744)
 
 ### Postgres MCP Pro (crystaldba postgres-mcp)
 
@@ -229,8 +233,9 @@ Typical memory use of the server processes was not measured or published in the 
 - **What it does:** MCP server that lets an agent operate the Windows desktop: mouse and keyboard input and capturing window and UI state.
 - **Good at:** Driving native Windows applications that have no API.
 - **Weak at:** Acts directly on the operating system; the project warns about this, so run it only under an account and session you control.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports a Windows MCP setup in a sandbox ran overnight against a Windows app they were building, moving from mostly not working to mostly working through a test, predict, compare and bug-filing loop.
 - **Links:** [Repo](https://github.com/CursorTouch/Windows-MCP) · [Home](https://pypi.org/project/windows-mcp/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47330644)
 
 ### zotero-mcp (kujenga)
 

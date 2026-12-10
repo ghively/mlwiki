@@ -130,11 +130,14 @@
      "does": "Speech-interaction model on Llama 3.1 8B that streams text and speech responses from speech input.",
      "good_at": "Early, simple low-latency speech-to-speech design.",
      "weak_at": "Older; licence terms need checking before reuse.",
-     "people_say": "no thread read",
+     "people_say": "One commenter from late 2024 says the open speech models, including this one, were far from GPT-4o at the language-model level and lacked llama.cpp or Ollama support.",
      "links": {
       "hf": "https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41748593"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -185,11 +188,15 @@
      "does": "MoE omni model: text, image, audio, video in; text and speech out, with only about 3B parameters active per token.",
      "good_at": "Fast for its size because few parameters are active; broad modality coverage.",
      "weak_at": "bf16 is ~70 GB; 21 GB assumes a 4-bit quant; speech-output path is poorly supported outside the reference stack.",
-     "people_say": "no thread read",
+     "people_say": "A company that deploys it for low-latency speech-to-speech describes it as one of the leading open speech models. Another notes that the open weights are slightly behind the closed Flash variant.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46279196",
+      "https://news.ycombinator.com/item?id=46222530"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],
@@ -272,11 +279,15 @@
      "does": "Speech-understanding LLM: transcription, translation and audio question answering, with function calling from voice.",
      "good_at": "Long audio context, many languages, Apache-2.0.",
      "weak_at": "bf16 is ~48 GB; 8-bit is ~26 GB (estimate); a 4-bit quant is under 16 GB and falls in the core tier.",
-     "people_say": "no thread read",
+     "people_say": "Commenters note that the 24B build needs a lot of GPU memory at full precision, far more than the small 3B model.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44575140",
+      "https://news.ycombinator.com/item?id=44573897"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [],

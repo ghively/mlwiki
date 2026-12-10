@@ -380,9 +380,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** RL-trained 32B reasoner for math and code; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Math and code reasoning.
 - **Weak at:** Long outputs; older RL recipe.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls the vendor's claimed math and coding results impressive, if true, and notes that the data selection and training code were released in full.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-OR1-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#deepseek-r1-distill-qwen-32b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43673908)
 - **Popularity:** 22 Hugging Face likes · 193 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Skywork-OR1 (Open Reasoner 1) model series consists of powerful math and code reasoning models trained using large-scale rule-based reinforcement learning with carefully designed datasets and training recipes.” [source](https://huggingface.co/Skywork/Skywork-OR1-32B)
 
@@ -418,9 +419,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** Qwen2.5-32B distilled from R1 reasoning traces; Q4_K_M GGUF is 19.9 GB.
 - **Good at:** Math and reasoning at 24 GB.
 - **Weak at:** Verbose reasoning; older than 2026 models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter found the responses of a Gemma 3 27B build better than those from this distill, and its image recognition stronger than expected. Another says the distilled 32B version is good enough to run on older GPUs with most of the performance.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B)
 - **Family** (as declared on Hugging Face): others here built on it: [Skywork-OR1-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#skywork-or1-32b-q4_k_m), [StepFun-Prover-Preview-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#stepfun-prover-preview-32b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43743810) · [2](https://news.ycombinator.com/item?id=43539939)
 - **Popularity:** 1,651 Hugging Face likes · 590,087 recent downloads · licence on record: mit
 
 ### Fathom-R1-14B
@@ -465,8 +467,9 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** 7B model trained from scratch for reasoning with RL on maths and code.
 - **Good at:** MIT-licensed from-scratch reasoning base.
 - **Weak at:** Older; superseded by newer 4-9B models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that MiMo-7B-RL answers a simple prompt mostly in English rather than Chinese, so calls it English-first. Others mention GGUF builds for Ollama and LM Studio, and one notes that an unofficial demo kept generating the user's turns.
 - **Links:** [Hugging Face](https://huggingface.co/XiaomiMiMo/MiMo-7B-RL)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43854613) · [2](https://news.ycombinator.com/item?id=43848182) · [3](https://news.ycombinator.com/item?id=43843428)
 - **Popularity:** 282 Hugging Face likes · 27,506 recent downloads · licence on record: mit
 
 ### Polaris-4B-Preview
@@ -502,9 +505,10 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **What it does:** RL-trained 32B reasoning model; Q4_K_M is about 20 GB.
 - **Good at:** Long chain-of-thought math and logic.
 - **Weak at:** Very long outputs; superseded by Qwen3 and Qwen3.5 thinking modes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe it as prone to endless reasoning loops, which one says took a lot of tweaking to curb. Another was surprised by how well its thinking phase kept it on track when role-playing an assigned persona.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/QwQ-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-32B](https://huggingface.co/Qwen/Qwen2.5-32B)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49204374) · [2](https://news.ycombinator.com/item?id=44837088)
 - **Popularity:** 2,919 Hugging Face likes · 30,089 recent downloads · licence on record: apache-2.0
 
 ### Skywork-OR1 (Math-7B, 7B)

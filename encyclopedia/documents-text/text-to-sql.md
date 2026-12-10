@@ -154,10 +154,12 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **What it does:** MoE code model that also writes SQL and regex/spreadsheet formulas.
 - **Good at:** Fast SQL, regex and formula generation.
 - **Weak at:** General-purpose coder, not SQL-specialised.
+- **What people say:** One commenter calls Qwen3-Coder-30B-A3B an outdated non-reasoning model that newer models from the same family beat at a smaller size. Others use it as a coding agent: one plans to keep running it under llama-server, and another pairs it with a planner model under vLLM and OpenCode.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-Coder-30B-A3B-Instruct](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen3-coder-30b-a3b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=50178271) · [3](https://news.ycombinator.com/item?id=48522459)
 - **Popularity:** 1,214 Hugging Face likes · 1,225,804 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=50178271) · [3](https://news.ycombinator.com/item?id=49918498) · [4](https://news.ycombinator.com/item?id=48522459)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498)
 
 ### Qwen3.5 small models as fine-tune targets (0.8B, 2B, 4B)
 

@@ -1183,11 +1183,14 @@
      "does": "Distillation-only (SFT) reasoning coders on Qwen2.5 trained on a large open set of contest solutions; included as the non-RL contrast to the models above.",
      "good_at": "Clean Apache-2.0 contest-code reasoners with open data.",
      "weak_at": "Not RL-trained; Python and C++ contest style only.",
-     "people_say": "No practitioner threads found.",
+     "people_say": "One commenter notes that it can be run through Ollama by pulling a community GGUF quantisation from Hugging Face.",
      "links": {
       "hf": "https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-14B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44744963"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "AlphaCodium flow",

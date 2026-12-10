@@ -311,8 +311,9 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** A SAM distilled with masked image pretraining to run faster with a lighter encoder.
 - **Good at:** Lighter than SAM 1 with the same prompting.
 - **Weak at:** Repository untouched since December 2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter shows EfficientSAM combined with YOLO-World in a demo. Another says that, like other SAM variants, it has been slow to get an official TensorFlow Lite or LiteRT port, and suggests ONNX Runtime instead.
 - **Links:** [Repo](https://github.com/yformer/EfficientSAM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44147532) · [2](https://news.ycombinator.com/item?id=44155827)
 - **Popularity:** 2,503 GitHub stars · licence on record: Apache-2.0
 
 ### FastSAM
@@ -322,8 +323,9 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 - **What it does:** Segment-everything model built on a YOLOv8 segmenter; much faster than SAM 1 but AGPL-licensed.
 - **Good at:** Speed on modest GPUs; supported as an optional integration in samgeo.
 - **Weak at:** AGPL licence; no updates since mid-2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports using FastSAM to split UI screenshots into segments before a language model describes each one, and says this works quite well. Another suggests FastSAM or a YOLO model as a simpler alternative to a heavier tool for finding faces.
 - **Links:** [Repo](https://github.com/CASIA-LMC-Lab/FastSAM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40370833) · [2](https://news.ycombinator.com/item?id=40900200)
 - **Popularity:** 8,452 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Fast Segment Anything Model(FastSAM) is a CNN Segment Anything Model trained using only 2% of the SA-1B dataset published by SAM authors.” [source](https://github.com/CASIA-LMC-Lab/FastSAM)
 

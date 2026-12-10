@@ -52,8 +52,9 @@ Small local models often struggle with long multi-step browser plans and with re
 - **What it does:** An open-source crawler that renders pages in a headless browser and outputs clean Markdown or structured JSON for language-model pipelines.
 - **Good at:** Turns many web pages into LLM-ready text in one run; cross-listed here because it is also a browser-driven research input.
 - **Weak at:** Browser dependency makes it heavier than a plain HTML fetcher; licence could not be confirmed from the pages checked here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Crawl4AI as a local first-pass scraper for self-hosted chat setups, often alongside SearXNG. One says getting the parts to work together took a lot of glue code, and another complains that Crawl4AI and Firecrawl do not pierce shadow DOM content.
 - **Links:** [Repo](https://github.com/unclecode/crawl4ai) · [Home](https://docs.crawl4ai.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50402954) · [2](https://news.ycombinator.com/item?id=49244098) · [3](https://news.ycombinator.com/item?id=47874774) · [4](https://news.ycombinator.com/item?id=46887472)
 - **Popularity:** 88,440 GitHub stars · licence on record: Apache-2.0
 
 ### Firecrawl (self-hosted)
@@ -74,8 +75,9 @@ Small local models often struggle with long multi-step browser plans and with re
 - **What it does:** An autonomous research agent that plans sub-questions, searches the web, reads sources and writes a cited report; it has a Python package and a web interface.
 - **Good at:** Produces long cited reports from a single question; pluggable search and model settings.
 - **Weak at:** Its default configuration assumes hosted model and search APIs; the PyPI listing shows no upload after 2024-10, so check the repository for current releases.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters like GPT Researcher for letting them choose sources, search engines and models, and for extending its prompts and agents. One says a local model connected to it gives reasonable results, and another found it trailed STORM in one comparison, while noting that configuration changes the outcome.
 - **Links:** [Paper](https://pypi.org/project/gpt-researcher/) · [Home](https://docs.gptr.dev)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46900750) · [2](https://news.ycombinator.com/item?id=43758273) · [3](https://news.ycombinator.com/item?id=43266335) · [4](https://news.ycombinator.com/item?id=42621914)
 
 ### Local Deep Research
 
@@ -84,8 +86,9 @@ Small local models often struggle with long multi-step browser plans and with re
 - **What it does:** A Python research assistant that runs iterative searches and summarises results, aimed at running on local models through Ollama and a local SearXNG.
 - **Good at:** Designed for a fully local stack and keeps sources with the report.
 - **Weak at:** Output quality depends on the local model; setup needs both a model server and a search backend.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that Local Deep Research was easy to run with a local Qwen3 30B model and a local SearXNG. Results improved after raising iterations and context, though a detailed report takes a while. The commenter concludes that the project design mattered more than the model.
 - **Links:** [Repo](https://github.com/LearningCircuit/local-deep-research) · [Home](https://pypi.org/project/local-deep-research/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45799137)
 
 ### Local Deep Researcher (ollama-deep-researcher)
 
@@ -114,8 +117,9 @@ Small local models often struggle with long multi-step browser plans and with re
 - **What it does:** A browser automation library for Chromium, Firefox and WebKit that most browser agents use as their control layer.
 - **Good at:** Reliable, scriptable control of real browsers across three engines; the substrate under many agent projects.
 - **Weak at:** It is a control library, not an agent: planning and the language model must be added by the project using it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Playwright for scraping and automation where sites offer no export API, and one built a ticket-grabbing tool on a Playwright-based layer. Another points to a Playwright MCP server as a way to let an agent drive a browser.
 - **Links:** [Repo](https://github.com/microsoft/playwright) · [Home](https://playwright.dev)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47020267) · [2](https://news.ycombinator.com/item?id=46204231) · [3](https://news.ycombinator.com/item?id=44515766)
 
 ### Scrapling
 
@@ -134,8 +138,9 @@ Small local models often struggle with long multi-step browser plans and with re
 - **What it does:** A self-hostable workflow automation tool that uses a language model and computer vision to fill in and submit web forms across sites.
 - **Good at:** Packages browser workflows with a visual interface and a server, so non-developers can run them; supports Ollama through LiteLLM.
 - **Weak at:** Heavy to run (server, database and browser); the AGPL-3.0 licence applies to modified network-served copies; anti-bot measures are kept in the paid cloud edition.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A competitor calls Skyvern neat and says its planning is more robust than similar tools. Another commenter dismisses its cloud browser pitch as Selenium with buzzwords. The project's team says it keeps anti-bot and captcha code closed to avoid abuse.
 - **Links:** [Repo](https://github.com/Skyvern-AI/skyvern) · [Home](https://pypi.org/project/skyvern/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=39708645) · [2](https://news.ycombinator.com/item?id=41599675) · [3](https://news.ycombinator.com/item?id=41940286)
 
 ### Stagehand
 
@@ -164,8 +169,9 @@ Small local models often struggle with long multi-step browser plans and with re
 - **What it does:** A Python framework that turns natural-language instructions into Selenium or Playwright code, using a world model and an action engine.
 - **Good at:** Early example of generating browser code from text; useful to study the design.
 - **Weak at:** The latest PyPI upload checked is from mid-2024, so it may lag current browsers and models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter guesses LaVague is more accurate than selector-based tools because it uses computer vision, at higher resource cost. Another says that because LaVague passes the whole HTML DOM to the model, input token costs can be very high on real sites.
 - **Links:** [Repo](https://github.com/lavague-ai/LaVague) · [Home](https://docs.lavague.ai/en/latest/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=39711877) · [2](https://news.ycombinator.com/item?id=39708335)
 
 ## Where to watch
 

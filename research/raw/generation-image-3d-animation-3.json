@@ -832,11 +832,15 @@
      "does": "Widely used VTuber app that plays Live2D models with webcam or phone tracking and a plugin API; psd2live and others export to its format.",
      "good_at": "Mature tracking and plugin ecosystem.",
      "weak_at": "Proprietary; I did not read its pricing or licence terms in this pass.",
-     "people_say": "No threads read in this pass.",
+     "people_say": "Commenters describe VTube Studio as the standard for face-tracked 2D avatars, often paired with an iPhone for motion capture, though 2D avatars usually need commissioned art. One says it does not support 3D avatars, and another notes that its API asks the user to approve the first connection before commands run.",
      "links": {
       "repo": "https://github.com/DenchiSoft/VTubeStudio"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42415908",
+      "https://news.ycombinator.com/item?id=31989949"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Live2D Cubism Editor and SDK",
@@ -1634,11 +1638,14 @@
      "does": "Collection of differentiable-rendering vectorisers: image vectorisation (DiffVG, LIVE, CLIPasso, CLIPascene) and text-to-SVG (VectorFusion, DiffSketcher, SVGDreamer, Word-As-Image).",
      "good_at": "One place to run many research vectorisers.",
      "weak_at": "Stable Diffusion based methods need model downloads; xFormers install issues; layout pipeline unfinished.",
-     "people_say": "No community reports read.",
+     "people_say": "One commenter suggests PyTorch-SVGRender as a self-hosted option that can run on your own GPU, though they were not sure runnable weights had been released for the newest follow-up model.",
      "links": {
       "repo": "https://github.com/ximinng/PyTorch-SVGRender"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43787091"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "png2svg",
@@ -2729,11 +2736,14 @@
      "does": "Talking-head video from a reference portrait, audio and optional keypoint video, with balanced conditioning so audio is not drowned out by pose; peak about 8 GB on a V100 with --save_gpu_memory.",
      "good_at": "Works in three modes (fixed face, video-driven, retarget); training code released Oct 2024.",
      "weak_at": "Naive retargeting; slow on long audio (about 2,600 s for 31 s); English works best; checkpoints are research-only.",
-     "people_say": "No fresh community reports read.",
+     "people_say": "One commenter says V-Express appeared to be a fully working open-source release when it came out, noting it was linked from discussion of the EMO project.",
      "links": {
       "repo": "https://github.com/tencent-ailab/V-Express"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40698979"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hallo",

@@ -123,7 +123,9 @@ No validated open model that generates correct, low-false-positive rules; existi
 - **What it does:** The pattern-matching engine for files and memory used throughout malware research; rules are text with strings and conditions.
 - **Good at:** Universal, fast, and every tool in this category emits or consumes YARA.
 - **Weak at:** Syntax-level only; writing good rules is skilled work; the original C engine is being succeeded by YARA-X.
+- **What people say:** One commenter notes that VirusTotal's paid tier lets users hunt for malware with YARA rules across its search index.
 - **Links:** [Repo](https://github.com/VirusTotal/yara)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=17459203)
 - **Popularity:** 10,083 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9135283) · [2](https://github.com/VirusTotal/yara/issues/1299)
 

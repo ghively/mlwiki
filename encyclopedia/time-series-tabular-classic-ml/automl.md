@@ -58,9 +58,10 @@ Local AutoML that natively ensembles the new tabular foundation models with boos
 - **What it does:** Neural-architecture-search AutoML on Keras for images, text and structured data.
 - **Good at:** Easy deep-learning model search in Keras.
 - **Weak at:** Slow; usually worse than boosters on plain tables; version 3 came in November 2025.
+- **What people say:** One self-described amateur found AutoKeras very helpful and got decent results nearly out of the box, though tuning it for a specific use case took considerable work. Another commenter says AutoKeras is the kind of high-level interface that neural-network users need.
 - **Links:** [Repo](https://github.com/keras-team/autokeras)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=32900169) · [2](https://news.ycombinator.com/item?id=29129007)
 - **Popularity:** 9,339 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=32900169)
 
 ### Featuretools
 

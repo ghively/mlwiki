@@ -65,10 +65,11 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** GPU versions of scikit-learn algorithms, including random forests and a forest inference library that serves XGBoost and LightGBM models fast on GPU.
 - **Good at:** Very high-throughput tree inference and large-table training on an NVIDIA card.
 - **Weak at:** NVIDIA only; memory-bound on 16 GB cards for big tables.
+- **What people say:** Commenters recommend cuML's GPU versions for larger workloads, especially UMAP, which one says can now run on big data without great expense, and HDBSCAN on a GPU. One commenter argues it is a much faster alternative to scikit-learn for serious work.
 - **Links:** [Repo](https://github.com/rapidsai/cuml)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45397458) · [2](https://news.ycombinator.com/item?id=43965121) · [3](https://news.ycombinator.com/item?id=43965043) · [4](https://news.ycombinator.com/item?id=43452954)
 - **Popularity:** 5,332 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The cuml Python API follows the familiar scikit-learn fit-predict-transform pattern while keeping data and computation on the GPU.” [source](https://github.com/rapidsai/cuml)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45397458) · [2](https://news.ycombinator.com/item?id=43965121)
 
 ### Decision-tree and random-forest classics (CART, ExtraTrees)
 
@@ -306,8 +307,9 @@ Nothing missing as an open model. The open question is the crossover point again
 - **What it does:** An attention-based tabular network that selects features step by step for built-in interpretability.
 - **Good at:** Historic interpretable deep tabular baseline.
 - **Weak at:** No release since July 2023; later benchmarks favour boosters and newer nets.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter is unsure whether TabNet is state of the art, and another criticises a comparison in which TabNet came out ahead without tuning both models.
 - **Links:** [Repo](https://github.com/dreamquark-ai/tabnet)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=30635636) · [2](https://news.ycombinator.com/item?id=41894905)
 - **Popularity:** 2,959 GitHub stars · licence on record: MIT
 
 ### ThunderGBM

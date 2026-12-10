@@ -191,9 +191,10 @@ No open generalist agent runs a game you did not train it on with mouse and keyb
 - **What it does:** A Gymnasium environment around NetHack for long-horizon, procedurally generated RL research.
 - **Good at:** A hard benchmark where scripted bots still beat most learned agents.
 - **Weak at:** Research-only; no strong open learned agent.
+- **What people say:** One commenter suggests the machine-learning community has mostly quietly given up on the NetHack Learning Environment challenge. Another says its appeal lies largely in the large human play dataset, including expert demonstrations.
 - **Links:** [Repo](https://github.com/facebookresearch/nle)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44111501) · [2](https://news.ycombinator.com/item?id=33574756)
 - **Popularity:** 984 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44111501) · [2](https://news.ycombinator.com/item?id=33574756)
 
 ### NitroGen
 

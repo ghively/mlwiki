@@ -141,8 +141,10 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **What it does:** Dense general LLM; 16.7 GB Q4_K_M file plus context.
 - **Good at:** Reasoning, instruction following, multilingual text.
 - **Weak at:** Slower per token than the A3B MoE variants.
+- **What people say:** One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50789820) · [2](https://news.ycombinator.com/item?id=50755787)
 - **Popularity:** 508 Hugging Face likes · 460,084 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50343478) · [2](https://news.ycombinator.com/item?id=48929708)
 

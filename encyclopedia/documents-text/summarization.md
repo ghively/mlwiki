@@ -132,9 +132,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this quantised build for README generation and likes it. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
 
 ### Gemma 4 12B-it (QAT q4_0)
@@ -289,9 +290,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256) · [2](https://news.ycombinator.com/item?id=46742667)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### Phi-4-mini-instruct
@@ -339,9 +341,10 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** MoE general model; fast on Macs and 24 GB GPUs.
 - **Good at:** Summarisation, schema extraction, query rewriting at speed.
 - **Weak at:** Weaker reasoning than dense 32B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-32B (Q4_K_M)
@@ -452,8 +455,9 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What it does:** BERT-based extractive summarizers (PreSumm for training, bert-extractive-summarizer as an easy wrapper that clusters sentence embeddings).
 - **Good at:** Embedding-aware sentence selection that keeps source wording.
 - **Weak at:** Both repos have had no meaningful updates since 2023-2024; small LLMs have taken over.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says a publisher's team integrated BertSum into an internal summarisation library and described it as state of the art at the time.
 - **Links:** [Repo](https://github.com/dmmiller612/bert-extractive-summarizer)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=22256256)
 - **Popularity:** 1,451 GitHub stars · licence on record: MIT
 
 ### DistilBART-CNN-12-6

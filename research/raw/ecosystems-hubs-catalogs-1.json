@@ -3264,11 +3264,16 @@
      "does": "A gallery app that lets people try on-device ML and GenAI use cases and run models locally on a phone.",
      "good_at": "Fastest way to try Gemma and other LiteRT-LM bundles on a phone; about 25.5 thousand GitHub stars.",
      "weak_at": "A showcase, not a general chat client.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter uses it on an M1 Max to try the smaller Gemma models, though the QAT variants were missing at the time. Another used a 2.5 GB Gemma 4 build offline on a long flight and found its answers useful, and a third says the latest version works well.",
      "links": {
       "repo": "https://github.com/google-ai-edge/gallery"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48986384",
+      "https://news.ycombinator.com/item?id=48985020",
+      "https://news.ycombinator.com/item?id=48028641"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "wllama",
@@ -3382,11 +3387,16 @@
      "does": "The older WebGL-accelerated JavaScript ML library that hosts MediaPipe, MoveNet, BlazeFace and toxicity models.",
      "good_at": "Mature ecosystem of tiny pre-trained models.",
      "weak_at": "Last push in June 2026; most new work happens in Transformers.js and LiteRT.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters describe TensorFlow.js as large (one says 10MB+) with a steep learning curve, and one says its API feels unfamiliar to people coming from PyTorch. One commenter adds that it and other browser options are not yet efficient enough for lightweight text tasks.",
      "links": {
       "repo": "https://github.com/tensorflow/tfjs"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47254889",
+      "https://news.ycombinator.com/item?id=46812588",
+      "https://news.ycombinator.com/item?id=46366671"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "WebNN (W3C Web Neural Network API)",
@@ -3405,11 +3415,16 @@
      "does": "A draft browser API that lets pages use NPUs, GPUs and CPUs for neural networks; the TF.js-based polyfill is archived.",
      "good_at": "Potential access to NPUs from the browser.",
      "weak_at": "Not a stable standard; limited browser support.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters mention WebNN mostly as a target for hands-on projects, such as one developer implementing the spec on a personal browser-engine branch and another planning to use it in a spreadsheet app. One commenter says WebNN has not gone anywhere and is too restrictive, and prefers ONNX Runtime Web, which has more models and WebGPU support.",
      "links": {
       "repo": "https://github.com/webmachinelearning/webnn"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47149618",
+      "https://news.ycombinator.com/item?id=46276146",
+      "https://news.ycombinator.com/item?id=46518011"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Xenova all-MiniLM-L6-v2 (ONNX)",

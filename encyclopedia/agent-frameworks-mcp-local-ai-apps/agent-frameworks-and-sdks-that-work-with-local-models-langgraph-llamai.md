@@ -56,8 +56,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A Python framework for single agents and teams with built-in memory, knowledge bases and tool use. Its local-model options were not checked.
 - **Good at:** Agents with memory and knowledge in one package, under a permissive licence.
 - **Weak at:** Smaller set of third-party examples than the largest frameworks in the sources checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter argues Agno is lean, with a base Agent class in a single file and few required dependencies. Another built an autonomous, Docker-sandboxed agent on Claude with Agno that adds its own capabilities. A third says that after switching a client project to Agno, the API for some objects was hard to find.
 - **Links:** [Repo](https://pypi.org/pypi/agno/json) · [Home](https://docs.agno.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44160405) · [2](https://news.ycombinator.com/item?id=47329087) · [3](https://news.ycombinator.com/item?id=47561818)
 
 ### BeeAI Framework
 
@@ -66,8 +67,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** An agent framework in Python and TypeScript with a provider layer that its site says supports Ollama alongside hosted APIs.
 - **Good at:** Provider switching with a documented Ollama option.
 - **Weak at:** Pre-1.0 version number, so interfaces may still change.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter names BeeAI as one of two open-source agent frameworks they find interesting, and argues most real agent use cases are closer to workflows.
 - **Links:** [Repo](https://pypi.org/pypi/beeai-framework/json) · [Home](https://framework.beeai.dev/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43338196)
 
 ### CAMEL
 
@@ -76,8 +78,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A research-oriented multi-agent framework with role-playing societies, data-generation pipelines and tool use. Its docs include cookbooks that use local models, which were not run.
 - **Good at:** Multi-agent experiments and synthetic data generation.
 - **Weak at:** Oriented toward research workflows; production hardening needs more work from the user.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports building a desktop app with CAMEL as its multi-agent framework. Another shares a Colab demo in which CAMEL's role-playing agents plan travel.
 - **Links:** [Repo](https://pypi.org/pypi/camel-ai/json) · [Home](https://docs.camel-ai.org)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44736135) · [2](https://news.ycombinator.com/item?id=42851312)
 
 ### CrewAI
 
@@ -86,8 +89,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A role-based multi-agent framework in which agents with roles and goals run as a crew over a list of tasks, in sequence or under a manager agent. Its LLM connection docs list Ollama and a section on OpenAI-compatible local servers.
 - **Good at:** Quick setup for role-based teams, with many example crews in its documentation.
 - **Weak at:** Multi-agent runs make many model calls, which is slow on local hardware, and small models often need explicit task descriptions.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that CrewAI can run a tool up to three times for one action when retries occur, and points to an open issue on the topic.
 - **Links:** [Repo](https://pypi.org/pypi/crewai/json) · [Home](https://docs.crewai.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50723915)
 
 ### Google Agent Development Kit (ADK)
 
@@ -96,8 +100,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** An agent toolkit with agents, workflows and tool use. Its documentation includes model pages for Ollama and vLLM alongside hosted Gemini.
 - **Good at:** Structured agent and workflow definitions with documented local model providers.
 - **Weak at:** Examples and deployment tooling lean toward Google services, so a local setup needs the Ollama or vLLM page.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says it is fun to play with, open source, and works with both cloud-hosted and locally run models.
 - **Links:** [Repo](https://pypi.org/pypi/google-adk/json) · [Home](https://google.github.io/adk-docs/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45846425)
 
 ### Haystack
 
@@ -106,8 +111,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A pipeline framework in which components such as retrievers, generators and file converters are wired into graphs, and agents can be built on the same components. Its docs include an Ollama integration page.
 - **Good at:** Document conversion, retrieval and question-answering pipelines with explicit components.
 - **Weak at:** Pipeline abstractions add boilerplate for small single-purpose agents.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls Haystack a popular framework for building agents. A commenter from a competing RAG framework suggests it fits projects centred on agents and LLMs more than on retrieval.
 - **Links:** [Repo](https://pypi.org/pypi/haystack-ai/json) · [Home](https://haystack.deepset.ai/overview/intro)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48200543) · [2](https://news.ycombinator.com/item?id=38370678)
 
 ### LangGraph
 
@@ -157,8 +163,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** Microsoft's successor to Semantic Kernel and AutoGen, a Python and .NET SDK for single agents and multi-agent workflows. Local-model support depends on which provider connector is configured; did not check the full provider list.
 - **Good at:** Single SDK that brings together the Semantic Kernel and AutoGen lines, with governance features in its documentation.
 - **Weak at:** Newer and moving quickly, so APIs may change; check the provider list before assuming a local server is supported.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter links reports that the Microsoft Agent Framework PyPI package was compromised and says the repository was offline at the time. Others say they would use it because it is open source, or suggest it for orchestrating MCP tools built in C#.
 - **Links:** [Repo](https://pypi.org/pypi/agent-framework-core/json) · [Home](https://aka.ms/agent-framework)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50542273) · [2](https://news.ycombinator.com/item?id=47696015) · [3](https://news.ycombinator.com/item?id=49251807)
 
 ### OpenAI Agents SDK
 
@@ -188,8 +195,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** Microsoft's SDK for adding plugins, planners and memory to model calls in C#, Python and Java. Press coverage says Microsoft will ship bug and security fixes but no new features, with Agent Framework as the path forward.
 - **Good at:** Mature plugin and connector model for applications that already use Microsoft tooling.
 - **Weak at:** No new feature work is planned, and its newer agent abstractions live in Microsoft Agent Framework.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says Semantic Kernel is no longer getting updates because Microsoft has replaced it with Agent Framework.
 - **Links:** [Repo](https://pypi.org/pypi/semantic-kernel/json) · [Home](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50448683)
 
 ### smolagents
 
@@ -198,8 +206,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A compact library where the agent writes and runs short Python code as its action instead of emitting JSON tool calls. Its docs show local models through Transformers and through Ollama.
 - **Good at:** Small, readable code base with direct documented support for local Transformers models and Ollama.
 - **Weak at:** Executing model-written code needs a sandbox, and the code-first style can be harder to debug in multi-agent pipelines.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who benchmarked several local models says smolagents avoids structured function calling by having the model write code, which helped one model's tool-calling reliability a lot in their tests. Another recommends smolagents as a lightweight option next to heavier frameworks.
 - **Links:** [Repo](https://pypi.org/project/smolagents/) · [Home](https://huggingface.co/docs/smolagents/index)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47816239) · [2](https://news.ycombinator.com/item?id=46308757)
 
 ### Strands Agents
 
@@ -208,8 +217,9 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What it does:** A model-driven SDK in which the model chooses tools and loops until it finishes, with provider integrations that include llama.cpp and Ollama according to its site.
 - **Good at:** Short code for a tool-using agent, with local providers documented.
 - **Weak at:** Some examples target AWS services, so a fully local setup needs the local provider pages.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls Strands Agents a fantastic solution, describing it as a hands-on harness for people who like tinkering. Another notes that Strands is an AWS product and that AWS uses it internally.
 - **Links:** [Repo](https://pypi.org/pypi/strands-agents/json) · [Home](https://strandsagents.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50561966) · [2](https://news.ycombinator.com/item?id=50440676)
 
 ### AutoGen (Microsoft)
 

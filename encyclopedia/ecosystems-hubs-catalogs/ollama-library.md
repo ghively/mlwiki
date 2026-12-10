@@ -354,9 +354,10 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **What it does:** Open-weight mixture-of-experts model from the Qwen family, offered in the Ollama library as a 35B tag. The Hugging Face repository is tagged image-text-to-text under Apache-2.0.
 - **Good at:** General chat, coding and long-context work with a small active parameter count per token.
 - **Weak at:** A Q4 quantization is around 22 GB of files, so it needs a machine with roughly 28 GB of memory or more for comfortable use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports running it in an NVFP4 build on a 16 GB laptop GPU with 64 GB of system RAM, and flags the figures as a log snapshot rather than a proper benchmark.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Home](https://ollama.com/library/qwen3.6)
 - **Family** (as declared on Hugging Face): others here built on it: [MemT-1.0 (Nano, Flash, Pro; and Strata GGUF)](../agents-safety/memory-extraction-and-query-expansion.md#memt-10-nano-flash-pro-and-strata-gguf), [Huihui-Qwen3.6-35B-A3B-abliterated (MTP GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen36-35b-a3b-abliterated-mtp-gguf), [Fine-tuned small grammar LLMs (LFM2-700M, SmolLM2-135M, Qwen3.5-0.8B proofreaders, Qwen3.6 grammar distill)](../documents-text/spelling-and-grammar-checking.md#fine-tuned-small-grammar-llms-lfm2-700m-smollm2-135m-qwen35-08b-proofreaders-qwen36-grammar-distill), [Qwen3.6-35B-A3B (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50783297)
 - **Popularity:** 3,182 Hugging Face likes · 2,994,542 recent downloads · licence on record: apache-2.0
 
 ### strands-decider

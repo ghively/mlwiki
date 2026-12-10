@@ -52,8 +52,9 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **What it does:** Document chat and agent app that can be self-hosted; in Docker deployments MCP servers are defined in a config file or the UI and started on demand.
 - **Good at:** Combines document chat with agents and MCP tools in one app.
 - **Weak at:** Desktop MCP support is documented inconsistently between pages; check the release notes for the version you run.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who tried AnythingLLM alongside Open WebUI and SillyTavern disliked the large desktop install and the configuration needed before chatting with newer models.
 - **Links:** [Repo](https://github.com/Mintplex-Labs/anything-llm) · [Home](https://docs.anythingllm.com/mcp-compatibility/overview)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49717062)
 - **Popularity:** 68,868 GitHub stars · licence on record: MIT
 
 ### Cherry Studio
@@ -63,8 +64,9 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **What it does:** Desktop multi-provider chat client with MCP server support and connections to local model servers.
 - **Good at:** Single desktop app covering many providers and MCP servers.
 - **Weak at:** Commercial use needs the licence terms checked; much of the documentation is in Chinese.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe Cherry Studio as a nice desktop GUI for local and cloud models, and one uses it as their daily app. Another notes it has no reranking for document questions, and another says it works well with a fast cloud API for everyday tasks.
 - **Links:** [Repo](https://github.com/CherryHQ/cherry-studio) · [Home](https://cherryai.com.cn/docs/zh-cn/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47795866) · [2](https://news.ycombinator.com/item?id=47531569) · [3](https://news.ycombinator.com/item?id=46053347) · [4](https://news.ycombinator.com/item?id=45442636)
 
 ### fast-agent
 
@@ -104,8 +106,9 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **What it does:** Self-hosted multi-provider chat platform in which MCP servers are configured in librechat.yaml or the UI, including per-user connections and OAuth.
 - **Good at:** Agents and MCP servers in one multi-user interface.
 - **Weak at:** Built for server deployment rather than a single desktop install.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters run LibreChat as a self-hosted front end, often with search tools such as SearXNG or Tavily attached. One praises its UI but says they reach for another tool more often, and another uses it as the chat layer for a work team.
 - **Links:** [Home](https://www.librechat.ai/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50402954) · [2](https://news.ycombinator.com/item?id=50019131) · [3](https://news.ycombinator.com/item?id=49866766) · [4](https://news.ycombinator.com/item?id=49561074)
 
 ### LM Studio
 
@@ -114,8 +117,9 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **What it does:** Desktop app for running local models with a chat UI and a developer API; acts as an MCP host through an mcp.json file, and remote servers can be added by URL.
 - **Good at:** Polished local model runner with a documented MCP host and per-request server options in its API.
 - **Weak at:** Closed source; MCP servers run as local processes with access to files and the network, and the docs warn to install only trusted servers.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters are split on LM Studio. Two urge readers to move to newer stacks, and one suggests Unsloth Desktop for finding better settings, then copying them into LM Studio. An AMD user reports slow generation with full GPU offload and asks why.
 - **Links:** [Home](https://lmstudio.ai/docs/app/mcp)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50821670) · [2](https://news.ycombinator.com/item?id=50821659) · [3](https://news.ycombinator.com/item?id=50760997) · [4](https://news.ycombinator.com/item?id=50759426)
 
 ### mcp-cli (chrishayuk)
 
@@ -134,8 +138,9 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **What it does:** Desktop local-AI app with a Toolbox for MCP and live-context tools, and a sidecar that serves local models through an Ollama-compatible API.
 - **Good at:** Local model management and MCP tools in one desktop app that is free to use.
 - **Weak at:** Closed source; the public docs say little about tool calling for local models specifically.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says the Msty desktop app is pretty good but lacked MCP tool support, and that the newer Msty Studio was then only available with a license.
 - **Links:** [Home](https://msty.ai/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44744183)
 
 ### Open WebUI
 
@@ -144,8 +149,9 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **What it does:** Self-hosted web chat front end for local and API models; since v0.6.31 it can connect directly to Streamable HTTP MCP servers, and stdio servers go through mcpo.
 - **Good at:** Multi-user accounts, model management and a broad set of front-end features in one web app.
 - **Weak at:** Native MCP support is Streamable HTTP only; stdio servers need a bridge.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters run Open WebUI as the front end for local models, often as a Docker container on a home server with llama.cpp or LiteLLM behind it. One calls a customized setup pretty great, and another says it has replaced most of their conversational cloud use.
 - **Links:** [Home](https://openwebui.com/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50698593) · [2](https://news.ycombinator.com/item?id=50604665) · [3](https://news.ycombinator.com/item?id=50594364) · [4](https://news.ycombinator.com/item?id=50562661)
 
 ### oterm
 

@@ -103,8 +103,9 @@ Results from different harnesses only compare when prompts, few-shot settings an
 - **What it does:** Command-line harness that runs a large catalogue of language-model tasks from one config, against local Hugging Face-format checkpoints or a local serving backend, and writes per-task results.
 - **Good at:** Very large task catalogue; reproducible YAML task configs; widely used as a common reference runner.
 - **Weak at:** Setup for many tasks needs care; results depend on prompt templates and few-shot settings, so runs only compare when configs match; some tasks download large or gated datasets.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says it measures output quality, which speed tools such as llama-bench do not, but that it is not built around local runtimes such as Ollama. Others use it to score local or served models, often alongside vLLM.
 - **Links:** [Repo](https://github.com/EleutherAI/lm-evaluation-harness) · [Home](https://pypi.org/project/lm_eval/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49166309) · [2](https://news.ycombinator.com/item?id=48912824) · [3](https://news.ycombinator.com/item?id=47433883) · [4](https://news.ycombinator.com/item?id=39986471)
 
 ### lmms-eval
 

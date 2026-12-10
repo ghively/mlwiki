@@ -604,11 +604,14 @@
      "does": "BERT-based extractive summarizers (PreSumm for training, bert-extractive-summarizer as an easy wrapper that clusters sentence embeddings).",
      "good_at": "Embedding-aware sentence selection that keeps source wording.",
      "weak_at": "Both repos have had no meaningful updates since 2023-2024; small LLMs have taken over.",
-     "people_say": "No recent discussion found.",
+     "people_say": "One commenter says a publisher's team integrated BertSum into an internal summarisation library and described it as state of the art at the time.",
      "links": {
       "repo": "https://github.com/dmmiller612/bert-extractive-summarizer"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22256256"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "textsum",

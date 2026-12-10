@@ -24,11 +24,16 @@
      "does": "A 27B dense model from Qwen that accepts text and image input and produces text, with reasoning and chat modes. Local use is usually through a quantized GGUF build.",
      "good_at": "Image understanding and document reading at a size that fits a 24 GB GPU or a 32 GB unified-memory machine at Q4.",
      "weak_at": "Full-precision weights are far above the local tier, so a quantized build is needed. Long contexts add memory on top of the weights.",
-     "people_say": "",
+     "people_say": "One commenter reports strong results on Ada and SPARK repair and verification for a model that runs on consumer hardware. Another finds it useful for reference and basic code review, but says it could not solve their tasks as a coding agent.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50823715",
+      "https://news.ycombinator.com/item?id=50791490",
+      "https://news.ycombinator.com/item?id=50818774"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

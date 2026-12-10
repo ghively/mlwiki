@@ -81,8 +81,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Kubernetes custom-resource platform that deploys models behind an InferenceService with autoscaling, traffic splitting for canary rollouts and pluggable serving runtimes.
 - **Good at:** Common standard for model deployment on Kubernetes; canary and traffic-split control; many runtimes.
 - **Weak at:** Needs a Kubernetes cluster; not a fit for a single workstation; many components to operate.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says KServe is broader than LLM-only serving, and that llm-d, an LLM-focused alternative, suits only very large setups. Another would rather have a system manage models centrally, with KServe or something else.
 - **Links:** [Home](https://kserve.github.io/website/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44042496) · [2](https://news.ycombinator.com/item?id=47936045)
 
 ### LitServe
 
@@ -91,7 +92,8 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Lightweight Python server in which each model is one class with setup and prediction steps, providing batching, streaming and multi-worker GPU handling.
 - **Good at:** Small code footprint; batching and streaming; suits both classic and neural models.
 - **Weak at:** Smaller ecosystem than Triton or Ray Serve; many 0.x releases, so the interface is still moving.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters point to a tutorial showing how to deploy Llama models with it, including on Apple GPUs.
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41657116) · [2](https://news.ycombinator.com/item?id=41657105)
 
 ### MLflow model serving (mlflow models serve)
 
@@ -110,8 +112,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Model server that loads models from several frameworks (TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL) and serves them over HTTP and gRPC with batching and concurrent model instances.
 - **Good at:** Multi-model, multi-framework serving on one box; dynamic batching; strong on NVIDIA GPUs; mature in production settings.
 - **Weak at:** Configuration is heavy for one small model; best value is on NVIDIA hardware; production support is sold separately through NVIDIA AI Enterprise.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says deploying a model to it was tough, with documentation and config files taking hours, and built a CLI to automate the glue code. Another wrote a guide to scaling it on Kubernetes with GPU metrics, saying complete tutorials were hard to find. A third sees it as a possible production option, especially for its C++ API.
 - **Links:** [Home](https://docs.nvidia.com/deeplearning/triton-inference-server/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40871899) · [2](https://news.ycombinator.com/item?id=46181152) · [3](https://news.ycombinator.com/item?id=39782940)
 
 ### Ray Serve
 
@@ -120,8 +123,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Serving library built on the Ray distributed runtime for online inference, with autoscaling, model composition and request batching across machines.
 - **Good at:** Scales a Python inference app over several GPUs or machines; composes multiple models into one service; supports response streaming.
 - **Weak at:** Needs the Ray runtime and cluster concepts; heavier than a single-process server for one small model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter describes running many models in parallel on Ray in production on KubeRay, using custom resource isolation so batch work does not starve inference replicas. Another suggests running vLLM on top of it with KubeRay.
 - **Links:** [Home](https://ray.io)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47153228) · [2](https://news.ycombinator.com/item?id=48101330)
 
 ### Seldon Core
 
@@ -130,8 +134,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Kubernetes platform for deploying models and inference graphs, with a Python wrapper that exposes a model as a microservice.
 - **Good at:** Inference graphs of several steps; Kubernetes-native deployment; integrates with the Open Inference Protocol.
 - **Weak at:** Kubernetes required; the Business Source License limits some commercial uses without a licence; not a fit for one workstation.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that Seldon Core's license changed from Apache 2.0 to a Business Source License.
 - **Links:** [Home](https://docs.seldon.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=39089970)
 
 ### TensorFlow Serving
 
@@ -140,8 +145,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Model server for TensorFlow SavedModel models with gRPC and REST APIs and model version management.
 - **Good at:** Mature for TensorFlow; versioned models can be swapped without restarting; gRPC and REST interfaces.
 - **Weak at:** Mainly for TensorFlow models; other frameworks need conversion; container-first in practice.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters are split. One praises TensorFlow Serving as nice because it is tightly integrated with TensorFlow, but warns that this couples the serving stack to TensorFlow. Another calls it hard to control and reports heavy tuning needed to match PyTorch serving performance.
 - **Links:** [Home](https://www.tensorflow.org/tfx/guide/serving)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=34400771) · [2](https://news.ycombinator.com/item?id=33291290) · [3](https://news.ycombinator.com/item?id=41704546)
 
 ### MLServer
 
@@ -160,8 +166,9 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 - **What it does:** Model server for PyTorch models with REST and gRPC endpoints, model archive packaging and multi-worker handling.
 - **Good at:** Familiar to PyTorch teams; packages TorchScript and eager models as archives.
 - **Weak at:** Repository archived in August 2025 and the docs carry a limited-maintenance notice; last PyPI release is from September 2024; avoid for new deployments.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that TorchServe was the older, JVM-based option and that a Triton-based setup was nicer. Others list it among practical serving choices for multiple adapters on one LLM backbone, and one team says it uses TorchServe in production to serve embedding models.
 - **Links:** [Home](https://docs.pytorch.org/serve/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43406645) · [2](https://news.ycombinator.com/item?id=41741118) · [3](https://news.ycombinator.com/item?id=37133794)
 
 ## Where to watch
 

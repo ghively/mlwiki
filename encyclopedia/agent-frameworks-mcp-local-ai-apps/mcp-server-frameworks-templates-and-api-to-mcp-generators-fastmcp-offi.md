@@ -78,8 +78,9 @@ No single framework yet covers every 2026-07-28 feature in every language; exten
 - **What it does:** Laravel package for building MCP servers inside a Laravel application, with tools, resources and prompts.
 - **Good at:** Uses Laravel's routing and service container, so existing app code can be exposed as tools; the Laravel docs have a dedicated MCP section.
 - **Weak at:** Tied to the Laravel release line; the package is young compared with the official PHP SDK.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters who use Laravel MCP say it makes running an MCP server inside an existing app very easy, and one uses it in place of a CMS for some projects. Another says it makes adding MCP tools to an existing CRUD app trivial.
 - **Links:** [Repo](https://github.com/laravel/mcp) · [Home](https://laravel.com/docs/13.x/mcp)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49561540) · [2](https://news.ycombinator.com/item?id=49254942)
 
 ### MCP Apps SDK (@modelcontextprotocol/ext-apps)
 

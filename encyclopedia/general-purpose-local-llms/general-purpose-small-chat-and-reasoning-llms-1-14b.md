@@ -54,9 +54,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 12 billion parameter instruction-tuned Gemma 4 model.
 - **Good at:** A mid-size general model that fits a 12 GB or 16 GB card in 4-bit form.
 - **Weak at:** Newer architecture; community tooling is still catching up in some runtimes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that Gemma 4 12B and its QAT builds sometimes loop despite a repeat penalty, and that the older official chat template worked better than later updated templates. Others run 12B builds with llama.cpp on laptops, one calling the app label for small models too conservative.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-12B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-12B](https://huggingface.co/google/gemma-4-12B); others here built on it: [Gemma-4-12B-it AEON Abliterated (K4 biprojection)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#gemma-4-12b-it-aeon-abliterated-k4-biprojection), [Gemma-4-12B-StyleTune](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-12b-styletune), [Gemma 4 12B-it (bf16)](../vision/small-vision-language-models-image-chat.md#gemma-4-12b-it-bf16)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49308155) · [2](https://news.ycombinator.com/item?id=48998371) · [3](https://news.ycombinator.com/item?id=50374705)
 - **Popularity:** 1,766 Hugging Face likes · 1,544,483 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 E2B-it (GGUF)
@@ -66,8 +67,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** The smallest Gemma 4 instruction model, sized for low-memory devices and computers.
 - **Good at:** Very low memory use for chat and short tasks.
 - **Weak at:** Limited depth; long-form output is weaker than the larger members.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter ran the E2B build on a Mac with LiteRT-LM and says it handles image and audio input for a small download. Another says the newer Gemma 4 E2B and E4B look much better than Gemini Nano for on-device use.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48416486) · [2](https://news.ycombinator.com/item?id=47919278)
 
 ### Gemma 4 E4B-it
 
@@ -76,9 +78,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** An instruction-tuned Gemma 4 model with an effective size near 4B, built for on-device use.
 - **Good at:** Chat and light multimodal use in a few gigabytes; a small footprint for its class.
 - **Weak at:** The effective-parameter design means quality is below a dense model of the same file size.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says Gemma 4 E4B QAT ran fast on a GPU but moved to a larger MoE model for better quality, and that the E4B setup is trivial when the GPU is supported. Others use it for photo tagging and headline generation, and one ran it on a Pixel phone through Google's Edge Gallery app and got working code on the first try.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-E4B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-E4B](https://huggingface.co/google/gemma-4-E4B); others here built on it: [OpenVINO model hub on Hugging Face (LLMs, Whisper, Kokoro, rerankers as -ov repos)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-model-hub-on-hugging-face-llms-whisper-kokoro-rerankers-as--ov-repos), [Gemma-4-E4B Godot (bekoozkan)](../mid-size-single-job-llms/engine-verified-language-coders.md#gemma-4-e4b-godot-bekoozkan), [HeliosLM HDL E4B](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#helioslm-hdl-e4b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49744970) · [2](https://news.ycombinator.com/item?id=49267925) · [3](https://news.ycombinator.com/item?id=48197954)
 - **Popularity:** 1,984 Hugging Face likes · 3,782,915 recent downloads · licence on record: apache-2.0
 
 ### Granite 4.0 H Micro
@@ -120,8 +123,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A mixture-of-experts model that activates about 1 billion parameters per token.
 - **Good at:** Fast token generation for its total size on CPU-class hardware.
 - **Weak at:** Custom licence with use conditions; check the licence text before commercial use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter liked LFM2-8B-A1B for its speed on CPU and integrated GPU, and found it good enough for simple offline coding suggestions.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-8B-A1B)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47984754)
 
 ### LFM2.5-1.2B-Instruct
 
@@ -130,9 +134,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 1.2B instruction model in the LFM2.5 generation for devices with little memory.
 - **Good at:** Very small footprint for chat, rewriting and extraction.
 - **Weak at:** Limited reasoning depth; custom licence applies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter is building a tool on LFM2.5-1.2B-Instruct, runs it on the CPU with reasonable performance, and uses it for small problems.
 - **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [LiquidAI/LFM2.5-1.2B-Base](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Base); superseded by [LFM3 family (1.7B, VL-2B, Audio-2B, Omni-2B)](../ecosystems-hubs-catalogs/ollama-library.md#lfm3-family-17b-vl-2b-audio-2b-omni-2b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48545654)
 - **Popularity:** 671 Hugging Face likes · 57,676 recent downloads · licence on record: other
 
 ### OLMo 3 7B Instruct
@@ -152,9 +157,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 14B reasoning model tuned to produce long, checked reasoning traces before its answer.
 - **Good at:** Mathematics and multi-step logic under an MIT licence.
 - **Weak at:** Long reasoning output is slow; less suited to casual chat.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who published GGUF builds says the chat templates were fixed so the --jinja flag is no longer needed to run it locally.
 - **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-4-reasoning-plus)
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/phi-4](https://huggingface.co/microsoft/phi-4)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43853410)
 - **Popularity:** 349 Hugging Face likes · 8,342 recent downloads · licence on record: mit
 
 ### Qwen3-14B
@@ -164,8 +170,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** The 14B dense member of Qwen3, with the same thinking and direct modes.
 - **Good at:** More depth than the 8B model while still fitting a 12 GB or 16 GB card in 4-bit form.
 - **Weak at:** Heavier than the 4B and 8B models; needs room for a long context.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports running Qwen3-14B at a Q3_K_M quant on an RTX 4060 and says it matches what they run locally.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-14B)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48148730)
 
 ### Qwen3-4B
 
@@ -174,9 +181,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A small dense Qwen3 model with thinking and direct modes.
 - **Good at:** Runs on modest hardware and handles everyday chat and simple reasoning.
 - **Weak at:** Shallower reasoning than the 8B and 14B models on hard problems.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One developer says Qwen3-4B is better than expected for a model that small, and says it held up in a meeting where the plan changed midway. Others use it as a frozen text encoder in a small image project and as a local extractor for account balances from PDF statements.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-4B)
 - **Family** (as declared on Hugging Face): others here built on it: [Jan-nano and Osmosis-MCP-4B](../agents-safety/tool-function-calling-small-llms.md#jan-nano-and-osmosis-mcp-4b), [OpenHands critic (4B)](../agents-safety/judges-and-reward-models.md#openhands-critic-4b), [Polaris-4B-Preview](../mid-size-single-job-llms/small-math-reasoners.md#polaris-4b-preview), [Pythagoras-Prover 4B](../mid-size-single-job-llms/theorem-proving-lean-4.md#pythagoras-prover-4b), [Skywork-Reward-V2 larger siblings (Qwen3-1.7B/4B/8B, Llama-3.2-1B/3B, Llama-3.1-8B)](../agents-safety/judges-and-reward-models.md#skywork-reward-v2-larger-siblings-qwen3-17b4b8b-llama-32-1b3b-llama-31-8b), [Pollux-4B-Judge (Russian)](../agents-safety/judges-and-reward-models.md#pollux-4b-judge-russian) and 2 more
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50722126) · [2](https://news.ycombinator.com/item?id=50746237) · [3](https://news.ycombinator.com/item?id=50080975)
 
 ### Qwen3-8B
 
@@ -185,9 +193,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A general dense chat model with a switch between a reasoning mode and a direct answer mode.
 - **Good at:** Broad general chat, multilingual use and tool use at a modest memory cost.
 - **Weak at:** Long reasoning traces are slow on weak hardware; newer families have since replaced it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Two commenters discuss Qwen3-8B as a working model: one uses it to turn natural-language prompts into structured JSON for an image model, and another says the newer Qwen3.5 9B is clearly stronger than Qwen3-8B.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-8B)
 - **Family** (as declared on Hugging Face): others here built on it: [SiliconMind-V1 (4B, 7B, 8B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#siliconmind-v1-4b-7b-8b), [Goedel-Code-Prover 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-code-prover-8b), [Goedel-Prover-V2 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-8b), [OVHaiLLM Qwen-Open-Finance-R-8B and Llama-Open-Finance-8B](../mid-size-single-job-llms/finance-llms.md#ovhaillm-qwen-open-finance-r-8b-and-llama-open-finance-8b), [RetroDFM-R-8B](../mid-size-single-job-llms/chemistry-llms.md#retrodfm-r-8b), [PedagogicalRL-Qwen3-8B (LoRA adapter)](../long-tail-domains/tutoring-and-question-generation.md#pedagogicalrl-qwen3-8b-lora-adapter) and 10 more
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49041672) · [2](https://news.ycombinator.com/item?id=50146572)
 
 ### Qwen3.5-2B
 
@@ -196,9 +205,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A very small Qwen3.5 model for low-memory machines.
 - **Good at:** Light tasks such as rewriting, classification and short answers on modest hardware.
 - **Weak at:** Weak on complex reasoning and long answers.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One developer training Qwen3.5-2B reports that on short prompts it spends much of its thinking budget repeating the question with boilerplate, and that it sometimes loops. Another uses it as the base for training experiments.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-2B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B and 9B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#rynnbrain-11-2b-and-9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50344366) · [2](https://news.ycombinator.com/item?id=50355108)
 - **Popularity:** 500 Hugging Face likes · 4,854,633 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5-4B
@@ -208,9 +218,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A small Qwen3.5 chat model for laptops.
 - **Good at:** Fast everyday chat in a few gigabytes of memory.
 - **Weak at:** Limited depth on long, multi-step problems.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One developer building a local macOS grammar checker reports that Qwen3.5 4B ranked among the stronger local options in their own tests, behind cloud models.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-4B-Base](https://huggingface.co/Qwen/Qwen3.5-4B-Base); others here built on it: [Qwen3.5-4B-SFT-decompiler-O0 (community fine-tune)](../security-ops/neural-decompilation.md#qwen35-4b-sft-decompiler-o0-community-fine-tune), [EnAmouur Qwen3.5-4B BetterNote v1 (French meeting notes)](../documents-text/summarization.md#enamouur-qwen35-4b-betternote-v1-french-meeting-notes), [qwen3.5-4b-memory-v2 (ZeroMem)](../agents-safety/memory-extraction-and-query-expansion.md#qwen35-4b-memory-v2-zeromem), [chart2table-qwen3.5-4b-v1](../documents-text/chart-and-figure-to-data-table.md#chart2table-qwen35-4b-v1), [Transliteration 2.0 (UnimeType)](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#transliteration-20-unimetype), [DR-Tulu2-4B](../agents-safety/memory-extraction-and-query-expansion.md#dr-tulu2-4b) and 15 more
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50721767)
 - **Popularity:** 1,276 Hugging Face likes · 3,014,678 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5-9B
@@ -220,9 +231,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A newer dense Qwen3.5 chat model in the 9B size.
 - **Good at:** Current general chat and reasoning in a single-GPU size; GGUF builds are widely available.
 - **Weak at:** Newer architecture, so runtime support can lag behind older Qwen3 models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter was impressed by non-coding use of a quantized Qwen3.5-9B on a consumer GPU. Another reports that on a laptop NPU its quality is well below frontier models and results cannot be fully trusted, though the slow speed felt acceptable. A third used it as the base for training a decision model.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-9B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-9B-Base](https://huggingface.co/Qwen/Qwen3.5-9B-Base); others here built on it: [scadcoder-qwen3.5-9b](../long-tail-domains/text-to-cad.md#scadcoder-qwen35-9b), [Estragon-9B](../mid-size-single-job-llms/engine-verified-language-coders.md#estragon-9b), [CaptchaKraken v1.2](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchakraken-v12), [Clairic-flash](../documents-text/receipt-and-invoice-extraction-to-json.md#clairic-flash), [Cloudflare Clef Flash (9B)](../agents-safety/decision-pick-one-of-n-encoders.md#cloudflare-clef-flash-9b), [Lumine 2](../robotics-games-simulation/game-playing-and-npc-agents.md#lumine-2) and 10 more
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50514378) · [2](https://news.ycombinator.com/item?id=50604696) · [3](https://news.ycombinator.com/item?id=50443570)
 - **Popularity:** 2,390 Hugging Face likes · 5,354,462 recent downloads · licence on record: apache-2.0
 
 ### SmolLM3-3B
@@ -232,9 +244,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A fully open 3B model with a reasoning mode and long context support, from the SmolLM team.
 - **Good at:** Permissive licence and a small footprint with long-context support.
 - **Weak at:** Smaller than the 7B to 14B models for hard reasoning.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that the llama.cpp support was still an unmerged pull request, so Homebrew and Ollama builds did not run SmolLM3 at first. Another fixed its chat template issues for llama.cpp and shared a run command.
 - **Links:** [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM3-3B)
 - **Family** (as declared on Hugging Face): fine-tuned from [HuggingFaceTB/SmolLM3-3B-Base](https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44507822) · [2](https://news.ycombinator.com/item?id=44504715)
 - **Popularity:** 1,086 Hugging Face likes · 142,179 recent downloads · licence on record: apache-2.0
 
 ### DeepSeek-R1-Distill-Qwen-14B
@@ -244,9 +257,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 14B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.
 - **Good at:** Long chain-of-thought reasoning in a single-GPU size.
 - **Weak at:** Verbose outputs; older generation compared with Qwen3 and Phi-4 reasoning models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that the default 2k context window is too small for coding tasks, so the context length has to be raised manually when running the 14B distill locally.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
 - **Family** (as declared on Hugging Face): others here built on it: [Fathom-R1-14B](../mid-size-single-job-llms/small-math-reasoners.md#fathom-r1-14b), [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau), [DeepCoder-14B-Preview](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#deepcoder-14b-preview), [Light-R1-14B-DS](../mid-size-single-job-llms/small-math-reasoners.md#light-r1-14b-ds)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42868616)
 
 ### DeepSeek-R1-Distill-Qwen-7B
 
@@ -255,9 +269,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A 7B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.
 - **Good at:** Reasoning-style answers on a laptop-class GPU.
 - **Weak at:** Verbose outputs and weaker general chat than newer small models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports a low-cost LoRA fine-tune of this distill. Another runs it through GPT4All on an older Ryzen desktop with 32 GB of RAM and finds answers slow, taking minutes each.
 - **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
 - **Family** (as declared on Hugging Face): others here built on it: [GenPRM (1.5B and 7B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#genprm-15b-and-7b), [Skywork-OR1 (Math-7B, 7B)](../mid-size-single-job-llms/small-math-reasoners.md#skywork-or1-math-7b-7b), [StepFun-Prover-Preview 7B](../mid-size-single-job-llms/theorem-proving-lean-4.md#stepfun-prover-preview-7b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45428857) · [2](https://news.ycombinator.com/item?id=44130763)
 
 ### Gemma 3 12B-it
 
@@ -266,8 +281,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** An earlier 12B Gemma 3 instruction model.
 - **Good at:** Mid-size chat with broad runtime support.
 - **Weak at:** Superseded by Gemma 4 12B; Gemma terms apply.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter runs the Gemma 3 QAT builds at 4B, 12B and 27B in LM Studio on an M1 Max. Another says Gemma 3 is a good conversationalist that tends to hallucinate, while Qwen3 is smarter but less steerable.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-12b-it)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44381684) · [2](https://news.ycombinator.com/item?id=44136016)
 
 ### Gemma 3 4B-it
 
@@ -276,9 +292,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** An earlier small Gemma 3 instruction model with image input.
 - **Good at:** Compact chat model with wide runtime support.
 - **Weak at:** Succeeded by Gemma 4 in the same size class; licence is the Gemma terms, not an OSI licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe Gemma 3 4B as a strong small multimodal model. One runs it on a Jetson Orin Nano and calls it reasonably fast with vision, another says it works well on a 16 GB GPU but slowly on 8 GB, and a third uses the QAT 4-bit build for chat and image recognition in a personal app.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-4b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-4b-pt](https://huggingface.co/google/gemma-3-4b-pt); others here built on it: [NetraEmbed](../retrieval-embeddings/visual-document-retrieval.md#netraembed), [Nemotron Content Safety Reasoning 4B](../agents-safety/safety-and-content-moderation-guards.md#nemotron-content-safety-reasoning-4b), [gemma-3-4b-it-shell-risk (QLoRA adapter)](../agents-safety/shell-command-risk-classification.md#gemma-3-4b-it-shell-risk-qlora-adapter)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45102882) · [2](https://news.ycombinator.com/item?id=44907983) · [3](https://news.ycombinator.com/item?id=47585050)
 - **Popularity:** 1,730 Hugging Face likes · 1,037,991 recent downloads · licence on record: gemma
 
 ### Llama 3.1 8B Instruct
@@ -288,9 +305,10 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** An 8 billion parameter Llama 3.1 instruction model.
 - **Good at:** Mature chat model with the largest ecosystem of fine-tunes and guides.
 - **Weak at:** Superseded in most respects by newer 7B to 9B models; the Llama licence applies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter argues that small models like Llama 3.1 8B have many real uses, pointing to heavy usage on a hosted model router. Another notes that the Llama 3.1 8B LoRA adapters can run locally, but that Ollama and llama.cpp do not load LoRAs directly, so merging the weights first is the easier route.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
 - **Family** (as declared on Hugging Face): others here built on it: [BaronLLM (offensive security)](../security-ops/security-domain-and-offensive-security-llms.md#baronllm-offensive-security), [Selene-1-Mini-Llama-3.1-8B](../agents-safety/judges-and-reward-models.md#selene-1-mini-llama-31-8b), [NatureLM-audio](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#naturelm-audio), [Llasa-8B (bf16)](../speech-audio/voice-cloning-and-expressive-speech.md#llasa-8b-bf16), [LLaMA-Omni (Llama-3.1-8B-Omni, bf16)](../speech-audio/small-audio-llms-and-speech-to-speech.md#llama-omni-llama-31-8b-omni-bf16), [calme-2.3-legalkit-8b](../mid-size-single-job-llms/legal-llms.md#calme-23-legalkit-8b) and 6 more
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47087187) · [2](https://news.ycombinator.com/item?id=44829849)
 
 ### Llama 3.2 3B Instruct
 
@@ -299,8 +317,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** A small Llama 3.2 instruction model for on-device chat.
 - **Good at:** Compact chat with very wide runtime and fine-tune support.
 - **Weak at:** Older model; newer 3B to 4B models in this list are generally stronger for their size. Licence is custom.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says Llama 3.2 3B Instruct is overly sensitive to unrelated prompts and suggests uncensored or abliterated variants. They call tiny models of this kind interesting for text processing and storytelling.
 - **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43341712)
 - **Popularity:** 3,142 Hugging Face likes · 607,488 recent downloads · licence on record: llama3.2
 
 ### Ministral 8B Instruct 2410
@@ -310,8 +329,9 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **What it does:** An 8B edge-oriented instruction model from Mistral AI.
 - **Good at:** Compact chat for local use on modest hardware.
 - **Weak at:** Research-only licence: commercial use needs a separate agreement with Mistral AI.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter criticises the licence, saying the 8B weights are limited to research and non-commercial use, and that an email-for-licence arrangement is a bad sign for indie developers.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Ministral-8B-Instruct-2410)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41860918)
 
 ### Mistral Nemo Instruct 2407
 

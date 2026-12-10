@@ -143,8 +143,9 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Toolkit that helps agents learn from interactions over time, with memory extraction and prompt-refinement helpers for LangGraph-style agents.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** Examples use hosted Anthropic and OpenAI models; local use is not documented on the page. Version is 0.0.x.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who built a TypeScript memory library, says it avoids the Python-heavy overhead of LangMem.
 - **Links:** [Repo](https://github.com/langchain-ai/langmem) · [Home](https://pypi.org/project/langmem/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47856945)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “InMemoryStore keeps memories in process memory—they'll be lost on restart.” [source](https://github.com/langchain-ai/langmem)
 
 ### Letta
@@ -239,8 +240,9 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **What it does:** Context database that unifies agent memory, knowledge retrieval and skills; its setup wizard supports local Ollama among other providers.
 - **Good at:** Open source and self-hostable.
 - **Weak at:** The AGPL-3.0 server licence constrains network-service redistribution; arbitrary OpenAI-compatible endpoints are not stated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who has run OpenViking self-hosted for over six months says it has worked well, and values that it is open source and accepts a bring-your-own LLM and embedding model. Another, looking for shared agent memory, likes that it stores memory as a file-system structure rather than a graph database, though this is a single opinion.
 - **Links:** [Repo](https://github.com/volcengine/OpenViking) · [Home](https://pypi.org/project/openviking/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50412360) · [2](https://news.ycombinator.com/item?id=50780448)
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenViking is an open-source context database for AI agents — one filesystem for everything an agent knows: knowledge, memory, and skills.” “OpenViking organizes context as a virtual filesystem under viking:// instead.” [source](https://github.com/volcengine/OpenViking)
 
 ### QMD (local hybrid search CLI and MCP server)

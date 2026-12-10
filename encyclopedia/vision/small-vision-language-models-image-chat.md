@@ -159,9 +159,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense multimodal Gemma 3; Q4_K_M 16.5 GB (measured). QAT q4_0 build exists.
 - **Good at:** Widely supported across llama.cpp/Ollama/MLX; good multilingual captions.
 - **Weak at:** Older than Gemma 4.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, looking at hosted prices, argues that this model leads the cheapest end of the market on price against quality, a segment they see as overlooked.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-3-27b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B (vision, instruction-tuned)](../mid-size-single-job-llms/mid-size-vision-language-models.md#gemma-3-27b-vision-instruction-tuned)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47618653)
 - **Popularity:** 212 Hugging Face likes · 68,619 recent downloads · licence on record: gemma
 
 ### Gemma 4 12B Unified
@@ -184,9 +185,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Full-precision 12B (Q8_0 is 12.7 GB, so only bf16 is in band).
 - **Good at:** Highest-fidelity 12B for people who dislike quantisation.
 - **Weak at:** Q8 gives nearly the same quality at half the memory.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses the QAT build for photo tagging and headline generation with structured outputs, and another runs it without trouble on a MacBook Air M4 with llama.cpp. Another reports that newer chat templates led to looping in the Gemma 4 family and recommends the template shipped with the original release.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma-4-12B-it](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-12b-it)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49267925) · [2](https://news.ycombinator.com/item?id=48998371) · [3](https://news.ycombinator.com/item?id=49308155)
 - **Popularity:** 985 Hugging Face likes · 2,157,184 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 26B-A4B-it (UD-Q4_K_M, MoE)
@@ -196,9 +198,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE Gemma 4; UD-Q4_K_M 16.9 GB (measured), roughly 19 GB with context.
 - **Good at:** Fast multimodal chat on 24 GB cards.
 - **Weak at:** Fine-grained OCR weaker than the dense 31B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses it as a daily driver on a 16 GB RTX 4080, valuing its speed as a mixture-of-experts model. On a RISC-V single-board computer another reports that it runs slowly but efficiently, at low power.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50337615) · [2](https://news.ycombinator.com/item?id=49151178)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 31B-it (Q4_K_M)
@@ -208,9 +211,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense multimodal Gemma; Q4_K_M 18.3 GB (measured).
 - **Good at:** Multilingual image chat, documents.
 - **Weak at:** Large for 24 GB once context is long.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 E2B and E4B
@@ -411,9 +415,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Vision-capable 24B; Q6_K 19.3 GB, Q8_0 25.1 GB (measured). Q4_K_M is 14.3 GB so only the higher quants are in band.
 - **Good at:** Clean instruction following with image input.
 - **Weak at:** Weaker vision than Qwen3-VL.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256) · [2](https://news.ycombinator.com/item?id=46742667)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### mlx-vlm
@@ -561,9 +566,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE Qwen3-VL; Q4_K_M 18.6 GB (measured).
 - **Good at:** Quick image and video chat on 24 GB.
 - **Weak at:** Less accurate than the dense 32B on hard reasoning.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-VL-32B-Instruct (Q4_K_M)
@@ -585,9 +591,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Full-precision 8B (safetensors total about 17.5 GB, measured).
 - **Good at:** Unquantised vision work on 24 GB GPUs.
 - **Weak at:** Q8 is the better value.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter runs a Q4 build with llama.cpp for OCR and translation in a document archive, and another reports it works well on video. A third says it is not the fastest model, at roughly 15 to 30 seconds per image, but the output is quite good if verbose.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-VL 2B / 4B / 8B](../vision/small-vision-language-models-image-chat.md#qwen3-vl-2b--4b--8b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47619455) · [2](https://news.ycombinator.com/item?id=49858568) · [3](https://news.ycombinator.com/item?id=48117409)
 - **Popularity:** 10 Hugging Face likes · 7,087 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5 0.8B and 2B
@@ -625,9 +632,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Previous-generation dense multimodal Qwen; Q4_K_M file is 16.7 GB (measured on unsloth repo).
 - **Good at:** Image chat and OCR-style reading at 24 GB.
 - **Weak at:** Superseded by Qwen3.6-27B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50789820) · [2](https://news.ycombinator.com/item?id=50755787)
 - **Popularity:** 508 Hugging Face likes · 460,084 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5-35B-A3B (Q4_K_M, MoE)
@@ -637,9 +645,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Earlier MoE multimodal Qwen; Q4_K_M file 22.0 GB (measured).
 - **Good at:** Fast decoding for its size.
 - **Weak at:** Superseded by Qwen3.6-35B-A3B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter finds it fast and reliable for routine copy-and-paste style coding tasks and suggests a fine-tune could suit HTMX work. Another notes that it scores above the newer Qwen3.6 model on some tests.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-35B-A3B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-35b-a3b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49483277) · [2](https://news.ycombinator.com/item?id=49945971)
 - **Popularity:** 874 Hugging Face likes · 463,634 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.6-27B (Q4_K_M)
@@ -649,9 +658,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense natively multimodal image+text model; 16.7 GB Q4_K_M class file (Qwen3.5-27B GGUF measured) plus context.
 - **Good at:** General image chat, documents, charts, screenshots on one 24 GB GPU or 32 GB Mac.
 - **Weak at:** Slow prompt processing on Macs; thinking output is long.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50134730) · [2](https://news.ycombinator.com/item?id=49902883) · [3](https://news.ycombinator.com/item?id=49898703)
 - **Popularity:** 973 Hugging Face likes · 299,980 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.6-35B-A3B (Q4_K_M, MoE)
@@ -661,10 +671,12 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** MoE multimodal model; UD-Q4_K_M file is 22.1 GB (measured), only about 3B active so decoding is fast.
 - **Good at:** Fast image chat on a 32 GB Mac or 24 GB GPU with partial offload.
 - **Weak at:** Tight on 24 GB once context and vision tower are added; all experts must be resident.
+- **What people say:** Commenters report fast generation on modest hardware, including a 16 GB laptop GPU, a 48 GB MacBook used all day for simple tasks, and speculative decoding on a 48 GB laptop. One commenter fine-tuning a grammar-correction adapter says their adapter still trails this model slightly, and another considers it dated now that newer Qwen releases are out.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50806807) · [2](https://news.ycombinator.com/item?id=50786859) · [3](https://news.ycombinator.com/item?id=50783297) · [4](https://news.ycombinator.com/item?id=50757521) · [5](https://news.ycombinator.com/item?id=50635894)
 - **Popularity:** 1,853 Hugging Face likes · 2,029,988 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50757521) · [2](https://news.ycombinator.com/item?id=50589356)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50589356)
 
 ### Qwen3.8-27B
 
@@ -673,9 +685,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** Dense 27B native vision-language model that takes images and video alongside text, with optional thinking mode. The maker calls it a deployment-friendly size in the Qwen3.8 family, built on the Qwen3.5 architecture.
 - **Good at:** Image and video understanding, including diagrams and documents, plus agentic coding and tool use, according to the model card.
 - **Weak at:** Full-precision weights are about 56 GB, so the local footprint depends on a 4-bit GGUF build; the figure given assumes the UD-Q4_K_M file with a 20 percent margin. Image input in GGUF runtimes needs the separate vision projector file.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports strong results on Ada and SPARK repair and verification for a model that runs on consumer hardware. Another finds it useful for reference and basic code review, but says it could not solve their tasks as a coding agent.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B)
 - **Family** (as declared on Hugging Face): others here built on it: [Ternary Bonsai 2.5 27B (GGUF)](../ecosystems-hubs-catalogs/hugging-face-hub.md#ternary-bonsai-25-27b-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50823715) · [2](https://news.ycombinator.com/item?id=50791490) · [3](https://news.ycombinator.com/item?id=50818774)
 
 ### Qwen3.8-27B (UD-Q4_K_M)
 
@@ -684,9 +697,10 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **What it does:** A dense 27B vision-language model from the Qwen3.8 generation that answers questions about images and video. Thinking mode is on by default and can be switched off per request.
 - **Good at:** Image and document chat, diagram questions, and multi-step tasks that mix screenshots or photos with text. Runs from a single quantized GGUF file.
 - **Weak at:** Large for this list: the Q4 file is about 17 GB before context memory is added. Thinking mode makes replies longer.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports strong results on Ada and SPARK repair and verification for a model that runs on consumer hardware. Another finds it useful for reference and basic code review, but says it could not solve their tasks as a coding agent.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) · [Home](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [Ternary Bonsai 2.5 27B (GGUF)](../ecosystems-hubs-catalogs/hugging-face-hub.md#ternary-bonsai-25-27b-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50823715) · [2](https://news.ycombinator.com/item?id=50791490) · [3](https://news.ycombinator.com/item?id=50818774)
 
 ### SenseNova-Loop-9B
 

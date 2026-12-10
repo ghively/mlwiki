@@ -91,12 +91,17 @@
      "does": "A self-hostable workflow automation tool that uses a language model and computer vision to fill in and submit web forms across sites.",
      "good_at": "Packages browser workflows with a visual interface and a server, so non-developers can run them; supports Ollama through LiteLLM.",
      "weak_at": "Heavy to run (server, database and browser); the AGPL-3.0 licence applies to modified network-served copies; anti-bot measures are kept in the paid cloud edition.",
-     "people_say": "",
+     "people_say": "A competitor calls Skyvern neat and says its planning is more robust than similar tools. Another commenter dismisses its cloud browser pitch as Selenium with buzzwords. The project's team says it keeps anti-bot and captcha code closed to avoid abuse.",
      "links": {
       "repo": "https://github.com/Skyvern-AI/skyvern",
       "home": "https://pypi.org/project/skyvern/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39708645",
+      "https://news.ycombinator.com/item?id=41599675",
+      "https://news.ycombinator.com/item?id=41940286"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Scrapling",
@@ -137,12 +142,18 @@
      "does": "An open-source crawler that renders pages in a headless browser and outputs clean Markdown or structured JSON for language-model pipelines.",
      "good_at": "Turns many web pages into LLM-ready text in one run; cross-listed here because it is also a browser-driven research input.",
      "weak_at": "Browser dependency makes it heavier than a plain HTML fetcher; licence could not be confirmed from the pages checked here.",
-     "people_say": "",
+     "people_say": "Commenters use Crawl4AI as a local first-pass scraper for self-hosted chat setups, often alongside SearXNG. One says getting the parts to work together took a lot of glue code, and another complains that Crawl4AI and Firecrawl do not pierce shadow DOM content.",
      "links": {
       "repo": "https://github.com/unclecode/crawl4ai",
       "home": "https://docs.crawl4ai.com"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50402954",
+      "https://news.ycombinator.com/item?id=49244098",
+      "https://news.ycombinator.com/item?id=47874774",
+      "https://news.ycombinator.com/item?id=46887472"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Firecrawl (self-hosted)",
@@ -183,12 +194,17 @@
      "does": "A browser automation library for Chromium, Firefox and WebKit that most browser agents use as their control layer.",
      "good_at": "Reliable, scriptable control of real browsers across three engines; the substrate under many agent projects.",
      "weak_at": "It is a control library, not an agent: planning and the language model must be added by the project using it.",
-     "people_say": "",
+     "people_say": "Commenters use Playwright for scraping and automation where sites offer no export API, and one built a ticket-grabbing tool on a Playwright-based layer. Another points to a Playwright MCP server as a way to let an agent drive a browser.",
      "links": {
       "repo": "https://github.com/microsoft/playwright",
       "home": "https://playwright.dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47020267",
+      "https://news.ycombinator.com/item?id=46204231",
+      "https://news.ycombinator.com/item?id=44515766"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Nanobrowser",
@@ -228,12 +244,16 @@
      "does": "A Python framework that turns natural-language instructions into Selenium or Playwright code, using a world model and an action engine.",
      "good_at": "Early example of generating browser code from text; useful to study the design.",
      "weak_at": "The latest PyPI upload checked is from mid-2024, so it may lag current browsers and models.",
-     "people_say": "",
+     "people_say": "One commenter guesses LaVague is more accurate than selector-based tools because it uses computer vision, at higher resource cost. Another says that because LaVague passes the whole HTML DOM to the model, input token costs can be very high on real sites.",
      "links": {
       "repo": "https://github.com/lavague-ai/LaVague",
       "home": "https://docs.lavague.ai/en/latest/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39711877",
+      "https://news.ycombinator.com/item?id=39708335"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GPT Researcher",
@@ -250,12 +270,18 @@
      "does": "An autonomous research agent that plans sub-questions, searches the web, reads sources and writes a cited report; it has a Python package and a web interface.",
      "good_at": "Produces long cited reports from a single question; pluggable search and model settings.",
      "weak_at": "Its default configuration assumes hosted model and search APIs; the PyPI listing shows no upload after 2024-10, so check the repository for current releases.",
-     "people_say": "",
+     "people_say": "Commenters like GPT Researcher for letting them choose sources, search engines and models, and for extending its prompts and agents. One says a local model connected to it gives reasonable results, and another found it trailed STORM in one comparison, while noting that configuration changes the outcome.",
      "links": {
       "home": "https://docs.gptr.dev",
       "paper": "https://pypi.org/project/gpt-researcher/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46900750",
+      "https://news.ycombinator.com/item?id=43758273",
+      "https://news.ycombinator.com/item?id=43266335",
+      "https://news.ycombinator.com/item?id=42621914"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Local Deep Research",
@@ -274,12 +300,15 @@
      "does": "A Python research assistant that runs iterative searches and summarises results, aimed at running on local models through Ollama and a local SearXNG.",
      "good_at": "Designed for a fully local stack and keeps sources with the report.",
      "weak_at": "Output quality depends on the local model; setup needs both a model server and a search backend.",
-     "people_say": "",
+     "people_say": "One commenter reports that Local Deep Research was easy to run with a local Qwen3 30B model and a local SearXNG. Results improved after raising iterations and context, though a detailed report takes a while. The commenter concludes that the project design mattered more than the model.",
      "links": {
       "repo": "https://github.com/LearningCircuit/local-deep-research",
       "home": "https://pypi.org/project/local-deep-research/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45799137"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Local Deep Researcher (ollama-deep-researcher)",
@@ -366,12 +395,18 @@
      "does": "A self-hosted metasearch engine that queries many public search engines at once and returns results through a web page or a JSON API.",
      "good_at": "The common backend that chat and agent tools call; can run in a small container without a GPU.",
      "weak_at": "Results depend on upstream engines that may throttle or block the server; the AGPL-3.0 licence applies to modified network-served copies.",
-     "people_say": "",
+     "people_say": "Commenters like SearXNG as an ad-free, self-hosted metasearch layer, and one suggests it for less biased results. The main complaint is bot detection: one says it keeps running into search-engine blocks and that the good indexes resist self-hosted metasearch unless users pay for their APIs. Another uses it with Crawl4AI and a paid search API to ground local models.",
      "links": {
       "repo": "https://github.com/searxng/searxng",
       "home": "https://docs.searxng.org/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50384376",
+      "https://news.ycombinator.com/item?id=50388027",
+      "https://news.ycombinator.com/item?id=50402839",
+      "https://news.ycombinator.com/item?id=50610776"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Vane (formerly Perplexica)",
@@ -412,12 +447,15 @@
      "does": "A peer-to-peer search engine that crawls and indexes pages on the user's own machine and can join a shared network, with an intranet mode for local files and servers.",
      "good_at": "Keeps its own index so queries do not go to a third-party engine; can index internal HTTP, FTP and SMB resources.",
      "weak_at": "General-web coverage depends on crawl time and peers; the index needs substantial disk; the peer network is not a fixed service.",
-     "people_say": "",
+     "people_say": "A 2015 commenter doubts YaCy's peer-to-peer design will reach acceptable performance as it scales, pointing to open research problems in distributed information retrieval.",
      "links": {
       "repo": "https://github.com/yacy/yacy_search_server",
       "home": "https://yacy.net/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9732834"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Whoogle Search",
@@ -434,12 +472,18 @@
      "does": "A self-hosted proxy that returns Google results without ads or tracking by fetching and rewriting Google's pages.",
      "good_at": "Simple to run as a container and gives Google-style results to a single user.",
      "weak_at": "Depends on scraping Google, so it breaks whenever Google changes its markup or blocks the server; not a general API for agents.",
-     "people_say": "",
+     "people_say": "Commenters praise Whoogle as a fast, self-hosted, privacy-focused Google front end that returns Google-style results without the clutter. One reports it was affected by a recent breakage.",
      "links": {
       "repo": "https://github.com/benbusby/whoogle-search",
       "home": "https://pypi.org/project/whoogle-search/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33659401",
+      "https://news.ycombinator.com/item?id=33432732",
+      "https://news.ycombinator.com/item?id=32043557",
+      "https://news.ycombinator.com/item?id=45246372"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Marginalia Search",
@@ -456,12 +500,16 @@
      "does": "An independent search engine focused on the non-commercial web, with its own crawler and index, and a self-hostable build.",
      "good_at": "Useful for finding small independent sites that general engines rank low; the code is open.",
      "weak_at": "Full-scale indexing is heavy in storage and memory; a self-hosted instance covers a narrower slice of the web than a metasearch front end.",
-     "people_say": "",
+     "people_say": "One commenter says Marginalia's desktop results have slipped over recent years, after the site was great on desktop but unusable on mobile earlier. Another says recent optimisation work has made ranking the main CPU bottleneck.",
      "links": {
       "repo": "https://github.com/MarginaliaSearch/MarginaliaSearch",
       "home": "https://marginalia.nu"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49865215",
+      "https://news.ycombinator.com/item?id=49234825"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Stract",
@@ -500,12 +548,15 @@
      "does": "A Node.js Model Context Protocol server that exposes a SearXNG instance to an agent as a search tool with pagination and suggestions.",
      "good_at": "Widely used general MCP wrapper; setup is a single environment variable pointing at the SearXNG URL.",
      "weak_at": "Needs a running SearXNG instance; a public instance can log queries.",
-     "people_say": "",
+     "people_say": "One commenter uses mcp-searxng to add search to coding agents and reports few issues.",
      "links": {
       "repo": "https://github.com/ihor-sokoliuk/mcp-searxng",
       "home": "https://registry.npmjs.org/mcp-searxng"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48781984"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "searxng-mcp (PyPI)",
@@ -522,11 +573,15 @@
      "does": "A Python Model Context Protocol server for agents that searches through SearXNG, with optional agent-to-agent server mode.",
      "good_at": "Python-native alternative to the Node wrapper for Python agent stacks.",
      "weak_at": "Needs a running SearXNG instance; the feature set varies by release.",
-     "people_say": "",
+     "people_say": "Commenters report that searxng-mcp works well with coding agents until upstream search providers rate-limit its queries, and one author moved to a self-contained alternative for that reason. Another reports the package does not declare one of its own dependencies, so it needs an extra install flag.",
      "links": {
       "home": "https://pypi.org/project/searxng-mcp/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48783394",
+      "https://news.ycombinator.com/item?id=48782223"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Farfalle",

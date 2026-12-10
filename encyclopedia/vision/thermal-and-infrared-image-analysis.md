@@ -47,9 +47,11 @@ No maintained open general-purpose thermal foundation model or well-documented m
 - **What it does:** The common route to a thermal detector: fine-tune a YOLO model on your own thermal dataset using the CLI or Python API.
 - **Good at:** Small models that run in real time on edge devices.
 - **Weak at:** No thermal-specific models or datasets on the page read; copyleft licence.
+- **What people say:** Practitioners find it relatively easy to fine-tune YOLO models, and one says the models are small enough to train from scratch on consumer hardware in a reasonable time. One commenter asks whether the AGPL licence of the Ultralytics code would extend to code that links with it.
 - **Links:** [Repo](https://github.com/ultralytics/ultralytics)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44167253) · [2](https://news.ycombinator.com/item?id=44462022)
 - **Popularity:** 63,976 GitHub stars · licence on record: AGPL-3.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44462022) · [2](https://news.ycombinator.com/item?id=46752451)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46752451)
 
 ### BasicIRSTD
 

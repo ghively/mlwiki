@@ -74,7 +74,9 @@ No open, widely used model that reliably translates natural-language problems in
 - **What it does:** A Datalog-based language for neurosymbolic programming: logical rules combined with probabilistic or differentiable facts, usable standalone or inside PyTorch training through scallopy.
 - **Good at:** Training neural perception models together with logical rules, for example counting objects by category.
 - **Weak at:** Building needs Rust nightly and the project is small (a few dozen commits shown on the repo page).
+- **What people say:** One commenter places it in the Dyna lineage of weighted logic programming, but as a variant built for differentiable neurosymbolic learning and end-to-end training with neural networks, whereas Dyna is a more general framework.
 - **Links:** [Repo](https://github.com/scallop-lang/scallop)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44930671)
 - **Popularity:** 528 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Scallop is a language based on DataLog that supports differentiable logical and relational reasoning.” [source](https://github.com/scallop-lang/scallop)
 - **Discussions that name it:** [1](https://github.com/scallop-lang/scallop/issues/38) · [2](https://github.com/scallop-lang/scallop/issues/8)

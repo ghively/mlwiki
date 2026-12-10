@@ -39,8 +39,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Open-source automation platform with a visual flow builder, AI agent steps and an installer script, self-hosted with Docker or Kubernetes.
 - **Good at:** Quick self-hosted install with a Docker option; a flow builder that mixes SaaS connectors and code.
 - **Weak at:** Some features sit behind a licence key, so a fully open setup has limits. Local model support depends on the model server configured in the flow.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters compare Activepieces with Zapier and n8n. One notes it is MIT-licensed where n8n is fair-code, and another says it targets the same users as Zapier. A third points to its generous free tier.
 - **Links:** [Home](https://www.activepieces.com/docs)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37274905) · [2](https://news.ycombinator.com/item?id=34728798) · [3](https://news.ycombinator.com/item?id=34724181)
 
 ### Dify
 
@@ -49,8 +50,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Self-hosted app platform for LLM apps, agents and RAG pipelines, with a visual workflow editor, a model-provider layer and an API for each app. The Community Edition is deployed with Docker Compose.
 - **Good at:** A full stack in one deployment: workflows, knowledge base, API and a team admin UI.
 - **Weak at:** The licence is not OSI-approved open source, and the project describes it as source-available with conditions. The full Docker stack is heavy for a laptop, and it needs several supporting services running.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A Dify developer says teams use it to prototype quickly and that non-technical colleagues help with knowledge-base imports and no-code workflow apps. This comes from the maintainer side, not an independent user.
 - **Links:** [Repo](https://github.com/langgenius/dify) · [Home](https://docs.dify.ai/en/getting-started/install-self-hosted/docker-compose)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40127971)
 
 ### Flowise
 
@@ -59,8 +61,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Drag-and-drop builder for LLM chains and agents, served as a Node.js web app that starts with one npm command. Its component library includes a ChatOllama chat-model node for local models.
 - **Good at:** Quick prototyping of retrieval and agent flows on one machine; a documented ChatOllama node; running fully offline with local models and vector stores.
 - **Weak at:** Complex flows become hard to read on a large canvas; the project's own component names change between major versions, so older flows can need edits.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter recommends Flowise, alongside n8n, for quickly building AI experiments with little code. Others argue that visual builders matter less as coding agents take over, and one notes Flowise was acquired by Workday.
 - **Links:** [Repo](https://github.com/FlowiseAI/Flowise) · [Home](https://docs.flowiseai.com/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40845450) · [2](https://news.ycombinator.com/item?id=49179819)
 
 ### Kestra
 
@@ -69,8 +72,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Declarative orchestration engine for data, AI and infrastructure pipelines, defined as YAML and run on a JVM with Docker, VM or JAR installs.
 - **Good at:** Scheduled and event-triggered pipelines that include model calls; auditable YAML flows.
 - **Weak at:** Not chat-first; building an LLM app means writing YAML steps. The JVM and the database add overhead on a small machine.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters place Kestra as a data-pipeline orchestrator, distinct from Temporal, which suits business-process events. One says its declarative YAML approach was chosen over Python-based tools such as Dagster and Prefect, and points to a company case study.
 - **Links:** [Repo](https://github.com/kestra-io/kestra) · [Home](https://kestra.io/docs/installation)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=30815196) · [2](https://news.ycombinator.com/item?id=30794293)
 
 ### Langflow
 
@@ -99,8 +103,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Browser-based flow editor for event-driven wiring of nodes. It has a large public library of community nodes, and AI nodes can be added as ordinary packages.
 - **Good at:** Event and sensor pipelines; running on small single-board computers; a long-established library of community nodes.
 - **Weak at:** No built-in LLM workflow model; AI features depend on third-party packages whose maintenance varies. Flow JSON is hard to review in large diffs.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters praise Node-RED as impressive once learned, useful for building small services entirely in the editor and as a teaching tool. One finds it more accessible than noflo.js, which had a more complicated toolchain.
 - **Links:** [Home](https://nodered.org/docs/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9997190) · [2](https://news.ycombinator.com/item?id=9996068)
 
 ### node-red-contrib-ollama
 
@@ -119,8 +124,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Open-source agent workspace with a visual workflow canvas, integrations and model providers, which the site says can be self-hosted.
 - **Good at:** Visual agent workflows with self-hosting on one machine.
 - **Weak at:** The npm CLI package has not been released since mid-2025, so check the main project for activity before adopting.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe Sim Studio as an open-source clone of n8n. A 2026 thread also covers an allegation that a startup forked it without proper attribution, which commenters treat as a licensing lapse.
 - **Links:** [Home](https://www.sim.ai/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48888655) · [2](https://news.ycombinator.com/item?id=47617535) · [3](https://news.ycombinator.com/item?id=47616019)
 
 ### Windmill
 
@@ -129,8 +135,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Code-first platform that runs scripts and workflows written in several languages, with a web UI built on top. The site describes it as open source and easy to self-host.
 - **Good at:** Turning Python or TypeScript scripts into scheduled jobs and internal apps; Git-based collaboration.
 - **Weak at:** Code-first, so it suits developers more than no-code users. LLM steps need a model server elsewhere.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters are unsure what Windmill is for. One says the site does not make a clear use case obvious, and another says it is more focused on internal tools than on code-first pipelines. Another praises its developer experience and scaling, calling it a modern take on Huginn.
 - **Links:** [Repo](https://github.com/windmill-labs/windmill) · [Home](https://docs.windmill.dev/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=38385048) · [2](https://news.ycombinator.com/item?id=37752911) · [3](https://news.ycombinator.com/item?id=37275135)
 
 ### Rivet (Ironclad)
 
@@ -139,8 +146,9 @@ Few of these tools set resource limits for local models, so the model server mus
 - **What it does:** Visual graph editor for prompts, agents and tool calls, with a TypeScript core library that runs the same graphs in code.
 - **Good at:** Designing prompt and agent graphs visually and running them from code.
 - **Weak at:** The last core library release on npm is from mid-2025, so long-term upkeep is unclear; check before adopting.
-- **What people say:** No community discussion linked yet.
+- **What people say:** In a reply, a Rivet developer says users work in three ways: agents that only need tools, agents with a lightweight V8 or WebAssembly sandbox, and other setups. This comes from the project side, not an independent user.
 - **Links:** [Home](https://rivet.ironcladapp.com/docs)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50382348)
 
 ## Where to watch
 

@@ -50,9 +50,10 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** e3nn is a PyTorch library for building E(3)-equivariant neural networks, meaning networks with Euclidean symmetry. It provides core mathematical operations such as tensor products, spherical harmonics and equivariant linear layers.
 - **Good at:** Gives modular building blocks for equivariant models, including irreps-based linear layers and tensor products that can optionally be compiled with torch.compile. It is documented, with a Colab notebook and citations to the foundational papers.
 - **Weak at:** It is a low-level toolkit rather than a ready-made model, so you must design the architecture yourself. The API is still evolving, with breaking changes between minor versions, and compiled tensor products can be slow on the first calls.
+- **What people say:** Commenters describe e3nn as academic software that is high-level by design, and suggest NVIDIA's cuEquivariance as the better performance baseline.
 - **Links:** [Repo](https://github.com/e3nn/e3nn)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46705109) · [2](https://news.ycombinator.com/item?id=46706520)
 - **Popularity:** 1,295 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46706520) · [2](https://news.ycombinator.com/item?id=46705109)
 
 ### GraphScope
 
@@ -94,9 +95,11 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** Spektral is a Python library for building graph neural networks on top of the Keras API and TensorFlow 2. It provides graph convolutional and pooling layers, graph data containers, loaders, transforms and datasets.
 - **Good at:** Offers many popular GNN layers (GCN, GAT, GraphSAGE, GIN, DiffPool and others) in a simple Keras-style interface, with utilities for batching and transforming graphs. It suits tasks like node classification, molecular property prediction, link prediction and graph generation.
 - **Weak at:** It is tied to TensorFlow and Keras, so PyTorch users are better served elsewhere. The last release was in January 2024.
+- **What people say:** One commenter suggests Spektral as a graph neural network alternative for TensorFlow and Keras users.
 - **Links:** [Repo](https://github.com/danielegrattarola/spektral) · [Home](https://graphneural.network)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=25515188)
 - **Popularity:** 2,404 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=25515188) · [2](https://news.ycombinator.com/item?id=19730607) · [3](https://github.com/danielegrattarola/spektral/issues/42)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=19730607) · [2](https://github.com/danielegrattarola/spektral/issues/42)
 
 ### TensorFlow GNN
 
@@ -138,9 +141,10 @@ Maintenance varies widely; check the last commit before depending on one.
 - **What it does:** StellarGraph is a Python library for machine learning on graphs and networks, built on TensorFlow 2, Keras, Pandas and NumPy. It provides graph algorithms such as GCN, GAT, GraphSAGE and HinSAGE for node and edge representation learning, node classification, link prediction and whole-graph classification.
 - **Good at:** It handles many graph types, including homogeneous, heterogeneous, knowledge graphs and weighted graphs, and its models are ordinary Keras models that work with Pandas and scikit-learn. It ships many narrated example notebooks that make it easy to get started.
 - **Weak at:** It is tied to TensorFlow 2 and Keras and recommends an old Python version (3.6), so it may not suit PyTorch-based workflows or current Python environments. The project is no longer actively maintained, so newer libraries such as PyTorch Geometric or DGL are usually better for current work.
+- **What people say:** One maintainer notes that the library focuses on graphs that fit in memory, because out-of-core data adds caching and data-management complexity.
 - **Links:** [Repo](https://github.com/stellargraph/stellargraph) · [Home](https://stellargraph.readthedocs.io/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=22564851)
 - **Popularity:** 3,067 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=22564851)
 
 ### TorchDrug
 

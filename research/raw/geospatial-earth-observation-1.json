@@ -845,11 +845,15 @@
      "does": "A SAM distilled with masked image pretraining to run faster with a lighter encoder.",
      "good_at": "Lighter than SAM 1 with the same prompting.",
      "weak_at": "Repository untouched since December 2024.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "One commenter shows EfficientSAM combined with YOLO-World in a demo. Another says that, like other SAM variants, it has been slow to get an official TensorFlow Lite or LiteRT port, and suggests ONNX Runtime instead.",
      "links": {
       "repo": "https://github.com/yformer/EfficientSAM"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44147532",
+      "https://news.ycombinator.com/item?id=44155827"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FastSAM",
@@ -867,11 +871,15 @@
      "does": "Segment-everything model built on a YOLOv8 segmenter; much faster than SAM 1 but AGPL-licensed.",
      "good_at": "Speed on modest GPUs; supported as an optional integration in samgeo.",
      "weak_at": "AGPL licence; no updates since mid-2024.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "One commenter reports using FastSAM to split UI screenshots into segments before a language model describes each one, and says this works quite well. Another suggests FastSAM or a YOLO model as a simpler alternative to a heavier tool for finding faces.",
      "links": {
       "repo": "https://github.com/CASIA-LMC-Lab/FastSAM"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40370833",
+      "https://news.ycombinator.com/item?id=40900200"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Microsoft GlobalML Building Footprints",
@@ -2148,11 +2156,15 @@
      "does": "The 3D Earth-specific transformer that first matched traditional forecasts; released as ONNX files that run on CPU or GPU through onnxruntime.",
      "good_at": "Easy ONNX route; the ECMWF ai-models runner supports it.",
      "weak_at": "Non-commercial; wants ERA5 or ECMWF initial fields in a specific format; accuracy drops slightly with ECMWF initial conditions; RAM needs not stated.",
-     "people_say": "No forum thread read for this entry.",
+     "people_say": "One commenter describes Pangu-Weather as essentially a vision transformer with little explicit physics, and finds such simple approaches surprisingly accurate. A developer of an alternative says that Pangu-Weather and similar models need ERA5 data and more than 80GB of GPU memory for inference.",
      "links": {
       "repo": "https://github.com/198808xc/Pangu-Weather"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41139121",
+      "https://news.ycombinator.com/item?id=46655420"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FuXi (and FuXi-2.1)",

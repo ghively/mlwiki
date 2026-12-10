@@ -91,8 +91,9 @@ Hosted-first projects make self-hosting hard to confirm: E2B self-hosting needs 
 - **What it does:** Runs untrusted code in lightweight microVMs built on libkrun, each with its own kernel, started from standard OCI images, with SDKs for several languages.
 - **Good at:** Hardware-level isolation through KVM on Linux or Hypervisor.framework on macOS; ships an MCP server and agent skills for coding agents.
 - **Weak at:** An earlier README labelled the project beta and warned of breaking changes, and no independent security audit was found.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters praise microsandbox. One uses its Go SDK on a Raspberry Pi 5 to spin up disposable sandboxes for agent sessions, and another builds filesystem images from Dockerfiles so that secrets stay inside the VM.
 - **Links:** [Home](https://pypi.org/project/microsandbox/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48694457) · [2](https://news.ycombinator.com/item?id=49477706)
 
 ### Nightona
 
@@ -111,8 +112,9 @@ Hosted-first projects make self-hosting hard to confirm: E2B self-hosting needs 
 - **What it does:** Self-hosted control plane and SDKs that give agents isolated sandboxes for code, commands, files and browsers. The project describes itself as an Agentic AI Foundation project.
 - **Good at:** Docker is the ready runtime and the project says Kubernetes is the scale path; SDKs cover Python, TypeScript, Java, Go, C# and a CLI.
 - **Weak at:** The server package lists Kubernetes as planned rather than ready, so Docker is the tested path for now.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter suggests OpenSandbox as a similar alternative, and another's feature comparison table of local agent sandboxes includes it.
 - **Links:** [Repo](https://pypi.org/project/opensandbox/) · [Home](https://open-sandbox.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49254688) · [2](https://news.ycombinator.com/item?id=47464670)
 
 ### smolagents executors
 
@@ -161,8 +163,9 @@ Hosted-first projects make self-hosting hard to confirm: E2B self-hosting needs 
 - **What it does:** Chat tool that lets a language model write and run code on the local machine, with an optional safe mode that scans generated code.
 - **Good at:** Works with local model servers and offers a safe mode that scans generated code using semgrep, with an option to stop automatic execution.
 - **Weak at:** The docs call safe mode experimental with no safety guarantee and point to Docker for real isolation. The last PyPI release is from 2024-10.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses its Python version as a general terminal helper. Another describes asking it to decrypt a file and run the needed command.
 - **Links:** [Home](https://docs.openinterpreter.com/safety/safe-mode)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49124625) · [2](https://news.ycombinator.com/item?id=43298893)
 
 ## Where to watch
 

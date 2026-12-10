@@ -22,11 +22,14 @@
      "does": "Cache-aware streaming speech recognition model that transcribes audio in many languages with automatic language identification, so it can produce a subtitle track from a video or live feed.",
      "good_at": "Streaming transcription with low latency across a wide set of languages, using a small footprint.",
      "weak_at": "The model card reports word error rates per language and frame size; accuracy varies by language and by audio quality, so check against your own material.",
-     "people_say": "",
+     "people_say": "One commenter used the streaming model locally as the speech engine for a closed-caption overlay on Linux, built with AI help.",
      "links": {
       "hf": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50532784"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -50,11 +53,14 @@
      "does": "Text-to-speech model with voice cloning that produces spoken audio from text, usable as the voice engine for turning long text into an audiobook.",
      "good_at": "Open licence that allows commercial use, and a footprint small enough for a single consumer GPU.",
      "weak_at": "Narration of very long books needs chunking and a driver script; the model itself does not handle chapters or EPUB parsing.",
-     "people_say": "",
+     "people_say": "One commenter fine-tuned it with a LoRA adapter to build a custom voice for an internal assistant, and shared audio demos.",
      "links": {
       "hf": "https://huggingface.co/openbmb/VoxCPM2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49623246"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OmniVoice",
@@ -72,11 +78,16 @@
      "does": "Small multilingual text-to-speech model with voice cloning, covering a very large set of languages, that generates speech from text.",
      "good_at": "Very small footprint and broad language coverage; the model card lists support for many languages.",
      "weak_at": "The weights are non-commercial, so commercial audiobook production is not covered by the licence.",
-     "people_say": "",
+     "people_say": "Commenters call it pretty good and point to its wide language coverage. One is building an open-source studio around it for voice cloning and dubbing.",
      "links": {
       "hf": "https://huggingface.co/k2-fsa/OmniVoice"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50172551",
+      "https://news.ycombinator.com/item?id=47748995",
+      "https://news.ycombinator.com/item?id=48089567"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Fish Audio S2 Pro",
@@ -93,11 +104,15 @@
      "does": "Text-to-speech model with inline control of prosody and emotion, multi-speaker generation and streaming output, trained on many languages.",
      "good_at": "Expressive, multi-speaker narration with fine control of delivery, supported by a streaming inference engine.",
      "weak_at": "Requires a CUDA GPU for practical use, and the research licence restricts commercial use.",
-     "people_say": "",
+     "people_say": "One commenter says it gave some of the best results among several TTS models they tried. A maintainer of a Swift speech toolkit uses it for TTS on a MacBook Pro.",
      "links": {
       "hf": "https://huggingface.co/fishaudio/s2-pro"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49820311",
+      "https://news.ycombinator.com/item?id=48771377"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

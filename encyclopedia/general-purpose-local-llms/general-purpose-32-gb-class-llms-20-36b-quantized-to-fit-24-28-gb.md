@@ -53,8 +53,9 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A 32B dense bilingual chat and coding model from Z.ai.
 - **Good at:** MIT licence and strong general chat and code writing in a 24 GB-class size.
 - **Weak at:** Dense 32B model; newer Z.ai releases in this list are mixture-of-experts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that a different-sized version of this model ran in LM Studio on a 64 GB M2 Max MacBook Pro, and says a particular build may not work on Apple chips.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-4-32B-0414)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45352292)
 - **Popularity:** 488 Hugging Face likes · 12,515 recent downloads · licence on record: mit
 
 ### gpt-oss-20b
@@ -76,9 +77,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A 24B reasoning model from Mistral AI built on Mistral Small 3.2.
 - **Good at:** Reasoning-style answers under Apache-2.0 at a size that fits a 24 GB card.
 - **Weak at:** Reasoning traces add runtime cost; less suited to very short replies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls Magistral Small 2509 pretty neat for its size, citing its reasoning plus multimodality as helpful where context is unclear.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Magistral-Small-2509)
 - **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45642739)
 - **Popularity:** 306 Hugging Face likes · 20,553 recent downloads · licence on record: apache-2.0
 
 ### Mistral Small 3.2 24B Instruct 2506
@@ -100,8 +102,9 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A mixture-of-experts hybrid model from NVIDIA that activates about 3 billion parameters per token.
 - **Good at:** Fast generation for its total size and open weights from a large vendor.
 - **Weak at:** No 4-bit file size could be read from the Hub here, so the footprint is unknown; custom licence applies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls it a very impressive local model that handles tool calling well and works with llama.cpp, VS Code and Roo Code. Another says it is extremely fast on good hardware and quite smart.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46832562) · [2](https://news.ycombinator.com/item?id=46306133)
 - **Popularity:** 832 Hugging Face likes · 493,296 recent downloads · licence on record: other
 
 ### OLMo 3 32B Think
@@ -111,8 +114,9 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A 32B reasoning model from the OLMo 3 family.
 - **Good at:** Long reasoning traces under Apache-2.0 with open training information.
 - **Weak at:** Very long traces are slow; reasoning is not always needed for chat.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One user running it in LM Studio reports that it claimed to have been developed by OpenAI when asked about itself.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/Olmo-3-32B-Think)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46004335)
 
 ### OLMo 3.1 32B Instruct
 
@@ -131,9 +135,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** A mixture-of-experts Qwen3 model with thinking and direct modes that activates about 3 billion parameters per token.
 - **Good at:** Fast generation for its total size; the 4-bit file fits a 24 GB card with room for context.
 - **Weak at:** Total weights still need the full memory; quality per token is below a dense 32B model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter runs it on an 8 GB M1 MacBook Air, slowly, and expects smaller hardware to keep getting better at this. Another built a PC around an older server GPU with plenty of RAM and calls it awesome.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-30B-A3B)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen3-30B-A3B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-30b-a3b-q4_k_m-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50679137) · [2](https://news.ycombinator.com/item?id=50611398)
 
 ### Qwen3-30B-A3B-Instruct-2507
 
@@ -142,9 +147,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **What it does:** An updated non-thinking Qwen3 mixture-of-experts model from the 2507 release.
 - **Good at:** Direct chat and instruction following without long reasoning traces.
 - **Weak at:** Not a reasoning model; hard multi-step problems need the Thinking variant.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter finds it plenty fast for coding work on a laptop-class RTX 5090 with an AWQ 4-bit build. Another tried a Q4 quant for coding and did not find it great, while a third says it is usable but slow on a cheap mini PC.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=46537097) · [3](https://news.ycombinator.com/item?id=46526698)
 - **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-30B-A3B-Thinking-2507

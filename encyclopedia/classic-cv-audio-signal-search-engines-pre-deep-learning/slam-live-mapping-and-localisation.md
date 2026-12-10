@@ -480,10 +480,12 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 - **What it does:** Real-time monocular, stereo and RGB-D SLAM with loop detection and relocalisation; the base for many forks and for OpenVSLAM.
 - **Good at:** Small and easy to read, still used as a teaching baseline.
 - **Weak at:** No inertial support and no multi-map handling; superseded by ORB-SLAM3.
+- **What people say:** One commenter calls ORB-SLAM2 impressive for mapping 3D surroundings in real time from a moving car. Another notes that it only reconstructs feature points, not surfaces, and a third got a fork running on a Raspberry Pi 3B+ for a robot, though slowly and after a long compile.
 - **Links:** [Repo](https://github.com/raulmur/ORB_SLAM2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=30679529) · [2](https://news.ycombinator.com/item?id=30679903) · [3](https://news.ycombinator.com/item?id=17315719)
 - **Popularity:** 10,285 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “ORB-SLAM2 is a real-time SLAM library for Monocular, Stereo and RGB-D cameras that computes the camera trajectory and a sparse 3D reconstruction (in the stereo and RGB-D case with true scale).” [source](https://github.com/raulmur/ORB_SLAM2)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=30679529) · [2](https://news.ycombinator.com/item?id=30679903) · [3](https://github.com/raulmur/ORB_SLAM2/issues/19) · [4](https://github.com/raulmur/ORB_SLAM2/issues/220) · [5](https://github.com/raulmur/ORB_SLAM2/issues/68)
+- **Discussions that name it:** [1](https://github.com/raulmur/ORB_SLAM2/issues/19) · [2](https://github.com/raulmur/ORB_SLAM2/issues/220) · [3](https://github.com/raulmur/ORB_SLAM2/issues/68)
 
 ### VINS-Mono and VINS-Fusion
 

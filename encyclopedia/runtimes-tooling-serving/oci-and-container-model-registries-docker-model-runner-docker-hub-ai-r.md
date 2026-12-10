@@ -59,11 +59,13 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** CLI (kit) that bundles weights, datasets, code, prompts and config into a versioned ModelKit stored in any OCI registry, pullable layer by layer; also supports the ModelPack format.
 - **Good at:** Treating a whole ML project (not just weights) as one signed, versioned OCI artifact.
 - **Weak at:** Policy, scanning and audit features belong to the separate commercial Jozu Hub.
+- **What people say:** Commenters describe KitOps as a CNCF project that packages models, datasets and code as OCI artifacts. One says its advantage over plain Docker is that only the dataset or model needed has to be pulled, and one who explored it praises its local dev mode and Python SDK.
 - **Links:** [Repo](https://github.com/kitops-ml/kitops)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43680735) · [2](https://news.ycombinator.com/item?id=42807185)
 - **Popularity:** 1,455 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “KitOps is a CNCF open source tool for packaging, versioning, and securely sharing AI/ML projects.” [source](https://github.com/kitops-ml/kitops)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “As part of the Kubernetes AI/ML technology stack, KitOps is the preferred solution for packaging, versioning, and managing AI assets in security-conscious enterprises, governments, and cloud operators who need to self-host AI models and agents.” “Teams in regulated industries use KitOps to scan and gate models before they reach production.” [source](https://github.com/kitops-ml/kitops)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41974322) · [2](https://news.ycombinator.com/item?id=42807185)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41974322)
 
 ### ModelPack specification
 
@@ -86,7 +88,9 @@ The registry story is still split between Docker's media types, ModelPack and Ki
 - **What it does:** General OCI registry client for pushing and pulling arbitrary artifacts (including model files) to and from container registries.
 - **Good at:** Plain, registry-agnostic transport for any file type.
 - **Weak at:** No model awareness; you define the layout and metadata yourself.
+- **What people say:** Commenters say storing arbitrary artifacts in OCI registries is now well supported, and point to ORAS as the tool for it. One built an OpenTofu state backend on ORAS, citing fewer moving parts than a separate state service.
 - **Links:** [Repo](https://github.com/oras-project/oras)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37226785) · [2](https://news.ycombinator.com/item?id=47269205)
 - **Popularity:** 2,522 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/oras-project/oras/pull/1199) · [2](https://github.com/oras-project/oras/pull/1483) · [3](https://github.com/oras-project/oras/pull/1514) · [4](https://github.com/oras-project/oras/pull/1163) · [5](https://github.com/oras-project/oras/pull/1767)
 

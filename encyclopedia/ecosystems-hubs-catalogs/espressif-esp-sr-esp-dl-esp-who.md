@@ -117,7 +117,9 @@ No open recipe for training WakeNet models locally and no permissively licensed 
 - **What it does:** ESP-NN supplies optimised neural-network kernels, esp-tflite-micro is TensorFlow Lite for Microcontrollers for ESP chips, and ESP-DSP gives FFT, filters and other classical signal-processing blocks.
 - **Good at:** TFLite Micro compatibility for existing models and classical DSP (FFT, filters) before or instead of a neural net.
 - **Weak at:** ESP-DSP was last pushed in May 2026.
+- **What people say:** Commenters credit esp-nn with well-optimised low-level kernels on the ESP32-S3 vector instructions, and one calls it a good starting point for TinyML work. One commenter who read its code found it aimed more at DSP workloads than at neural networks.
 - **Links:** [Repo](https://github.com/espressif/esp-tflite-micro)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=39025682) · [2](https://news.ycombinator.com/item?id=34226647) · [3](https://news.ycombinator.com/item?id=39039807)
 - **Popularity:** 725 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/espressif/esp-tflite-micro/issues/30) · [2](https://github.com/espressif/esp-tflite-micro/issues/27) · [3](https://github.com/espressif/esp-tflite-micro/issues/108) · [4](https://github.com/espressif/esp-tflite-micro/pull/107)
 

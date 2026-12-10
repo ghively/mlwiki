@@ -77,9 +77,11 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** Android, iOS and macOS app for trying on-device generative models (Gemma, FunctionGemma 270M, EmbeddingGemma) with chat, audio scribe, image questions, agent skills and benchmarking, running on LiteRT-LM.
 - **Good at:** Quickest way to see what a phone can run; good demos of small function-calling models.
 - **Weak at:** Labelled an experimental beta; Android without Google Play needs a side-loaded APK.
+- **What people say:** One commenter uses it on an M1 Max to try the smaller Gemma models, though the QAT variants were missing at the time. Another used a 2.5 GB Gemma 4 build offline on a long flight and found its answers useful, and a third says the latest version works well.
 - **Links:** [Repo](https://github.com/google-ai-edge/gallery)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48986384) · [2](https://news.ycombinator.com/item?id=48985020) · [3](https://news.ycombinator.com/item?id=48028641)
 - **Popularity:** 25,559 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48985020) · [2](https://news.ycombinator.com/item?id=48028641) · [3](https://news.ycombinator.com/item?id=49532931) · [4](https://news.ycombinator.com/item?id=48986384) · [5](https://github.com/google-ai-edge/gallery/issues/280) · [6](https://github.com/google-ai-edge/gallery/issues/64)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49532931) · [2](https://github.com/google-ai-edge/gallery/issues/280) · [3](https://github.com/google-ai-edge/gallery/issues/64)
 
 ### LiteRT-LM
 
@@ -139,9 +141,11 @@ Reliable, vendor-neutral NPU coverage is still missing: each runtime supports a 
 - **What it does:** React Native phone app that runs GGUF models through llama.cpp (llama.rn), Whisper speech input and on-device TTS voices, with Hugging Face search, benchmarks and optional Qualcomm Hexagon or Apple Neural Engine use on supported devices.
 - **Good at:** Free, open, easiest way to run GGUF models on iOS and Android.
 - **Weak at:** Model choice limited by phone memory; web search and remote servers send data off-device when switched on.
+- **What people say:** One commenter calls PocketPal AI a really good app on Android and iOS for running Hugging Face models, and suggests it as a GUI option for people who do not want to use a terminal. Another lists it among established alternatives to a newer phone app.
 - **Links:** [Repo](https://github.com/a-ghorbani/pocketpal-ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44805797) · [2](https://news.ycombinator.com/item?id=49532931)
 - **Popularity:** 9,992 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44805797) · [2](https://news.ycombinator.com/item?id=47653770) · [3](https://news.ycombinator.com/item?id=47022047) · [4](https://news.ycombinator.com/item?id=44903099) · [5](https://news.ycombinator.com/item?id=41946812) · [6](https://github.com/a-ghorbani/pocketpal-ai/issues/55)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47653770) · [2](https://news.ycombinator.com/item?id=47022047) · [3](https://news.ycombinator.com/item?id=44903099) · [4](https://news.ycombinator.com/item?id=41946812) · [5](https://github.com/a-ghorbani/pocketpal-ai/issues/55)
 
 ## Where to watch
 

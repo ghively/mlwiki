@@ -91,8 +91,9 @@ Pruned models usually need a distillation or fine-tuning pass to recover accurac
 - **What it does:** A toolkit for distilling large language models with online and offline workflows and logit compression.
 - **Good at:** Distilling a larger instruct model into a smaller one with a small set of scripts.
 - **Weak at:** Licence must be confirmed from the repository before use. No release evidence after 2024 was found in the sources read.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter points to DistillKit as a project that walks through LLM distillation step by step, as a way to check that the technique works.
 - **Links:** [Repo](https://github.com/arcee-ai/DistillKit) · [Home](https://docs.arcee.ai/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49421979)
 
 ### LLM-Pruner
 
@@ -121,8 +122,9 @@ Pruned models usually need a distillation or fine-tuning pass to recover accurac
 - **What it does:** A one-shot method that removes weights from large language models layer by layer, using second-order information to choose which weights to zero.
 - **Good at:** Pruning a large model to a sparse pattern without retraining it from scratch.
 - **Weak at:** Mostly used as a research baseline. Its speed-up depends on sparse kernels in the runtime.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report that SparseGPT pruning behaves differently across models. One says that on LLaMA, pruning beyond a modest share of weights caused significant losses, while OPT and BLOOM tolerated it better. Another recalls it removing a large share of parameters with little accuracy loss.
 - **Links:** [Paper](https://arxiv.org/abs/2301.00774)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=35806723) · [2](https://news.ycombinator.com/item?id=40358515)
 
 ### SparseML (Neural Magic)
 

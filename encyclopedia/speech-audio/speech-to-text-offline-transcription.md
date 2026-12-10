@@ -123,8 +123,9 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **What it does:** An open-weight speech recognition model for 14 languages. It adds word-level timestamps, spoken-language detection and a choice between verbatim and clean transcripts, and it succeeds the 03-2026 release. A 450M sibling, Cohere Transcribe 2 Nano, is published alongside it.
 - **Good at:** Word-level timestamps and language detection on top of offline transcription, in the 14 listed languages.
 - **Weak at:** Only the 14 languages in the model card are covered, and the card does not describe behaviour on other languages.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report it works fairly well in a noisy room, and one found it very good on a professionally shot Greek video, though they call that a single data point.
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50815435) · [2](https://news.ycombinator.com/item?id=50803285)
 
 ### CrisperWhisper 2.0
 

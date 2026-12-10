@@ -1260,11 +1260,14 @@
      "does": "Free pipeline tool for measuring cells in large image sets with classic image-processing modules; recent versions can call Cellpose and other models.",
      "good_at": "Batch measurement of thousands of images; reproducible pipelines; interpretable.",
      "weak_at": "Pipeline-building takes learning; segmentation modules lag the deep models.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One commenter notes that CellProfiler is open source and was used for a published paper.",
      "links": {
       "repo": "https://github.com/CellProfiler/CellProfiler"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12339424"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "scikit-image thresholding and watershed (classical baseline)",
@@ -1991,11 +1994,16 @@
      "does": "Cross-language library that streams, parses and does basic filtering for dozens of EEG, EMG and ECG headsets (OpenBCI, Muse and others).",
      "good_at": "One API across consumer and research headsets; bindings for many languages.",
      "weak_at": "Acquisition and basic analysis rather than modelling.",
-     "people_say": "No community thread read.",
+     "people_say": "One reviewer of its Java wrapper reports that it leaks file handles and does not check the result of a file delete call. Other commenters ask whether particular headsets, such as Biosemi and Neurosky, are supported.",
      "links": {
       "repo": "https://github.com/brainflow-dev/brainflow"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=27740157",
+      "https://news.ycombinator.com/item?id=27740652",
+      "https://news.ycombinator.com/item?id=32847236"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -2207,11 +2215,14 @@
      "does": "General pose-estimation toolbox with many models including real-time RTMPose; used for animals through animal datasets.",
      "good_at": "Fast real-time models; large model catalogue; Apache licence.",
      "weak_at": "Last push in 2025-08; not designed around lab workflows; more setup for custom keypoints.",
-     "people_say": "No community thread read.",
+     "people_say": "One commenter shared a demo video produced with MMPose.",
      "links": {
       "repo": "https://github.com/open-mmlab/mmpose"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=24716357"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ultralytics YOLO pose",

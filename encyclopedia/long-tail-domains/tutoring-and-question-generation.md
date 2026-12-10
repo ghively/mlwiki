@@ -70,9 +70,10 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.
 - **Good at:** Long context, multilingual text, image input, strong instruction following.
 - **Weak at:** Needs 20+ GB with context; slower than MoE options.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### Gemma-4 E4B tutor fine-tune (WintsWorks)
@@ -184,8 +185,10 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **What it does:** Dense general LLM; 16.7 GB Q4_K_M file plus context.
 - **Good at:** Reasoning, instruction following, multilingual text.
 - **Weak at:** Slower per token than the A3B MoE variants.
+- **What people say:** One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.5-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen35-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50789820) · [2](https://news.ycombinator.com/item?id=50755787)
 - **Popularity:** 508 Hugging Face likes · 460,084 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50343478) · [2](https://news.ycombinator.com/item?id=49165158)
 

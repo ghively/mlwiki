@@ -77,10 +77,12 @@ Cellpose and StarDist remain the two standard local tools; Cellpose-SAM (Cellpos
 - **What it does:** Free pipeline tool for measuring cells in large image sets with classic image-processing modules; recent versions can call Cellpose and other models.
 - **Good at:** Batch measurement of thousands of images; reproducible pipelines; interpretable.
 - **Weak at:** Pipeline-building takes learning; segmentation modules lag the deep models.
+- **What people say:** One commenter notes that CellProfiler is open source and was used for a published paper.
 - **Links:** [Repo](https://github.com/CellProfiler/CellProfiler)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=12339424)
 - **Popularity:** 1,144 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “CellProfiler is a free open-source software designed to enable biologists without training in computer vision or programming to quantitatively measure phenotypes from thousands of images automatically.” [source](https://github.com/CellProfiler/CellProfiler)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=17835809) · [2](https://news.ycombinator.com/item?id=12339424)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=17835809)
 
 ### CellSAM
 

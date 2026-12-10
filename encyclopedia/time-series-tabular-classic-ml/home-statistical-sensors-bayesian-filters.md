@@ -259,7 +259,9 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** A Node service for Raspberry Pis that tracks Bluetooth and other devices by room and reports to Home Assistant over MQTT.
 - **Good at:** Reusing spare Raspberry Pis as room sensors.
 - **Weak at:** Heavier than ESP32 nodes; more recent projects (Bermuda, ESPresense) attract more activity.
+- **What people say:** One commenter suggests room-assistant to someone looking for room-level Bluetooth tracking. Another says it sounds cool but they have not had time to try it.
 - **Links:** [Repo](https://github.com/mKeRix/room-assistant)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37137518) · [2](https://news.ycombinator.com/item?id=30379656)
 - **Popularity:** 1,360 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40182580) · [2](https://github.com/mKeRix/room-assistant/issues/763) · [3](https://github.com/mKeRix/room-assistant/issues/351)
 
@@ -270,9 +272,11 @@ Little pretrained or learned machinery exists for home sensors; most are rule-an
 - **What it does:** A Home Assistant thermostat that adds presets, window and motion handling and a time-proportional control algorithm that adapts to your heating system.
 - **Good at:** Fuses window, presence and power signals into heating decisions; about 1,300 GitHub stars and frequent updates.
 - **Weak at:** Many settings to tune; control algorithm needs calibration.
+- **What people say:** One commenter recommends Versatile Thermostat to Home Assistant users who have room temperature sensors near air-conditioning units, saying it gives very good target temperatures.
 - **Links:** [Repo](https://github.com/jmcollin78/versatile_thermostat)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44632761)
 - **Popularity:** 1,312 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44632761) · [2](https://github.com/jmcollin78/versatile_thermostat/issues/1220)
+- **Discussions that name it:** [1](https://github.com/jmcollin78/versatile_thermostat/issues/1220)
 
 ### HASS-kalman-filter
 

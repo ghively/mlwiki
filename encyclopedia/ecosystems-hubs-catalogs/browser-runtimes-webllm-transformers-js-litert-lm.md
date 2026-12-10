@@ -67,9 +67,11 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** A gallery app that lets people try on-device ML and GenAI use cases and run models locally on a phone.
 - **Good at:** Fastest way to try Gemma and other LiteRT-LM bundles on a phone; about 25.5 thousand GitHub stars.
 - **Weak at:** A showcase, not a general chat client.
+- **What people say:** One commenter uses it on an M1 Max to try the smaller Gemma models, though the QAT variants were missing at the time. Another used a 2.5 GB Gemma 4 build offline on a long flight and found its answers useful, and a third says the latest version works well.
 - **Links:** [Repo](https://github.com/google-ai-edge/gallery)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48986384) · [2](https://news.ycombinator.com/item?id=48985020) · [3](https://news.ycombinator.com/item?id=48028641)
 - **Popularity:** 25,559 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48985020) · [2](https://news.ycombinator.com/item?id=48028641) · [3](https://github.com/google-ai-edge/gallery/issues/280) · [4](https://github.com/google-ai-edge/gallery/issues/64)
+- **Discussions that name it:** [1](https://github.com/google-ai-edge/gallery/issues/280) · [2](https://github.com/google-ai-edge/gallery/issues/64)
 
 ### Kokoro-82M ONNX (Transformers.js)
 
@@ -151,8 +153,9 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** The older WebGL-accelerated JavaScript ML library that hosts MediaPipe, MoveNet, BlazeFace and toxicity models.
 - **Good at:** Mature ecosystem of tiny pre-trained models.
 - **Weak at:** Last push in June 2026; most new work happens in Transformers.js and LiteRT.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe TensorFlow.js as large (one says 10MB+) with a steep learning curve, and one says its API feels unfamiliar to people coming from PyTorch. One commenter adds that it and other browser options are not yet efficient enough for lightweight text tasks.
 - **Links:** [Repo](https://github.com/tensorflow/tfjs)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47254889) · [2](https://news.ycombinator.com/item?id=46812588) · [3](https://news.ycombinator.com/item?id=46366671)
 - **Popularity:** 19,157 GitHub stars · licence on record: Apache-2.0
 
 ### Transformers.js
@@ -189,9 +192,10 @@ No browser-ready catalog filtered by size and task; WebGPU support differs by br
 - **What it does:** A draft browser API that lets pages use NPUs, GPUs and CPUs for neural networks; the TF.js-based polyfill is archived.
 - **Good at:** Potential access to NPUs from the browser.
 - **Weak at:** Not a stable standard; limited browser support.
+- **What people say:** Commenters mention WebNN mostly as a target for hands-on projects, such as one developer implementing the spec on a personal browser-engine branch and another planning to use it in a spreadsheet app. One commenter says WebNN has not gone anywhere and is too restrictive, and prefers ONNX Runtime Web, which has more models and WebGPU support.
 - **Links:** [Repo](https://github.com/webmachinelearning/webnn)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47149618) · [2](https://news.ycombinator.com/item?id=46276146) · [3](https://news.ycombinator.com/item?id=46518011)
 - **Popularity:** 574 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47149618) · [2](https://news.ycombinator.com/item?id=46518011)
 
 ### Whisper tiny.en (Transformers.js)
 

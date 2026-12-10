@@ -127,7 +127,9 @@ No open learned model for configuration drift (for example ranking which changes
 - **What it does:** YAML-defined server validation that checks files, ports, services and packages against expected state.
 - **Good at:** Fast assertion-style checks that fit in CI and health checks.
 - **Weak at:** You must write the expectations.
+- **What people say:** One commenter in a 2018 thread sees no added value in Goss-style server tests, arguing that running Ansible to check for config drift does the same job.
 - **Links:** [Repo](https://github.com/goss-org/goss)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=18050327)
 - **Popularity:** 6,012 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Goss is a YAML based serverspec alternative tool for validating a server's configuration.” “It eases the process of writing tests by allowing the user to generate tests from the current system state.” [source](https://github.com/goss-org/goss)
 - **Discussions that name it:** [1](https://github.com/goss-org/goss/issues/1049)
@@ -173,7 +175,9 @@ No open learned model for configuration drift (for example ranking which changes
 - **What it does:** Agent-based configuration management that converges hosts to declared state and can run in no-op or test mode to show drift; OpenVox is the open implementation of Puppet.
 - **Good at:** Continuous convergence of fleets; report of changed resources.
 - **Weak at:** Needs agents and a server; steep learning curve.
+- **What people say:** Commenters describe Puppet as keeping hosts from drifting from their declared state, in contrast to Ansible, which runs only when invoked. One commenter argues that running Puppet or Ansible on a fixed loop is not always worthwhile and depends on how often a given environment changes.
 - **Links:** [Repo](https://github.com/OpenVoxProject/openvox)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=21577218) · [2](https://news.ycombinator.com/item?id=18053464)
 - **Popularity:** 218 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9448569) · [2](https://news.ycombinator.com/item?id=21391409) · [3](https://news.ycombinator.com/item?id=42789773)
 
@@ -211,10 +215,12 @@ No open learned model for configuration drift (for example ranking which changes
 - **What it does:** The classic file integrity checker with signed policy and database.
 - **Good at:** Historic reference design.
 - **Weak at:** Last pushed in early 2024.
+- **What people say:** Commenters note that Tripwire is packaged in most Linux distributions and suggest it for detecting changes to system files. One commenter observes that on an immutable system such as Fedora Silverblue it is less useful, because system files rarely change, and another says it does not guard against malicious third-party code loaded from a CDN.
 - **Links:** [Repo](https://github.com/Tripwire/tripwire-open-source)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=34389726) · [2](https://news.ycombinator.com/item?id=18025309)
 - **Popularity:** 943 GitHub stars · licence on record: GPL-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Open Source Tripwire ® is a security and data integrity tool for monitoring and alerting on file & directory changes.” “A Tripwire check compares the current filesystem state against a known baseline state, and alerts on any changes it detects.” “The baseline and check behavior are controlled by a policy file, which specifies which files or directories to monitor, and which attributes to monitor on them, such as hashes, file permissions, and ownership.” [source](https://github.com/Tripwire/tripwire-open-source)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=18025309) · [2](https://github.com/Tripwire/tripwire-open-source/issues/48) · [3](https://github.com/Tripwire/tripwire-open-source/issues/11) · [4](https://github.com/Tripwire/tripwire-open-source/issues/42)
+- **Discussions that name it:** [1](https://github.com/Tripwire/tripwire-open-source/issues/48) · [2](https://github.com/Tripwire/tripwire-open-source/issues/11) · [3](https://github.com/Tripwire/tripwire-open-source/issues/42)
 
 ## Where to watch
 

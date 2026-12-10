@@ -927,11 +927,15 @@
      "does": "A real-time metrics anomaly detection system with multi-algorithm ensembles and pattern recognition, reading from Graphite, InfluxDB, Prometheus or VictoriaMetrics, with no per-metric thresholds.",
      "good_at": "Long production history ('11 years' per its own repo description) and runs on a small VPS with no GPU.",
      "weak_at": "Heavy setup; documentation lives separately; Etsy's original repository was archived in 2016.",
-     "people_say": "No forum thread read.",
+     "people_say": "One commenter who evaluated anomaly detectors advises against trying to install Skyline, suggesting that re-implementing its ensemble of simple detectors would get most of the way there. Another, comparing it with the Banshee tool, calls Skyline great work but says its algorithms are simple and its web app a basic results viewer.",
      "links": {
       "repo": "https://github.com/earthgecko/skyline"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8847128",
+      "https://news.ycombinator.com/item?id=10994553"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Luminol",
@@ -2657,11 +2661,14 @@
      "does": "A Java toolkit that detects file types and extracts metadata and text from over a thousand formats; common behind document-search pipelines.",
      "good_at": "Detection plus extraction in one step; server mode for pipelines.",
      "weak_at": "Needs a JVM; heavier than a magic library.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One commenter calls Apache Tika combined with OCR an excellent pairing.",
      "links": {
       "repo": "https://github.com/apache/tika"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9778312"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Siegfried",
@@ -2720,11 +2727,16 @@
      "does": "A firmware analysis tool that scans binary blobs for embedded files, filesystems and compressed data by signature and can extract them.",
      "good_at": "Finding what is inside a firmware image.",
      "weak_at": "Signature scans produce false positives on random data.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Commenters praise it as a useful tool for files embedded inside other files, which works decently well on most such formats. One warns that extracting everything it finds from larger files can produce far more matches than expected, and another used it in a forensic analysis of a phone.",
      "links": {
       "repo": "https://github.com/ReFirmLabs/binwalk"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=28505610",
+      "https://news.ycombinator.com/item?id=22261463",
+      "https://news.ycombinator.com/item?id=22256389"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Magic-number libraries (file-type, infer, mimetype, filetype.py, puremagic)",
@@ -2764,11 +2776,16 @@
      "does": "Reads and writes metadata and identifies the format of a very wide range of media and document files.",
      "good_at": "The deepest metadata reader; identifies by content and extension.",
      "weak_at": "Perl, not a security classifier.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "Commenters use it to strip metadata from photos with a single command, and one used it to pull data out of an iPhoto library. One found that a GPS-removal command also altered a protected thumbnail offset.",
      "links": {
       "repo": "https://github.com/exiftool/exiftool"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=8641575",
+      "https://news.ycombinator.com/item?id=9346195",
+      "https://news.ycombinator.com/item?id=8558687"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Guesslang and vscode-languagedetection",

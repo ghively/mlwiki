@@ -204,8 +204,10 @@ No vendor zoo in this set publishes genuinely open-weight LLMs/VLMs trained or f
 - **What it does:** A Windows-maintained copy of ONNX Runtime that runs ONNX models locally and dynamically downloads vendor execution providers (AMD GPU, NVIDIA NvTensorRtRtx, Intel OpenVINO, Qualcomm QNN, AMD VitisAI, experimental WebGPU) so apps don't have to bundle IHV SDKs; feeds Microsoft's Foundry Local model catalog.
 - **Good at:** letting one ONNX model/app target NPU, GPU or CPU across different Windows PCs without separate builds per vendor SDK; EPs stay centrally updated by Windows rather than the app
 - **Weak at:** NPU and vendor-specific GPU EPs require Windows 11 24H2+ and matching drivers; it is a runtime/EP-management layer, not itself a source of models (models come from Foundry Local, Hugging Face, etc.); each EP carries its own separate licence to accept
+- **What people say:** One commenter describes Windows ML as an inference framework with vendor-agnostic support across CPU, NPU and GPU. Another says Microsoft's recent developer conference focused heavily on local AI and Windows ML.
 - **Links:** [Home](https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50639480) · [2](https://news.ycombinator.com/item?id=50027716) · [3](https://news.ycombinator.com/item?id=48389140)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50027716) · [2](https://news.ycombinator.com/item?id=48389140)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50639480)
 
 ### Arm ML-Zoo
 

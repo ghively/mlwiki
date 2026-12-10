@@ -46,8 +46,9 @@ Few of these tools are tested end to end with small local models through Ollama,
 - **What it does:** Self-improving autonomous agent that creates skills after complex tasks, improves them during use and searches past sessions.
 - **Good at:** Model-agnostic: the official site lists Nous Portal, OpenRouter, OpenAI and your own endpoint, and models are switched with a single command. Ships a single install script for Linux, macOS, WSL2 and Termux.
 - **Weak at:** Whether a fully offline local model works without a hosted provider is not confirmed by the pages read. Third-party reviews describe its security profile as permission-hungry.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter runs Hermes Agent on a virtual machine to publish a site from their notes. Another objects that its background subagents run persistently, which they consider a poor choice if keeping usage down matters.
 - **Links:** [Home](https://hermes-agent.nousresearch.com/docs)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50836056) · [2](https://news.ycombinator.com/item?id=50832197)
 
 ### OpenClaw
 
@@ -56,8 +57,9 @@ Few of these tools are tested end to end with small local models through Ollama,
 - **What it does:** Open-source personal assistant that runs on your own machine through a local Gateway process and answers you in the chat apps you already use.
 - **Good at:** Runs on your hardware with state kept locally; a published secondary source says it can use local GGUF models through Ollama.
 - **Weak at:** Broad permissions for the Gateway mean a misconfigured or publicly exposed instance is a risk; a TechRadar article says execution-focused agents of this kind are not secure by default. Local-model setup is described only by secondary sources so far.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says setup was simple, especially when Codex helped troubleshoot it. Another says it was everywhere two months earlier and has since gone quiet.
 - **Links:** [Repo](https://github.com/openclaw/openclaw) · [Home](https://docs.openclaw.ai/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50817872) · [2](https://news.ycombinator.com/item?id=50804733)
 
 ### OWL (CAMEL)
 
@@ -76,8 +78,9 @@ Few of these tools are tested end to end with small local models through Ollama,
 - **What it does:** Minimal Python library in which agents write and run code to call tools or orchestrate other agents.
 - **Good at:** Small codebase that is easy to read and works with many model back ends.
 - **Weak at:** Licence not confirmed from the metadata read. A library, not a finished agent app, so a user interface must be built around it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who benchmarked several local models says smolagents avoids structured function calling by having the model write code, which helped one model's tool-calling reliability a lot in their tests. Another recommends smolagents as a lightweight option next to heavier frameworks.
 - **Links:** [Hugging Face](https://huggingface.co/smolagents) · [Home](https://huggingface.co/docs/smolagents/index)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47816239) · [2](https://news.ycombinator.com/item?id=46308757)
 
 ### BabyAGI
 
@@ -86,8 +89,9 @@ Few of these tools are tested end to end with small local models through Ollama,
 - **What it does:** Early task-creation and prioritisation loop that became a template for many later agent projects.
 - **Good at:** Historic reference for how a task-list agent loop works.
 - **Weak at:** Superseded by newer frameworks; the npm port was last updated in April 2023 and uses hosted models by default.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says BabyAGI and similar early projects were simply ahead of their time. Another says that, though similar in approach to a later tool, BabyAGI did not work as well.
 - **Links:** [Home](https://registry.npmjs.org/babyagi)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46744391) · [2](https://news.ycombinator.com/item?id=47122190)
 
 ### Open Interpreter
 
@@ -96,8 +100,9 @@ Few of these tools are tested end to end with small local models through Ollama,
 - **What it does:** Lets a language model run code on your machine to carry out tasks in a terminal-style loop, with local model providers such as Ollama, Llamafile, Jan and LM Studio.
 - **Good at:** Long-standing, widely used way to drive a local model with code execution; supports several local providers.
 - **Weak at:** The PyPI release read was 0.4.3 from October 2024, so the package looks stale. Code execution runs on the host unless you sandbox it yourself. The licence changed between versions and the current one must be checked in the repository before use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses its Python version as a general terminal helper. Another describes asking it to decrypt a file and run the needed command.
 - **Links:** [Home](https://pypi.org/project/open-interpreter/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49124625) · [2](https://news.ycombinator.com/item?id=43298893)
 
 ### OpenManus
 
@@ -106,8 +111,9 @@ Few of these tools are tested end to end with small local models through Ollama,
 - **What it does:** Python framework that replicates a general-purpose browser and tool agent, with a main agent, an MCP variant and an experimental multi-agent flow.
 - **Good at:** Simple Python setup, with an MCP mode and a data-analysis agent.
 - **Weak at:** The last PyPI release read is March 2025, so activity looks slow. Many search hits are unofficial forks. Local-model support is not confirmed from the pages read.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter tried it and reports it did not work at the time. Another calls it one of several popular, useful open-source LLM tools from Chinese developers.
 - **Links:** [Home](https://pypi.org/project/openmanus/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46430619) · [2](https://news.ycombinator.com/item?id=43519657)
 
 ## Where to watch
 

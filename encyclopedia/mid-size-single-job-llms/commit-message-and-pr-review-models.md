@@ -45,9 +45,11 @@ No actively maintained open small model trained on real review comments, no eval
 - **What it does:** Reactive CLI that asks several providers at once, including Ollama, for commit messages; also handles Jujutsu and YADM.
 - **Good at:** Fan-out to local and cloud models for comparison.
 - **Weak at:** Quality still depends on the model you choose.
+- **What people say:** One commenter says aicommit2 works great and installs easily through npm, and plans to compare it with another commit-message tool.
 - **Links:** [Repo](https://github.com/tak-bro/aicommit2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45724850)
 - **Popularity:** 530 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45724850) · [2](https://github.com/tak-bro/aicommit2/issues/90)
+- **Discussions that name it:** [1](https://github.com/tak-bro/aicommit2/issues/90)
 
 ### aicommits
 

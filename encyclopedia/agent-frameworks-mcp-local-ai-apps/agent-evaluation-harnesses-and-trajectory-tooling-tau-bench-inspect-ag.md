@@ -133,8 +133,9 @@ No single open harness covers web, desktop, terminal and security tasks together
 - **What it does:** Official Python evaluation harness that builds per-task containers and checks candidate code patches against each repository's tests. Tool only; this entry carries no scores.
 - **Good at:** Reproducible container evaluation of model-written patches under the official procedure.
 - **Weak at:** Needs Docker and a large amount of disk for the per-task images, and runs are slow on modest hardware.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter built a simple A/B comparison tool on top of the official harness, running it in Docker on a few bundled Lite tasks.
 - **Links:** [Home](https://swebench.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48585494)
 
 ### tau2-bench
 
@@ -143,8 +144,9 @@ No single open harness covers web, desktop, terminal and security tasks together
 - **What it does:** Simulation harness that runs a tool-using agent against a simulated user in airline, retail and telecom customer service domains, with policies, tools and scripted tasks.
 - **Good at:** Clear domain structure of policy, tools and tasks, and a CLI with a result viewer.
 - **Weak at:** The simulated user also needs a model, and the documented examples use hosted model names, so local OpenAI-compatible support was not confirmed. Results from versions below 1.0.1 are not comparable with later ones, and the successor project has been renamed in its README.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter argues tau2-bench is flawed, since a perfect score is impossible unless its tasks end up in training data, and points to an open issue on the repository.
 - **Links:** [Repo](https://github.com/sierra-research/tau2-bench) · [Paper](https://arxiv.org/abs/2506.07982)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46118413)
 
 ### Terminal-Bench
 
@@ -153,8 +155,9 @@ No single open harness covers web, desktop, terminal and security tasks together
 - **What it does:** Benchmark of hard command-line tasks in which an agent works in a container and a test script then checks the resulting state.
 - **Good at:** Tasks come from real terminal work and are checked by container state rather than by a model's judgement.
 - **Weak at:** Results depend on the agent, model and harness together, so one harness's numbers do not carry over to another. The licence and task-data terms were not confirmed.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters question the benchmark. One links an external review calling it flawed, another finds the score spread odd, with large models scoring far above small ones, and a third suspects frontier models were tuned for it.
 - **Links:** [Paper](https://arxiv.org/abs/2601.11868) · [Home](https://www.tbench.ai/news/announcement)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50752407) · [2](https://news.ycombinator.com/item?id=50750319) · [3](https://news.ycombinator.com/item?id=50813319)
 
 ### WebArena
 
@@ -163,8 +166,9 @@ No single open harness covers web, desktop, terminal and security tasks together
 - **What it does:** Self-hosted set of four web applications in Docker containers (shopping, forums, code hosting and content management) with gym-style APIs for web agents.
 - **Good at:** Reproducible self-hosted websites, and the project notes a machine image with the sites preinstalled.
 - **Weak at:** Needs Docker and several site containers. Recent maintenance activity and the licence were not checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says WebArena is easier to game than a newer benchmark built with sites that resist automation.
 - **Links:** [Repo](https://github.com/web-arena-x/webarena) · [Paper](https://arxiv.org/abs/2307.13854v2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48179665)
 
 ### AgentOps
 

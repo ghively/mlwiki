@@ -88,12 +88,15 @@
      "does": "Simulation harness that runs a tool-using agent against a simulated user in airline, retail and telecom customer service domains, with policies, tools and scripted tasks.",
      "good_at": "Clear domain structure of policy, tools and tasks, and a CLI with a result viewer.",
      "weak_at": "The simulated user also needs a model, and the documented examples use hosted model names, so local OpenAI-compatible support was not confirmed. Results from versions below 1.0.1 are not comparable with later ones, and the successor project has been renamed in its README.",
-     "people_say": "",
+     "people_say": "One commenter argues tau2-bench is flawed, since a perfect score is impossible unless its tasks end up in training data, and points to an open issue on the repository.",
      "links": {
       "paper": "https://arxiv.org/abs/2506.07982",
       "repo": "https://github.com/sierra-research/tau2-bench"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46118413"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenHands benchmarks evaluation harness",
@@ -136,11 +139,14 @@
      "does": "Official Python evaluation harness that builds per-task containers and checks candidate code patches against each repository's tests. Tool only; this entry carries no scores.",
      "good_at": "Reproducible container evaluation of model-written patches under the official procedure.",
      "weak_at": "Needs Docker and a large amount of disk for the per-task images, and runs are slow on modest hardware.",
-     "people_say": "",
+     "people_say": "One commenter built a simple A/B comparison tool on top of the official harness, running it in Docker on a few bundled Lite tasks.",
      "links": {
       "home": "https://swebench.com"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48585494"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Harbor",
@@ -180,12 +186,17 @@
      "does": "Benchmark of hard command-line tasks in which an agent works in a container and a test script then checks the resulting state.",
      "good_at": "Tasks come from real terminal work and are checked by container state rather than by a model's judgement.",
      "weak_at": "Results depend on the agent, model and harness together, so one harness's numbers do not carry over to another. The licence and task-data terms were not confirmed.",
-     "people_say": "",
+     "people_say": "Commenters question the benchmark. One links an external review calling it flawed, another finds the score spread odd, with large models scoring far above small ones, and a third suspects frontier models were tuned for it.",
      "links": {
       "paper": "https://arxiv.org/abs/2601.11868",
       "home": "https://www.tbench.ai/news/announcement"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50752407",
+      "https://news.ycombinator.com/item?id=50750319",
+      "https://news.ycombinator.com/item?id=50813319"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BrowserGym",
@@ -343,12 +354,15 @@
      "does": "Self-hosted set of four web applications in Docker containers (shopping, forums, code hosting and content management) with gym-style APIs for web agents.",
      "good_at": "Reproducible self-hosted websites, and the project notes a machine image with the sites preinstalled.",
      "weak_at": "Needs Docker and several site containers. Recent maintenance activity and the licence were not checked.",
-     "people_say": "",
+     "people_say": "One commenter says WebArena is easier to game than a newer benchmark built with sites that resist automation.",
      "links": {
       "paper": "https://arxiv.org/abs/2307.13854v2",
       "repo": "https://github.com/web-arena-x/webarena"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48179665"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -455,11 +469,15 @@
      "does": "Runs untrusted code in lightweight microVMs built on libkrun, each with its own kernel, started from standard OCI images, with SDKs for several languages.",
      "good_at": "Hardware-level isolation through KVM on Linux or Hypervisor.framework on macOS; ships an MCP server and agent skills for coding agents.",
      "weak_at": "An earlier README labelled the project beta and warned of breaking changes, and no independent security audit was found.",
-     "people_say": "",
+     "people_say": "Commenters praise microsandbox. One uses its Go SDK on a Raspberry Pi 5 to spin up disposable sandboxes for agent sessions, and another builds filesystem images from Dockerfiles so that secrets stay inside the VM.",
      "links": {
       "home": "https://pypi.org/project/microsandbox/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48694457",
+      "https://news.ycombinator.com/item?id=49477706"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenSandbox",
@@ -477,12 +495,16 @@
      "does": "Self-hosted control plane and SDKs that give agents isolated sandboxes for code, commands, files and browsers. The project describes itself as an Agentic AI Foundation project.",
      "good_at": "Docker is the ready runtime and the project says Kubernetes is the scale path; SDKs cover Python, TypeScript, Java, Go, C# and a CLI.",
      "weak_at": "The server package lists Kubernetes as planned rather than ready, so Docker is the tested path for now.",
-     "people_say": "",
+     "people_say": "One commenter suggests OpenSandbox as a similar alternative, and another's feature comparison table of local agent sandboxes includes it.",
      "links": {
       "home": "https://open-sandbox.ai",
       "repo": "https://pypi.org/project/opensandbox/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49254688",
+      "https://news.ycombinator.com/item?id=47464670"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LLM Sandbox",
@@ -616,11 +638,15 @@
      "does": "Chat tool that lets a language model write and run code on the local machine, with an optional safe mode that scans generated code.",
      "good_at": "Works with local model servers and offers a safe mode that scans generated code using semgrep, with an option to stop automatic execution.",
      "weak_at": "The docs call safe mode experimental with no safety guarantee and point to Docker for real isolation. The last PyPI release is from 2024-10.",
-     "people_say": "",
+     "people_say": "One commenter uses its Python version as a general terminal helper. Another describes asking it to decrypt a file and run the needed command.",
      "links": {
       "home": "https://docs.openinterpreter.com/safety/safe-mode"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49124625",
+      "https://news.ycombinator.com/item?id=43298893"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Codex CLI sandbox",

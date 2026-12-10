@@ -73,8 +73,9 @@ No single protocol covers identity, discovery, task exchange and UI events toget
 - **What it does:** Python server and client library for the A2A protocol, so a local agent can expose an A2A endpoint or call remote A2A agents.
 - **Good at:** Runs fully on a laptop, no hosted service needed; maintained alongside the specification.
 - **Weak at:** Licence shown on the package page is blank, so check the repository before redistributing. Local model use is not part of the SDK itself.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter tracks the SDK's download counts and says they trail MCP's by a wide margin, though enterprises tend to make agents A2A compatible to use them on orchestration platforms.
 - **Links:** [Home](https://pypi.org/project/a2a-sdk/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48593380)
 
 ### AG-UI protocol (ag-ui-protocol Python SDK)
 
@@ -83,8 +84,9 @@ No single protocol covers identity, discovery, task exchange and UI events toget
 - **What it does:** Event-stream protocol between an agent backend and a user interface: text, tool calls, state changes and requests for human input are sent as one ordered JSON event sequence over HTTP.
 - **Good at:** Framework-agnostic: the event stream can sit in front of different agent frameworks, and it is designed to work alongside MCP and A2A.
 - **Weak at:** It is a transport for UI events, not a model runner. The Python package listing has no description or licence field of its own.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter has built a React implementation of the protocol, and says another team's solution looks more polished.
 - **Links:** [Home](https://pypi.org/project/ag-ui-protocol/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45501938)
 
 ### Agent Client Protocol (ACP, Zed Industries)
 
@@ -93,8 +95,9 @@ No single protocol covers identity, discovery, task exchange and UI events toget
 - **What it does:** Standard for an editor to start and talk to a coding agent as a subprocess, using JSON-RPC 2.0 over stdin and stdout. Editors such as Zed and JetBrains IDEs support it.
 - **Good at:** Lets one coding agent work in several editors without custom plugins; it sits beside MCP, which connects agents to tools.
 - **Weak at:** Remote transports were still in development in the material found. Not every local coding harness implements it yet.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter is glad to see a coding-agent product support it, and another suggests it as a way to support more agent harnesses. A third says editor extensions use ACP servers from its registry, since VS Code cannot easily run Go-based extensions.
 - **Links:** [Home](https://zed.dev/acp)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50785599) · [2](https://news.ycombinator.com/item?id=50753047) · [3](https://news.ycombinator.com/item?id=49955561)
 
 ### Agent Network Protocol (ANP) SDK, AgentConnect (anp)
 
@@ -123,8 +126,9 @@ No single protocol covers identity, discovery, task exchange and UI events toget
 - **What it does:** Open specification for agents to discover each other, exchange tasks and stream results over HTTP, using agent cards that describe capabilities.
 - **Good at:** Neutral governance under the Linux Foundation and wide adoption by cloud platforms; IBM ACP merged into it.
 - **Weak at:** A specification, not a runtime: you still choose an agent framework and a model server. Security and identity details depend on each implementation.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter maintains a curated list of A2A resources and says the protocol is new, with resources scattered and production examples and monitoring tools lacking.
 - **Links:** [Home](https://a2a-protocol.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44182096)
 
 ### Eclipse LMOS (LMOS Protocol and platform)
 

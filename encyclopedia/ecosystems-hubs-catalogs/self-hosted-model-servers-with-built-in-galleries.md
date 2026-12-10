@@ -40,8 +40,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A Docker-integrated runner that pulls packaged models and serves them through a local, OpenAI-compatible endpoint.
 - **Good at:** Familiar workflow for people who already use Docker, with a model catalogue on Docker Hub.
 - **Weak at:** Container images for CUDA variants carry NVIDIA base-layer terms in addition to the project licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter praises Docker Model Runner for being built on llama.cpp, which they see as a better base than Ollama's. Another notes that Apple GPU use is possible from containers through Docker's vLLM Metal backend.
 - **Links:** [Repo](https://github.com/docker/model-runner) · [Home](https://docs.docker.com/ai/model-runner/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47089908) · [2](https://news.ycombinator.com/item?id=48530275)
 - **Popularity:** 670 GitHub stars · licence on record: Apache-2.0
 
 ### Jan (desktop app and model hub)
@@ -74,8 +75,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A single-file packaging of a model with a built-in runtime; the file runs on several operating systems without an install step.
 - **Good at:** Portable one-file distribution that is easy to hand to someone else.
 - **Weak at:** Each file is one model, so the gallery is a set of separate downloads rather than a managed library.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One 2023 commenter hopes llamafiles become a standard way to distribute local models. A 2024 commenter lists llamafile alongside Ollama as a self-hosting option.
 - **Links:** [Repo](https://github.com/mozilla-ai/llamafile) · [Home](https://mozilla-ai.github.io/llamafile/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=38822935) · [2](https://news.ycombinator.com/item?id=40882722)
 - **Popularity:** 26,767 GitHub stars
 
 ### llmfit
@@ -98,8 +100,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A desktop app with a model catalogue that downloads and runs local models and exposes a local server.
 - **Good at:** Clear catalogue with size and format hints and a local server for other tools.
 - **Weak at:** Closed source, so the runtime cannot be audited or rebuilt; the licence is freeware, not open source.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Several 2026 commenters say LM Studio is out of date and suggest newer stacks or Unsloth Desktop, which one says is better at finding settings that fit the hardware. One user reports slow generation with a large model fully offloaded to the GPU.
 - **Links:** [Repo](https://github.com/lmstudio-ai/lmstudio-js) · [Home](https://lmstudio.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50821670) · [2](https://news.ycombinator.com/item?id=50821659) · [3](https://news.ycombinator.com/item?id=50760997) · [4](https://news.ycombinator.com/item?id=50759426)
 
 ### LocalAI
 
@@ -121,8 +124,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A local model server with a public model library; a single command downloads a quantized model and serves it over a local API.
 - **Good at:** Simple pull-and-run workflow and a large public library of tagged models.
 - **Weak at:** Library entries are repackaged copies, so the upstream licence and the exact quantization must be checked on each page.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters praise Ollama's organisation and user experience, arguing it is more than a thin layer over llama.cpp. One simply calls self-hosted Ollama the best option.
 - **Links:** [Repo](https://github.com/ollama/ollama) · [Home](https://ollama.com/library)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40192852) · [2](https://news.ycombinator.com/item?id=49699736)
 - **Popularity:** 188,919 GitHub stars · licence on record: MIT
 
 ### RamaLama
@@ -132,8 +136,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A command-line tool that pulls models from several registries and runs them in a container or on the host with a matching runtime.
 - **Good at:** Pulls from multiple model registries with one tool and picks a runtime for the local hardware.
 - **Weak at:** Depends on container tooling for the isolated path; the list of supported runtimes changes between releases.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe RamaLama as a container-based alternative to Ollama from the Podman team. One found that a small model ran with uvx on Fedora without fuss, another reports it working on AMD hardware, and a third hit a startup error on first run.
 - **Links:** [Repo](https://github.com/containers/ramalama) · [Home](https://ramalama.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45386193) · [2](https://news.ycombinator.com/item?id=46196716) · [3](https://news.ycombinator.com/item?id=47790142)
 - **Popularity:** 3,124 GitHub stars · licence on record: MIT
 
 ### Xinference (Xorbits Inference)
@@ -153,8 +158,9 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 - **What it does:** A desktop runner with a curated model list and a local document feature for question answering over files.
 - **Good at:** Runs on ordinary CPUs and includes a short, curated list of models.
 - **Weak at:** The curated list is small and updated less often than the larger hubs.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters place GPT4All in a crowded group of desktop local-model apps that largely wrap llama.cpp, alongside Jan, LM Studio and PocketPal. One who tried it says it was not suitable for their needs, without giving details.
 - **Links:** [Repo](https://github.com/nomic-ai/gpt4all) · [Home](https://www.nomic.ai/gpt4all)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47519359) · [2](https://news.ycombinator.com/item?id=47705602)
 - **Popularity:** 77,333 GitHub stars · licence on record: MIT
 
 ### OpenLLM (BentoML)

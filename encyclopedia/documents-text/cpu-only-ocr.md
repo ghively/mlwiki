@@ -255,7 +255,9 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 - **What it does:** Packaged CRAFT detector and Keras CRNN recogniser for scene text.
 - **Good at:** Simple API for scene text in TensorFlow projects.
 - **Weak at:** Last push September 2025; TensorFlow-bound.
+- **What people say:** In one OCR comparison on mixed 1960s documents, one commenter ranks keras-ocr near the bottom, well behind the cloud services and especially weak on handwriting. Another, who is the package's developer, suggests it for turning word boxes into paragraphs if a deep-learning approach is acceptable.
 - **Links:** [Repo](https://github.com/faustomorales/keras-ocr)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43048326) · [2](https://news.ycombinator.com/item?id=23273076)
 - **Popularity:** 1,471 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “It provides a high level API for training a text detection and OCR pipeline.” [source](https://github.com/faustomorales/keras-ocr)
 - **Discussions that name it:** [1](https://github.com/faustomorales/keras-ocr/issues/117) · [2](https://github.com/faustomorales/keras-ocr/issues/63)

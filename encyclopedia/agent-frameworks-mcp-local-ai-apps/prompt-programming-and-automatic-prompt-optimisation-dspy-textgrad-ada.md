@@ -38,8 +38,9 @@ There is no standard metric for prompt quality, so results depend entirely on th
 - **What it does:** A PyTorch-style library in which prompts and few-shot examples are parameters that an optimiser tunes, covering chatbot, retrieval and agent pipelines. Its paper describes the LLM-AutoDiff method.
 - **Good at:** One API for zero-shot prompt tuning and few-shot tuning across chat, retrieval and agent workflows.
 - **Weak at:** Fewer third-party examples than DSPy in the sources checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports building an open-source product on AdalFlow, with automatic prompt optimization planned. Another says a method discussed in the thread was implemented in AdalFlow.
 - **Links:** [Repo](https://pypi.org/pypi/adalflow/json) · [Paper](https://arxiv.org/abs/2501.16673) · [Home](https://adalflow.sylph.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42966648) · [2](https://news.ycombinator.com/item?id=42861816)
 
 ### DSPy
 
@@ -48,8 +49,9 @@ There is no standard metric for prompt quality, so results depend entirely on th
 - **What it does:** A framework that writes a model pipeline as declarative modules with typed signatures, then compiles it by optimising instructions and examples against a metric. Optimisers include MIPROv2, and GEPA is available in the same package.
 - **Good at:** Repeatable tuning of multi-step pipelines against a metric; models can be swapped with less prompt rewriting.
 - **Weak at:** Learning curve for the module and signature model, and optimiser runs make many model calls.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who says they helped create DSPy, calls a recent security application of DSPy with GEPA the most exciting of their work. Another describes DSPy as working like a compiler: a task is defined as a typed signature with examples or a metric, and the framework manages how it is run. A third says they were long skeptical of the group's approach of using LLMs to optimize LLMs.
 - **Links:** [Repo](https://pypi.org/pypi/dspy/json) · [Paper](https://arxiv.org/abs/2310.03714) · [Home](https://dspy.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50777696) · [2](https://news.ycombinator.com/item?id=50602301) · [3](https://news.ycombinator.com/item?id=50343731)
 
 ### GEPA
 
@@ -78,8 +80,9 @@ There is no standard metric for prompt quality, so results depend entirely on th
 - **What it does:** Wraps a model client so responses are parsed into Pydantic models, and validation errors trigger automatic retries. Cross-listed from the structured-output category.
 - **Good at:** Reliable typed outputs from any OpenAI-compatible local server.
 - **Weak at:** Not an optimiser; it enforces shape but does not tune the prompt.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports using Instructor to force model output into a predefined Pydantic model, and says the output is guaranteed to fit that model.
 - **Links:** [Repo](https://pypi.org/pypi/instructor/json) · [Home](https://python.useinstructor.com/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46349308)
 
 ### APE (Automatic Prompt Engineer)
 
@@ -118,8 +121,9 @@ There is no standard metric for prompt quality, so results depend entirely on th
 - **What it does:** A package that generates, mutates and evaluates candidate prompts for a task with an LLM, and writes results to a JSON file.
 - **Good at:** Automatic generation and scoring of prompt candidates from a task description.
 - **Weak at:** Latest PyPI release is from November 2023; its documentation was not reviewed.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter cites the paper's cost comparison and says the best choice depends on the problem.
 - **Links:** [Repo](https://pypi.org/pypi/promptwizard/json)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44185426)
 
 ### TextGrad
 
@@ -128,8 +132,9 @@ There is no standard metric for prompt quality, so results depend entirely on th
 - **What it does:** Frames model feedback as textual gradients that flow backward through a computation graph to update prompts and other text variables.
 - **Good at:** Optimising a whole chain of prompts with a single feedback signal.
 - **Weak at:** Depends on a strong feedback model; the latest PyPI release is from March 2025.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter argues that automated optimizers such as TextGrad or DSPy are the real way to engineer prompts. Another says they are studying TextGrad's papers for a similar project.
 - **Links:** [Repo](https://pypi.org/pypi/textgrad/json) · [Paper](https://arxiv.org/abs/2406.07496)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45134956) · [2](https://news.ycombinator.com/item?id=44179464)
 
 ## Where to watch
 

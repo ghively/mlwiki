@@ -45,8 +45,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A vLLM-based serving engine with an OpenAI-compatible API, extra quantization formats and sampling options; its PyPI package now says it was renamed to Sonar and should be installed with the official Sonar installer.
 - **Good at:** Serving quantized models with many sampler options and an OpenAI-style API to multiple clients.
 - **Weak at:** The name changed, so older install guides and the Aphrodite name are out of date; AGPL-3.0 applies if a modified version is offered over a network; the name also overlaps with unrelated Sonar products.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says Aphrodite gives the most GPU throughput for hosting on the AI Horde. Another notes it supports tensor parallelism out of the box.
 - **Links:** [Home](https://sonar.dphn.ai/getting-started/installation/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=38088970) · [2](https://news.ycombinator.com/item?id=40013978)
 
 ### ExLlamaV3
 
@@ -55,8 +56,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A GPU inference library for consumer NVIDIA cards that loads models quantized in its own EXL3 format, a variant of QTIP-style trellis quantization. It is the successor to ExLlamaV2.
 - **Good at:** Squeezing mid-size models into limited consumer VRAM at a chosen bits-per-weight, and running parallel inference on a few GPUs.
 - **Weak at:** Works only with its own EXL3 quants, so models must be converted or downloaded in that format; it is NVIDIA-focused and the ExLlamaV2 line is no longer developed.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters run ExLlamaV3 on RTX 3090-class cards with EXL3 quants, and one recommends a 4-bit EXL3 quant for any Nvidia card in the 3000 series or newer. Others caution that very low-bit quants such as 2-bit need checking for quality, and one finds the project's benchmarks hard to interpret.
 - **Links:** [Hugging Face](https://huggingface.co/turboderp) · [Repo](https://github.com/turboderp-org/exllamav3)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50248661) · [2](https://news.ycombinator.com/item?id=49374734) · [3](https://news.ycombinator.com/item?id=47434182) · [4](https://news.ycombinator.com/item?id=47433081)
 - **Popularity:** 1,900 GitHub stars · licence on record: MIT
 
 ### KTransformers
@@ -66,8 +68,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A CPU-GPU heterogeneous framework that keeps frequently used expert layers of mixture-of-experts models on the GPU and runs the rest on CPU kernels. Its design is described in a SOSP 2025 paper.
 - **Good at:** Running very large MoE models that do not fit in GPU memory alone, using a single consumer GPU with a large amount of system RAM.
 - **Weak at:** Needs a capable CPU (some kernels target specific instruction sets) plus a GPU; the feature set is tied to a small list of supported models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe KTransformers as a way to run large mixture-of-experts models by keeping the active weights on one GPU and the rest in system RAM, and one points to its deployment guide. Another tried it but never got it working.
 - **Links:** [Paper](https://madsys.cs.tsinghua.edu.cn/publication/ktransformers-unleashing-the-full-potential-of-cpu/gpu-hybrid-inference-for-moe-models/) · [Home](https://kvcache-ai.github.io/ktransformers/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47506058) · [2](https://news.ycombinator.com/item?id=45842680)
 
 ### llama-cpp-python
 
@@ -76,8 +79,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** Python bindings for llama.cpp with a high-level Completion and Chat API and an optional OpenAI-compatible web server. It is the usual way to call llama.cpp from Python code.
 - **Good at:** Scripting and integration with Python tools, an in-process model object, and a built-in server for quick experiments.
 - **Weak at:** Wheels must be built for the right GPU backend, which often takes a manual compile step; it tracks llama.cpp with some lag.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use llama-cpp-python for constrained generation with grammar files, for multi-model harnesses that switch models quickly, and for offline demo apps. One flags CVE-2024-34359, a remote-code-execution bug in the library's handling of crafted GGUF files, and advises checksum verification for community checkpoints.
 - **Links:** [Home](https://llama-cpp-python.readthedocs.io/en/latest/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49813156) · [2](https://news.ycombinator.com/item?id=49276630) · [3](https://news.ycombinator.com/item?id=47713340) · [4](https://news.ycombinator.com/item?id=47170009) · [5](https://news.ycombinator.com/item?id=46031464)
 
 ### llama.cpp (llama-server)
 
@@ -86,8 +90,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A C/C++ inference engine for GGUF-quantized models, with llama-server as its HTTP server that offers OpenAI-compatible chat, responses and embeddings routes. It is the common base that many other local tools wrap.
 - **Good at:** Broad hardware reach (CPU plus CUDA, ROCm, Vulkan and Metal backends), many quantization levels, grammar-constrained output and a large model ecosystem in GGUF.
 - **Weak at:** Throughput under many simultaneous users is lower than batch-first servers such as vLLM; native endpoints are not all OpenAI-compatible; settings (context size, offload layers) need manual tuning.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters run llama.cpp on consumer hardware with partial GPU offload, often with quantized models. One says that when most of the model sits in system RAM it is slow but works. Another reports that quantizing the KV cache to lower bits gives visible degradation as the context fills.
 - **Links:** [Hugging Face](https://huggingface.co/docs/hub/en/gguf) · [Home](https://ggml.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50818561) · [2](https://news.ycombinator.com/item?id=50817536)
 
 ### LM Studio
 
@@ -96,8 +101,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A desktop app for downloading and chatting with local models, with a headless daemon (llmster) and an OpenAI-compatible server on port 1234 by default.
 - **Good at:** Non-expert desktop use, a GUI for model discovery, and a headless server option on Linux.
 - **Weak at:** Closed source, so the code cannot be audited or modified; licence terms should be read before commercial or redistributed use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters are split on LM Studio. Two urge readers to move to newer stacks, and one suggests Unsloth Desktop for finding better settings, then copying them into LM Studio. An AMD user reports slow generation with full GPU offload and asks why.
 - **Links:** [Home](https://lmstudio.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50821670) · [2](https://news.ycombinator.com/item?id=50821659) · [3](https://news.ycombinator.com/item?id=50760997) · [4](https://news.ycombinator.com/item?id=50759426)
 
 ### LMDeploy
 
@@ -106,8 +112,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A toolkit for quantizing, deploying and serving LLMs and VLMs, with a C++/CUDA TurboMind engine and a PyTorch engine, and an OpenAI-compatible server on one command.
 - **Good at:** Quantized deployment of InternLM and other Hub models with a documented server command, and multi-GPU serving.
 - **Weak at:** Most optimized paths target NVIDIA GPUs; the two engines support different model lists, so check compatibility first.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters are divided on LMDeploy. One says it was the first to support AWQ and gave strong throughput when serving several sessions at once. Others say published benchmarks overstate it, with one finding it slower than vLLM in their own tests.
 - **Links:** [Home](https://lmdeploy.readthedocs.io/en/latest/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=38381759) · [2](https://news.ycombinator.com/item?id=40670127) · [3](https://news.ycombinator.com/item?id=40831360)
 
 ### LocalAI
 
@@ -127,8 +134,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A Rust inference engine built on the candle tensor library that serves text, vision and speech models, with an OpenAI-compatible HTTP server and a Python package. It supports in-flight LoRA adapter switching and several quantization formats.
 - **Good at:** Single static-style binaries without a Python runtime, multimodal models, per-request adapter selection and a range of quantization options.
 - **Weak at:** Smaller community and fewer tuned kernels than llama.cpp or vLLM; model support lags the newest architectures.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe mistral.rs as a full inference library written in Rust that, like llama.cpp, supports many model families and hardware backends rather than only Mistral models. Some question its name, since it does not explain the link to Mistral AI, and one says the website was unreachable when they tried it.
 - **Links:** [Home](https://ericlbuehler.github.io/mistral.rs/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46956428) · [2](https://news.ycombinator.com/item?id=46956127) · [3](https://news.ycombinator.com/item?id=43840925)
 
 ### MLX-LM
 
@@ -137,8 +145,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** Apple's Python package for generating text, chatting and fine-tuning models in the MLX format on Apple silicon. It pulls MLX-converted checkpoints from the Hugging Face Hub and offers a simple server.
 - **Good at:** Fast local generation on Macs with unified memory, LoRA and QLoRA fine-tuning on the same machine, and prompt caching for long contexts.
 - **Weak at:** Works only on Apple silicon; MLX models are not interchangeable with GGUF or other formats; some large-model features need recent macOS versions.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says MLX, not llama.cpp, is the right baseline on Apple Silicon, since llama.cpp is not the fast path for most models people run locally. Another is waiting for an mlx-lm branch that adds support for a newer model.
 - **Links:** [Repo](https://github.com/ml-explore/mlx-lm) · [Home](https://pypi.org/project/mlx-lm/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49918132) · [2](https://news.ycombinator.com/item?id=48999012)
 - **Popularity:** 7,819 GitHub stars · licence on record: MIT
 
 ### Ollama
@@ -148,8 +157,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A local runtime and model registry with a one-command CLI, a background REST API and an OpenAI-compatible /v1 endpoint. It hides most llama.cpp-style setup behind pulled model tags.
 - **Good at:** Simple installation and model management, a large model library, native desktop and CLI use, and a documented REST API for applications.
 - **Weak at:** Its own documentation calls the OpenAI compatibility layer experimental and only partial; it offers less fine-grained control than running llama-server directly.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters are split on Ollama. Some value its ease of switching models, and one says that is the main reason they keep using it. Others dismiss it as a thin wrapper around an outdated vendored copy of llama.cpp. One reverted to an older release to get reproducible output.
 - **Links:** [Home](https://ollama.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49447305) · [2](https://news.ycombinator.com/item?id=44578802) · [3](https://news.ycombinator.com/item?id=44431010) · [4](https://news.ycombinator.com/item?id=45380609)
 
 ### SGLang
 
@@ -158,8 +168,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A serving framework for language and vision-language models that combines a fast runtime with a frontend language for structured prompts. It supports OpenAI-compatible serving, RadixAttention prefix reuse and constrained decoding.
 - **Good at:** Structured and JSON-constrained generation, prefix caching across repeated prompts, and multi-LoRA serving.
 - **Weak at:** Setup depends on matching CUDA and driver versions; most features are aimed at NVIDIA server GPUs and less at consumer hardware.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that a community SGLang build on an RTX Pro 6000 gives much higher throughput than their own setup, but that it takes some work to set up.
 - **Links:** [Home](https://docs.sglang.io)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50761619)
 
 ### TabbyAPI
 
@@ -168,8 +179,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A FastAPI server that exposes an OpenAI-compatible API over ExLlamaV3 models, with model loading and unloading, Hugging Face downloads and embeddings. Its maintainers present it as the official server for ExLlamaV3.
 - **Good at:** Running EXL3 models behind an OpenAI-style endpoint, hot-swapping models, and Docker deployment with CUDA images.
 - **Weak at:** Requires an NVIDIA GPU and the EXL3 model format; AGPL-3.0 carries network-use obligations if a modified copy is served to others; the main branch dropped ExLlamaV2 support.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe TabbyAPI as a common way to serve EXL2 quantized models on Nvidia cards, with one using it alongside exLlamaV2. Its name is often confused with the separate TabbyML project.
 - **Links:** [Repo](https://github.com/theroyallab/tabbyAPI) · [Home](https://tabbyapi.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44860743) · [2](https://news.ycombinator.com/item?id=42677569) · [3](https://news.ycombinator.com/item?id=42676768)
 
 ### TensorRT-LLM
 
@@ -188,8 +200,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** Hugging Face's Rust and Python server for serving Hub models with continuous batching and an OpenAI-style Messages API. The official docs say the project is in maintenance mode, accepting only minor fixes.
 - **Good at:** Existing deployments that already run on it; wide Hub model coverage.
 - **Weak at:** Not recommended for new deployments by its own maintainers, who point users to vLLM or SGLang; licence status could not be confirmed here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter recommends TGI as a production option alongside SGLang and vLLM. Another notes that the project returned to Apache 2.0 licensing with its v2.0 release, after a period of concern.
 - **Links:** [Home](https://huggingface.co/docs/text-generation-inference/index)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43405497) · [2](https://news.ycombinator.com/item?id=40015440)
 
 ### vLLM
 
@@ -198,8 +211,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A high-throughput serving engine for LLMs built around PagedAttention, which manages the attention key-value cache in blocks, and continuous batching. It exposes an OpenAI-compatible server.
 - **Good at:** Serving many concurrent requests on one GPU or a multi-GPU box, prefix caching, tensor parallelism and wide model coverage across Hugging Face checkpoints.
 - **Weak at:** Heavier to install than llama.cpp, expects a CUDA or ROCm stack, and its memory reservation can make small GPUs look full; a single-user laptop setup is less efficient.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use vLLM to serve models on multi-GPU rigs and rented GPUs. One says they are very happy with it for coding after switching to a new Qwen release. In one head-to-head, a commenter found vLLM and Basalt roughly comparable on single-request speed.
 - **Links:** [Paper](https://arxiv.org/abs/2309.06180) · [Home](https://docs.vllm.ai/en/latest/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50812108) · [2](https://news.ycombinator.com/item?id=50807266) · [3](https://news.ycombinator.com/item?id=50794512)
 
 ### PowerInfer
 
@@ -208,8 +222,9 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 - **What it does:** A research inference engine, built on llama.cpp code, that keeps frequently activated neurons on the GPU and computes the rest on the CPU. Its design is described in an arXiv paper and a SOSP 2024 publication.
 - **Good at:** Running models larger than GPU memory on a consumer GPU by exploiting activation sparsity.
 - **Weak at:** Uses a custom GGUF variant, so standard llama.cpp weights gain nothing; upkeep since its paper could not be confirmed from the sources checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says PowerInfer's speed gains appear mainly for models that do not fit in memory, and that its main benefit is lower memory use at similar speed. Another found the paper's marketing language off-putting.
 - **Links:** [Paper](https://arxiv.org/abs/2312.12456)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40663932) · [2](https://news.ycombinator.com/item?id=40663880)
 
 ## Where to watch
 

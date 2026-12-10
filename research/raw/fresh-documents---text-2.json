@@ -24,12 +24,16 @@
      "does": "Bidirectional token classifier that finds and labels personally identifiable information in text, then decodes spans with a constrained Viterbi step. Intended for on-premises data sanitisation and masking.",
      "good_at": "Long inputs up to a 128,000-token window in one pass, runtime presets for the precision and recall trade-off, and fine-tuning on a custom label distribution.",
      "weak_at": "Limited to its eight privacy label categories; other entity types need a different model. The model card describes it as trained for PII only.",
-     "people_say": "",
+     "people_say": "Commenters describe running it locally as a PII filter before sending requests to cloud LLM APIs. One is building an anonymising proxy that pairs it with regex detection.",
      "links": {
       "hf": "https://huggingface.co/openai/privacy-filter",
       "home": "https://huggingface.co/openai/privacy-filter"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47918832",
+      "https://news.ycombinator.com/item?id=47907836"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GLiNER2-PII (Fastino privacy filter)",
@@ -100,12 +104,15 @@
      "does": "Safety reasoning model built on gpt-oss that classifies text against a written policy supplied in the prompt. It returns its reasoning along with the decision.",
      "good_at": "Custom policies without retraining, so one model can cover different moderation rules. Reasoning effort can be set to low, medium or high.",
      "weak_at": "Generation-based, so it is slower than a small encoder classifier. It only works with the harmony response format, and its reasoning output is meant for developers and safety practitioners.",
-     "people_say": "",
+     "people_say": "One commenter says they use it for some tasks, and expects it could see wide use given its low price.",
      "links": {
       "hf": "https://huggingface.co/openai/gpt-oss-safeguard-20b",
       "paper": "https://arxiv.org/abs/2508.10925"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49819683"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

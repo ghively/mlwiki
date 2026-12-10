@@ -128,10 +128,12 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **What it does:** Multilingual dense Gemma 4; Q4_K_M GGUF is 18.3 GB.
 - **Good at:** Broad language coverage.
 - **Weak at:** Slower than the 26B-A4B MoE.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-31B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-31B](https://huggingface.co/google/gemma-4-31B); others here built on it: [Gemma 4 31B-it (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 4,430 Hugging Face likes · 5,096,160 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49527182) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48886223) · [4](https://news.ycombinator.com/item?id=48727874)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48886223)
 
 ### Gemma-SEA-LION-v3-9B-IT
 

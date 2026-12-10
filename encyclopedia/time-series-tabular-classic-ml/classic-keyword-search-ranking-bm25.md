@@ -77,11 +77,12 @@ No open learned-sparse model with a permissive licence was found among the popul
 - **What it does:** Mature Lucene-based search server with BM25 default ranking, faceting, replication and a large plugin set.
 - **Good at:** Established enterprise-style search with a permissive licence.
 - **Weak at:** JVM server with real memory needs; configuration-heavy.
+- **What people say:** Commenters report that Solr did well in Jepsen distributed-systems tests, and one built an open-source archival records system on Solr with MySQL.
 - **Links:** [Repo](https://github.com/apache/solr)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9418451) · [2](https://news.ycombinator.com/item?id=9418447) · [3](https://news.ycombinator.com/item?id=9435554)
 - **Popularity:** 1,712 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Solr is the blazing-fast, open source, multi-modal search platform built on Apache Lucene.” [source](https://github.com/apache/solr)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It powers full-text, vector, and geospatial search at many of the world's largest organizations.” [source](https://github.com/apache/solr)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9435554) · [2](https://news.ycombinator.com/item?id=9418451)
 
 ### Bleve
 
@@ -515,7 +516,9 @@ No open learned-sparse model with a permissive licence was found among the popul
 - **What it does:** Pure-Python search library with BM25F ranking that used to be the go-to for small Python projects.
 - **Good at:** Zero-dependency search in old code bases.
 - **Weak at:** Unmaintained since early 2024; slow compared with Tantivy or BM25S.
+- **What people say:** Commenters from 2009 describe Whoosh as not yet matching Lucene on synonym expansion and stemming, and one reports it was slower than a Xapian-based library in a small test.
 - **Links:** [Repo](https://github.com/mchaput/whoosh)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=478730) · [2](https://news.ycombinator.com/item?id=478608)
 - **Popularity:** 667 GitHub stars
 - **Discussions that name it:** [1](https://github.com/mchaput/whoosh/issues/56)
 

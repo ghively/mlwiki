@@ -3139,11 +3139,16 @@
      "does": "ESP-NN supplies optimised neural-network kernels, esp-tflite-micro is TensorFlow Lite for Microcontrollers for ESP chips, and ESP-DSP gives FFT, filters and other classical signal-processing blocks.",
      "good_at": "TFLite Micro compatibility for existing models and classical DSP (FFT, filters) before or instead of a neural net.",
      "weak_at": "ESP-DSP was last pushed in May 2026.",
-     "people_say": "No dedicated threads found.",
+     "people_say": "Commenters credit esp-nn with well-optimised low-level kernels on the ESP32-S3 vector instructions, and one calls it a good starting point for TinyML work. One commenter who read its code found it aimed more at DSP workloads than at neural networks.",
      "links": {
       "repo": "https://github.com/espressif/esp-tflite-micro"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39025682",
+      "https://news.ycombinator.com/item?id=34226647",
+      "https://news.ycombinator.com/item?id=39039807"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "microWakeWord (community TFLite wake words for ESP32-S3)",
@@ -3452,12 +3457,17 @@
      "does": "On-device runtime, CLI, SDK and curated model catalog with OpenAI-compatible API that auto-selects hardware-optimised variants.",
      "good_at": "Zero-setup hardware matching on Windows including NPUs.",
      "weak_at": "Curated catalog only; CLI is not open source.",
-     "people_say": "No community thread read.",
+     "people_say": "Commenters mention Foundry Local as an existing on-device inference option that supports GPU, NPU and CPU. One says teams they work with point developers to it alongside Ollama when their hardware is good enough, and one quotes its description as automatically choosing a hardware-optimised model variant.",
      "links": {
       "repo": "https://github.com/microsoft/Foundry-Local",
       "home": "https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50026066",
+      "https://news.ycombinator.com/item?id=48280246",
+      "https://news.ycombinator.com/item?id=44033832"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

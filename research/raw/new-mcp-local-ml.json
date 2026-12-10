@@ -300,12 +300,16 @@
      "does": "MCP server that lets an agent read, edit and execute notebook cells on a remote Jupyter server over HTTP or WebSockets; runs standalone or as an extension inside Jupyter Server.",
      "good_at": "Live notebook control with a documented dual-mode design; actively released in late 2026.",
      "weak_at": "The extension mode supports only Streamable HTTP; it pairs with a separate code-sandboxes package for execution.",
-     "people_say": "",
+     "people_say": "One commenter says that once Claude is connected, it can run code on a live notebook kernel, and they let it write, run and debug notebooks end to end. Another used it in a Docker port of a code-runner project.",
      "links": {
       "repo": "https://github.com/datalayer/jupyter-mcp-server",
       "home": "https://pypi.org/project/jupyter-mcp-server/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47985755",
+      "https://news.ycombinator.com/item?id=44845323"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MLflow MCP server (bundled with MLflow)",

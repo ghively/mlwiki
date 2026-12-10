@@ -51,8 +51,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A distributed task queue for Python. Workers pull jobs from a broker such as Redis or RabbitMQ, with retries, scheduled tasks and result backends.
 - **Good at:** Simple background jobs for a web app or script, with a long track record and wide deployment.
 - **Weak at:** Not a durable workflow engine: there is no replay of a process and no built-in pause for human input. Agent state must be stored by the app itself.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says they recently moved from Celery to Hatchet.
 - **Links:** [Home](https://docs.celeryq.dev/en/stable/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46329049)
 
 ### Dapr and Dapr Agents
 
@@ -71,8 +72,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A lightweight Python and TypeScript library that makes ordinary functions durable by saving their state in Postgres. Workflows, steps, queues and a small UI are provided without a separate workflow server.
 - **Good at:** Adding durability to an existing Python program with a few decorators, and reliable queues on top of Postgres that the app may already run.
 - **Weak at:** Tied to Postgres as the state store. The agent-specific guidance is newer than the core library and is less battle-tested than a dedicated engine.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters recommend it for durable workflows that run locally on Postgres, calling it MIT-licensed. A commenter warns that an unofficial .NET port using the official-looking package name on NuGet is not official.
 - **Links:** [Home](https://docs.dbos.dev/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47885691) · [2](https://news.ycombinator.com/item?id=47330572) · [3](https://news.ycombinator.com/item?id=49700934)
 
 ### Hatchet
 
@@ -81,8 +83,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A task and workflow platform for AI agents, durable workflows and background tasks, with SDKs for Python, TypeScript, Go and Ruby. It runs on PostgreSQL and can be self-hosted or used through a cloud service.
 - **Good at:** A small infrastructure footprint, since PostgreSQL is the only hard dependency, and a clear retry and durable execution model with a dashboard.
 - **Weak at:** Needs a running engine and workers, so it is more than a library. Its performance characteristics under heavy load depend on the Postgres setup and are not measured here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A reply, apparently from the Hatchet team, says the goal is the best developer experience and that the platform supports both DAGs and workflows written as code.
 - **Links:** [Home](https://docs.hatchet.run/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46477424) · [2](https://news.ycombinator.com/item?id=43577222)
 
 ### Inngest (self-hosted server and SDKs)
 
@@ -91,8 +94,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** An event-driven durable execution platform: functions are triggered by events, retried on failure, and can sleep or wait for other events. Agents can be written as steps that survive restarts.
 - **Good at:** Event-driven agent workflows, step-level retries and an open self-hosting path that can run without a cloud account.
 - **Weak at:** The server licence is not plain Apache-2.0 until the delay passes, so legal review is needed before commercial use. Self-hosting support is limited to what the vendor documents.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says building an agent support system with Inngest has been wonderful. Another objects that Inngest sends all private data to its servers, and suggests DBOS for privacy.
 - **Links:** [Home](https://pypi.org/project/inngest/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43438585) · [2](https://news.ycombinator.com/item?id=47203457)
 
 ### LangGraph checkpointers (MemorySaver, SqliteSaver, PostgresSaver)
 
@@ -111,8 +115,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A Python workflow orchestration system for scheduled and event-driven flows, with retries, caching and a server with a web UI. It is used for data and ML pipelines and can call agent code as tasks.
 - **Good at:** Python-native flow definitions, retries and scheduling with a self-hostable server and an active release history.
 - **Weak at:** Built for data pipelines more than for long-lived agent conversations. Human pauses are possible but are not its main design.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who previously used Temporal and now uses Prefect, says both are similar for durable and traced runs, but Prefect seems tailored to AI use cases.
 - **Links:** [Home](https://pypi.org/project/prefect/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45252103)
 
 ### Restate
 
@@ -121,8 +126,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A durable runtime that records each completed step of a workflow or agent, such as a model call, a tool call or an API call, and resumes from the journal after a failure. It is aimed at AI agents and backend services.
 - **Good at:** Long-running agents that wait for people, webhooks or timers without holding a process, and a built-in UI to inspect and restart executions.
 - **Weak at:** Server licence must be checked before any commercial use. Smaller community and fewer third-party guides than Temporal.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter has used it for durable execution and found the TypeScript SDK easy to use. A DBOS co-founder argues that Restate, which runs as a service, needs a separate worker and server, while DBOS is a lighter library.
 - **Links:** [Home](https://docs.restate.dev/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46328302) · [2](https://news.ycombinator.com/item?id=43539956)
 
 ### RQ (Redis Queue)
 
@@ -141,8 +147,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A durable workflow engine: workflow code is replayed from a saved event history, so a process crash or a long wait does not lose progress. The Python SDK provides workflows, activities and signals, and vendor docs list an OpenAI Agents SDK integration for agent loops.
 - **Good at:** Long waits such as human approvals, retries with backoff and exactly-once style progress across crashes. Mature tooling and a large user base.
 - **Weak at:** Needs a separate server and a database to run, and workflow code must be written to be deterministic on replay, which adds learning cost. Heavy for a single laptop with one small agent.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls Temporal's durable execution its main value, since its decorators keep functions running through failures. Another uses it to handle durable state when orchestrating across several backends. A third says a higher-level workflow tool gives better end-to-end observability and debugging.
 - **Links:** [Home](https://pypi.org/project/temporalio/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44750709) · [2](https://news.ycombinator.com/item?id=46771548) · [3](https://news.ycombinator.com/item?id=47432223)
 
 ### Trigger.dev (self-hosted)
 
@@ -151,8 +158,9 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 - **What it does:** A platform for running long background tasks and AI agent jobs in TypeScript, with retries, queues and scheduled runs. The self-hosting docs describe a webapp part with Redis and Postgres and a separate worker part.
 - **Good at:** TypeScript teams that want task runs, retries and a dashboard in one open-source package that can be deployed with Docker Compose or Kubernetes.
 - **Weak at:** Needs Redis and Postgres plus a worker, which is a multi-service setup for a small agent. TypeScript-first, so Python agents need a bridge.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters discuss a reported exposure of customer environment variables. One says the vendor disables customer use of the service until a customer's keys are rotated or confirmed.
 - **Links:** [Home](https://trigger.dev/docs/self-hosting/overview)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50401332) · [2](https://news.ycombinator.com/item?id=50338333)
 
 ### ControlFlow
 

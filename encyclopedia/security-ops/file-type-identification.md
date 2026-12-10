@@ -39,9 +39,11 @@ No model reliably says 'unknown' on formats it has not seen or resists adversari
 - **What it does:** A Java toolkit that detects file types and extracts metadata and text from over a thousand formats; common behind document-search pipelines.
 - **Good at:** Detection plus extraction in one step; server mode for pipelines.
 - **Weak at:** Needs a JVM; heavier than a magic library.
+- **What people say:** One commenter calls Apache Tika combined with OCR an excellent pairing.
 - **Links:** [Repo](https://github.com/apache/tika)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9778312)
 - **Popularity:** 4,174 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9778312) · [2](https://news.ycombinator.com/item?id=9768779) · [3](https://news.ycombinator.com/item?id=9339959)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9768779) · [2](https://news.ycombinator.com/item?id=9339959)
 
 ### binwalk
 
@@ -50,7 +52,9 @@ No model reliably says 'unknown' on formats it has not seen or resists adversari
 - **What it does:** A firmware analysis tool that scans binary blobs for embedded files, filesystems and compressed data by signature and can extract them.
 - **Good at:** Finding what is inside a firmware image.
 - **Weak at:** Signature scans produce false positives on random data.
+- **What people say:** Commenters praise it as a useful tool for files embedded inside other files, which works decently well on most such formats. One warns that extracting everything it finds from larger files can produce far more matches than expected, and another used it in a forensic analysis of a phone.
 - **Links:** [Repo](https://github.com/ReFirmLabs/binwalk)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=28505610) · [2](https://news.ycombinator.com/item?id=22261463) · [3](https://news.ycombinator.com/item?id=22256389)
 - **Popularity:** 14,761 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Binwalk can identify, and optionally extract, files and data that have been embedded inside of other files.” [source](https://github.com/ReFirmLabs/binwalk)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Binwalk can identify, and optionally extract, files and data that have been embedded inside of other files.” “While its primary focus is firmware analysis, it supports a wide variety of file and data types.” [source](https://github.com/ReFirmLabs/binwalk)
@@ -78,9 +82,11 @@ No model reliably says 'unknown' on formats it has not seen or resists adversari
 - **What it does:** Reads and writes metadata and identifies the format of a very wide range of media and document files.
 - **Good at:** The deepest metadata reader; identifies by content and extension.
 - **Weak at:** Perl, not a security classifier.
+- **What people say:** Commenters use it to strip metadata from photos with a single command, and one used it to pull data out of an iPhoto library. One found that a GPS-removal command also altered a protected thumbnail offset.
 - **Links:** [Repo](https://github.com/exiftool/exiftool)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=8641575) · [2](https://news.ycombinator.com/item?id=9346195) · [3](https://news.ycombinator.com/item?id=8558687)
 - **Popularity:** 5,347 GitHub stars · licence on record: GPL-3.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=8641575) · [2](https://news.ycombinator.com/item?id=9649870) · [3](https://news.ycombinator.com/item?id=9346195) · [4](https://github.com/exiftool/exiftool/issues/104)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9649870) · [2](https://github.com/exiftool/exiftool/issues/104)
 
 ### GitHub Linguist and hyperpolyglot
 

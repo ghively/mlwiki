@@ -177,8 +177,10 @@ No small (under 8B) FIM model from the Qwen3 or Qwen3.5 generation; no recent sm
 - **What it does:** FIM-trained 32B coder; use the base or instruct variant with FIM tokens; Q4_K_M is about 20 GB.
 - **Good at:** Highest-quality local FIM completion in the Qwen2.5-Coder family.
 - **Weak at:** Too slow and large for keystroke-latency completion on most machines.
+- **What people say:** One commenter got useful assisted coding from it in 2024 and says it beat writing every line by hand, though they would no longer bother with it given newer models.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Coder-32B](https://huggingface.co/Qwen/Qwen2.5-Coder-32B); others here built on it: [SWE-agent-LM-32B (Q4, approx)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent-lm-32b-q4-approx), [ChiseLLM-32B (Q4_K_M)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#chisellm-32b-q4_k_m), [OlympicCoder-32B (Q4_K_M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#olympiccoder-32b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50804915)
 - **Popularity:** 2,209 Hugging Face likes · 413,782 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47433484) · [2](https://news.ycombinator.com/item?id=47165459)
 

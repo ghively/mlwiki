@@ -232,11 +232,16 @@
      "does": "Local coding agent CLI that loads SKILL.md skills and reads each skill's name, description and file path at start, then loads the full instructions when it decides to use a skill.",
      "good_at": "Clear documented skill loading, including a context budget that limits how many skills are listed.",
      "weak_at": "Its default model is hosted by OpenAI; local-model configuration was not checked here.",
-     "people_say": "",
+     "people_say": "One commenter reports that Codex CLI uploads websites created in it to ChatGPT Sites by default, which surprised them. Another describes a setup where Claude Code acts as project manager and Codex as a second engineer that cross-reviews code. A third notes Codex can be pointed at an alternative API.",
      "links": {
       "home": "https://developers.openai.com/codex/skills"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50673176",
+      "https://news.ycombinator.com/item?id=47466998",
+      "https://news.ycombinator.com/item?id=47367648"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemini CLI",
@@ -254,11 +259,15 @@
      "does": "Google's open-source terminal agent that discovers skills from several locations in a fixed precedence order and activates them with user approval.",
      "good_at": "Documents its discovery tiers and approval step, so you can see which skill is loaded and why.",
      "weak_at": "Model backend is Google-hosted by default; local-model configuration was not checked here.",
-     "people_say": "",
+     "people_say": "One commenter says their account began getting an ineligibility error after a free-tier change, and they now use Gemini only as a second opinion. Another says ACP support was not carried over in a migration, which led them to stop using Gemini models.",
      "links": {
       "home": "https://geminicli.com/docs/cli/skills/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50730484",
+      "https://news.ycombinator.com/item?id=50694078"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenCode",

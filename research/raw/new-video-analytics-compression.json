@@ -70,8 +70,11 @@
      }
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "One commenter says GStreamer's API is sane and far easier to extend than alternatives, and that it can wrap either FFmpeg or libav. Another says its FFmpeg plugin has been hard to build against both libraries.",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9984944",
+      "https://news.ycombinator.com/item?id=9948614"
+     ],
      "name": "GStreamer",
      "org": "GStreamer project",
      "kind": "library",
@@ -91,7 +94,8 @@
      "weak_at": "Pipelines are verbose to write by hand, and debugging negotiation errors takes practice.",
      "links": {
       "home": "https://gstreamer.freedesktop.org/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "people_say": "",
@@ -164,8 +168,12 @@
      }
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "Commenters use Frigate for home camera object detection on a range of hardware. One says Docker on macOS keeps Frigate from reaching the Apple Neural Engine and GPU, leaving CPU use high. Another uses an older Coral TPU, which they call more efficient but less flexible than a GPU, and a third says Frigate can share an Intel Arc GPU with other workloads.",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48357319",
+      "https://news.ycombinator.com/item?id=47621084",
+      "https://news.ycombinator.com/item?id=48587925"
+     ],
      "name": "Frigate NVR",
      "org": "Frigate, Inc.",
      "kind": "tool-app",
@@ -183,11 +191,16 @@
      "weak_at": "Detector choice limits the models; only one detector family can be used for object detection at a time.",
      "links": {
       "home": "https://frigate.video/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "Commenters use MediaMTX to publish home camera streams over WebRTC with HLS as a fallback, saying it makes offering both easy. One group built Media over QUIC support for it, and another suggests it as a drop-in WHIP/WHEP server.",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46368007",
+      "https://news.ycombinator.com/item?id=45005783",
+      "https://news.ycombinator.com/item?id=47923689"
+     ],
      "name": "MediaMTX",
      "org": "bluenviron",
      "kind": "tool-app",
@@ -205,11 +218,15 @@
      "links": {
       "repo": "https://github.com/bluenviron/mediamtx",
       "home": "https://mediamtx.org/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "Commenters use go2rtc to ingest a single RTSP camera stream and share it with several applications, often alongside Frigate. Another suggests it as a proxy for cameras.",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49519037",
+      "https://news.ycombinator.com/item?id=49528067"
+     ],
      "name": "go2rtc",
      "org": "AlexxIT",
      "kind": "tool-app",
@@ -227,7 +244,8 @@
      "links": {
       "repo": "https://github.com/AlexxIT/go2rtc",
       "home": "https://go2rtc.org/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -416,8 +434,10 @@
      }
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "One commenter points to DistillKit as a project that walks through LLM distillation step by step, as a way to check that the technique works.",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49421979"
+     ],
      "name": "DistillKit (Arcee AI)",
      "org": "Arcee AI",
      "kind": "library",
@@ -435,7 +455,8 @@
      "links": {
       "repo": "https://github.com/arcee-ai/DistillKit",
       "home": "https://docs.arcee.ai/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "people_say": "",
@@ -461,8 +482,11 @@
      }
     },
     {
-     "people_say": "",
-     "community_links": [],
+     "people_say": "Commenters report that SparseGPT pruning behaves differently across models. One says that on LLaMA, pruning beyond a modest share of weights caused significant losses, while OPT and BLOOM tolerated it better. Another recalls it removing a large share of parameters with little accuracy loss.",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35806723",
+      "https://news.ycombinator.com/item?id=40358515"
+     ],
      "name": "SparseGPT",
      "org": "IST Austria (academic authors)",
      "kind": "classical-method",
@@ -479,7 +503,8 @@
      "weak_at": "Mostly used as a research baseline. Its speed-up depends on sparse kernels in the runtime.",
      "links": {
       "paper": "https://arxiv.org/abs/2301.00774"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "people_say": "",

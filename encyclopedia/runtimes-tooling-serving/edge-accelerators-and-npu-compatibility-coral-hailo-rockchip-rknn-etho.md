@@ -116,7 +116,9 @@ No open, vendor-neutral compatibility table of which models and operators run on
 - **What it does:** A 40 TOPS accelerator with 8 GB of onboard memory that supports LLM, VLM and speech workloads, with example apps in hailo-apps.
 - **Good at:** The Hailo option for small generative models on a Pi 5.
 - **Weak at:** Smaller model and example set than GPU runtimes; compile-side tooling is vendor-gated.
+- **What people say:** One commenter reports that Hailo's Raspberry Pi examples had not been updated for this HAT and that model files would not load, and says an earlier Hailo board needed a kernel module recompiled before it worked. Another doubts that the vision workloads it is advertised for need dedicated silicon, since software computer vision already handles them.
 - **Links:** [Repo](https://github.com/hailo-ai/hailo-apps) · [Home](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46629987) · [2](https://news.ycombinator.com/item?id=46630326)
 - **Popularity:** 544 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/hailo-ai/hailo-apps/issues/91) · [2](https://github.com/hailo-ai/hailo-apps/issues/106)
 

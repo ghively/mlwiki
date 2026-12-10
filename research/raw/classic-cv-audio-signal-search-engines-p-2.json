@@ -1157,9 +1157,15 @@
      "does": "The classic free Go program using hand-written pattern databases and reading, speaking GTP. Listed from prior knowledge; the project page could not be fetched this session.",
      "good_at": "Instant on any hardware; good baseline for beginners and bot testing.",
      "weak_at": "Far weaker than neural engines; no major release for many years.",
-     "people_say": "Not researched this session.",
+     "people_say": "Commenters see it as good enough for beginners to learn the rules, though one warns that playing it many games teaches bad habits. Another prefers CrazyStone as a mobile alternative, and one describes playing against it through the GoGui app on a Mac.",
      "links": {},
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9170278",
+      "https://news.ycombinator.com/item?id=9169705",
+      "https://news.ycombinator.com/item?id=9170674",
+      "https://news.ycombinator.com/item?id=9173015"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Edax",
@@ -2414,11 +2420,16 @@
      "does": "A collection of small single-player puzzle games with built-in solvers and generators for each puzzle, in C with ports to desktop, Android and the web. Listed from prior knowledge.",
      "good_at": "Reference implementations of puzzle generators and solvers in compact C code.",
      "weak_at": "Not verified in this session; not a general-purpose solver.",
-     "people_say": "Not researched this session.",
+     "people_say": "Commenters praise it as a fantastic set of logic games, ported to nearly every platform and containing a large number of puzzles, though one notes its interface is less polished than some alternatives. One points out that its mines game is always solvable, unlike Windows Minesweeper.",
      "links": {
       "home": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44920288",
+      "https://news.ycombinator.com/item?id=9041257",
+      "https://news.ycombinator.com/item?id=50032063"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SWI-Prolog (CLP(FD))",

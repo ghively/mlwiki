@@ -96,11 +96,13 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 - **What it does:** Generates structured, editable Blender-style code from a point cloud so an object is returned as parts with parameters; a 2026 follow-up (MegaParts) scales this to part-aware objects with up to 300 parts.
 - **Good at:** Editable, structured part code rather than frozen triangles.
 - **Weak at:** Licence conflict between repo and HF card; needs point-cloud input.
+- **What people say:** One commenter who works on CAD AI reports that MeshCoder seems to work mainly on shapes close to its training data, and that the current projects lack enough training to handle arbitrary models.
 - **Links:** [Hugging Face](https://huggingface.co/InternRobotics/MeshCoder) · [Repo](https://github.com/InternRobotics/MeshCoder)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48177431)
 - **Popularity:** 551 GitHub stars · 17 Hugging Face likes · 53 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “MeshCoder is a framework that converts 3D point clouds into editable Blender Python scripts, enabling programmatic reconstruction and editing of complex human-made objects.” [source](https://github.com/InternRobotics/MeshCoder)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “However, the model is unable to faithfully reconstruct some samples when the point cloud distribution is markedly deviant from that of its training data.” [source](https://github.com/InternRobotics/MeshCoder)
-- **Discussions that name it:** [1](https://github.com/Sage-PhysicalAI/MeshCoder/issues/4) · [2](https://github.com/Sage-PhysicalAI/MeshCoder/issues/6) · [3](https://github.com/Sage-PhysicalAI/MeshCoder/issues/3) · [4](https://github.com/Sage-PhysicalAI/MeshCoder/issues/2) · [5](https://news.ycombinator.com/item?id=48177431)
+- **Discussions that name it:** [1](https://github.com/Sage-PhysicalAI/MeshCoder/issues/4) · [2](https://github.com/Sage-PhysicalAI/MeshCoder/issues/6) · [3](https://github.com/Sage-PhysicalAI/MeshCoder/issues/3) · [4](https://github.com/Sage-PhysicalAI/MeshCoder/issues/2)
 
 ### OmniPart
 

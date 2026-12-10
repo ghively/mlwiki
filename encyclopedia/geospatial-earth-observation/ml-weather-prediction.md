@@ -421,8 +421,9 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 - **What it does:** The 3D Earth-specific transformer that first matched traditional forecasts; released as ONNX files that run on CPU or GPU through onnxruntime.
 - **Good at:** Easy ONNX route; the ECMWF ai-models runner supports it.
 - **Weak at:** Non-commercial; wants ERA5 or ECMWF initial fields in a specific format; accuracy drops slightly with ECMWF initial conditions; RAM needs not stated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter describes Pangu-Weather as essentially a vision transformer with little explicit physics, and finds such simple approaches surprisingly accurate. A developer of an alternative says that Pangu-Weather and similar models need ERA5 data and more than 80GB of GPU memory for inference.
 - **Links:** [Repo](https://github.com/198808xc/Pangu-Weather)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41139121) · [2](https://news.ycombinator.com/item?id=46655420)
 - **Popularity:** 1,403 GitHub stars
 
 ## Where to watch

@@ -74,8 +74,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Communicative agent framework built around role-playing between two or more agents with an inception prompt, used for society simulation and task-solving; the OWL project builds web and tool-using agents on it.
 - **Good at:** Role-playing and society simulation are the original focus, so the coordination is explicit about roles and turns; wide research use.
 - **Weak at:** Role-play dialogue needs careful prompting and can drift; the docs site refused curl here, so features were checked only through the package metadata.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports building a desktop app with CAMEL as its multi-agent framework. Another shares a Colab demo in which CAMEL's role-playing agents plan travel.
 - **Links:** [Repo](https://github.com/camel-ai/camel) · [Home](https://www.camel-ai.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44736135) · [2](https://news.ycombinator.com/item?id=42851312)
 
 ### CrewAI
 
@@ -84,8 +85,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Framework for role-based agent crews that collaborate on tasks, plus Flows, an event-driven layer for deterministic control around the crews.
 - **Good at:** Easy role and task definitions for team-style agents; Crews and Flows can be combined so the deterministic parts stay in code.
 - **Weak at:** Licence is not in PyPI metadata (MIT taken from the repository badge in a search result, not checked on the repository itself); the API has changed between versions, and the official docs site refused curl here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that CrewAI can run a tool up to three times for one action when retries occur, and points to an open issue on the topic.
 - **Links:** [Repo](https://github.com/crewAIInc/crewAI) · [Home](https://pypi.org/project/crewai/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50723915)
 
 ### Google Agent Development Kit (ADK)
 
@@ -94,8 +96,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Agent framework in which agents form a tree: a parent agent holds sub-agents and transfers control to one of them by matching their descriptions; agents can also be wrapped as tools for another agent.
 - **Good at:** Clear hierarchy and two patterns, transfer to a sub-agent or agent-as-tool; model-agnostic with an Ollama and LiteLLM route listed in its model docs.
 - **Weak at:** Optimised for Gemini; routing depends on well-written sub-agent descriptions; the tree is hierarchical, not a peer group chat.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says it is fun to play with, open source, and works with both cloud-hosted and locally run models.
 - **Links:** [Repo](https://github.com/google/adk-python) · [Home](https://google.github.io/adk-docs/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45846425)
 
 ### LangGraph
 
@@ -124,8 +127,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Multi-agent programming framework built on ChatAgent and Task objects; a task can add sub-tasks, and a parent passes messages it cannot answer to its helpers.
 - **Good at:** Hierarchical delegation with a simple fail-over rule; documented ollama/ model strings for local servers in its docs.
 - **Weak at:** Delegation is a tree of tasks rather than a shared conversation; the public docs quick start is the main source here and the fuller API was not re-checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports integrating Langroid with Chainlit for a chat web app, and says Chainlit works much better than Streamlit for that purpose.
 - **Links:** [Home](https://langroid.github.io/langroid/quick-start/multi-agent-task-delegation)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40595922)
 
 ### Microsoft Agent Framework
 
@@ -134,8 +138,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Microsoft's successor to AutoGen and Semantic Kernel for building agents and multi-agent workflows in Python and .NET.
 - **Good at:** Official successor with a migration guide from AutoGen; ships as a core package with optional integrations.
 - **Weak at:** Young compared with the older frameworks; local model setup was not checked.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter links reports that the Microsoft Agent Framework PyPI package was compromised and says the repository was offline at the time. Others say they would use it because it is open source, or suggest it for orchestrating MCP tools built in C#.
 - **Links:** [Repo](https://github.com/microsoft/agent-framework) · [Home](https://aka.ms/agent-framework)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50542273) · [2](https://news.ycombinator.com/item?id=47696015) · [3](https://news.ycombinator.com/item?id=49251807)
 
 ### OpenAI Agents SDK
 
@@ -154,8 +159,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Minimal graph framework in about 100 lines: nodes return an action string and the flow uses it to pick the next node; a flow can be nested as a node, and batch and async execution are supported.
 - **Good at:** Tiny and dependency-free, so the orchestration logic is fully visible; the same pattern is ported to Go, Rust and PHP.
 - **Weak at:** No built-in agent team abstractions; the licence is not stated in PyPI metadata; the last PyPI release is from July 2025.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says they tried several frameworks, settled on PocketFlow and have not needed another, citing its simple API and mental model that the team can pick up easily. Another uses Claude to write PocketFlow agents.
 - **Links:** [Repo](https://github.com/The-Pocket/PocketFlow) · [Home](https://pypi.org/project/pocketflow/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46015495) · [2](https://news.ycombinator.com/item?id=45976894)
 
 ### Strands Agents (Graph and Swarm)
 
@@ -164,8 +170,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Model-driven agent SDK with multi-agent patterns: a Graph with defined edges and conditions, a Swarm where agents hand off through a shared context, and agents used as tools; patterns can be nested.
 - **Good at:** Offers both fixed-order graphs and dynamic swarms in one SDK; the provider list in its docs includes Ollama and llama.cpp.
 - **Weak at:** Graph and swarm APIs differ between the 1.0 announcement and community posts, so check the current docs; the sources used here were partly secondary.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who compared Strands with another agent harness calls Strands a fantastic solution. They describe it as a hands-on harness for people comfortable with setup, noting its evals need configuration, while trading control for simplicity.
 - **Links:** [Repo](https://github.com/strands-agents/harness-sdk) · [Home](https://strandsagents.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50561966)
 
 ### Swarms
 
@@ -194,8 +201,9 @@ Few entries have verified local-model results: confirmed for Google ADK (model d
 - **What it does:** Multi-agent framework that simulates a software company: product manager, architect, engineer and reviewer roles follow standard operating procedures and pass structured documents to each other.
 - **Good at:** Fixed document pipeline (requirements, design, code) makes the flow predictable; the paper describes the design rationale.
 - **Weak at:** Last PyPI release is from March 2025; output quality depends heavily on the model; the paper is licensed CC BY 4.0, not the code licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, questioning an article that lists tools, says MetaGPT does not appear to be compatible with Claude Code at all.
 - **Links:** [Repo](https://github.com/geekan/MetaGPT) · [Paper](https://arxiv.org/html/2308.00352v7) · [Home](https://pypi.org/project/metagpt/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45157918)
 
 ## Where to watch
 

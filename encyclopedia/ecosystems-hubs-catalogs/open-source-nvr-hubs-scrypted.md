@@ -46,8 +46,9 @@ Camera firmware changes and brand-specific bridges break often, and most hubs de
 - **What it does:** A camera stream relay that connects to RTSP and other camera sources once and re-serves them as WebRTC, HLS, MJPEG or HomeKit streams.
 - **Good at:** Reduces the load on cameras by keeping one connection and fanning it out to several viewers and hubs.
 - **Weak at:** A relay only: it does not record or detect objects, so it must sit under a hub or a viewer.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use go2rtc to ingest a single RTSP camera stream and share it with several applications, often alongside Frigate. Another suggests it as a proxy for cameras.
 - **Links:** [Repo](https://github.com/AlexxIT/go2rtc) · [Home](https://go2rtc.org)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49519037) · [2](https://news.ycombinator.com/item?id=49528067)
 
 ### Kerberos Agent (kerberos.io)
 
@@ -102,8 +103,9 @@ Camera firmware changes and brand-specific bridges break often, and most hubs de
 - **What it does:** A long-running Linux NVR for capturing, recording and motion-analysing many cameras, with a plugin ecosystem for extra analysis.
 - **Good at:** Mature recording and zone-based motion detection that has run for many years on modest hardware.
 - **Weak at:** Machine-learning analysis depends on separate add-ons (for example community event-notification bridges), which add setup work; the interface is dated.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Older commenters (2009 to 2015) describe ZoneMinder as free and fairly good: not pretty, but functional and hackable. One used it with old phone cameras through an IP Webcam app.
 - **Links:** [Repo](https://github.com/ZoneMinder/zoneminder) · [Home](https://zoneminder.readthedocs.io)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9443711) · [2](https://news.ycombinator.com/item?id=8649067)
 - **Popularity:** 6,007 GitHub stars · licence on record: GPL-2.0
 
 ## Where to watch

@@ -40,12 +40,16 @@
      "does": "Open-source personal assistant that runs on your own machine through a local Gateway process and answers you in the chat apps you already use.",
      "good_at": "Runs on your hardware with state kept locally; a published secondary source says it can use local GGUF models through Ollama.",
      "weak_at": "Broad permissions for the Gateway mean a misconfigured or publicly exposed instance is a risk; a TechRadar article says execution-focused agents of this kind are not secure by default. Local-model setup is described only by secondary sources so far.",
-     "people_say": "",
+     "people_say": "One commenter says setup was simple, especially when Codex helped troubleshoot it. Another says it was everywhere two months earlier and has since gone quiet.",
      "links": {
       "repo": "https://github.com/openclaw/openclaw",
       "home": "https://docs.openclaw.ai/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50817872",
+      "https://news.ycombinator.com/item?id=50804733"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hermes Agent",
@@ -64,11 +68,15 @@
      "does": "Self-improving autonomous agent that creates skills after complex tasks, improves them during use and searches past sessions.",
      "good_at": "Model-agnostic: the official site lists Nous Portal, OpenRouter, OpenAI and your own endpoint, and models are switched with a single command. Ships a single install script for Linux, macOS, WSL2 and Termux.",
      "weak_at": "Whether a fully offline local model works without a hosted provider is not confirmed by the pages read. Third-party reviews describe its security profile as permission-hungry.",
-     "people_say": "",
+     "people_say": "One commenter runs Hermes Agent on a virtual machine to publish a site from their notes. Another objects that its background subagents run persistently, which they consider a poor choice if keeping usage down matters.",
      "links": {
       "home": "https://hermes-agent.nousresearch.com/docs"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50836056",
+      "https://news.ycombinator.com/item?id=50832197"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Agent Zero",
@@ -110,11 +118,15 @@
      "does": "Lets a language model run code on your machine to carry out tasks in a terminal-style loop, with local model providers such as Ollama, Llamafile, Jan and LM Studio.",
      "good_at": "Long-standing, widely used way to drive a local model with code execution; supports several local providers.",
      "weak_at": "The PyPI release read was 0.4.3 from October 2024, so the package looks stale. Code execution runs on the host unless you sandbox it yourself. The licence changed between versions and the current one must be checked in the repository before use.",
-     "people_say": "",
+     "people_say": "One commenter uses its Python version as a general terminal helper. Another describes asking it to decrypt a file and run the needed command.",
      "links": {
       "home": "https://pypi.org/project/open-interpreter/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49124625",
+      "https://news.ycombinator.com/item?id=43298893"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenManus",
@@ -133,11 +145,15 @@
      "does": "Python framework that replicates a general-purpose browser and tool agent, with a main agent, an MCP variant and an experimental multi-agent flow.",
      "good_at": "Simple Python setup, with an MCP mode and a data-analysis agent.",
      "weak_at": "The last PyPI release read is March 2025, so activity looks slow. Many search hits are unofficial forks. Local-model support is not confirmed from the pages read.",
-     "people_say": "",
+     "people_say": "One commenter tried it and reports it did not work at the time. Another calls it one of several popular, useful open-source LLM tools from Chinese developers.",
      "links": {
       "home": "https://pypi.org/project/openmanus/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46430619",
+      "https://news.ycombinator.com/item?id=43519657"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OWL (CAMEL)",
@@ -180,12 +196,16 @@
      "does": "Minimal Python library in which agents write and run code to call tools or orchestrate other agents.",
      "good_at": "Small codebase that is easy to read and works with many model back ends.",
      "weak_at": "Licence not confirmed from the metadata read. A library, not a finished agent app, so a user interface must be built around it.",
-     "people_say": "",
+     "people_say": "One commenter who benchmarked several local models says smolagents avoids structured function calling by having the model write code, which helped one model's tool-calling reliability a lot in their tests. Another recommends smolagents as a lightweight option next to heavier frameworks.",
      "links": {
       "home": "https://huggingface.co/docs/smolagents/index",
       "hf": "https://huggingface.co/smolagents"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47816239",
+      "https://news.ycombinator.com/item?id=46308757"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "BabyAGI",
@@ -202,11 +222,15 @@
      "does": "Early task-creation and prioritisation loop that became a template for many later agent projects.",
      "good_at": "Historic reference for how a task-list agent loop works.",
      "weak_at": "Superseded by newer frameworks; the npm port was last updated in April 2023 and uses hosted models by default.",
-     "people_say": "",
+     "people_say": "One commenter says BabyAGI and similar early projects were simply ahead of their time. Another says that, though similar in approach to a later tool, BabyAGI did not work as well.",
      "links": {
       "home": "https://registry.npmjs.org/babyagi"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46744391",
+      "https://news.ycombinator.com/item?id=47122190"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   }

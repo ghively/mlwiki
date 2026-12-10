@@ -97,7 +97,9 @@ No open, sensor-agnostic raw denoiser with a polished standalone app; raw-domain
 - **What it does:** Paid desktop app and plugin for AI raw denoise, sharpening, upscaling, face recovery and dust and scratch removal; renders locally or in the cloud.
 - **Good at:** One tool covering denoise, sharpen and upscale for many photographers.
 - **Weak at:** Subscription pricing; closed models; commercial use limited on the personal plan.
+- **What people say:** One commenter says Gigapixel has been superseded by Topaz Photo AI, which bundles its AI photo tools including upscaling, and calls Photo AI and Video AI pretty decent given they were only recently out of beta.
 - **Links:** [Home](https://www.topazlabs.com/topaz-photo)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36424013)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45400480) · [2](https://news.ycombinator.com/item?id=42021317)
 
 ### CycleISP

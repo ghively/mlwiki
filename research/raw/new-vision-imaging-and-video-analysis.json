@@ -467,11 +467,15 @@
      "does": "Node-graph editor for chaining restoration and upscaling models; PyTorch support goes through Spandrel so many architectures load.",
      "good_at": "Building repeatable multi-model restoration pipelines such as denoise, then deblock, then upscale.",
      "weak_at": "NCNN on some non-Nvidia GPUs can give all-black outputs; node-graph learning curve.",
-     "people_say": "Not checked: no threads read.",
+     "people_say": "One commenter calls it super cool, easy and deeply under-appreciated, noting that it predates much of the AI boom and grew out of ESRGAN upscaling communities. Another suggests it for running arbitrary upscaling models.",
      "links": {
       "repo": "https://github.com/chaiNNer-org/chaiNNer"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36794014",
+      "https://news.ycombinator.com/item?id=46140330"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Video2X",
@@ -490,11 +494,14 @@
      "does": "Video upscaling and frame interpolation framework rewritten in C/C++ in v6, with Windows installer, AppImage and containers.",
      "good_at": "End-to-end upscaling of whole video files without scripting.",
      "weak_at": "Needs AVX2 CPU and Vulkan GPU; models are upscalers rather than true restoration.",
-     "people_say": "Not checked: no threads read.",
+     "people_say": "One commenter used it to upscale an old, low-quality DVD anime and found it good enough for the job.",
      "links": {
       "repo": "https://github.com/k4yt3x/video2x"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44988392"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenModelDB",
@@ -766,11 +773,14 @@
      "does": "Paid desktop app and plugin for AI raw denoise, sharpening, upscaling, face recovery and dust and scratch removal; renders locally or in the cloud.",
      "good_at": "One tool covering denoise, sharpen and upscale for many photographers.",
      "weak_at": "Subscription pricing; closed models; commercial use limited on the personal plan.",
-     "people_say": "Not checked.",
+     "people_say": "One commenter says Gigapixel has been superseded by Topaz Photo AI, which bundles its AI photo tools including upscaling, and calls Photo AI and Video AI pretty decent given they were only recently out of beta.",
      "links": {
       "home": "https://www.topazlabs.com/topaz-photo"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36424013"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -1736,11 +1746,15 @@
      "does": "The common route to a thermal detector: fine-tune a YOLO model on your own thermal dataset using the CLI or Python API.",
      "good_at": "Small models that run in real time on edge devices.",
      "weak_at": "No thermal-specific models or datasets on the page I read; copyleft licence.",
-     "people_say": "Not checked.",
+     "people_say": "Practitioners find it relatively easy to fine-tune YOLO models, and one says the models are small enough to train from scratch on consumer hardware in a reasonable time. One commenter asks whether the AGPL licence of the Ultralytics code would extend to code that links with it.",
      "links": {
       "repo": "https://github.com/ultralytics/ultralytics"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44167253",
+      "https://news.ycombinator.com/item?id=44462022"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CDDFuse",
@@ -1971,12 +1985,16 @@
      "does": "Salient-object detector that powers many background-removal tools; the 4.7 MB variant is tiny and runs in the browser and on phones.",
      "good_at": "Finding the main subject for cropping and cut-outs.",
      "weak_at": "Hair-level accuracy is limited; needs 320x320 input for best results; 232 open issues.",
-     "people_say": "Not checked beyond repo notes that community projects use it for background removal.",
+     "people_say": "One commenter says it is easy to run for free, client-side or server-side, and pretty trivial to implement. Another notes it is an older 2022 open-source model and suggests newer options such as BiRefNet are worth switching to.",
      "links": {
       "repo": "https://github.com/xuebinqin/U-2-Net",
       "hf": "https://huggingface.co/BritishWerewolf/U-2-Netp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36067921",
+      "https://news.ycombinator.com/item?id=41364405"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "IS-Net / DIS",

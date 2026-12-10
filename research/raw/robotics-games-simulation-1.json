@@ -1321,11 +1321,15 @@
      "does": "A Gymnasium environment around NetHack for long-horizon, procedurally generated RL research.",
      "good_at": "A hard benchmark where scripted bots still beat most learned agents.",
      "weak_at": "Research-only; no strong open learned agent.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter suggests the machine-learning community has mostly quietly given up on the NetHack Learning Environment challenge. Another says its appeal lies largely in the large human play dataset, including expert demonstrations.",
      "links": {
       "repo": "https://github.com/facebookresearch/nle"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44111501",
+      "https://news.ycombinator.com/item?id=33574756"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GameScaling and GameDojo (THUSI-Lab)",

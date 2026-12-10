@@ -243,8 +243,9 @@ No small open model recovers trustworthy absolute scale on arbitrary scenes: ind
 - **What it does:** MiDaS backbone with metric bins heads, one of the first widely used metric depth models.
 - **Good at:** Still available in transformers; many tutorials.
 - **Weak at:** Repo archived May 2025; superseded by newer metric models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter used ZoeDepth in a 3D gameplay demo and describes it as a newer metric depth model. Another suggests pairing an image-to-depth model such as ZoeDepth with a NeRF-style tool to build 3D backgrounds.
 - **Links:** [Hugging Face](https://huggingface.co/Intel/zoedepth-nyu-kitti) · [Repo](https://github.com/isl-org/ZoeDepth)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=35266272) · [2](https://news.ycombinator.com/item?id=37950842)
 - **Popularity:** 2,834 GitHub stars · 27 Hugging Face likes · 24,979 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “ZoeDepth adapts DPT, a model for relative depth estimation, for so-called metric (also called absolute) depth estimation.” [source](https://huggingface.co/Intel/zoedepth-nyu-kitti)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “You can use the raw model for tasks like zero-shot monocular depth estimation.” [source](https://huggingface.co/Intel/zoedepth-nyu-kitti)

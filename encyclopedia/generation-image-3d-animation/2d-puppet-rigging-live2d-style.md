@@ -204,9 +204,10 @@ No open model that invents the missing art (closed eyes, open mouth, teeth, back
 - **What it does:** Widely used VTuber app that plays Live2D models with webcam or phone tracking and a plugin API; psd2live and others export to its format.
 - **Good at:** Mature tracking and plugin ecosystem.
 - **Weak at:** Proprietary; the research did not read its pricing or licence terms.
+- **What people say:** Commenters describe VTube Studio as the standard for face-tracked 2D avatars, often paired with an iPhone for motion capture, though 2D avatars usually need commissioned art. One says it does not support 3D avatars, and another notes that its API asks the user to approve the first connection before commands run.
 - **Links:** [Repo](https://github.com/DenchiSoft/VTubeStudio)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42415908) · [2](https://news.ycombinator.com/item?id=31989949)
 - **Popularity:** 1,343 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42415908) · [2](https://news.ycombinator.com/item?id=31989949)
 
 ### Animated Drawings
 

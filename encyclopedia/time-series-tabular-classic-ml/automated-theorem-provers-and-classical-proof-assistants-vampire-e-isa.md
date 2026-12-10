@@ -38,9 +38,11 @@ Neural provers are tied to specific Lean and Mathlib versions, and there is no o
 - **What it does:** An open SMT solver, fifth in the CVC family, usable as a standalone binary or a library with Python and Java APIs.
 - **Good at:** Strings, quantifiers and proof production; frequently used inside proof assistants.
 - **Weak at:** Fewer ready-made integrations than Z3.
+- **What people say:** Comparisons with Z3 are mixed. One software verification user finds Z3 consistently but noticeably better than cvc5 on their problems, while a logic designer says Z3 struggles with larger problems and cvc5 does much better on complex ones. Another commenter suggests cvc5 is less popular mainly because few people mention it.
 - **Links:** [Repo](https://github.com/cvc5/cvc5)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47816313) · [2](https://news.ycombinator.com/item?id=47815522) · [3](https://news.ycombinator.com/item?id=47821602)
 - **Popularity:** 1,415 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49565872) · [2](https://news.ycombinator.com/item?id=47819594) · [3](https://news.ycombinator.com/item?id=47821602)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49565872) · [2](https://news.ycombinator.com/item?id=47819594)
 
 ### DeepSeek-Prover-V2-7B
 

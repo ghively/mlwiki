@@ -256,10 +256,12 @@ No small model reliably handles fine-grained timing, counting or hour-long video
 - **What it does:** MoE multimodal model with video input.
 - **Good at:** Fast clip Q&A.
 - **Weak at:** Memory is tight with video context.
+- **What people say:** Commenters report fast generation on modest hardware, including a 16 GB laptop GPU, a 48 GB MacBook used all day for simple tasks, and speculative decoding on a 48 GB laptop. One commenter fine-tuning a grammar-correction adapter says their adapter still trails this model slightly, and another considers it dated now that newer Qwen releases are out.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50806807) · [2](https://news.ycombinator.com/item?id=50786859) · [3](https://news.ycombinator.com/item?id=50783297) · [4](https://news.ycombinator.com/item?id=50757521) · [5](https://news.ycombinator.com/item?id=50635894)
 - **Popularity:** 1,853 Hugging Face likes · 2,029,988 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50757521) · [2](https://news.ycombinator.com/item?id=50589356)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50589356)
 
 ### RynnBrain 1.1 (2B / 9B)
 

@@ -1533,11 +1533,16 @@
      "does": "Real-time monocular, stereo and RGB-D SLAM with loop detection and relocalisation; the base for many forks and for OpenVSLAM.",
      "good_at": "Small and easy to read, still used as a teaching baseline.",
      "weak_at": "No inertial support and no multi-map handling; superseded by ORB-SLAM3.",
-     "people_say": "No thread read for this entry. stella_vslam's README notes that versions earlier than 0.3 of its predecessor should be treated as ORB-SLAM2 derivatives under GPL.",
+     "people_say": "One commenter calls ORB-SLAM2 impressive for mapping 3D surroundings in real time from a moving car. Another notes that it only reconstructs feature points, not surfaces, and a third got a fork running on a Raspberry Pi 3B+ for a robot, though slowly and after a long compile.",
      "links": {
       "repo": "https://github.com/raulmur/ORB_SLAM2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=30679529",
+      "https://news.ycombinator.com/item?id=30679903",
+      "https://news.ycombinator.com/item?id=17315719"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "stella_vslam (OpenVSLAM community fork)",

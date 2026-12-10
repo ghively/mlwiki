@@ -211,9 +211,10 @@ No open tiny model is trained for security-camera scenes with a false-alarm yes/
 - **What it does:** Small vision-language model for captions, queries and pointing; the card says the newer Moondream 3 Preview is the latest generation.
 - **Good at:** Captioning and simple visual questions at small size.
 - **Weak at:** Previous generation; not in Frigate's recommended list.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Practitioners report Moondream 2 as fast and accurate for describing images, and one uses it to auto-label object detection datasets. That commenter found later releases improved recall but lowered precision. Another asked whether the Moondream 3 preview's move to a more restrictive licence than version 2's Apache 2.0 was permanent.
 - **Links:** [Hugging Face](https://huggingface.co/vikhyatk/moondream2)
 - **Family** (as declared on Hugging Face): superseded by [moondream/moondream3-preview](https://huggingface.co/moondream/moondream3-preview)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45392782) · [2](https://news.ycombinator.com/item?id=45392508) · [3](https://news.ycombinator.com/item?id=45395014)
 - **Popularity:** 1,442 Hugging Face likes · 2,261,981 recent downloads · licence on record: apache-2.0
 
 ## Where to watch

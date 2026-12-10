@@ -50,8 +50,9 @@ Licence traps: the Claude Code npm package is proprietary (licence points to its
 - **What it does:** Google's open-source terminal agent that discovers skills from several locations in a fixed precedence order and activates them with user approval.
 - **Good at:** Documents its discovery tiers and approval step, so you can see which skill is loaded and why.
 - **Weak at:** Model backend is Google-hosted by default; local-model configuration was not checked here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says their account began getting an ineligibility error after a free-tier change, and they now use Gemini only as a second opinion. Another says ACP support was not carried over in a migration, which led them to stop using Gemini models.
 - **Links:** [Home](https://geminicli.com/docs/cli/skills/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50730484) · [2](https://news.ycombinator.com/item?id=50694078)
 
 ### llama-cpp-v3-agent-sdk (skills module)
 
@@ -70,8 +71,9 @@ Licence traps: the Claude Code npm package is proprietary (licence points to its
 - **What it does:** Local coding agent CLI that loads SKILL.md skills and reads each skill's name, description and file path at start, then loads the full instructions when it decides to use a skill.
 - **Good at:** Clear documented skill loading, including a context budget that limits how many skills are listed.
 - **Weak at:** Its default model is hosted by OpenAI; local-model configuration was not checked here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that Codex CLI uploads websites created in it to ChatGPT Sites by default, which surprised them. Another describes a setup where Claude Code acts as project manager and Codex as a second engineer that cross-reviews code. A third notes Codex can be pointed at an alternative API.
 - **Links:** [Home](https://developers.openai.com/codex/skills)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50673176) · [2](https://news.ycombinator.com/item?id=47466998) · [3](https://news.ycombinator.com/item?id=47367648)
 
 ### OpenCode
 

@@ -100,8 +100,10 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** Omni model taking text, image, audio and video in; ggml-org GGUF Q4_K_M is 18.6 GB plus audio/vision projectors.
 - **Good at:** Speech-in understanding and multimodal chat in one local model.
 - **Weak at:** llama.cpp audio support is newer than text; speech output not covered by GGUF.
+- **What people say:** A company that deploys it for low-latency speech-to-speech describes it as one of the leading open speech models. Another notes that the open weights are slightly behind the closed Flash variant.
 - **Links:** [Hugging Face](https://huggingface.co/ggml-org/Qwen3-Omni-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-Omni-30B-A3B-Instruct (4-bit estimate)](../speech-audio/small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md#qwen3-omni-30b-a3b-instruct-4-bit-estimate)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46279196) · [2](https://news.ycombinator.com/item?id=46222530)
 - **Popularity:** 24 Hugging Face likes · 114,410 recent downloads
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49749708) · [2](https://news.ycombinator.com/item?id=46222499)
 
@@ -112,9 +114,11 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** ONNX Runtime toolkit for streaming and offline ASR, TTS, VAD, speaker diarisation and identification, keyword spotting, speech enhancement and source separation with APIs in twelve languages.
 - **Good at:** Widest platform list: Android, iOS, HarmonyOS, Raspberry Pi, Jetson, RISC-V boards and NPUs from Rockchip, Qualcomm, Ascend and others.
 - **Weak at:** Platform coverage varies by feature; models are distributed separately; no microcontroller targets.
+- **What people say:** Commenters use sherpa-onnx as a fully local runtime for speech tasks. One builds a voice-chat project on it, running Kokoro for speech output and Parakeet for transcription with voice activity detection. Another suggests Parakeet and Whisper as small local speech models that run through it.
 - **Links:** [Repo](https://github.com/k2-fsa/sherpa-onnx)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50782251) · [2](https://news.ycombinator.com/item?id=50287289)
 - **Popularity:** 16,401 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50287289) · [2](https://news.ycombinator.com/item?id=47331039)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47331039)
 
 ### vLLM-Omni
 
@@ -123,8 +127,9 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 - **What it does:** A vLLM extension that serves omni-modality models taking and producing text, image, video, audio and speech, plus text-to-speech models. It exposes a vllm-omni serve command and an offline Python interface.
 - **Good at:** Serving several modalities through one vLLM-based stack with one command.
 - **Weak at:** Footprint depends on the model served, so no single memory figure applies. Its usual target is GPU serving rather than a laptop.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says open-source omni-serving stacks, naming vLLM-Omni, are often too slow for production real-time voice and can have playback issues.
 - **Links:** [Repo](https://github.com/vllm-project/vllm-omni) · [Paper](https://arxiv.org/pdf/2602.02204) · [Home](https://pypi.org/project/vllm-omni/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49389953)
 
 ### whisper.cpp
 

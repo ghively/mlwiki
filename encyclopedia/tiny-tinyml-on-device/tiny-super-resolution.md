@@ -327,8 +327,9 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** The open-source PyTorch toolbox on which SPAN, ESRGAN, EDSR and many community upscalers are trained.
 - **Good at:** The common training base for small SR networks.
 - **Weak at:** Last commit May 2024.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that installing BasicSR with pip on Windows under Anaconda failed with a metadata-generation error.
 - **Links:** [Repo](https://github.com/XPixelGroup/BasicSR)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=33732634)
 - **Popularity:** 8,432 GitHub stars · licence on record: Apache-2.0
 
 ### FSRCNN (and FSRCNNX shaders)
@@ -360,8 +361,9 @@ No standard open benchmark for real-time perceptual quality on small models; man
 - **What it does:** Cascaded U-Net upscaler for anime images and video with several denoise strengths and 2x, 3x and 4x scales.
 - **Good at:** Fast anime upscaling with tunable denoise.
 - **Weak at:** Aimed at anime only; repo quiet since August 2023.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who used the anime upscalers in a video tool, says realcugan-ncnn-vulkan has given them pretty great results.
 - **Links:** [Repo](https://github.com/bilibili/ailab)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=32633251)
 - **Popularity:** 5,881 GitHub stars
 
 ### Real-ESRGAN ncnn Vulkan (portable executables)

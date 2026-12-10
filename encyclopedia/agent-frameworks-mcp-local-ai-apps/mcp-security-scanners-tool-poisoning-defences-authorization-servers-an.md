@@ -89,8 +89,9 @@ No one tool covers the whole chain: scanning, pinning, sandboxing and authorizat
 - **What it does:** User-space kernel that intercepts a container's system calls, so a server cannot reach the host kernel directly. Used to run MCP servers with --network none in tests.
 - **Good at:** Runs on ordinary Linux and Kubernetes without VM hardware; lower overhead than a full VM.
 - **Weak at:** Adds overhead on syscall-heavy work (one self-reported figure of about 5 to 10 percent, not verified). Network policy must be enforced outside the sandbox.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter welcomes recent additions to gVisor's Linux compatibility. Another recalls that it used to lack some obscure syscalls that broke debuggers, and says Google moved its Cloud Run runtime away from gVisor partly for that reason.
 - **Links:** [Home](https://gvisor.dev/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50803013) · [2](https://news.ycombinator.com/item?id=50802064)
 
 ### Keycloak
 
@@ -189,8 +190,9 @@ No one tool covers the whole chain: scanning, pinning, sandboxing and authorizat
 - **What it does:** OAuth 2.0 and OpenID Connect server that issues tokens. Login and consent screens are supplied by your own application, which suits MCP servers that need a custom sign-in.
 - **Good at:** Small and API-first; separates token issuing from user login, so MCP authorization can use your own identity flow.
 - **Weak at:** You build the login and consent UI and user store yourself (Ory Kratos is the companion for that). The enterprise features sit in a commercial tier.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports Ory Hydra was lightweight and usable, in contrast to a Keycloak setup they found a nightmare.
 - **Links:** [Paper](https://www.ory.sh/docs/hydra) · [Home](https://www.ory.sh/hydra/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48671991)
 
 ### snyk-agent-scan (formerly Invariant mcp-scan)
 
@@ -209,8 +211,9 @@ No one tool covers the whole chain: scanning, pinning, sandboxing and authorizat
 - **What it does:** Manager that runs MCP servers from container images (or builds them from package managers) in isolated containers with a minimal permission profile, an encrypted secrets store and network controls, and serves them to clients.
 - **Good at:** Gives each server its own container and no host credentials; secrets are passed with a flag rather than left in config files.
 - **Weak at:** Depends on a working container runtime. Licence and first release date were not confirmed from the repository (the GitHub page was not readable).
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters see ToolHive as a practical way to sandbox MCP servers in containers. One calls it handy after discovering it, and another says enforcing permissions through an authorization proxy, as ToolHive does, is the right approach.
 - **Links:** [Home](https://docs.stacklok.com/toolhive/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44220416) · [2](https://news.ycombinator.com/item?id=44186616) · [3](https://news.ycombinator.com/item?id=44142455)
 
 ### trustmcp
 
@@ -249,8 +252,9 @@ No one tool covers the whole chain: scanning, pinning, sandboxing and authorizat
 - **What it does:** npx-run scanner for installed MCP servers that looks for tool poisoning, exfiltration channels and cross-origin escalation. Can call a Claude API key for an extra analysis pass.
 - **Good at:** Runs with npx and needs no install; simple to try on a laptop.
 - **Weak at:** Last npm release is from 2025-04, so rules may lag current attacks. The optional LLM step sends tool text to a hosted model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters are skeptical of this scanner. One says its denylist-style regex checks can be bypassed and that allowlists would be needed, and another asks how a server could show different tools to the scanner than to clients. The author responded by adding an option to mimic specific client identities.
 - **Links:** [Home](https://registry.npmjs.org/mcp-shield)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43690143) · [2](https://news.ycombinator.com/item?id=43689507) · [3](https://news.ycombinator.com/item?id=43689354)
 
 ## Where to watch
 

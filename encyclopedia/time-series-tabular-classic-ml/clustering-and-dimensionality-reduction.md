@@ -219,9 +219,11 @@ Nothing missing as an open method. The open problem is validation: no widely acc
 - **What it does:** Dimensionality reduction using triplet constraints to keep global structure better than t-SNE.
 - **Good at:** Global structure preservation on large data.
 - **Weak at:** Less used than UMAP.
+- **What people say:** One commenter says TriMap does quite well in comparisons, while PaCMAP is faster, and points to a paper comparing UMAP, t-SNE, PaCMAP and TriMap.
 - **Links:** [Repo](https://github.com/eamid/trimap)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40281532)
 - **Popularity:** 341 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://github.com/eamid/trimap/issues/9) · [2](https://news.ycombinator.com/item?id=40281532)
+- **Discussions that name it:** [1](https://github.com/eamid/trimap/issues/9)
 
 ### tslearn (DTW k-means)
 

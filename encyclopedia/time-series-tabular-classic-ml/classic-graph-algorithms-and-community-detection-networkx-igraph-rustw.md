@@ -148,10 +148,12 @@ Large-graph GPU community detection is limited to NVIDIA hardware; there is no w
 - **What it does:** A Python graph library implemented in Rust, created as a faster replacement for NetworkX inside Qiskit's circuit compiler, with typed graph classes and many shortest-path algorithms.
 - **Good at:** Faster graph operations in Python while staying permissively licensed.
 - **Weak at:** API is not a drop-in NetworkX replacement and algorithm coverage is smaller.
+- **What people say:** One commenter says rustworkx is older and much more mature than PyGraphina, with a larger collection of graph algorithms.
 - **Links:** [Repo](https://github.com/Qiskit/rustworkx)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46194450)
 - **Popularity:** 1,793 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A high-performance, general-purpose graph library for Python, written in Rust.” [source](https://github.com/Qiskit/rustworkx)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46194450) · [2](https://news.ycombinator.com/item?id=38582285)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=38582285)
 
 ### scikit-network
 
@@ -160,9 +162,11 @@ Large-graph GPU community detection is limited to NVIDIA hardware; there is no w
 - **What it does:** Graph machine learning on SciPy sparse matrices with a scikit-learn-style API.
 - **Good at:** Light-weight clustering, ranking and embedding on sparse graphs.
 - **Weak at:** Smaller algorithm set than NetworkX or igraph.
+- **What people say:** One commenter reports using it for work on a graph far larger than networkx could handle, alongside two other libraries, and notes that these tools cope with such graphs through sparse CSR representations.
 - **Links:** [Repo](https://github.com/sknetwork-team/scikit-network)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=25638228)
 - **Popularity:** 634 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=25638228) · [2](https://github.com/sknetwork-team/scikit-network/issues/576) · [3](https://github.com/sknetwork-team/scikit-network/issues/498)
+- **Discussions that name it:** [1](https://github.com/sknetwork-team/scikit-network/issues/576) · [2](https://github.com/sknetwork-team/scikit-network/issues/498)
 
 ## Where to watch
 

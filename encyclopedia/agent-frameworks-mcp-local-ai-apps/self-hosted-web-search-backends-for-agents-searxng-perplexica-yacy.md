@@ -47,8 +47,9 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 - **What it does:** An independent search engine focused on the non-commercial web, with its own crawler and index, and a self-hostable build.
 - **Good at:** Useful for finding small independent sites that general engines rank low; the code is open.
 - **Weak at:** Full-scale indexing is heavy in storage and memory; a self-hosted instance covers a narrower slice of the web than a metasearch front end.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says Marginalia's desktop results have slipped over recent years, after the site was great on desktop but unusable on mobile earlier. Another says recent optimisation work has made ranking the main CPU bottleneck.
 - **Links:** [Repo](https://github.com/MarginaliaSearch/MarginaliaSearch) · [Home](https://marginalia.nu)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49865215) · [2](https://news.ycombinator.com/item?id=49234825)
 
 ### mcp-searxng
 
@@ -57,8 +58,9 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 - **What it does:** A Node.js Model Context Protocol server that exposes a SearXNG instance to an agent as a search tool with pagination and suggestions.
 - **Good at:** Widely used general MCP wrapper; setup is a single environment variable pointing at the SearXNG URL.
 - **Weak at:** Needs a running SearXNG instance; a public instance can log queries.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses mcp-searxng to add search to coding agents and reports few issues.
 - **Links:** [Repo](https://github.com/ihor-sokoliuk/mcp-searxng) · [Home](https://registry.npmjs.org/mcp-searxng)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48781984)
 
 ### SearXNG
 
@@ -67,8 +69,9 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 - **What it does:** A self-hosted metasearch engine that queries many public search engines at once and returns results through a web page or a JSON API.
 - **Good at:** The common backend that chat and agent tools call; can run in a small container without a GPU.
 - **Weak at:** Results depend on upstream engines that may throttle or block the server; the AGPL-3.0 licence applies to modified network-served copies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters like SearXNG as an ad-free, self-hosted metasearch layer, and one suggests it for less biased results. The main complaint is bot detection: one says it keeps running into search-engine blocks and that the good indexes resist self-hosted metasearch unless users pay for their APIs. Another uses it with Crawl4AI and a paid search API to ground local models.
 - **Links:** [Repo](https://github.com/searxng/searxng) · [Home](https://docs.searxng.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50384376) · [2](https://news.ycombinator.com/item?id=50388027) · [3](https://news.ycombinator.com/item?id=50402839) · [4](https://news.ycombinator.com/item?id=50610776)
 
 ### searxng-mcp (PyPI)
 
@@ -77,8 +80,9 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 - **What it does:** A Python Model Context Protocol server for agents that searches through SearXNG, with optional agent-to-agent server mode.
 - **Good at:** Python-native alternative to the Node wrapper for Python agent stacks.
 - **Weak at:** Needs a running SearXNG instance; the feature set varies by release.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report that searxng-mcp works well with coding agents until upstream search providers rate-limit its queries, and one author moved to a self-contained alternative for that reason. Another reports the package does not declare one of its own dependencies, so it needs an extra install flag.
 - **Links:** [Home](https://pypi.org/project/searxng-mcp/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48783394) · [2](https://news.ycombinator.com/item?id=48782223)
 
 ### Stract
 
@@ -107,8 +111,9 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 - **What it does:** A self-hosted proxy that returns Google results without ads or tracking by fetching and rewriting Google's pages.
 - **Good at:** Simple to run as a container and gives Google-style results to a single user.
 - **Weak at:** Depends on scraping Google, so it breaks whenever Google changes its markup or blocks the server; not a general API for agents.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters praise Whoogle as a fast, self-hosted, privacy-focused Google front end that returns Google-style results without the clutter. One reports it was affected by a recent breakage.
 - **Links:** [Repo](https://github.com/benbusby/whoogle-search) · [Home](https://pypi.org/project/whoogle-search/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=33659401) · [2](https://news.ycombinator.com/item?id=33432732) · [3](https://news.ycombinator.com/item?id=32043557) · [4](https://news.ycombinator.com/item?id=45246372)
 
 ### YaCy
 
@@ -117,8 +122,9 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 - **What it does:** A peer-to-peer search engine that crawls and indexes pages on the user's own machine and can join a shared network, with an intranet mode for local files and servers.
 - **Good at:** Keeps its own index so queries do not go to a third-party engine; can index internal HTTP, FTP and SMB resources.
 - **Weak at:** General-web coverage depends on crawl time and peers; the index needs substantial disk; the peer network is not a fixed service.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A 2015 commenter doubts YaCy's peer-to-peer design will reach acceptable performance as it scales, pointing to open research problems in distributed information retrieval.
 - **Links:** [Repo](https://github.com/yacy/yacy_search_server) · [Home](https://yacy.net/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9732834)
 
 ## Where to watch
 

@@ -160,9 +160,10 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **What it does:** Distillation-only (SFT) reasoning coders on Qwen2.5 trained on a large open set of contest solutions; included as the non-RL contrast to the models above.
 - **Good at:** Clean Apache-2.0 contest-code reasoners with open data.
 - **Weak at:** Not RL-trained; Python and C++ contest style only.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that it can be run through Ollama by pulling a community GGUF quantisation from Hugging Face.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-14B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-14B-Instruct](https://huggingface.co/Qwen/Qwen2.5-14B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44744963)
 - **Popularity:** 20 Hugging Face likes · 721 recent downloads · licence on record: apache-2.0
 
 ### OpenCodeReasoning-Nemotron-1.1-32B (Q4_K_M)

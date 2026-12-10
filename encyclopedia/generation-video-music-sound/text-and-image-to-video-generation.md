@@ -174,8 +174,9 @@ Long, coherent clips and fine audio sync under 8 GB; few open models below 2B.
 - **What it does:** Autoregressive pyramidal flow-matching video model that generates up to about 10 seconds with image-to-video.
 - **Good at:** Efficient training and long clips for its size.
 - **Weak at:** Older, lower fidelity than Wan.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, frustrated by the lack of open video diffusion transformers that run locally, calls Pyramid Flow one of a few options worth trying, alongside Mochi 1 and LTX Video.
 - **Links:** [Hugging Face](https://huggingface.co/rain1011/pyramid-flow-miniflux) · [Paper](https://arxiv.org/abs/2410.05954)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42253334)
 - **Popularity:** 178 Hugging Face likes · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is the model repository for Pyramid Flow, a training-efficient Autoregressive Video Generation method based on Flow Matching.” [source](https://huggingface.co/rain1011/pyramid-flow-miniflux)
 

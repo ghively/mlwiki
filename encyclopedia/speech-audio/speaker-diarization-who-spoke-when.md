@@ -97,8 +97,9 @@ No open model combines a commercial-friendly licence, more than eight speakers, 
 - **What it does:** End-to-end model that transcribes long multi-speaker recordings in a single pass. It adds speaker labels, timestamps and acoustic event tags, accepts recordings up to 90 minutes long and supports custom hotword prompts.
 - **Good at:** Long-form transcripts with speaker turns in one pass, across more than 50 languages according to the model card.
 - **Weak at:** Speaker labels are anonymous (S01 style), so the model does not name speakers. The card documents CUDA-based serving.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports it outperformed the other models they tried, especially on noisy audio. Another runs a community MLX port, since the lab released none.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize) · [Paper](https://arxiv.org/abs/2601.01554)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48895704) · [2](https://news.ycombinator.com/item?id=48898359)
 - **Popularity:** 539 Hugging Face likes · 118,571 recent downloads · licence on record: apache-2.0
 
 ### Nemotron-3-Diarization

@@ -101,9 +101,10 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** Dense multimodal instruction model; a general LLM used here as the capable local base for text tasks.
 - **Good at:** Long context, multilingual text, image input, strong instruction following.
 - **Weak at:** Needs 20+ GB with context; slower than MoE options.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### Hy-MT3-1.8B
@@ -283,9 +284,10 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **What it does:** General multilingual instruction model, often used for translation prompts.
 - **Good at:** Multilingual rewriting and translation.
 - **Weak at:** Not translation-specific; superseded by Gemma 4.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, looking at hosted prices, argues that this model leads the cheapest end of the market on price against quality, a segment they see as overlooked.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-3-27b-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B (vision, instruction-tuned)](../mid-size-single-job-llms/mid-size-vision-language-models.md#gemma-3-27b-vision-instruction-tuned)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47618653)
 - **Popularity:** 212 Hugging Face likes · 68,619 recent downloads · licence on record: gemma
 
 ### Hy-MT2 / HY-MT1.5 (earlier Tencent MT)

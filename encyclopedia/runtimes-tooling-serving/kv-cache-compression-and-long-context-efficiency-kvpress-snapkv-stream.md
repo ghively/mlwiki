@@ -101,10 +101,12 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 - **What it does:** KV-cache management layer that stores and reuses cache across requests, sessions and engine instances, offloading to CPU memory, local disk or remote stores and supporting non-prefix reuse (CacheBlend).
 - **Good at:** Cuts repeated prefill work in multi-turn chat and RAG; cache survives an engine crash when run as a daemon.
 - **Weak at:** Aimed at vLLM-style serving rather than single-user local apps.
+- **What people say:** One commenter says LMCache, used with sglang or vLLM, helps optimise moving KV cache around, though it still needs an exact token match. Another points to it as the finer-grained option when a backend discards its whole cache.
 - **Links:** [Repo](https://github.com/LMCache/LMCache)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48978855) · [2](https://news.ycombinator.com/item?id=48978709)
 - **Popularity:** 12,561 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “LMCache is a KV cache management layer for LLM inference.” “Engine-independent deployment: LMCache, as a standalone daemon process, manages KV cache independently from the inference engine process, so that KV cache will not be lost even if the inference engine crashes (i.e., no fate-sharing with engines).” “Persistent, tiered KV cache offloading and reuse: Move KV caches out of GPU memory into a tiered storage hierarchy spanning CPU memory, local storage, and remote backends, enabling reuse across requests, sessions, and engine instances to reduce repeated prefill computation and improve TTFT.” [source](https://github.com/LMCache/LMCache)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50361056) · [2](https://news.ycombinator.com/item?id=48978855) · [3](https://news.ycombinator.com/item?id=48978709)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50361056)
 
 ### MInference
 

@@ -125,7 +125,9 @@ No independently validated open model for breathing, fall detection or pose; no 
 - **What it does:** Academic tool for extracting CSI from the ESP32 in active and passive modes. Last push July 2024.
 - **Good at:** Research data collection with documented setups.
 - **Weak at:** Not updated for newer ESP-IDF and chips.
+- **What people say:** One commenter suggests it as a route to Wi-Fi sensing with minimal hardware and full local control.
 - **Links:** [Repo](https://github.com/StevenMHernandez/ESP32-CSI-Tool) · [Home](https://stevenmhernandez.github.io/ESP32-CSI-Tool/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44430707)
 - **Popularity:** 591 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The purpose of this project is to allow for the collection of Channel State Information (CSI) from the ESP32 Wi-Fi enabled microcontroller.” [source](https://github.com/StevenMHernandez/ESP32-CSI-Tool)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=45436360) · [2](https://github.com/StevenMHernandez/ESP32-CSI-Tool/issues/45)
@@ -149,9 +151,11 @@ No independently validated open model for breathing, fall detection or pose; no 
 - **What it does:** The original CSI extraction tool for the Intel 5300 Wi-Fi card on Linux, behind much of the older published CSI work. Last push March 2022.
 - **Good at:** Reproducing older papers; richest historical dataset support.
 - **Weak at:** Needs an old Intel 5300 card and an old kernel; superseded by ESP32 and PicoScenes/FeitCSI setups.
+- **What people say:** One commenter suggests it for channel state information work, and another notes that it was early public firmware for Wi-Fi sensing research.
 - **Links:** [Repo](https://github.com/dhalperi/linux-80211n-csitool)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=12355443) · [2](https://news.ycombinator.com/item?id=29901979)
 - **Popularity:** 323 GitHub stars
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=12355443) · [2](https://news.ycombinator.com/item?id=13645609) · [3](https://news.ycombinator.com/item?id=29901979)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=13645609)
 
 ### SenseFi / WiFi-CSI-Sensing-Benchmark
 

@@ -62,7 +62,9 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Terminal pair-programming tool that edits files via diffs and git commits; works with Ollama and llama.cpp servers.
 - **Good at:** Mature edit formats designed for models that cannot do tool calling well, which suits small local models.
 - **Weak at:** Last repo push seen was May 2026, so slower than newer harnesses.
+- **What people say:** Commenters credit aider with defining the coding-agent category, saying it was already capable and close to current tools well before them. One says a local Qwen3 30B model at 4-bit runs competently as an aider-style agent on a 24GB GPU.
 - **Links:** [Repo](https://github.com/Aider-AI/aider)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49056998) · [2](https://news.ycombinator.com/item?id=45335454)
 - **Popularity:** 50,342 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Aider lets you pair program with LLMs to start a new project or build on your existing codebase.” “Aider automatically commits changes with sensible commit messages.” [source](https://github.com/Aider-AI/aider)
 - **Discussions that name it:** [1](https://github.com/Aider-AI/aider/issues/2227) · [2](https://github.com/Aider-AI/aider/issues/172)
@@ -88,10 +90,11 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** MoE Gemma 4 with about 4B active parameters; UD-Q4_K_M GGUF is 16.9 GB, Q6_K 23.2 GB.
 - **Good at:** Fast local agent and chat model that fits 24 GB GPUs.
 - **Weak at:** Q4 sits just above 16 GB so it does not fit 16 GB cards.
+- **What people say:** Commenters use Gemma 4 26B-A4B as a daily driver on a 16 GB RTX 4080, where its mixture-of-experts speed and a quantized KV cache keep a 32k context usable. On a small RISC-V board, one reports only a few tokens per second, though faster than dense models of the same family, at low power.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-26B-A4B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B); others here built on it: [Gemma-4-26B-A4B-StyleTune-V2](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-26b-a4b-styletune-v2), [Gemma-4-26B-A4B sigma-rules (Q4_K_M)](../security-ops/detection-rule-generation-sigma-yara-suricata.md#gemma-4-26b-a4b-sigma-rules-q4_k_m), [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-26b-a4b-it-ud-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50337615) · [2](https://news.ycombinator.com/item?id=49151178)
 - **Popularity:** 1,791 Hugging Face likes · 4,009,658 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337615) · [2](https://news.ycombinator.com/item?id=49151178)
 
 ### Gemma 4 31B-it (Q4_K_M)
 
@@ -100,10 +103,12 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Dense 31B instruction model with vision input; Q4_K_M GGUF is 18.3 GB.
 - **Good at:** Strong general chat, coding and multilingual work in the 32 GB class.
 - **Weak at:** Dense and slower than the 26B-A4B MoE; Q6_K is 25.2 GB.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-31B-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-31B](https://huggingface.co/google/gemma-4-31B); others here built on it: [Gemma 4 31B-it (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 4,430 Hugging Face likes · 5,096,160 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49527182) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48886223) · [4](https://news.ycombinator.com/item?id=48727874)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48886223)
 
 ### GLM-4-32B-0414 (Q4_K_M)
 
@@ -123,9 +128,10 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** MoE coding and agent model; full Q4_K_M GGUF is 18.3 GB (a REAP-pruned 23B build is listed separately).
 - **Good at:** Agentic coding and tool use at 3B active parameters.
 - **Weak at:** Unpruned weights need more than a 16 GB card.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter ran their own laptop action tests and found GLM-4.7-Flash scored lowest of three small local models, behind Gemma 4 26B and a 9B Qwen model. Another says it works on their hardware.
 - **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-4.7-Flash)
 - **Family** (as declared on Hugging Face): others here built on it: [GLM-4.7-Flash REAP 23B-A3B](../mid-size-single-job-llms/small-coding-agents.md#glm-47-flash-reap-23b-a3b), [GLM-4.7-Flash (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#glm-47-flash-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50088324) · [2](https://news.ycombinator.com/item?id=50220064)
 - **Popularity:** 1,860 Hugging Face likes · 1,014,305 recent downloads · licence on record: mit
 
 ### GLM-4.7-Flash REAP 23B-A3B
@@ -229,8 +235,9 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Hybrid Mamba-Transformer MoE; Unsloth UD-Q4_K_XL GGUF is 22.8 GB, Q4_K_M 24.6 GB, IQ4_XS 18.2 GB.
 - **Good at:** Reasoning and agent work with long context at 3B active parameters.
 - **Weak at:** Quants are larger than a typical 30B Q4; licence is NVIDIA's own, not Apache.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters call it a very impressive local model that handles tool calling well and works with llama.cpp and coding front ends such as Roo Code. Another finds it extremely fast on good hardware and quite smart, with long context at reasonable accuracy.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46832562) · [2](https://news.ycombinator.com/item?id=46306133)
 - **Popularity:** 832 Hugging Face likes · 493,296 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Nemotron-3-Nano-30B-A3B-BF16 is a large language model (LLM) trained from scratch by NVIDIA, and designed as a unified model for both reasoning and non-reasoning tasks.” [source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
 
@@ -293,9 +300,10 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Code-specialist dense 32B; Q4_K_M is about 20 GB (files are split on the official GGUF repo).
 - **Good at:** Code generation, repair and explanation; still a common 24 GB coding baseline.
 - **Weak at:** Older and has no native agent tool training compared with 2026 models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports it works fine on a simple code-reading prompt at Q4, and another used it as the model behind a small agent-framework project. A CPU-only test found token generation limited by memory bandwidth, and one commenter lists it near the bottom of a coding leaderboard.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-Coder-32B](https://huggingface.co/Qwen/Qwen2.5-Coder-32B); others here built on it: [SWE-agent-LM-32B (Q4, approx)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent-lm-32b-q4-approx), [ChiseLLM-32B (Q4_K_M)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#chisellm-32b-q4_k_m), [OlympicCoder-32B (Q4_K_M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#olympiccoder-32b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44176505) · [2](https://news.ycombinator.com/item?id=44049332) · [3](https://news.ycombinator.com/item?id=42981916) · [4](https://news.ycombinator.com/item?id=43604919)
 - **Popularity:** 2,209 Hugging Face likes · 413,782 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)
@@ -305,9 +313,10 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Non-thinking MoE instruct model; Q4_K_M GGUF is 18.6 GB.
 - **Good at:** Fast general and coding chat; the long-standing default 24 GB MoE.
 - **Weak at:** Older than the Qwen3.5/3.6 lines.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../documents-text/summarization.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 847 Hugging Face likes · 716,047 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-32B (Q4_K_M)
@@ -343,9 +352,10 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Dense 27B multimodal-capable chat and coding model with tool calling; Q4_K_M GGUF is 16.7 GB before context.
 - **Good at:** General agentic coding, tool use, long documents, runs on a 24 GB GPU with a modest context.
 - **Weak at:** Dense, so slower per token than the A3B MoE siblings; Q6_K (22.5 GB) needs a 32 GB machine.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter has used it as a solid chat model since it came out, though the dense 27B is slow for agentic work on an M1 Max because prompt prefill becomes the bottleneck. Another says they have used the full-precision version in internal products for a long time and found its output quality stable.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-27B)
 - **Family** (as declared on Hugging Face): superseded by [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m); others here built on it: [Huihui-Qwen3.5-27B-abliterated (Q4_K_M)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen35-27b-abliterated-q4_k_m), [Qwen3.5-27B (Q4_K_M)](../long-tail-domains/legal-text-models.md#qwen35-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50789820) · [2](https://news.ycombinator.com/item?id=50755787)
 - **Popularity:** 1,089 Hugging Face likes · 1,378,321 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5-35B-A3B (Q4_K_M)
@@ -355,9 +365,10 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** MoE with about 3B active parameters; Q4_K_M GGUF is 22.0 GB.
 - **Good at:** Fast token generation for its size, good for agent loops on a 32 GB Mac.
 - **Weak at:** All 35B weights must fit in memory even though few are active; tight on 24 GB GPUs without offload.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter finds it fast and reliable for routine copy-and-paste style coding tasks, and suggests it could be a good base for a fine-tune.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-35B-A3B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-35B-A3B-Base](https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base); superseded by [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b); others here built on it: [Qwen3.5-35B-A3B (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen35-35b-a3b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49483277)
 - **Popularity:** 1,553 Hugging Face likes · 856,544 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5-9B
@@ -381,10 +392,12 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** Newer dense 27B in the Qwen3.6 line; Q4_K_M GGUF is 16.8 GB, with an MTP variant for speculative decoding.
 - **Good at:** Agentic coding and reasoning at 24 GB, successor to Qwen3.5-27B.
 - **Weak at:** Same dense-speed tradeoff; context memory adds 1-3 GB.
+- **What people say:** Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B)
 - **Family** (as declared on Hugging Face): superseded by [Qwen3.8-27B](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen38-27b); others here built on it: [1-bit Bonsai (1.7B / 4B / 8B / 27B)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#1-bit-bonsai-17b--4b--8b--27b), [Qwen3.6-27B (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50134730) · [2](https://news.ycombinator.com/item?id=49902883) · [3](https://news.ycombinator.com/item?id=49898703)
 - **Popularity:** 2,343 Hugging Face likes · 2,050,140 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337717) · [2](https://news.ycombinator.com/item?id=50134730)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337717)
 
 ### Qwen3.6-35B-A3B (UD-Q4_K_M)
 
@@ -393,10 +406,12 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **What it does:** MoE in the Qwen3.6 line; the Unsloth MTP GGUF Q4 is 22.7 GB.
 - **Good at:** Coding agents and long tool loops with speculative-decoding speedups.
 - **Weak at:** Needs about 24-25 GB with context; IQ4_XS (18.2 GB) is the squeeze option for 24 GB cards.
+- **What people say:** Commenters report that Qwen3.6-35B-A3B runs at a good speed on modest hardware, including a 48 GB MacBook, a 16 GB laptop GPU and an 8 GB desktop GPU with ample system RAM. One uses it for speaker attribution and grammar in an audiobook narration app, and another says speculative decoding makes it very fast on Apple silicon.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
 - **Family** (as declared on Hugging Face): others here built on it: [MemT-1.0 (Nano, Flash, Pro; and Strata GGUF)](../agents-safety/memory-extraction-and-query-expansion.md#memt-10-nano-flash-pro-and-strata-gguf), [Huihui-Qwen3.6-35B-A3B-abliterated (MTP GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen36-35b-a3b-abliterated-mtp-gguf), [Fine-tuned small grammar LLMs (LFM2-700M, SmolLM2-135M, Qwen3.5-0.8B proofreaders, Qwen3.6 grammar distill)](../documents-text/spelling-and-grammar-checking.md#fine-tuned-small-grammar-llms-lfm2-700m-smollm2-135m-qwen35-08b-proofreaders-qwen36-grammar-distill), [Qwen3.6-35B-A3B (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50783297) · [2](https://news.ycombinator.com/item?id=50757521) · [3](https://news.ycombinator.com/item?id=50635894) · [4](https://news.ycombinator.com/item?id=50604786)
 - **Popularity:** 3,182 Hugging Face likes · 2,994,542 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50757521) · [2](https://news.ycombinator.com/item?id=50589356)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50589356)
 
 ### Qwopus3.5-9B-Coder
 

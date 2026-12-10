@@ -102,10 +102,11 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** Hybrid Mamba MoE designed for long context; UD-Q4_K_XL GGUF is 22.8 GB.
 - **Good at:** Long context with low KV growth from Mamba layers.
 - **Weak at:** Larger quant footprint than comparable MoEs.
+- **What people say:** Commenters call it a very impressive local model that handles tool calling well and works with llama.cpp and coding front ends such as Roo Code. Another finds it extremely fast on good hardware and quite smart, with long context at reasonable accuracy.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46832562) · [2](https://news.ycombinator.com/item?id=46306133)
 - **Popularity:** 832 Hugging Face likes · 493,296 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Nemotron-3-Nano-30B-A3B-BF16 is a large language model (LLM) trained from scratch by NVIDIA, and designed as a unified model for both reasoning and non-reasoning tasks.” [source](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46832562) · [2](https://news.ycombinator.com/item?id=46306133)
 
 ### NVIDIA-Nemotron-Nano-9B-v2
 
@@ -127,10 +128,11 @@ No independent, practitioner-run test that shows how accurately any of these mod
 - **What it does:** MoE with 262k-token native context; Q4_K_M GGUF is 18.6 GB.
 - **Good at:** Long documents at fast speed.
 - **Weak at:** Real context past 32k needs several extra GB for KV cache.
+- **What people say:** Commenters report it runs fast on consumer hardware, including a 24 GB GPU and a 16 GB mini PC at reduced quantisation. Quality reports are mixed: one found the Q4 quant not great for coding, while another says it is fast enough for coding work and a third finds a Q3 quant surprisingly sharp.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../documents-text/summarization.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=47370701) · [3](https://news.ycombinator.com/item?id=46537097) · [4](https://news.ycombinator.com/item?id=46526698) · [5](https://news.ycombinator.com/item?id=46522661)
 - **Popularity:** 847 Hugging Face likes · 716,047 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48566516) · [2](https://news.ycombinator.com/item?id=46537097) · [3](https://news.ycombinator.com/item?id=46526698) · [4](https://news.ycombinator.com/item?id=46522661)
 
 ### Qwen3.5-9B
 

@@ -194,9 +194,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 12B rectified-flow text-to-image transformer, full bf16 weights (23.8 GB GGUF F16 equivalent). Footprint is the diffusion transformer only; text encoder and VAE add several GB, so offload the encoder after prompt encoding on a 24 GB card.
 - **Good at:** Prompt adherence, anatomy and the largest LoRA/ControlNet ecosystem of any open image model.
 - **Weak at:** Non-commercial licence; Q8 (12.7 GB) is nearly as good if memory is tight.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters praise its prompt adherence, saying it still beats some newer local models on that point and gives striking results. One describes using it as the base generator in a multi-stage headshot pipeline with a custom LoRA, while another reports that in their own side-by-side comparison the stock model scored poorly.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-dev) · [Repo](https://huggingface.co/city96/FLUX.1-dev-gguf)
 - **Family** (as declared on Hugging Face): others here built on it: [Hyper-SD](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#hyper-sd), [InfiniteYou (FLUX)](../generation-image-3d-animation/identity-preserving-portraits.md#infiniteyou-flux), [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs), [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union), [FLUX.1 Turbo-Alpha](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#flux1-turbo-alpha), [FLUX.1 Krea \[dev\]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) and 4 more
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46960973) · [2](https://news.ycombinator.com/item?id=46178934) · [3](https://news.ycombinator.com/item?id=45713847) · [4](https://news.ycombinator.com/item?id=47021167) · [5](https://news.ycombinator.com/item?id=48127133)
 - **Popularity:** 16,099 Hugging Face likes · 360,872 recent downloads · licence on record: other
 
 ### FLUX.1-Krea-dev (bf16)
@@ -206,9 +207,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** Opinionated FLUX.1-dev variant tuned for a less glossy, more photographic look; same 12B size and bf16 footprint.
 - **Good at:** Photographic realism with less over-polished look.
 - **Weak at:** Same non-commercial licence; same memory as FLUX.1-dev.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports hitting a gated-repository access error when trying to download this model and needing to authenticate before it would load.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev)
 - **Family** (as declared on Hugging Face): fine-tuned from [FLUX.1-dev (bf16 transformer)](../generation-image-3d-animation/text-to-image-general.md#flux1-dev-bf16-transformer)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44758552)
 - **Popularity:** 971 Hugging Face likes · 21,668 recent downloads · licence on record: other
 
 ### FLUX.2 \[dev\] (Q4_K_M GGUF)
@@ -218,10 +220,11 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 32B transformer with a large Mistral text encoder; Unsloth Q4_K_M transformer is 20.0 GB (Q5_K_M 23.9 GB, Q6_K 27.4 GB, bf16 64 GB). Encoder must be quantised or offloaded.
 - **Good at:** Highest-fidelity open FLUX with built-in multi-reference editing.
 - **Weak at:** Barely fits 32 GB with the encoder; non-commercial licence.
+- **What people say:** One commenter who runs an image-model comparison site says it trails proprietary models on prompt adherence. Others say it needed a lot of GPU memory and ran slowly at launch, that its licence was a common complaint, and that it was overshadowed by Z-Image Turbo. Some report it runs on a 16 GB MacBook through Draw Things with little effort.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.2-dev) · [Repo](https://huggingface.co/unsloth/FLUX.2-dev-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [FLUX.2 Tiny AutoEncoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-tiny-autoencoder), [FLUX.2-dev (Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#flux2-dev-q4_k_m-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49038190) · [2](https://news.ycombinator.com/item?id=49038315) · [3](https://news.ycombinator.com/item?id=48998203) · [4](https://news.ycombinator.com/item?id=48350304) · [5](https://news.ycombinator.com/item?id=46371297)
 - **Popularity:** 2,635 Hugging Face likes · 295,200 recent downloads · licence on record: other
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49038315) · [2](https://news.ycombinator.com/item?id=48998203) · [3](https://news.ycombinator.com/item?id=49038190)
 
 ### FLUX.2 klein 4B
 
@@ -541,8 +544,10 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **What it does:** 20.4B MMDiT image model with Qwen2.5-VL text encoder; Q8_0 GGUF transformer is 21.8 GB (Q6_K 16.8 GB, Q4_K_M 13.1 GB). Text encoder adds more unless offloaded.
 - **Good at:** Complex prompts and accurate in-image text, Chinese and English.
 - **Weak at:** Heavy: bf16 is ~41 GB; Q8 plus encoder needs offloading on 24 GB.
+- **What people say:** One commenter argues that for image generation the gap between open models such as Qwen-Image and proprietary ones is small, and that fine-tuning and careful prompting can bring results close to proprietary image models.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image) · [Repo](https://huggingface.co/QuantStack/Qwen-Image-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [InstantX Qwen-Image ControlNet Inpainting](../generation-image-3d-animation/image-editing-and-inpainting.md#instantx-qwen-image-controlnet-inpainting), [Qwen-Image-Layered](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#qwen-image-layered), [Qwen-Image-Lightning (and Edit / 2512 / 2.1 variants)](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#qwen-image-lightning-and-edit--2512--21-variants), [Qwen-Image 20B (Q8_0 GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#qwen-image-20b-q8_0-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50754224)
 - **Popularity:** 2,685 Hugging Face likes · 403,087 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50730270)
 

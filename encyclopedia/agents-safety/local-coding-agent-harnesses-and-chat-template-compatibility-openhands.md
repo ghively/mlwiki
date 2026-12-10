@@ -108,9 +108,10 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Coding-agent model for OpenHands-style harnesses; Q8_0 is 25.1 GB, Q6_K 19.3 GB (Q4_K_M 14.3 GB is under band).
 - **Good at:** Strong agent behaviour at Q6/Q8 for 24B.
 - **Weak at:** Q8 leaves little room for context on 32 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter on a 32 GB MacBook Air calls a 4-bit build the best local model they have used within opencode. Another is impressed by it behind the Cline extension but finds it slow on a DGX Spark.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Devstral Small 2 (24B)](../mid-size-single-job-llms/small-coding-agents.md#devstral-small-2-24b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47780829) · [2](https://news.ycombinator.com/item?id=46353514)
 - **Popularity:** 205 Hugging Face likes · 162,482 recent downloads · licence on record: other
 
 ### Goose
@@ -258,9 +259,10 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **What it does:** Model trained on SWE-agent trajectories for repository issue fixing; Mungert GGUFs exist (size estimated).
 - **Good at:** Purpose-built for SWE-agent.
 - **Weak at:** Older Qwen2.5-based; superseded by newer coder models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says they could not find an MLX quantisation of this model that was not badly broken. The same thread presents it as an open alternative to paid coding-agent APIs.
 - **Links:** [Hugging Face](https://huggingface.co/SWE-bench/SWE-agent-LM-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-Coder-32B (Q4_K_M)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen25-coder-32b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44002582)
 - **Popularity:** 86 Hugging Face likes · 1,024 recent downloads · licence on record: apache-2.0
 
 ## Where to watch

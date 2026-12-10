@@ -37,8 +37,9 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 - **What it does:** A network video recorder that runs object detection on camera streams, using CPU, Coral, OpenVINO or NVIDIA detectors.
 - **Good at:** Turning a set of IP cameras into a recorder with event detection, using a chosen detector backend.
 - **Weak at:** Detector choice limits the models; only one detector family can be used for object detection at a time.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Frigate for home camera object detection on a range of hardware. One says Docker on macOS keeps Frigate from reaching the Apple Neural Engine and GPU, leaving CPU use high. Another uses an older Coral TPU, which they call more efficient but less flexible than a GPU, and a third says Frigate can share an Intel Arc GPU with other workloads.
 - **Links:** [Home](https://frigate.video/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48357319) · [2](https://news.ycombinator.com/item?id=47621084) · [3](https://news.ycombinator.com/item?id=48587925)
 
 ### go2rtc
 
@@ -47,8 +48,9 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 - **What it does:** A single-binary stream hub that converts and restreams camera feeds over RTSP, WebRTC, HLS and MP4, with FFmpeg for codec conversion.
 - **Good at:** Small footprint and many protocols in one binary, which suits an ingest step before inference.
 - **Weak at:** Does not run neural inference. Transcoding through FFmpeg adds CPU load.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use go2rtc to ingest a single RTSP camera stream and share it with several applications, often alongside Frigate. Another suggests it as a proxy for cameras.
 - **Links:** [Repo](https://github.com/AlexxIT/go2rtc) · [Home](https://go2rtc.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49519037) · [2](https://news.ycombinator.com/item?id=49528067)
 
 ### GStreamer
 
@@ -57,8 +59,9 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 - **What it does:** The general-purpose multimedia graph framework that DeepStream, DL Streamer and many other analytics pipelines are built on.
 - **Good at:** Wide codec and hardware-acceleration support across Linux, Windows, macOS and mobile, and bindings for Python and other languages.
 - **Weak at:** Pipelines are verbose to write by hand, and debugging negotiation errors takes practice.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says GStreamer's API is sane and far easier to extend than alternatives, and that it can wrap either FFmpeg or libav. Another says its FFmpeg plugin has been hard to build against both libraries.
 - **Links:** [Home](https://gstreamer.freedesktop.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9984944) · [2](https://news.ycombinator.com/item?id=9948614)
 
 ### Intel DL Streamer (Deep Learning Streamer)
 
@@ -77,8 +80,9 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 - **What it does:** A media server and proxy that accepts and re-serves RTSP, RTMP, SRT, WebRTC and LL-HLS streams.
 - **Good at:** Acting as the ingest and restream layer in front of an analytics pipeline.
 - **Weak at:** Does not run analytics. Licence should be checked from the repository before redistribution.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use MediaMTX to publish home camera streams over WebRTC with HLS as a fallback, saying it makes offering both easy. One group built Media over QUIC support for it, and another suggests it as a drop-in WHIP/WHEP server.
 - **Links:** [Repo](https://github.com/bluenviron/mediamtx) · [Home](https://mediamtx.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46368007) · [2](https://news.ycombinator.com/item?id=45005783) · [3](https://news.ycombinator.com/item?id=47923689)
 
 ### NVIDIA DeepStream SDK
 

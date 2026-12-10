@@ -52,9 +52,11 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Node-graph editor for chaining restoration and upscaling models; PyTorch support goes through Spandrel so many architectures load.
 - **Good at:** Building repeatable multi-model restoration pipelines such as denoise, then deblock, then upscale.
 - **Weak at:** NCNN on some non-Nvidia GPUs can give all-black outputs; node-graph learning curve.
+- **What people say:** One commenter calls it super cool, easy and deeply under-appreciated, noting that it predates much of the AI boom and grew out of ESRGAN upscaling communities. Another suggests it for running arbitrary upscaling models.
 - **Links:** [Repo](https://github.com/chaiNNer-org/chaiNNer)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36794014) · [2](https://news.ycombinator.com/item?id=46140330)
 - **Popularity:** 6,214 GitHub stars · licence on record: GPL-3.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46140330) · [2](https://news.ycombinator.com/item?id=36794014) · [3](https://news.ycombinator.com/item?id=33492128)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=33492128)
 
 ### DDColor
 
@@ -138,10 +140,12 @@ No open model reliably restores old photos end to end (scratches, fading, colour
 - **What it does:** Video upscaling and frame interpolation framework rewritten in C/C++ in v6, with Windows installer, AppImage and containers.
 - **Good at:** End-to-end upscaling of whole video files without scripting.
 - **Weak at:** Needs AVX2 CPU and Vulkan GPU; models are upscalers rather than true restoration.
+- **What people say:** One commenter used it to upscale an old, low-quality DVD anime and found it good enough for the job.
 - **Links:** [Repo](https://github.com/k4yt3x/video2x)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44988392)
 - **Popularity:** 22,979 GitHub stars · licence on record: AGPL-3.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “The precompiled binaries require CPUs with AVX2 support.” [source](https://github.com/k4yt3x/video2x)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44988392) · [2](https://news.ycombinator.com/item?id=39893877)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39893877)
 
 ### BasicVSR++
 

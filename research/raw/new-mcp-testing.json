@@ -42,12 +42,17 @@
      "does": "Reference developer tool for testing and debugging MCP servers, shipped as one package with a browser UI, a scriptable CLI for CI and coding agents, and a terminal UI.",
      "good_at": "Covers the 2026-07-28 protocol revision with protocol-era negotiation, OAuth flows, a monitoring sidebar that shows the JSON-RPC exchange, and load testing; the CLI gives the same connection behaviour as the UI.",
      "weak_at": "Needs Node.js 22.23.4 or newer, 24.22.1 or newer, or 26.12.1 or newer. Its docs warn that the proxy must not be exposed to untrusted networks, and an earlier version had a remote code execution flaw (CVE-2025-49596). It is a debugging tool, not an evaluation suite.",
-     "people_say": "",
+     "people_say": "Commenters point to MCP Inspector as a useful interactive and command-line tool for probing servers. One says it is handy for seeing how a client discovers and calls capabilities, and another says few developers actually use it.",
      "links": {
       "repo": "https://github.com/modelcontextprotocol/inspector",
       "home": "https://modelcontextprotocol.io/docs/tools/inspector.md"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49178388",
+      "https://news.ycombinator.com/item?id=48767873",
+      "https://news.ycombinator.com/item?id=49183047"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MCPJam Inspector",

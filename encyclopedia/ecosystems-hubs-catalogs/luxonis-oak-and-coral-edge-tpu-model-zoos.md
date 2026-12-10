@@ -49,8 +49,9 @@ Coral's software has not kept pace with newer Python releases; PyCoral is distri
 - **What it does:** Command-line tool that compiles a quantised TensorFlow Lite model into a file the Edge TPU can execute.
 - **Good at:** Makes the operator support decision explicit, so the output shows which parts run on the TPU.
 - **Weak at:** Needs a 64-bit Debian-based Linux host; models must be int8-quantised and use supported operators.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that the Edge TPU compiler now fails to convert larger models, where older versions fell back to the CPU for some layers. They doubt it beats a well-trained MobileNet SSD, and find quantised TensorFlow training tricky.
 - **Links:** [Home](https://coral.ai/docs/edgetpu/compiler/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=31918646)
 
 ### Frigate Edge TPU detector
 

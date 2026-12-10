@@ -45,12 +45,15 @@
      "does": "A desktop and self-hostable app that combines document chat, workspaces and agent features, and can use a local model through a built-in runner or an external server. It uses an embedded LanceDB vector store by default, so no separate database server is required for a single user.",
      "good_at": "Quick setup on a single machine, separate workspaces per topic, and a choice of local or hosted model providers.",
      "weak_at": "Large multi-user deployments need more administration than the desktop build is designed for, and retrieval quality depends on the chosen embedder and chunking settings.",
-     "people_say": "",
+     "people_say": "One commenter who tried AnythingLLM alongside Open WebUI and SillyTavern disliked the large desktop install and the configuration needed before chatting with newer models.",
      "links": {
       "repo": "https://github.com/Mintplex-Labs/anything-llm",
       "home": "https://anythingllm.com"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49717062"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "RAGFlow",
@@ -68,12 +71,16 @@
      "does": "A RAG engine built around deep document understanding, with a visual chunking step that tries to preserve the layout of complex files. It ships as a Docker Compose stack with a web interface, and its document engine can be Elasticsearch or Infinity.",
      "good_at": "Parsing mixed documents such as Word files, slides, spreadsheets and scanned pages, with a visible chunk review step.",
      "weak_at": "The Docker stack is heavy, and the default Elasticsearch setup needs host kernel tuning. The fork and version landscape is confusing, so the release tag in use must be pinned.",
-     "people_say": "",
+     "people_say": "One commenter suggests RAGFlow for building a RAG system. Another describes it as building a graph workflow to handle multi-hop question answering, which GraphRAG-style knowledge graphs do not cover on their own.",
      "links": {
       "repo": "https://github.com/infiniflow/ragflow",
       "home": "https://hub.docker.com/r/infiniflow/ragflow"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44307724",
+      "https://news.ycombinator.com/item?id=40936350"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Kotaemon",
@@ -92,12 +99,16 @@
      "does": "An open-source RAG web interface built with Gradio, aimed at both end users and developers who want a customisable document QA pipeline. It supports multiple users, private and public collections, and citations with evidence passages in the chat view.",
      "good_at": "A ready interface for document Q&A that developers can extend, with hybrid full-text and vector retrieval and figure and table parsing.",
      "weak_at": "The project's docs site was not reachable during this research, and the public figures for its popularity differ across sources, so its activity level should be checked on the repository.",
-     "people_say": "",
+     "people_say": "One commenter finds Kotaemon dead simple to run locally, with decent results on the documents they tried. Another notes that it supports customization, and a third doubts stand-alone document chat tools will stay necessary as chat services add the feature.",
      "links": {
       "repo": "https://github.com/Cinnamon/kotaemon",
       "home": "https://docsearch.algolia.com/mcp/docs/repo/cinnamon/kotaemon"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42574892",
+      "https://news.ycombinator.com/item?id=42572794"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PrivateGPT",
@@ -116,12 +127,17 @@
      "does": "An open-source project that began as a private document chat tool and has been rebuilt as an API layer for local models, covering ingestion, retrieval, citations, tools and MCP support. It stores vectors in Qdrant and can run offline against a local model.",
      "good_at": "Offline ingestion of common office and text formats with inline citations, and a stable API for building an application on top.",
      "weak_at": "The original one-click document chat experience is no longer the project's focus, so users wanting a finished chat UI may need another front end.",
-     "people_say": "",
+     "people_say": "Commenters recommend PrivateGPT as a starting point for local RAG. One says it excels at ingesting many separate documents, while another who used it for internal procedures found text-generation-webui more customizable.",
      "links": {
       "repo": "https://github.com/zylon-ai/private-gpt",
       "home": "https://docs.privategpt.dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41117538",
+      "https://news.ycombinator.com/item?id=40529607",
+      "https://news.ycombinator.com/item?id=39925549"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Khoj",
@@ -140,12 +156,17 @@
      "does": "A self-hostable personal AI that answers questions from a user's documents and notes and from the web, and runs scheduled automations and custom agents. It can use local models and reaches users through a browser, desktop, Obsidian and Emacs clients.",
      "good_at": "Personal note and document search with access from editor plugins such as Obsidian, plus scheduled agent tasks.",
      "weak_at": "The AGPL licence applies to modified network deployments, and some features are tied to its hosted service, so the self-hosted feature set should be checked against the docs.",
-     "people_say": "",
+     "people_say": "Commenters like Khoj's Obsidian plugin for fast local search over notes, with one noting the notes stay on the machine. Offline chat with Llama 2 does not handle non-English sources, and one says that needs OpenAI, though search can be configured for many languages.",
      "links": {
       "repo": "https://github.com/khoj-ai/khoj",
       "home": "https://khoj.dev"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34688179",
+      "https://news.ycombinator.com/item?id=36949800",
+      "https://news.ycombinator.com/item?id=36949934"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Onyx (formerly Danswer)",
@@ -163,12 +184,16 @@
      "does": "A self-hostable chat and search platform that connects to many workplace sources and indexes them for question answering with citations. It began as the Danswer enterprise search project and runs as a multi-container Docker deployment.",
      "good_at": "Connector coverage for shared workplace sources and per-user access control in a team setting.",
      "weak_at": "It is a heavy multi-service deployment, not a light single-user tool. The licence is split between an MIT core and enterprise directories, so the terms must be checked for any commercial use.",
-     "people_say": "",
+     "people_say": "One long-term user praises Onyx, used since its Danswer days, for answering questions across connected sources such as Freshdesk, Google Drive and Slack. Another says that on limited use cases they found per-user permissioning hard.",
      "links": {
       "repo": "https://github.com/onyx-dot-app/onyx",
       "home": "https://docs.openwebui.com/alternatives/onyx.md"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46049095",
+      "https://news.ycombinator.com/item?id=45430360"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "GPT4All (LocalDocs)",
@@ -188,12 +213,16 @@
      "does": "A desktop chat app for running local models that includes LocalDocs, a built-in retrieval feature that indexes chosen folders with an embedding model and feeds relevant passages into the chat.",
      "good_at": "Offline desktop use on Windows, macOS and Linux with no account, and a simple folder-based document index.",
      "weak_at": "The LocalDocs index is basic compared with dedicated RAG stacks, and some reviews suggest desktop releases have slowed, which could not be confirmed from the vendor's releases page.",
-     "people_say": "",
+     "people_say": "One commenter suggests LM Studio before GPT4All, noting GPT4All's models are quite small. Another says GPT4All was not suitable for them, without giving details.",
      "links": {
       "repo": "https://github.com/nomic-ai/gpt4all",
       "home": "https://docs.gpt4all.io"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47704620",
+      "https://news.ycombinator.com/item?id=47705602"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Verba",
@@ -260,11 +289,14 @@
      "does": "The original browser-based second-brain app has been replaced in its repository by quivr-core, a Python package for adding RAG to an application.",
      "good_at": "A Python library for building document retrieval into an existing project.",
      "weak_at": "Repository activity was reported to have stopped in mid-2025, and the company site now markets an unrelated product, so the older browser app described in many guides no longer exists in the main repository.",
-     "people_say": "",
+     "people_say": "One 2023 commenter suggests the open-source Quivr as a fit for searching startup product documentation, if customised with a local open model.",
      "links": {
       "home": "https://pypi.org/project/quivr-core/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36753182"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "h2oGPT",
@@ -284,13 +316,18 @@
      "does": "A private LLM framework with a chat interface for querying a local document database that accepts PDFs, office files, images, audio transcripts and code, with local or hosted models behind it. It can also expose an OpenAI-compatible server.",
      "good_at": "Offline document search across many file types, with a choice of model backends and an OpenAI-compatible API.",
      "weak_at": "The feature set is broad, so setup and configuration are more involved than in a single-purpose app, and many forks of the repository exist with diverging features.",
-     "people_say": "",
+     "people_say": "Commenters describe h2oGPT as a feature-complete local RAG option that ingests many file types, though one says its code is messy. One user found it hallucinated when asked questions that required combining several documents, while another found its answers more detailed than PrivateGPT's.",
      "links": {
       "repo": "https://github.com/h2oai/h2ogpt",
       "home": "https://h2o.ai",
       "paper": "https://arxiv.org/abs/2306.08161"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38764166",
+      "https://news.ycombinator.com/item?id=38860065",
+      "https://news.ycombinator.com/item?id=38763823"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Vane (formerly Perplexica)",
@@ -357,12 +394,16 @@
      "does": "A local-first desktop note app that embeds notes into a vector store, links related notes by similarity and answers questions over the notes with a local model through Ollama or an OpenAI-compatible server.",
      "good_at": "Private note linking and question answering over a personal notes folder without a cloud account.",
      "weak_at": "Recent activity is unclear, and one listing marks the project as archived, so it should be checked on the repository before adoption.",
-     "people_say": "",
+     "people_say": "Users ask Reor for multiple vaults like Obsidian's, automatic links to related notes, a chat-only minimized view and support for PDFs and other formats. The maintainer replies that several of these are in progress.",
      "links": {
       "repo": "https://github.com/reorproject/reor",
       "home": "https://cdn.jsdelivr.net/gh/reorproject/reor@main/README.md"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39373185",
+      "https://news.ycombinator.com/item?id=39374292"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -408,13 +449,18 @@
      "does": "A graph-based RAG library that extracts entities and relations into a knowledge graph and retrieves with both low-level entity queries and high-level theme queries. It ships with a server and web interface for indexing and graph exploration.",
      "good_at": "Relatively simple graph indexing with a server and UI, and support for several graph and vector storage backends.",
      "weak_at": "Indexing calls a language model repeatedly, so local runs are slow on large corpora, and the graph quality depends on the extraction model.",
-     "people_say": "",
+     "people_say": "One commenter has used LightRAG with OpenWebUI for structured documents with cross-references. Another shares a tutorial for running it on a self-hosted GPU server with Docker Compose, and a third reports wiring it to a UI through MCP.",
      "links": {
       "repo": "https://github.com/HKUDS/LightRAG",
       "home": "https://pypi.org/project/lightrag-hku/",
       "paper": "https://arxiv.org/abs/2410.05779"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45447128",
+      "https://news.ycombinator.com/item?id=43762631",
+      "https://news.ycombinator.com/item?id=46618327"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Microsoft GraphRAG",
@@ -433,11 +479,15 @@
      "does": "A pipeline that extracts a knowledge graph from text, detects communities and writes summaries for them, then answers global and local questions over that structure. Its documentation covers both indexing and query modes.",
      "good_at": "Questions that need a summary across a whole corpus, such as themes across many documents.",
      "weak_at": "Indexing is costly in model calls, and the default configuration assumes a capable hosted model. The companion solution accelerator is archived, and LazyGraphRAG was not confirmed as an open-source release.",
-     "people_say": "",
+     "people_say": "Commenters find Microsoft GraphRAG functional but heavy to hack on, so one built a simpler reimplementation for study. Another built a visualizer to browse the parquet output of its indexing pipeline without extra software.",
      "links": {
       "home": "https://microsoft.github.io/graphrag"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42257103",
+      "https://news.ycombinator.com/item?id=41228042"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "nano-graphrag",
@@ -505,12 +555,16 @@
      "does": "A GraphRAG framework that uses PageRank-based graph exploration to retrieve context, and adapts its graph to the data and queries. It is published on PyPI with a source distribution for version 0.0.5.",
      "good_at": "Quick graph retrieval setup with a small API surface.",
      "weak_at": "The quickstart expects a hosted model key by default, and the release history is short, so its long-term maintenance is unclear.",
-     "people_say": "",
+     "people_say": "One commenter cites a cost comparison the project published against Microsoft GraphRAG on one test. Its maintainers reply that the README should explain their design choices, such as using PageRank for exploration, in more detail.",
      "links": {
       "home": "https://pypi.org/project/fast-graphrag/",
       "repo": "https://github.com/circlemind-ai/fast-graphrag"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42212270",
+      "https://news.ycombinator.com/item?id=42177640"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Cognee",
@@ -529,12 +583,16 @@
      "does": "An open-source memory layer for AI agents that turns documents, code and conversations into a self-hosted knowledge graph with remember, recall, forget and improve operations. It has an MCP server and a Claude Code plugin in its integrations repository.",
      "good_at": "Agent memory that persists across sessions, with a single Postgres option for the whole memory layer in recent releases.",
      "weak_at": "Its many recent pre-release versions make the stable API harder to track, and some GitHub copies are unofficial forks.",
-     "people_say": "",
+     "people_say": "One commenter reports that in a test of a dozen memory systems used by coding agents, Cognee was among the most accurate and cheaper to run than a wiki-style baseline, but was the slowest tested. A competing tool's creator argues that Cognee, like other memory systems, sends text to an LLM for extraction, which gets costly at scale.",
      "links": {
       "repo": "https://github.com/topoteretes/cognee",
       "home": "https://pypi.org/project/cognee/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49753998",
+      "https://news.ycombinator.com/item?id=47143873"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Graphiti",
@@ -553,12 +611,17 @@
      "does": "A temporal graph library that stores facts with validity windows, so that a fact can be superseded and queried as of a past time. It is the open-source core behind Zep's managed memory service and needs a graph database backend such as FalkorDB, Kuzu or Neptune.",
      "good_at": "Keeping agent memory current when facts change, with point-in-time queries.",
      "weak_at": "It needs a separate graph database and a language model for extraction, so setup is heavier than a single-file library, and the managed Zep service is outside the scope of this catalog.",
-     "people_say": "",
+     "people_say": "One commenter describes building agent memory with Graphiti and FalkorDB, and comparing markdown-first with graph-first approaches. Another analyses Graphiti as the richest-structured option among several memory tools, with bi-temporal edges and contradiction detection. A third runs it in a homegrown setup.",
      "links": {
       "home": "https://help.getzep.com/graphiti/graphiti/overview",
       "repo": "https://github.com/getzep/graphiti"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49710039",
+      "https://news.ycombinator.com/item?id=47064586",
+      "https://news.ycombinator.com/item?id=47576124"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "txtai",
@@ -577,12 +640,15 @@
      "does": "An all-in-one embeddings database and pipeline library that combines vector, sparse and graph indexes with relational storage, and runs workflows for semantic search and LLM orchestration.",
      "good_at": "Semantic search and simple retrieval pipelines in one Python package, with a local embedding model and no separate server.",
      "weak_at": "Its graph features are a supporting part of a general toolkit rather than a dedicated GraphRAG pipeline, and the Python version requirement differs between older and newer release pages.",
-     "people_say": "",
+     "people_say": "One commenter finds txtai's feature set broad and its many examples helpful, though the Python idioms are dense.",
      "links": {
       "home": "https://pypi.org/project/txtai/",
       "repo": "https://github.com/neuml/txtai"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41983606"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "KAG (Knowledge Augmented Generation)",

@@ -53,9 +53,10 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 - **What it does:** From-scratch GPT implementations with ready recipes to pretrain, fine-tune and deploy many open architectures, including small TinyLlama-size and Pythia-size configs.
 - **Good at:** Pretraining a 100M-1B model on one GPU with a clean CLI and FSDP when needed.
 - **Weak at:** Less of a single opinionated recipe than nanochat.
+- **What people say:** One hobbyist reports using LitGPT to pretrain small models at home on consumer GPUs and calls it pretty awesome. Another says QLoRA with FSDP did not work in an earlier version and finds a later fix useful.
 - **Links:** [Repo](https://github.com/Lightning-AI/litgpt)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=39638108) · [2](https://news.ycombinator.com/item?id=39638127)
 - **Popularity:** 13,771 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39638108) · [2](https://news.ycombinator.com/item?id=39638127)
 
 ### MobileLLM (training code and R1 recipes)
 
@@ -64,10 +65,12 @@ Almost all recipes still assume rented 8-GPU nodes; a first-class recipe tuned f
 - **What it does:** Training code and design guidance for sub-billion models: deep-thin layouts, embedding sharing, grouped-query attention; the R1 line adds reasoning-focused recipes with released data.
 - **Good at:** Reference for how to shape a sub-1B model for phone use.
 - **Weak at:** Licence is not plain open-source; the reproduction cost still assumes a GPU cluster.
+- **What people say:** One commenter calls its maths results impressive for such a small model, but notes that a 140M model from another paper scores higher on GSM8K. Another doubts that its modest gains over earlier models of the same size make such models good enough for the uses of larger online models.
 - **Links:** [Hugging Face](https://huggingface.co/facebook/MobileLLM-R1-950M) · [Repo](https://github.com/facebookresearch/MobileLLM) · [Paper](https://arxiv.org/abs/2402.14905)
 - **Family** (as declared on Hugging Face): fine-tuned from [facebook/MobileLLM-R1-950M-base](https://huggingface.co/facebook/MobileLLM-R1-950M-base)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50597215) · [2](https://news.ycombinator.com/item?id=40916744)
 - **Popularity:** 1,472 GitHub stars · 287 Hugging Face likes · 3,397 recent downloads · licence on record: other
-- **Discussions that name it:** [1](https://github.com/facebookresearch/MobileLLM/issues/16) · [2](https://github.com/facebookresearch/MobileLLM/issues/15) · [3](https://github.com/facebookresearch/MobileLLM/issues/2) · [4](https://news.ycombinator.com/item?id=50597215)
+- **Discussions that name it:** [1](https://github.com/facebookresearch/MobileLLM/issues/16) · [2](https://github.com/facebookresearch/MobileLLM/issues/15) · [3](https://github.com/facebookresearch/MobileLLM/issues/2)
 
 ### modded-nanogpt (NanoGPT speedrun)
 

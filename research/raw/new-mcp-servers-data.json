@@ -47,12 +47,16 @@
      "does": "Lets an AI client drive a real browser through Playwright, using the page's accessibility tree as structured text instead of screenshots.",
      "good_at": "Form filling, navigation, extracting text from pages, repeatable test-style browser steps; works without a vision model.",
      "weak_at": "Heavy pages and canvas-only apps are harder to read than a DOM tree; the server can run arbitrary JavaScript in the browser context, so it should only be given to trusted clients.",
-     "people_say": "",
+     "people_say": "Two commenters are fans of the Playwright MCP server: one has Claude use it to verify that its work functions, and the other says they use it a lot.",
      "links": {
       "repo": "https://github.com/microsoft/playwright-mcp",
       "home": "https://playwright.dev/mcp/introduction"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50538971",
+      "https://news.ycombinator.com/item?id=50528744"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Chrome DevTools MCP",
@@ -70,12 +74,15 @@
      "does": "Gives a coding agent access to a Chrome instance through DevTools: performance traces, network and console inspection, DOM snapshots and page actions.",
      "good_at": "Debugging a running web page, performance and network analysis, checking what a local dev server renders.",
      "weak_at": "Built around Chrome specifically; it starts or attaches to a browser on the same machine, so remote or headless-server setups need extra configuration.",
-     "people_say": "",
+     "people_say": "One commenter reports that an open model driving chrome-devtools-mcp hallucinated tool calls, which they call a blocker, while a closed model made valid calls.",
      "links": {
       "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
       "home": "https://developer.chrome.com/blog/chrome-devtools-mcp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49936051"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mcp-server-motherduck (local DuckDB mode)",
@@ -350,12 +357,16 @@
      "does": "Two-part setup: a FreeCAD add-on that runs a local RPC server, and an MCP server that lets an agent create documents and objects in FreeCAD.",
      "good_at": "Parametric part modelling driven by text instructions inside FreeCAD.",
      "weak_at": "RPC server listens on localhost by default; FreeCAD must be running with the add-on started. Not the same project as freecad-robust-mcp.",
-     "people_say": "",
+     "people_say": "Commenters say freecad-mcp works well with careful prompting. One reports it built a parametric jig part, while noting that with little guidance the model tends to hard-code dimensions as constants.",
      "links": {
       "repo": "https://github.com/neka-nat/freecad-mcp",
       "home": "https://pypi.org/project/freecad-mcp/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50792958",
+      "https://news.ycombinator.com/item?id=50792682"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "kicad-mcp-pro",
@@ -425,12 +436,15 @@
      "does": "MCP server for Anki flashcards that talks to the desktop app through the AnkiConnect add-on, covering decks, notes and some GUI actions.",
      "good_at": "Creating and reviewing flashcards from an agent while Anki stays on the same machine.",
      "weak_at": "Labelled beta by its authors; Anki must run in the background with AnkiConnect installed.",
-     "people_say": "",
+     "people_say": "One commenter uses it with Claude to turn a tutor's assignment into cloze-style flashcards, which they say takes a couple of minutes instead of a slog.",
      "links": {
       "repo": "https://github.com/ankimcp/anki-mcp-server",
       "home": "https://ankimcp.ai"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46876826"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Windows-MCP (CursorTouch)",
@@ -447,12 +461,15 @@
      "does": "MCP server that lets an agent operate the Windows desktop: mouse and keyboard input and capturing window and UI state.",
      "good_at": "Driving native Windows applications that have no API.",
      "weak_at": "Acts directly on the operating system; the project warns about this, so run it only under an account and session you control.",
-     "people_say": "",
+     "people_say": "One commenter reports a Windows MCP setup in a sandbox ran overnight against a Windows app they were building, moving from mostly not working to mostly working through a test, predict, compare and bug-filing loop.",
      "links": {
       "repo": "https://github.com/CursorTouch/Windows-MCP",
       "home": "https://pypi.org/project/windows-mcp/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47330644"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "macOS-MCP (jeomon)",

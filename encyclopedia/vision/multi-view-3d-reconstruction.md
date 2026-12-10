@@ -153,8 +153,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Long-context geometric reconstruction with hybrid memory for long videos.
 - **Good at:** Targets very long sequences.
 - **Weak at:** Reimplementation; licence and memory undocumented.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that the initial release was described as a reimplementation, with full code and models to follow later.
 - **Links:** [Hugging Face](https://huggingface.co/Junyi42/LoGeR) · [Repo](https://github.com/Junyi42/LoGeR) · [Paper](https://arxiv.org/abs/2603.03269)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47320332)
 - **Popularity:** 633 GitHub stars · 10 Hugging Face likes
 - **How it works, from the project's page** (picked by a model, not rewritten): “LoGeR processes long video streams in chunks with a hybrid memory design to improve large-scale geometric reconstruction quality and consistency.” [source](https://huggingface.co/Junyi42/LoGeR)
 
@@ -191,8 +192,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Free node-based photogrammetry application built on the AliceVision framework, producing textured meshes from photos.
 - **Good at:** Graphical pipeline with no coding; actively updated.
 - **Weak at:** Dense stage wants an NVIDIA GPU with CUDA; slower than feed-forward approaches.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter calls Meshroom a good free photogrammetry tool, while naming Agisoft Metashape as the most popular option.
 - **Links:** [Repo](https://github.com/alicevision/Meshroom)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=33090713)
 - **Popularity:** 13,131 GitHub stars
 
 ### OpenMVG and OpenMVS
@@ -202,8 +204,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** OpenMVG provides SfM and multiple-view geometry; OpenMVS creates dense point clouds, meshes and textures from it.
 - **Good at:** Modular C++ libraries used inside many products.
 - **Weak at:** OpenMVS's AGPL licence affects closed-source use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One hobbyist reports running a personal set of photos of a family apartment through OpenMVG and OpenMVS to build a 3D model.
 - **Links:** [Repo](https://github.com/cdcseacave/openMVS)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36225141)
 - **Popularity:** 4,334 GitHub stars · licence on record: AGPL-3.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “OpenMVS (Multi-View Stereo) is a library for computer-vision scientists and especially targeted to the Multi-View Stereo reconstruction community.” [source](https://github.com/cdcseacave/openMVS)
 
@@ -214,8 +217,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Python/C++ SfM pipeline used for street-level and drone imagery (basis of OpenDroneMap's pipeline).
 - **Good at:** Handles GPS-tagged large collections; BSD.
 - **Weak at:** Less accurate and polished than COLMAP in difficult scenes.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter using OpenDroneMap, which builds on OpenSfM, reports that switching to OpenSfM's non-default planar mode gave much better reliability in the reconstruction stage.
 - **Links:** [Repo](https://github.com/mapillary/OpenSfM)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44810480)
 - **Popularity:** 3,831 GitHub stars · licence on record: BSD-2-Clause
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenSfM is a Structure from Motion library written in Python.” “The library serves as a processing pipeline for reconstructing camera poses and 3D scenes from multiple images.” “It consists of basic modules for Structure from Motion (feature detection/matching, minimal solvers) with a focus on building a robust and scalable reconstruction pipeline.” [source](https://github.com/mapillary/OpenSfM)
 
@@ -407,8 +411,9 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What it does:** Feature-based real-time visual, visual-inertial and multi-map SLAM.
 - **Good at:** Runs on CPU in real time and gives sparse maps and poses.
 - **Weak at:** Sparse output only; last push mid 2024; GPL.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports converting ORB-SLAM3 into a standalone program that does not need ROS, with a built-in interface for saving maps and calibrating the camera.
 - **Links:** [Repo](https://github.com/UZ-SLAMLab/ORB_SLAM3)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47693455)
 - **Popularity:** 9,284 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “ORB-SLAM3 is the first real-time SLAM library able to perform Visual, Visual-Inertial and Multi-Map SLAM with monocular, stereo and RGB-D cameras, using pin-hole and fisheye lens models.” [source](https://github.com/UZ-SLAMLab/ORB_SLAM3)
 

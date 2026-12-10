@@ -240,9 +240,10 @@ Relation extraction lacks a well-packaged, permissively licensed, multilingual o
 - **What it does:** Bidirectional token classifier that finds and labels personally identifiable information in text, then decodes spans with a constrained Viterbi step. Intended for on-premises data sanitisation and masking.
 - **Good at:** Long inputs up to a 128,000-token window in one pass, runtime presets for the precision and recall trade-off, and fine-tuning on a custom label distribution.
 - **Weak at:** Limited to its eight privacy label categories; other entity types need a different model. The model card describes it as trained for PII only.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe running it locally as a PII filter before sending requests to cloud LLM APIs. One is building an anonymising proxy that pairs it with regex detection.
 - **Links:** [Hugging Face](https://huggingface.co/openai/privacy-filter) · [Home](https://huggingface.co/openai/privacy-filter)
 - **Family** (as declared on Hugging Face): others here built on it: [OpenMed privacy-filter fine-tunes (multilingual-v2, nemotron-v2)](../documents-text/pii-detection-and-scrubbing.md#openmed-privacy-filter-fine-tunes-multilingual-v2-nemotron-v2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47918832) · [2](https://news.ycombinator.com/item?id=47907836)
 - **Popularity:** 1,837 Hugging Face likes · 150,689 recent downloads · licence on record: apache-2.0
 
 ### OpenMed NER suite

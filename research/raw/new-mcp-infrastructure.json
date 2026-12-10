@@ -70,11 +70,14 @@
      "does": "The official TypeScript and JavaScript SDK for MCP clients and servers on Node and other runtimes.",
      "good_at": "Same protocol surface as the Python SDK; the usual choice for Node-based servers.",
      "weak_at": "Requires writing schemas and wiring by hand compared with higher-level wrappers.",
-     "people_say": "",
+     "people_say": "One commenter reports building a product-design MCP server on the TypeScript SDK, with SQLite storage.",
      "links": {
       "home": "https://registry.npmjs.org/@modelcontextprotocol/sdk"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50220420"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MCP Go SDK (go-sdk)",
@@ -166,11 +169,14 @@
      "does": "The official Java SDK for MCP clients and servers, aimed at JVM applications.",
      "good_at": "Fits existing Java and Spring services that need to expose tools.",
      "weak_at": "Tier and maturity labels differ between sources, so check the official SDK page.",
-     "people_say": "",
+     "people_say": "One project reports using the official Java SDK to run an MCP server inside a single process, without a separate Python bridge.",
      "links": {
       "home": "https://central.sonatype.com/artifact/io.modelcontextprotocol.sdk/mcp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44544520"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MCP Kotlin SDK",
@@ -239,12 +245,17 @@
      "does": "Browser UI and command-line tool that connects to an MCP server, lists its tools, prompts and resources, and calls them by hand.",
      "good_at": "Quick manual testing of a server before it is used by a model.",
      "weak_at": "Its local proxy can start processes, so it should not be exposed to untrusted networks.",
-     "people_say": "",
+     "people_say": "Commenters point to MCP Inspector as a useful interactive and command-line tool for probing servers. One says it is handy for seeing how a client discovers and calls capabilities, and another says few developers actually use it.",
      "links": {
       "repo": "https://github.com/modelcontextprotocol/inspector",
       "home": "https://registry.npmjs.org/@modelcontextprotocol/inspector"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49178388",
+      "https://news.ycombinator.com/item?id=48767873",
+      "https://news.ycombinator.com/item?id=49183047"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mcp-proxy (sparfenyuk)",
@@ -264,12 +275,15 @@
      "does": "Bridge that runs a stdio MCP server behind a streamable HTTP or SSE endpoint, and lets stdio clients reach remote MCP servers.",
      "good_at": "Simple transport bridge that fits into existing client configs.",
      "weak_at": "Only moves protocol traffic; it adds no auth or access control.",
-     "people_say": "",
+     "people_say": "One commenter suggests mcp-proxy as a way to expose a local stdio MCP server over HTTP, so a phone client can reach it through a tailnet.",
      "links": {
       "repo": "https://github.com/sparfenyuk/mcp-proxy",
       "home": "https://pypi.org/project/mcp-proxy/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49759114"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mcpo (MCP-to-OpenAPI proxy)",
@@ -314,12 +328,17 @@
      "does": "Local proxy that lets clients which only support local stdio servers connect to remote MCP servers, including ones that require OAuth.",
      "good_at": "Covers the OAuth flow for remote servers in clients that lack it.",
      "weak_at": "Adds a local process per connection; credentials are handled by the proxy and its cache.",
-     "people_say": "",
+     "people_say": "Commenters use mcp-remote to connect stdio-only clients to remote servers. One calls bearer tokens through it the pragmatic route past early OAuth hurdles. Setup trips people up: a common fix is adding the /mcp path to the server URL when a client shows it is not connected.",
      "links": {
       "repo": "https://github.com/punkpeye/mcp-remote",
       "home": "https://registry.npmjs.org/mcp-remote"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48169879",
+      "https://news.ycombinator.com/item?id=45148779",
+      "https://news.ycombinator.com/item?id=45148770"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Docker MCP Gateway",
@@ -364,12 +383,17 @@
      "does": "Manager that runs each MCP server in its own locked-down container, with a CLI (thv), a desktop app, a Kubernetes operator and a registry of curated servers.",
      "good_at": "Per-server isolation and secret handling; can configure several desktop clients automatically.",
      "weak_at": "Needs a container runtime; the Kubernetes and enterprise features are separate from the core CLI.",
-     "people_say": "",
+     "people_say": "Commenters see ToolHive as a practical way to sandbox MCP servers in containers. One calls it handy after discovering it, and another says enforcing permissions through an authorization proxy, as ToolHive does, is the right approach.",
      "links": {
       "repo": "https://github.com/stacklok/toolhive",
       "home": "https://pkg.go.dev/github.com/stacklok/toolhive"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44220416",
+      "https://news.ycombinator.com/item?id=44186616",
+      "https://news.ycombinator.com/item?id=44142455"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "IBM ContextForge MCP Gateway",
@@ -490,11 +514,17 @@
      "does": "Self-hosted web chat front end for local and API models; since v0.6.31 it can connect directly to Streamable HTTP MCP servers, and stdio servers go through mcpo.",
      "good_at": "Multi-user accounts, model management and a broad set of front-end features in one web app.",
      "weak_at": "Native MCP support is Streamable HTTP only; stdio servers need a bridge.",
-     "people_say": "",
+     "people_say": "Commenters run Open WebUI as the front end for local models, often as a Docker container on a home server with llama.cpp or LiteLLM behind it. One calls a customized setup pretty great, and another says it has replaced most of their conversational cloud use.",
      "links": {
       "home": "https://openwebui.com/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50698593",
+      "https://news.ycombinator.com/item?id=50604665",
+      "https://news.ycombinator.com/item?id=50594364",
+      "https://news.ycombinator.com/item?id=50562661"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LibreChat",
@@ -514,11 +544,17 @@
      "does": "Self-hosted multi-provider chat platform in which MCP servers are configured in librechat.yaml or the UI, including per-user connections and OAuth.",
      "good_at": "Agents and MCP servers in one multi-user interface.",
      "weak_at": "Built for server deployment rather than a single desktop install.",
-     "people_say": "",
+     "people_say": "Commenters run LibreChat as a self-hosted front end, often with search tools such as SearXNG or Tavily attached. One praises its UI but says they reach for another tool more often, and another uses it as the chat layer for a work team.",
      "links": {
       "home": "https://www.librechat.ai/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50402954",
+      "https://news.ycombinator.com/item?id=50019131",
+      "https://news.ycombinator.com/item?id=49866766",
+      "https://news.ycombinator.com/item?id=49561074"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Cherry Studio",
@@ -538,12 +574,18 @@
      "does": "Desktop multi-provider chat client with MCP server support and connections to local model servers.",
      "good_at": "Single desktop app covering many providers and MCP servers.",
      "weak_at": "Commercial use needs the licence terms checked; much of the documentation is in Chinese.",
-     "people_say": "",
+     "people_say": "Commenters describe Cherry Studio as a nice desktop GUI for local and cloud models, and one uses it as their daily app. Another notes it has no reranking for document questions, and another says it works well with a fast cloud API for everyday tasks.",
      "links": {
       "repo": "https://github.com/CherryHQ/cherry-studio",
       "home": "https://cherryai.com.cn/docs/zh-cn/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47795866",
+      "https://news.ycombinator.com/item?id=47531569",
+      "https://news.ycombinator.com/item?id=46053347",
+      "https://news.ycombinator.com/item?id=45442636"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Goose",
@@ -688,11 +730,17 @@
      "does": "Desktop app for running local models with a chat UI and a developer API; acts as an MCP host through an mcp.json file, and remote servers can be added by URL.",
      "good_at": "Polished local model runner with a documented MCP host and per-request server options in its API.",
      "weak_at": "Closed source; MCP servers run as local processes with access to files and the network, and the docs warn to install only trusted servers.",
-     "people_say": "",
+     "people_say": "Commenters are split on LM Studio. Two urge readers to move to newer stacks, and one suggests Unsloth Desktop for finding better settings, then copying them into LM Studio. An AMD user reports slow generation with full GPU offload and asks why.",
      "links": {
       "home": "https://lmstudio.ai/docs/app/mcp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50821670",
+      "https://news.ycombinator.com/item?id=50821659",
+      "https://news.ycombinator.com/item?id=50760997",
+      "https://news.ycombinator.com/item?id=50759426"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "AnythingLLM",
@@ -712,12 +760,15 @@
      "does": "Document chat and agent app that can be self-hosted; in Docker deployments MCP servers are defined in a config file or the UI and started on demand.",
      "good_at": "Combines document chat with agents and MCP tools in one app.",
      "weak_at": "Desktop MCP support is documented inconsistently between pages; check the release notes for the version you run.",
-     "people_say": "",
+     "people_say": "One commenter who tried AnythingLLM alongside Open WebUI and SillyTavern disliked the large desktop install and the configuration needed before chatting with newer models.",
      "links": {
       "repo": "https://github.com/Mintplex-Labs/anything-llm",
       "home": "https://docs.anythingllm.com/mcp-compatibility/overview"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49717062"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Msty Studio",
@@ -737,11 +788,14 @@
      "does": "Desktop local-AI app with a Toolbox for MCP and live-context tools, and a sidecar that serves local models through an Ollama-compatible API.",
      "good_at": "Local model management and MCP tools in one desktop app that is free to use.",
      "weak_at": "Closed source; the public docs say little about tool calling for local models specifically.",
-     "people_say": "",
+     "people_say": "One commenter says the Msty desktop app is pretty good but lacked MCP tool support, and that the newer Msty Studio was then only available with a license.",
      "links": {
       "home": "https://msty.ai/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44744183"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Witsy",

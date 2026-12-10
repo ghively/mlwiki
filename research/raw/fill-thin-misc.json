@@ -89,12 +89,16 @@
      "does": "A long-running Linux NVR for capturing, recording and motion-analysing many cameras, with a plugin ecosystem for extra analysis.",
      "good_at": "Mature recording and zone-based motion detection that has run for many years on modest hardware.",
      "weak_at": "Machine-learning analysis depends on separate add-ons (for example community event-notification bridges), which add setup work; the interface is dated.",
-     "people_say": "",
+     "people_say": "Older commenters (2009 to 2015) describe ZoneMinder as free and fairly good: not pretty, but functional and hackable. One used it with old phone cameras through an IP Webcam app.",
      "links": {
       "home": "https://zoneminder.readthedocs.io",
       "repo": "https://github.com/ZoneMinder/zoneminder"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9443711",
+      "https://news.ycombinator.com/item?id=8649067"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Kerberos Agent (kerberos.io)",
@@ -156,12 +160,16 @@
      "does": "A camera stream relay that connects to RTSP and other camera sources once and re-serves them as WebRTC, HLS, MJPEG or HomeKit streams.",
      "good_at": "Reduces the load on cameras by keeping one connection and fanning it out to several viewers and hubs.",
      "weak_at": "A relay only: it does not record or detect objects, so it must sit under a hub or a viewer.",
-     "people_say": "",
+     "people_say": "Commenters use go2rtc to ingest a single RTSP camera stream and share it with several applications, often alongside Frigate. Another suggests it as a proxy for cameras.",
      "links": {
       "home": "https://go2rtc.org",
       "repo": "https://github.com/AlexxIT/go2rtc"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49519037",
+      "https://news.ycombinator.com/item?id=49528067"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -204,12 +212,16 @@
      "does": "A local model server with a public model library; a single command downloads a quantized model and serves it over a local API.",
      "good_at": "Simple pull-and-run workflow and a large public library of tagged models.",
      "weak_at": "Library entries are repackaged copies, so the upstream licence and the exact quantization must be checked on each page.",
-     "people_say": "",
+     "people_say": "Commenters praise Ollama's organisation and user experience, arguing it is more than a thin layer over llama.cpp. One simply calls self-hosted Ollama the best option.",
      "links": {
       "home": "https://ollama.com/library",
       "repo": "https://github.com/ollama/ollama"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40192852",
+      "https://news.ycombinator.com/item?id=49699736"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Jan (desktop app and model hub)",
@@ -254,12 +266,16 @@
      "does": "A desktop runner with a curated model list and a local document feature for question answering over files.",
      "good_at": "Runs on ordinary CPUs and includes a short, curated list of models.",
      "weak_at": "The curated list is small and updated less often than the larger hubs.",
-     "people_say": "",
+     "people_say": "Commenters place GPT4All in a crowded group of desktop local-model apps that largely wrap llama.cpp, alongside Jan, LM Studio and PocketPal. One who tried it says it was not suitable for their needs, without giving details.",
      "links": {
       "home": "https://www.nomic.ai/gpt4all",
       "repo": "https://github.com/nomic-ai/gpt4all"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47519359",
+      "https://news.ycombinator.com/item?id=47705602"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LM Studio (desktop app and llmster)",
@@ -279,12 +295,18 @@
      "does": "A desktop app with a model catalogue that downloads and runs local models and exposes a local server.",
      "good_at": "Clear catalogue with size and format hints and a local server for other tools.",
      "weak_at": "Closed source, so the runtime cannot be audited or rebuilt; the licence is freeware, not open source.",
-     "people_say": "",
+     "people_say": "Several 2026 commenters say LM Studio is out of date and suggest newer stacks or Unsloth Desktop, which one says is better at finding settings that fit the hardware. One user reports slow generation with a large model fully offloaded to the GPU.",
      "links": {
       "home": "https://lmstudio.ai",
       "repo": "https://github.com/lmstudio-ai/lmstudio-js"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50821670",
+      "https://news.ycombinator.com/item?id=50821659",
+      "https://news.ycombinator.com/item?id=50760997",
+      "https://news.ycombinator.com/item?id=50759426"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Xinference (Xorbits Inference)",
@@ -352,12 +374,16 @@
      "does": "A single-file packaging of a model with a built-in runtime; the file runs on several operating systems without an install step.",
      "good_at": "Portable one-file distribution that is easy to hand to someone else.",
      "weak_at": "Each file is one model, so the gallery is a set of separate downloads rather than a managed library.",
-     "people_say": "",
+     "people_say": "One 2023 commenter hopes llamafiles become a standard way to distribute local models. A 2024 commenter lists llamafile alongside Ollama as a self-hosting option.",
      "links": {
       "home": "https://mozilla-ai.github.io/llamafile/",
       "repo": "https://github.com/mozilla-ai/llamafile"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=38822935",
+      "https://news.ycombinator.com/item?id=40882722"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "RamaLama",
@@ -377,12 +403,17 @@
      "does": "A command-line tool that pulls models from several registries and runs them in a container or on the host with a matching runtime.",
      "good_at": "Pulls from multiple model registries with one tool and picks a runtime for the local hardware.",
      "weak_at": "Depends on container tooling for the isolated path; the list of supported runtimes changes between releases.",
-     "people_say": "",
+     "people_say": "Commenters describe RamaLama as a container-based alternative to Ollama from the Podman team. One found that a small model ran with uvx on Fedora without fuss, another reports it working on AMD hardware, and a third hit a startup error on first run.",
      "links": {
       "home": "https://ramalama.ai",
       "repo": "https://github.com/containers/ramalama"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45386193",
+      "https://news.ycombinator.com/item?id=46196716",
+      "https://news.ycombinator.com/item?id=47790142"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Docker Model Runner",
@@ -401,12 +432,16 @@
      "does": "A Docker-integrated runner that pulls packaged models and serves them through a local, OpenAI-compatible endpoint.",
      "good_at": "Familiar workflow for people who already use Docker, with a model catalogue on Docker Hub.",
      "weak_at": "Container images for CUDA variants carry NVIDIA base-layer terms in addition to the project licence.",
-     "people_say": "",
+     "people_say": "One commenter praises Docker Model Runner for being built on llama.cpp, which they see as a better base than Ollama's. Another notes that Apple GPU use is possible from containers through Docker's vLLM Metal backend.",
      "links": {
       "home": "https://docs.docker.com/ai/model-runner/",
       "repo": "https://github.com/docker/model-runner"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47089908",
+      "https://news.ycombinator.com/item?id=48530275"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -602,12 +637,15 @@
      "does": "A pattern-matching language and engine for describing and scanning files and memory with rules.",
      "good_at": "The standard way to share detection rules; many collections and tools speak it.",
      "weak_at": "Broad generic rules generate false positives, and rule quality depends on the author.",
-     "people_say": "",
+     "people_say": "One commenter notes that VirusTotal's paid tier lets users hunt for malware with YARA rules across its search index.",
      "links": {
       "home": "https://virustotal.github.io/yara/",
       "repo": "https://github.com/VirusTotal/yara"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=17459203"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Detect It Easy (DiE)",
@@ -690,12 +728,15 @@
      "does": "A small deep-learning classifier that identifies the content type of a file, including when its extension is misleading.",
      "good_at": "Fast, CPU-friendly file-type detection across many formats, including text.",
      "weak_at": "Identifies type, not maliciousness; ambiguous formats can be labelled with lower confidence.",
-     "people_say": "",
+     "people_say": "One commenter says Google uses Magika as an extra check on user-submitted content, since malware authors exploit misleading file types.",
      "links": {
       "home": "https://pypi.org/project/magika/",
       "repo": "https://github.com/google/magika"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39393919"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "python-tlsh",
@@ -1135,12 +1176,16 @@
      "does": "A 32-billion-parameter vision-language model for images, documents and video frames with grounding output.",
      "good_at": "Strong document and chart reading for its size, with an Apache-2.0 licence.",
      "weak_at": "Superseded in the family by the Qwen3-VL releases; large context costs memory.",
-     "people_say": "",
+     "people_say": "Commenters ran the MLX version on Apple hardware, one through LM Studio for an OCR side project and another with uv. One noted it was not yet on Ollama at the time.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct",
       "paper": "https://arxiv.org/abs/2502.13923"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43552325",
+      "https://news.ycombinator.com/item?id=43466028"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 3 27B (vision, instruction-tuned)",
@@ -1160,12 +1205,16 @@
      "does": "A 27-billion-parameter multimodal model that accepts images with text and handles long context.",
      "good_at": "Balanced general-purpose model with good instruction following and multilingual text.",
      "weak_at": "Custom Gemma terms apply; quantized quality-of-vision depends on the runtime's image support.",
-     "people_say": "",
+     "people_say": "Commenters like Gemma 3 27B: one calls it a favourite local model and values its warmth over Qwen and Mistral for personal questions. Another used its quantisation-aware build as a fast go-to, while finding Qwen better balances accuracy and speed.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-3-27b-it",
       "paper": "https://arxiv.org/abs/2503.19786"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48399086",
+      "https://news.ycombinator.com/item?id=48026340"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Small 3.1 24B Instruct (vision)",
@@ -1230,11 +1279,14 @@
      "does": "A 24-billion-parameter instruction model with a vision encoder for images, documents and text.",
      "good_at": "Apache-2.0 licence with a compact size that suits a single 24 GB GPU.",
      "weak_at": "Long images use a lot of memory; document detail is good but not best in class for this size.",
-     "people_say": "",
+     "people_say": "One commenter reports using Mistral Small 3.2 as the language model in a speech pipeline after switching from Nemotron 3, and says it works well for their use case.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46752256"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Aria (multimodal mixture-of-experts)",
@@ -1348,11 +1400,15 @@
      "does": "A 12-billion-parameter vision model that accepts multiple images in one prompt.",
      "good_at": "Small enough for a 12 GB GPU and handles several images per request.",
      "weak_at": "Superseded by newer Mistral Small vision releases.",
-     "people_say": "",
+     "people_say": "Two commenters compare it with other models. One says Pixtral handles long context better than Gemma 3 12B but is weaker at natural language. Another notes it understands images rather than generating them, and that it benchmarks below Qwen2-VL.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Pixtral-12B-2409"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45179776",
+      "https://news.ycombinator.com/item?id=41517292"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   }

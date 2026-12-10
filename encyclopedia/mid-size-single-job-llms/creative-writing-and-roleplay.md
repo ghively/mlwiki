@@ -257,9 +257,10 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **What it does:** Quantisation-aware-trained 27B; the bartowski Q4_K_M GGUF is 16.5 GB.
 - **Good at:** Fluent prose and multilingual writing; basis for many finetunes.
 - **Weak at:** Replaced by Gemma 4 in 2026.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter likes it for README generation. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-27b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt); others here built on it: [Gemma 3 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-3-27b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 2,081 Hugging Face likes · 194,874 recent downloads · licence on record: gemma
 
 ### magnum-v4-12b

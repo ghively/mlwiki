@@ -29,8 +29,10 @@
    ],
    "entries": [
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47948951"
+     ],
+     "people_say": "One commenter reports that the DeepSpeed package on PyPI is source-only, so installs often mean compiling from source.",
      "name": "DeepSpeed",
      "org": "Microsoft",
      "kind": "library",
@@ -51,11 +53,15 @@
       "home": "https://www.deepspeed.ai",
       "repo": "https://github.com/deepspeedai/DeepSpeed",
       "paper": "https://arxiv.org/abs/1910.02054"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46784462",
+      "https://news.ycombinator.com/item?id=35381946"
+     ],
+     "people_say": "One commenter reports writing a minimal FSDP re-implementation after finding the PyTorch codebase powerful but hard to navigate. Another describes training 7B and 13B models with FSDP on eight A100 GPUs, with cost cut through spot instances.",
      "name": "PyTorch FSDP (Fully Sharded Data Parallel, FSDP2 fully_shard)",
      "org": "PyTorch (Meta)",
      "kind": "library",
@@ -74,11 +80,14 @@
      "links": {
       "home": "https://pytorch.org/docs/stable/distributed.fsdp.fully_shard.html",
       "paper": "https://arxiv.org/abs/2304.11277"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35755211"
+     ],
+     "people_say": "One commenter reports their team found Accelerate very good and easy to use, with simple code they can adapt as needed.",
      "name": "Hugging Face Accelerate",
      "org": "Hugging Face",
      "kind": "library",
@@ -99,11 +108,15 @@
      "links": {
       "home": "https://huggingface.co/docs/accelerate",
       "repo": "https://github.com/huggingface/accelerate"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35447004",
+      "https://news.ycombinator.com/item?id=35392191"
+     ],
+     "people_say": "One 2023 commenter recommends Colossal-AI's Apache-licensed RLHF pipeline and says a write-up on it suggests better quality and lower cost than an Alpaca baseline.",
      "name": "Colossal-AI",
      "org": "HPC-AI Tech",
      "kind": "library",
@@ -122,11 +135,14 @@
       "home": "https://www.colossalai.org",
       "repo": "https://github.com/hpcaitech/ColossalAI",
       "paper": "https://arxiv.org/abs/2110.14883"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50620082"
+     ],
+     "people_say": "One commenter says NVIDIA's Megatron code and papers have been open and foundational for tensor and sequence parallelism.",
      "name": "Megatron-Core (Megatron-LM)",
      "org": "NVIDIA",
      "kind": "library",
@@ -145,11 +161,15 @@
       "home": "https://docs.nvidia.com/megatron-core/developer-guide/latest/index.html",
       "repo": "https://github.com/NVIDIA/Megatron-LM",
       "paper": "https://arxiv.org/abs/1909.08053"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41333693",
+      "https://news.ycombinator.com/item?id=47693224"
+     ],
+     "people_say": "One commenter says Liger Kernel support was merged into Axolotl with an example config, which made it easy to try. Another suggests that anyone writing a custom training loop should use a third-party kernel such as Liger for fused losses.",
      "name": "Liger Kernel",
      "org": "LinkedIn",
      "kind": "library",
@@ -168,11 +188,15 @@
       "home": "https://pypi.org/project/liger-kernel/",
       "repo": "https://github.com/linkedin/Liger-Kernel",
       "paper": "https://arxiv.org/abs/2410.10989"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48557677",
+      "https://news.ycombinator.com/item?id=48560996"
+     ],
+     "people_say": "Commenters say FlashAttention-2 is now superseded. One says it has not been widely used for about two years, and another notes that newer FlashAttention versions exist, so comparisons against it look dated.",
      "name": "FlashAttention-2 (flash-attn package)",
      "org": "Dao-AILab (Tri Dao and collaborators)",
      "kind": "library",
@@ -191,11 +215,16 @@
       "home": "https://pypi.org/project/flash-attn/",
       "repo": "https://github.com/Dao-AILab/flash-attention",
       "paper": "https://arxiv.org/abs/2307.08691"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41194485",
+      "https://news.ycombinator.com/item?id=41194303",
+      "https://news.ycombinator.com/item?id=41134279"
+     ],
+     "people_say": "Commenters report that FlashAttention-3 gives little or no gain over FlashAttention-2 on Ampere GPUs but is faster on Hopper, where one quotes it as faster than FlashAttention-2. Another notes FlexAttention reaches a large share of its speed on Hopper, and one says a joint blog post brought it to PyTorch.",
      "name": "FlashAttention-3",
      "org": "Dao-AILab and collaborators",
      "kind": "library",
@@ -213,11 +242,17 @@
      "links": {
       "paper": "https://arxiv.org/abs/2407.08608",
       "home": "https://pypi.org/project/flash-attn/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46177259",
+      "https://news.ycombinator.com/item?id=44281211",
+      "https://news.ycombinator.com/item?id=41723493",
+      "https://news.ycombinator.com/item?id=44896418"
+     ],
+     "people_say": "Commenters report xFormers working well on recent NVIDIA cards, with one running image generation on a 5090 with xFormers and diffusers. AMD support has lagged: one calls it still pretty iffy, another says it works on a 7900-series card under ROCm, and one describes the pain of building CUDA extensions without matching wheels.",
      "name": "xFormers",
      "org": "Meta (Facebook Research)",
      "kind": "library",
@@ -236,7 +271,8 @@
      "links": {
       "home": "https://facebookresearch.github.io/xformers/",
       "repo": "https://pypi.org/project/xformers/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],
@@ -332,8 +368,10 @@
      }
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48498123"
+     ],
+     "people_say": "One commenter, who had read only the first section of a paper, finds its claimed training-time gains for the Muon optimiser impressive.",
      "name": "Muon optimiser",
      "org": "community (Keller Jordan and collaborators)",
      "kind": "library",
@@ -351,7 +389,8 @@
      "links": {
       "paper": "https://arxiv.org/abs/2502.16982",
       "home": "https://kellerjordan.github.io/posts/muon/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],
@@ -377,8 +416,10 @@
      }
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41704323"
+     ],
+     "people_say": "One commenter explains that TorchTitan, like torchao and torchtune, was moved out of the core PyTorch repository so that its own development and CI are easier to manage.",
      "name": "TorchTitan",
      "org": "PyTorch (Meta)",
      "kind": "library",
@@ -396,11 +437,17 @@
      "links": {
       "home": "https://pypi.org/project/torchtitan/",
       "repo": "https://github.com/pytorch/torchtitan"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44628138",
+      "https://news.ycombinator.com/item?id=42537182",
+      "https://news.ycombinator.com/item?id=37063828",
+      "https://news.ycombinator.com/item?id=49730249"
+     ],
+     "people_say": "Practitioners report that gradient checkpointing made large fine-tunes fit in memory. One author says it kept peak memory very low while fine-tuning on an 8 GB laptop, another says it enabled full fine-tuning of 34B models on multi-GPU servers, and a third used it with other tricks to fine-tune SDXL on a free Colab GPU. One author used it to fix register spills in a GPU kernel.",
      "name": "Gradient checkpointing (activation recomputation)",
      "org": "community (Chen et al., 2016)",
      "kind": "classical-method",
@@ -421,11 +468,15 @@
      "links": {
       "paper": "https://arxiv.org/abs/1604.06174",
       "home": "https://huggingface.co/docs/transformers/main/en/perf_train_gpu_one"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50373986",
+      "https://news.ycombinator.com/item?id=43126738"
+     ],
+     "people_say": "One commenter argues that much published fine-tuning code skips the fp32 master copy of weights, so only the smallest weights effectively update. Another says mixed precision is one of several sources of run-to-run and hardware differences that make training hard to reproduce.",
      "name": "Mixed-precision training (fp16, bf16 and fp8 variants)",
      "org": "community (Micikevicius et al., 2017)",
      "kind": "classical-method",
@@ -446,7 +497,8 @@
      "links": {
       "paper": "https://arxiv.org/abs/1710.03740",
       "home": "https://huggingface.co/docs/transformers/main/en/perf_train_gpu_one"
-     }
+     },
+     "voices_checked": "2026-12-10"
     }
    ]
   },
@@ -477,8 +529,11 @@
    ],
    "entries": [
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40107782",
+      "https://news.ycombinator.com/item?id=44131329"
+     ],
+     "people_say": "One commenter calls TransformerLens the leading open-source tool for model-internals work, noting it loads dozens of models and supports hooks for activations. Another paper author notes their attribution-graph tool builds on similar introspection libraries such as TransformerLens.",
      "name": "TransformerLens",
      "org": "community",
      "kind": "library",
@@ -498,7 +553,8 @@
      "links": {
       "home": "https://transformerlensorg.github.io/TransformerLens/",
       "repo": "https://pypi.org/project/transformer-lens/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],
@@ -667,8 +723,10 @@
      }
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48666585"
+     ],
+     "people_say": "One commenter links an arXiv paper that applies Circuit Tracer to Gemma-2-2b to analyse how a model detects software vulnerabilities.",
      "name": "circuit-tracer",
      "org": "Anthropic (with Decode Research and Neuronpedia)",
      "kind": "library",
@@ -686,11 +744,14 @@
      "links": {
       "home": "https://www.anthropic.com/research/open-source-circuit-tracing",
       "repo": "https://pypi.org/project/circuit-tracer/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49761900"
+     ],
+     "people_say": "One commenter lists Neuronpedia as the hosting site for interactive demos of an explanation method and an attribution-graph tool.",
      "name": "Neuronpedia",
      "org": "Decode Research",
      "kind": "tool-app",
@@ -710,7 +771,8 @@
      "links": {
       "home": "https://docs.neuronpedia.org/",
       "repo": "https://pypi.org/project/neuronpedia/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],
@@ -810,8 +872,11 @@
      }
     },
     {
-     "community_links": [],
-     "people_say": "",
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50214501",
+      "https://news.ycombinator.com/item?id=47076503"
+     ],
+     "people_say": "Commenters find TensorBoard dated: one says it seems to be on life support and has been extending their own log reader with Claude. Another, the author of a competing tracker, says that past a few hundred experiments the limit is structure for managing many runs, not speed.",
      "name": "TensorBoard",
      "org": "Google (TensorFlow team)",
      "kind": "tool-app",
@@ -830,7 +895,8 @@
      "weak_at": "Not designed for activation-level interpretability; the graph view is for training graphs.",
      "links": {
       "home": "https://pypi.org/project/tensorboard/"
-     }
+     },
+     "voices_checked": "2026-12-10"
     },
     {
      "community_links": [],

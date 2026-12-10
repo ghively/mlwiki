@@ -42,9 +42,10 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A Docker-packaged FastAPI server around the Kokoro-82M speech model, with an OpenAI-style speech route. It publishes separate CPU and NVIDIA images and is used as a voice back end by several chat and agent tools.
 - **Good at:** Small, quick-to-start text-to-speech service with a familiar API and streaming output.
 - **Weak at:** Only text-to-speech, and several unofficial forks exist under similar names; use the upstream repository.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe Kokoro-FastAPI as an easy way to run Kokoro locally, with one praising its Mac startup script and another noting the Docker image runs on modest hardware. One reports a dependency build problem during a uv install that was fixed by a separate pip install, and another uses it for Chinese speech.
 - **Links:** [Hugging Face](https://huggingface.co/hexgrad/Kokoro-82M) · [Repo](https://github.com/remsky/Kokoro-FastAPI)
 - **Family** (as declared on Hugging Face): fine-tuned from [yl4579/StyleTTS2-LJSpeech](https://huggingface.co/yl4579/StyleTTS2-LJSpeech); others here built on it: [MediaPipe Text-to-Speech (Kokoro-82M, PocketTTS, Phonon-31M)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-text-to-speech-kokoro-82m-pockettts-phonon-31m), [Kokoro-82M ONNX (Transformers.js)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#kokoro-82m-onnx-transformersjs)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48877654) · [2](https://news.ycombinator.com/item?id=48823296) · [3](https://news.ycombinator.com/item?id=45117321) · [4](https://news.ycombinator.com/item?id=42801232)
 - **Popularity:** 7,397 Hugging Face likes · 13,923,369 recent downloads · licence on record: apache-2.0
 
 ### LocalAI
@@ -76,8 +77,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A toolkit that runs speech recognition, synthesis, voice activity detection, keyword spotting and speaker tasks through ONNX Runtime. It includes a WebSocket server and client and builds for desktop, mobile, WebAssembly and several embedded chips.
 - **Good at:** Broad on-device coverage, from phones and browsers to small CPUs and NPUs, with one toolkit for many tasks.
 - **Weak at:** Usually needs model files chosen per task and some setup work; it is a toolkit more than an end-user server.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use sherpa-onnx as a fully local runtime for speech tasks. One builds a voice-chat project on it, running Kokoro for speech output and Parakeet for transcription with voice activity detection. Another suggests Parakeet and Whisper as small local speech models that run through it.
 - **Links:** [Home](https://k2-fsa.github.io/sherpa/onnx/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50782251) · [2](https://news.ycombinator.com/item?id=50287289)
 
 ### Speaches
 
@@ -107,8 +109,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A server for nearly live transcription: clients stream microphone or browser audio, and the server returns partial and final text using Whisper-family models.
 - **Good at:** Streaming captions and short-latency transcripts from a browser or microphone client.
 - **Weak at:** Not a batch transcription service, and latency and accuracy depend on the model and hardware chosen.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use WhisperLive for near-real-time transcription. One reports low latency in testing, and another uses it to produce live subtitles through a browser extension. One notes it supports both faster-whisper and TensorRT backends.
 - **Links:** [Home](https://pypi.org/project/whisper-live/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44895311) · [2](https://news.ycombinator.com/item?id=41146170) · [3](https://news.ycombinator.com/item?id=39182448) · [4](https://news.ycombinator.com/item?id=39180974)
 
 ### WhisperX
 
@@ -117,8 +120,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A Whisper-based speech recognition pipeline that adds word-level timestamps through wav2vec2 alignment and speaker diarization. It is usually run as a Python tool or library rather than as a server, and community wrappers add an HTTP layer.
 - **Good at:** Accurate word timings and speaker labels for transcripts from local audio files.
 - **Weak at:** Batch-oriented, and the diarization step needs a separate model and access terms that are outside this package.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters value WhisperX for word-level timestamps and speaker labels. One team used it in a ticket-extraction pipeline but found it struggles with overlapping speech and quick language switches. Setup is a common complaint: one says it needs a downgraded FFmpeg, and another notes its pyannote dependency complicates scripted installs.
 - **Links:** [Home](https://pypi.org/project/whisperx/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50782795) · [2](https://news.ycombinator.com/item?id=49512830) · [3](https://news.ycombinator.com/item?id=48822845) · [4](https://news.ycombinator.com/item?id=48178641)
 
 ### Wyoming protocol
 
@@ -127,8 +131,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A small peer-to-peer protocol that lets speech recognition, synthesis, wake-word and other voice services run as separate processes and connect to a voice assistant. The Python package provides the building blocks that the Wyoming servers use.
 - **Good at:** Keeps voice services modular, so one speech engine can be swapped without changing the assistant.
 - **Weak at:** It is a protocol, not a user-facing server, and it is mainly used in home-automation setups.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe Wyoming as the protocol Home Assistant uses to connect Whisper, Piper and other voice services. One wishes a tool offered Wyoming support for plug-and-play use with Home Assistant, and another reports that someone has wrapped Kokoro in it.
 - **Links:** [Home](https://pypi.org/project/wyoming/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48826675) · [2](https://news.ycombinator.com/item?id=43368983) · [3](https://news.ycombinator.com/item?id=40748735)
 
 ### wyoming-faster-whisper
 
@@ -137,8 +142,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A Wyoming-protocol server that provides speech-to-text using faster-whisper, so a voice assistant hub can send it audio and receive transcripts.
 - **Good at:** Simple local speech-to-text for home voice assistants, with CPU and NVIDIA options.
 - **Weak at:** Only does speech-to-text on the Wyoming side; synthesis needs a separate server.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter lists wyoming-faster-whisper as the speech-to-text part of a Home Assistant voice setup, alongside Piper for TTS and an Ollama or OpenAI-compatible endpoint.
 - **Links:** [Home](https://pypi.org/project/wyoming-faster-whisper/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49253849)
 
 ### wyoming-openai
 
@@ -157,8 +163,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A Wyoming-protocol server that wraps the Piper text-to-speech engine, so a voice assistant can request spoken replies from a local voice model.
 - **Good at:** Light CPU-only speech synthesis suited to small home servers and single-board computers.
 - **Weak at:** Voice quality is more limited than larger neural speech models, and it only provides synthesis.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter lists wyoming-piper as the text-to-speech part of a Home Assistant voice setup. Another describes running Piper and Whisper as Wyoming containers with Docker Compose and letting Home Assistant detect them, with little model tuning needed.
 - **Links:** [Home](https://pypi.org/project/wyoming-piper/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49253849) · [2](https://news.ycombinator.com/item?id=41407590)
 
 ### chatterbox-tts-api
 
@@ -167,8 +174,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** A REST wrapper around the Chatterbox text-to-speech model from Resemble AI that exposes an OpenAI-compatible speech route and supports voice cloning from a reference clip.
 - **Good at:** Gives Chatterbox an OpenAI-style interface that front ends such as Open WebUI can call.
 - **Weak at:** The package has not had a release since mid-2025, and AGPL terms apply if it is offered as a network service.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who presents the wrapper as their own, says it fixes installation and size-limit problems in the upstream Chatterbox repository and rates its voice cloning as the best local option they have used.
 - **Links:** [Hugging Face](https://huggingface.co/ResembleAI/chatterbox) · [Home](https://pypi.org/project/chatterbox-tts-api/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44261229) · [2](https://news.ycombinator.com/item?id=44254723)
 - **Popularity:** 1,935 Hugging Face likes · 3,217,004 recent downloads · licence on record: mit
 
 ### Vosk server
@@ -178,8 +186,9 @@ Streaming, voice activity detection and speaker handling differ between servers,
 - **What it does:** An offline speech recognition toolkit based on Kaldi, with a server mode for network clients. It supports many languages with small models that run on Raspberry Pi and phones.
 - **Good at:** Works offline on very small hardware and supports many languages with compact models.
 - **Weak at:** Older acoustic models and the latest Python package dates to late 2022, so newer Whisper-era accuracy is not available; licence not stated on the page.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter describes vosk-server as a deployable option with models for many languages and accents, and praises the support channel around it.
 - **Links:** [Home](https://alphacephei.com/vosk/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=25103114)
 
 ## Where to watch
 

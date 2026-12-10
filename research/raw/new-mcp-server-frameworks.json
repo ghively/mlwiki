@@ -280,12 +280,16 @@
      "does": "Laravel package for building MCP servers inside a Laravel application, with tools, resources and prompts.",
      "good_at": "Uses Laravel's routing and service container, so existing app code can be exposed as tools; the Laravel docs have a dedicated MCP section.",
      "weak_at": "Tied to the Laravel release line; the package is young compared with the official PHP SDK.",
-     "people_say": "",
+     "people_say": "Commenters who use Laravel MCP say it makes running an MCP server inside an existing app very easy, and one uses it in place of a CMS for some projects. Another says it makes adding MCP tools to an existing CRUD app trivial.",
      "links": {
       "repo": "https://github.com/laravel/mcp",
       "home": "https://laravel.com/docs/13.x/mcp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49561540",
+      "https://news.ycombinator.com/item?id=49254942"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "xmcp",

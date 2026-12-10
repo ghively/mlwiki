@@ -1809,11 +1809,14 @@
      "does": "Cascaded U-Net upscaler for anime images and video with several denoise strengths and 2x, 3x and 4x scales.",
      "good_at": "Fast anime upscaling with tunable denoise.",
      "weak_at": "Aimed at anime only; repo quiet since August 2023.",
-     "people_say": "No forum threads read this pass.",
+     "people_say": "One commenter, who used the anime upscalers in a video tool, says realcugan-ncnn-vulkan has given them pretty great results.",
      "links": {
       "repo": "https://github.com/bilibili/ailab"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=32633251"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Anime4K",
@@ -2147,11 +2150,14 @@
      "does": "The open-source PyTorch toolbox on which SPAN, ESRGAN, EDSR and many community upscalers are trained.",
      "good_at": "The common training base for small SR networks.",
      "weak_at": "Last commit May 2024.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter reports that installing BasicSR with pip on Windows under Anaconda failed with a metadata-generation error.",
      "links": {
       "repo": "https://github.com/XPixelGroup/BasicSR"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33732634"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SwinIR",
@@ -3078,11 +3084,15 @@
      "does": "An open machine-learning compiler that generates optimised code for many targets, including microcontroller deployment paths.",
      "good_at": "Compiler-level optimisation and many backends.",
      "weak_at": "Steeper learning curve; I could not confirm the current status of the microcontroller-specific docs.",
-     "people_say": "No forum threads read this pass.",
+     "people_say": "Commenters describe ML compilers such as Apache TVM as taking a trained model's graph and generating specialised kernels, which one says can beat generic PyTorch or TensorFlow kernels with relative ease.",
      "links": {
       "repo": "https://github.com/apache/tvm"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44145235",
+      "https://news.ycombinator.com/item?id=44151956"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "IREE",
@@ -3102,12 +3112,15 @@
      "does": "An MLIR-based compiler and runtime that lowers models to a unified IR from datacenter to mobile and embedded targets.",
      "good_at": "Modern compiler architecture and very active development.",
      "weak_at": "Embedded paths are less documented than TFLM.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter reports building a Lean 4 framework that compiles to StableHLO MLIR and runs on GPU through IREE.",
      "links": {
       "repo": "https://github.com/iree-org/iree",
       "home": "https://iree.dev/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48088624"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MCUNet and TinyEngine",
@@ -3240,11 +3253,14 @@
      "does": "An ONNX-to-C compiler that emits a single C file with compile-time allocated buffers and no library dependency beyond the standard maths library.",
      "good_at": "Dependency-free C that any toolchain can compile.",
      "weak_at": "Float-oriented; floating-point hardware recommended.",
-     "people_say": "No threads read.",
+     "people_say": "One commenter recommends onnx2c as a route for targeting ONNX models on microcontrollers.",
      "links": {
       "repo": "https://github.com/kraiskil/onnx2c"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43895634"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Z-Ant",

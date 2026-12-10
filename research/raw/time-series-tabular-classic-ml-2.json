@@ -2228,11 +2228,15 @@
      "does": "Pure-Python search library with BM25F ranking that used to be the go-to for small Python projects.",
      "good_at": "Zero-dependency search in old code bases.",
      "weak_at": "Unmaintained since early 2024; slow compared with Tantivy or BM25S.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Commenters from 2009 describe Whoosh as not yet matching Lucene on synonym expansion and stemming, and one reports it was slower than a Xapian-based library in a small test.",
      "links": {
       "repo": "https://github.com/mchaput/whoosh"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=478730",
+      "https://news.ycombinator.com/item?id=478608"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "SPLADE (learned sparse retrieval)",
@@ -2431,11 +2435,16 @@
      "does": "Mature Lucene-based search server with BM25 default ranking, faceting, replication and a large plugin set.",
      "good_at": "Established enterprise-style search with a permissive licence.",
      "weak_at": "JVM server with real memory needs; configuration-heavy.",
-     "people_say": "No thread read in this pass.",
+     "people_say": "Commenters report that Solr did well in Jepsen distributed-systems tests, and one built an open-source archival records system on Solr with MySQL.",
      "links": {
       "repo": "https://github.com/apache/solr"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9418451",
+      "https://news.ycombinator.com/item?id=9418447",
+      "https://news.ycombinator.com/item?id=9435554"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ZincSearch",
@@ -6367,12 +6376,15 @@
      "does": "Grounder and solver for answer set programming: you describe a combinatorial problem as a logic program and clingo enumerates or optimises answer sets.",
      "good_at": "Declarative planning, configuration and knowledge-heavy search with a concise language.",
      "weak_at": "Grounding can blow up on large domains; a different mindset from MIP.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One commenter calls clingo one of the best open-source answer set programming implementations, citing strong performance from its conflict-driven learning.",
      "links": {
       "repo": "https://github.com/potassco/clingo",
       "home": "https://github.com/potassco/clasp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35889349"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MiniZinc (with Gecode and Chuffed)",
@@ -6390,12 +6402,16 @@
      "does": "Solver-independent constraint modelling language with an IDE and a compiler that targets many solvers (Gecode, Chuffed, OR-Tools CP-SAT, HiGHS and others).",
      "good_at": "Trying several solvers on one declarative model; popular in teaching and competitions.",
      "weak_at": "A modelling language to learn; solver performance depends on the target.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One commenter says they prefer MiniZinc for modelling combinatorial optimisation problems. A former early contributor notes that it has come a long way since its early versions.",
      "links": {
       "repo": "https://github.com/MiniZinc/libminizinc",
       "home": "https://github.com/Gecode/gecode"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9609542",
+      "https://news.ycombinator.com/item?id=8433847"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Choco, CPMpy and Pumpkin (constraint programming)",
@@ -6412,12 +6428,15 @@
      "does": "Choco is a Java CP library, CPMpy is a numpy-style Python CP modelling layer over several solvers and Pumpkin is a Rust lazy-clause-generation CP solver that can produce proofs.",
      "good_at": "Python-friendly constraint models (CPMpy) and a modern Rust CP engine.",
      "weak_at": "Smaller communities than OR-Tools.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One commenter who has not used Choco personally says they have seen it used successfully in hybrid optimisation studies.",
      "links": {
       "repo": "https://github.com/CPMpy/cpmpy",
       "home": "https://github.com/ConSol-Lab/Pumpkin"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22632844"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CVXPY",
@@ -6435,11 +6454,15 @@
      "does": "Python-embedded modelling language for convex optimisation that checks convexity (disciplined convex programming) and calls solvers like OSQP, SCS, Clarabel, ECOS and HiGHS.",
      "good_at": "Writing convex problems almost like the maths.",
      "weak_at": "Only convex problems; model-building overhead for tiny problems.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "Commenters recommend CVXPY over hand-built constraint code, saying its API is much nicer, it accepts numpy arrays directly, and it can be wrapped as a TensorFlow layer through cvxlayers.",
      "links": {
       "repo": "https://github.com/cvxpy/cvxpy"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31293249",
+      "https://news.ycombinator.com/item?id=31292769"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OSQP, Clarabel and SCS (convex solvers)",
@@ -6458,12 +6481,15 @@
      "does": "Open solvers for quadratic programs (OSQP, which can generate embedded code), conic programs (Clarabel interior point in Rust) and large conic problems (SCS).",
      "good_at": "Embedded and real-time model predictive control, plus default solvers inside CVXPY.",
      "weak_at": "Accuracy trade-offs of first-order methods; OSQP's last release was in 2025.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One commenter calls OSQP the most impressive open-source solver of its type seen in recent years.",
      "links": {
       "repo": "https://github.com/osqp/osqp",
       "home": "https://github.com/oxfordcontrol/Clarabel.rs"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=31214766"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Pyomo, PuLP, python-mip and JuMP (modelling layers)",
@@ -6527,11 +6553,16 @@
      "does": "The earlier JVM planning solver; its original authors moved to Timefold, and the repository now sits as a midstream fork inside the Apache KIE family.",
      "good_at": "Existing projects already built on it.",
      "weak_at": "New work has largely moved to Timefold.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "Commenters call OptaPlanner an incredibly useful and underrated framework, and one reports using its TSP solver configuration. Another points to it as a fit for cloud-balancing problems.",
      "links": {
       "repo": "https://github.com/kiegroup/optaplanner"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9260550",
+      "https://news.ycombinator.com/item?id=9288843",
+      "https://news.ycombinator.com/item?id=9855237"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PyVRP and VROOM",
@@ -6571,11 +6602,14 @@
      "does": "GPU-accelerated optimisation engine for linear and quadratic programs and vehicle routing, with beta support for mixed-integer, cone and quadratically constrained problems.",
      "good_at": "Large LPs and routing problems when an NVIDIA GPU (Volta or newer) is available.",
      "weak_at": "Needs an NVIDIA GPU, recent CUDA and Linux (Windows only via WSL2); the MIP solver is beta and better at good feasible solutions than proofs; GPU memory needs are not stated.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One commenter describes NVIDIA cuOpt as ridiculously fast for combinatorial optimisation.",
      "links": {
       "repo": "https://github.com/NVIDIA/cuopt"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33271144"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "cvc5, Bitwuzla and Yices 2 (SMT solvers)",
@@ -6593,12 +6627,16 @@
      "does": "Alternative SMT solvers: cvc5 is general purpose with proof production and string/quantifier theories, Bitwuzla specialises in bit-vectors and floating point, Yices 2 is a fast, compact solver.",
      "good_at": "Cross-checking Z3 and specialised theory reasoning.",
      "weak_at": "Smaller ecosystems and fewer tutorials than Z3.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "Commenters are split on these SMT solvers. One says CVC5 or Bitwuzla do much better than Z3 on complex problems, while a software verification practitioner reports Z3 is consistently but only noticeably better than CVC5 on their generated problems.",
      "links": {
       "repo": "https://github.com/cvc5/cvc5",
       "home": "https://github.com/bitwuzla/bitwuzla"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47815522",
+      "https://news.ycombinator.com/item?id=47816313"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "CVXOPT",
@@ -7030,12 +7068,16 @@
      "does": "Full Prolog system with modules, threads, a debugger and tooling, and a WebAssembly build with an npm JavaScript API; the practical default for logic programming and knowledge-based rules.",
      "good_at": "Expert-system style backward chaining and symbolic reasoning, increasingly used to give LLMs a deterministic reasoning back end.",
      "weak_at": "Prolog's declarative style takes learning; performance tuning needs care.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "Commenters note that SWI-Prolog, like GNU Prolog, has a bidirectional C interface, so Prolog can be used as a mini-language under C. One commenter says they use SWI-Prolog themselves.",
      "links": {
       "repo": "https://github.com/SWI-Prolog/swipl-devel",
       "home": "https://github.com/SWI-Prolog/swipl-devel"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9248404",
+      "https://news.ycombinator.com/item?id=9280640"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Scryer Prolog and Trealla Prolog",
@@ -7209,12 +7251,16 @@
      "does": "Home-automation platforms whose trigger-condition-action automations, flow editors and rule engines are the everyday rule engines on local servers.",
      "good_at": "Local, readable rules for devices and events on a Raspberry Pi-class machine.",
      "weak_at": "General business-rule features such as large decision tables are not their focus.",
-     "people_say": "No forum thread read in this pass.",
+     "people_say": "One commenter uses an AI coding tool to update their Home Assistant automations. Another says controlling a TV through Home Assistant automations works much better after rooting it.",
      "links": {
       "repo": "https://github.com/home-assistant/core",
       "home": "https://github.com/node-red/node-red"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50373734",
+      "https://news.ycombinator.com/item?id=50329240"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "NRules",

@@ -87,8 +87,9 @@ No single maintained server covers local model management, image generation, vec
 - **What it does:** MCP server that lets an agent read, edit and execute notebook cells on a remote Jupyter server over HTTP or WebSockets; runs standalone or as an extension inside Jupyter Server.
 - **Good at:** Live notebook control with a documented dual-mode design; actively released in late 2026.
 - **Weak at:** The extension mode supports only Streamable HTTP; it pairs with a separate code-sandboxes package for execution.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says that once Claude is connected, it can run code on a live notebook kernel, and they let it write, run and debug notebooks end to end. Another used it in a Docker port of a code-runner project.
 - **Links:** [Repo](https://github.com/datalayer/jupyter-mcp-server) · [Home](https://pypi.org/project/jupyter-mcp-server/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47985755) · [2](https://news.ycombinator.com/item?id=44845323)
 
 ### mcp-ollama-python
 

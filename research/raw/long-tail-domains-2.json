@@ -2049,11 +2049,14 @@
      "does": "Multi-task multitrack transcription that produces MIDI for several instruments from one recording.",
      "good_at": "Multi-instrument transcription as a starting point before assigning guitar notes to frets.",
      "weak_at": "Not guitar specific; T5X stack.",
-     "people_say": "No forum feedback read.",
+     "people_say": "One commenter calls MT3 a fantastic model. The comments are brief and give no further detail.",
      "links": {
       "repo": "https://github.com/magenta/mt3"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47722360"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TabSampler",

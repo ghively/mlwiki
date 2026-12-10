@@ -21,12 +21,15 @@
      "does": "A vector database engine with a native C++ backend and Python bindings, published on PyPI by the zvec project. It is a library-level engine that a local application can call directly.",
      "good_at": "Installs with pip and offers a native C++ core behind a Python interface.",
      "weak_at": "Short public release history, since the first PyPI release dates from April 2026, so it has less track record than the long-established engines in this category.",
-     "people_say": "",
+     "people_say": "One commenter suggests it as a good fit for a local corpus, since it runs in-process with no separate server.",
      "links": {
       "home": "https://zvec.org",
       "repo": "https://github.com/alibaba/zvec"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48681548"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Milvus Lite",
@@ -44,12 +47,16 @@
      "does": "The lightweight local edition of the Milvus vector database, published on PyPI and described there as intended for local development and testing. Its 3.0 line began in May 2026, and the 3.2 line was current on PyPI at the time of writing.",
      "good_at": "Local development and testing without running a Milvus cluster.",
      "weak_at": "Its PyPI description positions it for development and testing rather than large production clusters, which need the full Milvus deployment.",
-     "people_say": "",
+     "people_say": "Commenters describe Milvus Lite as an in-process, SQLite-like option that is easy to run locally, including with LlamaIndex.",
      "links": {
       "home": "https://pypi.org/project/milvus-lite/",
       "repo": "https://github.com/milvus-io/milvus-lite"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37771042",
+      "https://news.ycombinator.com/item?id=40535007"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

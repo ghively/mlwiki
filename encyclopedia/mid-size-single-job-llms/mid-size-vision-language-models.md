@@ -51,9 +51,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A 27-billion-parameter multimodal model that accepts images with text and handles long context.
 - **Good at:** Balanced general-purpose model with good instruction following and multilingual text.
 - **Weak at:** Custom Gemma terms apply; quantized quality-of-vision depends on the runtime's image support.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters like Gemma 3 27B: one calls it a favourite local model and values its warmth over Qwen and Mistral for personal questions. Another used its quantisation-aware build as a fast go-to, while finding Qwen better balances accuracy and speed.
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-27b-it) · [Paper](https://arxiv.org/abs/2503.19786)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt); others here built on it: [Gemma 3 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-3-27b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48399086) · [2](https://news.ycombinator.com/item?id=48026340)
 - **Popularity:** 2,081 Hugging Face likes · 194,874 recent downloads · licence on record: gemma
 
 ### InternVL3-38B
@@ -109,9 +110,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A 24-billion-parameter instruction model with a vision encoder for images, documents and text.
 - **Good at:** Apache-2.0 licence with a compact size that suits a single 24 GB GPU.
 - **Weak at:** Long images use a lot of memory; document detail is good but not best in class for this size.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports using Mistral Small 3.2 as the language model in a speech pipeline after switching from Nemotron 3, and says it works well for their use case.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-3.1-24B-Base-2503](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Base-2503); others here built on it: [Cydonia-24B-v4.3](../mid-size-single-job-llms/creative-writing-and-roleplay.md#cydonia-24b-v43), [Magistral Small 1.2 (2509, vision reasoning)](../mid-size-single-job-llms/mid-size-vision-language-models.md#magistral-small-12-2509-vision-reasoning), [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/document-ocr-and-parsing-small-vlms.md#mistral-small-32-24b-instruct-q8_0)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256)
 - **Popularity:** 631 Hugging Face likes · 112,298 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-VL-30B-A3B-Instruct (Q4_K_M)
@@ -121,10 +123,11 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** MoE vision-language model; official Q4_K_M GGUF is 18.6 GB.
 - **Good at:** Fast image-and-text chat on a 24 GB GPU.
 - **Weak at:** Vision projector adds memory.
+- **What people say:** One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 - **Popularity:** 28 Hugging Face likes · 65,657 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 
 ### Qwen3-VL-32B-Instruct (Q4_K_M)
 
@@ -145,9 +148,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A 27B dense model from Qwen that accepts text and image input and produces text, with reasoning and chat modes. Local use is usually through a quantized GGUF build.
 - **Good at:** Image understanding and document reading at a size that fits a 24 GB GPU or a 32 GB unified-memory machine at Q4.
 - **Weak at:** Full-precision weights are far above the local tier, so a quantized build is needed. Long contexts add memory on top of the weights.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports strong results on Ada and SPARK repair and verification for a model that runs on consumer hardware. Another finds it useful for reference and basic code review, but says it could not solve their tasks as a coding agent.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B)
 - **Family** (as declared on Hugging Face): others here built on it: [Ternary Bonsai 2.5 27B (GGUF)](../ecosystems-hubs-catalogs/hugging-face-hub.md#ternary-bonsai-25-27b-gguf)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50823715) · [2](https://news.ycombinator.com/item?id=50791490) · [3](https://news.ycombinator.com/item?id=50818774)
 
 ### Mistral Small 3.1 24B Instruct (vision)
 
@@ -167,9 +171,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A 12-billion-parameter vision model that accepts multiple images in one prompt.
 - **Good at:** Small enough for a 12 GB GPU and handles several images per request.
 - **Weak at:** Superseded by newer Mistral Small vision releases.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Two commenters compare it with other models. One says Pixtral handles long context better than Gemma 3 12B but is weaker at natural language. Another notes it understands images rather than generating them, and that it benchmarks below Qwen2-VL.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Pixtral-12B-2409)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Pixtral-12B-Base-2409](https://huggingface.co/mistralai/Pixtral-12B-Base-2409)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45179776) · [2](https://news.ycombinator.com/item?id=41517292)
 - **Popularity:** 700 Hugging Face likes · 8,372 recent downloads · licence on record: apache-2.0
 
 ### Qwen2.5-VL-32B-Instruct
@@ -179,9 +184,10 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **What it does:** A 32-billion-parameter vision-language model for images, documents and video frames with grounding output.
 - **Good at:** Strong document and chart reading for its size, with an Apache-2.0 licence.
 - **Weak at:** Superseded in the family by the Qwen3-VL releases; large context costs memory.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters ran the MLX version on Apple hardware, one through LM Studio for an OCR side project and another with uv. One noted it was not yet on Ollama at the time.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct) · [Paper](https://arxiv.org/abs/2502.13923)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen2.5-VL-32B-Instruct (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#qwen25-vl-32b-instruct-q4_k_m), [OpenCUA-32B](../vision/screen-and-gui-parsing.md#opencua-32b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43552325) · [2](https://news.ycombinator.com/item?id=43466028)
 
 ## Where to watch
 

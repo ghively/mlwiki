@@ -413,9 +413,10 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **What it does:** Speech-interaction model on Llama 3.1 8B that streams text and speech responses from speech input.
 - **Good at:** Early, simple low-latency speech-to-speech design.
 - **Weak at:** Older; licence terms need checking before reuse.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter from late 2024 says the open speech models, including this one, were far from GPT-4o at the language-model level and lacked llama.cpp or Ollama support.
 - **Links:** [Hugging Face](https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni)
 - **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41748593)
 - **Popularity:** 420 Hugging Face likes · 101 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Our model is intended for academic research purposes only and may NOT be used for commercial purposes.” [source](https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni)
 

@@ -1000,11 +1000,16 @@
      "does": "Rust proof-of-work captcha backend with difficulty that scales with traffic.",
      "good_at": "Adaptive difficulty under attack.",
      "weak_at": "Last pushed late 2025; AGPL.",
-     "people_say": "No threads read.",
+     "people_say": "Commenters are sceptical. One says mCaptcha is mostly out of the picture in favour of newer proof-of-work options such as Private Captcha, and another describes it as a login captcha, unlike Cloudflare or Anubis, which intercept all access.",
      "links": {
       "repo": "https://github.com/mCaptcha/mCaptcha"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47874124",
+      "https://news.ycombinator.com/item?id=47744521",
+      "https://news.ycombinator.com/item?id=43867908"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Nepenthes-style tarpits (nepenthes-py, Sarracenia)",
@@ -1084,11 +1089,15 @@
      "does": "NGINX-based WAF platform with ModSecurity and CRS, an anti-bot challenge, rate limits and a UI.",
      "good_at": "All-in-one hardening for small self-hosters.",
      "weak_at": "Heavier than a single middleware; AGPL.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter has run it for about 1.5 years as the reverse proxy in front of a self-hosted Synapse server. Another finds it harder to configure than SafeLine, saying it needs much more time for tuning.",
      "links": {
       "repo": "https://github.com/bunkerity/bunkerweb"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46110665",
+      "https://news.ycombinator.com/item?id=44491326"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "fail2ban",
@@ -2743,11 +2752,15 @@
      "does": "Agent-based configuration management that converges hosts to declared state and can run in no-op or test mode to show drift; OpenVox is the open implementation of Puppet.",
      "good_at": "Continuous convergence of fleets; report of changed resources.",
      "weak_at": "Needs agents and a server; steep learning curve.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters describe Puppet as keeping hosts from drifting from their declared state, in contrast to Ansible, which runs only when invoked. One commenter argues that running Puppet or Ansible on a fixed loop is not always worthwhile and depends on how often a given environment changes.",
      "links": {
       "repo": "https://github.com/OpenVoxProject/openvox"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=21577218",
+      "https://news.ycombinator.com/item?id=18053464"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Ansible check mode",
@@ -2808,11 +2821,15 @@
      "does": "The classic file integrity checker with signed policy and database.",
      "good_at": "Historic reference design.",
      "weak_at": "Last pushed in early 2024.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters note that Tripwire is packaged in most Linux distributions and suggest it for detecting changes to system files. One commenter observes that on an immutable system such as Fedora Silverblue it is less useful, because system files rarely change, and another says it does not guard against malicious third-party code loaded from a CDN.",
      "links": {
       "repo": "https://github.com/Tripwire/tripwire-open-source"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=34389726",
+      "https://news.ycombinator.com/item?id=18025309"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Wazuh FIM and SCA",
@@ -2915,11 +2932,14 @@
      "does": "YAML-defined server validation that checks files, ports, services and packages against expected state.",
      "good_at": "Fast assertion-style checks that fit in CI and health checks.",
      "weak_at": "You must write the expectations.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter in a 2018 thread sees no added value in Goss-style server tests, arguing that running Ansible to check for config drift does the same job.",
      "links": {
       "repo": "https://github.com/goss-org/goss"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=18050327"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [
@@ -2957,11 +2977,17 @@
      "does": "Rust rewrite of YARA, the pattern-matching rule language for malware research, with C, Go, Python and WebAssembly bindings.",
      "good_at": "Fast rule matching and embedding in other tools.",
      "weak_at": "Needs hand-written or curated rules; it does not learn.",
-     "people_say": "Not read from threads in this pass.",
+     "people_say": "Commenters discuss YARA-X mainly as a rewrite of YARA. VirusTotal reports running both side by side with largely matching results, and another commenter says YARA-X is mostly a stricter subset, so rules are easy to write for both. Concerns raised include the difficulty of third-party modules and a worry about the ecosystem splitting, and one commenter dismisses it as a passing fad.",
      "links": {
       "repo": "https://github.com/VirusTotal/yara-x"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=40406824",
+      "https://news.ycombinator.com/item?id=40406132",
+      "https://news.ycombinator.com/item?id=40408186",
+      "https://news.ycombinator.com/item?id=40406826"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "capa",
@@ -2999,11 +3025,16 @@
      "does": "Open-source antivirus engine with signature databases, used in mail gateways and upload pipelines.",
      "good_at": "Signature scanning of known malware on servers.",
      "weak_at": "Weak on novel or targeted malware; signature based.",
-     "people_say": "Not read from threads in this pass.",
+     "people_say": "In a 2015 thread about the ClamXav Mac front end, one commenter notes that ClamAV does not address Mac-specific malware, and another says they were uneasy about its ownership by Cisco. The thread also notes that ClamXav is a GUI wrapper around the separately installed ClamAV engine.",
      "links": {
       "repo": "https://github.com/Cisco-Talos/clamav"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=9789073",
+      "https://news.ycombinator.com/item?id=9788952",
+      "https://news.ycombinator.com/item?id=9788940"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

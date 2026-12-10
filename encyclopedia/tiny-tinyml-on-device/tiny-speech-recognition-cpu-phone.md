@@ -82,8 +82,9 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **What it does:** A small open-weight speech recognition model for 14 languages that adds word-level timestamps, spoken-language detection, verbatim or clean transcripts, and forced alignment. It is the smaller sibling of Cohere Transcribe 2.
 - **Good at:** Keeps the feature set of the larger Transcribe 2 release in a model of roughly 450M parameters, loaded through the standard transformers speech-to-text class on a CPU or an NVIDIA GPU.
 - **Weak at:** Covers only the 14 languages listed on its model card. The model is very recent, so long-term use and community tooling are still forming.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter tested the Nano model against Parakeet TDT on their own dictation clips and found similar speed and mostly identical transcripts. Another says a CoreML build of Nano is noticeably slower on Apple M-series chips than other speech models.
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50822131) · [2](https://news.ycombinator.com/item?id=50802569)
 
 ### Distil-Whisper (distil-small.en)
 

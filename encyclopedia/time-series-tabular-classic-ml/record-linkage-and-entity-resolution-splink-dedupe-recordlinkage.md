@@ -74,9 +74,11 @@ No maintained, widely adopted pretrained matcher on Hugging Face Hub (only a few
 - **What it does:** Very fast fuzzy string metrics (Levenshtein, Jaro-Winkler, token set ratio) in C++ with a Python API, used as the comparison step in many matching pipelines.
 - **Good at:** The quick way to compare names and addresses at scale; a building block for custom linkage.
 - **Weak at:** String similarity only; no blocking, clustering or learning.
+- **What people say:** Commenters describe it as a clean C and Python integration whose algorithms are easy to check against published pseudocode, and say it is a lot faster than fuzzywuzzy, which it can be swapped in for.
 - **Links:** [Repo](https://github.com/rapidfuzz/RapidFuzz)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41187129) · [2](https://news.ycombinator.com/item?id=26259678)
 - **Popularity:** 4,234 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41187129) · [2](https://news.ycombinator.com/item?id=26259678) · [3](https://news.ycombinator.com/item?id=41916354)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41916354)
 
 ### recordlinkage (Python Record Linkage Toolkit)
 

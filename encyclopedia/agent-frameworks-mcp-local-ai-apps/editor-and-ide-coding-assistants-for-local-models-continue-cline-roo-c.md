@@ -41,8 +41,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** Neovim plugin that imitates the Cursor editor's chat and edit flow, with providers that include Ollama.
 - **Good at:** Familiar edit-by-prompt workflow inside Neovim; provider list is configurable.
 - **Weak at:** Local-model quality reported as uneven by commenters on Hacker News; check the repository's current provider notes before relying on it.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One user forked avante.nvim to add Claude Code ACP support and calls it the best workflow for them. Another says it is very well integrated, though they moved back to VS Code with Copilot.
 - **Links:** [Repo](https://github.com/yetone/avante.nvim) · [Home](https://www.sourcepulse.org/projects/993007)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46396005) · [2](https://news.ycombinator.com/item?id=44814852)
 
 ### Cline
 
@@ -62,8 +63,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** Neovim plugin that adds a chat buffer, inline edits and slash commands, with adapters for model providers.
 - **Good at:** Has a built-in Ollama adapter and a flexible adapter system for other providers.
 - **Weak at:** No llama.cpp adapter is confirmed in the project's current materials; a custom HTTP adapter is needed for other local servers.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters call CodeCompanion.nvim a pretty nice plugin for quick tasks and common chores. One says it works well for interactive chat but falls short for agentic coding, because it is limited to predefined workflows.
 - **Links:** [Repo](https://github.com/olimorris/codecompanion.nvim) · [Home](https://codecompanion.olimorris.dev)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47567719) · [2](https://news.ycombinator.com/item?id=44839464) · [3](https://news.ycombinator.com/item?id=45114296)
 
 ### Continue
 
@@ -93,8 +95,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** Open-source coding agent for VS Code, JetBrains and the terminal, with inline autocomplete and a provider list that includes Ollama and LM Studio.
 - **Good at:** Works with local Ollama and LM Studio providers across its VS Code, JetBrains and CLI clients; includes inline autocomplete and custom modes.
 - **Weak at:** Local setup needs manual provider settings and timeouts that suit slow local inference; the project's docs say other enabled integrations have their own data paths, so an offline setup needs review.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter removed Kilo Code, along with OpenCode, after concluding that the security situation was poor. Another observes that Kilo Code gets little discussion on HN compared with similar tools.
 - **Links:** [Repo](https://github.com/Kilo-Org/kilocode) · [Home](https://kilo.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50528739) · [2](https://news.ycombinator.com/item?id=50537994)
 - **Popularity:** 28,189 GitHub stars · licence on record: MIT
 
 ### llama.vim
@@ -104,8 +107,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** Vim and Neovim plugin that asks a local llama.cpp server for fill-in-the-middle completions as you type.
 - **Good at:** Minimal setup through a plugin manager; configured through one settings table; packaged in some Linux distributions.
 - **Weak at:** Needs Vim 9.1 or newer, or Neovim, plus a running llama.cpp server; config keys have changed between versions, so check the installed release.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter runs llama.vim against llama.cpp with a 7B Qwen2.5-Coder model, calling it fast enough on a small GPU and good enough for completions. Others pair it with Qwen3 Coder and a separate chat model.
 - **Links:** [Repo](https://github.com/ggml-org/llama.vim) · [Home](https://ggml.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46716481) · [2](https://news.ycombinator.com/item?id=47376554) · [3](https://news.ycombinator.com/item?id=46718426)
 - **Popularity:** 2,210 GitHub stars · licence on record: MIT
 
 ### llama.vscode
@@ -115,8 +119,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** VS Code extension from the llama.cpp organisation that requests fill-in-the-middle completions and instruct-style help from a local llama.cpp server.
 - **Good at:** Designed around llama.cpp endpoints; completion latency is kept low by using a small code model on the local server.
 - **Weak at:** Needs a running llama-server with a fill-in-the-middle model; the extension's Open VSX listing does not state a licence, so confirm it in the repository.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says the vim sibling, llama.vim, with Qwen3 Coder 30B feels better than Copilot for completions. Another notes that llama-vscode lacked Qwen3 support at the time, and a third says it is built for code completion rather than agent mode.
 - **Links:** [Repo](https://github.com/ggml-org/llama.vscode) · [Home](https://marketplace.visualstudio.com/items?itemName=ggml-org.llama-vscode)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46362434) · [2](https://news.ycombinator.com/item?id=45775753) · [3](https://news.ycombinator.com/item?id=44693651)
 - **Popularity:** 1,565 GitHub stars · licence on record: MIT
 
 ### ProxyAI
@@ -126,8 +131,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** Open-source AI assistant plugin for JetBrains IDEs that detects models managed by Ollama and can load GGUF files through llama.cpp.
 - **Good at:** Works offline with a local Ollama server and needs no account; chat, selection edits and completion are offered in the IDE.
 - **Weak at:** Not the same project as the JetBrains AI Assistant; behaviour for local completion depends on the chosen backend.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter has used ProxyAI for a while and likes that it ships a few built-in models while letting them add any model with their own keys.
 - **Links:** [Repo](https://github.com/carlrobertoh/ProxyAI) · [Home](https://plugins.jetbrains.com/plugin/21056-proxyai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44491349)
 
 ### Tabby
 
@@ -157,8 +163,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** Native, GPU-accelerated code editor with a built-in agent panel and edit prediction; it can use Ollama, LM Studio and llama.cpp-style servers for its assistant features.
 - **Good at:** Editor itself is fast and open source; Ollama and LM Studio are documented as local providers; edit prediction can use Ollama or any OpenAI-compatible completion server.
 - **Weak at:** Local edit prediction has a different setup from cloud providers, and the docs do not list LM Studio as a dedicated edit-prediction provider; quality depends on the chosen model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One user calls Zed's AI coding experience the best so far but wishes it had local or cheap fill-in-the-middle completion and a better Git interface. Another says they have lost faith in Zed as it has leaned further into AI features.
 - **Links:** [Repo](https://github.com/zed-industries/zed) · [Home](https://zed.dev)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41751003) · [2](https://news.ycombinator.com/item?id=49754583)
 - **Popularity:** 96,298 GitHub stars
 
 ### Roo Code
@@ -168,8 +175,9 @@ Agent modes need more memory for context than most single-model setups can comfo
 - **What it does:** Former VS Code agent extension forked from Cline that added custom modes; it was shut down in May 2026 and its repository is archived.
 - **Good at:** Custom modes for planning, coding and debugging; was usable with local Ollama and LM Studio providers before shutdown.
 - **Weak at:** Read-only archive: no new model, provider or tool-calling format support. Users are pointed to Cline or the community fork Zoo Code.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter notes that Roo Code is no longer actively developed and that a fork has taken over. Another says a newer Roo-Code-based extension still gives the best results in VS Code, and that a local Qwen 3.5 9B model works well when tasks and context stay small.
 - **Links:** [Repo](https://github.com/RooCodeInc/Roo-Code) · [Home](https://docs.roocode.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49877208) · [2](https://news.ycombinator.com/item?id=48232860)
 - **Popularity:** 24,232 GitHub stars · licence on record: Apache-2.0
 
 ## Where to watch

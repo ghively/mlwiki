@@ -107,8 +107,9 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Open-weight speech recognition model for 14 languages with word-level timestamps, spoken language detection and both verbatim and clean transcript output. The maker describes it as the successor to Cohere Transcribe 03-2026.
 - **Good at:** Multilingual transcription with timestamps and language detection at a size that fits a laptop GPU.
 - **Weak at:** Not a dictation app by itself; it needs a front end that records audio and types the text. Speed on CPU-only machines is not established here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters report it works fairly well in a noisy room, and one found it very good on a professionally shot Greek video, though they call that a single data point.
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50815435) · [2](https://news.ycombinator.com/item?id=50803285)
 
 ### Cohere Transcribe 2 Nano
 
@@ -117,8 +118,9 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Small open-weight speech recognition model for 14 languages with the same feature set as the larger Cohere Transcribe 2, meant as a lighter engine for local dictation.
 - **Good at:** Low memory use while keeping word timestamps and language detection.
 - **Weak at:** Smaller model, so it is expected to trail the 2B sibling on hard audio; no independent measurements are cited here.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter tested the Nano model against Parakeet TDT on their own dictation clips and found similar speed and mostly identical transcripts. Another says a CoreML build of Nano is noticeably slower on Apple M-series chips than other speech models.
 - **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50822131) · [2](https://news.ycombinator.com/item?id=50802569)
 
 ### Epicenter Whispering
 
@@ -422,8 +424,10 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **What it does:** Hands-free computing tool for writing, coding, browsing and gaming by voice, plus mouse control by eye tracking and noises; behaviour is scripted with .talon files on macOS, Windows and Linux (X11).
 - **Good at:** Command-driven voice coding and accessibility rather than free-form dictation.
 - **Weak at:** Closed source; Linux is X11 only; the page does not name its speech engine.
+- **What people say:** Commenters recommend Talon Voice to people with RSI or typing injuries, and one pairs it with the Cursorless extension. One who tried it with an eye tracker found it worked decently well, though gaze was not very stable. Users share starter command packs and often choose short one-syllable words as voice triggers.
 - **Links:** [Home](https://talonvoice.com/)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50343280) · [2](https://news.ycombinator.com/item?id=49986831) · [3](https://news.ycombinator.com/item?id=49004770) · [4](https://news.ycombinator.com/item?id=48966765) · [5](https://news.ycombinator.com/item?id=47372417)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49986831) · [2](https://news.ycombinator.com/item?id=49057091) · [3](https://news.ycombinator.com/item?id=49004770) · [4](https://news.ycombinator.com/item?id=47372417)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50343280) · [2](https://news.ycombinator.com/item?id=48966765)
 
 ### TypeWhisper
 

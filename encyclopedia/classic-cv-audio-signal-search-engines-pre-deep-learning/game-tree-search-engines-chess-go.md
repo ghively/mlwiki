@@ -540,7 +540,8 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 - **What it does:** The classic free Go program using hand-written pattern databases and reading, speaking GTP. Listed from prior knowledge; the project page could not be fetched.
 - **Good at:** Instant on any hardware; good baseline for beginners and bot testing.
 - **Weak at:** Far weaker than neural engines; no major release for many years.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters see it as good enough for beginners to learn the rules, though one warns that playing it many games teaches bad habits. Another prefers CrazyStone as a mobile alternative, and one describes playing against it through the GoGui app on a Mac.
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9170278) · [2](https://news.ycombinator.com/item?id=9169705) · [3](https://news.ycombinator.com/item?id=9170674) · [4](https://news.ycombinator.com/item?id=9173015)
 
 ### Koivisto
 

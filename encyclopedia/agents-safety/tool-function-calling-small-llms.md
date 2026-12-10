@@ -160,9 +160,10 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** MoE Gemma 4 with tool calling and vision; 16.9 GB at Q4.
 - **Good at:** Fast decoding; Q6_K 23 GB fits.
 - **Weak at:** MoE routing is sensitive to an 8-bit KV cache.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 26B-A4B as a daily driver on a 16 GB RTX 4080, where its mixture-of-experts speed and a quantized KV cache keep a 32k context usable. On a small RISC-V board, one reports only a few tokens per second, though faster than dense models of the same family, at low power.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 26B-A4B-it (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-26b-a4b-it-ud-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50337615) · [2](https://news.ycombinator.com/item?id=49151178)
 - **Popularity:** 1,344 Hugging Face likes · 5,271,584 recent downloads · licence on record: apache-2.0
 
 ### Gemma 4 31B-it (Q4_K_M)
@@ -172,9 +173,10 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** Dense Gemma 4 with function calling and vision; Q4_K_M 18.3 GB.
 - **Good at:** Strong all-rounder; Q5_K_M 21.7 GB also fits.
 - **Weak at:** Dense; long context KV adds up.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters use Gemma 4 31B for chat and coding. One uses the QAT variant daily with opencode and reports much better speed after llama.cpp added MTP support. Other reports are less positive: one finds it slow on an M1 Max laptop, one suspects a chat-template problem, and one says it missed distant objects at lower image resolution, which raised the cost of a camera task.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Gemma 4 31B-it (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#gemma-4-31b-it-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48560960) · [2](https://news.ycombinator.com/item?id=49100850) · [3](https://news.ycombinator.com/item?id=48727874) · [4](https://news.ycombinator.com/item?id=49527182)
 - **Popularity:** 694 Hugging Face likes · 561,565 recent downloads · licence on record: apache-2.0
 
 ### GLM-4.7-Flash (Q4_K_M)
@@ -184,9 +186,10 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** Agentic MoE model with tool calling; MXFP4 17.0 GB, Q4_K_M 18.3 GB.
 - **Good at:** MIT, popular quant base.
 - **Weak at:** Large community fine-tune spread, quality varies.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter ran their own laptop action tests and found GLM-4.7-Flash scored lowest of three small local models, behind Gemma 4 26B and a 9B Qwen model. Another says it works on their hardware.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [GLM-4.7-Flash (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#glm-47-flash-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50088324) · [2](https://news.ycombinator.com/item?id=50220064)
 - **Popularity:** 750 Hugging Face likes · 277,139 recent downloads · licence on record: mit
 
 ### Granite 4.x (3B and 8B)
@@ -335,10 +338,12 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** Coding model with function-calling support for agent harnesses.
 - **Good at:** Popular local coding-agent backbone; fast MoE.
 - **Weak at:** Older than Qwen3.6 line.
+- **What people say:** One commenter calls Qwen3-Coder-30B-A3B an outdated non-reasoning model that newer models from the same family beat at a smaller size. Others use it as a coding agent: one plans to keep running it under llama-server, and another pairs it with a planner model under vLLM and OpenCode.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3-Coder-30B-A3B-Instruct](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#qwen3-coder-30b-a3b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50181243) · [2](https://news.ycombinator.com/item?id=50178271) · [3](https://news.ycombinator.com/item?id=48522459)
 - **Popularity:** 1,214 Hugging Face likes · 1,225,804 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498) · [2](https://news.ycombinator.com/item?id=50178271)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49918498)
 
 ### Qwen3.5 small family (0.8B, 2B, 4B, 9B) and Qwen3-4B-Instruct-2507
 
@@ -360,10 +365,12 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** Dense general model with native tool calling.
 - **Good at:** Agentic tool use at 27B; Q5_K_M 19.5 GB and Q6_K 22.5 GB also fit.
 - **Weak at:** Dense, slower on unified memory than MoE.
+- **What people say:** Commenters report that Qwen3.6-27B slows on long contexts but speeds up on code when n-gram speculation is enabled. One says the successor Qwen3.8-27B is a large step up and good enough to be a daily driver, while another doubts that 3.6 can replace a hosted model for them.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50134730) · [2](https://news.ycombinator.com/item?id=49902883) · [3](https://news.ycombinator.com/item?id=49898703)
 - **Popularity:** 973 Hugging Face likes · 299,980 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337717) · [2](https://news.ycombinator.com/item?id=50134730) · [3](https://news.ycombinator.com/item?id=50066138)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337717) · [2](https://news.ycombinator.com/item?id=50066138)
 
 ### Qwen3.6-35B-A3B (UD-Q4_K_M)
 
@@ -372,10 +379,12 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **What it does:** MoE general model with tool calling; 22.1 GB at UD-Q4_K_M.
 - **Good at:** Fast decoding for its size; widely downloaded.
 - **Weak at:** Tight on 32 GB with long context.
+- **What people say:** Commenters report that Qwen3.6-35B-A3B runs at a good speed on modest hardware, including a 48 GB MacBook, a 16 GB laptop GPU and an 8 GB desktop GPU with ample system RAM. One uses it for speaker attribution and grammar in an audiobook narration app, and another says speculative decoding makes it very fast on Apple silicon.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50783297) · [2](https://news.ycombinator.com/item?id=50757521) · [3](https://news.ycombinator.com/item?id=50635894) · [4](https://news.ycombinator.com/item?id=50604786)
 - **Popularity:** 1,853 Hugging Face likes · 2,029,988 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50757521) · [2](https://news.ycombinator.com/item?id=50589356)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50589356)
 
 ### SmolLM3-3B
 

@@ -140,10 +140,11 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **What it does:** Lean 4 whole-proof generator with self-correction; Q4_K_M GGUF is 19.8 GB.
 - **Good at:** Formal proofs of competition-style statements.
 - **Weak at:** Needs a Lean checker loop; not a general chat model.
+- **What people say:** One commenter says this model, which is built on Qwen3-32B, works extremely well for Lean proofs. The same commenter tried further fine-tuning it on Agda with a small, rough dataset and found it fairly successful.
 - **Links:** [Hugging Face](https://huggingface.co/Goedel-LM/Goedel-Prover-V2-32B)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44675803)
 - **Popularity:** 78 Hugging Face likes · 1,605 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44675803)
 
 ### Kimina-Autoformalizer 7B
 

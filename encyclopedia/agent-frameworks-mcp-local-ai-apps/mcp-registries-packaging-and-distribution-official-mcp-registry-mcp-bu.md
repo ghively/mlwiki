@@ -41,8 +41,9 @@ No single registry is authoritative in practice: the official registry is in pre
 - **What it does:** Community-curated Markdown list of MCP server implementations, grouped by category, that points to each server's own repository.
 - **Good at:** Broad coverage of experimental and production servers; a common first stop for discovery.
 - **Weak at:** A list, not a registry: no install metadata, no ownership or signing checks; entries can be stale. Recent maintenance was not checked directly.
-- **What people say:** No community discussion linked yet.
+- **What people say:** A commenter says the list gets 10-20 pull requests a day for remote servers, which prompted a separate list just for remote servers. Another, promoting a rating service, calls the list basically just links, with no ratings or quality context.
 - **Links:** [Repo](https://github.com/punkpeye/awesome-mcp-servers) · [Home](https://mcp.so/server/awesome-mcp-servers/punkpeye)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49611201) · [2](https://news.ycombinator.com/item?id=46916522)
 
 ### Claude plugins (packaging local MCP servers)
 
@@ -61,8 +62,9 @@ No single registry is authoritative in practice: the official registry is in pre
 - **What it does:** Curated collection of MCP servers packaged as Docker images and distributed through Docker Hub. Docker builds and signs its local servers; partner and remote servers are listed too.
 - **Good at:** Isolated containers with versioned images and SBOM metadata; 300+ servers according to Docker's docs; a custom-catalog option lets teams restrict which servers are available.
 - **Weak at:** Still Beta according to Docker's docs; the catalog includes hosted SaaS connectors, which fall outside a local-only filter; the default container memory limit is 2 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says they use Docker MCP Catalog as a single MCP server that gives access to many tools.
 - **Links:** [Hugging Face](https://hub.docker.com/mcp) · [Home](https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44185978)
 
 ### Docker MCP Toolkit and Gateway (Dynamic MCP)
 
@@ -131,8 +133,9 @@ No single registry is authoritative in practice: the official registry is in pre
 - **What it does:** Central metadata registry for publicly accessible MCP servers. Publishers submit a server.json describing the server name, version, packages or remote endpoints, and environment variables; clients and aggregators query it through a REST API.
 - **Good at:** Namespace control via GitHub login or DNS, per-package ownership checks for npm, PyPI, NuGet, Cargo and other types, and a standard server.json schema.
 - **Weak at:** Preview status with possible resets; the registry stores metadata only, so artifacts must be published elsewhere first; the remote-URL ownership check is not performed.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter built an index that screens each new server version from the official registry for enterprise use. Another says the registry is essentially a flat list with no verification or attestation metadata.
 - **Links:** [Repo](https://github.com/modelcontextprotocol/registry) · [Home](https://modelcontextprotocol.io/registry/about)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48885595) · [2](https://news.ycombinator.com/item?id=47677209)
 
 ### server.json schema (MCP Registry)
 
@@ -161,8 +164,9 @@ No single registry is authoritative in practice: the official registry is in pre
 - **What it does:** Python package and project manager; uvx runs a PyPI package in an isolated environment, which is how client configs commonly launch Python MCP servers.
 - **Good at:** Isolated, fast environments per tool without manual venv setup; works with the PyPI package names that servers publish.
 - **Weak at:** Client PATH issues are common (spawn uvx ENOENT); the launcher does not verify package signatures beyond the index.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters describe uv and uvx as major improvements for distributing and running Python tools, and uvx runs Python CLIs without touching the system Python. One commenter notes a drawback: by default uv builds an isolated environment per project and re-downloads large dependencies such as PyTorch on each clone, which they find annoying.
 - **Links:** [Home](https://pypi.org/project/uv/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46090631) · [2](https://news.ycombinator.com/item?id=45036556) · [3](https://news.ycombinator.com/item?id=41498163)
 
 ## Where to watch
 

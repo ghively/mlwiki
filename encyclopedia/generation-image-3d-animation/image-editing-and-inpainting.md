@@ -131,10 +131,11 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** In-context instruction image editing on the 12B FLUX transformer, bf16 ~24 GB.
 - **Good at:** Consistent character and object edits by text instruction.
 - **Weak at:** Non-commercial; Q8 halves memory.
+- **What people say:** One commenter describes it as gaining traction quickly and inspiring many derivatives on Hugging Face. Another points to its non-commercial licence as a drawback.
 - **Links:** [Hugging Face](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev)
 - **Family** (as declared on Hugging Face): others here built on it: [FLUX.1 Kontext relighting LoRAs](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#flux1-kontext-relighting-loras)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44507671) · [2](https://news.ycombinator.com/item?id=44388441)
 - **Popularity:** 2,962 Hugging Face likes · 139,677 recent downloads · licence on record: other
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44507671) · [2](https://news.ycombinator.com/item?id=44388441)
 
 ### FLUX.2 klein 4B / 9B (edit)
 
@@ -348,9 +349,10 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** 20B editing model with multi-image input; Q8_0 GGUF 21.8 GB (Q4_K_M 13.1 GB).
 - **Good at:** Text-preserving edits and multi-image composition.
 - **Weak at:** Large; needs text encoder offload on 24 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this model to restore old film photographs and is very pleased with the results.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) · [Repo](https://huggingface.co/QuantStack/Qwen-Image-Edit-2509-GGUF)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen-Image-Edit relight LoRA](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#qwen-image-edit-relight-lora), [Marigold V2 (depth / normals / albedo)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#marigold-v2-depth--normals--albedo), [WindowSeat reflection removal](../generation-image-3d-animation/image-editing-and-inpainting.md#windowseat-reflection-removal), [Apply Texture LoRA (Qwen-Image-Edit 2509)](../generation-image-3d-animation/scene-texturing-projection.md#apply-texture-lora-qwen-image-edit-2509)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50235546)
 - **Popularity:** 1,267 Hugging Face likes · 489,056 recent downloads · licence on record: apache-2.0
 
 ### Qwen-Image-Edit-2511
@@ -374,10 +376,12 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **What it does:** Later 20B Qwen edit release, same architecture as 2509; Q8 footprint inferred from identical parameter count (no GGUF repo checked).
 - **Good at:** Improved consistency over 2509.
 - **Weak at:** GGUF availability not verified here.
+- **What people say:** One commenter describes it as a decent image model with a different niche from Z-Image. Another uses it as a refinement pass after other image models.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
 - **Family** (as declared on Hugging Face): others here built on it: [Qwen-Image-Edit multiple-angles / relight / texture-apply LoRAs](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-multiple-angles--relight--texture-apply-loras), [Marigold V2 roughness adapter (test)](../generation-image-3d-animation/pbr-texture-and-material-generation.md#marigold-v2-roughness-adapter-test), [Qwen-Image-Edit-2511 Lightning (4-step)](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511-lightning-4-step), [Character turnaround-sheet LoRAs (Qwen-Image-Edit and FLUX Kontext)](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#character-turnaround-sheet-loras-qwen-image-edit-and-flux-kontext), [Style-transfer LoRA for Qwen-Image-Edit-2511 (zooeyy)](../generation-image-3d-animation/neural-style-transfer.md#style-transfer-lora-for-qwen-image-edit-2511-zooeyy)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49023998) · [2](https://news.ycombinator.com/item?id=46728858)
 - **Popularity:** 1,574 Hugging Face likes · 247,029 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49023998) · [2](https://news.ycombinator.com/item?id=46047753)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46047753)
 
 ### Qwen-Image-Edit-2511 Lightning (4-step)
 

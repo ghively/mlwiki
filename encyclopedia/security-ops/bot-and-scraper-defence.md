@@ -79,10 +79,12 @@ No open, small, maintained ML classifier that separates humans from bots from re
 - **What it does:** NGINX-based WAF platform with ModSecurity and CRS, an anti-bot challenge, rate limits and a UI.
 - **Good at:** All-in-one hardening for small self-hosters.
 - **Weak at:** Heavier than a single middleware; AGPL.
+- **What people say:** One commenter has run it for about 1.5 years as the reverse proxy in front of a self-hosted Synapse server. Another finds it harder to configure than SafeLine, saying it needs much more time for tuning.
 - **Links:** [Repo](https://github.com/bunkerity/bunkerweb)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46110665) · [2](https://news.ycombinator.com/item?id=44491326)
 - **Popularity:** 11,351 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “BunkerWeb is a next-generation, open-source Web Application Firewall (WAF).” “BunkerWeb contains primary security features as part of the core but can be easily extended with additional ones thanks to a plugin system.” [source](https://github.com/bunkerity/bunkerweb)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46110665) · [2](https://news.ycombinator.com/item?id=44491326) · [3](https://github.com/bunkerity/bunkerweb/issues/2041)
+- **Discussions that name it:** [1](https://github.com/bunkerity/bunkerweb/issues/2041)
 
 ### Coraza with OWASP Core Rule Set
 
@@ -186,9 +188,11 @@ No open, small, maintained ML classifier that separates humans from bots from re
 - **What it does:** Rust proof-of-work captcha backend with difficulty that scales with traffic.
 - **Good at:** Adaptive difficulty under attack.
 - **Weak at:** Last pushed late 2025; AGPL.
+- **What people say:** Commenters are sceptical. One says mCaptcha is mostly out of the picture in favour of newer proof-of-work options such as Private Captcha, and another describes it as a login captcha, unlike Cloudflare or Anubis, which intercept all access.
 - **Links:** [Repo](https://github.com/mCaptcha/mCaptcha)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47874124) · [2](https://news.ycombinator.com/item?id=47744521) · [3](https://news.ycombinator.com/item?id=43867908)
 - **Popularity:** 2,499 GitHub stars · licence on record: AGPL-3.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47874124) · [2](https://news.ycombinator.com/item?id=47744521) · [3](https://github.com/mCaptcha/mCaptcha/issues/37) · [4](https://github.com/mCaptcha/mCaptcha/issues/53)
+- **Discussions that name it:** [1](https://github.com/mCaptcha/mCaptcha/issues/37) · [2](https://github.com/mCaptcha/mCaptcha/issues/53)
 
 ## Where to watch
 

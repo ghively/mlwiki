@@ -311,13 +311,16 @@
      "does": "Spektral is a Python library for building graph neural networks on top of the Keras API and TensorFlow 2. It provides graph convolutional and pooling layers, graph data containers, loaders, transforms and datasets.",
      "good_at": "Offers many popular GNN layers (GCN, GAT, GraphSAGE, GIN, DiffPool and others) in a simple Keras-style interface, with utilities for batching and transforming graphs. It suits tasks like node classification, molecular property prediction, link prediction and graph generation.",
      "weak_at": "It is tied to TensorFlow and Keras, so PyTorch users are better served elsewhere. The last release was in January 2024.",
-     "people_say": "",
+     "people_say": "One commenter suggests Spektral as a graph neural network alternative for TensorFlow and Keras users.",
      "links": {
       "repo": "https://github.com/danielegrattarola/spektral",
       "home": "https://graphneural.network"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25515188"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Jraph",
@@ -382,13 +385,16 @@
      "does": "StellarGraph is a Python library for machine learning on graphs and networks, built on TensorFlow 2, Keras, Pandas and NumPy. It provides graph algorithms such as GCN, GAT, GraphSAGE and HinSAGE for node and edge representation learning, node classification, link prediction and whole-graph classification.",
      "good_at": "It handles many graph types, including homogeneous, heterogeneous, knowledge graphs and weighted graphs, and its models are ordinary Keras models that work with Pandas and scikit-learn. It ships many narrated example notebooks that make it easy to get started.",
      "weak_at": "It is tied to TensorFlow 2 and Keras and recommends an old Python version (3.6), so it may not suit PyTorch-based workflows or current Python environments. The project is no longer actively maintained, so newer libraries such as PyTorch Geometric or DGL are usually better for current work.",
-     "people_say": "",
+     "people_say": "One maintainer notes that the library focuses on graphs that fit in memory, because out-of-core data adds caching and data-management complexity.",
      "links": {
       "repo": "https://github.com/stellargraph/stellargraph",
       "home": "https://stellargraph.readthedocs.io/"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=22564851"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PyTorch Geometric Temporal",
@@ -548,12 +554,16 @@
      "does": "e3nn is a PyTorch library for building E(3)-equivariant neural networks, meaning networks with Euclidean symmetry. It provides core mathematical operations such as tensor products, spherical harmonics and equivariant linear layers.",
      "good_at": "Gives modular building blocks for equivariant models, including irreps-based linear layers and tensor products that can optionally be compiled with torch.compile. It is documented, with a Colab notebook and citations to the foundational papers.",
      "weak_at": "It is a low-level toolkit rather than a ready-made model, so you must design the architecture yourself. The API is still evolving, with breaking changes between minor versions, and compiled tensor products can be slow on the first calls.",
-     "people_say": "",
+     "people_say": "Commenters describe e3nn as academic software that is high-level by design, and suggest NVIDIA's cuEquivariance as the better performance baseline.",
      "links": {
       "repo": "https://github.com/e3nn/e3nn"
      },
-     "community_links": [],
-     "by": "claude-sonnet-5-5/d06be521"
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46705109",
+      "https://news.ycombinator.com/item?id=46706520"
+     ],
+     "by": "claude-sonnet-5-5/d06be521",
+     "voices_checked": "2026-12-10"
     }
    ]
   },

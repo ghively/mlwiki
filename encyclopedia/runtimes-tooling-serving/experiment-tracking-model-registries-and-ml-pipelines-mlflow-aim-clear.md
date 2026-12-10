@@ -64,8 +64,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Framework for structuring data science code as a pipeline of nodes, with a data catalog that maps datasets to files.
 - **Good at:** Project structure and reproducible pipelines that run on a laptop with plain files.
 - **Weak at:** Not a tracking server; experiment comparison depends on plugins or a companion tool.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, from a game studio's ML platform team, says Kedro is a core tool there, valued for standardizing ML pipeline development, easy plugin extension, sharing pipeline components across projects, and its data catalog.
 - **Links:** [Repo](https://github.com/kedro-org/kedro) · [Home](https://docs.kedro.org)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=30042442)
 
 ### Kubeflow Pipelines (single node via kind)
 
@@ -74,8 +75,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Pipeline system that runs ML workflow steps as containers on Kubernetes, with a web UI for run history.
 - **Good at:** Container-based steps and a UI for run history.
 - **Weak at:** Needs a Kubernetes cluster; the documented single-machine route is a kind cluster, which adds setup work and resource use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter found Kubeflow Pipelines worse than plain Argo, citing poor documentation for its Python DSL and some operations that are hard to express. They say vanilla Argo with RBAC works well.
 - **Links:** [Home](https://www.kubeflow.org/docs/started/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=27468154)
 
 ### Metaflow
 
@@ -114,8 +116,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Platform for scheduling experiments, builds and pipelines on a Kubernetes cluster, with tracking of their results.
 - **Good at:** Multi-user scheduling on a shared cluster.
 - **Weak at:** Designed around Kubernetes, so a one-machine setup is heavy compared with a Python tracker.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter contrasts it with Pachyderm, describing Polyaxon as the tool that makes it easy to schedule parallel training runs on a Kubernetes cluster.
 - **Links:** [Repo](https://github.com/polyaxon/polyaxon) · [Home](https://polyaxon.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=17277276)
 
 ### Prefect
 
@@ -124,8 +127,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Python workflow orchestrator in which plain functions become tasks and flows, with a local server for run history.
 - **Good at:** Adds retries and scheduling to a Python function with little code.
 - **Weak at:** A general orchestrator rather than an ML tracker; experiment comparison is left to another tool.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who previously used Temporal and now uses Prefect, says both are similar for durable and traced runs, but Prefect seems tailored to AI use cases.
 - **Links:** [Repo](https://github.com/PrefectHQ/prefect) · [Home](https://docs.prefect.io)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45252103)
 
 ### TensorBoard
 
@@ -134,8 +138,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Local web dashboard that plots scalars, images, histograms and graphs from log files written by training code.
 - **Good at:** Reads log files from disk, so a single machine needs no server.
 - **Weak at:** Comparison across many runs is basic, and there is no model registry.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters find TensorBoard dated: one says it seems to be on life support and has been extending their own log reader with Claude. Another, the author of a competing tracker, says that past a few hundred experiments the limit is structure for managing many runs, not speed.
 - **Links:** [Repo](https://github.com/tensorflow/tensorboard) · [Home](https://www.tensorflow.org/tensorboard)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50214501) · [2](https://news.ycombinator.com/item?id=47076503)
 
 ### Trackio
 
@@ -194,8 +199,9 @@ A self-hosted registry with multi-user access control, approvals and lineage is 
 - **What it does:** Python library that records the configuration, metrics and artifacts of a run and stores them through pluggable observers.
 - **Good at:** Simple decorator-based capture of configuration.
 - **Weak at:** Little recent release activity; the latest PyPI release is from 2024-11.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, replying to a discussion of paid tracking services, recommends Sacred as a helpful open-source tool for organizing experiments, mentioning the SacredBoard frontend.
 - **Links:** [Repo](https://github.com/IDSIA/sacred) · [Home](https://pypi.org/project/sacred/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=16766811)
 
 ## Where to watch
 

@@ -2217,12 +2217,15 @@
      "does": "Physics-inspired symbolic regression that uses dimensional analysis and symmetries to break a problem into easier parts.",
      "good_at": "Rediscovering physics formulas from clean data; influential method.",
      "weak_at": "Slow and tied to clean, low-noise data; no push since July 2024.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "One commenter reports unreliable results, saying a small change to a code snippet broke it, and that they had a similar experience with AI Feynman.",
      "links": {
       "repo": "https://github.com/SJ001/AI-Feynman",
       "paper": "https://arxiv.org/abs/1905.11481"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37119189"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Deep Symbolic Optimization (DSO)",
@@ -2526,11 +2529,15 @@
      "does": "Very fast fuzzy string metrics (Levenshtein, Jaro-Winkler, token set ratio) in C++ with a Python API, used as the comparison step in many matching pipelines.",
      "good_at": "The quick way to compare names and addresses at scale; a building block for custom linkage.",
      "weak_at": "String similarity only; no blocking, clustering or learning.",
-     "people_say": "No community thread was read for this entry.",
+     "people_say": "Commenters describe it as a clean C and Python integration whose algorithms are easy to check against published pseudocode, and say it is a lot faster than fuzzywuzzy, which it can be swapped in for.",
      "links": {
       "repo": "https://github.com/rapidfuzz/RapidFuzz"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41187129",
+      "https://news.ycombinator.com/item?id=26259678"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "libpostal",

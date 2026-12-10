@@ -1882,11 +1882,15 @@
      "does": "Self-configuring segmentation framework that analyses your dataset and builds a U-Net pipeline end to end.",
      "good_at": "Strong default for supervised medical segmentation; TotalSegmentator is built on it.",
      "weak_at": "Needs labelled training data; README gives no VRAM numbers.",
-     "people_say": "No thread read.",
+     "people_say": "A medical imaging user calls nnU-Net the current gold standard for 3D volume segmentation, and says SAM 2 was not competitive with it in their tests. Another reports using a trained nnU-Net model for MRI segmentation in a cortical surface reconstruction pipeline.",
      "links": {
       "repo": "https://github.com/MIC-DKFZ/nnUNet"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45989026",
+      "https://news.ycombinator.com/item?id=45870903"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MONAI and MONAI Model Zoo",
@@ -3241,11 +3245,15 @@
      "does": "Python package with utilities to run MegaDetector, post-process results, find repeat detections and prepare data for review tools like Timelapse.",
      "good_at": "Scriptable batch runs and repeat-false-positive elimination.",
      "weak_at": "Requires comfort with the command line.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter says MegaDetector is widely used by conservationists but rather technical to set up, which led them to build a GUI. Another is building an AI-assisted tool to sort camera-trap images.",
      "links": {
       "repo": "https://github.com/agentmorris/MegaDetector"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33258456",
+      "https://news.ycombinator.com/item?id=26223199"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "PyTorch-Wildlife (discontinued, now SPARROW)",
@@ -3285,12 +3293,15 @@
      "does": "Free software and models that classify European mammals and birds in camera-trap photos and videos.",
      "good_at": "Regional specialisation for European fauna.",
      "weak_at": "Facts here come from general knowledge: I could not read the project page, so size, licence and species list are unverified.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter is adding it to their home security software, and suggests that Jetson-class GPU hardware would let users run larger models.",
      "links": {
       "home": "https://www.deepfaune.cnrs.fr/en",
       "hf": "https://huggingface.co/Addax-Data-Science/Deepfaune_v1.3"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=37841232"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Motion and background-subtraction triggers",

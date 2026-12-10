@@ -297,8 +297,9 @@ No open model that combines audio-driven full-expression animation, 512+ px outp
 - **What it does:** Talking-head video from a reference portrait, audio and optional keypoint video, with balanced conditioning so audio is not drowned out by pose; peak about 8 GB on a V100 with --save_gpu_memory.
 - **Good at:** Works in three modes (fixed face, video-driven, retarget); training code released Oct 2024.
 - **Weak at:** Naive retargeting; slow on long audio (about 2,600 s for 31 s); English works best; checkpoints are research-only.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says V-Express appeared to be a fully working open-source release when it came out, noting it was linked from discussion of the EMO project.
 - **Links:** [Repo](https://github.com/tencent-ailab/V-Express)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40698979)
 - **Popularity:** 2,355 GitHub stars
 
 ### Wav2Lip

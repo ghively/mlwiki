@@ -41,11 +41,15 @@
      "does": "A general dense chat model with a switch between a reasoning mode and a direct answer mode.",
      "good_at": "Broad general chat, multilingual use and tool use at a modest memory cost.",
      "weak_at": "Long reasoning traces are slow on weak hardware; newer families have since replaced it.",
-     "people_say": "",
+     "people_say": "Two commenters discuss Qwen3-8B as a working model: one uses it to turn natural-language prompts into structured JSON for an image model, and another says the newer Qwen3.5 9B is clearly stronger than Qwen3-8B.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-8B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49041672",
+      "https://news.ycombinator.com/item?id=50146572"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-14B",
@@ -65,11 +69,14 @@
      "does": "The 14B dense member of Qwen3, with the same thinking and direct modes.",
      "good_at": "More depth than the 8B model while still fitting a 12 GB or 16 GB card in 4-bit form.",
      "weak_at": "Heavier than the 4B and 8B models; needs room for a long context.",
-     "people_say": "",
+     "people_say": "One commenter reports running Qwen3-14B at a Q3_K_M quant on an RTX 4060 and says it matches what they run locally.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-14B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48148730"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-4B",
@@ -89,11 +96,16 @@
      "does": "A small dense Qwen3 model with thinking and direct modes.",
      "good_at": "Runs on modest hardware and handles everyday chat and simple reasoning.",
      "weak_at": "Shallower reasoning than the 8B and 14B models on hard problems.",
-     "people_say": "",
+     "people_say": "One developer says Qwen3-4B is better than expected for a model that small, and says it held up in a meeting where the plan changed midway. Others use it as a frozen text encoder in a small image project and as a local extractor for account balances from PDF statements.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-4B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50722126",
+      "https://news.ycombinator.com/item?id=50746237",
+      "https://news.ycombinator.com/item?id=50080975"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-9B",
@@ -113,11 +125,16 @@
      "does": "A newer dense Qwen3.5 chat model in the 9B size.",
      "good_at": "Current general chat and reasoning in a single-GPU size; GGUF builds are widely available.",
      "weak_at": "Newer architecture, so runtime support can lag behind older Qwen3 models.",
-     "people_say": "",
+     "people_say": "One commenter was impressed by non-coding use of a quantized Qwen3.5-9B on a consumer GPU. Another reports that on a laptop NPU its quality is well below frontier models and results cannot be fully trusted, though the slow speed felt acceptable. A third used it as the base for training a decision model.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50514378",
+      "https://news.ycombinator.com/item?id=50604696",
+      "https://news.ycombinator.com/item?id=50443570"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-4B",
@@ -137,11 +154,14 @@
      "does": "A small Qwen3.5 chat model for laptops.",
      "good_at": "Fast everyday chat in a few gigabytes of memory.",
      "weak_at": "Limited depth on long, multi-step problems.",
-     "people_say": "",
+     "people_say": "One developer building a local macOS grammar checker reports that Qwen3.5 4B ranked among the stronger local options in their own tests, behind cloud models.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50721767"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3.5-2B",
@@ -161,11 +181,15 @@
      "does": "A very small Qwen3.5 model for low-memory machines.",
      "good_at": "Light tasks such as rewriting, classification and short answers on modest hardware.",
      "weak_at": "Weak on complex reasoning and long answers.",
-     "people_say": "",
+     "people_say": "One developer training Qwen3.5-2B reports that on short prompts it spends much of its thinking budget repeating the question with boilerplate, and that it sometimes loops. Another uses it as the base for training experiments.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3.5-2B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50344366",
+      "https://news.ycombinator.com/item?id=50355108"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 E4B-it",
@@ -185,11 +209,16 @@
      "does": "An instruction-tuned Gemma 4 model with an effective size near 4B, built for on-device use.",
      "good_at": "Chat and light multimodal use in a few gigabytes; a small footprint for its class.",
      "weak_at": "The effective-parameter design means quality is below a dense model of the same file size.",
-     "people_say": "",
+     "people_say": "One commenter says Gemma 4 E4B QAT ran fast on a GPU but moved to a larger MoE model for better quality, and that the E4B setup is trivial when the GPU is supported. Others use it for photo tagging and headline generation, and one ran it on a Pixel phone through Google's Edge Gallery app and got working code on the first try.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-4-E4B-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49744970",
+      "https://news.ycombinator.com/item?id=49267925",
+      "https://news.ycombinator.com/item?id=48197954"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 E2B-it (GGUF)",
@@ -209,11 +238,15 @@
      "does": "The smallest Gemma 4 instruction model, sized for low-memory devices and computers.",
      "good_at": "Very low memory use for chat and short tasks.",
      "weak_at": "Limited depth; long-form output is weaker than the larger members.",
-     "people_say": "",
+     "people_say": "One commenter ran the E2B build on a Mac with LiteRT-LM and says it handles image and audio input for a small download. Another says the newer Gemma 4 E2B and E4B look much better than Gemini Nano for on-device use.",
      "links": {
       "hf": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48416486",
+      "https://news.ycombinator.com/item?id=47919278"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 4 12B-it",
@@ -233,11 +266,16 @@
      "does": "A 12 billion parameter instruction-tuned Gemma 4 model.",
      "good_at": "A mid-size general model that fits a 12 GB or 16 GB card in 4-bit form.",
      "weak_at": "Newer architecture; community tooling is still catching up in some runtimes.",
-     "people_say": "",
+     "people_say": "One commenter reports that Gemma 4 12B and its QAT builds sometimes loop despite a repeat penalty, and that the older official chat template worked better than later updated templates. Others run 12B builds with llama.cpp on laptops, one calling the app label for small models too conservative.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-4-12B-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49308155",
+      "https://news.ycombinator.com/item?id=48998371",
+      "https://news.ycombinator.com/item?id=50374705"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 3 4B-it",
@@ -257,11 +295,16 @@
      "does": "An earlier small Gemma 3 instruction model with image input.",
      "good_at": "Compact chat model with wide runtime support.",
      "weak_at": "Succeeded by Gemma 4 in the same size class; licence is the Gemma terms, not an OSI licence.",
-     "people_say": "",
+     "people_say": "Commenters describe Gemma 3 4B as a strong small multimodal model. One runs it on a Jetson Orin Nano and calls it reasonably fast with vision, another says it works well on a 16 GB GPU but slowly on 8 GB, and a third uses the QAT 4-bit build for chat and image recognition in a personal app.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-3-4b-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45102882",
+      "https://news.ycombinator.com/item?id=44907983",
+      "https://news.ycombinator.com/item?id=47585050"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Gemma 3 12B-it",
@@ -281,11 +324,15 @@
      "does": "An earlier 12B Gemma 3 instruction model.",
      "good_at": "Mid-size chat with broad runtime support.",
      "weak_at": "Superseded by Gemma 4 12B; Gemma terms apply.",
-     "people_say": "",
+     "people_say": "One commenter runs the Gemma 3 QAT builds at 4B, 12B and 27B in LM Studio on an M1 Max. Another says Gemma 3 is a good conversationalist that tends to hallucinate, while Qwen3 is smarter but less steerable.",
      "links": {
       "hf": "https://huggingface.co/google/gemma-3-12b-it"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44381684",
+      "https://news.ycombinator.com/item?id=44136016"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Llama 3.2 3B Instruct",
@@ -305,11 +352,14 @@
      "does": "A small Llama 3.2 instruction model for on-device chat.",
      "good_at": "Compact chat with very wide runtime and fine-tune support.",
      "weak_at": "Older model; newer 3B to 4B models in this list are generally stronger for their size. Licence is custom.",
-     "people_say": "",
+     "people_say": "One commenter says Llama 3.2 3B Instruct is overly sensitive to unrelated prompts and suggests uncensored or abliterated variants. They call tiny models of this kind interesting for text processing and storytelling.",
      "links": {
       "hf": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43341712"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Llama 3.1 8B Instruct",
@@ -329,11 +379,15 @@
      "does": "An 8 billion parameter Llama 3.1 instruction model.",
      "good_at": "Mature chat model with the largest ecosystem of fine-tunes and guides.",
      "weak_at": "Superseded in most respects by newer 7B to 9B models; the Llama licence applies.",
-     "people_say": "",
+     "people_say": "One commenter argues that small models like Llama 3.1 8B have many real uses, pointing to heavy usage on a hosted model router. Another notes that the Llama 3.1 8B LoRA adapters can run locally, but that Ollama and llama.cpp do not load LoRAs directly, so merging the weights first is the easier route.",
      "links": {
       "hf": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47087187",
+      "https://news.ycombinator.com/item?id=44829849"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Phi-4-reasoning-plus",
@@ -353,11 +407,14 @@
      "does": "A 14B reasoning model tuned to produce long, checked reasoning traces before its answer.",
      "good_at": "Mathematics and multi-step logic under an MIT licence.",
      "weak_at": "Long reasoning output is slow; less suited to casual chat.",
-     "people_say": "",
+     "people_say": "One commenter who published GGUF builds says the chat templates were fixed so the --jinja flag is no longer needed to run it locally.",
      "links": {
       "hf": "https://huggingface.co/microsoft/Phi-4-reasoning-plus"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=43853410"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Mistral Nemo Instruct 2407",
@@ -401,11 +458,14 @@
      "does": "An 8B edge-oriented instruction model from Mistral AI.",
      "good_at": "Compact chat for local use on modest hardware.",
      "weak_at": "Research-only licence: commercial use needs a separate agreement with Mistral AI.",
-     "people_say": "",
+     "people_say": "One commenter criticises the licence, saying the 8B weights are limited to research and non-commercial use, and that an email-for-licence arrangement is a bad sign for indie developers.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Ministral-8B-Instruct-2410"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=41860918"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Granite 4.0 H Micro",
@@ -473,11 +533,15 @@
      "does": "A fully open 3B model with a reasoning mode and long context support, from the SmolLM team.",
      "good_at": "Permissive licence and a small footprint with long-context support.",
      "weak_at": "Smaller than the 7B to 14B models for hard reasoning.",
-     "people_say": "",
+     "people_say": "One commenter reports that the llama.cpp support was still an unmerged pull request, so Homebrew and Ollama builds did not run SmolLM3 at first. Another fixed its chat template issues for llama.cpp and shared a run command.",
      "links": {
       "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44507822",
+      "https://news.ycombinator.com/item?id=44504715"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OLMo 3 7B Instruct",
@@ -545,11 +609,14 @@
      "does": "A mixture-of-experts model that activates about 1 billion parameters per token.",
      "good_at": "Fast token generation for its total size on CPU-class hardware.",
      "weak_at": "Custom licence with use conditions; check the licence text before commercial use.",
-     "people_say": "",
+     "people_say": "One commenter liked LFM2-8B-A1B for its speed on CPU and integrated GPU, and found it good enough for simple offline coding suggestions.",
      "links": {
       "hf": "https://huggingface.co/LiquidAI/LFM2-8B-A1B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47984754"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "LFM2.5-1.2B-Instruct",
@@ -569,11 +636,14 @@
      "does": "A 1.2B instruction model in the LFM2.5 generation for devices with little memory.",
      "good_at": "Very small footprint for chat, rewriting and extraction.",
      "weak_at": "Limited reasoning depth; custom licence applies.",
-     "people_say": "",
+     "people_say": "One commenter is building a tool on LFM2.5-1.2B-Instruct, runs it on the CPU with reasonable performance, and uses it for small problems.",
      "links": {
       "hf": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48545654"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DeepSeek-R1-Distill-Qwen-14B",
@@ -593,11 +663,14 @@
      "does": "A 14B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.",
      "good_at": "Long chain-of-thought reasoning in a single-GPU size.",
      "weak_at": "Verbose outputs; older generation compared with Qwen3 and Phi-4 reasoning models.",
-     "people_say": "",
+     "people_say": "One commenter reports that the default 2k context window is too small for coding tasks, so the context length has to be raised manually when running the 14B distill locally.",
      "links": {
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42868616"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "DeepSeek-R1-Distill-Qwen-7B",
@@ -617,11 +690,15 @@
      "does": "A 7B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.",
      "good_at": "Reasoning-style answers on a laptop-class GPU.",
      "weak_at": "Verbose outputs and weaker general chat than newer small models.",
-     "people_say": "",
+     "people_say": "One commenter reports a low-cost LoRA fine-tune of this distill. Another runs it through GPT4All on an older Ryzen desktop with 32 GB of RAM and finds answers slow, taking minutes each.",
      "links": {
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45428857",
+      "https://news.ycombinator.com/item?id=44130763"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Hermes 4 14B",
@@ -687,11 +764,15 @@
      "does": "A mixture-of-experts Qwen3 model with thinking and direct modes that activates about 3 billion parameters per token.",
      "good_at": "Fast generation for its total size; the 4-bit file fits a 24 GB card with room for context.",
      "weak_at": "Total weights still need the full memory; quality per token is below a dense 32B model.",
-     "people_say": "",
+     "people_say": "One commenter runs it on an 8 GB M1 MacBook Air, slowly, and expects smaller hardware to keep getting better at this. Another built a PC around an older server GPU with plenty of RAM and calls it awesome.",
      "links": {
       "hf": "https://huggingface.co/Qwen/Qwen3-30B-A3B"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50679137",
+      "https://news.ycombinator.com/item?id=50611398"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-30B-A3B-Instruct-2507",
@@ -711,11 +792,16 @@
      "does": "An updated non-thinking Qwen3 mixture-of-experts model from the 2507 release.",
      "good_at": "Direct chat and instruction following without long reasoning traces.",
      "weak_at": "Not a reasoning model; hard multi-step problems need the Thinking variant.",
-     "people_say": "",
+     "people_say": "One commenter finds it plenty fast for coding work on a laptop-class RTX 5090 with an AWQ 4-bit build. Another tried a Q4 quant for coding and did not find it great, while a third says it is usable but slow on a cheap mini PC.",
      "links": {
       "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48566516",
+      "https://news.ycombinator.com/item?id=46537097",
+      "https://news.ycombinator.com/item?id=46526698"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Qwen3-30B-A3B-Thinking-2507",
@@ -831,11 +917,14 @@
      "does": "A 24B reasoning model from Mistral AI built on Mistral Small 3.2.",
      "good_at": "Reasoning-style answers under Apache-2.0 at a size that fits a 24 GB card.",
      "weak_at": "Reasoning traces add runtime cost; less suited to very short replies.",
-     "people_say": "",
+     "people_say": "One commenter calls Magistral Small 2509 pretty neat for its size, citing its reasoning plus multimodality as helpful where context is unclear.",
      "links": {
       "hf": "https://huggingface.co/mistralai/Magistral-Small-2509"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45642739"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "gpt-oss-20b",
@@ -903,11 +992,14 @@
      "does": "A 32B reasoning model from the OLMo 3 family.",
      "good_at": "Long reasoning traces under Apache-2.0 with open training information.",
      "weak_at": "Very long traces are slow; reasoning is not always needed for chat.",
-     "people_say": "",
+     "people_say": "One user running it in LM Studio reports that it claimed to have been developed by OpenAI when asked about itself.",
      "links": {
       "hf": "https://huggingface.co/allenai/Olmo-3-32B-Think"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46004335"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Seed-OSS-36B-Instruct",
@@ -951,11 +1043,14 @@
      "does": "A 32B dense bilingual chat and coding model from Z.ai.",
      "good_at": "MIT licence and strong general chat and code writing in a 24 GB-class size.",
      "weak_at": "Dense 32B model; newer Z.ai releases in this list are mixture-of-experts.",
-     "people_say": "",
+     "people_say": "One commenter reports that a different-sized version of this model ran in LM Studio on a 64 GB M2 Max MacBook Pro, and says a particular build may not work on Apple chips.",
      "links": {
       "hf": "https://huggingface.co/zai-org/GLM-4-32B-0414"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45352292"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "EXAONE 4.0 32B",
@@ -999,11 +1094,15 @@
      "does": "A mixture-of-experts hybrid model from NVIDIA that activates about 3 billion parameters per token.",
      "good_at": "Fast generation for its total size and open weights from a large vendor.",
      "weak_at": "No 4-bit file size could be read from the Hub here, so the footprint is unknown; custom licence applies.",
-     "people_say": "",
+     "people_say": "One commenter calls it a very impressive local model that handles tool calling well and works with llama.cpp, VS Code and Roo Code. Another says it is extremely fast on good hardware and quite smart.",
      "links": {
       "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46832562",
+      "https://news.ycombinator.com/item?id=46306133"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ]
   }

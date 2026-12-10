@@ -171,10 +171,12 @@ No open simultaneous speech-to-speech translator that covers non-European source
 - **What it does:** Speech-understanding LLM: transcription, translation and audio question answering, with function calling from voice.
 - **Good at:** Long audio context, many languages, Apache-2.0.
 - **Weak at:** bf16 is ~48 GB; 8-bit is ~26 GB (estimate); a 4-bit quant is under 16 GB and falls in the core tier.
+- **What people say:** Commenters note that the 24B build needs a lot of GPU memory at full precision, far more than the small 3B model.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Voxtral-Small-24B-2507)
 - **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-24B-Base-2501](https://huggingface.co/mistralai/Mistral-Small-24B-Base-2501)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44575140) · [2](https://news.ycombinator.com/item?id=44573897)
 - **Popularity:** 550 Hugging Face likes · 6,823 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44575140) · [2](https://news.ycombinator.com/item?id=44574396) · [3](https://news.ycombinator.com/item?id=44573897) · [4](https://news.ycombinator.com/item?id=44573882)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44574396) · [2](https://news.ycombinator.com/item?id=44573882)
 
 ### Whisper translate-to-English task
 

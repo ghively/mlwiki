@@ -133,9 +133,10 @@ No maintained, permissively licensed neural smart-crop model that handles faces,
 - **What it does:** Salient-object detector that powers many background-removal tools; the 4.7 MB variant is tiny and runs in the browser and on phones.
 - **Good at:** Finding the main subject for cropping and cut-outs.
 - **Weak at:** Hair-level accuracy is limited; needs 320x320 input for best results; 232 open issues.
+- **What people say:** One commenter says it is easy to run for free, client-side or server-side, and pretty trivial to implement. Another notes it is an older 2022 open-source model and suggests newer options such as BiRefNet are worth switching to.
 - **Links:** [Hugging Face](https://huggingface.co/BritishWerewolf/U-2-Netp) · [Repo](https://github.com/xuebinqin/U-2-Net)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36067921) · [2](https://news.ycombinator.com/item?id=41364405)
 - **Popularity:** 9,905 GitHub stars · 8 Hugging Face likes · 5,687 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41364405)
 
 ### UniSal
 

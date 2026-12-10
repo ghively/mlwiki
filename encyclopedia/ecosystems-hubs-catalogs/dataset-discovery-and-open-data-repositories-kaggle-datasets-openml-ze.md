@@ -36,8 +36,9 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Free, open archive of monthly web crawls (hundreds of billions of pages since 2007) with URL and CDX indexes and web graphs.
 - **Good at:** The usual raw source for building or filtering web-text corpora; can be sampled by URL or domain through the indexes rather than downloaded whole.
 - **Weak at:** Raw and noisy; needs heavy filtering and deduplication; copyright and personal data in pages remain the user's problem; full crawls are far beyond a single machine's disk.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter who says they work at Common Crawl says some of the best projects they have seen are side projects using the free data. Another points to a hyperlink graph derived from it.
 - **Links:** [Home](https://commoncrawl.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=9768057) · [2](https://news.ycombinator.com/item?id=9661892)
 
 ### Data.gov
 
@@ -46,8 +47,9 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Catalogue of more than half a million U.S. government datasets from federal and other agencies, linking to the publishing agency's files.
 - **Good at:** Official public-sector tabular and geospatial data for forecasting, tabular ML and evaluation sets.
 - **Weak at:** A catalogue of links, so formats and quality vary and many entries are not machine-learning ready; U.S. only.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Older comments are disappointed: one says the site is mostly noise so far and needs more curation, and another calls it a disappointment that could improve.
 - **Links:** [Home](https://data.gov/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=941040) · [2](https://news.ycombinator.com/item?id=955111)
 
 ### Google Dataset Search
 
@@ -90,8 +92,9 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Open-source platform of thousands of uniformly formatted datasets plus tasks (with fixed cross-validation splits), flows and runs; the Python API fetches datasets and tasks by name or ID and loads curated benchmark suites.
 - **Good at:** Reproducible tabular ML experiments; benchmark suites used for AutoML comparisons; consistent metadata and splits; APIs for Python, R, Java and REST.
 - **Weak at:** Mostly small and medium tabular data, little for vision or language; last PyPI release (0.15.1) is from January 2025 while newer work sits on GitHub; mid-way through a server API change.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports using OpenML datasets for regression and classification benchmarks, and sharing the results.
 - **Links:** [Repo](https://github.com/openml/openml-python) · [Home](https://www.openml.org/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47216801)
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenML-Python provides an easy-to-use and straightforward Python interface for OpenML, an online platform for open science collaboration in machine learning.” [source](https://github.com/openml/openml-python)
 
 ### Registry of Open Data on AWS
@@ -101,8 +104,9 @@ There is still no single search that covers all of these with reliable licence, 
 - **What it does:** Catalogue of large public datasets hosted on AWS (often in S3 buckets), each described by a YAML file with licence, update frequency and usage examples.
 - **Good at:** Very large scientific, geospatial, genomics and imagery datasets that can be pulled directly over HTTP or S3; contributions by pull request.
 - **Weak at:** Datasets are huge and assume cloud-style access tools; quality and upkeep depend on each provider; not curated for ML tasks.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports working with some of the registry's S3 buckets, which hold very many objects and have no public inventory, and says serial listing with the AWS CLI would be too slow.
 - **Links:** [Repo](https://github.com/awslabs/open-data-registry) · [Home](https://registry.opendata.aws/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49155662)
 
 ### Zenodo
 

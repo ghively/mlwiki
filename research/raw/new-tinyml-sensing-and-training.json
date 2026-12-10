@@ -649,11 +649,15 @@
      "does": "From-scratch GPT implementations with ready recipes to pretrain, fine-tune and deploy many open architectures, including small TinyLlama-size and Pythia-size configs.",
      "good_at": "Pretraining a 100M-1B model on one GPU with a clean CLI and FSDP when needed.",
      "weak_at": "Less of a single opinionated recipe than nanochat.",
-     "people_say": "No community thread read.",
+     "people_say": "One hobbyist reports using LitGPT to pretrain small models at home on consumer GPUs and calls it pretty awesome. Another says QLoRA with FSDP did not work in an earlier version and finds a later fix useful.",
      "links": {
       "repo": "https://github.com/Lightning-AI/litgpt"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=39638108",
+      "https://news.ycombinator.com/item?id=39638127"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "MobileLLM (training code and R1 recipes)",
@@ -673,13 +677,17 @@
      "does": "Training code and design guidance for sub-billion models: deep-thin layouts, embedding sharing, grouped-query attention; the R1 line adds reasoning-focused recipes with released data.",
      "good_at": "Reference for how to shape a sub-1B model for phone use.",
      "weak_at": "Licence is not plain open-source; the reproduction cost still assumes a GPU cluster.",
-     "people_say": "No community thread read for this entry.",
+     "people_say": "One commenter calls its maths results impressive for such a small model, but notes that a 140M model from another paper scores higher on GSM8K. Another doubts that its modest gains over earlier models of the same size make such models good enough for the uses of larger online models.",
      "links": {
       "repo": "https://github.com/facebookresearch/MobileLLM",
       "hf": "https://huggingface.co/facebook/MobileLLM-R1-950M",
       "paper": "https://arxiv.org/abs/2402.14905"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50597215",
+      "https://news.ycombinator.com/item?id=40916744"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "TinyLlama",
@@ -1017,12 +1025,15 @@
      "does": "Academic tool for extracting CSI from the ESP32 in active and passive modes. Last push July 2024.",
      "good_at": "Research data collection with documented setups.",
      "weak_at": "Not updated for newer ESP-IDF and chips.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter suggests it as a route to Wi-Fi sensing with minimal hardware and full local control.",
      "links": {
       "repo": "https://github.com/StevenMHernandez/ESP32-CSI-Tool",
       "home": "https://stevenmhernandez.github.io/ESP32-CSI-Tool/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44430707"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "RuView / WiFi-DensePose",
@@ -1087,11 +1098,15 @@
      "does": "The original CSI extraction tool for the Intel 5300 Wi-Fi card on Linux, behind much of the older published CSI work. Last push March 2022.",
      "good_at": "Reproducing older papers; richest historical dataset support.",
      "weak_at": "Needs an old Intel 5300 card and an old kernel; superseded by ESP32 and PicoScenes/FeitCSI setups.",
-     "people_say": "No thread read.",
+     "people_say": "One commenter suggests it for channel state information work, and another notes that it was early public firmware for Wi-Fi sensing research.",
      "links": {
       "repo": "https://github.com/dhalperi/linux-80211n-csitool"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=12355443",
+      "https://news.ycombinator.com/item?id=29901979"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "FeitCSI",
@@ -1770,11 +1785,16 @@
      "does": "AMD's older stack for deploying CNN inference on Xilinx edge and data-center FPGAs through a fixed DPU overlay. Last repo push Feb 2026.",
      "good_at": "Running standard vision CNNs on Zynq UltraScale+ without writing HLS.",
      "weak_at": "Less active than the open compilers; closed-ish toolchain pieces; fixed-overlay design, not custom dataflow.",
-     "people_say": "No thread read.",
+     "people_say": "Commenters are negative. One says it is riddled with bugs and undocumented incompatibilities, and that they could not get it working beyond the demo models. Another notes that it once took hundreds of gigabytes of disk space, and a third describes a setup that needs drivers and a Vitis AI compiler that requires a free licence.",
      "links": {
       "repo": "https://github.com/Xilinx/Vitis-AI"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45401374",
+      "https://news.ycombinator.com/item?id=40622966",
+      "https://news.ycombinator.com/item?id=41029198"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Tensil",

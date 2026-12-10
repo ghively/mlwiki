@@ -162,9 +162,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Multimodal Gemma with image input; QAT build keeps quality at 4-bit.
 - **Good at:** Multilingual page reading and summarising scanned documents.
 - **Weak at:** Not tuned for OCR bounding boxes or strict layout output.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter uses this quantised build for README generation and likes it. In an MLX speed comparison on Apple silicon it ran noticeably slower than the other models listed.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/google_gemma-3-27b-it-qat-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [google/gemma-3-27b-it-qat-q4_0-unquantized](https://huggingface.co/google/gemma-3-27b-it-qat-q4_0-unquantized)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45778011) · [2](https://news.ycombinator.com/item?id=45775449)
 - **Popularity:** 37 Hugging Face likes · 29,980 recent downloads · licence on record: gemma
 
 ### GLM-OCR
@@ -370,9 +371,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** 24B vision-capable instruct model; Q8_0 is 25.1 GB, Q5_K_M 16.8 GB fits a 24 GB card with long context.
 - **Good at:** Clean JSON/function-call output, document Q&A, summarisation.
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter building a streaming voice pipeline says they use this model as the LLM and that it works well for their use case. Another comment says it works well as the LLM after switching from Nemotron 3.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46752256) · [2](https://news.ycombinator.com/item?id=46742667)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### MonkeyOCR v2
@@ -534,9 +536,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** MoE vision-language model; only 3B parameters active so it reads pages much faster than a dense 32B at similar memory.
 - **Good at:** Fast page-to-Markdown and table extraction on 24 GB cards or 32 GB Macs.
 - **Weak at:** Less accurate than the dense 32B on hard layouts.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports very accurate bounding-box grounding from this model, noting that its coordinates come back normalised to a 0 to 1000 range rather than pixels. Another says that under llama.cpp, on their machine, it runs about 1.5 times faster than a comparable setup.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46130801) · [2](https://news.ycombinator.com/item?id=46008969)
 - **Popularity:** 123 Hugging Face likes · 37,886 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-VL-32B-Instruct (Q4_K_M)
@@ -686,9 +689,10 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **What it does:** Earlier 32B vision-language model with document parsing and structured JSON output trained in.
 - **Good at:** Invoices, forms, charts to JSON.
 - **Weak at:** Superseded by Qwen3-VL-32B.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter ran the MLX 4-bit build locally with mlx-vlm and called its image description output very impressive.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/Qwen_Qwen2.5-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen2.5-VL-32B-Instruct](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen25-vl-32b-instruct)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=43466028)
 - **Popularity:** 8 Hugging Face likes · 76,358 recent downloads · licence on record: apache-2.0
 
 ### SmolDocling-256M-preview

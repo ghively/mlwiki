@@ -40,12 +40,16 @@
      "does": "Central metadata registry for publicly accessible MCP servers. Publishers submit a server.json describing the server name, version, packages or remote endpoints, and environment variables; clients and aggregators query it through a REST API.",
      "good_at": "Namespace control via GitHub login or DNS, per-package ownership checks for npm, PyPI, NuGet, Cargo and other types, and a standard server.json schema.",
      "weak_at": "Preview status with possible resets; the registry stores metadata only, so artifacts must be published elsewhere first; the remote-URL ownership check is not performed.",
-     "people_say": "",
+     "people_say": "One commenter built an index that screens each new server version from the official registry for enterprise use. Another says the registry is essentially a flat list with no verification or attestation metadata.",
      "links": {
       "home": "https://modelcontextprotocol.io/registry/about",
       "repo": "https://github.com/modelcontextprotocol/registry"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=48885595",
+      "https://news.ycombinator.com/item?id=47677209"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "mcp-publisher CLI",
@@ -111,12 +115,15 @@
      "does": "Curated collection of MCP servers packaged as Docker images and distributed through Docker Hub. Docker builds and signs its local servers; partner and remote servers are listed too.",
      "good_at": "Isolated containers with versioned images and SBOM metadata; 300+ servers according to Docker's docs; a custom-catalog option lets teams restrict which servers are available.",
      "weak_at": "Still Beta according to Docker's docs; the catalog includes hosted SaaS connectors, which fall outside a local-only filter; the default container memory limit is 2 GB.",
-     "people_say": "",
+     "people_say": "One commenter says they use Docker MCP Catalog as a single MCP server that gives access to many tools.",
      "links": {
       "home": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/",
       "hf": "https://hub.docker.com/mcp"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44185978"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Docker MCP Toolkit and Gateway (Dynamic MCP)",
@@ -181,11 +188,16 @@
      "does": "Python package and project manager; uvx runs a PyPI package in an isolated environment, which is how client configs commonly launch Python MCP servers.",
      "good_at": "Isolated, fast environments per tool without manual venv setup; works with the PyPI package names that servers publish.",
      "weak_at": "Client PATH issues are common (spawn uvx ENOENT); the launcher does not verify package signatures beyond the index.",
-     "people_say": "",
+     "people_say": "Commenters describe uv and uvx as major improvements for distributing and running Python tools, and uvx runs Python CLIs without touching the system Python. One commenter notes a drawback: by default uv builds an isolated environment per project and re-downloads large dependencies such as PyTorch on each clone, which they find annoying.",
      "links": {
       "home": "https://pypi.org/project/uv/"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=46090631",
+      "https://news.ycombinator.com/item?id=45036556",
+      "https://news.ycombinator.com/item?id=41498163"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Smithery (registry, CLI and hosting)",
@@ -266,12 +278,16 @@
      "does": "Community-curated Markdown list of MCP server implementations, grouped by category, that points to each server's own repository.",
      "good_at": "Broad coverage of experimental and production servers; a common first stop for discovery.",
      "weak_at": "A list, not a registry: no install metadata, no ownership or signing checks; entries can be stale. Recent maintenance was not checked directly.",
-     "people_say": "",
+     "people_say": "A commenter says the list gets 10-20 pull requests a day for remote servers, which prompted a separate list just for remote servers. Another, promoting a rating service, calls the list basically just links, with no ratings or quality context.",
      "links": {
       "repo": "https://github.com/punkpeye/awesome-mcp-servers",
       "home": "https://mcp.so/server/awesome-mcp-servers/punkpeye"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=49611201",
+      "https://news.ycombinator.com/item?id=46916522"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Claude plugins (packaging local MCP servers)",

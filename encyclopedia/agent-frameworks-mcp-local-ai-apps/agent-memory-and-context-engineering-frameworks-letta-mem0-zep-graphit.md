@@ -53,8 +53,9 @@ Most libraries default to a hosted LLM or hosted embedding API, and local operat
 - **What it does:** Builds a semantic knowledge graph and vector index from documents and conversations, then answers queries by combining graph and vector retrieval.
 - **Good at:** Official local guide for running generation and embeddings through Ollama with no API key; works with a local embedding model.
 - **Weak at:** The docs warn that results depend heavily on the chosen local model, and some models produce compounding errors during graph construction; the API names changed between versions.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that in a test of a dozen memory systems used by coding agents, Cognee was among the most accurate and cheaper to run than a wiki-style baseline, but was the slowest tested. A competing tool's creator argues that Cognee, like other memory systems, sends text to an LLM for extraction, which gets costly at scale.
 - **Links:** [Home](https://docs.cognee.ai/guides/local-ollama)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49753998) · [2](https://news.ycombinator.com/item?id=47143873)
 
 ### Graphiti
 
@@ -63,8 +64,9 @@ Most libraries default to a hosted LLM or hosted embedding API, and local operat
 - **What it does:** Temporal knowledge graph library that builds an evolving graph of entities and facts from episodes of text, keeping validity times on each fact.
 - **Good at:** Facts that change over time, with history kept rather than overwritten; the underlying paper describes the temporal design.
 - **Weak at:** Default configuration calls hosted LLM and embedding APIs; a local Ollama route exists only through a community package, so it needs manual configuration.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter describes building agent memory with Graphiti and FalkorDB, and comparing markdown-first with graph-first approaches. Another analyses Graphiti as the richest-structured option among several memory tools, with bi-temporal edges and contradiction detection. A third runs it in a homegrown setup.
 - **Links:** [Paper](https://arxiv.org/abs/2501.13956) · [Home](https://help.getzep.com/graphiti/graphiti/overview)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49710039) · [2](https://news.ycombinator.com/item?id=47064586) · [3](https://news.ycombinator.com/item?id=47576124)
 
 ### LangMem
 
@@ -73,8 +75,9 @@ Most libraries default to a hosted LLM or hosted embedding API, and local operat
 - **What it does:** Prebuilt utilities for memory management: tools for an agent to write and search semantic and episodic memories, extraction of user profiles, and background memory processing.
 - **Good at:** Fits agents built with the LangGraph ecosystem and separates hot-path memory writes from background consolidation.
 - **Weak at:** Tied to the LangChain stack; the local-model path was not confirmed from the docs read, so it depends on which chat model the user wires in.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who built a TypeScript memory library, says it avoids the Python-heavy overhead of LangMem.
 - **Links:** [Home](https://langchain-ai.github.io/langmem/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47856945)
 
 ### Letta (formerly MemGPT)
 
@@ -83,8 +86,9 @@ Most libraries default to a hosted LLM or hosted embedding API, and local operat
 - **What it does:** Stateful agent framework and server that gives an agent editable core memory, archival memory and recall of its message history, with tools for the agent to manage its own memory.
 - **Good at:** Persistent agents that remember across sessions and manage their own context window; a documented local mode and Ollama provider integration.
 - **Weak at:** Setup has changed across versions (the memgpt command and the letta command differ), and the agent runtime is heavier than a plain memory library.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, from the Letta team, says the platform now supports Anthropic's memory tool and works well. Another finds Letta-style memory complementary to other tools, though an agent can get confused about which store to use. A third is evaluating a fork of a personal-assistant bot by Letta and expects to move their own agent to it.
 - **Links:** [Paper](https://arxiv.org/abs/2310.08560) · [Home](https://docs.letta.com)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45431327) · [2](https://news.ycombinator.com/item?id=46297734) · [3](https://news.ycombinator.com/item?id=46829777)
 
 ### mem0
 
@@ -93,8 +97,9 @@ Most libraries default to a hosted LLM or hosted embedding API, and local operat
 - **What it does:** Memory layer that extracts facts from conversations, stores them in a vector store and optionally a graph store, and returns relevant memories on later queries.
 - **Good at:** Simple add and search API for user memories, with a self-hosted open-source option documented by the project.
 - **Weak at:** Graph features need LLMs with solid tool-calling; the official docs were not confirmed to cover Ollama, and third-party wrappers fill that gap.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter, who built a competing memory tool, reports it leaked less context than Mem0 in a head-to-head test. Another finds memory systems, Mem0 included, hard to use because models tend to over-generalize when writing memories.
 - **Links:** [Home](https://docs.mem0.ai)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50592014) · [2](https://news.ycombinator.com/item?id=50408349)
 
 ### Memobase
 
@@ -163,8 +168,9 @@ Most libraries default to a hosted LLM or hosted embedding API, and local operat
 - **What it does:** Technique in which an agent reasons over its stored context while idle, so less reasoning is needed at query time.
 - **Good at:** Lowers per-query compute when user queries are predictable from stored context; Letta ships it as sleep-time agents.
 - **Weak at:** Benefit depends on how predictable queries are; secondary write-ups give differing figures, so the paper should be read directly.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter finds the idea interesting and credits Letta with pushing the space forward. Another says sleep-time compute architectures are changing the problem.
 - **Links:** [Paper](https://arxiv.org/abs/2504.13171) · [Home](https://arxiv.org/abs/2504.13171)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=44510568) · [2](https://news.ycombinator.com/item?id=46258290)
 
 ### Memary
 

@@ -1179,11 +1179,14 @@
      "does": "Real-time high-resolution matting that needs a second photo of the empty background.",
      "good_at": "Excellent edges when you can take a clean-plate photo; real-time at 4K.",
      "weak_at": "The clean plate requirement rules out most casual use.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter notes that a fixed background is an easier problem and points to this 2020 project as capable of high-resolution real-time matting.",
      "links": {
       "repo": "https://github.com/PeterL1n/BackgroundMattingV2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50256768"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "withoutBG open weights",
@@ -1683,11 +1686,14 @@
      "does": "Real-time 4K matting that uses a photo of the empty background as a hint, popular for fixed-camera streams.",
      "good_at": "Clean edges for locked-off cameras.",
      "weak_at": "Needs a clean plate and a static camera.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter notes that a fixed background is an easier problem and points to this 2020 project as capable of high-resolution real-time matting.",
      "links": {
       "repo": "https://github.com/PeterL1n/BackgroundMattingV2"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50256768"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ComfyUI-MatAnyone nodes",
@@ -2564,12 +2570,16 @@
      "does": "MiDaS backbone with metric bins heads, one of the first widely used metric depth models.",
      "good_at": "Still available in transformers; many tutorials.",
      "weak_at": "Repo archived May 2025; superseded by newer metric models.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter used ZoeDepth in a 3D gameplay demo and describes it as a newer metric depth model. Another suggests pairing an image-to-depth model such as ZoeDepth with a NeRF-style tool to build 3D backgrounds.",
      "links": {
       "hf": "https://huggingface.co/Intel/zoedepth-nyu-kitti",
       "repo": "https://github.com/isl-org/ZoeDepth"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=35266272",
+      "https://news.ycombinator.com/item?id=37950842"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Prompt Depth Anything",
@@ -3398,13 +3408,16 @@
      "does": "Long-context geometric reconstruction with hybrid memory for long videos.",
      "good_at": "Targets very long sequences.",
      "weak_at": "Reimplementation; licence and memory undocumented.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter notes that the initial release was described as a reimplementation, with full code and models to follow later.",
      "links": {
       "hf": "https://huggingface.co/Junyi42/LoGeR",
       "repo": "https://github.com/Junyi42/LoGeR",
       "paper": "https://arxiv.org/abs/2603.03269"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47320332"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "ZipSplat",
@@ -3610,11 +3623,14 @@
      "does": "OpenMVG provides SfM and multiple-view geometry; OpenMVS creates dense point clouds, meshes and textures from it.",
      "good_at": "Modular C++ libraries used inside many products.",
      "weak_at": "OpenMVS's AGPL licence affects closed-source use.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One hobbyist reports running a personal set of photos of a family apartment through OpenMVG and OpenMVS to build a 3D model.",
      "links": {
       "repo": "https://github.com/cdcseacave/openMVS"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=36225141"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Meshroom / AliceVision",
@@ -3632,11 +3648,14 @@
      "does": "Free node-based photogrammetry application built on the AliceVision framework, producing textured meshes from photos.",
      "good_at": "Graphical pipeline with no coding; actively updated.",
      "weak_at": "Dense stage wants an NVIDIA GPU with CUDA; slower than feed-forward approaches.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter calls Meshroom a good free photogrammetry tool, while naming Agisoft Metashape as the most popular option.",
      "links": {
       "repo": "https://github.com/alicevision/Meshroom"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=33090713"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "OpenSfM",
@@ -3653,11 +3672,14 @@
      "does": "Python/C++ SfM pipeline used for street-level and drone imagery (basis of OpenDroneMap's pipeline).",
      "good_at": "Handles GPS-tagged large collections; BSD.",
      "weak_at": "Less accurate and polished than COLMAP in difficult scenes.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter using OpenDroneMap, which builds on OpenSfM, reports that switching to OpenSfM's non-default planar mode gave much better reliability in the reconstruction stage.",
      "links": {
       "repo": "https://github.com/mapillary/OpenSfM"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=44810480"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "hloc (Hierarchical-Localization) with LightGlue",
@@ -3696,11 +3718,14 @@
      "does": "Feature-based real-time visual, visual-inertial and multi-map SLAM.",
      "good_at": "Runs on CPU in real time and gives sparse maps and poses.",
      "weak_at": "Sparse output only; last push mid 2024; GPL.",
-     "people_say": "No thread read for this entry.",
+     "people_say": "One commenter reports converting ORB-SLAM3 into a standalone program that does not need ROS, with a built-in interface for saving maps and calibrating the camera.",
      "links": {
       "repo": "https://github.com/UZ-SLAMLab/ORB_SLAM3"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=47693455"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": [

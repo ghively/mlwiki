@@ -271,8 +271,9 @@ No open, tiny, controlled-vocabulary tagger exists that reliably respects a user
 - **What it does:** Lightweight model Linkwarden's docs suggest for its Ollama tagging worker.
 - **Good at:** Small and sufficient for tag lists.
 - **Weak at:** Older; superseded by Phi-4-mini, Qwen3 and Gemma 3/4 class models.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says Phi-3 mini runs on a CPU but is not yet good enough for most on-device uses. Another notes that Phi models have leaned on synthetic training data, and a third describes running it through a local OpenAI-compatible server as a drop-in for Ollama.
 - **Links:** [Home](https://docs.linkwarden.app/self-hosting/ai-worker)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40644046) · [2](https://news.ycombinator.com/item?id=41048541) · [3](https://news.ycombinator.com/item?id=45145747)
 
 ### t5-base-tag-generation
 

@@ -22,11 +22,15 @@
      "does": "A small on-device text-to-speech speech language model built on a 0.5B LLM backbone, with voice cloning from a short reference clip. The model card links Q4 and Q8 GGUF builds.",
      "good_at": "Compact size and a GGUF build for CPU-style local runtimes, so it can run in small embedded voice assistants.",
      "weak_at": "The model card does not describe quality or coverage beyond English, so check the card before using other languages.",
-     "people_say": "",
+     "people_say": "One commenter found the demo impressive, noting it uses reference audio at inference time and that training code is mostly available. Another points out a 2048-token limit that covers both reference text and audio tokens.",
      "links": {
       "hf": "https://huggingface.co/neuphonic/neutts-air"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=45533144",
+      "https://news.ycombinator.com/item?id=45514009"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []
@@ -123,11 +127,15 @@
      "does": "An open-weight speech recognition model for 14 languages. It adds word-level timestamps, spoken-language detection and a choice between verbatim and clean transcripts, and it succeeds the 03-2026 release. A 450M sibling, Cohere Transcribe 2 Nano, is published alongside it.",
      "good_at": "Word-level timestamps and language detection on top of offline transcription, in the 14 listed languages.",
      "weak_at": "Only the 14 languages in the model card are covered, and the card does not describe behaviour on other languages.",
-     "people_say": "",
+     "people_say": "Commenters report it works fairly well in a noisy room, and one found it very good on a professionally shot Greek video, though they call that a single data point.",
      "links": {
       "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50815435",
+      "https://news.ycombinator.com/item?id=50803285"
+     ],
+     "voices_checked": "2026-12-10"
     }
    ],
    "watch": []

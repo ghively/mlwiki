@@ -250,12 +250,15 @@
      "does": "Autoregressive pyramidal flow-matching video model that generates up to about 10 seconds with image-to-video.",
      "good_at": "Efficient training and long clips for its size.",
      "weak_at": "Older, lower fidelity than Wan.",
-     "people_say": "Little current discussion read.",
+     "people_say": "One commenter, frustrated by the lack of open video diffusion transformers that run locally, calls Pyramid Flow one of a few options worth trying, alongside Mochi 1 and LTX Video.",
      "links": {
       "hf": "https://huggingface.co/rain1011/pyramid-flow-miniflux",
       "paper": "https://arxiv.org/abs/2410.05954"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=42253334"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Stable Video Diffusion (img2vid-xt)",

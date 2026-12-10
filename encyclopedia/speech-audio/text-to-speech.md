@@ -156,8 +156,9 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **What it does:** A small on-device text-to-speech speech language model built on a 0.5B LLM backbone, with voice cloning from a short reference clip. The model card links Q4 and Q8 GGUF builds.
 - **Good at:** Compact size and a GGUF build for CPU-style local runtimes, so it can run in small embedded voice assistants.
 - **Weak at:** The model card does not describe quality or coverage beyond English, so check the card before using other languages.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter found the demo impressive, noting it uses reference audio at inference time and that training code is mostly available. Another points out a 2048-token limit that covers both reference text and audio tokens.
 - **Links:** [Hugging Face](https://huggingface.co/neuphonic/neutts-air)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45533144) · [2](https://news.ycombinator.com/item?id=45514009)
 - **Popularity:** 914 Hugging Face likes · 3,111 recent downloads · licence on record: apache-2.0
 
 ### Phonon 31M English

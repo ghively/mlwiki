@@ -51,7 +51,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** A scikit-learn-style toolkit for time-series classification, regression, clustering, anomaly detection and forecasting, including ROCKET, MiniRocket, HYDRA and InceptionTime.
 - **Good at:** The widest set of modern time-series classifiers and distance measures in one permissively licensed package.
 - **Weak at:** Fast-moving API; overlaps with sktime.
+- **What people say:** One commenter says aeon's advantage is a friendly deep-learning interface, with many models from a review of deep time-series classification included and with adjustable architecture settings.
 - **Links:** [Repo](https://github.com/aeon-toolkit/aeon)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=36435940)
 - **Popularity:** 1,486 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/aeon-toolkit/aeon/pull/2465) · [2](https://github.com/aeon-toolkit/aeon/pull/2382)
 
@@ -157,7 +159,9 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **What it does:** Offline change-point detection with PELT, binary segmentation, window and dynamic-programming search over several cost functions.
 - **Good at:** Locating where a series changes regime with a clear algorithmic choice.
 - **Weak at:** Offline only; you must pick a penalty or number of changes.
+- **What people say:** One commenter reports using ruptures alongside numpy, scipy and pandas to automate analysis of thousands of related signals when alerting systems flag problems.
 - **Links:** [Repo](https://github.com/deepcharles/ruptures)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=19789608)
 - **Popularity:** 2,128 GitHub stars · licence on record: BSD-2-Clause
 - **Discussions that name it:** [1](https://github.com/deepcharles/ruptures/pull/222) · [2](https://github.com/deepcharles/ruptures/pull/100) · [3](https://github.com/deepcharles/ruptures/pull/240) · [4](https://github.com/deepcharles/ruptures/pull/248) · [5](https://github.com/deepcharles/ruptures/pull/198)
 

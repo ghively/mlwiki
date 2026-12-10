@@ -74,8 +74,9 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 - **What it does:** Reference developer tool for testing and debugging MCP servers, shipped as one package with a browser UI, a scriptable CLI for CI and coding agents, and a terminal UI.
 - **Good at:** Covers the 2026-07-28 protocol revision with protocol-era negotiation, OAuth flows, a monitoring sidebar that shows the JSON-RPC exchange, and load testing; the CLI gives the same connection behaviour as the UI.
 - **Weak at:** Needs Node.js 22.23.4 or newer, 24.22.1 or newer, or 26.12.1 or newer. Its docs warn that the proxy must not be exposed to untrusted networks, and an earlier version had a remote code execution flaw (CVE-2025-49596). It is a debugging tool, not an evaluation suite.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters point to MCP Inspector as a useful interactive and command-line tool for probing servers. One says it is handy for seeing how a client discovers and calls capabilities, and another says few developers actually use it.
 - **Links:** [Repo](https://github.com/modelcontextprotocol/inspector) · [Home](https://modelcontextprotocol.io/docs/tools/inspector.md)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49178388) · [2](https://news.ycombinator.com/item?id=48767873) · [3](https://news.ycombinator.com/item?id=49183047)
 
 ### mcp-protocol-conformance
 

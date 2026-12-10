@@ -40,8 +40,9 @@ Indexing large corpora with a local model is slow, and several projects were wri
 - **What it does:** An open-source memory layer for AI agents that turns documents, code and conversations into a self-hosted knowledge graph with remember, recall, forget and improve operations. It has an MCP server and a Claude Code plugin in its integrations repository.
 - **Good at:** Agent memory that persists across sessions, with a single Postgres option for the whole memory layer in recent releases.
 - **Weak at:** Its many recent pre-release versions make the stable API harder to track, and some GitHub copies are unofficial forks.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter reports that in a test of a dozen memory systems used by coding agents, Cognee was among the most accurate and cheaper to run than a wiki-style baseline, but was the slowest tested. A competing tool's creator argues that Cognee, like other memory systems, sends text to an LLM for extraction, which gets costly at scale.
 - **Links:** [Repo](https://github.com/topoteretes/cognee) · [Home](https://pypi.org/project/cognee/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49753998) · [2](https://news.ycombinator.com/item?id=47143873)
 - **Popularity:** 33,823 GitHub stars · licence on record: Apache-2.0
 
 ### fast-graphrag
@@ -51,8 +52,9 @@ Indexing large corpora with a local model is slow, and several projects were wri
 - **What it does:** A GraphRAG framework that uses PageRank-based graph exploration to retrieve context, and adapts its graph to the data and queries. It is published on PyPI with a source distribution for version 0.0.5.
 - **Good at:** Quick graph retrieval setup with a small API surface.
 - **Weak at:** The quickstart expects a hosted model key by default, and the release history is short, so its long-term maintenance is unclear.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter cites a cost comparison the project published against Microsoft GraphRAG on one test. Its maintainers reply that the README should explain their design choices, such as using PageRank for exploration, in more detail.
 - **Links:** [Repo](https://github.com/circlemind-ai/fast-graphrag) · [Home](https://pypi.org/project/fast-graphrag/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42212270) · [2](https://news.ycombinator.com/item?id=42177640)
 
 ### Graphiti
 
@@ -61,8 +63,9 @@ Indexing large corpora with a local model is slow, and several projects were wri
 - **What it does:** A temporal graph library that stores facts with validity windows, so that a fact can be superseded and queried as of a past time. It is the open-source core behind Zep's managed memory service and needs a graph database backend such as FalkorDB, Kuzu or Neptune.
 - **Good at:** Keeping agent memory current when facts change, with point-in-time queries.
 - **Weak at:** It needs a separate graph database and a language model for extraction, so setup is heavier than a single-file library, and the managed Zep service is outside the scope of this catalog.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter describes building agent memory with Graphiti and FalkorDB, and comparing markdown-first with graph-first approaches. Another analyses Graphiti as the richest-structured option among several memory tools, with bi-temporal edges and contradiction detection. A third runs it in a homegrown setup.
 - **Links:** [Repo](https://github.com/getzep/graphiti) · [Home](https://help.getzep.com/graphiti/graphiti/overview)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49710039) · [2](https://news.ycombinator.com/item?id=47064586) · [3](https://news.ycombinator.com/item?id=47576124)
 - **Popularity:** 33,271 GitHub stars · licence on record: Apache-2.0
 
 ### HippoRAG 2
@@ -92,8 +95,9 @@ Indexing large corpora with a local model is slow, and several projects were wri
 - **What it does:** A graph-based RAG library that extracts entities and relations into a knowledge graph and retrieves with both low-level entity queries and high-level theme queries. It ships with a server and web interface for indexing and graph exploration.
 - **Good at:** Relatively simple graph indexing with a server and UI, and support for several graph and vector storage backends.
 - **Weak at:** Indexing calls a language model repeatedly, so local runs are slow on large corpora, and the graph quality depends on the extraction model.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter has used LightRAG with OpenWebUI for structured documents with cross-references. Another shares a tutorial for running it on a self-hosted GPU server with Docker Compose, and a third reports wiring it to a UI through MCP.
 - **Links:** [Repo](https://github.com/HKUDS/LightRAG) · [Paper](https://arxiv.org/abs/2410.05779) · [Home](https://pypi.org/project/lightrag-hku/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45447128) · [2](https://news.ycombinator.com/item?id=43762631) · [3](https://news.ycombinator.com/item?id=46618327)
 
 ### Microsoft GraphRAG
 
@@ -102,8 +106,9 @@ Indexing large corpora with a local model is slow, and several projects were wri
 - **What it does:** A pipeline that extracts a knowledge graph from text, detects communities and writes summaries for them, then answers global and local questions over that structure. Its documentation covers both indexing and query modes.
 - **Good at:** Questions that need a summary across a whole corpus, such as themes across many documents.
 - **Weak at:** Indexing is costly in model calls, and the default configuration assumes a capable hosted model. The companion solution accelerator is archived, and LazyGraphRAG was not confirmed as an open-source release.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters find Microsoft GraphRAG functional but heavy to hack on, so one built a simpler reimplementation for study. Another built a visualizer to browse the parquet output of its indexing pipeline without extra software.
 - **Links:** [Home](https://microsoft.github.io/graphrag)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=42257103) · [2](https://news.ycombinator.com/item?id=41228042)
 
 ### MiniRAG
 
@@ -152,8 +157,9 @@ Indexing large corpora with a local model is slow, and several projects were wri
 - **What it does:** An all-in-one embeddings database and pipeline library that combines vector, sparse and graph indexes with relational storage, and runs workflows for semantic search and LLM orchestration.
 - **Good at:** Semantic search and simple retrieval pipelines in one Python package, with a local embedding model and no separate server.
 - **Weak at:** Its graph features are a supporting part of a general toolkit rather than a dedicated GraphRAG pipeline, and the Python version requirement differs between older and newer release pages.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter finds txtai's feature set broad and its many examples helpful, though the Python idioms are dense.
 - **Links:** [Repo](https://github.com/neuml/txtai) · [Home](https://pypi.org/project/txtai/)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=41983606)
 - **Popularity:** 13,768 GitHub stars · licence on record: Apache-2.0
 
 ## Where to watch

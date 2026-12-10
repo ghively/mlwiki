@@ -48,7 +48,9 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** Equinox is a JAX library for building neural networks and other models using PyTorch-like syntax, where models are plain PyTrees. It also provides filtered transformation APIs, PyTree manipulation routines and runtime errors.
 - **Good at:** Models pass smoothly across JIT/grad/vmap boundaries because eqx.Module simply registers a class as a PyTree, so code stays compatible with the rest of the JAX ecosystem. It offers advanced features such as PyTree manipulation and runtime errors that Flax and Haiku lack.
 - **Weak at:** It is not a full training framework, so optimisers (Optax), checkpointing (Orbax) and training loops must come from other libraries. It requires working in JAX, so it is a poor fit if you want a PyTorch-native workflow.
+- **What people say:** One commenter doing differentiable programming in JAX says the library has rough edges but reports large speedups after jit, and uses Equinox for neural networks.
 - **Links:** [Repo](https://github.com/patrick-kidger/equinox)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=30666093)
 - **Popularity:** 3,005 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/patrick-kidger/equinox/pull/568) · [2](https://github.com/patrick-kidger/equinox/pull/1028)
 
@@ -70,7 +72,9 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** A thin PyTorch wrapper centered on one Accelerator class that lets an ordinary training loop run on CPU, single or multiple GPUs, and TPUs, with or without mixed precision. It also ships an optional CLI to configure and launch scripts, plus FSDP and DeepSpeed integration.
 - **Good at:** Adds distributed and mixed-precision (fp8, fp16, bf16) support with only a few changed lines while you keep full control of your own training loop. The same code runs unchanged from a local debug machine to a distributed setup, and a notebook launcher covers Colab and Kaggle.
 - **Weak at:** It is not a high-level framework and gives you no ready-made trainer, so you must write the training loop yourself. If you want that abstraction, use a higher-level library built on top of it, such as fastai or Catalyst.
+- **What people say:** One commenter reports their team found Accelerate very good and easy to use, with simple code they can adapt as needed.
 - **Links:** [Repo](https://github.com/huggingface/accelerate) · [Home](https://huggingface.co/docs/accelerate)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=35755211)
 - **Popularity:** 9,964 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47090517) · [2](https://news.ycombinator.com/item?id=42131340)
 
@@ -103,9 +107,11 @@ Adds a layer of abstraction that can make debugging harder.
 - **What it does:** PyTorch Lightning is a deep learning framework that organizes PyTorch code to automate training infrastructure such as backpropagation, mixed precision, and multi-GPU or distributed training. You define a LightningModule and use a Trainer to pretrain or finetune models, scaling from CPU to multi-node GPUs.
 - **Good at:** It removes repetitive engineering code while leaving model logic under your control, and the same code scales from one device to many GPUs. It covers many tasks, including image, text, audio, diffusion, recommendation and time-series work, and Lightning Fabric offers expert-level control.
 - **Weak at:** It only works with PyTorch, so it is no use for JAX or Flax projects. Its Trainer abstractions can feel restrictive for highly custom training loops, where Fabric or plain PyTorch may suit better.
+- **What people say:** One commenter reports that security researchers found malicious code hidden in PyTorch Lightning. Another says security issues on its repository were automatically commented on and closed by a bot, with only one handled properly.
 - **Links:** [Repo](https://github.com/Lightning-AI/pytorch-lightning) · [Home](https://lightning.ai/pytorch-lightning/?utm_source=ptl_readme&utm_medium=referral&utm_campaign=ptl_readme)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=48994963) · [2](https://news.ycombinator.com/item?id=47970986)
 - **Popularity:** 31,490 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48994963) · [2](https://news.ycombinator.com/item?id=48059413) · [3](https://news.ycombinator.com/item?id=47970986)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48059413)
 
 ### skorch
 

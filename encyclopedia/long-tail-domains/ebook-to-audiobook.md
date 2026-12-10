@@ -141,8 +141,9 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **What it does:** Text-to-speech model with inline control of prosody and emotion, multi-speaker generation and streaming output, trained on many languages.
 - **Good at:** Expressive, multi-speaker narration with fine control of delivery, supported by a streaming inference engine.
 - **Weak at:** Requires a CUDA GPU for practical use, and the research licence restricts commercial use.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says it gave some of the best results among several TTS models they tried. A maintainer of a Swift speech toolkit uses it for TTS on a MacBook Pro.
 - **Links:** [Hugging Face](https://huggingface.co/fishaudio/s2-pro)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49820311) · [2](https://news.ycombinator.com/item?id=48771377)
 - **Popularity:** 1,537 Hugging Face likes · 33,444 recent downloads · licence on record: other
 
 ### folivox
@@ -194,9 +195,10 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **What it does:** Small multilingual text-to-speech model with voice cloning, covering a very large set of languages, that generates speech from text.
 - **Good at:** Very small footprint and broad language coverage; the model card lists support for many languages.
 - **Weak at:** The weights are non-commercial, so commercial audiobook production is not covered by the licence.
-- **What people say:** No community discussion linked yet.
+- **What people say:** Commenters call it pretty good and point to its wide language coverage. One is building an open-source studio around it for voice cloning and dubbing.
 - **Links:** [Hugging Face](https://huggingface.co/k2-fsa/OmniVoice)
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b); others here built on it: [Reverb-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#reverb-tts)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50172551) · [2](https://news.ycombinator.com/item?id=47748995) · [3](https://news.ycombinator.com/item?id=48089567)
 - **Popularity:** 1,766 Hugging Face likes · 4,336,317 recent downloads
 
 ### Pandrator
@@ -283,8 +285,9 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **What it does:** Text-to-speech model with voice cloning that produces spoken audio from text, usable as the voice engine for turning long text into an audiobook.
 - **Good at:** Open licence that allows commercial use, and a footprint small enough for a single consumer GPU.
 - **Weak at:** Narration of very long books needs chunking and a driver script; the model itself does not handle chapters or EPUB parsing.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter fine-tuned it with a LoRA adapter to build a custom voice for an internal assistant, and shared audio demos.
 - **Links:** [Hugging Face](https://huggingface.co/openbmb/VoxCPM2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49623246)
 - **Popularity:** 1,339 Hugging Face likes · 1,078,220 recent downloads · licence on record: apache-2.0
 
 ### Chatterbox TTS

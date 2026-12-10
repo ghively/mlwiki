@@ -45,8 +45,10 @@ Foundry Local and the Windows AI APIs are hardware- and OS-bound, so the same ap
 - **What it does:** On-device runtime, CLI, SDK and curated model catalog with OpenAI-compatible API that auto-selects hardware-optimised variants.
 - **Good at:** Zero-setup hardware matching on Windows including NPUs.
 - **Weak at:** Curated catalog only; CLI is not open source.
+- **What people say:** Commenters mention Foundry Local as an existing on-device inference option that supports GPU, NPU and CPU. One says teams they work with point developers to it alongside Ollama when their hardware is good enough, and one quotes its description as automatically choosing a hardware-optimised model variant.
 - **Links:** [Repo](https://github.com/microsoft/Foundry-Local) · [Home](https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50026066) · [2](https://news.ycombinator.com/item?id=49041621) · [3](https://news.ycombinator.com/item?id=48389140) · [4](https://news.ycombinator.com/item?id=48359899) · [5](https://news.ycombinator.com/item?id=48280246)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50026066) · [2](https://news.ycombinator.com/item?id=48280246) · [3](https://news.ycombinator.com/item?id=44033832)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49041621) · [2](https://news.ycombinator.com/item?id=48389140) · [3](https://news.ycombinator.com/item?id=48359899)
 
 ### Foundry Local Python SDK (foundry-local-sdk)
 
@@ -65,8 +67,9 @@ Foundry Local and the Windows AI APIs are hardware- and OS-bound, so the same ap
 - **What it does:** Optimisation toolchain that fine-tunes, converts and quantises models into formats for CPU, GPU and NPU targets.
 - **Good at:** One command-line workflow that chains export, quantisation and hardware-specific passes.
 - **Weak at:** Many passes depend on the target hardware and the installed execution providers, so results vary by machine.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One 2023 commenter, while Olive was still pre-release, found its documentation decent though its educational material was thin.
 - **Links:** [Repo](https://github.com/microsoft/Olive) · [Home](https://pypi.org/pypi/olive-ai/json)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=37284007)
 
 ### ONNX Runtime GenAI (onnxruntime-genai)
 
@@ -75,8 +78,9 @@ Foundry Local and the Windows AI APIs are hardware- and OS-bound, so the same ap
 - **What it does:** The generative-AI loop for ONNX models: logits processing, search and sampling, and key-value cache management, on top of ONNX Runtime.
 - **Good at:** Runs LLMs exported to ONNX on whichever execution provider is installed, through a small API.
 - **Weak at:** Needs models exported in its expected format; the package covers the loop, not model conversion.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter describes using it from .NET to run the Phi-3-vision multimodal model, in a blog write-up.
 - **Links:** [Home](https://pypi.org/pypi/onnxruntime-genai/json)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=40584009)
 
 ### Windows AI APIs (built-in Phi Silica model)
 
@@ -95,8 +99,9 @@ Foundry Local and the Windows AI APIs are hardware- and OS-bound, so the same ap
 - **What it does:** Windows runtime for running custom ONNX models, built on ONNX Runtime, with hardware abstraction across CPU, GPU and NPU.
 - **Good at:** One Windows-side API for several hardware targets; works with ONNX models that an app ships itself.
 - **Weak at:** Windows only. The CLI for converting, optimising and benchmarking models is in preview.
-- **What people say:** No community discussion linked yet.
+- **What people say:** One commenter says the newer Windows ML tooling still has a better C++ and Python story than C#, which they read as a sign that the Windows team favours native code and Python over .NET.
 - **Links:** [Home](https://learn.microsoft.com/en-us/windows/ai/overview)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=50639480)
 
 ## Where to watch
 

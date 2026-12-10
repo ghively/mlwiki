@@ -1339,11 +1339,16 @@
      "does": "Webcam eye-tracking in the browser that learns the mapping from eye features to screen position from your clicks.",
      "good_at": "No server or hardware; runs locally in JavaScript.",
      "weak_at": "Maintainers say updates are no longer guaranteed; accuracy varies by setup and calibration.",
-     "people_say": "No fresh community thread was read.",
+     "people_say": "Commenters describe WebGazer.js as more complete than newer iris-landmark models, since it reports where on the screen someone is looking, but say it is not very precise with a single webcam. One person with RSI found it has no click mechanism, so a click would have to be added.",
      "links": {
       "repo": "https://github.com/brownhci/WebGazer"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=25297776",
+      "https://news.ycombinator.com/item?id=23183533",
+      "https://news.ycombinator.com/item?id=23863669"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Cboard",

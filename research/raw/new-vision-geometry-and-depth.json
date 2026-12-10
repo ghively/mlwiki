@@ -856,11 +856,14 @@
      "does": "ICCV 2025 model aimed at real-time streaming video depth at high resolution.",
      "good_at": "Streaming-oriented design with a permissive licence.",
      "weak_at": "Not verified in this pass beyond the repo description; resource needs not checked.",
-     "people_say": "No community discussion found yet.",
+     "people_say": "One commenter points to it as a depth model that can do much the same, used for real-time visualisation rather than production-quality output.",
      "links": {
       "repo": "https://github.com/Eyeline-Labs/FlashDepth"
      },
-     "community_links": []
+     "community_links": [
+      "https://news.ycombinator.com/item?id=50253506"
+     ],
+     "voices_checked": "2026-12-10"
     },
     {
      "name": "Depth Anything 3 (streaming mode)",

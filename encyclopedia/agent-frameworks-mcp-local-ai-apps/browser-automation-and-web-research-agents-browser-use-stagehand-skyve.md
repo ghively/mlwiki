@@ -1,6 +1,6 @@
 # Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 
-*Family: [Agent frameworks, MCP & local AI apps](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [Agent frameworks, MCP & local AI apps](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-10*
 
 Lets a program or a language model drive a real web browser or read web pages, either to carry out a task on a site or to gather sources for a written research report.
 
@@ -20,6 +20,7 @@ Small local models often struggle with long multi-step browser plans and with re
 |---|---|---|---|---|---|---|
 | [browser-use](#browser-use) | library | ? | ? | cpu, nvidia, apple | MIT | active |
 | [Crawl4AI](#crawl4ai) | library | ? | ? | cpu, nvidia, apple | unknown | active |
+| [Cua (cua SDK)](#cua-cua-sdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Firecrawl (self-hosted)](#firecrawl-self-hosted) | tool-app | ? | ? | cpu | AGPL-3.0 | maintained |
 | [GPT Researcher](#gpt-researcher) | tool-app | ? | ? | cpu | MIT | maintained |
 | [Local Deep Research](#local-deep-research) | tool-app | ? | ? | cpu, nvidia, apple | MIT | maintained |
@@ -56,6 +57,16 @@ Small local models often struggle with long multi-step browser plans and with re
 - **Links:** [Repo](https://github.com/unclecode/crawl4ai) · [Home](https://docs.crawl4ai.com)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50402954) · [2](https://news.ycombinator.com/item?id=49244098) · [3](https://news.ycombinator.com/item?id=47874774) · [4](https://news.ycombinator.com/item?id=46887472)
 - **Popularity:** 88,440 GitHub stars · licence on record: Apache-2.0
+
+### Cua (cua SDK)
+
+**library** · by trycua · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2026-04 · active
+
+- **What it does:** SDK for running computer-use agents in sandboxes, with screenshots, command execution in the sandbox and an MCP endpoint served from the sandbox. Sandboxes can be local, direct or in your own cloud. The core is a Rust library with Python bindings.
+- **Good at:** Giving a computer-use model a sandboxed environment with screenshots and shell commands.
+- **Weak at:** Some sandbox options are cloud-hosted, so the fully local path depends on choosing the local sandbox. Requires Python 3.10 or newer.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/trycua/cua) · [Home](https://cua.ai)
 
 ### Firecrawl (self-hosted)
 

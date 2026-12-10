@@ -1,6 +1,6 @@
 # General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
 
-*Family: [Agent frameworks, MCP & local AI apps](README.md) · 8 entries · maturity: early · researched 2026-12-10*
+*Family: [Agent frameworks, MCP & local AI apps](README.md) · 9 entries · maturity: early · researched 2026-12-10*
 
 Personal and general-purpose agents that take a goal, plan steps, use tools and can run on a machine the user controls.
 
@@ -20,6 +20,7 @@ Few of these tools are tested end to end with small local models through Ollama,
 |---|---|---|---|---|---|---|
 | [Agent Zero](#agent-zero) | tool-app | ? | ? | cpu, apple, nvidia | unknown | active |
 | [Hermes Agent](#hermes-agent) | tool-app | ? | ? | cpu, apple, nvidia | MIT | active |
+| [nanobot](#nanobot) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [OpenClaw](#openclaw) | tool-app | ? | ? | cpu, apple, nvidia | MIT | active |
 | [OWL (CAMEL)](#owl-camel) | tool-app | ? | ? | cpu, apple, nvidia | Apache-2.0 (camel-ai package metadata) | active |
 | [smolagents](#smolagents) | library | ? | ? | cpu, apple, nvidia | unknown (PyPI metadata does not state it) | active |
@@ -49,6 +50,16 @@ Few of these tools are tested end to end with small local models through Ollama,
 - **What people say:** One commenter runs Hermes Agent on a virtual machine to publish a site from their notes. Another objects that its background subagents run persistently, which they consider a poor choice if keeping usage down matters.
 - **Links:** [Home](https://hermes-agent.nousresearch.com/docs)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50836056) · [2](https://news.ycombinator.com/item?id=50832197)
+
+### nanobot
+
+**tool-app** · by HKUDS · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2026-02 · active
+
+- **What it does:** Lightweight personal AI assistant framework that connects to chat apps such as Feishu, WeChat, WhatsApp, Email and Mattermost, with MCP presets, memory, and local model presets for Ollama, vLLM and LM Studio.
+- **Good at:** Running one personal assistant across several chat channels with local model presets.
+- **Weak at:** Its size and comparison claims come from the project's own documentation. The first PyPI release is from February 2026, so the track record is short. Requires Python 3.11 or newer.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/HKUDS/nanobot) · [Home](https://pypi.org/project/nanobot-ai/)
 
 ### OpenClaw
 

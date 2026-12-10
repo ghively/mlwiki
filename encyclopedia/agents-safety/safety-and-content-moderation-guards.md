@@ -357,7 +357,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **Weak at:** Superseded by Nemotron 3.5 Content Safety, which merges it with the multimodal model.
 - **Research note (no link, unverified):** Mostly picked up for abliterated and GGUF re-uploads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
+- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 4B-it](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#gemma-3-4b-it)
 - **Popularity:** 31 Hugging Face likes · 1,768 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Its primary use case is to serve as a customizable, high-performance classifier to enforce content safety and adherence to specific guidelines.” [source](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
 

@@ -297,8 +297,8 @@
 - [BunkaTopics](../time-series-tabular-classic-ml/topic-modelling.md#bunkatopics) — Topic modelling
 - [BunkerWeb](../security-ops/bot-and-scraper-defence.md#bunkerweb) — Bot and scraper defence
 - [bupaR (bupaverse)](../time-series-tabular-classic-ml/process-mining-pm4py.md#bupar-bupaverse) — Process mining (pm4py)
-- [Burn](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#burn) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [Burn](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#burn) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
+- [Burn](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#burn) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [Burrows Delta and character n-gram classifiers](../documents-text/authorship-attribution-and-stylometry.md#burrows-delta-and-character-n-gram-classifiers) — Authorship attribution and stylometry
 - [business-rules (Venmo)](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#business-rules-venmo) — Rule engines and expert systems
 - [Buster](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#buster) — CAPTCHA and visual-challenge solving (threat model beside bot defence)

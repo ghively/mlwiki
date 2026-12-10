@@ -1,6 +1,6 @@
 # D
 
-548 entries. [All letters](../INDEX.md) · [families](../README.md)
+549 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [D-FINE (N, S, M, L, X) and D-FINE-seg](../vision/object-detection.md#d-fine-n-s-m-l-x-and-d-fine-seg) — Object detection
 - [D-FINE (nano / small)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#d-fine-nano--small) — Tiny object detection (CPU/NPU)
@@ -101,6 +101,7 @@
 - [DeDoDe (detect, do not describe)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#dedode-detect-do-not-describe) — Classic feature detection and image processing (OpenCV)
 - [DeDoDe v2](../vision/feature-matching.md#dedode-v2) — Feature matching
 - [dedupe](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#dedupe) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
+- [Deep Agents (deepagents)](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#deep-agents-deepagents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [Deep change-point detectors (TIRE and KL-CPD)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#deep-change-point-detectors-tire-and-kl-cpd) — Change-point detection (ruptures, BOCPD)
 - [Deep Graph Library (DGL)](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#deep-graph-library-dgl) — Graph ML and graph foundation models
 - [Deep OC-SORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#deep-oc-sort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
@@ -485,8 +486,8 @@
 - [Drain3](../security-ops/log-template-mining.md#drain3) — Log template mining
 - [Drake](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#drake) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [DRAKVUF Sandbox](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#drakvuf-sandbox) — Dynamic malware analysis and sandbox report classification
-- [Draw Things](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#draw-things) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [Draw Things](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#draw-things) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [Draw Things](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#draw-things) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [draw-your-font](../generation-image-3d-animation/font-generation.md#draw-your-font) — Font generation
 - [DRBA (Distance Ratio Based Adjuster)](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#drba-distance-ratio-based-adjuster) — 2D in-betweening (cartoon frame interpolation)
 - [Dream Textures](../generation-image-3d-animation/scene-texturing-projection.md#dream-textures) — Scene texturing / projection

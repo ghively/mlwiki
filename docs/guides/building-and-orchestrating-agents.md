@@ -9,7 +9,8 @@ A practical guide to LLM agents and multi-agent systems built on models that run
 - context and memory;
 - the protocols between agents and front ends;
 - evaluation, tracing and security;
-- what changes on 1-32B models.
+- what changes on 1-32B models;
+- computer-use and voice agents.
 
 The companion guide [Building MCP servers](building-mcp-servers.md) covers tools and the Model Context Protocol. The catalog lists the projects named here, with licences and links:
 
@@ -47,6 +48,8 @@ The companion guide [Building MCP servers](building-mcp-servers.md) covers tools
 | Make agents from different frameworks work together | MCP for tools, A2A for delegation, AG-UI or ACP for front ends | [6](#6-interoperability-mcp-a2a-and-agent-uis) |
 | Know whether an agent works and keep it safe | Outcome grading over many trials, tracing, the lethal trifecta | [7](#7-evaluating-observing-and-securing-agents) |
 | Get reliable tool calls from a 1-32B model | Correct template and parser, few tools, constrained envelope, cascades | [8](#8-running-agents-on-small-local-models) |
+| Let an agent operate a desktop or browser | Element lists or screenshots, a GUI model from the catalog, a disposable VM | [9](#9-computer-use-and-gui-agents-on-local-models) |
+| Build a voice agent that runs locally | Cascaded pipeline, semantic end-of-turn, full-cancel barge-in, a latency budget per stage | [10](#10-voice-agents-with-local-models) |
 
 ## Contents
 
@@ -58,6 +61,8 @@ The companion guide [Building MCP servers](building-mcp-servers.md) covers tools
 6. [Interoperability: MCP, A2A and agent UIs](#6-interoperability-mcp-a2a-and-agent-uis)
 7. [Evaluating, observing and securing agents](#7-evaluating-observing-and-securing-agents)
 8. [Running agents on small local models](#8-running-agents-on-small-local-models)
+9. [Computer-use and GUI agents on local models](#9-computer-use-and-gui-agents-on-local-models)
+10. [Voice agents with local models](#10-voice-agents-with-local-models)
 
 ## 1. Agent patterns: from a single call to autonomous loops
 
@@ -712,7 +717,7 @@ A narrow model can be exposed as a tool with a typed input and output, for examp
 
 ### Hardware and quantisation
 
-- Quantisation effects are usually small for larger models and grow as size falls. llama.cpp documents Q4_K_M as adding a small perplexity penalty ([llama.cpp quantization, mirror](https://mintlify.com/ggml-org/llama.cpp/concepts/quantization)). One practitioner evaluation reported no significant tool-calling difference between quantised and unquantised variants of the same model ([Docker evaluation](https://www.docker.com/blog/local-llm-tool-calling-a-practical-evaluation/)).
+- Quantisation effects are usually small for larger models and grow as size falls. One practitioner evaluation reported no significant tool-calling difference between quantised and unquantised variants of the same model ([Docker evaluation](https://www.docker.com/blog/local-llm-tool-calling-a-practical-evaluation/)).
 - Measure on your own tool suite. Fluency and tool accuracy do not track each other closely.
 - Fit the whole model, plus its context cache, in VRAM. Ollama requires a new model to fit fully in VRAM before it can be loaded alongside others ([Ollama FAQ](https://docs.ollama.com/faq)).
 
@@ -732,3 +737,135 @@ A narrow model can be exposed as a tool with a typed input and output, for examp
 - Route or cascade to a larger model on validation failure, not on self-rated confidence.
 - Measure tool accuracy on your own suite after every quantisation change.
 - Cap parallel agents at the server's real slots and queue the rest.
+
+## 9. Computer-use and GUI agents on local models
+
+A computer-use agent looks at a screen, chooses an action such as a click, a keystroke or a scroll, and repeats until the task ends. It is the loop from section 1 with an expensive observation step, since every turn sends an image or a large structure to the model.
+
+### Screenshot, accessibility tree or DOM
+
+Three kinds of observation recur in research and tooling.
+
+- **Screenshots.** The model receives pixels and outputs coordinates or a named target. The [OSWorld benchmark for real desktop tasks](https://arxiv.org/abs/2404.07972) supports screenshot observations alongside structured ones. Later work has used screenshot-only protocols mainly to save tokens and evaluation time, as [RiOSWorld](https://arxiv.org/pdf/2506.00618) explains. [Fara-7B](https://arxiv.org/abs/2511.19663) predicts coordinate-grounded actions from screenshots alone.
+- **Accessibility tree.** The operating system exposes each element with a name, a role and the actions it allows. The [MDN glossary](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree) gives the example that [a link can be followed and a text input can be typed into](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree). [Playwright's ARIA snapshots](https://playwright.dev/docs/aria-snapshots) render this tree for a page as YAML. The raw tree is large, and the OSWorld paper notes that it has to be filtered before a model can use it.
+- **DOM.** On web pages the DOM supplies tags, attributes and text. [browser-use](https://docs.browser-use.com/) gives an LLM a browser through Playwright, with DOM content and screenshots, and it works with local OpenAI-compatible servers.
+
+Community practice: a filtered list of interactive elements, each with a short ID, is cheaper than a full-resolution screenshot on every step, and it lets the model refer to "Save" instead of guessing pixels. Screenshots remain the only option for canvases, games, remote desktops and applications without accessibility support. Opinion: send both when the budget allows, and measure on your own tasks, since the OSWorld paper reports that extra structure can mislead some models.
+
+### Local GUI models in the catalog
+
+The catalog's category "GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)" lists models in two groups.
+
+- **Full agents that plan and act.** These include [UI-TARS-1.5-7B](https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B), which emits a thought and an action as text; [Fara1.5](https://huggingface.co/microsoft/Fara1.5-9B), which works in the browser only and is trained to stop before payments, sign-ins and messages; [Holo2-4B](https://huggingface.co/Hcompany/Holo2-4B); and MAI-UI, UI-Venus and GUI-Owl in the 2B to 9B range.
+- **Grounding models that need a planner.** [GUI-Actor](https://huggingface.co/microsoft/GUI-Actor-3B-Qwen2.5-VL) and similar models turn "click the Save button" into a point on screen. [OmniParser V2](https://huggingface.co/microsoft/OmniParser-v2.0) is a screen parser, not an agent: it turns a screenshot into labelled clickable elements that a text-only LLM can choose from.
+
+Most are fine-tunes of Qwen vision-language bases, so they run in llama.cpp, vLLM or MLX. The catalog's gap note says that nothing under 16 GB is reliable for unattended desktop use. Vendor benchmark claims are not comparable across families, so none are repeated here. Reported practical problems include image-count limits, reasoning parsers that swallow tool calls, and harnesses written for one model's action format.
+
+### Harnesses and sandboxes
+
+The harness is the code that turns model output into real input events. Three options are common.
+
+- **browser-use** for web tasks, with the DOM and screenshots through Playwright ([browser-use docs](https://docs.browser-use.com/)).
+- **Playwright** as the control layer under most browser agents, with its ARIA snapshot as a stable text observation ([Playwright](https://playwright.dev/docs/aria-snapshots)).
+- **Cua** for desktop agents. Its [documentation](https://cua.ai/docs) describes a sandbox SDK with one API across Linux, macOS and Windows images, and Lume for macOS and Linux virtual machines on Apple Silicon. A search snippet also notes that some older package names are deprecated, so check the current install names before you build.
+
+Desktop agents belong in a virtual machine or a container with minimal privileges, the boundary that [Anthropic's computer-use documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) also recommends. Isolation options differ in strength. [gVisor](https://gvisor.dev/docs/) places an application kernel between the containers and the host kernel, to reduce the risk of a container escape. [Firecracker](https://firecracker-microvm.github.io/) is a KVM-based microVM monitor built for secure, multi-tenant workloads. For a browser inside a container, the [Playwright Docker guide](https://playwright.dev/docs/docker) recommends a separate user and a seccomp profile when visiting untrusted websites.
+
+Community practice: the baseline is a disposable VM with no mounts from the host, no saved browser profile, no stored passwords and an egress allowlist.
+
+### Safety
+
+- **Destructive clicks.** Put the gate on the action. A prompt that says "do not delete" is advice to the model, and an action monitor that blocks a click on "Delete account" until a person approves is a control. Anthropic's documentation advises keeping [a human to confirm decisions that might result in meaningful real-world consequences](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool). The guide's section 4 describes the same approval split.
+- **Credentials.** Do not keep passwords in the agent's context, the screen or the sandbox image. Sign-ins should be done by a person, or handed to a password manager that the agent cannot read.
+- **Prompt injection from the screen.** A web page can place instructions in visible text, alt text or an image. Anthropic's documentation describes steering the model [to check whether the instruction really came from you before acting on it](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool). That is a model-level mitigation and not a boundary. Section 7 applies in full: an agent that browses untrusted pages should not also hold private data or the ability to send messages.
+- **Guard models.** A classifier that flags risky screens is one signal. Enforce the important rules in code, such as domain allowlists and confirmation for any typed text sent to a new site.
+
+### Latency on local hardware
+
+Each step costs a screenshot capture, the prefill of its image tokens, a short decode of the action, the execution and a wait for the page to settle. Prefill grows with every screenshot kept in the history. The catalog's Gemma 4 entry shows that the visual token budget per image is selectable, from 70 to 1120 tokens. A 30-step task can take minutes on a workstation even when each call is short.
+
+Community practice: use the smallest image budget that still shows the target, drop old screenshots from the history, prefer the element list when it is enough, and log seconds per step and steps per task. Opinion: run one desktop agent per GPU and queue the rest, as section 8 advises.
+
+### Checklist
+
+- Choose the observation for each task: element list for web pages, screenshots where nothing else exposes the UI, and both when measured to help.
+- Start from a model in the catalog's GUI group that fits your memory, and check its serving template and action format before building on it.
+- Run every desktop agent in a disposable VM or container with no host mounts and no stored credentials.
+- Gate destructive or irreversible actions in code, and require a person to approve them.
+- Keep passwords and payment details out of the agent's reach.
+- Treat text and images on screen as untrusted input, and keep private data and outgoing messages out of the same session.
+- Drop old screenshots and use the smallest image token budget that still reads the target.
+- Measure seconds per step and steps per task, and keep a human in the loop for unattended runs.
+
+## 10. Voice agents with local models
+
+A voice agent listens, decides when the speaker has finished, answers, and speaks while it can still be interrupted. The hard parts are timing and interruption, not the models. Every stage adds delay that a chat window would hide.
+
+### Cascaded pipeline or speech-to-speech
+
+The cascaded pipeline runs four stages in sequence: voice activity detection (VAD) finds speech, streaming speech-to-text (STT) produces text, a language model answers, and text-to-speech (TTS) speaks the reply. [Pipecat's turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies) show the usual shape: a turn starts on VAD or on a transcription, and the default combines VAD with an AI-based turn detector. [Silero VAD runs locally on CPU in Pipecat](https://docs.pipecat.ai/pipecat/learn/speech-input), with little overhead.
+
+Speech-to-speech models skip the text boundary. [Moshi](https://arxiv.org/abs/2410.00037) is a speech-text foundation model that listens and speaks at once. Its paper argues that separate pipeline components add latency of several seconds and segment speaker turns in a way that ignores overlap and interruptions. [Kyutai Unmute](https://kyutai.org/) takes a middle route: it wraps Kyutai's speech-to-text and text-to-speech around any text LLM.
+
+Opinion: for local agents that call tools, the cascade is usually the better choice, because its text between stages can be logged, checked and shown to a person. Speech-to-speech suits conversation that needs very low delay and little tool use.
+
+### Turn-taking and barge-in
+
+Turn-taking answers two questions: when has the user finished, and is this sound an interruption or a backchannel such as "mm-hm". Three mechanisms appear in current frameworks.
+
+- **Silence-based endpointing.** VAD reports speech and silence. A fixed silence window ends the turn, which is simple but cuts speakers off during pauses.
+- **Semantic end-of-turn.** [LiveKit's turn detector](https://docs.livekit.io/agents/logic/turns/) reads the transcript and predicts whether the utterance is complete, and LiveKit says it is designed to complement VAD. Some speech-to-text services include end-of-turn detection themselves.
+- **Interruption policy.** [LiveKit's tuning guide](https://docs.livekit.io/agents/logic/turns/tuning.md) describes an adaptive mode that uses an audio model to tell real interruptions from backchannels. In [Pipecat](https://docs.pipecat.ai/pipecat/learn/speech-input), interruptions are on by default: a detected user turn stops the bot at once, and in-flight work is cancelled. Pipecat also offers a minimum-word gate, so that a brief "okay" does not start a response.
+
+Barge-in needs more than stopping audio. On interruption, the system should stop playback, cancel the pending model call and any tool call, and remove the unplayed part of the reply from the history, so the model does not later claim it said something the user never heard. [OpenAI's Realtime voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad) is a configurable part of the protocol, not a fixed property of the model.
+
+Community practice: the two failures users notice are a bot that cuts in during a pause and a bot that talks over a question. Tune both with recorded conversations.
+
+### Latency budget per stage
+
+Perceived latency is the delay from the end of the user's speech to the first audible reply. The stages are endpointing, the final transcript, the language model's first token, the speech synthesiser's first audio, and transport and playback buffers. Published budgets vary, and the authors usually present them as design starting points. One [AWS guide](https://builder.aws.com/content/3JDEQi9AVukeX7JbxagjF0eROCf/five-rules-that-keep-a-voice-agent-inside-its-latency-budget) gives 150 to 200 ms for endpointing, 100 to 200 ms for the final transcript, 200 to 450 ms for the language model's first token, and 150 to 300 ms for TTS first byte. A [Hugging Face playbook](https://huggingface.co/blog/dvalle08/voice-agent-latency-playbook) defines perceived latency as end-of-utterance delay plus LLM first token plus TTS first byte, and reports measured percentiles for its own pipeline.
+
+Points that matter on local hardware:
+
+- **The first token of the language model is the largest and least predictable stage.** Prefill grows with the history, so keep the system prompt short.
+- **Tool calls add a full round trip.** Start with a short spoken filler while the tool runs.
+- **Stream between stages.** Start TTS at the first clause boundary, as [ElevenLabs' latency guide](https://elevenlabs.io/blog/voice-agent-latency-optimization) recommends.
+
+Opinion: write the budget per stage, instrument each one from the first test, and act on the stage that is over budget.
+
+### Frameworks with local backends
+
+- **[Pipecat](https://docs.pipecat.ai/)** is a Python framework of composable pipelines for voice and multimodal agents, with WebRTC and WebSocket transports. It supports many speech and language services, including local ones such as Whisper, Moonshine and Kokoro.
+- **[LiveKit Agents](https://docs.livekit.io/agents/)** runs agents as participants in LiveKit rooms, with telephony through SIP, MCP tool support and plugin slots for local speech recognition, language models and speech synthesis.
+- **Hugging Face speech-to-speech** is a modular local pipeline in which every stage can be swapped.
+
+Community practice: choose LiveKit for WebRTC rooms or telephone calls, and Pipecat for a composable Python pipeline. Keep the model behind one interface, as section 2 advises.
+
+### Local speech servers
+
+The catalog's category "Local speech servers and OpenAI-compatible audio APIs" covers the serving layer.
+
+- **[Speaches](https://speaches.ai/)** is an OpenAI-compatible server for transcription and speech generation. It uses faster-whisper for speech-to-text and Kokoro or Piper for text-to-speech, adds voice activity detection and a Realtime-style endpoint, and runs in Docker.
+- **Wyoming protocol.** Home voice assistants use this [socket protocol](https://pypi.org/project/wyoming/) to connect separate speech services, with wrappers for Whisper, Piper and OpenAI-style endpoints.
+- **Kokoro-FastAPI**, the **whisper.cpp server** and the **sherpa-onnx** WebSocket server cover other engines. The [sherpa-onnx documentation](https://k2-fsa.github.io/sherpa/onnx/) lists recognition, synthesis and voice activity detection.
+- **Parakeet TDT 0.6B v3**, an [NVIDIA model](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), covers 25 European languages with punctuation.
+
+The catalog's gap note is that streaming, VAD and speaker handling differ between servers, and most servers do not share one protocol. Many wrappers are single-maintainer projects, so check the licence and last release first.
+
+### Tool calls during a conversation
+
+A tool call in a voice session must end quickly and must not leave the user in silence. The usual pattern is to speak a short filler, run the tool with a tight timeout, and then speak the result. Community practice:
+
+- Keep the tools few and mostly read-only during a call. Read back the arguments of any consequential action, because recognition errors become wrong arguments.
+- Cancel an in-flight tool call on barge-in, so its late result does not speak over the user.
+- Treat the transcript as untrusted input, and apply the controls in section 7 to every tool the agent holds.
+
+### Checklist
+
+- Choose a cascade for tool-using agents and speech-to-speech only where low delay matters more than inspection.
+- Tune endpointing and the interruption policy on recorded conversations, not by feel.
+- Implement barge-in as a full cancel: stop audio, cancel model and tool calls, and trim the history.
+- Write a latency budget per stage, instrument each stage and stream between them.
+- Keep the system prompt short and watch the first-token time as history grows.
+- Speak a filler during tool calls, set tight timeouts, and require a checked confirmation before any consequential action.
+- Choose the framework by transport need, and check the licence of each local speech server.

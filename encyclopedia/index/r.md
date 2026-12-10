@@ -1,6 +1,6 @@
 # R
 
-437 entries. [All letters](../INDEX.md) · [families](../README.md)
+441 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
@@ -149,6 +149,7 @@
 - [Rein-NPC-4B](../robotics-games-simulation/npc-dialogue-fine-tunes.md#rein-npc-4b) — NPC dialogue fine-tunes
 - [REINVENT 3](../science-bio-medical/molecular-generation-and-de-novo-design.md#reinvent-3) — Molecular generation and de novo design
 - [REINVENT 4](../science-bio-medical/molecular-generation-and-de-novo-design.md#reinvent-4) — Molecular generation and de novo design
+- [Reka Flash 3 (21B)](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#reka-flash-3-21b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Relational graph convolutional network (R-GCN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#relational-graph-convolutional-network-r-gcn) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
 - [RelayVSR (streaming 2x and 4x video super-resolution)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#relayvsr-streaming-2x-and-4x-video-super-resolution) — Video-to-video and video upscaling
 - [reliability (Python)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#reliability-python) — Predictive maintenance and remaining-useful-life estimation
@@ -176,6 +177,8 @@
 - [Resemble Enhance](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#resemble-enhance) — Speech enhancement, isolation and echo cancellation
 - [Resemble Enhance (enhancer stage)](../speech-audio/audio-super-resolution-bandwidth-extension.md#resemble-enhance-enhancer-stage) — Audio super-resolution (bandwidth extension)
 - [Resemblyzer (GE2E d-vector)](../speech-audio/speaker-verification-voiceprint.md#resemblyzer-ge2e-d-vector) — Speaker verification (voiceprint)
+- [ReservoirComputing.jl](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#reservoircomputingjl) — Reservoir computing and echo state networks (reservoirpy)
+- [reservoirpy](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#reservoirpy) — Reservoir computing and echo state networks (reservoirpy)
 - [Residual network (ResNet)](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#residual-network-resnet) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [Resiliparse](../documents-text/html-to-markdown-conversion.md#resiliparse) — HTML to Markdown conversion
 - [Resiliparse](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#resiliparse) — Web main-content extraction and boilerplate removal
@@ -249,6 +252,7 @@
 - [RigNet](../generation-image-3d-animation/automatic-rigging.md#rignet) — Automatic rigging
 - [Riksarkivet SATRN HTR](../documents-text/handwriting-recognition.md#riksarkivet-satrn-htr) — Handwriting recognition
 - [RiNALMo](../science-bio-medical/dna-rna-and-genomic-language-models.md#rinalmo) — DNA, RNA and genomic language models
+- [Ring-mini-2.0 (inclusionAI, 16B MoE reasoning)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#ring-mini-20-inclusionai-16b-moe-reasoning) — General-purpose small chat and reasoning LLMs (1-14B)
 - [ripgrep](../retrieval-embeddings/code-embeddings-and-code-search.md#ripgrep) — Code embeddings and code search
 - [ripsecrets](../security-ops/secret-detection-in-code-and-logs.md#ripsecrets) — Secret detection in code and logs
 - [RITA](../security-ops/dns-tunnelling-and-exfiltration-detection-rita-ndpi-dns-risk.md#rita) — DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)

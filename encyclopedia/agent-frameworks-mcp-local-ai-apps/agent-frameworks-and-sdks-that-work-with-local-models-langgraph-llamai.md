@@ -1,6 +1,6 @@
 # Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 
-*Family: [Agent frameworks, MCP & local AI apps](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [Agent frameworks, MCP & local AI apps](README.md) · 22 entries · maturity: moving-fast · researched 2026-12-10*
 
 Python and TypeScript libraries that give a language model tools, memory, state and a control loop, so it can call functions, pass work between steps or agents, and keep going until a task is done.
 
@@ -19,19 +19,23 @@ Few frameworks publish tool-call reliability figures for small local models, and
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [AG2](#ag2) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [AgentScope](#agentscope) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Agno](#agno) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [BeeAI Framework](#beeai-framework) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [CAMEL](#camel) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [CrewAI](#crewai) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [Deep Agents (deepagents)](#deep-agents-deepagents) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Google Agent Development Kit (ADK)](#google-agent-development-kit-adk) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Haystack](#haystack) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [LangGraph](#langgraph) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Letta](#letta) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Llama Stack](#llama-stack) | library | ? | ? | cpu, nvidia, amd, apple | MIT | maintained |
 | [LlamaIndex](#llamaindex) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Mastra](#mastra) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Microsoft Agent Framework](#microsoft-agent-framework) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [OpenAI Agents SDK](#openai-agents-sdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [PydanticAI](#pydanticai) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [Qwen-Agent](#qwen-agent) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Semantic Kernel](#semantic-kernel) | library | ? | ? | cpu, nvidia, amd, apple | MIT | maintained |
 | [smolagents](#smolagents) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Strands Agents](#strands-agents) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
@@ -48,6 +52,16 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **Weak at:** API changes across major versions mean older examples often need rewriting.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://pypi.org/pypi/ag2/json) · [Home](https://docs.ag2.ai)
+
+### AgentScope
+
+**library** · by Alibaba (agentscope-ai) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-02 · maintained
+
+- **What it does:** Multi-agent framework built from building blocks for tools (Python functions, MCP servers and skills), models across several providers including Ollama, memory with switchable backends, context compaction, and tool sandboxes that run locally, in Docker or under Bubblewrap.
+- **Good at:** Putting several agents together with shared tools, memory and sandboxed code execution in one package.
+- **Weak at:** Requires Python 3.11 or newer. The current PyPI line is 2.x, so older tutorials may not match its API.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/agentscope-ai/agentscope) · [Home](https://docs.agentscope.io/)
 
 ### Agno
 
@@ -93,6 +107,16 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **Links:** [Repo](https://pypi.org/pypi/crewai/json) · [Home](https://docs.crewai.com)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50723915)
 
+### Deep Agents (deepagents)
+
+**library** · by LangChain · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-07 · active
+
+- **What it does:** Agent harness built on LangGraph, with a filesystem, shell access, planning, sub-agent delegation, skills and context management. Self-hosted models are reached through LangChain chat-model integrations, including Ollama, vLLM and llama.cpp.
+- **Good at:** Long tasks that need file access, shell commands and delegation to sub-agents, and a ready-made terminal coding agent called Deep Agents Code.
+- **Weak at:** Each local backend needs its own LangChain chat-model integration. Requires Python 3.11 or newer.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/langchain-ai/deepagents) · [Home](https://docs.langchain.com/oss/python/deepagents/overview)
+
 ### Google Agent Development Kit (ADK)
 
 **library** · by Google · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-03 · active
@@ -134,6 +158,16 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **Weak at:** Memory behaviour depends on the model used for memory operations.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://pypi.org/pypi/letta/json) · [Home](https://docs.letta.com)
+
+### Llama Stack
+
+**library** · by Meta · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2024-09 · maintained
+
+- **What it does:** Open, OpenAI-compatible API server with pluggable providers for inference, vector stores and file search, and a Responses API that runs agentic tool calling with MCP servers. The README describes developing against Ollama and deploying to vLLM with the same API.
+- **Good at:** One API surface for inference, retrieval and tools, with swappable backends behind it.
+- **Weak at:** Requires Python 3.12 or newer. Much of its value depends on which provider backend is chosen.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/llamastack/llama-stack) · [Home](https://pypi.org/project/llama-stack/)
 
 ### LlamaIndex
 
@@ -187,6 +221,16 @@ Few frameworks publish tool-call reliability figures for small local models, and
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/pydantic/pydantic-ai) · [Home](https://ai.pydantic.dev/)
 - **Popularity:** 21,514 GitHub stars · licence on record: MIT
+
+### Qwen-Agent
+
+**library** · by Alibaba (QwenLM) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-04 · maintained
+
+- **What it does:** Agent framework from the Qwen team with function calling, parallel and multi-step tool calls, MCP cookbooks, retrieval, a code interpreter and a Gradio chat GUI. Documented setups use vLLM for GPU serving and Ollama for local CPU or GPU use.
+- **Good at:** Tool calling with Qwen models, including templates for the QwQ and Qwen3 families.
+- **Weak at:** The README says the Python code executor is not sandboxed and is meant for local testing only. The latest PyPI release is from February 2026.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/QwenLM/Qwen-Agent) · [Home](https://pypi.org/project/qwen-agent/)
 
 ### Semantic Kernel
 

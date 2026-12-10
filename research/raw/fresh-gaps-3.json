@@ -1,0 +1,90 @@
+{
+ "chunk": "fresh-gaps-3",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)",
+   "entries": [
+    {
+     "name": "XTuner",
+     "org": "InternLM (XTuner contributors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Python toolkit for fine-tuning language models and vision-language models. Supports LoRA, QLoRA and full-parameter training, and LLaVA-style multimodal training, with DeepSpeed for multi-GPU runs.",
+     "good_at": "Covers text-only and image-plus-text fine-tuning in one toolkit, with configs for several open model families.",
+     "weak_at": "The last PyPI upload is 11 July 2025 (version 0.2.0), so it may not track newer model families. The project's own examples are written for CUDA GPUs.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/xtuner/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Document OCR and parsing (small VLMs)",
+   "entries": [
+    {
+     "name": "TeleOCR",
+     "org": "TeleAI (published on Hugging Face as ldov)",
+     "kind": "neural-model",
+     "params": "about 1B",
+     "footprint_gb": 3.4,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Document parsing model that turns page images into text and structure. The model card says it is built for both digital pages and photographs of pages taken with a camera.",
+     "good_at": "Designed for both born-digital and camera-captured document pages, according to the model card.",
+     "weak_at": "Loads with custom model code (trust_remote_code). The comparisons with other parsers on the model card are the authors' own and were not checked here. Very few downloads so far.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ldov/TeleOCR",
+      "paper": "https://arxiv.org/abs/2608.12898"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Text-to-image (general)",
+   "entries": [
+    {
+     "name": "HunyuanImage 2.1",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "17B diffusion transformer",
+     "footprint_gb": 21.5,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent Hunyuan Community License (custom, not an OSI licence; the Hugging Face card disallows use in the EU)",
+     "released": "2025-09",
+     "status": "stale",
+     "does": "Text-to-image diffusion model with a 17B diffusion transformer. Prompts are read by a multimodal language model and a character-aware encoder, which the model card says helps with text rendering in English and Chinese.",
+     "good_at": "Text rendering in images in English and Chinese, according to the model card. FP8 weights are published so the model can run on a 24 GB GPU with offloading.",
+     "weak_at": "The footprint covers the FP8 transformer only (about 17.9 GB times 1.2). Text encoders add memory, and the card recommends CPU offloading. The bf16 transformer (about 35 GB) is outside the scope. Last Hugging Face update is October 2025.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HunyuanImage-2.1",
+      "paper": "https://arxiv.org/abs/2509.04545"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

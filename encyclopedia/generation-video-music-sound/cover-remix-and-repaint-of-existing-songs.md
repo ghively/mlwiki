@@ -40,7 +40,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 - **Weak at:** Quality claims are the authors' own; SFT variant can give harsh output at default guidance; many settings to tune.
 - **What people say:** A top-commented issue asks why SFT gives aggressive music; a user answers lowering DiT guidance to about 2 fixes it, since the default 7 suits turbo. Users say each prompt needs different settings.
 - **Links:** [Hugging Face](https://huggingface.co/ACE-Music/Ace-Step1.5) · [Repo](https://github.com/ACE-Music/ACE-Step-1.5) · [Paper](https://arxiv.org/abs/2602.00744) · [Home](https://ace-step.github.io/ace-step-v1.5.github.io)
-- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../generation-video-music-sound/song-generation-with-vocals.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
+- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
 - **Discussion:** [1](https://github.com/ACE-Music/ACE-Step-1.5/issues/1019)
 - **Popularity:** 15,425 GitHub stars · 997 Hugging Face likes · 107,439 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50641138) · [2](https://news.ycombinator.com/item?id=47051106)

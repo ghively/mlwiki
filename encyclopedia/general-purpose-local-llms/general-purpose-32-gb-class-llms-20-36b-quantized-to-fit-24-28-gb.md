@@ -1,6 +1,6 @@
 # General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 
-*Family: [General-purpose local LLMs](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [General-purpose local LLMs](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-10*
 
 Runs general chat, writing, coding help and reasoning in a 20 to 36 billion parameter model quantised to fit a 24 GB to 32 GB machine.
 
@@ -31,7 +31,10 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 | [Qwen3-30B-A3B-Thinking-2507](#qwen3-30b-a3b-thinking-2507) | neural-model | 18.6 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Qwen3-32B](#qwen3-32b) | neural-model | 19.8 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Seed-OSS-36B-Instruct](#seed-oss-36b-instruct) | neural-model | 21.8 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [Trinity Mini (Arcee AI, 26B MoE)](#trinity-mini-arcee-ai-26b-moe) | neural-model | 15.7 GB | ≤16 GB | cpu, nvidia, amd, apple | OpenMDW-1.1 (per the LICENSE file in the repository; the Hub tag reads other) | maintained |
+| [ERNIE-4.5-21B-A3B-PT (Baidu, text MoE)](#ernie-45-21b-a3b-pt-baidu-text-moe) | neural-model | 13.2 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | stale |
 | [Gemma 3 27B-it](#gemma-3-27b-it) | neural-model | 16.6 GB | 32 GB class | cpu, nvidia, amd, apple | Gemma Terms of Use | superseded |
+| [Reka Flash 3 (21B)](#reka-flash-3-21b) | neural-model | 12.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | stale |
 
 ## Entries
 
@@ -172,7 +175,7 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **Weak at:** Heavy for a 24 GB card at long context; slower per token than the mixture-of-experts sibling.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B)
-- **Family** (as declared on Hugging Face): others here built on it: [Goedel-Prover-V2-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-32b-q4_k_m), [Qwen3-32B (Q4_K_M)](../documents-text/summarization.md#qwen3-32b-q4_k_m), [Qwen3-32B (Q4_K_M)](../long-tail-domains/legal-text-models.md#qwen3-32b-q4_k_m)
+- **Family** (as declared on Hugging Face): others here built on it: [Goedel-Prover-V2-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-32b-q4_k_m), [Qwen3-32B (Q4_K_M)](../documents-text/summarization.md#qwen3-32b-q4_k_m), [Qwen3-32B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-32b-q4_k_m-gguf)
 
 ### Seed-OSS-36B-Instruct
 
@@ -185,6 +188,26 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
 - **Popularity:** 506 Hugging Face likes · 51,085 recent downloads · licence on record: apache-2.0
 
+### Trinity Mini (Arcee AI, 26B MoE)
+
+**neural-model** · by Arcee AI · 26B total, about 3B active per token (MoE) params · needs about 15.7 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: OpenMDW-1.1 (per the LICENSE file in the repository; the Hub tag reads other) · released 2025-12 · maintained
+
+- **What it does:** Arcee AI's 26B mixture-of-experts model with about 3B active parameters, the medium size in its Trinity family of open-weight models. The model card describes it as tuned for reasoning and lists support for English and ten other languages.
+- **Good at:** Reasoning and tool-use style prompts on a 24 GB GPU or a 32 GB unified-memory machine, once quantized. The card lists a multilingual range of languages.
+- **Weak at:** Full-precision weights are about 52 GB, above the tier, so the footprint figure assumes a 4-bit build. The OpenMDW-1.1 terms should be read before commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/arcee-ai/Trinity-Mini)
+
+### ERNIE-4.5-21B-A3B-PT (Baidu, text MoE)
+
+**neural-model** · by Baidu · 21.9B total, about 3B active per token (MoE) params · needs about 13.2 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-06 · stale
+
+- **What it does:** Text mixture-of-experts checkpoint from Baidu's ERNIE 4.5 family with 21B total parameters and about 3B active per token. The model card lists English and Chinese.
+- **Good at:** English and Chinese text generation where a model with about 3B active parameters is wanted for speed.
+- **Weak at:** Bf16 weights are about 44 GB, above the tier, so a 4-bit build is needed. Text only. The Hub repository was last updated in November 2025.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT)
+
 ### Gemma 3 27B-it
 
 **neural-model** · by Google · 27.4B params · needs about 16.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Gemma Terms of Use · released 2025-03 · superseded
@@ -196,6 +219,16 @@ Footprints here are weights only: the context cache and runtime overhead add mem
 - **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-27b-it)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt); others here built on it: [Gemma 3 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-3-27b-it-q4_k_m)
 - **Popularity:** 2,081 Hugging Face likes · 194,874 recent downloads · licence on record: gemma
+
+### Reka Flash 3 (21B)
+
+**neural-model** · by Reka AI · 21B dense params · needs about 12.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-03 · stale
+
+- **What it does:** General-purpose reasoning model with 21B parameters, trained from scratch on synthetic and public data for supervised fine-tuning, followed by reinforcement learning. The model card says it is released in a Llama-compatible format.
+- **Good at:** Because of the Llama-compatible format, existing Llama-based runtimes can load it without special code. The card positions it for low-latency and on-device deployment.
+- **Weak at:** Bf16 weights are about 42 GB, above the tier, so a 4-bit build is needed. The Hub repository has not changed since March 2025.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/RekaAI/reka-flash-3)
 
 ## Where to watch
 

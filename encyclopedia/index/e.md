@@ -1,6 +1,6 @@
 # E
 
-312 entries. [All letters](../INDEX.md) · [families](../README.md)
+315 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
@@ -44,9 +44,11 @@
 - [ECAPA2](../speech-audio/speaker-verification-voiceprint.md#ecapa2) — Speaker verification (voiceprint)
 - [ECG-FM](../science-bio-medical/biosignals-sleep-ecg-ppg.md#ecg-fm) — Biosignals: sleep, ECG, PPG
 - [ECGFounder](../science-bio-medical/biosignals-sleep-ecg-ppg.md#ecgfounder) — Biosignals: sleep, ECG, PPG
+- [Echo state networks (Jaeger, 2001)](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#echo-state-networks-jaeger-2001) — Reservoir computing and echo state networks (reservoirpy)
 - [EchoMimic V2 / V3](../generation-video-music-sound/talking-head-video.md#echomimic-v2--v3) — Talking-head video
 - [EchoMimicV3 (1.3B)](../generation-image-3d-animation/portrait-animation.md#echomimicv3-13b) — Portrait animation
 - [Echoprint](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#echoprint) — Audio fingerprinting
+- [EchoTorch](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#echotorch) — Reservoir computing and echo state networks (reservoirpy)
 - [Eclipse LMOS (LMOS Protocol and platform)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#eclipse-lmos-lmos-protocol-and-platform) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 - [ECMWF AIFS ENS v2](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-ens-v2) — ML weather prediction
 - [ECMWF AIFS Single v1.1](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-single-v11) — ML weather prediction
@@ -181,6 +183,7 @@
 - [Era3D](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#era3d) — Multi-view and turnaround image generation for 3D pipelines
 - [EraX-NSFW-V1.0](../vision/nsfw-image-detection.md#erax-nsfw-v10) — NSFW image detection
 - [ErisForge](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#erisforge) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [ERNIE-4.5-21B-A3B-PT (Baidu, text MoE)](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#ernie-45-21b-a3b-pt-baidu-text-moe) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [ERNIE-Image / ERNIE-Image-Turbo](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#ernie-image--ernie-image-turbo) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
 - [ERNIE-Image / Turbo](../generation-image-3d-animation/text-to-image-general.md#ernie-image--turbo) — Text-to-image (general)
 - [ERNIE-Image Prompt Enhancer (Ministral 3B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#ernie-image-prompt-enhancer-ministral-3b) — Prompt enhancers and text-encoder LLMs for image and video generators

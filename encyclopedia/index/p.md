@@ -1,6 +1,6 @@
 # P
 
-718 entries. [All letters](../INDEX.md) · [families](../README.md)
+720 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [P-JiT 21K (Linum)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#p-jit-21k-linum) — Tiny / trainable text-to-image
 - [p0f](../security-ops/iot-device-fingerprinting.md#p0f) — IoT device fingerprinting
@@ -32,6 +32,7 @@
 - [PaddleSeg (PP-LiteSeg, PP-MobileSeg, PP-HumanSeg)](../vision/semantic-and-panoptic-segmentation.md#paddleseg-pp-liteseg-pp-mobileseg-pp-humanseg) — Semantic and panoptic segmentation
 - [PaddleX](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#paddlex) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [PaDiM](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#padim) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
+- [Page Assist](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#page-assist) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [page-omr](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#page-omr) — Optical music recognition (sheet music to MusicXML)
 - [page_dewarp](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#page_dewarp) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
 - [Pagefind](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pagefind) — Classic keyword search ranking (BM25)
@@ -446,8 +447,8 @@
 - [Predbat](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#predbat) — Solar PV and home-energy forecasting
 - [Predbat](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#predbat) — Home statistical sensors (Bayesian, filters)
 - [PreDiff](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#prediff) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
-- [Prefect](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#prefect) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Prefect](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#prefect) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
+- [Prefect](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#prefect) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Presidio](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#presidio) — Classic NLP pipelines
 - [Presidio Image Redactor](../vision/visual-anonymisation-and-redaction.md#presidio-image-redactor) — Visual anonymisation and redaction
 - [Presidio recognisers](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#presidio-recognisers) — Rule-based entity extraction: dates, quantities and regex/FST
@@ -641,6 +642,7 @@
 - [PyRadiomics](../science-bio-medical/medical-image-segmentation.md#pyradiomics) — Medical image segmentation
 - [Pyramid Flow (miniflux)](../generation-video-music-sound/text-and-image-to-video-generation.md#pyramid-flow-miniflux) — Text and image to video generation
 - [Pyramid Flow (SD3 and miniFLUX)](../generation-video-music-sound/text-to-video.md#pyramid-flow-sd3-and-miniflux) — Text-to-video
+- [PyRCN](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#pyrcn) — Reservoir computing and echo state networks (reservoirpy)
 - [pyreft and pyvene](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#pyreft-and-pyvene) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [pyRiemann](../science-bio-medical/eeg-and-brain-computer-interface-models.md#pyriemann) — EEG and brain-computer-interface models
 - [PyRIT (Python Risk Identification Toolkit)](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#pyrit-python-risk-identification-toolkit) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)

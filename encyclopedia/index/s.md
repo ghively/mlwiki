@@ -304,8 +304,8 @@
 - [Sentence embeddings + logistic regression (scikit-learn)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#sentence-embeddings--logistic-regression-scikit-learn) — Intent classification (voice assistants)
 - [Sentence Transformers SparseEncoder](../retrieval-embeddings/sparse-retrieval-encoders.md#sentence-transformers-sparseencoder) — Sparse retrieval encoders
 - [sentence-splitter (mediacloud)](../documents-text/sentence-boundary-detection-and-text-segmentation.md#sentence-splitter-mediacloud) — Sentence boundary detection and text segmentation
-- [sentence-transformers](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#sentence-transformers) — Embedding fine-tuning and distillation toolkits
 - [sentence-transformers](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#sentence-transformers) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [sentence-transformers](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#sentence-transformers) — Embedding fine-tuning and distillation toolkits
 - [sentence-transformers (library)](../retrieval-embeddings/text-embeddings.md#sentence-transformers-library) — Text embeddings
 - [Sentence-Transformers SPLADE models (French, Dutch, Portuguese)](../retrieval-embeddings/sparse-retrieval-encoders.md#sentence-transformers-splade-models-french-dutch-portuguese) — Sparse retrieval encoders
 - [Sentence-Transformers static embedding models](../tiny-tinyml-on-device/hash-embeddings.md#sentence-transformers-static-embedding-models) — Hash embeddings
@@ -355,8 +355,8 @@
 - [Shenava Rizeh v1.5](../speech-audio/low-resource-and-dialect-speech-recognition.md#shenava-rizeh-v15) — Low-resource and dialect speech recognition
 - [Sherloq](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#sherloq) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [sherpa-onnx](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#sherpa-onnx) — Classic speech recognition (Kaldi-era)
-- [sherpa-onnx](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#sherpa-onnx) — OS built-in and SDK speech recognition
 - [sherpa-onnx](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#sherpa-onnx) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [sherpa-onnx](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#sherpa-onnx) — OS built-in and SDK speech recognition
 - [sherpa-onnx](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#sherpa-onnx) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [sherpa-onnx](../speech-audio/streaming-speech-to-text.md#sherpa-onnx) — Streaming speech-to-text
 - [sherpa-onnx](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#sherpa-onnx) — Tiny speech recognition (CPU/phone)
@@ -548,8 +548,8 @@
 - [SmolLM3 training recipe (SmolLM family)](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#smollm3-training-recipe-smollm-family) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
 - [SmolLM3-3B](../agents-safety/tool-function-calling-small-llms.md#smollm3-3b) — Tool / function calling small LLMs
 - [SmolLM3-3B](../documents-text/summarization.md#smollm3-3b) — Summarization
-- [SmolLM3-3B](../long-tail-domains/book-and-long-document-summarisation.md#smollm3-3b) — Book and long-document summarisation
 - [SmolLM3-3B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#smollm3-3b) — General-purpose small chat and reasoning LLMs (1-14B)
+- [SmolLM3-3B](../long-tail-domains/book-and-long-document-summarisation.md#smollm3-3b) — Book and long-document summarisation
 - [SmolVLA](../robotics-games-simulation/robot-vision-language-action-policies.md#smolvla) — Robot vision-language-action policies
 - [SmolVLM-256M](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#smolvlm-256m) — Tiny image backbones and zero-shot
 - [SmolVLM-256M cadquery fine-tune](../long-tail-domains/text-to-cad.md#smolvlm-256m-cadquery-fine-tune) — Text-to-CAD
@@ -796,8 +796,8 @@
 - [Stable-Baselines3 (with SB3-Contrib)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#stable-baselines3-with-sb3-contrib) — Reinforcement learning (agents that learn by trial and error)
 - [Stable-Baselines3 and CleanRL](../robotics-games-simulation/game-playing-and-npc-agents.md#stable-baselines3-and-cleanrl) — Game-playing and NPC agents
 - [Stable-DiffCoder-8B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#stable-diffcoder-8b-instruct) — Diffusion language models
-- [stable-diffusion.cpp](../generation-image-3d-animation/text-to-image-general.md#stable-diffusioncpp) — Text-to-image (general)
 - [stable-diffusion.cpp](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#stable-diffusioncpp) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [stable-diffusion.cpp](../generation-image-3d-animation/text-to-image-general.md#stable-diffusioncpp) — Text-to-image (general)
 - [stable-fast and Nunchaku (speed engines)](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#stable-fast-and-nunchaku-speed-engines) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
 - [stable-ts](../long-tail-domains/subtitle-generation.md#stable-ts) — Subtitle generation
 - [StableAnimator](../generation-video-music-sound/character-and-pose-driven-animation.md#stableanimator) — Character and pose-driven animation

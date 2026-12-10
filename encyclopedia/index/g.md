@@ -1,6 +1,6 @@
 # G
 
-533 entries. [All letters](../INDEX.md) · [families](../README.md)
+534 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [g2o](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#g2o) — SLAM (live mapping and localisation)
 - [g2o](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#g2o) — Kalman filters and state estimation
@@ -167,9 +167,9 @@
 - [GeostatsPy](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#geostatspy) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
 - [GeoTransformer](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#geotransformer) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [GeoWizard](../vision/surface-normals-and-intrinsic-image-decomposition.md#geowizard) — Surface normals and intrinsic image decomposition
+- [GEPA](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#gepa) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [GEPA](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#gepa) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
 - [GEPA](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#gepa) — Evolutionary and black-box optimisation
-- [GEPA](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#gepa) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [Gepard 1.0](../speech-audio/voice-cloning-and-expressive-speech.md#gepard-10) — Voice cloning and expressive speech
 - [german-sentiment-bert](../documents-text/sentiment-and-emotion-classification.md#german-sentiment-bert) — Sentiment and emotion classification
 - [GestureLSM](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#gesturelsm) — Audio-driven gesture and dance generation
@@ -374,6 +374,7 @@
 - [GPT4All](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#gpt4all) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [GPT4All (LocalDocs)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#gpt4all-localdocs) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [gptel](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#gptel) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
+- [gptme](../agent-frameworks-mcp-local-ai-apps/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#gptme) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [GPTQ and GPTQModel](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#gptq-and-gptqmodel) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [GPy](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#gpy) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
 - [GPyTorch](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#gpytorch) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)

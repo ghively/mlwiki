@@ -284,7 +284,7 @@ Few sub-1B models with clear commercial licences and strong multilingual support
 - **Weak at:** Gemma licence; 4B.
 - **Research note (no link, unverified):** Moderate adoption; Indic-language niche.
 - **Links:** [Hugging Face](https://huggingface.co/Cognitive-Lab/NetraEmbed)
-- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
+- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 4B-it](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#gemma-3-4b-it)
 - **Popularity:** 28 Hugging Face likes · 806 recent downloads · licence on record: gemma
 - **How it works, from the project's page** (picked by a model, not rewritten): “NetraEmbed is a multilingual multimodal embedding model that encodes both visual documents and text queries into single dense vectors.” [source](https://huggingface.co/Cognitive-Lab/NetraEmbed)
 

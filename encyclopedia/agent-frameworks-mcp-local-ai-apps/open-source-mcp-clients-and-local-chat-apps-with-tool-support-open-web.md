@@ -1,6 +1,6 @@
 # Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 
-*Family: [Agent frameworks, MCP & local AI apps](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [Agent frameworks, MCP & local AI apps](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-10*
 
 Chat applications and command-line clients that act as MCP hosts, letting a local or self-hosted model call tools from the MCP servers the user configures.
 
@@ -20,16 +20,19 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 |---|---|---|---|---|---|---|
 | [5ire](#5ire) | tool-app | ? | ? | cpu, nvidia, amd, apple | unclear: sources conflict (GPL-3.0 or a modified Apache-2.0 with non-commercial terms) | maintained |
 | [AnythingLLM](#anythingllm) | tool-app | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [Chatbox](#chatbox) | tool-app | ? | ? | cpu, nvidia, amd, apple | GPL-3.0 for the Community Edition (per the repository listing on awesome.ecosyste.ms); the official build is not open source | active |
 | [Cherry Studio](#cherry-studio) | tool-app | ? | ? | cpu, nvidia, amd, apple | AGPL-3.0 (community edition; a commercial licence is sold separately) | active |
 | [fast-agent](#fast-agent) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Goose](#goose) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Jan](#jan) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 (per the official site; one fork lists AGPL-3.0) | active |
 | [LibreChat](#librechat) | tool-app | ? | ? | cpu, nvidia, amd, apple | unknown | active |
 | [LM Studio](#lm-studio) | tool-app | ? | ? | cpu, nvidia, amd, apple | proprietary freeware (closed source) | active |
+| [LobeChat](#lobechat) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT (per the npm package metadata; the repository licence was not read) | active |
 | [mcp-cli (chrishayuk)](#mcp-cli-chrishayuk) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Msty Studio](#msty-studio) | tool-app | ? | ? | cpu, nvidia, amd, apple | proprietary freeware (closed source) | active |
 | [Open WebUI](#open-webui) | tool-app | ? | ? | cpu, nvidia, amd, apple | Open WebUI License (custom licence; read the licence text) | active |
 | [oterm](#oterm) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [Page Assist](#page-assist) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT License (Mozilla Add-ons listing) | active |
 | [Witsy](#witsy) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [mcphost](#mcphost) | tool-app | ? | ? | cpu, nvidia, amd, apple | unknown | stale |
 
@@ -56,6 +59,16 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **Links:** [Repo](https://github.com/Mintplex-Labs/anything-llm) · [Home](https://docs.anythingllm.com/mcp-compatibility/overview)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49717062)
 - **Popularity:** 68,868 GitHub stars · licence on record: MIT
+
+### Chatbox
+
+**tool-app** · by Chatbox AI · memory need unknown · runs on cpu, nvidia, amd, apple · licence: GPL-3.0 for the Community Edition (per the repository listing on awesome.ecosyste.ms); the official build is not open source · released unknown · active
+
+- **What it does:** Desktop chat client for Windows, macOS and Linux that can connect to a local Ollama server as well as to hosted model APIs.
+- **Good at:** A native desktop app, with a published guide for connecting it to an Ollama server on another machine.
+- **Weak at:** Only the Community Edition is open source. The official GitHub repository could not be opened from the session used for this check, so the licence comes from a listing.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/chatboxai/chatbox) · [Home](https://chatboxai.app)
 
 ### Cherry Studio
 
@@ -121,6 +134,16 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **Links:** [Home](https://lmstudio.ai/docs/app/mcp)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50821670) · [2](https://news.ycombinator.com/item?id=50821659) · [3](https://news.ycombinator.com/item?id=50760997) · [4](https://news.ycombinator.com/item?id=50759426)
 
+### LobeChat
+
+**tool-app** · by LobeHub · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT (per the npm package metadata; the repository licence was not read) · released unknown · active
+
+- **What it does:** Self-hosted chat workspace that can connect many model providers, MCP tools, memory and a knowledge base, according to the project site.
+- **Good at:** Broad feature set in one app, covering model providers, MCP tool connections, memory and a knowledge base.
+- **Weak at:** A large application with many features, so it is heavier to run than a single-purpose desktop chat client. The licence conflicts across comparison pages, so the repository LICENSE file should be read before redistributing.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/lobehub/lobe-chat) · [Home](https://lobehub.com)
+
 ### mcp-cli (chrishayuk)
 
 **tool-app** · by chrishayuk (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-12 · active
@@ -162,6 +185,16 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 - **Weak at:** Terminal interface only; tool use still depends on the model's function-calling ability.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/ggozad/oterm) · [Home](https://pypi.org/project/oterm/)
+
+### Page Assist
+
+**tool-app** · by n4ze3m · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT License (Mozilla Add-ons listing) · released unknown · active
+
+- **What it does:** Browser extension that uses locally running AI models to assist with web browsing, with a web UI for chatting with those models.
+- **Good at:** Installs as a browser add-on, with no separate server application to set up for basic use.
+- **Weak at:** Built around the browser session, so it is not a general agent or tool host. The listing was last updated on 2026-12-07.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/n4ze3m/page-assist) · [Home](https://addons.mozilla.org/firefox/addon/page-assist)
 
 ### Witsy
 

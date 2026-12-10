@@ -1,6 +1,6 @@
 # Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 
-*Family: [Agent frameworks, MCP & local AI apps](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [Agent frameworks, MCP & local AI apps](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-10*
 
 Defines how agents find each other and exchange tasks (A2A, ACP, ANP, LMOS, AGNTCY), and how agent backends stream events to user interfaces (AG-UI) or to code editors (Agent Client Protocol).
 
@@ -22,6 +22,7 @@ No single protocol covers identity, discovery, task exchange and UI events toget
 | [@ag-ui/core (AG-UI TypeScript definitions)](#ag-uicore-ag-ui-typescript-definitions) | library | 0.1 GB | ≤16 GB | cpu | MIT | active |
 | [@agentclientprotocol/sdk (ACP TypeScript SDK)](#agentclientprotocolsdk-acp-typescript-sdk) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | active |
 | [a2a-sdk (A2A Python SDK)](#a2a-sdk-a2a-python-sdk) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 (per the Linux Foundation project announcement; the PyPI licence field is empty) | active |
+| [A2UI (Google agent-to-UI protocol)](#a2ui-google-agent-to-ui-protocol) | library | ? | ? | cpu | Apache-2.0 (per the Google Developers Blog post) | active |
 | [AG-UI protocol (ag-ui-protocol Python SDK)](#ag-ui-protocol-ag-ui-protocol-python-sdk) | library | 0.1 GB | ≤16 GB | cpu | MIT (per the project's npm package and summary) | active |
 | [Agent Client Protocol (ACP, Zed Industries)](#agent-client-protocol-acp-zed-industries) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 (per the TypeScript SDK's npm licence; the specification repository was not opened) | active |
 | [Agent Network Protocol (ANP) SDK, AgentConnect (anp)](#agent-network-protocol-anp-sdk-agentconnect-anp) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 (per the PyPI metadata; the project's own summary says MIT, so check the repository) | active |
@@ -76,6 +77,16 @@ No single protocol covers identity, discovery, task exchange and UI events toget
 - **What people say:** One commenter tracks the SDK's download counts and says they trail MCP's by a wide margin, though enterprises tend to make agents A2A compatible to use them on orchestration platforms.
 - **Links:** [Home](https://pypi.org/project/a2a-sdk/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48593380)
+
+### A2UI (Google agent-to-UI protocol)
+
+**library** · by Google · memory need unknown · runs on cpu · licence: Apache-2.0 (per the Google Developers Blog post) · released 2025-12 · active
+
+- **What it does:** Declarative format in which an agent sends JSON that describes a user interface, and the client draws it from a pre-approved component catalogue rather than running code supplied by the agent.
+- **Good at:** The client only renders components it already trusts, so the agent does not ship executable UI code.
+- **Weak at:** A format, not a runtime. The launch post describes format v0.8, and the sources read do not settle the current release status, so check the project's own release notes before relying on a version.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)
 
 ### AG-UI protocol (ag-ui-protocol Python SDK)
 

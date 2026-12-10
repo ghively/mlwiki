@@ -1,6 +1,6 @@
 # T
 
-531 entries. [All letters](../INDEX.md) · [families](../README.md)
+533 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [t-SNE (method)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#t-sne-method) — Clustering and dimensionality reduction
 - [t0 (alpha, beta, gamma)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#t0-alpha-beta-gamma) — Time-series foundation models (zero-shot forecasting)
@@ -104,6 +104,7 @@
 - [Technical indicators plus gradient boosting (LightGBM, XGBoost)](../time-series-tabular-classic-ml/financial-candlestick-models.md#technical-indicators-plus-gradient-boosting-lightgbm-xgboost) — Financial candlestick models
 - [Telemanom](../security-ops/metric-anomaly-detection.md#telemanom) — Metric anomaly detection
 - [Telemanom (LSTM anomaly detection)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#telemanom-lstm-anomaly-detection) — Time-series anomaly, imputation and classification
+- [TeleOCR](../runtimes-tooling-serving/document-ocr-and-parsing-small-vlms.md#teleocr) — Document OCR and parsing (small VLMs)
 - [telfhash](../security-ops/fuzzy-and-similarity-hashing.md#telfhash) — Fuzzy and similarity hashing
 - [Template novelty and rate on Drain output](../security-ops/log-anomaly-detection.md#template-novelty-and-rate-on-drain-output) — Log anomaly detection
 - [tempo-cnn](../speech-audio/beat-tempo-and-downbeat-tracking.md#tempo-cnn) — Beat, tempo and downbeat tracking
@@ -118,8 +119,8 @@
 - [Tencent Yuanbao Reranker (0.4B / 0.6B / 2B)](../tiny-tinyml-on-device/tiny-rerankers.md#tencent-yuanbao-reranker-04b--06b--2b) — Tiny rerankers
 - [Tencent Yuanbao Reranker (0.4B to 8B)](../retrieval-embeddings/rerankers.md#tencent-yuanbao-reranker-04b-to-8b) — Rerankers
 - [Tensil](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#tensil) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
-- [TensorBoard](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#tensorboard) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [TensorBoard](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#tensorboard) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [TensorBoard](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#tensorboard) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [TensorFlow](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#tensorflow) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [TensorFlow Federated](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#tensorflow-federated) — Federated and on-device training (Flower, on-device fine-tuning)
 - [TensorFlow GNN](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#tensorflow-gnn) — Graph neural network libraries and toolkits
@@ -168,8 +169,8 @@
 - [TexasSolver](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#texassolver) — Game-tree search engines (chess, Go)
 - [TexasSolver](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#texassolver) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [Texo](../documents-text/math-formula-ocr.md#texo) — Math formula OCR
-- [Text Embeddings Inference (TEI)](../retrieval-embeddings/text-embeddings.md#text-embeddings-inference-tei) — Text embeddings
 - [Text Embeddings Inference (TEI)](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#text-embeddings-inference-tei) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [Text Embeddings Inference (TEI)](../retrieval-embeddings/text-embeddings.md#text-embeddings-inference-tei) — Text embeddings
 - [Text Generation Inference (TGI)](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#text-generation-inference-tgi) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [text-dedup](../documents-text/text-corpus-deduplication-and-quality-filtering-pipelines-datatrove-te.md#text-dedup) — Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)
 - [Text-Grab](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#text-grab) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
@@ -454,6 +455,7 @@
 - [TriMap](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#trimap) — Clustering and dimensionality reduction
 - [Trimesh](../generation-image-3d-animation/printable-watertight-3d-generation.md#trimesh) — Printable (watertight) 3D generation
 - [Trimesh](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#trimesh) — Mesh repair, remeshing and retopology
+- [Trinity Mini (Arcee AI, 26B MoE)](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#trinity-mini-arcee-ai-26b-moe) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [TriplaneGaussian](../generation-image-3d-animation/image-to-gaussian-splat.md#triplanegaussian) — Image-to-Gaussian splat
 - [Triple extractors for graph memory (Triplex, REBEL, ReLiK)](../agents-safety/memory-extraction-and-query-expansion.md#triple-extractors-for-graph-memory-triplex-rebel-relik) — Memory extraction and query expansion
 - [Triplex](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#triplex) — Entity linking and knowledge-graph triple extraction
@@ -523,8 +525,8 @@
 - [TxGemma (2B / 9B predict and chat)](../mid-size-single-job-llms/chemistry-llms.md#txgemma-2b--9b-predict-and-chat) — Chemistry LLMs
 - [TxGemma 27B predict/chat (Q4_K_M)](../science-bio-medical/molecular-property-prediction.md#txgemma-27b-predictchat-q4_k_m) — Molecular property prediction
 - [TxGemma 2B and 9B (predict)](../science-bio-medical/molecular-property-prediction.md#txgemma-2b-and-9b-predict) — Molecular property prediction
-- [txtai](../tiny-tinyml-on-device/hash-embeddings.md#txtai) — Hash embeddings
 - [txtai](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#txtai) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
+- [txtai](../tiny-tinyml-on-device/hash-embeddings.md#txtai) — Hash embeddings
 - [txtai (keyword and hybrid indexes)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#txtai-keyword-and-hybrid-indexes) — Classic keyword search ranking (BM25)
 - [txtai (late-interaction support)](../retrieval-embeddings/late-interaction-retrieval-colbert.md#txtai-late-interaction-support) — Late-interaction retrieval (ColBERT)
 - [TypeScript SDK (@modelcontextprotocol/sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#typescript-sdk-modelcontextprotocolsdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)

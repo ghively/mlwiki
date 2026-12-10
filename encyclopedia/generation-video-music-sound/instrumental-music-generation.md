@@ -44,7 +44,7 @@ Genre range and mix quality still trail the closed tools; there are few permissi
 - **Weak at:** A field report says every melody needs a named lead instrument listed first; critics say it defaults to ambient and pop on harder genres.
 - **What people say:** The 8 GB AMD field report did blind tests against Stable Audio 3 and found the lead-instrument rule matters; a Hugging Face commenter said Stable Audio 3 handles dubstep better.
 - **Links:** [Hugging Face](https://huggingface.co/ACE-Music/Ace-Step1.5) · [Repo](https://github.com/ACE-Step/ACE-Step-1.5)
-- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../generation-video-music-sound/song-generation-with-vocals.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
+- **Family** (as declared on Hugging Face): others here built on it: [acestep.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#acestepcpp), [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages)
 - **Discussion:** [1](https://huggingface.co/ACE-Music/Ace-Step1.5/discussions/31) · [2](https://huggingface.co/MiniMaxAI/MiniMax-Music3/discussions/4)
 - **Popularity:** 15,425 GitHub stars · 997 Hugging Face likes · 107,439 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47051106) · [2](https://news.ycombinator.com/item?id=50641138)

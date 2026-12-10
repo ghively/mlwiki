@@ -1,6 +1,6 @@
 # C
 
-661 entries. [All letters](../INDEX.md) · [families](../README.md)
+664 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [C# SDK (ModelContextProtocol NuGet)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#c-sdk-modelcontextprotocol-nuget) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
@@ -183,6 +183,7 @@
 - [Chat-Titles-230M](../documents-text/tiny-title-generation.md#chat-titles-230m) — Tiny title generation
 - [Chat-Titles-230M](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#chat-titles-230m) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [Chat2DB-SQL-7B](../documents-text/text-to-sql.md#chat2db-sql-7b) — Text-to-SQL
+- [Chatbox](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#chatbox) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [chatgpt-subtitle-translator](../long-tail-domains/subtitle-translation-and-matching.md#chatgpt-subtitle-translator) — Subtitle translation and matching
 - [chatgpt_paraphraser_on_T5_base](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#chatgpt_paraphraser_on_t5_base) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
 - [ChatMusician](../generation-video-music-sound/text-to-midi-and-symbolic-music.md#chatmusician) — Text-to-MIDI and symbolic music
@@ -469,6 +470,7 @@
 - [ComfyUI-See-through](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#comfyui-see-through) — 2D puppet rigging (Live2D-style)
 - [ComfyUI-WanVideoWrapper](../generation-video-music-sound/character-and-pose-driven-animation.md#comfyui-wanvideowrapper) — Character and pose-driven animation
 - [comma worldmodel-4B](../robotics-games-simulation/world-models-and-interactive-video.md#comma-worldmodel-4b) — World models and interactive video
+- [Command R7B (Cohere Labs, 8B)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#command-r7b-cohere-labs-8b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [commit-message-quality-codebert](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#commit-message-quality-codebert) — Commit message and PR review models
 - [commitlint, Commitizen and git-cliff](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#commitlint-commitizen-and-git-cliff) — Commit message and PR review models
 - [Common Crawl](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#common-crawl) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
@@ -625,6 +627,7 @@
 - [CTranslate2](../long-tail-domains/subtitle-translation-and-matching.md#ctranslate2) — Subtitle translation and matching
 - [CTranslate2](../tiny-tinyml-on-device/on-device-translation.md#ctranslate2) — On-device translation
 - [ctxl-rerank-v2-instruct-multilingual](../retrieval-embeddings/rerankers.md#ctxl-rerank-v2-instruct-multilingual) — Rerankers
+- [Cua (cua SDK)](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#cua-cua-sdk) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Cube 3D v0.5](../generation-image-3d-animation/text-to-3d.md#cube-3d-v05) — Text-to-3D
 - [CubePart](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#cubepart) — Part-aware and artist-style meshes
 - [CubiCasa5K model and dataset](../vision/floor-plan-raster-parsing.md#cubicasa5k-model-and-dataset) — Floor-plan raster parsing

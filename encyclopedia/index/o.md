@@ -158,8 +158,8 @@
 - [Open EDA verification loop (Icarus Verilog, Yosys, Verilator)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#open-eda-verification-loop-icarus-verilog-yosys-verilator) — Hardware description (Verilog/RTL) coders
 - [Open Food Facts product-photo models (price tags, logos, nutrition tables)](../long-tail-domains/retail-product-recognition-and-shelf-analytics.md#open-food-facts-product-photo-models-price-tags-logos-nutrition-tables) — Retail product recognition and shelf analytics
 - [Open Graph Benchmark (OGB)](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#open-graph-benchmark-ogb) — Graph neural network libraries and toolkits
-- [Open Interpreter](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#open-interpreter) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [Open Interpreter](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#open-interpreter) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
+- [Open Interpreter](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#open-interpreter) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [Open JTalk via pyopenjtalk](../speech-audio/classic-speech-synthesis.md#open-jtalk-via-pyopenjtalk) — Classic speech synthesis
 - [Open Korean Text (Okt)](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#open-korean-text-okt) — Morphological analysers and language-specific tokenisers
 - [Open Model Zoo (OpenVINO)](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#open-model-zoo-openvino) — Vendor model zoos and edge-device catalogs
@@ -172,8 +172,8 @@
 - [Open Quartz Solar Forecast](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#open-quartz-solar-forecast) — Solar PV and home-energy forecasting
 - [Open Reaction Database schema (ord-schema)](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#open-reaction-database-schema-ord-schema) — Retrosynthesis and reaction prediction
 - [Open Vision Banana](../generation-image-3d-animation/image-editing-and-inpainting.md#open-vision-banana) — Image editing and inpainting
-- [Open WebUI](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#open-webui) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Open WebUI](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#open-webui) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
+- [Open WebUI](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#open-webui) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Open WebUI task model](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#open-webui-task-model) — Background task models for chat apps
 - [Open WebUI task model (chat titles and tags)](../documents-text/tiny-title-generation.md#open-webui-task-model-chat-titles-and-tags) — Tiny title generation
 - [open-appsec](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#open-appsec) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)

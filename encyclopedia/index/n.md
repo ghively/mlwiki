@@ -1,6 +1,6 @@
 # N
 
-351 entries. [All letters](../INDEX.md) · [families](../README.md)
+353 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [n8n](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#n8n) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
@@ -13,6 +13,7 @@
 - [nano-agent-core](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#nano-agent-core) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
 - [nano-graphrag](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#nano-graphrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [nano-trm and other TRM re-implementations](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#nano-trm-and-other-trm-re-implementations) — Tiny recursive puzzle solvers
+- [nanobot](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#nanobot) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
 - [Nanobrowser](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#nanobrowser) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [nanochat](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanochat) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
 - [nanochat d32](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#nanochat-d32) — Tiny language models (100-600M)
@@ -174,6 +175,7 @@
 - [newspaper4k](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#newspaper4k) — Web main-content extraction and boilerplate removal
 - [Newton](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#newton) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
 - [Nexmon CSI](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#nexmon-csi) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
+- [Next-generation reservoir computing (Gauthier et al., 2021)](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#next-generation-reservoir-computing-gauthier-et-al-2021) — Reservoir computing and echo state networks (reservoirpy)
 - [Nextcloud Face Recognition](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#nextcloud-face-recognition) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
 - [Nextcloud local AI ExApps (llm2, stt_whisper2, translate2, context_chat)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#nextcloud-local-ai-exapps-llm2-stt_whisper2-translate2-context_chat) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
 - [Nextcloud Recognize](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#nextcloud-recognize) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
@@ -328,8 +330,8 @@
 - [NVIDIA Lidar_AI_Solution (CUDA-PointPillars, CUDA-BEVFusion)](../vision/3d-lidar-object-detection.md#nvidia-lidar_ai_solution-cuda-pointpillars-cuda-bevfusion) — 3D lidar object detection
 - [NVIDIA Merlin (NVTabular, Models, Systems)](../time-series-tabular-classic-ml/recommender-systems.md#nvidia-merlin-nvtabular-models-systems) — Recommender systems
 - [NVIDIA Model Optimizer](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#nvidia-model-optimizer) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
-- [NVIDIA Model Optimizer (ModelOpt)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#nvidia-model-optimizer-modelopt) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [NVIDIA Model Optimizer (ModelOpt)](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#nvidia-model-optimizer-modelopt) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [NVIDIA Model Optimizer (ModelOpt)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#nvidia-model-optimizer-modelopt) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [NVIDIA NeMo clustering / MSDD diarizer (with TitaNet)](../speech-audio/speaker-diarization-who-spoke-when.md#nvidia-nemo-clustering--msdd-diarizer-with-titanet) — Speaker diarization (who spoke when)
 - [NVIDIA NeMo Forced Aligner (NFA)](../speech-audio/forced-alignment.md#nvidia-nemo-forced-aligner-nfa) — Forced alignment
 - [NVIDIA Nemotron 3 Nano 30B-A3B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#nvidia-nemotron-3-nano-30b-a3b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)

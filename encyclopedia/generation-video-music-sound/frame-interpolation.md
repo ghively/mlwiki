@@ -81,7 +81,7 @@ No open model handles animation timing (holds, ones/twos) or fast occluding moti
 - **Weak at:** Only usable with LTX latents, not arbitrary video.
 - **Research note (no link, unverified):** Mentioned in the model-card checkpoint table; few external opinions.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-2.3)
-- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B distilled (GGUF Q4_0)](../generation-video-music-sound/joint-video-audio-generation.md#ltx-23-22b-distilled-gguf-q4_0)
+- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B (UD-Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#ltx-23-22b-ud-q4_k_m-gguf)
 - **Popularity:** 2,038 Hugging Face likes · 962,451 recent downloads · licence on record: other
 
 ### Optical-flow warping (OpenCV Farneback / DIS)

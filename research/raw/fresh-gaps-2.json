@@ -1,0 +1,242 @@
+{
+ "chunk": "fresh-gaps-2",
+ "family": "General-purpose local LLMs",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "General-purpose small chat and reasoning LLMs (1-14B)",
+   "entries": [
+    {
+     "params": "16B total, about 1.4B activated per token (MoE)",
+     "footprint_gb": 9.8,
+     "people_say": "",
+     "community_links": [],
+     "name": "Ling-mini-2.0 (inclusionAI, 16B MoE)",
+     "org": "inclusionAI",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Instruction-tuned mixture-of-experts text model from the Ling 2.0 family. The model card gives 16B total parameters with 1.4B activated per input token, and describes training on more than 20T tokens followed by supervised fine-tuning and reinforcement learning.",
+     "good_at": "General chat and instruction following at the cost of a model with about 1.4B active parameters, once quantized to fit a 16 GB machine.",
+     "weak_at": "Bf16 weights are about 32 GB, above the tier, so a 4-bit build is needed. The runtime must support the BailingMoeV2 architecture listed in the model configuration.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/Ling-mini-2.0"
+     }
+    },
+    {
+     "params": "16B total, about 1.4B activated per token (MoE)",
+     "footprint_gb": 9.8,
+     "people_say": "",
+     "community_links": [],
+     "name": "Ring-mini-2.0 (inclusionAI, 16B MoE reasoning)",
+     "org": "inclusionAI",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Reasoning-oriented sibling of Ling-mini-2.0, built on the Ling 2.0 architecture and further trained with long chain-of-thought supervised fine-tuning and reinforcement learning. The model card names logical reasoning, code and mathematics as its focus, with a 128K context window.",
+     "good_at": "Multi-step reasoning, code and maths prompts on modest hardware, given the small active parameter count.",
+     "weak_at": "Reasoning traces make responses long, so latency is higher than for a chat model of the same size. Bf16 weights are about 32 GB, so a 4-bit build is needed. The runtime must support the BailingMoeV2 architecture.",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/Ring-mini-2.0"
+     }
+    },
+    {
+     "params": "3.2B hybrid Transformer and Mamba state-space model",
+     "footprint_gb": 7.7,
+     "people_say": "",
+     "community_links": [],
+     "name": "AI21 Jamba Reasoning 3B",
+     "org": "AI21 Labs",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 per the Hub tag; the model card names the Jamba Open Model License as its licence",
+     "released": "2025-10",
+     "status": "stale",
+     "does": "Small reasoning model that combines Transformer attention layers with Mamba state-space layers. The model card describes efficient sequence processing and very long context handling.",
+     "good_at": "Long-context reasoning on small hardware, since the card says the hybrid layout reduces memory overhead.",
+     "weak_at": "The runtime must support the Jamba hybrid architecture. The Hub repository has not changed since October 2025. Benchmark charts on the card are the vendor's own and were not checked here.",
+     "links": {
+      "hf": "https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B"
+     }
+    },
+    {
+     "params": "7.5B dense",
+     "footprint_gb": 18.0,
+     "people_say": "",
+     "community_links": [],
+     "name": "Hunyuan-7B-Instruct (Tencent, dense 7B)",
+     "org": "Tencent",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Tencent Hunyuan Community License Agreement (custom licence; it excludes the European Union, the United Kingdom and South Korea)",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "Dense instruction-tuned model from Tencent's Hunyuan line, built on the Hunyuan-7B-Pretrain base. The Hub configuration names the HunYuanDenseV1 architecture.",
+     "good_at": "A single-GPU dense 7B instruction model with a simple architecture for local chat and text tasks.",
+     "weak_at": "The licence excludes the EU, UK and South Korea and needs its own check before use. The Hub repository has not changed since September 2025.",
+     "links": {
+      "hf": "https://huggingface.co/tencent/Hunyuan-7B-Instruct"
+     }
+    },
+    {
+     "params": "8B dense",
+     "footprint_gb": 19.3,
+     "people_say": "",
+     "community_links": [],
+     "name": "Command R7B (Cohere Labs, 8B)",
+     "org": "Cohere Labs",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "CC-BY-NC-4.0 (non-commercial use only; the Hub repository is gated and needs an access request)",
+     "released": "2024-12",
+     "status": "stale",
+     "does": "Dense 8B instruction-tuned text model from Cohere Labs. The Hub configuration names the Cohere2ForCausalLM architecture.",
+     "good_at": "Compact local text generation at the 8B size, where non-commercial terms are acceptable.",
+     "weak_at": "Non-commercial licence, and the weights need an access request on Hugging Face. Bf16 weights are about 16 GB, so the footprint figure assumes full precision. The Hub repository was last updated in October 2025.",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024"
+     }
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)",
+   "entries": [
+    {
+     "params": "26B total, about 3B active per token (MoE)",
+     "footprint_gb": 15.7,
+     "people_say": "",
+     "community_links": [],
+     "name": "Trinity Mini (Arcee AI, 26B MoE)",
+     "org": "Arcee AI",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "OpenMDW-1.1 (per the LICENSE file in the repository; the Hub tag reads other)",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "Arcee AI's 26B mixture-of-experts model with about 3B active parameters, the medium size in its Trinity family of open-weight models. The model card describes it as tuned for reasoning and lists support for English and ten other languages.",
+     "good_at": "Reasoning and tool-use style prompts on a 24 GB GPU or a 32 GB unified-memory machine, once quantized. The card lists a multilingual range of languages.",
+     "weak_at": "Full-precision weights are about 52 GB, above the tier, so the footprint figure assumes a 4-bit build. The OpenMDW-1.1 terms should be read before commercial use.",
+     "links": {
+      "hf": "https://huggingface.co/arcee-ai/Trinity-Mini"
+     }
+    },
+    {
+     "params": "21.9B total, about 3B active per token (MoE)",
+     "footprint_gb": 13.2,
+     "people_say": "",
+     "community_links": [],
+     "name": "ERNIE-4.5-21B-A3B-PT (Baidu, text MoE)",
+     "org": "Baidu",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "stale",
+     "does": "Text mixture-of-experts checkpoint from Baidu's ERNIE 4.5 family with 21B total parameters and about 3B active per token. The model card lists English and Chinese.",
+     "good_at": "English and Chinese text generation where a model with about 3B active parameters is wanted for speed.",
+     "weak_at": "Bf16 weights are about 44 GB, above the tier, so a 4-bit build is needed. Text only. The Hub repository was last updated in November 2025.",
+     "links": {
+      "hf": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT"
+     }
+    },
+    {
+     "params": "21B dense",
+     "footprint_gb": 12.5,
+     "people_say": "",
+     "community_links": [],
+     "name": "Reka Flash 3 (21B)",
+     "org": "Reka AI",
+     "kind": "neural-model",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "General-purpose reasoning model with 21B parameters, trained from scratch on synthetic and public data for supervised fine-tuning, followed by reinforcement learning. The model card says it is released in a Llama-compatible format.",
+     "good_at": "Because of the Llama-compatible format, existing Llama-based runtimes can load it without special code. The card positions it for low-latency and on-device deployment.",
+     "weak_at": "Bf16 weights are about 42 GB, above the tier, so a 4-bit build is needed. The Hub repository has not changed since March 2025.",
+     "links": {
+      "hf": "https://huggingface.co/RekaAI/reka-flash-3"
+     }
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)",
+   "entries": [
+    {
+     "params": "n/a (server, not a model)",
+     "footprint_gb": null,
+     "people_say": "",
+     "community_links": [],
+     "name": "Llama Stack (Meta, OpenAI-compatible API server)",
+     "org": "Meta",
+     "kind": "tool-app",
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Open-source Python server with an OpenAI-compatible API and pluggable providers for models and infrastructure, as described in its PyPI metadata. The latest release on PyPI is 0.7.3, uploaded in July 2026.",
+     "good_at": "One API in front of several local or self-hosted inference back ends, so client code can stay the same when the serving stack changes.",
+     "weak_at": "It is a serving layer and needs a model provider behind it. The provider list changes between releases, so pinning a version is advisable.",
+     "links": {
+      "home": "https://pypi.org/project/llama-stack/",
+      "repo": "https://github.com/llamastack/llama-stack"
+     }
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

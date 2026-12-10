@@ -1,6 +1,6 @@
 # MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 
-*Family: [Agent frameworks, MCP & local AI apps](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [Agent frameworks, MCP & local AI apps](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-10*
 
 Libraries, servers and proxies that let an AI application expose tools to a model, move MCP traffic between transports, route it through one gateway, and inspect or scan MCP servers.
 
@@ -32,6 +32,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 | [MCP TypeScript SDK (@modelcontextprotocol/sdk)](#mcp-typescript-sdk-modelcontextprotocolsdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [mcp-proxy (sparfenyuk)](#mcp-proxy-sparfenyuk) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [mcp-remote](#mcp-remote) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [mcp-use](#mcp-use) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [mcpo (MCP-to-OpenAPI proxy)](#mcpo-mcp-to-openapi-proxy) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Snyk Agent Scan (formerly mcp-scan)](#snyk-agent-scan-formerly-mcp-scan) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [ToolHive](#toolhive) | tool-app | ? | ? | cpu, nvidia, amd, apple | unknown | active |
@@ -182,6 +183,16 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 - **What people say:** Commenters use mcp-remote to connect stdio-only clients to remote servers. One calls bearer tokens through it the pragmatic route past early OAuth hurdles. Setup trips people up: a common fix is adding the /mcp path to the server URL when a client shows it is not connected.
 - **Links:** [Repo](https://github.com/punkpeye/mcp-remote) · [Home](https://registry.npmjs.org/mcp-remote)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48169879) · [2](https://news.ycombinator.com/item?id=45148779) · [3](https://news.ycombinator.com/item?id=45148770)
+
+### mcp-use
+
+**library** · by mcp-use · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-03 · active
+
+- **What it does:** Python library for connecting any language model to MCP servers and building MCP agents and clients. The same project also publishes a TypeScript version.
+- **Good at:** Giving a local model tool access to several MCP servers in one agent loop.
+- **Weak at:** The sandboxed execution of MCP servers described in its docs uses E2B cloud infrastructure, so that feature is not local. Requires Python 3.11 or newer.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/mcp-use/mcp-use) · [Home](https://docs.mcp-use.com/)
 
 ### mcpo (MCP-to-OpenAPI proxy)
 

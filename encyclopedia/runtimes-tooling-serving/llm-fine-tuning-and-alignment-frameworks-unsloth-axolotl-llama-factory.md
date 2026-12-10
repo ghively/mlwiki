@@ -1,6 +1,6 @@
 # LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 
-*Family: [Runtimes, tooling & serving](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [Runtimes, tooling & serving](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-10*
 
 Trains or adapts an open-weight language model on new data, through supervised tuning, adapter methods such as LoRA, preference optimisation or reinforcement learning, using a library, a config-driven CLI or a web UI.
 
@@ -34,6 +34,7 @@ Most high-throughput paths still need NVIDIA GPUs, and AMD and Apple support var
 | [verl (Volcano Engine Reinforcement Learning for LLMs)](#verl-volcano-engine-reinforcement-learning-for-llms) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [AutoTrain Advanced](#autotrain-advanced) | tool-app | ? | ? | nvidia, cpu | Apache-2.0 | stale |
 | [torchtune](#torchtune) | library | ? | ? | nvidia, cpu | BSD-3-Clause | stale |
+| [XTuner](#xtuner) | library | ? | ? | nvidia | Apache-2.0 | stale |
 
 ## Entries
 
@@ -210,6 +211,16 @@ Most high-throughput paths still need NVIDIA GPUs, and AMD and Apple support var
 - **What people say:** One commenter recommends torchtune for fine-tuning LLMs in memory-constrained setups, saying it can run on a single consumer GPU.
 - **Links:** [Repo](https://github.com/meta-pytorch/torchtune) · [Paper](https://arxiv.org/abs/2605.21442) · [Home](https://pytorch.org/torchtune/main/index.html)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=41690788)
+
+### XTuner
+
+**library** · by InternLM (XTuner contributors) · memory need unknown · runs on nvidia · licence: Apache-2.0 · released unknown · stale
+
+- **What it does:** Python toolkit for fine-tuning language models and vision-language models. Supports LoRA, QLoRA and full-parameter training, and LLaVA-style multimodal training, with DeepSpeed for multi-GPU runs.
+- **Good at:** Covers text-only and image-plus-text fine-tuning in one toolkit, with configs for several open model families.
+- **Weak at:** The last PyPI upload is 11 July 2025 (version 0.2.0), so it may not track newer model families. The project's own examples are written for CUDA GPUs.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://pypi.org/project/xtuner/)
 
 ## Where to watch
 

@@ -1,6 +1,6 @@
 # Q
 
-288 entries. [All letters](../INDEX.md) · [families](../README.md)
+289 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Q-Align / OneAlign](../long-tail-domains/photo-quality-metrics.md#q-align--onealign) — Photo quality metrics
 - [Q-Align / OneAlign](../vision/aesthetic-scoring-and-photo-culling.md#q-align--onealign) — Aesthetic scoring and photo culling
@@ -57,6 +57,7 @@
 - [Qwen Code](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#qwen-code) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [Qwen Code and Mistral Vibe](../mid-size-single-job-llms/small-coding-agents.md#qwen-code-and-mistral-vibe) — Small coding agents
 - [qwen-32B-legal (Q4_K_M)](../mid-size-single-job-llms/legal-llms.md#qwen-32b-legal-q4_k_m) — Legal LLMs
+- [Qwen-Agent](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#qwen-agent) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [Qwen-Audio-3.1-Jev-Tiny](../speech-audio/audio-question-decision-models.md#qwen-audio-31-jev-tiny) — Audio question ("decision") models
 - [Qwen-Image](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#qwen-image) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
 - [Qwen-Image (original / 2512)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-original--2512) — Text-to-image (general)

@@ -1,6 +1,6 @@
 # H
 
-297 entries. [All letters](../INDEX.md) · [families](../README.md)
+299 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
@@ -248,6 +248,7 @@
 - [Hunspell and SymSpell](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#hunspell-and-symspell) — Classic NLP pipelines
 - [Hunyuan PromptEnhancer (7B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#hunyuan-promptenhancer-7b) — Prompt enhancers and text-encoder LLMs for image and video generators
 - [Hunyuan-0.5B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#hunyuan-05b-instruct) — Tiny language models (100-600M)
+- [Hunyuan-7B-Instruct (Tencent, dense 7B)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#hunyuan-7b-instruct-tencent-dense-7b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [Hunyuan-GameCraft-1.0](../robotics-games-simulation/world-models-and-interactive-video.md#hunyuan-gamecraft-10) — World models and interactive video
 - [Hunyuan-MT-7B](../documents-text/machine-translation.md#hunyuan-mt-7b) — Machine translation
 - [Hunyuan3D 2.1 (shape + texture)](../vision/image-to-3d-single-object.md#hunyuan3d-21-shape--texture) — Image-to-3D (single object)
@@ -259,6 +260,7 @@
 - [Hunyuan3D-2mv (multi-view shape conditioning)](../generation-image-3d-animation/multi-view-and-turnaround-image-generation-for-3d-pipelines.md#hunyuan3d-2mv-multi-view-shape-conditioning) — Multi-view and turnaround image generation for 3D pipelines
 - [Hunyuan3D-Part (P3-SAM + X-Part)](../vision/image-to-3d-single-object.md#hunyuan3d-part-p3-sam--x-part) — Image-to-3D (single object)
 - [Hunyuan3D-Part (P3-SAM and X-Part)](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#hunyuan3d-part-p3-sam-and-x-part) — Part-aware and artist-style meshes
+- [HunyuanImage 2.1](../runtimes-tooling-serving/text-to-image-general.md#hunyuanimage-21) — Text-to-image (general)
 - [HunyuanOCR 1.5](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#hunyuanocr-15) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [HunyuanOCR-1.5](../documents-text/document-ocr-and-parsing-small-vlms.md#hunyuanocr-15) — Document OCR and parsing (small VLMs)
 - [HunyuanVideo 1.5](../generation-video-music-sound/text-to-video.md#hunyuanvideo-15) — Text-to-video

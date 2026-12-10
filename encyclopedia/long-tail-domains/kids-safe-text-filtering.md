@@ -196,7 +196,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **Weak at:** Reasoning mode adds latency; licence is NVIDIA's, not OSI.
 - **Research note (no link, unverified):** Under two thousand monthly downloads; used in NeMo Guardrails style stacks, little forum talk.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model)
+- **Family** (as declared on Hugging Face): fine-tuned from [Gemma 3 4B-it](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#gemma-3-4b-it)
 - **Popularity:** 31 Hugging Face likes · 1,768 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Its primary use case is to serve as a customizable, high-performance classifier to enforce content safety and adherence to specific guidelines.” [source](https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B)
 

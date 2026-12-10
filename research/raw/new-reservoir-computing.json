@@ -1,0 +1,184 @@
+{
+ "chunk": "new-reservoir-computing",
+ "family": "Neural networks and graph learning",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Reservoir computing and echo state networks (reservoirpy)",
+   "family": "Neural networks and graph learning",
+   "does": "Trains recurrent dynamical systems in which a large fixed random recurrent layer (the reservoir) turns an input sequence into rich internal states, and only a linear readout is fitted, usually by ridge regression or another closed-form solver. Used for time-series forecasting, classification of sequences, control signals and chaotic-system modelling.",
+   "uses": [
+    "Forecasting chaotic or noisy time series on a laptop CPU",
+    "Sequence classification and signal labelling with a small trained readout",
+    "Learning models of dynamical systems from measured data",
+    "Online or incremental readout training on streaming signals",
+    "Teaching and prototyping recurrent-network ideas without backpropagation through time"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Echo state networks date from 2001 and liquid state machines from 2002, so the core ideas are long established. Reservoir computing is now a settled method family with several open Python and Julia libraries; the most actively released one in this list is reservoirpy, whose latest PyPI release is from November 2026. Recent work pushes the same idea into next-generation reservoir computing, where the reservoir is replaced by explicit nonlinear feature maps of time-delayed inputs, which removes most of the random hyperparameters. Physical reservoirs built from photonic, spintronic, mechanical or other material substrates are an active research area with review literature, but this survey did not find an open, locally installable toolkit for them. Pure software reservoirs remain the practical option on ordinary hardware.",
+   "gap": "No open toolkit was verified for building physical or hardware reservoirs from a lab substrate, and most libraries do not run on dedicated neuromorphic hardware. Benchmark comparisons between reservoir readouts and gated recurrent networks on large real datasets are scarce in the libraries' own documentation. Maintenance is uneven: several packages were last released years ago.",
+   "watch": [
+    "https://reservoirpy.readthedocs.io/en/latest/index.html",
+    "https://pypi.org/project/reservoirpy/",
+    "https://docs.sciml.ai/ReservoirComputing/stable/",
+    "https://pyrcn.readthedocs.io/",
+    "https://arxiv.org/abs/2106.07688",
+    "https://arxiv.org/abs/1808.04962"
+   ],
+   "entries": [
+    {
+     "name": "reservoirpy",
+     "org": "Xavier Hinaut and contributors (PyPI author field lists INRIA address)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-01",
+     "status": "active",
+     "does": "Python library for building echo state networks and other reservoir computing architectures, with reservoir and readout nodes that can be combined into graphs. Includes readout training, and optional extras add hyperparameter search and JAX support.",
+     "good_at": "Quick construction of echo state networks for time-series forecasting and classification, with a readable graph-of-nodes API.",
+     "weak_at": "Focused on echo state networks, so it is not a general deep learning framework. Optional extras such as hyperparameter search and JAX support need separate installation.",
+     "people_say": "",
+     "links": {
+      "home": "https://reservoirpy.readthedocs.io/en/latest/index.html",
+      "repo": "https://github.com/reservoirpy/reservoirpy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyRCN",
+     "org": "Peter Steiner (PyPI contact address; repository under PlasmaControl on GitHub)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD",
+     "released": "2020-07",
+     "status": "active",
+     "does": "Python framework for reservoir computing with a scikit-learn compatible API, covering echo state networks and related reservoir architectures that can be used in scikit-learn pipelines.",
+     "good_at": "Fitting reservoir models inside familiar scikit-learn workflows, such as cross-validation and pipelines.",
+     "weak_at": "Depends on PyTorch, so the install is heavier than the pure NumPy and SciPy libraries in this list.",
+     "people_say": "",
+     "links": {
+      "home": "https://pyrcn.readthedocs.io/",
+      "repo": "https://github.com/PlasmaControl/PyRCN/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ReservoirComputing.jl",
+     "org": "SciML (Julia Scientific Machine Learning group)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Julia package for reservoir computing models, including echo state networks, reservoir layers that compose into chains, and readout layers. Its documentation includes tutorials on chaos forecasting, conceptors and continuous-time reservoirs.",
+     "good_at": "Composable building blocks that fit into the wider Julia SciML ecosystem, including continuous-time reservoirs defined through a SciML problem.",
+     "weak_at": "Requires a Julia installation, and the package has a migration guide to a new major version, so older tutorials may not run unchanged.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.sciml.ai/ReservoirComputing/stable/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EchoTorch",
+     "org": "Nils Schaetti (PyPI author field)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPLv3",
+     "released": "2018-05",
+     "status": "stale",
+     "does": "PyTorch-based toolkit for reservoir computing and echo state network experiments, including reservoir layers and readout training on tensors.",
+     "good_at": "Experiments that need reservoirs inside a PyTorch training loop.",
+     "weak_at": "The latest PyPI release is from May 2018 and the documentation is from 2021, so compatibility with current PyTorch versions is not confirmed. The GPLv3 licence also limits reuse in closed projects.",
+     "people_say": "",
+     "links": {
+      "home": "https://echotorch.readthedocs.io/en/latest/",
+      "pypi": "https://pypi.org/project/echotorch/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Echo state networks (Jaeger, 2001)",
+     "org": "Herbert Jaeger, GMD (German National Research Center for Information Technology)",
+     "kind": "classical-method",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "none (published method)",
+     "released": "2001",
+     "status": "active",
+     "does": "The original echo state approach: a fixed random recurrent network with a spectral radius condition provides the echo property, and only the linear readout from reservoir states to outputs is trained. The method reduces recurrent network training to a linear regression problem.",
+     "good_at": "Fast training of recurrent models for time series, since the recurrent weights are never trained, and the training cost is a single linear solve.",
+     "weak_at": "Performance depends on reservoir size, spectral radius and input scaling, which usually have to be tuned for each task. Memory of the reservoir is limited for very long dependencies.",
+     "people_say": "",
+     "links": {
+      "paper": "https://www.ai.rug.nl/minds/uploads/EchoStatesTechRep.pdf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Liquid state machines (Maass, 2002)",
+     "org": "Wolfgang Maass, Graz University of Technology",
+     "kind": "classical-method",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "none (published method)",
+     "released": "2002",
+     "status": "active",
+     "does": "A spiking-neuron counterpart of the reservoir idea: a randomly connected recurrent network of spiking units transforms input spike trains into a high-dimensional state, and simple readout units are trained on that state. It was proposed as a model of real-time computation in cortical microcircuits.",
+     "good_at": "Processing of spike-based or event-based inputs, and a clear link to computational neuroscience models.",
+     "weak_at": "Simulating spiking reservoirs is slower than rate-based echo state networks on conventional hardware. Practical software support is thinner than for echo state networks.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.igi.tugraz.at/maass/publications.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Next-generation reservoir computing (Gauthier et al., 2021)",
+     "org": "Daniel J. Gauthier, Erik Bollt, Aaron Griffith and co-authors (arXiv author list)",
+     "kind": "classical-method",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "none (published method)",
+     "released": "2021-06",
+     "status": "active",
+     "does": "Replaces the random high-dimensional reservoir with explicit nonlinear features built from a short window of time-delayed inputs, fitted with linear regression. It is aimed mainly at forecasting dynamical systems from measured data.",
+     "good_at": "Small, interpretable models for forecasting dynamical systems with little training data.",
+     "weak_at": "Feature construction grows quickly with the number of inputs and the delay length, so it suits low-dimensional signals better than large multivariate ones.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2106.07688",
+      "home": "https://www.nature.com/articles/s41467-021-25801-2"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

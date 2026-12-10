@@ -134,9 +134,9 @@
 - [whisper-telegram-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#whisper-telegram-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [whisper-timestamped and stable-ts (Whisper-based word times)](../speech-audio/forced-alignment.md#whisper-timestamped-and-stable-ts-whisper-based-word-times) — Forced alignment
 - [whisper-transcribe-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#whisper-transcribe-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [whisper.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#whispercpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [whisper.cpp](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#whispercpp) — OS built-in and SDK speech recognition
 - [whisper.cpp](../long-tail-domains/subtitle-generation.md#whispercpp) — Subtitle generation
-- [whisper.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#whispercpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [whisper.cpp](../speech-audio/speech-to-text-offline-transcription.md#whispercpp) — Speech-to-text (offline transcription)
 - [whisper.cpp](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#whispercpp) — Tiny speech recognition (CPU/phone)
 - [whisper.cpp server](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#whispercpp-server) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)

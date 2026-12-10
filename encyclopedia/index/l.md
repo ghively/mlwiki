@@ -1,6 +1,6 @@
 # L
 
-623 entries. [All letters](../INDEX.md) · [families](../README.md)
+628 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [L1BSR](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#l1bsr) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [L2CS-Gaze360 LiteRT (litert-community)](../long-tail-domains/gaze-tracking.md#l2cs-gaze360-litert-litert-community) — Gaze tracking
@@ -60,8 +60,8 @@
 - [LangExtract](../documents-text/claim-extraction.md#langextract) — Claim extraction
 - [LangExtract](../documents-text/schema-driven-structured-information-extraction.md#langextract) — Schema-driven structured information extraction
 - [Langflow](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#langflow) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
-- [Langfuse](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#langfuse) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 - [Langfuse](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#langfuse) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
+- [Langfuse](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#langfuse) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 - [Langfuse MCP tracing](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#langfuse-mcp-tracing) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [LangGraph](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#langgraph) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [LangGraph](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#langgraph) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
@@ -272,8 +272,8 @@
 - [lifelines](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#lifelines) — Survival analysis and time-to-event models (lifelines, scikit-survival)
 - [LigandMPNN](../science-bio-medical/protein-and-biomolecular-design.md#ligandmpnn) — Protein and biomolecular design
 - [LigandMPNN](../science-bio-medical/protein-language-models.md#ligandmpnn) — Protein language models
-- [Liger Kernel](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#liger-kernel) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [Liger Kernel](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#liger-kernel) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
+- [Liger Kernel](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#liger-kernel) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [light-curve (feature extraction package)](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#light-curve-feature-extraction-package) — Astronomy source detection and light-curve classification
 - [Light-R1-14B-DS](../mid-size-single-job-llms/small-math-reasoners.md#light-r1-14b-ds) — Small math reasoners
 - [light-weight-face-anti-spoofing](../security-ops/face-liveness-anti-spoofing.md#light-weight-face-anti-spoofing) — Face liveness / anti-spoofing
@@ -314,6 +314,7 @@
 - [linearmodels](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#linearmodels) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [LineVul](../security-ops/source-code-vulnerability-detection.md#linevul) — Source-code vulnerability detection
 - [linfa](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#linfa) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
+- [Ling-mini-2.0 (inclusionAI, 16B MoE)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#ling-mini-20-inclusionai-16b-moe) — General-purpose small chat and reasoning LLMs (1-14B)
 - [LiNGAM (lingam)](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#lingam-lingam) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
 - [Lingarr](../long-tail-domains/subtitle-translation-and-matching.md#lingarr) — Subtitle translation and matching
 - [LingBot-Depth](../vision/metric-depth-estimation.md#lingbot-depth) — Metric depth estimation
@@ -340,6 +341,7 @@
 - [Lip2Wav](../speech-audio/lip-reading.md#lip2wav) — Lip reading
 - [LipNet (Keras)](../speech-audio/lip-reading.md#lipnet-keras) — Lip reading
 - [Liquid AI d1 (omni-600M, 2B, 3B)](../agents-safety/decision-pick-one-of-n-encoders.md#liquid-ai-d1-omni-600m-2b-3b) — Decision / pick-one-of-N encoders
+- [Liquid state machines (Maass, 2002)](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#liquid-state-machines-maass-2002) — Reservoir computing and echo state networks (reservoirpy)
 - [liquid-dsp](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#liquid-dsp) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
 - [LISA](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#lisa) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [LISA (reasoning segmentation)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#lisa-reasoning-segmentation) — Promptable segmentation (cut out by click or text)
@@ -394,6 +396,8 @@
 - [Llama Prompt Guard 2 (22M)](../agents-safety/prompt-injection-detection.md#llama-prompt-guard-2-22m) — Prompt-injection detection
 - [Llama Prompt Guard 2 (86M)](../agents-safety/prompt-injection-detection.md#llama-prompt-guard-2-86m) — Prompt-injection detection
 - [Llama Scope](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#llama-scope) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
+- [Llama Stack](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#llama-stack) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Llama Stack (Meta, OpenAI-compatible API server)](../general-purpose-local-llms/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#llama-stack-meta-openai-compatible-api-server) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [Llama-3-Groq-8B-Tool-Use, Gorilla OpenFunctions v2 and NexusRaven V2 (legacy)](../agents-safety/tool-function-calling-small-llms.md#llama-3-groq-8b-tool-use-gorilla-openfunctions-v2-and-nexusraven-v2-legacy) — Tool / function calling small LLMs
 - [llama-3-sqlcoder-8b](../documents-text/table-question-answering-legacy.md#llama-3-sqlcoder-8b) — Table question answering (legacy)
 - [llama-3.1-8b-ocr-correction](../documents-text/ocr-quality-estimation-and-post-correction.md#llama-31-8b-ocr-correction) — OCR quality estimation and post-correction
@@ -505,9 +509,9 @@
 - [LLMLingua-2](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#llmlingua-2) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [llmlingua-2-js](../documents-text/prompt-compression-and-context-pruning.md#llmlingua-2-js) — Prompt compression and context pruning
 - [LLMRouter](../agents-safety/model-routers.md#llmrouter) — Model routers
+- [LM Studio](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#lm-studio) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [LM Studio](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#lm-studio) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [LM Studio](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#lm-studio) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
-- [LM Studio](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#lm-studio) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [LM Studio (desktop app and llmster)](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lm-studio-desktop-app-and-llmster) — LM Studio catalog
 - [LM Studio (desktop app and llmster)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#lm-studio-desktop-app-and-llmster) — Self-hosted model servers with built-in galleries
 - [LM Studio mlx-engine](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lm-studio-mlx-engine) — LM Studio catalog
@@ -519,6 +523,7 @@
 - [LMQL](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#lmql) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [lms CLI and LM Studio SDKs](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lms-cli-and-lm-studio-sdks) — LM Studio catalog
 - [LMT-USV-Toolbox](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#lmt-usv-toolbox) — Laboratory ultrasonic vocalisation analysis
+- [LobeChat](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#lobechat) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Local Binary Patterns and texture features + SVM or random forest](../vision/image-classification.md#local-binary-patterns-and-texture-features--svm-or-random-forest) — Image classification
 - [Local Deep Research](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#local-deep-research) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Local Deep Researcher (ollama-deep-researcher)](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#local-deep-researcher-ollama-deep-researcher) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)

@@ -95,7 +95,7 @@ Long, coherent clips and fine audio sync under 8 GB; few open models below 2B.
 - **Weak at:** Borderline on 16 GB, slow, needs lots of system RAM.
 - **What people say:** Guides say the 14B class needs far more memory than the 5B and is the quality tier for 16-24 GB cards.
 - **Links:** [Hugging Face](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B)
-- **Family** (as declared on Hugging Face): others here built on it: [Wan 2.2 T2V A14B (GGUF Q4_K_M-Q8, two experts)](../generation-video-music-sound/text-to-video.md#wan-22-t2v-a14b-gguf-q4_k_m-q8-two-experts), [Wan2.2 VACE-Fun A14B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan22-vace-fun-a14b)
+- **Family** (as declared on Hugging Face): others here built on it: [Wan2.2 T2V/I2V A14B (Q8_0 GGUF, two experts)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#wan22-t2vi2v-a14b-q8_0-gguf-two-experts), [Wan2.2 VACE-Fun A14B](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#wan22-vace-fun-a14b)
 - **Discussion:** [1](https://dev.to/jovan_chan_9500711396d4e6/wan-21-22-and-27-for-local-ai-video-generation-which-gpu-can-actually-run-it-2026-guide-12ka) · [2](https://insiderllm.com/guides/local-ai-video-generation/)
 - **Popularity:** 649 Hugging Face likes · 7,537 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44731318) · [2](https://news.ycombinator.com/item?id=44717051)

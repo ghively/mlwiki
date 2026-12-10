@@ -1,6 +1,6 @@
 # Neural networks and graph learning
 
-9 categories · 115 entries · [all families](../README.md)
+10 categories · 122 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -12,4 +12,5 @@
 | [Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)](core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md) | 14 | mature | The standard building blocks that most neural models are made from. |
 | [Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)](distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md) | 18 | mature | Libraries and techniques that let a model be trained or fine-tuned on hardware with less memory or across several GPUs by sharding state, recomputing activations, lowering precision or fusing kernels. |
 | [Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)](mechanistic-interpretability-and-model-internals-tooling-transformerle.md) | 16 | moving-fast | Software and pretrained artefacts that let people read, record, edit and trace the activations and internal features of a neural network, along with viewers for model files. |
+| [Reservoir computing and echo state networks (reservoirpy)](reservoir-computing-and-echo-state-networks-reservoirpy.md) | 7 | mature | Trains recurrent dynamical systems in which a large fixed random recurrent layer (the reservoir) turns an input sequence into rich internal states, and only a linear readout is fitted, usually by ridge regression or another closed-form solver. Used for time-series forecasting, classification of sequences, control signals and chaotic-system modelling. |
 | [Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)](neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md) | 12 | moving-fast | Makes a trained network smaller or cheaper to run by removing weights, channels, heads or layers, or by training a smaller student model to copy a larger teacher. |

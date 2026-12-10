@@ -87,14 +87,14 @@
 - [FastAPI-MCP](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#fastapi-mcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [fastchess and cutechess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#fastchess-and-cutechess) — Game-tree search engines (chess, Go)
 - [fastcoref (FCoref)](../documents-text/coreference-resolution.md#fastcoref-fcoref) — Coreference resolution
+- [FastEmbed](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#fastembed) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
 - [FastEmbed](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#fastembed) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [FastEmbed](../retrieval-embeddings/text-embeddings.md#fastembed) — Text embeddings
 - [FastEmbed](../retrieval-embeddings/sparse-retrieval-encoders.md#fastembed) — Sparse retrieval encoders
-- [FastEmbed](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#fastembed) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
 - [Faster cascades via speculative decoding](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#faster-cascades-via-speculative-decoding) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
 - [Faster-WeatherNext](../geospatial-earth-observation/ml-weather-prediction.md#faster-weathernext) — ML weather prediction
-- [faster-whisper](../long-tail-domains/subtitle-generation.md#faster-whisper) — Subtitle generation
 - [faster-whisper](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#faster-whisper) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [faster-whisper](../long-tail-domains/subtitle-generation.md#faster-whisper) — Subtitle generation
 - [faster-whisper](../speech-audio/speech-to-text-offline-transcription.md#faster-whisper) — Speech-to-text (offline transcription)
 - [faster-whisper](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#faster-whisper) — Tiny speech recognition (CPU/phone)
 - [FasterLivePortrait](../generation-image-3d-animation/portrait-animation.md#fasterliveportrait) — Portrait animation
@@ -365,8 +365,8 @@
 - [Frame differencing and optical flow (OpenCV)](../vision/video-understanding-action-recognition.md#frame-differencing-and-optical-flow-opencv) — Video understanding (action recognition)
 - [Frame differencing and running-average background](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#frame-differencing-and-running-average-background) — Motion and background-subtraction detection
 - [Frame-difference and SSIM stall checks](../long-tail-domains/3d-print-failure-detection.md#frame-difference-and-ssim-stall-checks) — 3D-print failure detection
-- [FramePack](../generation-video-music-sound/image-to-video.md#framepack) — Image-to-video
 - [FramePack](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#framepack) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
+- [FramePack](../generation-video-music-sound/image-to-video.md#framepack) — Image-to-video
 - [Fraud Detection Handbook](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#fraud-detection-handbook) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
 - [Free Law Project ModernBERT embeddings and caselaw tagger](../long-tail-domains/legal-text-models.md#free-law-project-modernbert-embeddings-and-caselaw-tagger) — Legal text models
 - [FreeCAD MCP (neka-nat)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#freecad-mcp-neka-nat) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)

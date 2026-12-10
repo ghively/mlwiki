@@ -1,6 +1,6 @@
 # X
 
-56 entries. [All letters](../INDEX.md) · [families](../README.md)
+57 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [X-AnyLabeling](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#x-anylabeling) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [X-AnyLabeling](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#x-anylabeling) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
@@ -57,4 +57,5 @@
 - [XTC sampler (Exclude Top Choices)](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#xtc-sampler-exclude-top-choices) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [XTTS-v2](../speech-audio/voice-cloning-and-expressive-speech.md#xtts-v2) — Voice cloning and expressive speech
 - [XTTS-v2](../tiny-tinyml-on-device/tiny-text-to-speech.md#xtts-v2) — Tiny text-to-speech
+- [XTuner](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#xtuner) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [xVerify (0.5B to 32B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#xverify-05b-to-32b) — Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)

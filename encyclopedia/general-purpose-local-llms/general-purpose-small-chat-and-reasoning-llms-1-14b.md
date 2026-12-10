@@ -1,6 +1,6 @@
 # General-purpose small chat and reasoning LLMs (1-14B)
 
-*Family: [General-purpose local LLMs](README.md) · 26 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [General-purpose local LLMs](README.md) · 31 entries · maturity: moving-fast · researched 2026-12-10*
 
 Holds open-ended chat, writing, summarising and step-by-step reasoning in a model small enough for a laptop or desktop.
 
@@ -26,6 +26,7 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 | [Hermes 4 14B](#hermes-4-14b) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [LFM2-8B-A1B](#lfm2-8b-a1b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | LFM Open License v1.0 | active |
 | [LFM2.5-1.2B-Instruct](#lfm25-12b-instruct) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, amd, apple | LFM Open License v1.0 | active |
+| [Ling-mini-2.0 (inclusionAI, 16B MoE)](#ling-mini-20-inclusionai-16b-moe) | neural-model | 9.8 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [OLMo 3 7B Instruct](#olmo-3-7b-instruct) | neural-model | 4.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Phi-4-reasoning-plus](#phi-4-reasoning-plus) | neural-model | 9.1 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [Qwen3-14B](#qwen3-14b) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
@@ -34,11 +35,15 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 | [Qwen3.5-2B](#qwen35-2b) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Qwen3.5-4B](#qwen35-4b) | neural-model | 2.7 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Qwen3.5-9B](#qwen35-9b) | neural-model | 5.7 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Ring-mini-2.0 (inclusionAI, 16B MoE reasoning)](#ring-mini-20-inclusionai-16b-moe-reasoning) | neural-model | 9.8 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [SmolLM3-3B](#smollm3-3b) | neural-model | 1.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [AI21 Jamba Reasoning 3B](#ai21-jamba-reasoning-3b) | neural-model | 7.7 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 per the Hub tag; the model card names the Jamba Open Model License as its licence | stale |
+| [Command R7B (Cohere Labs, 8B)](#command-r7b-cohere-labs-8b) | neural-model | 19.3 GB | 32 GB class | cpu, nvidia, amd, apple | CC-BY-NC-4.0 (non-commercial use only; the Hub repository is gated and needs an access request) | stale |
 | [DeepSeek-R1-Distill-Qwen-14B](#deepseek-r1-distill-qwen-14b) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT (weights); base model licence also applies | stale |
 | [DeepSeek-R1-Distill-Qwen-7B](#deepseek-r1-distill-qwen-7b) | neural-model | 4.7 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT (weights); base model licence also applies | stale |
 | [Gemma 3 12B-it](#gemma-3-12b-it) | neural-model | 7.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Gemma Terms of Use | superseded |
 | [Gemma 3 4B-it](#gemma-3-4b-it) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Gemma Terms of Use | superseded |
+| [Hunyuan-7B-Instruct (Tencent, dense 7B)](#hunyuan-7b-instruct-tencent-dense-7b) | neural-model | 18 GB | 32 GB class | cpu, nvidia, amd, apple | Tencent Hunyuan Community License Agreement (custom licence; it excludes the European Union, the United Kingdom and South Korea) | stale |
 | [Llama 3.1 8B Instruct](#llama-31-8b-instruct) | neural-model | 4.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.1 Community License | stale |
 | [Llama 3.2 3B Instruct](#llama-32-3b-instruct) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.2 Community License | stale |
 | [Ministral 8B Instruct 2410](#ministral-8b-instruct-2410) | neural-model | 4.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Mistral Research License (MRL-0.1) | stale |
@@ -140,6 +145,16 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48545654)
 - **Popularity:** 671 Hugging Face likes · 57,676 recent downloads · licence on record: other
 
+### Ling-mini-2.0 (inclusionAI, 16B MoE)
+
+**neural-model** · by inclusionAI · 16B total, about 1.4B activated per token (MoE) params · needs about 9.8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-09 · maintained
+
+- **What it does:** Instruction-tuned mixture-of-experts text model from the Ling 2.0 family. The model card gives 16B total parameters with 1.4B activated per input token, and describes training on more than 20T tokens followed by supervised fine-tuning and reinforcement learning.
+- **Good at:** General chat and instruction following at the cost of a model with about 1.4B active parameters, once quantized to fit a 16 GB machine.
+- **Weak at:** Bf16 weights are about 32 GB, above the tier, so a 4-bit build is needed. The runtime must support the BailingMoeV2 architecture listed in the model configuration.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/inclusionAI/Ling-mini-2.0)
+
 ### OLMo 3 7B Instruct
 
 **neural-model** · by Allen Institute for AI · 7.3B params · needs about 4.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-11 · active
@@ -237,6 +252,16 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50514378) · [2](https://news.ycombinator.com/item?id=50604696) · [3](https://news.ycombinator.com/item?id=50443570)
 - **Popularity:** 2,390 Hugging Face likes · 5,354,462 recent downloads · licence on record: apache-2.0
 
+### Ring-mini-2.0 (inclusionAI, 16B MoE reasoning)
+
+**neural-model** · by inclusionAI · 16B total, about 1.4B activated per token (MoE) params · needs about 9.8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-09 · maintained
+
+- **What it does:** Reasoning-oriented sibling of Ling-mini-2.0, built on the Ling 2.0 architecture and further trained with long chain-of-thought supervised fine-tuning and reinforcement learning. The model card names logical reasoning, code and mathematics as its focus, with a 128K context window.
+- **Good at:** Multi-step reasoning, code and maths prompts on modest hardware, given the small active parameter count.
+- **Weak at:** Reasoning traces make responses long, so latency is higher than for a chat model of the same size. Bf16 weights are about 32 GB, so a 4-bit build is needed. The runtime must support the BailingMoeV2 architecture.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/inclusionAI/Ring-mini-2.0)
+
 ### SmolLM3-3B
 
 **neural-model** · by Hugging Face · 3.1B params · needs about 1.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-07 · active
@@ -249,6 +274,26 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **Family** (as declared on Hugging Face): fine-tuned from [HuggingFaceTB/SmolLM3-3B-Base](https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44507822) · [2](https://news.ycombinator.com/item?id=44504715)
 - **Popularity:** 1,086 Hugging Face likes · 142,179 recent downloads · licence on record: apache-2.0
+
+### AI21 Jamba Reasoning 3B
+
+**neural-model** · by AI21 Labs · 3.2B hybrid Transformer and Mamba state-space model params · needs about 7.7 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 per the Hub tag; the model card names the Jamba Open Model License as its licence · released 2025-10 · stale
+
+- **What it does:** Small reasoning model that combines Transformer attention layers with Mamba state-space layers. The model card describes efficient sequence processing and very long context handling.
+- **Good at:** Long-context reasoning on small hardware, since the card says the hybrid layout reduces memory overhead.
+- **Weak at:** The runtime must support the Jamba hybrid architecture. The Hub repository has not changed since October 2025. Benchmark charts on the card are the vendor's own and were not checked here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B)
+
+### Command R7B (Cohere Labs, 8B)
+
+**neural-model** · by Cohere Labs · 8B dense params · needs about 19.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: CC-BY-NC-4.0 (non-commercial use only; the Hub repository is gated and needs an access request) · released 2024-12 · stale
+
+- **What it does:** Dense 8B instruction-tuned text model from Cohere Labs. The Hub configuration names the Cohere2ForCausalLM architecture.
+- **Good at:** Compact local text generation at the 8B size, where non-commercial terms are acceptable.
+- **Weak at:** Non-commercial licence, and the weights need an access request on Hugging Face. Bf16 weights are about 16 GB, so the footprint figure assumes full precision. The Hub repository was last updated in October 2025.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024)
 
 ### DeepSeek-R1-Distill-Qwen-14B
 
@@ -297,6 +342,16 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 - **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-4b-pt](https://huggingface.co/google/gemma-3-4b-pt); others here built on it: [NetraEmbed](../retrieval-embeddings/visual-document-retrieval.md#netraembed), [Nemotron Content Safety Reasoning 4B](../agents-safety/safety-and-content-moderation-guards.md#nemotron-content-safety-reasoning-4b), [gemma-3-4b-it-shell-risk (QLoRA adapter)](../agents-safety/shell-command-risk-classification.md#gemma-3-4b-it-shell-risk-qlora-adapter)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45102882) · [2](https://news.ycombinator.com/item?id=44907983) · [3](https://news.ycombinator.com/item?id=47585050)
 - **Popularity:** 1,730 Hugging Face likes · 1,037,991 recent downloads · licence on record: gemma
+
+### Hunyuan-7B-Instruct (Tencent, dense 7B)
+
+**neural-model** · by Tencent · 7.5B dense params · needs about 18 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Tencent Hunyuan Community License Agreement (custom licence; it excludes the European Union, the United Kingdom and South Korea) · released 2025-07 · stale
+
+- **What it does:** Dense instruction-tuned model from Tencent's Hunyuan line, built on the Hunyuan-7B-Pretrain base. The Hub configuration names the HunYuanDenseV1 architecture.
+- **Good at:** A single-GPU dense 7B instruction model with a simple architecture for local chat and text tasks.
+- **Weak at:** The licence excludes the EU, UK and South Korea and needs its own check before use. The Hub repository has not changed since September 2025.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/Hunyuan-7B-Instruct)
 
 ### Llama 3.1 8B Instruct
 

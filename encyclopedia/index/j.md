@@ -13,8 +13,8 @@
 - [JAM-0.5](../generation-video-music-sound/song-generation-with-vocals.md#jam-05) — Song generation (with vocals)
 - [JamSpell](../documents-text/spelling-and-grammar-checking.md#jamspell) — Spelling and grammar checking
 - [JamSpell](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#jamspell) — Keyboard next-word prediction and autocorrect language models
-- [Jan](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#jan) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Jan](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#jan) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
+- [Jan](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#jan) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Jan (desktop app and model hub)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#jan-desktop-app-and-model-hub) — Self-hosted model servers with built-in galleries
 - [Jan-Code-4B](../mid-size-single-job-llms/small-coding-agents.md#jan-code-4b) — Small coding agents
 - [Jan-nano and Osmosis-MCP-4B](../agents-safety/tool-function-calling-small-llms.md#jan-nano-and-osmosis-mcp-4b) — Tool / function calling small LLMs

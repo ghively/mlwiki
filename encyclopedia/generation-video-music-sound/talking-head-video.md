@@ -163,7 +163,7 @@ No open model combines real-time speed, full-body expressiveness and commercial-
 - **Weak at:** Not a dedicated lip-sync model; 22B requires GGUF and offload on 16 GB.
 - **What people say:** A Show HN 'Audio-to-Video with LTX-2' post (23 points) showed the use case; follow-up threads on the repo discuss frozen I2V frames.
 - **Links:** [Hugging Face](https://huggingface.co/Lightricks/LTX-2.3) · [Home](https://huggingface.co/elix3r/LTX-2.3-22b-AV-LoRA-talking-head)
-- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B distilled (GGUF Q4_0)](../generation-video-music-sound/joint-video-audio-generation.md#ltx-23-22b-distilled-gguf-q4_0)
+- **Family** (as declared on Hugging Face): others here built on it: [Sulphur-2 (community LTX-2.3 fine-tune)](../generation-video-music-sound/text-to-video.md#sulphur-2-community-ltx-23-fine-tune), [LTX-2.3 22B (UD-Q4_K_M GGUF)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#ltx-23-22b-ud-q4_k_m-gguf)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47214472) · [2](https://github.com/Lightricks/LTX-2/issues/11)
 - **Popularity:** 2,038 Hugging Face likes · 962,451 recent downloads · licence on record: other
 

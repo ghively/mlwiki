@@ -1,0 +1,468 @@
+{
+ "chunk": "new-mcp-server-frameworks",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Libraries and generators that let a developer write an MCP server in a given language, or turn an existing web API into one.",
+   "uses": [
+    "Expose a Python, TypeScript, Go, Rust, Ruby, C#, Java or PHP service as MCP tools, resources and prompts.",
+    "Add an MCP layer to an existing FastAPI, Django or Laravel app without rewriting its routes.",
+    "Generate a first server from an OpenAPI description, then edit the tool set by hand.",
+    "Return interactive UI from a tool result through MCP Apps or MCP-UI.",
+    "Serve reusable Agent Skills (SKILL.md plus files) from a server instead of copying them to each machine."
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The current MCP specification is revision 2026-07-28. It makes the protocol stateless: the initialize handshake and the Mcp-Session-Id header are removed, each request carries its protocol version and capabilities, and server/discover advertises what a server supports. Multi-round-trip requests replace server-initiated sampling and elicitation calls, and long-running work moves into a Tasks extension with polling. Skills over MCP and MCP Apps are published as official extensions. Roots, sampling, logging and the HTTP+SSE transport are now deprecated, which affects existing framework code. Official SDKs exist in ten languages, of which Python, TypeScript, Go, Rust, Ruby and C# are Tier 1, Java is Tier 2, and the rest are Tier 3. Community frameworks such as FastMCP, mcp-go, xmcp, mcp-framework and the Laravel package add conventions on top, and FastMCP 4 is positioned around sessionless operation, background tasks and skills served from a server. Several third-party packages for FastAPI, Django and OpenAPI conversion were last released in 2025 and need checking against the new revision.",
+   "gap": "No single framework yet covers every 2026-07-28 feature in every language; extension support (Tasks, Skills, Apps) is still being added by SDKs and hosts. Licence and release information is missing for several official SDKs in this pass (Java, Kotlin, Spring AI, Rust, Go, C#). Cloudflare's hosted agents MCP tooling is not local and was left out; Stainless-style generators were not verified as open. Several OpenAPI and Django packages are stale. The skills-over-MCP extension is new, so client support is thin.",
+   "watch": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md",
+    "https://modelcontextprotocol.io/extensions/skills/overview.md",
+    "https://modelcontextprotocol.io/llms.txt",
+    "https://gofastmcp.com/docs/getting-started/whats-new.md"
+   ],
+   "entries": [
+    {
+     "name": "FastMCP",
+     "org": "Prefect (PrefectHQ)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI classifier)",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Python framework for writing MCP servers and clients with decorators; the current major line is version 4, which the project describes as sessionless-protocol aware.",
+     "good_at": "Decorator API for tools, resources and prompts; an OpenAPI provider; Skills served from a server through a skill catalog provider (FastMCP 4.2 release notes); background tasks through a tasks extension package.",
+     "weak_at": "Moves quickly: version 4 changed the protocol handling underneath its APIs and ships separate upgrade guides from version 3 and 4.1; durable background tasks need an extra backend such as Redis or Valkey.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/PrefectHQ/fastmcp",
+      "home": "https://gofastmcp.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Official MCP Python SDK (mcp)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI classifier)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Official Python SDK for building MCP servers and clients, classed as Tier 1 on the MCP SDK list.",
+     "good_at": "Tracks the specification directly; the reference implementation people compare other Python frameworks against.",
+     "weak_at": "Its high-level server ergonomics were not compared against FastMCP in this pass.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/python-sdk",
+      "home": "https://py.sdk.modelcontextprotocol.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TypeScript SDK (@modelcontextprotocol/sdk)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Official TypeScript and JavaScript SDK for MCP servers and clients, Tier 1.",
+     "good_at": "Its SDK docs page covers elicitation, sampling and tasks; the npm package is the reference for Node-based servers.",
+     "weak_at": "Some newer protocol pieces are documented as extensions rather than core, so check the version you pin.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "home": "https://ts.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Official Go SDK (go-sdk)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT License (SDK site)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Official Go SDK for MCP servers and clients, Tier 1.",
+     "good_at": "Official Go option with the same tier as the other first-party SDKs.",
+     "weak_at": "Release date and protocol revision support were not read from the package index in this pass.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/go-sdk",
+      "home": "https://go.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-go",
+     "org": "Mark3labs (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (pkg.go.dev)",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Community Go library for building MCP servers and clients, including a Streamable HTTP server type.",
+     "good_at": "Long-running community option for Go with a Streamable HTTP server; the indexed v1.8.0 release is dated 2026-12-07.",
+     "weak_at": "Separate from the official Go SDK, so picking between them is a maintenance decision; protocol-revision coverage was not checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mark3labs/mcp-go",
+      "home": "https://pkg.go.dev/github.com/mark3labs/mcp-go"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rmcp (Rust SDK)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (docs.rs points to the repository LICENSE; not read)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Official Rust SDK for MCP servers and clients, Tier 1; indexed on docs.rs as version 3.13.0.",
+     "good_at": "Official Rust path with generated documentation on docs.rs and a macros crate for tool definitions.",
+     "weak_at": "Licence not confirmed from the crate metadata in this pass; crates.io itself was blocked from this session.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/rust-sdk",
+      "home": "https://docs.rs/rmcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ruby SDK (mcp gem)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Official Ruby SDK for MCP servers and clients, Tier 1, published on RubyGems as version 1.13.1.",
+     "good_at": "Official Ruby option with a published gem and its own documentation site.",
+     "weak_at": "Fewer independent Ruby projects were surveyed here, so ecosystem depth is not measured.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/ruby-sdk",
+      "home": "https://ruby.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "C# SDK (ModelContextProtocol NuGet)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (NuGet page)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Official C# and .NET SDK for MCP servers and clients, Tier 1; NuGet lists version 2.4.1.",
+     "good_at": "Official .NET path; the NuGet package is the install point for .NET servers.",
+     "weak_at": "Release date was not read in this pass.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/csharp-sdk",
+      "home": "https://csharp.sdk.modelcontextprotocol.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Java SDK",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (not read)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Official Java SDK for MCP servers and clients, Tier 2 on the SDK tiering list.",
+     "good_at": "Official Java option aimed at JVM servers; the Spring AI integration below builds on the Java stack.",
+     "weak_at": "Tier 2 rather than Tier 1; licence and release date were not read from its docs in this pass.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/java-sdk",
+      "home": "https://java.sdk.modelcontextprotocol.io/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spring AI MCP server starters",
+     "org": "Spring AI project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (not read)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Spring Boot starters that expose Spring beans as MCP servers over stdio, WebMVC or WebFlux; Maven Central metadata lists version 2.1.0.",
+     "good_at": "Fits teams already on Spring Boot; the starters cover both servlet and reactive stacks.",
+     "weak_at": "Licence and first release date were not read from the project pages in this pass.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PHP SDK (mcp/sdk)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Packagist metadata)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Official PHP SDK for MCP servers and clients, Tier 3; Packagist lists version 0.10.0.",
+     "good_at": "Official PHP path that plugs into PHP applications without a framework.",
+     "weak_at": "Tier 3 and pre-1.0 version numbering, so expect breaking changes between releases.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/php-sdk",
+      "home": "https://php.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Laravel MCP",
+     "org": "Laravel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Packagist metadata)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Laravel package for building MCP servers inside a Laravel application, with tools, resources and prompts.",
+     "good_at": "Uses Laravel's routing and service container, so existing app code can be exposed as tools; the Laravel docs have a dedicated MCP section.",
+     "weak_at": "Tied to the Laravel release line; the package is young compared with the official PHP SDK.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/laravel/mcp",
+      "home": "https://laravel.com/docs/13.x/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "xmcp",
+     "org": "basementstudio",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-12",
+     "status": "active",
+     "does": "TypeScript framework for MCP servers, with its own site and an npm release dated 2026-12-08 at version 1.15.0.",
+     "good_at": "File-based or convention-based TypeScript layout for servers; quick to start for web developers.",
+     "weak_at": "Narrower spec-coverage claims than the official TypeScript SDK; check which protocol revision each release targets.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/basementstudio/xmcp",
+      "home": "https://xmcp.dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-framework",
+     "org": "QuantGeekDev",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (npm metadata lists no licence)",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "TypeScript framework for MCP servers with a CLI and class-based tool definitions; npm lists version 0.2.22.",
+     "good_at": "Quick scaffolding for TypeScript tools; project site documents its CLI.",
+     "weak_at": "No licence in package metadata, so commercial use needs checking before adoption; last release 2026-04.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/QuantGeekDev/mcp-framework",
+      "home": "https://mcp-framework.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FastAPI-MCP",
+     "org": "Tadata",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "Exposes an existing FastAPI application's endpoints as MCP tools, using the app's own routes and schemas.",
+     "good_at": "Minimal change to an existing FastAPI app; reuses request and response models.",
+     "weak_at": "Last release on the index is 2025-07, so check compatibility with current MCP revisions before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://fastapi-mcp.tadata.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "django-mcp-server",
+     "org": "Community (PyPI)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "stale",
+     "does": "Django extension that exposes Django applications to AI agents through MCP over both WSGI and ASGI.",
+     "good_at": "The Django-native option in this list, with ASGI and WSGI support.",
+     "weak_at": "Last indexed release is 2025-10 and the PyPI page lists no project repository, so maintenance needs checking.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/django-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "openapi-mcp-generator",
+     "org": "harsha-iiiv",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Command-line generator that turns an OpenAPI specification into MCP server code.",
+     "good_at": "Turns an existing REST description into a starting MCP server without hand-writing each tool.",
+     "weak_at": "Generated tools correspond one-to-one with operations, so descriptions and tool count need review; the project's home page is a generator site rather than a spec document.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/harsha-iiiv/openapi-mcp-generator",
+      "home": "https://mcp.pidata.tech"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP-UI server SDK (@mcp-ui/server)",
+     "org": "MCP-UI project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "Server-side SDK for returning interactive UI resources from an MCP server, rendered in a host that supports them.",
+     "good_at": "Lets a tool return a rendered panel or form instead of plain text; npm lists version 6.1.0.",
+     "weak_at": "Host support varies, and the latest npm release is from February 2026.",
+     "people_say": "",
+     "links": {
+      "home": "https://mcpui.dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Apps SDK (@modelcontextprotocol/ext-apps)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Official SDK for MCP Apps, the extension that lets a server return interactive HTML interfaces that render inside a conversation.",
+     "good_at": "Official path for interactive UI resources with bidirectional tool calls; the specification extension page describes the model.",
+     "weak_at": "Hosts must support the extension; the npm package moves at major-version speed (2.0.4 on the index).",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/ext-apps",
+      "home": "https://modelcontextprotocol.io/extensions/apps/overview.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "create-server (@modelcontextprotocol/create-server)",
+     "org": "Model Context Protocol",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Scaffolding command that generates a starter MCP server project.",
+     "good_at": "One-command starter for a new server, from the official organisation.",
+     "weak_at": "Last indexed release is from November 2024, so the template may not reflect the 2026 revision; use the SDK docs instead for current patterns.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

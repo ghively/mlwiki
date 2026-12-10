@@ -5,12 +5,12 @@
 **The Small Specialist Model Encyclopedia.** This is where I look up, keep up with and store what I know about small models and classic machine-learning methods that run on ordinary hardware. An agent on GitHub Actions researches and adds new ones, and I or my own agents can ask it for the right one for a job.
 
 <!-- counts -->
-**21 families · 657 categories · 9,922 entries** · 6,438 entries (64%) link to a community discussion
+**21 families · 663 categories · 10,023 entries** · 6,438 entries (64%) link to a community discussion
 <!-- /counts -->
 
 > **The release gate caught a bad batch.** A language model wrote guides for 6,998 entries. A second kind of model, [Jev](docs/fact-checking.md), judged 97,053 of the statements and confirmed 79%. A spot check of 20 entries by reviewer agents then found 11 seriously wrong against a limit of 1, so the gate **held the written guides back** and only the links to discussions were published. The judge had flagged 6 of those 11 and missed 5. [How it works, a runnable demo and what it missed](docs/fact-checking.md).
 
-**Start reading: [encyclopedia/](encyclopedia/README.md)** · [what's new](encyclopedia/NEW.md) · [A–Z index](encyclopedia/INDEX.md) · [everything as one JSON file](data/catalog.json)
+**Start reading: [encyclopedia/](encyclopedia/README.md)** · [what's new](encyclopedia/NEW.md) · [A–Z index](encyclopedia/INDEX.md) · [everything as one JSON file](data/catalog.json) · [guide: building MCP servers](docs/guides/building-mcp-servers.md)
 
 ## At a glance
 
@@ -197,7 +197,7 @@ If something breaks, see the [runbook](docs/runbook.md). To change something, se
 | [`orchestration/`](orchestration/) | The multi-agent workflows that did the bulk research. |
 | [`research/factcheck/`](research/factcheck/) | Results of the fact-checking runs. |
 | [`tests/`](tests/) | Unit, prompt-injection and publish-step tests. |
-| [`docs/`](docs/) | Architecture, fact-checking, CI, design decisions and runbook. |
+| [`docs/`](docs/) | Architecture, fact-checking, CI, design decisions, runbook, and the [guide to building MCP servers](docs/guides/building-mcp-servers.md) with a tested [skill MCP server example](docs/examples/skill-mcp-server/). |
 | [`encyclopedia/`](encyclopedia/) | The encyclopedia: one page per category with a state-of-play summary, what's still missing, a table of every entry, then each entry's details, what people say and links. Built from `research/raw/` by `tools/build_pages.py`. |
 | [`research/excerpts.json`](research/excerpts.json) | Sentences quoted from project pages, with their links. Turned into page lines by the build; written by `tools/excerpts.py`. |
 | [`research/raw/`](research/raw/) | The research data, one JSON file per group of categories, with sources. |

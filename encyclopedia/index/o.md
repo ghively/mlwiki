@@ -1,6 +1,6 @@
 # O
 
-466 entries. [All letters](../INDEX.md) · [families](../README.md)
+475 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Oasis 500M (Open-Oasis)](../robotics-games-simulation/world-models-and-interactive-video.md#oasis-500m-open-oasis) — World models and interactive video
 - [OBBDetection](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#obbdetection) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
@@ -52,6 +52,9 @@
 - [OFF price-tag-classification](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#off-price-tag-classification) — Shelf price-tag and nutrition-label extraction
 - [OFF price-tag-detection](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#off-price-tag-detection) — Shelf price-tag and nutrition-label extraction
 - [OFF price-tag-extractor](../long-tail-domains/shelf-price-tag-and-nutrition-label-extraction.md#off-price-tag-extractor) — Shelf price-tag and nutrition-label extraction
+- [Official Go SDK (go-sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#official-go-sdk-go-sdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [Official MCP Python SDK (mcp)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#official-mcp-python-sdk-mcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [Official MCP Registry](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#official-mcp-registry) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [Oido](../tiny-tinyml-on-device/open-vocabulary-speech-recognition-on-microcontrollers.md#oido) — Open-vocabulary speech recognition on microcontrollers
 - [OKVIS2](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#okvis2) — SLAM (live mapping and localisation)
 - [Olaf](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#olaf) — Music and audio embeddings / similarity
@@ -67,6 +70,7 @@
 - [Ollama PR-review GitHub Actions (gitfox, ollama-pr-review-action)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#ollama-pr-review-github-actions-gitfox-ollama-pr-review-action) — Commit message and PR review models
 - [Ollama structured outputs](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#ollama-structured-outputs) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [Ollama structured outputs (format parameter)](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#ollama-structured-outputs-format-parameter) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [ollama-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#ollama-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [ollama-subtitle-translator](../long-tail-domains/subtitle-translation-and-matching.md#ollama-subtitle-translator) — Subtitle translation and matching
 - [Ollaya](../agents-safety/decision-pick-one-of-n-encoders.md#ollaya) — Decision / pick-one-of-N encoders
 - [Olmo-3-7B-Think](../mid-size-single-job-llms/small-math-reasoners.md#olmo-3-7b-think) — Small math reasoners
@@ -185,10 +189,12 @@
 - [OpenAI CLIP (ViT-B/32, B/16, L/14)](../vision/zero-shot-image-classification-and-image-search-clip.md#openai-clip-vit-b32-b16-l14) — Zero-shot image classification and image search (CLIP)
 - [OpenAI CLIP (ViT-B/32, B/16, L/14)](../vision/image-feature-backbones.md#openai-clip-vit-b32-b16-l14) — Image feature backbones
 - [OpenAI CLIP ViT-B/32](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#openai-clip-vit-b32) — Tiny image backbones and zero-shot
+- [OpenAI Codex CLI](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#openai-codex-cli) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [OpenAI Gym, Baselines and Stable-Baselines (v2)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#openai-gym-baselines-and-stable-baselines-v2) — Reinforcement learning (agents that learn by trial and error)
 - [OpenAI Privacy Filter](../documents-text/pii-detection-and-scrubbing.md#openai-privacy-filter) — PII detection and scrubbing
 - [OpenAI privacy-filter](../ecosystems-hubs-catalogs/hugging-face-hub.md#openai-privacy-filter) — Hugging Face Hub
 - [OpenALPR](../vision/licence-plate-recognition.md#openalpr) — Licence plate recognition
+- [openapi-mcp-generator](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#openapi-mcp-generator) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [OpenAssistant reward-model-deberta-v3-large-v2](../agents-safety/judges-and-reward-models.md#openassistant-reward-model-deberta-v3-large-v2) — Judges and reward models
 - [OpenAudio S1-mini (Fish Speech)](../tiny-tinyml-on-device/tiny-text-to-speech.md#openaudio-s1-mini-fish-speech) — Tiny text-to-speech
 - [OpenBB](../mid-size-single-job-llms/finance-llms.md#openbb) — Finance LLMs
@@ -199,6 +205,7 @@
 - [OpenCLIP LAION checkpoints](../vision/image-feature-backbones.md#openclip-laion-checkpoints) — Image feature backbones
 - [OpenCode](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#opencode) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [OpenCode](../mid-size-single-job-llms/small-coding-agents.md#opencode) — Small coding agents
+- [OpenCode](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#opencode) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [OpenCode small_model](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#opencode-small_model) — Background task models for chat apps
 - [OpenCodeReasoning-Nemotron (7B and 14B)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#opencodereasoning-nemotron-7b-and-14b) — Competitive-programming reasoners (14B and under, RL-trained)
 - [OpenCodeReasoning-Nemotron-1.1-32B (Q4_K_M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#opencodereasoning-nemotron-11-32b-q4_k_m) — Competitive-programming reasoners (14B and under, RL-trained)
@@ -330,6 +337,7 @@
 - [OpenSfM](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#opensfm) — Photogrammetry (photos to 3D)
 - [OpenSfM](../vision/multi-view-3d-reconstruction.md#opensfm) — Multi-view 3D reconstruction
 - [OpenShape / ULIP](../retrieval-embeddings/3d-point-cloud-encoders.md#openshape--ulip) — 3D point-cloud encoders
+- [openskills](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#openskills) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [OpenSlide](../science-bio-medical/pathology-and-histology-foundation-models.md#openslide) — Pathology and histology foundation models
 - [openSMILE](../speech-audio/rich-transcription-emotion-events-dialects.md#opensmile) — Rich transcription (emotion, events, dialects)
 - [openSMILE](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#opensmile) — Speaker traits (age, gender, emotion from voice)
@@ -428,6 +436,7 @@
 - [ormbg (Open Remove Background Model)](../vision/background-removal-and-matting.md#ormbg-open-remove-background-model) — Background removal and matting
 - [Orpheus TTS 3B](../speech-audio/text-to-speech.md#orpheus-tts-3b) — Text-to-speech
 - [Orpheus TTS 3B](../tiny-tinyml-on-device/tiny-text-to-speech.md#orpheus-tts-3b) — Tiny text-to-speech
+- [Ory Hydra](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#ory-hydra) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Ory Keto](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#ory-keto) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [OS accessibility trees (AT-SPI, UI Automation, AXUIElement)](../vision/screen-and-gui-parsing.md#os-accessibility-trees-at-spi-ui-automation-axuielement) — Screen and GUI parsing
 - [OS-Atlas (4B / 7B)](../vision/screen-and-gui-parsing.md#os-atlas-4b--7b) — Screen and GUI parsing

@@ -1,6 +1,6 @@
 # L
 
-591 entries. [All letters](../INDEX.md) · [families](../README.md)
+597 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [L1BSR](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#l1bsr) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [L2CS-Gaze360 LiteRT (litert-community)](../long-tail-domains/gaze-tracking.md#l2cs-gaze360-litert-litert-community) — Gaze tracking
@@ -45,6 +45,7 @@
 - [LanceDB (full-text search)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#lancedb-full-text-search) — Classic keyword search ranking (BM25)
 - [LanceDB hybrid search](../retrieval-embeddings/hybrid-search-fusion.md#lancedb-hybrid-search) — Hybrid search fusion
 - [Lanczos / bicubic resampling (FFmpeg scale, libplacebo)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#lanczos--bicubic-resampling-ffmpeg-scale-libplacebo) — Video-to-video and video upscaling
+- [Landlock](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#landlock) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Landlock (Linux security module)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#landlock-linux-security-module) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
 - [Landmark-based challenge-response (MediaPipe)](../security-ops/face-liveness-anti-spoofing.md#landmark-based-challenge-response-mediapipe) — Face liveness / anti-spoofing
 - [landrun](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#landrun) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
@@ -59,6 +60,7 @@
 - [LangExtract](../documents-text/claim-extraction.md#langextract) — Claim extraction
 - [LangExtract](../documents-text/schema-driven-structured-information-extraction.md#langextract) — Schema-driven structured information extraction
 - [Langfuse](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#langfuse) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [Langfuse MCP tracing](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#langfuse-mcp-tracing) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [LangGraph](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#langgraph) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [langid.py](../documents-text/code-switching-and-token-level-language-identification.md#langidpy) — Code-switching and token-level language identification
 - [langid.py and py3langid](../documents-text/language-identification.md#langidpy-and-py3langid) — Language identification
@@ -73,6 +75,7 @@
 - [LanguageTool](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#languagetool) — Classic NLP pipelines
 - [LanguageTool (self-hosted)](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#languagetool-self-hosted) — Prose linting and style checking (Vale, proselint, write-good)
 - [Laplacian-variance blur check (OpenCV)](../long-tail-domains/photo-quality-metrics.md#laplacian-variance-blur-check-opencv) — Photo quality metrics
+- [Laravel MCP](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#laravel-mcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [larger_clap_music / larger_clap_general / music_and_speech](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#larger_clap_music--larger_clap_general--music_and_speech) — Music and audio embeddings / similarity
 - [LarsNet](../speech-audio/drum-transcription-and-drum-stem-separation.md#larsnet) — Drum transcription and drum stem separation
 - [LarsNet (drum stem separation)](../speech-audio/music-stem-separation.md#larsnet-drum-stem-separation) — Music stem separation
@@ -382,6 +385,7 @@
 - [Llama-AVSR](../speech-audio/lip-reading.md#llama-avsr) — Lip reading
 - [llama-cpp-python](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#llama-cpp-python) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [llama-cpp-python](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#llama-cpp-python) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [llama-cpp-v3-agent-sdk (skills module)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#llama-cpp-v3-agent-sdk-skills-module) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [llama-embed-nemotron-8b](../retrieval-embeddings/text-embeddings.md#llama-embed-nemotron-8b) — Text embeddings
 - [LLaMA-Factory](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#llama-factory) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [Llama-Guard-4-12B (bf16)](../agents-safety/safety-and-content-moderation-guards.md#llama-guard-4-12b-bf16) — Safety and content-moderation guards
@@ -429,6 +433,7 @@
 - [LlamaFirewall](../agents-safety/prompt-injection-detection.md#llamafirewall) — Prompt-injection detection
 - [LlamaFirewall](../agents-safety/agent-defence-frameworks.md#llamafirewall) — Agent defence frameworks
 - [LlamaFirewall](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llamafirewall) — Tiny jailbreak / guard classifiers
+- [LlamaFirewall (cross-listed guardrail)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#llamafirewall-cross-listed-guardrail) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [LlamaFirewall AlignmentCheck](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#llamafirewall-alignmentcheck) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
 - [LlamaGen](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#llamagen) — Unconditional / class-conditional image generation
 - [LlamaIndex](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#llamaindex) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
@@ -518,6 +523,7 @@
 - [logparser toolkit (AEL, IPLoM, LenMa, Spell, LogMine, Logram, Brain and more)](../security-ops/log-template-mining.md#logparser-toolkit-ael-iplom-lenma-spell-logmine-logram-brain-and-more) — Log template mining
 - [LogPPT](../security-ops/log-template-mining.md#logppt) — Log template mining
 - [LogRAG](../security-ops/log-anomaly-detection.md#lograg) — Log anomaly detection
+- [Logto](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#logto) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Loki pattern ingester](../security-ops/log-template-mining.md#loki-pattern-ingester) — Log template mining
 - [LoMa](../vision/feature-matching.md#loma) — Feature matching
 - [LoMa (local feature matching revisited)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#loma-local-feature-matching-revisited) — Classic feature detection and image processing (OpenCV)

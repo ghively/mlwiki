@@ -1,6 +1,6 @@
 # G
 
-499 entries. [All letters](../INDEX.md) · [families](../README.md)
+502 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [g2o](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#g2o) — SLAM (live mapping and localisation)
 - [g2o](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#g2o) — Kalman filters and state estimation
@@ -44,6 +44,7 @@
 - [gediDB](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#gedidb) — Canopy height and above-ground biomass estimation
 - [GEKKO](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#gekko) — Constraint, SAT and optimisation solvers
 - [GEM-X](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#gem-x) — 3D human pose, mesh recovery and markerless motion capture
+- [Gemini CLI](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#gemini-cli) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [Gemma 3 (4B) as Karakeep text model](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gemma-3-4b-as-karakeep-text-model) — Bookmark and note auto-tagging
 - [Gemma 3 1B (instruction-tuned)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#gemma-3-1b-instruction-tuned) — Tiny language models (100-600M)
 - [Gemma 3 270M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#gemma-3-270m) — Tiny language models (100-600M)
@@ -210,6 +211,7 @@
 - [GitHub Linguist and hyperpolyglot](../security-ops/file-type-identification.md#github-linguist-and-hyperpolyglot) — File type identification
 - [GitHub MCP server (official)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#github-mcp-server-official) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Gitleaks](../security-ops/secret-detection-in-code-and-logs.md#gitleaks) — Secret detection in code and logs
+- [Glama MCP directory](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#glama-mcp-directory) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [GLaMM](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#glamm) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [GLiClass (edge, base, large, multilingual, v4-edge)](../documents-text/zero-shot-and-few-shot-text-classification.md#gliclass-edge-base-large-multilingual-v4-edge) — Zero-shot and few-shot text classification
 - [GLiClass (knowledgator)](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#gliclass-knowledgator) — Bookmark and note auto-tagging
@@ -498,6 +500,7 @@
 - [Gustking wav2vec2-large-xlsr deepfake classifier](../speech-audio/audio-deepfake-and-ai-music-detection.md#gustking-wav2vec2-large-xlsr-deepfake-classifier) — Audio deepfake and AI-music detection
 - [GVHMR](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#gvhmr) — 3D human pose, mesh recovery and markerless motion capture
 - [gVisor](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#gvisor) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [gVisor](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#gvisor) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Gymnasium](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#gymnasium) — Reinforcement learning (agents that learn by trial and error)
 - [Gymnasium and Gymnasium-Robotics](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#gymnasium-and-gymnasium-robotics) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
 - [Gymnax and PureJaxRL](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#gymnax-and-purejaxrl) — Reinforcement learning (agents that learn by trial and error)

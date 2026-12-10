@@ -1,6 +1,6 @@
 # X
 
-52 entries. [All letters](../INDEX.md) · [families](../README.md)
+53 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [X-AnyLabeling](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#x-anylabeling) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [X-AnyLabeling](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#x-anylabeling) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
@@ -42,6 +42,7 @@
 - [XLS-R and w2v-BERT 2.0 (pretrained encoders)](../speech-audio/low-resource-and-dialect-speech-recognition.md#xls-r-and-w2v-bert-20-pretrained-encoders) — Low-resource and dialect speech recognition
 - [XLSR (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#xlsr-qualcomm-ai-hub) — Tiny super-resolution
 - [xLSTM](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#xlstm) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [xmcp](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#xmcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [XMem](../vision/video-object-segmentation-and-promptable-tracking.md#xmem) — Video object segmentation and promptable tracking
 - [xournalpp_htr and OnlineHTR](../documents-text/handwriting-recognition.md#xournalpp_htr-and-onlinehtr) — Handwriting recognition
 - [XProvence (xprovence-reranker-bgem3-v2)](../documents-text/prompt-compression-and-context-pruning.md#xprovence-xprovence-reranker-bgem3-v2) — Prompt compression and context pruning

@@ -1,6 +1,6 @@
 # K
 
-180 entries. [All letters](../INDEX.md) · [families](../README.md)
+181 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [k-means and Gaussian mixtures (methods)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#k-means-and-gaussian-mixtures-methods) — Clustering and dimensionality reduction
 - [K-means and GMM anomaly blocks](../ecosystems-hubs-catalogs/edge-impulse.md#k-means-and-gmm-anomaly-blocks) — Edge Impulse
@@ -69,6 +69,7 @@
 - [KeyBERT](../documents-text/keyword-and-keyphrase-extraction.md#keybert) — Keyword and keyphrase extraction
 - [KeyBERT](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#keybert) — Bookmark and note auto-tagging
 - [KeyBERT and keyphrase extractors](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#keybert-and-keyphrase-extractors) — Classic NLP pipelines
+- [Keycloak](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#keycloak) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Keye-VL-8B](../vision/video-question-answering-small-video-llms.md#keye-vl-8b) — Video question answering (small video LLMs)
 - [KeyPhraseTransformer](../documents-text/keyword-and-keyphrase-extraction.md#keyphrasetransformer) — Keyword and keyphrase extraction
 - [KeyphraseVectorizers and PatternRank](../documents-text/keyword-and-keyphrase-extraction.md#keyphrasevectorizers-and-patternrank) — Keyword and keyphrase extraction

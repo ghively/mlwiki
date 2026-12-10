@@ -1,6 +1,6 @@
 # H
 
-284 entries. [All letters](../INDEX.md) · [families](../README.md)
+285 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
@@ -215,6 +215,7 @@
 - [Hugging Face Evaluate](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#hugging-face-evaluate) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
 - [Hugging Face Hub](../ecosystems-hubs-catalogs/hugging-face-hub.md#hugging-face-hub) — Hugging Face Hub
 - [Hugging Face Hub hardware compatibility panel and quant size list](../runtimes-tooling-serving/hardware-fit-and-memory-estimators-hf-mem-llmfit-hub-hardware-panel.md#hugging-face-hub-hardware-compatibility-panel-and-quant-size-list) — Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)
+- [Hugging Face MCP server (hf-mcp-server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#hugging-face-mcp-server-hf-mcp-server) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [Hugging Face Optimum](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#hugging-face-optimum) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Hugging Face PEFT adapter switching and hotswap](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#hugging-face-peft-adapter-switching-and-hotswap) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [Hugging Face speech-to-speech](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#hugging-face-speech-to-speech) — Voice agent frameworks and pipeline orchestration

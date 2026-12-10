@@ -1,6 +1,6 @@
 # N
 
-339 entries. [All letters](../INDEX.md) · [families](../README.md)
+340 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [NAFNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#nafnet) — Image denoise and low-light enhancement
@@ -267,6 +267,7 @@
 - [nPrint and nPrintML](../security-ops/network-intrusion-detection-signatures-and-ml.md#nprint-and-nprintml) — Network intrusion detection (signatures and ML)
 - [NPU image generation bundles (amd/sd-turbo-amdnpu, sdxl-turbo-amdnpu, sdxl-base, sd1.5-controlnet-canny) and Nitro](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#npu-image-generation-bundles-amdsd-turbo-amdnpu-sdxl-turbo-amdnpu-sdxl-base-sd15-controlnet-canny-and-nitro) — AMD Ryzen AI / Vitis AI
 - [NPU TTS, embedding and translation bundles (neutts-air, neutts-nano, embeddinggemma-300m, translategemma-4b-it)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#npu-tts-embedding-and-translation-bundles-neutts-air-neutts-nano-embeddinggemma-300m-translategemma-4b-it) — AMD Ryzen AI / Vitis AI
+- [npx (npm launcher)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#npx-npm-launcher) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [NRules](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#nrules) — Rule engines and expert systems
 - [NSFW image classifiers (Falconsai, Marqo, Freepik)](../vision/image-safety-moderation-beyond-nudity.md#nsfw-image-classifiers-falconsai-marqo-freepik) — Image safety moderation beyond nudity
 - [NSFWJS](../vision/nsfw-image-detection.md#nsfwjs) — NSFW image detection

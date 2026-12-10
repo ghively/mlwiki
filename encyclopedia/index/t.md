@@ -1,6 +1,6 @@
 # T
 
-516 entries. [All letters](../INDEX.md) · [families](../README.md)
+519 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [t-SNE (method)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#t-sne-method) — Clustering and dimensionality reduction
 - [t0 (alpha, beta, gamma)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#t0-alpha-beta-gamma) — Time-series foundation models (zero-shot forecasting)
@@ -318,6 +318,7 @@
 - [ToolBench dense retriever (ToolBench_IR_bert_based_uncased)](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#toolbench-dense-retriever-toolbench_ir_bert_based_uncased) — Tool and skill retrieval for agents
 - [ToolGen](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#toolgen) — Tool and skill retrieval for agents
 - [ToolHive](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#toolhive) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [ToolHive](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#toolhive) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [ToolRet benchmark, ToolRet-train and trained retrievers](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#toolret-benchmark-toolret-train-and-trained-retrievers) — Tool and skill retrieval for agents
 - [TOON (Token-Oriented Object Notation)](../documents-text/prompt-compression-and-context-pruning.md#toon-token-oriented-object-notation) — Prompt compression and context pruning
 - [ToonCrafter](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#tooncrafter) — 2D in-betweening (cartoon frame interpolation)
@@ -465,6 +466,7 @@
 - [TruFor](../security-ops/image-and-video-deepfake-detection.md#trufor) — Image and video deepfake detection
 - [TruLens](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#trulens) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [TrustMark](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#trustmark) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
+- [trustmcp](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#trustmcp) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [ts-fsrs](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#ts-fsrs) — Spaced repetition and knowledge tracing (FSRS, pyKT)
 - [tsai](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tsai) — Time-series anomaly, imputation and classification
 - [tsai (timeseriesAI)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#tsai-timeseriesai) — Human activity recognition (IMU)
@@ -513,6 +515,7 @@
 - [txtai](../tiny-tinyml-on-device/hash-embeddings.md#txtai) — Hash embeddings
 - [txtai (keyword and hybrid indexes)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#txtai-keyword-and-hybrid-indexes) — Classic keyword search ranking (BM25)
 - [txtai (late-interaction support)](../retrieval-embeddings/late-interaction-retrieval-colbert.md#txtai-late-interaction-support) — Late-interaction retrieval (ColBERT)
+- [TypeScript SDK (@modelcontextprotocol/sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#typescript-sdk-modelcontextprotocolsdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [Typesense](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#typesense) — Classic keyword search ranking (BM25)
 - [Typesense](../retrieval-embeddings/hybrid-search-fusion.md#typesense) — Hybrid search fusion
 - [TypeWhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#typewhisper) — Desktop dictation apps

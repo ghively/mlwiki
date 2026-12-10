@@ -1,6 +1,6 @@
 # W
 
-198 entries. [All letters](../INDEX.md) · [families](../README.md)
+200 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [W1-4B-dLLM-Base](../mid-size-single-job-llms/diffusion-language-models.md#w1-4b-dllm-base) — Diffusion language models
 - [W2V2-AASIST (SSL anti-spoofing)](../speech-audio/audio-deepfake-and-ai-music-detection.md#w2v2-aasist-ssl-anti-spoofing) — Audio deepfake and AI-music detection
@@ -126,7 +126,9 @@
 - [Whisper-Flamingo and mWhisper-Flamingo](../speech-audio/lip-reading.md#whisper-flamingo-and-mwhisper-flamingo) — Lip reading
 - [Whisper-large-v3 speech emotion classifier (firdhokk)](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#whisper-large-v3-speech-emotion-classifier-firdhokk) — Speaker traits (age, gender, emotion from voice)
 - [Whisper-medium FLEURS language-ID fine-tune](../speech-audio/spoken-language-identification.md#whisper-medium-fleurs-language-id-fine-tune) — Spoken language identification
+- [whisper-telegram-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#whisper-telegram-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [whisper-timestamped and stable-ts (Whisper-based word times)](../speech-audio/forced-alignment.md#whisper-timestamped-and-stable-ts-whisper-based-word-times) — Forced alignment
+- [whisper-transcribe-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#whisper-transcribe-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [whisper.cpp](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#whispercpp) — OS built-in and SDK speech recognition
 - [whisper.cpp](../long-tail-domains/subtitle-generation.md#whispercpp) — Subtitle generation
 - [whisper.cpp](../speech-audio/speech-to-text-offline-transcription.md#whispercpp) — Speech-to-text (offline transcription)

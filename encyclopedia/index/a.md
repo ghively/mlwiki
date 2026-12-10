@@ -1,6 +1,6 @@
 # A
 
-516 entries. [All letters](../INDEX.md) · [families](../README.md)
+520 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [A* Pathfinding Project](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#a-pathfinding-project) — Pathfinding and classic game AI
 - [A2M and Pianoscribe](../speech-audio/audio-to-midi-transcription.md#a2m-and-pianoscribe) — Audio-to-MIDI transcription
@@ -83,6 +83,7 @@
 - [AfroXLMR (mini, small, base, large)](../documents-text/encoder-base-models.md#afroxlmr-mini-small-base-large) — Encoder base models
 - [AfterFrame](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#afterframe) — Photo culling (bursts, blinks, best shot)
 - [AG2](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#ag2) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Agent Skills MCP Server (agentskills-mcp-server)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#agent-skills-mcp-server-agentskills-mcp-server) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [Agent-ModernColBERT](../retrieval-embeddings/late-interaction-retrieval-colbert.md#agent-moderncolbert) — Late-interaction retrieval (ColBERT)
 - [AgentCPM-GUI (8B)](../vision/screen-and-gui-parsing.md#agentcpm-gui-8b) — Screen and GUI parsing
 - [AgentDoG (Jev, Jev-FG: Qwen3.5 0.8B, 2B, 4B; Llama-3.1 8B)](../agents-safety/agent-defence-frameworks.md#agentdog-jev-jev-fg-qwen35-08b-2b-4b-llama-31-8b) — Agent defence frameworks
@@ -94,6 +95,7 @@
 - [AgentForest (More Agents Is All You Need)](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#agentforest-more-agents-is-all-you-need) — Ensembles, voting and mixture-of-agents with small models
 - [agentic_security](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#agentic_security) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
 - [agentlans deberta-v3-base-readability-v2](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#agentlans-deberta-v3-base-readability-v2) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [agentskills-modelcontextprotocol](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#agentskills-modelcontextprotocol) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [AgentSkillSearch](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#agentskillsearch) — Tool and skill retrieval for agents
 - [AgentSpec](../agents-safety/agent-defence-frameworks.md#agentspec) — Agent defence frameworks
 - [Agisoft Metashape](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#agisoft-metashape) — Photogrammetry (photos to 3D)
@@ -462,6 +464,7 @@
 - [Aurora](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#aurora) — Time-series foundation models (zero-shot forecasting)
 - [Aurora (small pretrained checkpoint)](../geospatial-earth-observation/ml-weather-prediction.md#aurora-small-pretrained-checkpoint) — ML weather prediction
 - [Aurora air-pollution and ocean-wave checkpoints](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#aurora-air-pollution-and-ocean-wave-checkpoints) — Air quality, wildfire and ocean-wave forecasting
+- [Authelia](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#authelia) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Authentication and blocklist checks (SPF, DKIM, DMARC, DNS blocklists)](../documents-text/phishing-and-spam-email-classification.md#authentication-and-blocklist-checks-spf-dkim-dmarc-dns-blocklists) — Phishing and spam email classification
 - [Auto-AVSR](../speech-audio/lip-reading.md#auto-avsr) — Lip reading
 - [auto-sklearn](../time-series-tabular-classic-ml/automl.md#auto-sklearn) — AutoML
@@ -506,6 +509,7 @@
 - [AVOCADO](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#avocado) — Astronomy source detection and light-curve classification
 - [AVSRCocktail](../speech-audio/lip-reading.md#avsrcocktail) — Lip reading
 - [AWARE (Audio Watermarking via Adversarial Resistance to Edits)](../speech-audio/audio-watermarking.md#aware-audio-watermarking-via-adversarial-resistance-to-edits) — Audio watermarking
+- [awesome-mcp-servers](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#awesome-mcp-servers) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [AwesomeBump](../generation-image-3d-animation/pbr-texture-and-material-generation.md#awesomebump) — PBR texture and material generation
 - [AWN (adaptive wavelet network) and AMC-Net](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#awn-adaptive-wavelet-network-and-amc-net) — Radio-frequency signal classification for SDR (modulation recognition)
 - [AWQ (llm-awq)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#awq-llm-awq) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)

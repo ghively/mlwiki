@@ -1,7 +1,8 @@
 # C
 
-638 entries. [All letters](../INDEX.md) · [families](../README.md)
+645 entries. [All letters](../INDEX.md) · [families](../README.md)
 
+- [C# SDK (ModelContextProtocol NuGet)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#c-sdk-modelcontextprotocol-nuget) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
 - [C-RADIOv3 (B, L, H)](../vision/image-classification.md#c-radiov3-b-l-h) — Image classification
 - [C-RADIOv4](../vision/image-feature-backbones.md#c-radiov4) — Image feature backbones
@@ -238,6 +239,7 @@
 - [ChordMini (ChordNet and app)](../long-tail-domains/chord-recognition.md#chordmini-chordnet-and-app) — Chord recognition
 - [ChordMini ONNX (musetric)](../long-tail-domains/chord-recognition.md#chordmini-onnx-musetric) — Chord recognition
 - [Chroma](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#chroma) — Vector indexes and local vector databases
+- [chroma-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#chroma-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [chroma-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#chroma-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Chroma1-HD](../generation-image-3d-animation/text-to-image-general.md#chroma1-hd) — Text-to-image (general)
 - [Chromaprint / fpcalc (AcoustID)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#chromaprint--fpcalc-acoustid) — Music and audio embeddings / similarity
@@ -264,6 +266,7 @@
 - [Cisco Mercury and Joy (extraction side)](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#cisco-mercury-and-joy-extraction-side) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [Cisco Talos binary_function_similarity](../security-ops/binary-code-similarity-and-function-matching.md#cisco-talos-binary_function_similarity) — Binary code similarity and function matching
 - [Cisco Time Series Model 1.0](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#cisco-time-series-model-10) — Time-series foundation models (zero-shot forecasting)
+- [cisco-ai-mcp-scanner (mcp-scanner)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#cisco-ai-mcp-scanner-mcp-scanner) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [citeparse](../documents-text/scholarly-pdf-and-reference-parsing.md#citeparse) — Scholarly PDF and reference parsing
 - [city2graph](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#city2graph) — Graph neural network libraries and toolkits
 - [Civitai (civitai.com)](../ecosystems-hubs-catalogs/civitai.md#civitai-civitaicom) — Civitai
@@ -295,6 +298,7 @@
 - [Classical PDE solvers (FEniCSx, scikit-fem, SciPy and finite-difference code)](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#classical-pde-solvers-fenicsx-scikit-fem-scipy-and-finite-difference-code) — Neural PDE surrogates and physics-informed models
 - [Classical pose methods: AprilTag/ArUco markers, PnP with RANSAC, ICP, point-pair features](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#classical-pose-methods-apriltagaruco-markers-pnp-with-ransac-icp-point-pair-features) — 6-DoF object pose estimation (FoundationPose and similar)
 - [Classical speckle filters (Lee, refined Lee, Frost)](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#classical-speckle-filters-lee-refined-lee-frost) — SAR imagery analysis and ship detection
+- [Claude plugins (packaging local MCP servers)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#claude-plugins-packaging-local-mcp-servers) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [ClawRouter](../agents-safety/model-routers.md#clawrouter) — Model routers
 - [Clay v1.5](../geospatial-earth-observation/earth-observation-foundation-models.md#clay-v15) — Earth-observation foundation models
 - [Clay v1.5 and Clay training-data embeddings](../geospatial-earth-observation/precomputed-earth-embedding-data-products-tessera-clay-alphaearth-olmo.md#clay-v15-and-clay-training-data-embeddings) — Precomputed Earth embedding data products (TESSERA, Clay, AlphaEarth, OlmoEarth)
@@ -428,6 +432,7 @@
 - [COMET-QE legacy (wmt20-comet-qe-da)](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#comet-qe-legacy-wmt20-comet-qe-da) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
 - [CometKiwi (wmt22-cometkiwi-da)](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#cometkiwi-wmt22-cometkiwi-da) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
 - [CometKiwi XL / XXL (wmt23-cometkiwi-da)](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#cometkiwi-xl--xxl-wmt23-cometkiwi-da) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
+- [comfy-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#comfy-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [ComfyUI](../generation-image-3d-animation/text-to-image-general.md#comfyui) — Text-to-image (general)
 - [ComfyUI](../generation-video-music-sound/text-to-video.md#comfyui) — Text-to-video
 - [ComfyUI (memory management and offload)](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#comfyui-memory-management-and-offload) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
@@ -439,6 +444,7 @@
 - [ComfyUI-MakeSeamlessTexture](../generation-image-3d-animation/seamless-texture-tiling.md#comfyui-makeseamlesstexture) — Seamless texture tiling
 - [ComfyUI-MatAnyone nodes](../vision/video-matting.md#comfyui-matanyone-nodes) — Video matting
 - [ComfyUI-Matchering](../speech-audio/automatic-mixing-and-mastering.md#comfyui-matchering) — Automatic mixing and mastering
+- [comfyui-mcp (artokun)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#comfyui-mcp-artokun) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [ComfyUI-PartField and ComfyUI-SegviGen](../generation-image-3d-animation/3d-part-segmentation.md#comfyui-partfield-and-comfyui-segvigen) — 3D part segmentation
 - [ComfyUI-PixelArt-Detector](../generation-image-3d-animation/pixel-art-and-sprites.md#comfyui-pixelart-detector) — Pixel art and sprites
 - [ComfyUI-PixelArt-Unfaker](../generation-image-3d-animation/pixel-art-clean-up-and-downscaling.md#comfyui-pixelart-unfaker) — Pixel-art clean-up and downscaling
@@ -554,6 +560,7 @@
 - [CRAFT](../vision/scene-text-detection-and-recognition.md#craft) — Scene text detection and recognition
 - [Craftax](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#craftax) — Reinforcement learning (agents that learn by trial and error)
 - [Crawl4AI](../documents-text/html-to-markdown-conversion.md#crawl4ai) — HTML to Markdown conversion
+- [create-server (@modelcontextprotocol/create-server)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#create-server-modelcontextprotocolcreate-server) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [creative-writing-control-vectors (jukofyork)](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#creative-writing-control-vectors-jukofyork) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [creative-writing-control-vectors-v3.0](../mid-size-single-job-llms/creative-writing-and-roleplay.md#creative-writing-control-vectors-v30) — Creative writing and roleplay
 - [CredSweeper](../security-ops/secret-detection-in-code-and-logs.md#credsweeper) — Secret detection in code and logs

@@ -1,6 +1,6 @@
 # Z
 
-57 entries. [All letters](../INDEX.md) · [families](../README.md)
+58 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Z-Ant](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#z-ant) — Microcontroller model compilers and quantisers
 - [Z-Image (base)](../generation-image-3d-animation/text-to-image-general.md#z-image-base) — Text-to-image (general)
@@ -43,6 +43,7 @@
 - [Zingg](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#zingg) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [ZIPA](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#zipa) — Phoneme recognition, pronunciation assessment and phonetic analysis
 - [ZipSplat](../vision/multi-view-3d-reconstruction.md#zipsplat) — Multi-view 3D reconstruction
+- [ZITADEL](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#zitadel) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [ZoeDepth](../vision/metric-depth-estimation.md#zoedepth) — Metric depth estimation
 - [Zoekt](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#zoekt) — Classic keyword search ranking (BM25)
 - [Zoekt](../retrieval-embeddings/code-embeddings-and-code-search.md#zoekt) — Code embeddings and code search

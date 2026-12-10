@@ -1,6 +1,6 @@
 # P
 
-704 entries. [All letters](../INDEX.md) · [families](../README.md)
+710 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [P-JiT 21K (Linum)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#p-jit-21k-linum) — Tiny / trainable text-to-image
 - [p0f](../security-ops/iot-device-fingerprinting.md#p0f) — IoT device fingerprinting
@@ -23,6 +23,7 @@
 - [PaddleOCR (toolkit)](../documents-text/cpu-only-ocr.md#paddleocr-toolkit) — CPU-only OCR
 - [PaddleOCR / docTR / EasyOCR](../vision/visual-anonymisation-and-redaction.md#paddleocr--doctr--easyocr) — Visual anonymisation and redaction
 - [PaddleOCR / Tesseract (text layer)](../vision/screen-and-gui-parsing.md#paddleocr--tesseract-text-layer) — Screen and GUI parsing
+- [PaddleOCR MCP server](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#paddleocr-mcp-server) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [PaddleOCR-VL](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#paddleocr-vl) — Document-management AI (paperless pipelines)
 - [PaddleOCR-VL 1.6](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#paddleocr-vl-16) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [PaddleOCR-VL-1.6](../documents-text/document-ocr-and-parsing-small-vlms.md#paddleocr-vl-16) — Document OCR and parsing (small VLMs)
@@ -230,6 +231,7 @@
 - [PhotoSort](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#photosort) — Photo culling (bursts, blinks, best shot)
 - [photutils](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#photutils) — Astronomy source detection and light-curve classification
 - [photutils (source detection and segmentation)](../science-bio-medical/galaxy-morphology.md#photutils-source-detection-and-segmentation) — Galaxy morphology
+- [PHP SDK (mcp/sdk)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#php-sdk-mcpsdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [PhysicsNeMo](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#physicsnemo) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [PhysioNet 2016 heart sound segmentation and classifier (Springer HSMM)](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#physionet-2016-heart-sound-segmentation-and-classifier-springer-hsmm) — Medical audio: cough, heart and lung sound classification
 - [pi0 / pi0.5 (openpi)](../robotics-games-simulation/robot-vision-language-action-policies.md#pi0--pi05-openpi) — Robot vision-language-action policies
@@ -351,6 +353,7 @@
 - [png2svg](../generation-image-3d-animation/image-to-vector-svg.md#png2svg) — Image to vector (SVG)
 - [Pocket TTS](../speech-audio/text-to-speech.md#pocket-tts) — Text-to-speech
 - [Pocket TTS](../tiny-tinyml-on-device/tiny-text-to-speech.md#pocket-tts) — Tiny text-to-speech
+- [PocketMCP](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#pocketmcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [PocketPal AI](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#pocketpal-ai) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
 - [PocketSphinx](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#pocketsphinx) — Classic speech recognition (Kaldi-era)
 - [PocketSphinx](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#pocketsphinx) — OS built-in and SDK speech recognition
@@ -375,6 +378,7 @@
 - [PokerKit](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#pokerkit) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [POLAR (1.8B, 7B)](../agents-safety/judges-and-reward-models.md#polar-18b-7b) — Judges and reward models
 - [Polaris-4B-Preview](../mid-size-single-job-llms/small-math-reasoners.md#polaris-4b-preview) — Small math reasoners
+- [polars-mcp (r-brink)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#polars-mcp-r-brink) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [polish-reranker (roberta-v3, bge-v2 and others)](../retrieval-embeddings/language-specific-retrieval-models.md#polish-reranker-roberta-v3-bge-v2-and-others) — Language-specific retrieval models
 - [polish-splade and Bielik-SPLADE](../retrieval-embeddings/sparse-retrieval-encoders.md#polish-splade-and-bielik-splade) — Sparse retrieval encoders
 - [Pollux-4B-Judge (Russian)](../agents-safety/judges-and-reward-models.md#pollux-4b-judge-russian) — Judges and reward models
@@ -485,6 +489,7 @@
 - [Prompted small LLM as step monitor (Qwen3.5 4B to 9B, Gemma 4, gpt-oss-safeguard-20b, Granite Guardian)](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#prompted-small-llm-as-step-monitor-qwen35-4b-to-9b-gemma-4-gpt-oss-safeguard-20b-granite-guardian) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
 - [promptfoo](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#promptfoo) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
 - [promptfoo](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#promptfoo) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
+- [Promptfoo (MCP provider and MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#promptfoo-mcp-provider-and-mcp-server) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [PromptIR](../vision/photo-and-footage-restoration-and-colourisation.md#promptir) — Photo and footage restoration and colourisation
 - [Promptist](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#promptist) — Prompt enhancers and text-encoder LLMs for image and video generators
 - [PromptWizard](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#promptwizard) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
@@ -663,6 +668,7 @@
 - [pysteps](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#pysteps) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [PySurvival](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#pysurvival) — Survival analysis and time-to-event models (lifelines, scikit-survival)
 - [PyTerrier / Terrier](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pyterrier--terrier) — Classic keyword search ranking (BM25)
+- [pytest-mcp-plugin](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#pytest-mcp-plugin) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [PyTextRank](../documents-text/summarization.md#pytextrank) — Summarization
 - [PyTextRank](../documents-text/keyword-and-keyphrase-extraction.md#pytextrank) — Keyword and keyphrase extraction
 - [PyTextRank](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#pytextrank) — Classic NLP pipelines

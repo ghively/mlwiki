@@ -1,6 +1,6 @@
 # F
 
-439 entries. [All letters](../INDEX.md) · [families](../README.md)
+443 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
 - [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
@@ -79,6 +79,7 @@
 - [Fast3R](../vision/multi-view-3d-reconstruction.md#fast3r) — Multi-view 3D reconstruction
 - [fastai](../vision/image-classification.md#fastai) — Image classification
 - [FastAPI](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#fastapi) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
+- [FastAPI-MCP](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#fastapi-mcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [fastchess and cutechess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#fastchess-and-cutechess) — Game-tree search engines (chess, Go)
 - [fastcoref (FCoref)](../documents-text/coreference-resolution.md#fastcoref-fcoref) — Coreference resolution
 - [FastEmbed](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#fastembed) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
@@ -97,6 +98,8 @@
 - [FastFlowLM (NPU-native LLM runtime)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#fastflowlm-npu-native-llm-runtime) — AMD Ryzen AI / Vitis AI
 - [FastFrames-S (and LingBot camera control)](../generation-video-music-sound/real-time-streaming-video-generation.md#fastframes-s-and-lingbot-camera-control) — Real-time / streaming video generation
 - [FastMCP](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#fastmcp) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [FastMCP](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#fastmcp) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
+- [FastMCP in-memory Client (testing)](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#fastmcp-in-memory-client-testing) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [fastmrz](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#fastmrz) — Barcode, QR code and machine-readable-zone reading
 - [FastNoiseLite and FastNoise2](../robotics-games-simulation/level-and-content-generation.md#fastnoiselite-and-fastnoise2) — Level and content generation
 - [FASTopic](../time-series-tabular-classic-ml/topic-modelling.md#fastopic) — Topic modelling
@@ -195,6 +198,7 @@
 - [FIORA](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#fiora) — Spectroscopy and mass-spec machine learning
 - [Fire-Detection-Siglip2 and vit-fire-detection](../vision/fire-and-smoke-detection.md#fire-detection-siglip2-and-vit-fire-detection) — Fire and smoke detection
 - [Firecracker](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firecracker) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Firecracker](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#firecracker) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Firecrawl (self-hosted)](../documents-text/html-to-markdown-conversion.md#firecrawl-self-hosted) — HTML to Markdown conversion
 - [Firejail](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firejail) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
 - [FireNET and YOLOv5 fire detection repos](../vision/fire-and-smoke-detection.md#firenet-and-yolov5-fire-detection-repos) — Fire and smoke detection

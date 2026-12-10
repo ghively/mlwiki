@@ -1,6 +1,6 @@
 # #
 
-17 entries. [All letters](../INDEX.md) · [families](../README.md)
+19 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [1-bit Bonsai (1.7B / 4B / 8B / 27B)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#1-bit-bonsai-17b--4b--8b--27b) — 1-bit / ternary LLMs
 - [1D-CNN vibration predictive maintenance on ESP32](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#1d-cnn-vibration-predictive-maintenance-on-esp32) — Machine sound anomaly on microcontrollers
@@ -19,3 +19,5 @@
 - [4DAnything](../vision/multi-view-3d-reconstruction.md#4danything) — Multi-view 3D reconstruction
 - [5ire](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#5ire) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [6-DoF GraspNet](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#6-dof-graspnet) — Robot grasp detection (GraspNet, Contact-GraspNet)
+- [@buildwithlayer/mcp-evals](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#buildwithlayermcp-evals) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
+- [@modelcontextprotocol/conformance](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#modelcontextprotocolconformance) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)

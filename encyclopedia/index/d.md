@@ -1,6 +1,6 @@
 # D
 
-540 entries. [All letters](../INDEX.md) · [families](../README.md)
+545 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [D-FINE (N, S, M, L, X) and D-FINE-seg](../vision/object-detection.md#d-fine-n-s-m-l-x-and-d-fine-seg) — Object detection
 - [D-FINE (nano / small)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#d-fine-nano--small) — Tiny object detection (CPU/NPU)
@@ -322,6 +322,7 @@
 - [DiffSynth-Studio](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#diffsynth-studio) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
 - [DiffuCoder-7B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#diffucoder-7b-instruct) — Diffusion language models
 - [DiffuEraser](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#diffueraser) — Video editing, inpainting and camera re-direction
+- [DiffuGen](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#diffugen) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [diffuser_layerdiffuse (diffusers port)](../generation-image-3d-animation/layer-decomposition-and-transparent-rgba-generation-layerdiffuse-qwen-.md#diffuser_layerdiffuse-diffusers-port) — Layer decomposition and transparent RGBA generation (LayerDiffuse, Qwen-Image RGBA, See-through image-to-PSD)
 - [Diffusers offload and quantisation tools](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#diffusers-offload-and-quantisation-tools) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
 - [diffusers training examples / sd-class](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#diffusers-training-examples--sd-class) — Unconditional / class-conditional image generation
@@ -384,6 +385,7 @@
 - [Ditto](../generation-video-music-sound/talking-head-video.md#ditto) — Talking-head video
 - [Ditto](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#ditto) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [dizione](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#dizione) — Grapheme-to-phoneme and phonemizers
+- [django-mcp-server](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#django-mcp-server) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [dlib](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#dlib) — Classic feature detection and image processing (OpenCV)
 - [dlib](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#dlib) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [dlib 68-point shape predictor](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#dlib-68-point-shape-predictor) — Facial landmarks, blendshapes, expression and blink detection
@@ -414,7 +416,10 @@
 - [doccano](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#doccano) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [docext](../documents-text/receipt-and-invoice-extraction-to-json.md#docext) — Receipt and invoice extraction to JSON
 - [Docker Hub ai/ model catalog](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#docker-hub-ai-model-catalog) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
+- [Docker MCP Catalog](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#docker-mcp-catalog) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [Docker MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#docker-mcp-gateway) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [Docker MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#docker-mcp-gateway) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [Docker MCP Toolkit and Gateway (Dynamic MCP)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#docker-mcp-toolkit-and-gateway-dynamic-mcp) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [Docker Model Runner (DMR)](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#docker-model-runner-dmr) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
 - [DocLayout-YOLO](../documents-text/layout-and-table-structure-detection.md#doclayout-yolo) — Layout and table structure detection
 - [Docling](../documents-text/document-ocr-and-parsing-small-vlms.md#docling) — Document OCR and parsing (small VLMs)

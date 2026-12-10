@@ -1,6 +1,6 @@
 # U
 
-153 entries. [All letters](../INDEX.md) · [families](../README.md)
+154 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [U-Net](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#u-net) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [U2-Net](../vision/saliency-prediction-and-smart-cropping.md#u2-net) — Saliency prediction and smart cropping
@@ -154,4 +154,5 @@
 - [UTMOSv2](../speech-audio/audio-quality-aesthetics-scoring.md#utmosv2) — Audio quality / aesthetics scoring
 - [Utonia](../retrieval-embeddings/3d-point-cloud-encoders.md#utonia) — 3D point-cloud encoders
 - [utter-dictation-cleanup (Qwen3-1.7B)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#utter-dictation-cleanup-qwen3-17b) — Dictation transcript clean-up and rewrite models
+- [uv and uvx (Python launcher)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#uv-and-uvx-python-launcher) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [UVDoc](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#uvdoc) — Document image pre-processing (orientation, deskew, dewarp, binarisation)

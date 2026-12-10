@@ -195681,6 +195681,287 @@
     }
    ]
   },
+  "Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)": {
+   "name": "Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)",
+   "does": "Packages reusable procedures as folders with a SKILL.md file (YAML frontmatter plus Markdown instructions) and optional scripts, references and assets, then loads them into a coding or chat agent on demand, or serves them to any client through an MCP server.",
+   "uses": [
+    "Give a coding agent a repeatable procedure, such as a code review checklist or release steps, without pasting it into every chat",
+    "Keep long reference material out of the context window until the agent decides it needs it (progressive disclosure)",
+    "Ship a team's workflows next to the service they describe, and let any MCP client discover them through the Skills extension",
+    "Install and share skill folders across several agent clients that read the same SKILL.md layout",
+    "Bundle helper scripts with instructions so the agent runs a tested command instead of re-deriving it"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Agent Skills is an open format: a skill is a directory whose SKILL.md has a required name and description, and the agentskills.io specification sets limits on name and description length and on folder layout. Clients load only name and description at start, and the full body when a task matches, so the format is built around progressive disclosure. Anthropic's Claude Code and Claude Platform docs describe the same model, and the Codex, Gemini CLI, OpenCode and VS Code docs all read SKILL.md folders. Over MCP, the official Skills extension (io.modelcontextprotocol/skills, SEP-2640 marked Final) defines skills/list, skills/get and skill:// resources, and the MCP client matrix lists it as Partial or unset for most hosts. Several independent Python and Rust servers expose skills as MCP tools, resources or prompts, but their APIs differ, so a server that works with one client may not work with another. For small local models, the spec's guidance to keep SKILL.md short (under 500 lines) matters most; a 2026 arXiv study on small language models in industrial settings reports that routing to the right skill is sensitive to model size. The research did not find evidence that Ollama or llama.cpp load SKILL.md natively; a llama.cpp-based Rust SDK does.",
+   "gap": "Licence traps: the Claude Code npm package is proprietary (licence points to its README), so it is not listed as an entry; Cursor and similar hosted editors are excluded for the same reason. The anthropics/skills example repository and the ext-skills spec repository could not be opened from here (GitHub blocked), so their licences are unverified. Several PyPI packages state no licence at all. Nothing here measures how well skills work on small local models; treat that as untested. Skill registries such as skills.sh are discovery sites, and they install code from third parties, so each skill needs a review before it runs.",
+   "watch": [
+    "https://agentskills.io/specification",
+    "https://modelcontextprotocol.io/extensions/skills/overview",
+    "https://modelcontextprotocol.io/community/working-groups/skills-over-mcp",
+    "https://www.anthropic.com/news/skills",
+    "https://skills.sh"
+   ],
+   "source": "new-agent-skills",
+   "entries": [
+    {
+     "name": "skills-ref (Agent Skills reference library)",
+     "org": "Anthropic (PyPI maintainer listed with an Anthropic address)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (PyPI licence field empty; repository not reachable from here)",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Reference Python library for the Agent Skills format, published on PyPI with the agentskills.io site as its homepage.",
+     "good_at": "Official-looking baseline for reading and checking SKILL.md folders against the published format.",
+     "weak_at": "The PyPI page gives no licence and little usage detail; check the repository before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skills-ref/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agent Skills MCP Server (agentskills-mcp-server)",
+     "org": "Pratik Panda (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Python MCP server that serves the official Skills extension (io.modelcontextprotocol/skills) on protocol revision 2026-07-28 with skills/list, skills/get and skill:// resources.",
+     "good_at": "Follows the official extension methods, so a client that supports the extension gets discovery and full file retrieval.",
+     "weak_at": "Clients on older protocol revisions see skill:// files only as ordinary resources and cannot call the Skills methods; needs MCP SDK 2.x and Python 3.12 or newer.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/agentskills-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "agentskills-modelcontextprotocol",
+     "org": "Pratik Panda (individual maintainer)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "superseded",
+     "does": "Early MCP integration for the Agent Skills format that exposes skills as MCP tools and resources.",
+     "good_at": "Small package for the tools-and-resources style of skill serving.",
+     "weak_at": "Superseded by the newer agentskills-mcp-server, which targets the official extension; do not start new work on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/agentskills-modelcontextprotocol/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skillz",
+     "org": "Eleanor Berger (intellectronica)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-11",
+     "status": "stale",
+     "does": "MCP server that exposes Claude-style skills to any MCP client; per its listing, each skill is registered as an MCP tool and other files in the skill folder become downloadable resources.",
+     "good_at": "Simple one-tool-per-skill model that any MCP client can call without special support.",
+     "weak_at": "Last PyPI release is 0.1.14 from November 2025; its listing describes the project as experimental and recommends running skills in a sandbox.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skillz/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "skill-mcp-server",
+     "org": "ephemeraldew (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (PyPI licence field empty)",
+     "released": "2026-01",
+     "status": "stale",
+     "does": "MCP server for modular skills, described on PyPI as turning any AI agent into a specialist; the search summary lists tools skill, list_skills and skill_resource.",
+     "good_at": "Very small tool surface (load a skill, list skills, read one resource), easy to reason about.",
+     "weak_at": "Single 0.1.0 release from January 2026 and no licence on the package page.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skill-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "skills-mcp (leezhuuuuu)",
+     "org": "leezhuuuuu (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "maintained",
+     "does": "MCP server for managing AI agent skills, with a documentation site at skills.leezhu.cn.",
+     "good_at": "Management focus (install and organise skills through MCP), with documentation linked from PyPI.",
+     "weak_at": "Only one release (0.1.2) on PyPI; read the code before using it with skills you did not write.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/skills-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "openskills",
+     "org": "numman-ali (individual maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "stale",
+     "does": "Universal skills loader for AI coding agents that installs and loads Anthropic SKILL.md format skills in other agents, published on npm.",
+     "good_at": "Brings the SKILL.md format to agents that do not load it natively.",
+     "weak_at": "Latest npm release 1.5.0 dates from January 2026; check which agent clients it currently supports before adopting it.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/openskills"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llama-cpp-v3-agent-sdk (skills module)",
+     "org": "unknown (crate page does not name an organisation in the fields checked)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Rust SDK for building agents on llama.cpp that loads skills from directories containing a SKILL.md with frontmatter and Markdown instructions, searching project-local and user-global paths.",
+     "good_at": "Keeps the agent loop on a local llama.cpp model, which fits small-model setups.",
+     "weak_at": "Footprint depends on the model loaded; the skills module is one part of a larger SDK; the crate page does not state a release date.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.rs/crate/llama-cpp-v3-agent-sdk/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "skill-mcp (Rust crate)",
+     "org": "unknown (crate page does not name an organisation)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (not stated on the docs.rs page checked)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "MCP server implementation for skills, written in Rust, that exposes installed skills as MCP tools and supports stdio transport for use with Claude Code.",
+     "good_at": "Native binary with a small footprint, suitable for stdio-launched servers.",
+     "weak_at": "Licence and release date are not stated on the docs.rs page checked; documentation coverage is partial.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.rs/crate/skill-mcp/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenAI Codex CLI",
+     "org": "OpenAI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Local coding agent CLI that loads SKILL.md skills and reads each skill's name, description and file path at start, then loads the full instructions when it decides to use a skill.",
+     "good_at": "Clear documented skill loading, including a context budget that limits how many skills are listed.",
+     "weak_at": "Its default model is hosted by OpenAI; local-model configuration was not checked here.",
+     "people_say": "",
+     "links": {
+      "home": "https://developers.openai.com/codex/skills"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemini CLI",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Google's open-source terminal agent that discovers skills from several locations in a fixed precedence order and activates them with user approval.",
+     "good_at": "Documents its discovery tiers and approval step, so you can see which skill is loaded and why.",
+     "weak_at": "Model backend is Google-hosted by default; local-model configuration was not checked here.",
+     "people_say": "",
+     "links": {
+      "home": "https://geminicli.com/docs/cli/skills/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenCode",
+     "org": "OpenCode project (npm package opencode-ai)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Open-source terminal coding agent that reads SKILL.md folders from .opencode/skills and similar locations, with name and description in frontmatter.",
+     "good_at": "Open licence and a simple folder convention; skills can bundle scripts and references.",
+     "weak_at": "The npm package has no homepage field; model provider configuration was not checked here.",
+     "people_say": "",
+     "links": {
+      "home": "https://opencode.ai/docs/skills"
+     },
+     "community_links": []
+    }
+   ]
+  },
   "Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)": {
    "name": "Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)",
    "does": "Ready-made applications that index a user's own files and let them ask questions about them, with answers that cite the source passages, usually backed by a local or self-hosted language model.",
@@ -197215,6 +197496,1724 @@
     }
    ]
   },
+  "MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)": {
+   "name": "MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)",
+   "does": "MCP servers that let an AI client (Claude Desktop, Claude Code, Cursor, VS Code and similar) call local model runtimes, image and audio generators, vector databases, notebooks and experiment trackers as tools.",
+   "uses": [
+    "Let a coding assistant list, pull and query Ollama models running on the same machine",
+    "Drive a self-hosted ComfyUI graph from a chat client to generate images or video",
+    "Give an agent a memory layer by storing and searching embeddings in Qdrant or Chroma",
+    "Run Whisper transcription or OCR on local files as a tool call",
+    "Read and run Jupyter notebooks or MLflow traces from an assistant"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most of this category is a thin adapter around a local tool, and the adapters appear and disappear quickly. The strongest entries are the vendor-run servers: the official Qdrant server exposes two tools (qdrant-store and qdrant-find), the Comfy-Org comfy-mcp package drives a self-hosted ComfyUI, the Datalayer Jupyter server supports both standalone and in-Jupyter modes, and MLflow ships an MCP server with its trace tools inside the mlflow package. Hugging Face publishes an open-source Hub MCP server that can run over STDIO or Streamable HTTP, alongside a hosted endpoint. Ollama itself does not speak MCP, so every Ollama option is a bridge; the most-used bridges are Python or TypeScript wrappers that expose chat, generate, embed and model-management calls as tools. Several vector-store and audio servers last released in 2025, so check dates before adopting one. The MCP specification revision 2026-07-28 deprecates Sampling and Roots, so any server built around delegating to the client's model via sampling should be expected to change.",
+   "gap": "No single maintained server covers local model management, image generation, vector search and experiment tracking together. Licences are not uniform: rawveg/ollama-mcp is AGPL-3.0, which is a network-copyleft trap if you wrap it in a service. The official Hugging Face and comfy-mcp package pages did not expose a licence in the metadata that was checked, so confirm the LICENSE file before depending on them. ComfyUI Cloud and the hosted Hugging Face endpoint are SaaS and are excluded from this catalog. Milvus MCP options need Docker or Zilliz Cloud because there is no embedded mode. There is no dedicated pgvector MCP server; the nearest options are general PostgreSQL servers. Sampling-based delegation servers depend on a feature the 2026-07-28 spec deprecates.",
+   "watch": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md",
+    "https://qdrant.tech/documentation/qdrant-mcp/oss/",
+    "https://docs.comfy.org/agent-tools/mcp",
+    "https://huggingface.co/docs/hub/hf-mcp-server",
+    "https://huggingface.co/blog/building-hf-mcp",
+    "https://mlflow.org/docs/latest"
+   ],
+   "source": "new-mcp-local-ml",
+   "entries": [
+    {
+     "name": "mcp-ollama-python",
+     "org": "pblagoje",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "MCP server that exposes a local Ollama daemon to MCP clients as tools for chat, generate, embed and model management.",
+     "good_at": "Covers more of the Ollama API than the minimal bridges, including embeddings; has a companion VS Code extension.",
+     "weak_at": "Needs a running Ollama daemon; tool-calling quality depends on the open model chosen, which is less reliable than frontier cloud models.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/pblagoje/mcp-ollama-python",
+      "home": "https://pypi.org/project/mcp-ollama-python/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ollama-mcp",
+     "org": "rawveg",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2025-11",
+     "status": "stale",
+     "does": "TypeScript MCP server that wraps the Ollama SDK as MCP tools for clients such as Claude Desktop and Cline.",
+     "good_at": "Broad wrapper over the Ollama SDK surface; can also reach cloud models when an API key is supplied.",
+     "weak_at": "AGPL-3.0 network-copyleft licence; last npm publish activity was in November 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/rawveg/ollama-mcp",
+      "home": "https://registry.npmjs.org/ollama-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-ollama",
+     "org": "emgeee",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "Small MCP server exposing list_models, show_model and ask_model tools for a local Ollama instance.",
+     "good_at": "Minimal surface that is easy to read and audit.",
+     "weak_at": "Last PyPI release was in February 2025; no embedding or model-pull tools.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/emgeee/mcp-ollama",
+      "home": "https://pypi.org/project/mcp-ollama/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hugging Face MCP server (hf-mcp-server)",
+     "org": "Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not confirmed (a third-party listing says MIT; the LICENSE file was not opened)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Official Hugging Face MCP server that lets an assistant search Hub models, datasets and docs; the source is published and it can run locally over STDIO or as a Streamable HTTP endpoint.",
+     "good_at": "First-party, follows Hub changes, and self-hostable without a SaaS dependency for the STDIO mode.",
+     "weak_at": "Uses a Hugging Face account token for Hub access; it looks up models rather than running them, and the hosted endpoint is outside this catalog.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/huggingface/hf-mcp-server",
+      "home": "https://huggingface.co/docs/hub/hf-mcp-server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "comfy-mcp",
+     "org": "Comfy-Org",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed (PyPI metadata has no licence field; the repository was not opened)",
+     "released": "2026-08",
+     "status": "maintained",
+     "does": "Official Python MCP server, built on comfy-cli, that lets Claude Code, Claude Desktop or Cursor drive a self-hosted ComfyUI instance.",
+     "good_at": "Vendor-maintained and aligned with ComfyUI's own CLI, so it tracks ComfyUI conventions.",
+     "weak_at": "Requires a running ComfyUI server; the official cloud MCP at cloud.comfy.org is SaaS and excluded.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/Comfy-Org/comfy-mcp",
+      "home": "https://docs.comfy.org/agent-tools/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "comfyui-mcp (artokun)",
+     "org": "artokun",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "MCP server and Claude Code plugin that controls a local ComfyUI instance, installable through npx.",
+     "good_at": "Works both as an MCP server and as a Claude Code plugin; npm package was updated in December 2026.",
+     "weak_at": "Single-maintainer project; behaviour was checked only through package metadata and search summaries.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/artokun/comfyui-mcp",
+      "home": "https://registry.npmjs.org/comfyui-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DiffuGen",
+     "org": "CLOUDWERX-DEV",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed (the README was opened; no licence section was checked)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Local image generator MCP server built on stable-diffusion.cpp, exposing Stable Diffusion and Flux generation tools with an installer that downloads models.",
+     "good_at": "Runs without ComfyUI or Automatic1111 and includes an OpenAPI REST option alongside MCP.",
+     "weak_at": "Large model downloads; hardware support was not checked beyond the README; activity was not verified.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/cloudwerx-dev/diffugen",
+      "home": "https://cdn.jsdelivr.net/gh/cloudwerx-dev/diffugen@main/README.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-qdrant",
+     "org": "Qdrant",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (stated in the official docs summary; the PyPI licence field is empty)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Official Qdrant MCP server that works as a memory layer, exposing qdrant-store and qdrant-find tools; runs through uvx or Docker and supports a remote transport.",
+     "good_at": "Small, two-tool surface that is easy to reason about; vendor docs cover Claude Code and Claude Desktop setup.",
+     "weak_at": "Only stores and finds; no collection management. Qdrant docs distinguish it from the Qdrant Cloud management server.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/qdrant/mcp-server-qdrant",
+      "home": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-qdrant",
+     "org": "avaazquezz",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "maintained",
+     "does": "Community MCP server that exposes much of the Qdrant API as individual tools, in contrast to the official two-tool server.",
+     "good_at": "Broader API coverage for collection and point operations.",
+     "weak_at": "Not the official Qdrant server; a larger tool surface uses more of the client's context window.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/avaazquezz/Qdrant-MCP",
+      "home": "https://pypi.org/project/mcp-qdrant/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chroma-mcp",
+     "org": "Chroma (chroma-core)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "stale",
+     "does": "Chroma's MCP server, with around 13 tools and an ephemeral mode started by uvx plus a persistent mode that keeps data in a local directory.",
+     "good_at": "Quickest local vector store to try, with several embedding providers.",
+     "weak_at": "Last PyPI release was in August 2025; one review reports it lags the core Chroma library.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/chroma-core/chroma-mcp",
+      "home": "https://pypi.org/project/chroma-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-milvus",
+     "org": "danchev",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "Community Milvus MCP server offering vector collection and search tools over stdio or SSE transports; one of several Milvus MCP projects.",
+     "good_at": "Multiple search modes according to a third-party review.",
+     "weak_at": "No embedded mode, so it needs a Milvus instance in Docker or Zilliz Cloud; last PyPI release was in November 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/danchev/mcp-server-milvus",
+      "home": "https://pypi.org/project/mcp-server-milvus/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "jupyter-mcp-server",
+     "org": "Datalayer",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "MCP server that lets an agent read, edit and execute notebook cells on a remote Jupyter server over HTTP or WebSockets; runs standalone or as an extension inside Jupyter Server.",
+     "good_at": "Live notebook control with a documented dual-mode design; actively released in late 2026.",
+     "weak_at": "The extension mode supports only Streamable HTTP; it pairs with a separate code-sandboxes package for execution.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/datalayer/jupyter-mcp-server",
+      "home": "https://pypi.org/project/jupyter-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLflow MCP server (bundled with MLflow)",
+     "org": "Databricks / MLflow project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI classifier for the mlflow package)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "MCP server included in the mlflow package (installed with the mcp extra, MLflow 3.5.1 or later) that exposes trace search, performance analysis and feedback logging to coding assistants.",
+     "good_at": "Official and shipped with MLflow, so it follows the tracking API; covers trace management end to end.",
+     "weak_at": "Focused on traces rather than the model registry; community mlflow-mcp projects with different scope share the name.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mlflow/mlflow",
+      "home": "https://mlflow.org/docs/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-duckdb",
+     "org": "ktanaka101",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "MCP server giving an assistant SQL access to DuckDB databases and files.",
+     "good_at": "Simple, embedded analytics store with no server process needed.",
+     "weak_at": "Last PyPI release was in May 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ktanaka101/mcp-server-duckdb",
+      "home": "https://pypi.org/project/mcp-server-duckdb/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "polars-mcp (r-brink)",
+     "org": "r-brink",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not confirmed (PyPI metadata has no licence field)",
+     "released": "2025-11",
+     "status": "stale",
+     "does": "MCP server that serves Polars API reference and conceptual guides, introspected from the installed Polars package, to coding assistants.",
+     "good_at": "Helps an assistant write correct Polars code against the installed version.",
+     "weak_at": "Documentation helper, not a data-manipulation tool; last PyPI release was January 2026. Other Polars servers (CSV and SQL analysts) are community projects of unclear maintenance.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/r-brink/polars-mcp",
+      "home": "https://pypi.org/project/polars-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "whisper-transcribe-mcp",
+     "org": "ZahiriNatZuke",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-05",
+     "status": "maintained",
+     "does": "MCP server that transcribes audio with local faster-whisper, with an optional OpenAI API backend.",
+     "good_at": "Local-first by default; works on macOS, Windows and Linux with Claude Desktop and Claude Code according to its description.",
+     "weak_at": "Transcription only; no text-to-speech and no diarisation mentioned in the sources checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ZahiriNatZuke/whisper-transcribe-mcp",
+      "home": "https://pypi.org/project/whisper-transcribe-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "whisper-telegram-mcp",
+     "org": "abid-mahdi",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-03",
+     "status": "maintained",
+     "does": "MCP server that transcribes Telegram voice notes with local faster-whisper and can reply with speech via Kokoro, OpenAI or macOS say.",
+     "good_at": "One of the few entries that combines local transcription with local text-to-speech.",
+     "weak_at": "Built around Telegram voice messages; one release so far; OpenAI transcription needs an API key.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/abid-mahdi/whisper-telegram-mcp",
+      "home": "https://pypi.org/pypi/whisper-telegram-mcp/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PaddleOCR MCP server",
+     "org": "PaddlePaddle",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "not confirmed (the PaddleOCR licence was not checked)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "MCP server from PaddleOCR that runs PP-OCRv5 text detection and recognition locally on images and PDFs, with a lighter mobile model option.",
+     "good_at": "Specialist OCR model exposed as one tool; suits offline or privacy-sensitive documents.",
+     "weak_at": "Local mode needs a suitable environment and hardware; licence and install footprint were not verified here.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.paddleocr.ai/main/en/version3.x/integrations/mcp_server.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PocketMCP",
+     "org": "ksankar",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not confirmed (not checked)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Local-first MCP server that embeds personal document segments with MiniLM and stores vectors in SQLite using sqlite-vec for similarity search.",
+     "good_at": "Fully local retrieval over personal documents with no cloud service.",
+     "weak_at": "Text-based PDFs only (no OCR); small community project with limited evidence of maintenance.",
+     "people_say": "",
+     "links": {
+      "home": "https://dev.to/ksankar/pocketmcp-running-a-local-first-mcp-server-3eao"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)": {
+   "name": "MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)",
+   "does": "Covers how MCP servers are published, found, packaged and launched: metadata registries, single-file local bundles, container catalogs, and the launch commands clients use to start a local server.",
+   "uses": [
+    "Publishing a server so clients and aggregators can discover its name, version and install instructions",
+    "Shipping a local stdio server as a one-click .mcpb install for Claude Desktop",
+    "Running third-party MCP servers in isolated containers from a curated catalog",
+    "Launching a Node or Python MCP server from a client config with npx or uvx",
+    "Finding servers through community lists and directories before installing them"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The official MCP Registry is a metadata service, not an artifact host: a server.json names a package in npm, PyPI, NuGet, crates.io or another supported registry, or a public remote URL, and the registry checks ownership through a per-package marker or a namespace login. It is documented as being in preview, so breaking changes and data resets are possible. MCP Bundles (.mcpb, formerly DXT) are zip archives holding a stdio server and a manifest.json, which Claude Desktop installs in one click; the format moved into the MCP project in November 2025 and the mcpb CLI packs them. Docker's MCP Catalog ships servers as signed, versioned container images with SBOM metadata and runs them through the MCP Toolkit, mixing local containers with remote OAuth-based services. For local launch, most client configs still call npx -y PACKAGE or uvx PACKAGE as command and args. Community lists and directories remain the main way people discover servers, and their curation and submission rules vary.",
+   "gap": "No single registry is authoritative in practice: the official registry is in preview, Docker's catalog is partly Beta and includes SaaS remote servers, and directories have uneven curation. Licence traps: the Docker catalog mixes local containers with hosted SaaS connectors, so a local-only filter is needed; registry entries point to packages whose licences are set by each author; directory services such as Glama and Smithery are hosted and their own terms apply. Signing and provenance are only uniform inside Docker's catalog; the official registry's ownership check proves namespace control, not that a package is safe. Checked on 2026-12-10: the Claude plugin directory no longer accepts MCPB submissions, per Anthropic's docs.",
+   "watch": [
+    "https://modelcontextprotocol.io/registry/about",
+    "https://modelcontextprotocol.io/registry/quickstart",
+    "https://blog.modelcontextprotocol.io/",
+    "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+    "https://claude.com/docs/connectors/building/mcpb.md"
+   ],
+   "source": "new-mcp-registries",
+   "entries": [
+    {
+     "name": "Official MCP Registry",
+     "org": "Model Context Protocol project (contributors include Anthropic, GitHub, PulseMCP and Microsoft per the registry docs)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not verified (source repository on GitHub, not reachable)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Central metadata registry for publicly accessible MCP servers. Publishers submit a server.json describing the server name, version, packages or remote endpoints, and environment variables; clients and aggregators query it through a REST API.",
+     "good_at": "Namespace control via GitHub login or DNS, per-package ownership checks for npm, PyPI, NuGet, Cargo and other types, and a standard server.json schema.",
+     "weak_at": "Preview status with possible resets; the registry stores metadata only, so artifacts must be published elsewhere first; the remote-URL ownership check is not performed.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io/registry/about",
+      "repo": "https://github.com/modelcontextprotocol/registry"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-publisher CLI",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "not verified (source repository on GitHub, not reachable)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line tool for the official MCP Registry: mcp-publisher init writes a server.json template, mcp-publisher login github authenticates, and mcp-publisher publish submits the metadata.",
+     "good_at": "Scaffolding server.json from a project and a single publish step; installable by Homebrew or a release binary.",
+     "weak_at": "Needs the package to be published to its registry first (for example npm) and an mcpName or mcp-name marker in the package; the quickstart is written for TypeScript npm packages.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io/registry/quickstart",
+      "repo": "https://github.com/modelcontextprotocol/registry"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Bundles (.mcpb) and the mcpb CLI",
+     "org": "Model Context Protocol project (format adopted from Anthropic's DXT, November 2025)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT for the @anthropic-ai/mcpb npm package (npm metadata); format specification licence not checked",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Packages a local stdio MCP server and a manifest.json into one .mcpb zip that Claude Desktop installs with one click, bundling its own Node runtime. The mcpb CLI runs init, validate, pack and unpack.",
+     "good_at": "One-click install for non-developers, access to local files and internal networks without cloud hosting, no OAuth needed for local-only servers.",
+     "weak_at": "Desktop-only installs (Claude Desktop); the Claude directory no longer takes MCPB submissions, so distribution is by file or through a plugin; each bundle must be tested per platform.",
+     "people_say": "",
+     "links": {
+      "home": "https://claude.com/docs/connectors/building/mcpb.md",
+      "paper": "https://blog.modelcontextprotocol.io/posts/2025-11-20-adopting-mcpb/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Docker MCP Catalog",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "mixed: catalog metadata and each server carry their own licence; Docker Desktop terms apply (not checked here)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Curated collection of MCP servers packaged as Docker images and distributed through Docker Hub. Docker builds and signs its local servers; partner and remote servers are listed too.",
+     "good_at": "Isolated containers with versioned images and SBOM metadata; 300+ servers according to Docker's docs; a custom-catalog option lets teams restrict which servers are available.",
+     "weak_at": "Still Beta according to Docker's docs; the catalog includes hosted SaaS connectors, which fall outside a local-only filter; the default container memory limit is 2 GB.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/",
+      "hf": "https://hub.docker.com/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Docker MCP Toolkit and Gateway (Dynamic MCP)",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "mixed; Docker Desktop terms apply (not checked here)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop management layer for containerised MCP servers: profiles group servers, and a gateway connects them to clients such as Claude and Cursor. Dynamic MCP lets an agent search the catalog and enable servers during a conversation.",
+     "good_at": "Keeps server configuration out of each client's config file; search-and-enable on demand reduces how many tools are loaded at once.",
+     "weak_at": "Tied to Docker Desktop; dynamic discovery depends on the catalog contents; governance of the gateway's own auth is not covered in the pages read.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/dynamic-mcp/",
+      "hf": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/toolkit/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "npx (npm launcher)",
+     "org": "npm, Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Artistic-2.0 (npm CLI package metadata)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Runs an npm package binary without a manual install; client configs commonly use command npx with args -y and the package name to launch a local MCP server.",
+     "good_at": "Zero-setup launch of most npm-published servers; -y avoids interactive prompts.",
+     "weak_at": "Downloads on first run, so pinned versions and offline use need extra steps; spawn ENOENT errors appear when Node is not on the client's PATH.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.npmjs.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "uv and uvx (Python launcher)",
+     "org": "Astral",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "not stated in PyPI metadata; check the project page",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python package and project manager; uvx runs a PyPI package in an isolated environment, which is how client configs commonly launch Python MCP servers.",
+     "good_at": "Isolated, fast environments per tool without manual venv setup; works with the PyPI package names that servers publish.",
+     "weak_at": "Client PATH issues are common (spawn uvx ENOENT); the launcher does not verify package signatures beyond the index.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/uv/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Smithery (registry, CLI and hosting)",
+     "org": "Smithery",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not stated in npm metadata for @smithery/cli; hosted service terms apply",
+     "released": "unknown",
+     "status": "active",
+     "does": "Hosted MCP server directory with a CLI to search servers, add them to a client, and publish a server URL. Hosting and deployment are offered as services.",
+     "good_at": "Single command to add a server to Claude or Cursor; large searchable index.",
+     "weak_at": "Service dependency: the CLI and search need the hosted registry; older install syntax appears in third-party guides and may be out of date; hosted tokens need review before use; deployment-hosting details were not verified.",
+     "people_say": "",
+     "links": {
+      "home": "https://smithery.ai",
+      "repo": "https://github.com/smithery-ai/cli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Glama MCP directory",
+     "org": "Glama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not applicable (hosted directory service)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Searchable directory of open-source and remote MCP servers with per-server pages, and an API for directory data.",
+     "good_at": "Broad coverage and per-server checks reported by third-party comparisons (scans for licence, known vulnerabilities and maintenance).",
+     "weak_at": "Hosted service; scoring criteria are not documented in the pages read; listing counts differ across sources and were not verified directly.",
+     "people_say": "",
+     "links": {
+      "home": "https://glama.ai/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp.so directory",
+     "org": "mcp.so (independent)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not applicable (hosted directory)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Community directory of MCP servers with per-server pages, including mirrored listings of community lists such as awesome-mcp-servers.",
+     "good_at": "Quick browsing of many servers in one place.",
+     "weak_at": "Independent curation; listings are not verified by the registry; ownership and licence must be checked on each source repository.",
+     "people_say": "",
+     "links": {
+      "home": "https://mcp.so"
+     },
+     "community_links": []
+    },
+    {
+     "name": "awesome-mcp-servers",
+     "org": "punkpeye (community list)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not verified (source repository on GitHub, not reachable)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Community-curated Markdown list of MCP server implementations, grouped by category, that points to each server's own repository.",
+     "good_at": "Broad coverage of experimental and production servers; a common first stop for discovery.",
+     "weak_at": "A list, not a registry: no install metadata, no ownership or signing checks; entries can be stale. Recent maintenance was not checked directly.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/punkpeye/awesome-mcp-servers",
+      "home": "https://mcp.so/server/awesome-mcp-servers/punkpeye"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Claude plugins (packaging local MCP servers)",
+     "org": "Anthropic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "not applicable (platform documentation)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Anthropic's plugin format for distributing skills, commands and MCP servers together; Anthropic's MCPB docs say a local server can reach the plugin directory this way.",
+     "good_at": "Distribution through the Claude plugin directory instead of a standalone bundle file.",
+     "weak_at": "Tied to the Claude ecosystem; plugin contents and review rules were not checked in detail.",
+     "people_say": "",
+     "links": {
+      "home": "https://claude.com/docs/plugins/overview.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "server.json schema (MCP Registry)",
+     "org": "Model Context Protocol project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "not verified",
+     "released": "unknown",
+     "status": "active",
+     "does": "The JSON Schema that defines the metadata format for MCP registry entries, including name, packages, remotes, transport and environment-variable fields.",
+     "good_at": "Validates metadata before publishing; a single format for both package-based and remote-only servers.",
+     "weak_at": "Schema version is tied to dated paths (for example 2025-12-11), and the registry notes its API is unstable; the schema's licence was not checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "paper": "https://modelcontextprotocol.io/registry/package-types.md"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes": {
+   "name": "MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes",
+   "does": "Tools that check MCP servers and their tool descriptions for poisoning and rug pulls, wrappers that pin and filter traffic, open OAuth servers for MCP authorization, and container or kernel sandboxes that limit what a server can reach.",
+   "uses": [
+    "Scan installed MCP servers and agent configs for tool poisoning and rug pulls before using them.",
+    "Put a pinning wrapper or gateway in front of a server so a changed tool definition is blocked until reviewed.",
+    "Run each third-party MCP server in its own container with only the secrets it needs.",
+    "Protect an HTTP MCP endpoint with an OAuth 2.1 authorization server that you host yourself.",
+    "Limit a local server to specific directories with a kernel sandbox such as Landlock."
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The MCP specification revision 2026-07-28 moves authorization onto OAuth 2.1, with Protected Resource Metadata (RFC 9728), Resource Indicators (RFC 8707) and Client ID Metadata Documents; a server acts as an OAuth 2.1 resource server. The same revision adds tool annotations and structured output (outputSchema and structuredContent), which scanners can use to check what a tool says it does. Scanners now cover tool-description poisoning, shadowing and rug pulls, and some also review configuration or source code. Most of the scanners are young, several are single-author projects, and their rule sets change quickly, so detection is not a settled answer. Containers (ToolHive, Docker MCP Gateway) and microVMs or user-space kernels (Firecracker, gVisor) isolate servers, while Landlock gives a lighter filesystem limit on Linux. Open OAuth servers (Keycloak, Ory Hydra, Authelia, ZITADEL, Logto) cover the token side, but they differ in how much of the MCP client flow they handle, and that was not tested here.",
+   "gap": "No one tool covers the whole chain: scanning, pinning, sandboxing and authorization are separate projects, and no common test suite exists to compare scanners. Licence traps: ZITADEL's licence is reported inconsistently (AGPL in one source), so a hosted use may carry obligations; several scanners send tool text to a vendor or an LLM, which is not fully offline; Docker's governance features (per-user access, audit) are in the enterprise tier. Several licences in this category could not be confirmed from a primary source and are marked unverified.",
+   "watch": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+    "https://blog.trailofbits.com/categories/mcp/",
+    "https://invariantlabs.ai/blog/introducing-mcp-scan",
+    "https://blogs.cisco.com/ai/securing-the-ai-agent-supply-chain-with-ciscos-open-source-mcp-scanner",
+    "https://www.docker.com/blog/whats-next-for-mcp-security/",
+    "https://docs.stacklok.com/toolhive/"
+   ],
+   "source": "new-mcp-security",
+   "entries": [
+    {
+     "name": "snyk-agent-scan (formerly Invariant mcp-scan)",
+     "org": "Snyk (origin: Invariant Labs)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Command-line scanner that finds MCP servers and agent configurations on the machine (Claude Code and Desktop, Cursor, Gemini CLI, Windsurf) and checks tool descriptions for poisoning, prompt injection and risky tool combinations.",
+     "good_at": "Discovers existing agent configs without manual listing; covers the tool-poisoning and rug-pull threats that the original MCP-Scan was built for.",
+     "weak_at": "Sends tool names and descriptions (and, per its README, skill and agent data) to the vendor, so it is not fully offline. The PyPI name mcp-scan is now a redirect to snyk-agent-scan. Licence is from the PyPI metadata; the GitHub repository was not readable.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/snyk-agent-scan/",
+      "paper": "https://invariantlabs.ai/blog/introducing-mcp-scan"
+     },
+     "community_links": []
+    },
+    {
+     "name": "cisco-ai-mcp-scanner (mcp-scanner)",
+     "org": "Cisco AI Defense",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unverified: check the LICENSE file",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Python scanner for MCP servers, tools, prompts, resources and server instructions. Combines YARA rules, optional LLM-based analysis and a Cisco AI Defense inspect API; can scan PyPI packages inside a Docker sandbox.",
+     "good_at": "Local YARA rules give a deterministic first pass; covers more than tool descriptions (prompts, resources, package contents).",
+     "weak_at": "Parts of the analysis use a hosted Cisco API or an LLM, so some checks leave the machine. Licence was not confirmed from the package metadata (no licence field); a secondary comparison names Apache-2.0.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/cisco-ai-mcp-scanner/",
+      "paper": "https://blogs.cisco.com/ai/securing-the-ai-agent-supply-chain-with-ciscos-open-source-mcp-scanner"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-context-protector",
+     "org": "Trail of Bits",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per a secondary listing; verify)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Wrapper that sits between an MCP client and a downstream server with no changes to either side. It pins each server configuration (trust on first use), can run a guardrail scanner on tool responses, quarantines flagged responses and strips control characters.",
+     "good_at": "Works as a proxy, so it adds protection to servers you did not write; the configuration-change block catches silent tool-definition changes.",
+     "weak_at": "Beta; the author describes it as lighter than mcp-scan's proxy mode, not as complete. Guardrail scanning needs a second component (LlamaFirewall is named). Release activity was not checked beyond the PyPI page.",
+     "people_say": "",
+     "links": {
+      "home": "https://blog.trailofbits.com/2025/07/28/we-built-the-security-layer-mcp-always-needed/",
+      "paper": "https://pypi.org/project/mcp-context-protector/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "trustmcp",
+     "org": "v0idw4lker (independent)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "maintained",
+     "does": "Security scanner for MCP servers with static analysis of the code, live (dynamic) checks, and an authentication-posture review. Gives a graded score and SARIF output for the GitHub Security tab.",
+     "good_at": "SARIF output fits existing code-scanning pipelines; covers the authentication side as well as tool text.",
+     "weak_at": "Young project with a single recent release line; a grade is only as good as its rules and was not compared with other tools here.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/trustmcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcpscan-cli",
+     "org": "glatinone (independent)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Supply-chain scanner for MCP servers and Claude Code projects. Looks for tool poisoning, command injection and risky permissions before a server is installed.",
+     "good_at": "Targets the install step, so it can stop a bad server before it runs; works on Claude Code project layouts.",
+     "weak_at": "Install-time scanning does not catch a server that changes its tool list later. Author-maintained write-up is a secondary source.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcpscan-cli/",
+      "paper": "https://www.kielltampubolon.id/writing/mcp-security-guide/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-audit-scanner (Credenzo)",
+     "org": "Credenzo (formerly mcp-audit)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Privacy-first scanner for MCP server configuration files. Reads local client configs and flags risky setups (secrets in config, over-broad commands, unsafe server sources) without sending the configs out.",
+     "good_at": "Keeps configuration data on the machine; useful as a quick audit of what is already installed.",
+     "weak_at": "Checks configuration rather than the running tool behaviour, so it does not catch poisoned tool descriptions.",
+     "people_say": "",
+     "links": {
+      "home": "https://credenzo.io",
+      "paper": "https://pypi.org/project/mcp-audit-scanner/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-shield (riseandignite)",
+     "org": "riseandignite (independent)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "npx-run scanner for installed MCP servers that looks for tool poisoning, exfiltration channels and cross-origin escalation. Can call a Claude API key for an extra analysis pass.",
+     "good_at": "Runs with npx and needs no install; simple to try on a laptop.",
+     "weak_at": "Last npm release is from 2025-04, so rules may lag current attacks. The optional LLM step sends tool text to a hosted model.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/mcp-shield"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcpshield-cli (MCPShield)",
+     "org": "MCPShield-Dev",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "active",
+     "does": "CLI that scans live MCP servers for security problems, with rules tied to the OWASP MCP Top 10 list.",
+     "good_at": "Scans running servers, not only config files; rules are named against a public list, so findings are easy to read.",
+     "weak_at": "Small weekly download count on npm, so community review is thin; the vendor site is the main documentation.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/mcpshield-cli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-security-guard",
+     "org": "petrovicistefan (independent)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Scanner built for Claude Code that looks for tool poisoning, tool shadowing (one server imitating another), rug pulls (later changes to a trusted tool) and risky configuration.",
+     "good_at": "Covers shadowing and rug pulls explicitly, which the install-time scanners often skip.",
+     "weak_at": "Focused on Claude Code setups; other clients are not described on its page.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/mcp-security-guard"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-security-scanner",
+     "org": "vpatser1 (independent)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "maintained",
+     "does": "MCP server that scans other MCP configurations, tool definitions and source code for security issues, so an agent can run the check itself.",
+     "good_at": "Exposes the scan as an MCP tool, so an agent can audit a server before using it.",
+     "weak_at": "Its own security depends on the host running it; a scanner that is itself an MCP server adds one more server to trust.",
+     "people_say": "",
+     "links": {
+      "home": "https://aivp-mcp.vercel.app"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LlamaFirewall (cross-listed guardrail)",
+     "org": "Meta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unverified: MIT per a secondary comparison; PyPI metadata has no licence field",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Open guardrail framework for agents: PromptGuard 2 for prompt injection, an agent alignment check that reviews the trace of tool calls, and CodeShield for generated code.",
+     "good_at": "Checks multi-step agent behaviour, not only single messages, so it can flag a tool result that steers the agent to a different goal.",
+     "weak_at": "Last PyPI release is from 2025-05 at the time of checking. Whether it inspects MCP tool output specifically was not confirmed. It needs a model download, so memory use depends on the chosen classifier.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/llamafirewall/",
+      "paper": "https://arxiv.org/abs/2505.03574"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ToolHive",
+     "org": "Stacklok",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unverified: check the LICENSE file",
+     "released": "unknown",
+     "status": "active",
+     "does": "Manager that runs MCP servers from container images (or builds them from package managers) in isolated containers with a minimal permission profile, an encrypted secrets store and network controls, and serves them to clients.",
+     "good_at": "Gives each server its own container and no host credentials; secrets are passed with a flag rather than left in config files.",
+     "weak_at": "Depends on a working container runtime. Licence and first release date were not confirmed from the repository (the GitHub page was not readable).",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.stacklok.com/toolhive/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Docker MCP Gateway",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (per the Docker blog and docs)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Docker CLI plugin that runs MCP servers in containers, exposes them through one gateway, and manages their secrets with docker mcp secret set. An option --block-secrets scans payloads for credential-like content.",
+     "good_at": "Keeps secrets out of the host environment and out of server processes that do not need them; one gateway in front of many servers.",
+     "weak_at": "Some governance features (per-user access, policy, audit) sit in Docker's enterprise offer, not the open edition. The open edition has a single shared token. Advisory claims from one review were not verified here.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/",
+      "paper": "https://www.docker.com/blog/docker-mcp-gateway-secure-infrastructure-for-agentic-ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Keycloak",
+     "org": "Red Hat and the Keycloak community (CNCF)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per a secondary comparison; verify)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source identity and OAuth 2.0 / OpenID Connect server. Issues the access tokens an MCP server checks as an OAuth 2.1 resource server.",
+     "good_at": "Mature, widely deployed; fits the MCP authorization model where the server only validates tokens issued elsewhere.",
+     "weak_at": "Heavy (Java) to run for a single laptop. Whether its client registration meets what MCP clients expect (dynamic registration or Client ID Metadata Documents) was not tested here.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.keycloak.org/",
+      "paper": "https://www.keycloak.org/docs/latest/server_admin/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ory Hydra",
+     "org": "Ory",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per a secondary listing; verify)",
+     "released": "unknown",
+     "status": "active",
+     "does": "OAuth 2.0 and OpenID Connect server that issues tokens. Login and consent screens are supplied by your own application, which suits MCP servers that need a custom sign-in.",
+     "good_at": "Small and API-first; separates token issuing from user login, so MCP authorization can use your own identity flow.",
+     "weak_at": "You build the login and consent UI and user store yourself (Ory Kratos is the companion for that). The enterprise features sit in a commercial tier.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.ory.sh/hydra/",
+      "paper": "https://www.ory.sh/docs/hydra"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Authelia",
+     "org": "Authelia project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the project site)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Login portal and forward-auth gateway for self-hosted services; also works as an OpenID Connect provider for applications.",
+     "good_at": "Lightweight; adds two-factor sign-in in front of an MCP HTTP endpoint without changing the server.",
+     "weak_at": "Designed for a small home or team setup, not as a full multi-tenant identity platform. OAuth details for MCP clients need checking against the spec.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.authelia.com/",
+      "paper": "https://www.authelia.com/integration/openid-connect/introduction/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ZITADEL",
+     "org": "ZITADEL",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unverified: sources conflict (AGPL-3.0 in one July 2026 post, Apache-2.0 in another); check LICENSE",
+     "released": "unknown",
+     "status": "active",
+     "does": "Identity and access platform with OpenID Connect and OAuth 2.0 support, self-hostable.",
+     "good_at": "Full identity product with organisations and projects, so it can cover multi-team MCP access.",
+     "weak_at": "Licence is the trap: if the licence is AGPL, offering it as a hosted service carries obligations. Heavier to run than Authelia or Hydra.",
+     "people_say": "",
+     "links": {
+      "home": "https://zitadel.com/docs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Logto",
+     "org": "Logto",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unverified: MIT in one directory listing; confirm on the repository",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source identity platform with sign-in flows, OIDC and role-based access control; can be self-hosted.",
+     "good_at": "Ready-made sign-in pages and an organisation model; the docs state open-source self-hosting explicitly.",
+     "weak_at": "Licence not confirmed from a primary source here. Resource-server setup for MCP needs checking against the spec.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.logto.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Firecracker",
+     "org": "AWS and the Firecracker project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unverified: check the LICENSE file",
+     "released": "unknown",
+     "status": "active",
+     "does": "Lightweight virtual machine monitor that starts microVMs with their own guest kernel, used to run untrusted code or a single MCP server behind a hard boundary.",
+     "good_at": "Strongest isolation of the options here, since the guest has its own kernel; fast start for short-lived sandboxes.",
+     "weak_at": "Needs KVM access on the host, so it is not usable on many laptops or inside plain containers. Building the MCP plumbing around it is manual.",
+     "people_say": "",
+     "links": {
+      "home": "https://firecracker-microvm.github.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gVisor",
+     "org": "Google",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unverified: check the LICENSE file",
+     "released": "unknown",
+     "status": "active",
+     "does": "User-space kernel that intercepts a container's system calls, so a server cannot reach the host kernel directly. Used to run MCP servers with --network none in tests.",
+     "good_at": "Runs on ordinary Linux and Kubernetes without VM hardware; lower overhead than a full VM.",
+     "weak_at": "Adds overhead on syscall-heavy work (one self-reported figure of about 5 to 10 percent, not verified). Network policy must be enforced outside the sandbox.",
+     "people_say": "",
+     "links": {
+      "home": "https://gvisor.dev/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Landlock",
+     "org": "Linux kernel project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 (Linux kernel; not confirmed)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Linux security module that lets an unprivileged process restrict its own file access, so a local MCP server can only read the directories it needs.",
+     "good_at": "No root or container needed; can be added inside a server's own code or a small launcher.",
+     "weak_at": "Linux only, and it limits filesystem access, not network access. Needs a recent kernel. The kernel documentation is the reference.",
+     "people_say": "",
+     "links": {
+      "home": "https://landlock.io/",
+      "paper": "https://kernel.org/doc/html/latest/userspace-api/landlock.html"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)": {
+   "name": "MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)",
+   "does": "Libraries and generators that let a developer write an MCP server in a given language, or turn an existing web API into one.",
+   "uses": [
+    "Expose a Python, TypeScript, Go, Rust, Ruby, C#, Java or PHP service as MCP tools, resources and prompts.",
+    "Add an MCP layer to an existing FastAPI, Django or Laravel app without rewriting its routes.",
+    "Generate a first server from an OpenAPI description, then edit the tool set by hand.",
+    "Return interactive UI from a tool result through MCP Apps or MCP-UI.",
+    "Serve reusable Agent Skills (SKILL.md plus files) from a server instead of copying them to each machine."
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The current MCP specification is revision 2026-07-28. It makes the protocol stateless: the initialize handshake and the Mcp-Session-Id header are removed, each request carries its protocol version and capabilities, and server/discover advertises what a server supports. Multi-round-trip requests replace server-initiated sampling and elicitation calls, and long-running work moves into a Tasks extension with polling. Skills over MCP and MCP Apps are published as official extensions. Roots, sampling, logging and the HTTP+SSE transport are now deprecated, which affects existing framework code. Official SDKs exist in ten languages, of which Python, TypeScript, Go, Rust, Ruby and C# are Tier 1, Java is Tier 2, and the rest are Tier 3. Community frameworks such as FastMCP, mcp-go, xmcp, mcp-framework and the Laravel package add conventions on top, and FastMCP 4 is positioned around sessionless operation, background tasks and skills served from a server. Several third-party packages for FastAPI, Django and OpenAPI conversion were last released in 2025 and need checking against the new revision.",
+   "gap": "No single framework yet covers every 2026-07-28 feature in every language; extension support (Tasks, Skills, Apps) is still being added by SDKs and hosts. Licence and release information is missing for several official SDKs when checked (Java, Kotlin, Spring AI, Rust, Go, C#). Cloudflare's hosted agents MCP tooling is not local and was left out; Stainless-style generators were not verified as open. Several OpenAPI and Django packages are stale. The skills-over-MCP extension is new, so client support is thin.",
+   "watch": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md",
+    "https://modelcontextprotocol.io/extensions/skills/overview.md",
+    "https://modelcontextprotocol.io/llms.txt",
+    "https://gofastmcp.com/docs/getting-started/whats-new.md"
+   ],
+   "source": "new-mcp-server-frameworks",
+   "entries": [
+    {
+     "name": "FastMCP",
+     "org": "Prefect (PrefectHQ)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI classifier)",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Python framework for writing MCP servers and clients with decorators; the current major line is version 4, which the project describes as sessionless-protocol aware.",
+     "good_at": "Decorator API for tools, resources and prompts; an OpenAPI provider; Skills served from a server through a skill catalog provider (FastMCP 4.2 release notes); background tasks through a tasks extension package.",
+     "weak_at": "Moves quickly: version 4 changed the protocol handling underneath its APIs and ships separate upgrade guides from version 3 and 4.1; durable background tasks need an extra backend such as Redis or Valkey.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/PrefectHQ/fastmcp",
+      "home": "https://gofastmcp.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Official MCP Python SDK (mcp)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI classifier)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Official Python SDK for building MCP servers and clients, classed as Tier 1 on the MCP SDK list.",
+     "good_at": "Tracks the specification directly; the reference implementation people compare other Python frameworks against.",
+     "weak_at": "Its high-level server ergonomics were not compared against FastMCP.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/python-sdk",
+      "home": "https://py.sdk.modelcontextprotocol.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TypeScript SDK (@modelcontextprotocol/sdk)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Official TypeScript and JavaScript SDK for MCP servers and clients, Tier 1.",
+     "good_at": "Its SDK docs page covers elicitation, sampling and tasks; the npm package is the reference for Node-based servers.",
+     "weak_at": "Some newer protocol pieces are documented as extensions rather than core, so check the version you pin.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "home": "https://ts.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Official Go SDK (go-sdk)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT License (SDK site)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Official Go SDK for MCP servers and clients, Tier 1.",
+     "good_at": "Official Go option with the same tier as the other first-party SDKs.",
+     "weak_at": "Release date and protocol revision support were not read from the package index.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/go-sdk",
+      "home": "https://go.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-go",
+     "org": "Mark3labs (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (pkg.go.dev)",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Community Go library for building MCP servers and clients, including a Streamable HTTP server type.",
+     "good_at": "Long-running community option for Go with a Streamable HTTP server; the indexed v1.8.0 release is dated 2026-12-07.",
+     "weak_at": "Separate from the official Go SDK, so picking between them is a maintenance decision; protocol-revision coverage was not checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mark3labs/mcp-go",
+      "home": "https://pkg.go.dev/github.com/mark3labs/mcp-go"
+     },
+     "community_links": []
+    },
+    {
+     "name": "rmcp (Rust SDK)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (docs.rs points to the repository LICENSE; not read)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Official Rust SDK for MCP servers and clients, Tier 1; indexed on docs.rs as version 3.13.0.",
+     "good_at": "Official Rust path with generated documentation on docs.rs and a macros crate for tool definitions.",
+     "weak_at": "Licence not confirmed from the crate metadata; crates.io itself was blocked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/rust-sdk",
+      "home": "https://docs.rs/rmcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ruby SDK (mcp gem)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Official Ruby SDK for MCP servers and clients, Tier 1, published on RubyGems as version 1.13.1.",
+     "good_at": "Official Ruby option with a published gem and its own documentation site.",
+     "weak_at": "Fewer independent Ruby projects were surveyed here, so ecosystem depth is not measured.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/ruby-sdk",
+      "home": "https://ruby.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "C# SDK (ModelContextProtocol NuGet)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (NuGet page)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Official C# and .NET SDK for MCP servers and clients, Tier 1; NuGet lists version 2.4.1.",
+     "good_at": "Official .NET path; the NuGet package is the install point for .NET servers.",
+     "weak_at": "Release date was not read.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/csharp-sdk",
+      "home": "https://csharp.sdk.modelcontextprotocol.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Java SDK",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (not read)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Official Java SDK for MCP servers and clients, Tier 2 on the SDK tiering list.",
+     "good_at": "Official Java option aimed at JVM servers; the Spring AI integration below builds on the Java stack.",
+     "weak_at": "Tier 2 rather than Tier 1; licence and release date were not read from its docs.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/java-sdk",
+      "home": "https://java.sdk.modelcontextprotocol.io/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Spring AI MCP server starters",
+     "org": "Spring AI project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (not read)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Spring Boot starters that expose Spring beans as MCP servers over stdio, WebMVC or WebFlux; Maven Central metadata lists version 2.1.0.",
+     "good_at": "Fits teams already on Spring Boot; the starters cover both servlet and reactive stacks.",
+     "weak_at": "Licence and first release date were not read from the project pages.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PHP SDK (mcp/sdk)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Packagist metadata)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Official PHP SDK for MCP servers and clients, Tier 3; Packagist lists version 0.10.0.",
+     "good_at": "Official PHP path that plugs into PHP applications without a framework.",
+     "weak_at": "Tier 3 and pre-1.0 version numbering, so expect breaking changes between releases.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/php-sdk",
+      "home": "https://php.sdk.modelcontextprotocol.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Laravel MCP",
+     "org": "Laravel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Packagist metadata)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Laravel package for building MCP servers inside a Laravel application, with tools, resources and prompts.",
+     "good_at": "Uses Laravel's routing and service container, so existing app code can be exposed as tools; the Laravel docs have a dedicated MCP section.",
+     "weak_at": "Tied to the Laravel release line; the package is young compared with the official PHP SDK.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/laravel/mcp",
+      "home": "https://laravel.com/docs/13.x/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "xmcp",
+     "org": "basementstudio",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-12",
+     "status": "active",
+     "does": "TypeScript framework for MCP servers, with its own site and an npm release dated 2026-12-08 at version 1.15.0.",
+     "good_at": "File-based or convention-based TypeScript layout for servers; quick to start for web developers.",
+     "weak_at": "Narrower spec-coverage claims than the official TypeScript SDK; check which protocol revision each release targets.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/basementstudio/xmcp",
+      "home": "https://xmcp.dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-framework",
+     "org": "QuantGeekDev",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (npm metadata lists no licence)",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "TypeScript framework for MCP servers with a CLI and class-based tool definitions; npm lists version 0.2.22.",
+     "good_at": "Quick scaffolding for TypeScript tools; project site documents its CLI.",
+     "weak_at": "No licence in package metadata, so commercial use needs checking before adoption; last release 2026-04.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/QuantGeekDev/mcp-framework",
+      "home": "https://mcp-framework.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FastAPI-MCP",
+     "org": "Tadata",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "stale",
+     "does": "Exposes an existing FastAPI application's endpoints as MCP tools, using the app's own routes and schemas.",
+     "good_at": "Minimal change to an existing FastAPI app; reuses request and response models.",
+     "weak_at": "Last release on the index is 2025-07, so check compatibility with current MCP revisions before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://fastapi-mcp.tadata.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "django-mcp-server",
+     "org": "Community (PyPI)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "stale",
+     "does": "Django extension that exposes Django applications to AI agents through MCP over both WSGI and ASGI.",
+     "good_at": "The Django-native option in this list, with ASGI and WSGI support.",
+     "weak_at": "Last indexed release is 2025-10 and the PyPI page lists no project repository, so maintenance needs checking.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/django-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "openapi-mcp-generator",
+     "org": "harsha-iiiv",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Command-line generator that turns an OpenAPI specification into MCP server code.",
+     "good_at": "Turns an existing REST description into a starting MCP server without hand-writing each tool.",
+     "weak_at": "Generated tools correspond one-to-one with operations, so descriptions and tool count need review; the project's home page is a generator site rather than a spec document.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/harsha-iiiv/openapi-mcp-generator",
+      "home": "https://mcp.pidata.tech"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP-UI server SDK (@mcp-ui/server)",
+     "org": "MCP-UI project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "maintained",
+     "does": "Server-side SDK for returning interactive UI resources from an MCP server, rendered in a host that supports them.",
+     "good_at": "Lets a tool return a rendered panel or form instead of plain text; npm lists version 6.1.0.",
+     "weak_at": "Host support varies, and the latest npm release is from February 2026.",
+     "people_say": "",
+     "links": {
+      "home": "https://mcpui.dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Apps SDK (@modelcontextprotocol/ext-apps)",
+     "org": "Model Context Protocol",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2026-10",
+     "status": "active",
+     "does": "Official SDK for MCP Apps, the extension that lets a server return interactive HTML interfaces that render inside a conversation.",
+     "good_at": "Official path for interactive UI resources with bidirectional tool calls; the specification extension page describes the model.",
+     "weak_at": "Hosts must support the extension; the npm package moves at major-version speed (2.0.4 on the index).",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/ext-apps",
+      "home": "https://modelcontextprotocol.io/extensions/apps/overview.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "create-server (@modelcontextprotocol/create-server)",
+     "org": "Model Context Protocol",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Scaffolding command that generates a starter MCP server project.",
+     "good_at": "One-command starter for a new server, from the official organisation.",
+     "weak_at": "Last indexed release is from November 2024, so the template may not reflect the 2026 revision; use the SDK docs instead for current patterns.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io"
+     },
+     "community_links": []
+    }
+   ]
+  },
   "MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)": {
    "name": "MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)",
    "does": "Model Context Protocol servers that let a local AI client drive a browser, query a database, read or write a notes vault or reference library, or operate a desktop application such as Blender, FreeCAD, KiCad or Anki.",
@@ -198255,6 +200254,401 @@
      "links": {
       "home": "https://pypi.org/project/tree-sitter-analyzer/",
       "repo": "https://github.com/aimasteracc/tree-sitter-analyzer"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)": {
+   "name": "MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)",
+   "does": "Tools for testing, debugging, recording, conformance-checking and tracing Model Context Protocol servers and the tool calls that clients make to them.",
+   "uses": [
+    "Interactively call an MCP server's tools, resources and prompts while you build it, and watch the raw JSON-RPC exchange",
+    "Run the same checks headless in CI or from a shell script, so a server's behaviour can be gated before release",
+    "Check a server against the protocol specification and its declared spec version (conformance)",
+    "Record real traffic once, replay it as deterministic fixtures in unit tests, and catch regressions in tool schemas or results",
+    "Score whether an LLM picks the right tool with the right arguments (LLM-judged or task-suite evals)",
+    "Trace client and server work end to end with OpenTelemetry trace context carried in the _meta field"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The reference inspector from the MCP project is now a single package with a browser UI, a scriptable CLI and a terminal UI, and its documentation already covers the new 2026-07-28 protocol revision, including protocol-era negotiation, OAuth flows and load testing. The 2026-07-28 specification removes the initialize handshake, protocol-level sessions, ping and logging/setLevel, makes requests stateless with version and capabilities carried in _meta, adds server/discover, and moves tasks into an official extension, so older test harnesses that assume a session will need updating. Several independent projects cover the rest of the space: a Go command-line client (mcptools), MCPJam, and small pytest and npm helpers, but most are young and few are widely used. Conformance checking has an official but still unstable npm package from the MCP project, plus third-party harnesses that target specific spec versions. Record-and-replay tools exist in several forms (npm, PyPI, Rust) and most are alpha or beta. LLM-judged evaluation is common, but several popular packages call a hosted model by default, so they are not fully local.",
+   "gap": "No single agreed test suite or scoring standard exists for MCP servers, so results from different tools are not comparable. Fixture redaction is inconsistent across record-and-replay tools, and recorded traces can contain secrets. Licence traps: @buildwithlayer/mcp-evals is marked UNLICENSED, the MCP Inspector's npm licence field only says SEE LICENSE IN LICENSE (unconfirmed here), and several small packages publish no licence classifier at all. Many LLM-judge evaluators default to a hosted model, which conflicts with a fully local workflow; a local judge needs to be confirmed per tool. Coverage of the 2026-07-28 revision (stateless requests, tasks extension, MRTR) is still catching up in third-party tools.",
+   "watch": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md",
+    "https://modelcontextprotocol.io/docs/tools/inspector.md",
+    "https://registry.npmjs.org/@modelcontextprotocol/conformance",
+    "https://registry.npmjs.org/@mcpjam/inspector",
+    "https://pkg.go.dev/github.com/f/mcptools@v0.5.0"
+   ],
+   "source": "new-mcp-testing",
+   "entries": [
+    {
+     "name": "MCP Inspector",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unconfirmed (npm field reads 'SEE LICENSE IN LICENSE'; check the repository LICENSE file)",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Reference developer tool for testing and debugging MCP servers, shipped as one package with a browser UI, a scriptable CLI for CI and coding agents, and a terminal UI.",
+     "good_at": "Covers the 2026-07-28 protocol revision with protocol-era negotiation, OAuth flows, a monitoring sidebar that shows the JSON-RPC exchange, and load testing; the CLI gives the same connection behaviour as the UI.",
+     "weak_at": "Needs Node.js 22.23.4 or newer, 24.22.1 or newer, or 26.12.1 or newer. Its docs warn that the proxy must not be exposed to untrusted networks, and an earlier version had a remote code execution flaw (CVE-2025-49596). It is a debugging tool, not an evaluation suite.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/inspector",
+      "home": "https://modelcontextprotocol.io/docs/tools/inspector.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCPJam Inspector",
+     "org": "MCPJam",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Open-source visual inspector for testing and debugging MCP servers across stdio, SSE and streamable HTTP, with a test-and-evaluation layer for tools, prompts, resources and authorization.",
+     "good_at": "Runs locally with npx or Docker. Its project description says it covers many client configurations and an LLM playground, which suits checking how different models call the same tools.",
+     "weak_at": "Its LLM playground targets hosted providers as well as Ollama, so a fully offline run needs a local model set up by hand. Feature claims come from the project's own listings and were not checked against the code.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/MCPJam/inspector",
+      "home": "https://registry.npmjs.org/@mcpjam/inspector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcptools (f/mcptools)",
+     "org": "f (independent maintainer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Command-line client for MCP servers that lists and calls tools, prompts and resources, with an interactive shell, a proxy mode and a mock server mode.",
+     "good_at": "Quick manual checks from a terminal, a --server-logs flag that shows the server's own output for a request, and table, JSON or pretty output for piping into other tools. Logs for proxy and mock modes go to a folder under the home directory.",
+     "weak_at": "Release date and current version were not confirmed here. A community guide notes that header values use = rather than the : of HTTP syntax, an easy mistake. Its browser UI comes from a community guide and was not checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/f/mcptools",
+      "home": "https://pkg.go.dev/github.com/f/mcptools@v0.5.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Promptfoo (MCP provider and MCP server)",
+     "org": "Promptfoo",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-05",
+     "status": "active",
+     "does": "LLM evaluation toolkit with an mcp provider that connects a test config directly to one or more MCP servers, so tools can be called and checked from YAML-based test cases; it can also run as an MCP server that exposes its own validation and red-team generation tools.",
+     "good_at": "Declarative test configs for MCP tools, with tool allowlists and denylists, local and remote server setup, adjustable per-call timeouts, and a red-team plugin for MCP. Its docs show the config shape directly.",
+     "weak_at": "Its model-driven evals call whichever provider the config names, so a local run needs a local model configured. The provider calls tools directly, so it does not emulate a full agent loop. Config key names differ between doc versions, so check the current page. Also listed in the red-teaming category of this catalog.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/promptfoo/promptfoo",
+      "home": "https://www.promptfoo.dev/docs/providers/mcp/"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "MIT",
+      "stars": 27947,
+      "updated": "2026-12-03"
+     }
+    },
+    {
+     "name": "mcp-evals",
+     "org": "Matt Lenhard (mclenhard)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Node.js package and GitHub Action that runs an evals file against an MCP server, with an LLM scoring each tool call against the expected behaviour.",
+     "good_at": "Simple evals-file format, a CLI taking an evals file and a server file, and a GitHub Action for CI.",
+     "weak_at": "The default judge in its README is a hosted OpenAI model (gpt-4), so it is not fully local. Last npm release was 2025-06, so it may lag current MCP versions. Several unrelated packages share the name, so check the package before installing.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mclenhard/mcp-evals",
+      "home": "https://registry.npmjs.org/mcp-evals"
+     },
+     "community_links": []
+    },
+    {
+     "name": "@buildwithlayer/mcp-evals",
+     "org": "Layer (buildwithlayer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "UNLICENSED",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Command-line tool that lists and tests an MCP server's connection, tools, resources and prompts.",
+     "good_at": "Quick connection and inventory checks from the command line.",
+     "weak_at": "Marked UNLICENSED on npm, so no reuse rights are granted by default. Last npm release was 2025-06. Named similarly to mcp-evals, which is a different project.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/buildwithlayer/mcp-evals",
+      "home": "https://registry.npmjs.org/@buildwithlayer/mcp-evals"
+     },
+     "community_links": []
+    },
+    {
+     "name": "@modelcontextprotocol/conformance",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Official framework for checking MCP client and server implementations against the specification, run from npx with a server URL and optional scenario filter.",
+     "good_at": "It comes from the protocol project itself, so its scenarios follow the specification directly. It can target a local HTTP server for a full check, or a single scenario such as initialization.",
+     "weak_at": "The README warns that the repository is a work in progress and unstable. Published versions disagree across sources (0.1.15 and 0.1.16 appear, with 0.2.0 alpha builds mentioned), so pin an exact version after checking npm.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/conformance",
+      "home": "https://registry.npmjs.org/@modelcontextprotocol/conformance"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-protocol-conformance",
+     "org": "studiomeyer-io",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-04",
+     "status": "maintained",
+     "does": "Third-party conformance harness that checks an MCP server's JSON-RPC 2.0 behaviour, spec-version handshake and transport against a chosen spec version over stdio or HTTP.",
+     "good_at": "Clear exit codes (0 clean, 1 failures, 2 invocation error) for CI, a --spec flag for version targeting, and coverage of both transports.",
+     "weak_at": "Third party, not the official suite, and the spec-version handshake it checks is one that the 2026-07-28 revision removes, so results against new servers need a careful read. Young project with few users to compare against.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/studiomeyer-io/mcp-protocol-conformance",
+      "home": "https://registry.npmjs.org/mcp-protocol-conformance"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-tester (Rust crate)",
+     "org": "unknown",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Rust command-line tester for MCP servers with a conformance module that checks core, tools, resources, prompts and tasks against the 2025-11-25 specification, with a strict mode that fails on warnings.",
+     "good_at": "Single binary for servers written in any language, and a strict mode for CI gating.",
+     "weak_at": "Targets the 2025-11-25 revision, not the 2026-07-28 revision. Licence and maintainer were not confirmed here. Maintenance status was not checked, so \"maintained\" is provisional.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.rs/crate/mcp-tester/latest"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FastMCP in-memory Client (testing)",
+     "org": "Prefect (PrefectHQ)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python test client that connects straight to a FastMCP server object in the same process through an in-memory transport, so tests run the real protocol without a subprocess or open port.",
+     "good_at": "Fast, deterministic unit tests of tools, resources and prompts with normal pytest fixtures; the docs recommend in-memory tests as the default and network tests only occasionally.",
+     "weak_at": "Covers servers built with FastMCP. Testing a server built on the bare MCP SDK needs that SDK's own in-memory session helper instead. Does not test real transports unless a separate network test is written.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/PrefectHQ/fastmcp",
+      "home": "https://gofastmcp.com/docs/development/tests"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pytest-mcp-plugin",
+     "org": "yagna-1 (independent)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "pytest plugin that starts an MCP server as a subprocess over stdio or HTTP and gives tests a session-scoped client, a fresh per-test client and a snapshot helper.",
+     "good_at": "Fixtures for subprocess and HTTP transport testing, which in-memory tests skip, and snapshot checks for tool output.",
+     "weak_at": "Marked Beta on PyPI. Last upload 2026-05. Its feature list comes from its description and was not checked against the code.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/yagna-1/mcp-test",
+      "home": "https://pypi.org/project/pytest-mcp-plugin/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-test-framework",
+     "org": "aryanjp1 (independent)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Python test framework with an in-process mock client and assertion helpers such as checking that a tool exists.",
+     "good_at": "Small surface for in-process tests of tool presence and basic calls.",
+     "weak_at": "Version 0.1.1 is the only release shown, last uploaded 2026-02. Feature claims were not checked against the code.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/aryanjp1/mcp-test-framework",
+      "home": "https://pypi.org/pypi/mcp-test-framework/json"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-rec",
+     "org": "yubinkim444 (independent)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Records an MCP server's JSON-RPC traffic to a JSONL file and replays it offline for deterministic tests.",
+     "good_at": "Offline replay with no server needed. Methods that were not recorded return a JSON-RPC -32601 error, so a test can tell that the recording does not cover them.",
+     "weak_at": "Classified Alpha on PyPI, and the licence was taken from the classifier only. No redaction features were confirmed.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/yubinkim444/mcp-rec",
+      "home": "https://pypi.org/project/mcp-rec/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-replay",
+     "org": "unknown (npm package)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Record and replay of MCP server interactions for deterministic CI tests, storing fixtures as JSON keyed by a SHA-256 hash of each request.",
+     "good_at": "Describes field scrubbing for sensitive values before fixtures are saved, which matters when fixtures are committed to a repository.",
+     "weak_at": "Version 0.1.0 is the only one shown, and last modified 2026-02. The maintainer and repository were not identified here. Status is stale because the last upload was about ten months before this research date.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/mcp-replay"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Langfuse MCP tracing",
+     "org": "Langfuse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (open-source core, licence not checked)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Tracing for MCP calls: the client injects W3C trace context into the tool call's _meta field, and the server restores it so its operations join the same trace.",
+     "good_at": "Joins client and server work into one trace tree, with the documented pattern using the MCP _meta field defined in the OpenTelemetry-compatible convention.",
+     "weak_at": "Self-hosting the trace store is heavy, so footprint is left unknown. The licence of the open-source core was not confirmed here. Also listed under LLM observability in this catalog.",
+     "people_say": "",
+     "links": {
+      "home": "https://langfuse.com/docs/observability/features/mcp-tracing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP-Universe",
+     "org": "Salesforce AI Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unknown (repository licence not checked)",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "Evaluation framework and task suite for LLM agents run against real MCP servers, across six domains and 11 servers, with format, static and dynamic (live ground truth) evaluators.",
+     "good_at": "Execution-based evaluation: tasks are checked against live server results, not only the wording of an answer, which covers time-sensitive tasks.",
+     "weak_at": "Needs a model provider to run the agent, so it is not fully local. Describes the task set only; no scores are recorded here. Maintenance and licence were not checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/SalesforceAIResearch/MCP-Universe",
+      "home": "https://mcp-universe.github.io",
+      "paper": "https://arxiv.org/abs/2508.14704"
      },
      "community_links": []
     }

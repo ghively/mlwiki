@@ -1,6 +1,6 @@
 # R
 
-432 entries. [All letters](../INDEX.md) · [families](../README.md)
+434 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
@@ -283,6 +283,7 @@
 - [RMBG-1.4](../vision/background-removal-and-matting.md#rmbg-14) — Background removal and matting
 - [RMBG-2.0](../vision/background-removal-and-matting.md#rmbg-20) — Background removal and matting
 - [RMBG-3.0](../vision/background-removal-and-matting.md#rmbg-30) — Background removal and matting
+- [rmcp (Rust SDK)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#rmcp-rust-sdk) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [RMVPE](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#rmvpe) — Pitch (F0) and vocal melody tracking
 - [RNA-FM](../science-bio-medical/dna-rna-and-genomic-language-models.md#rna-fm) — DNA, RNA and genomic language models
 - [RNGDet++](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#rngdet) — Road network and vector map extraction (SAM-Road, Sat2Graph)
@@ -396,6 +397,7 @@
 - [RubiChess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#rubichess) — Game-tree search engines (chess, Go)
 - [rubiks-cube-NxNxN-solver and cube20src](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#rubiks-cube-nxnxn-solver-and-cube20src) — Puzzle solvers
 - [Rubric-style relevance with decision models (Jev-style)](../tiny-tinyml-on-device/tiny-rerankers.md#rubric-style-relevance-with-decision-models-jev-style) — Tiny rerankers
+- [Ruby SDK (mcp gem)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#ruby-sdk-mcp-gem) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [Ruckig](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#ruckig) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [Rule and hook monitors over tool calls (regex, allowlists, pre-tool-use hooks)](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#rule-and-hook-monitors-over-tool-calls-regex-allowlists-pre-tool-use-hooks) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
 - [rule-engine (Python expression language)](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#rule-engine-python-expression-language) — Rule engines and expert systems

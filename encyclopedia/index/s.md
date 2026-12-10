@@ -1,6 +1,6 @@
 # S
 
-995 entries. [All letters](../INDEX.md) · [families](../README.md)
+1004 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [S-LoRA](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#s-lora) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [s-nlp roberta_toxicity_classifier and textdetox classifiers](../documents-text/toxicity-and-profanity-detection.md#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) — Toxicity and profanity detection
@@ -311,6 +311,7 @@
 - [Sequence-to-point NILM (seq2point-nilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#sequence-to-point-nilm-seq2point-nilm) — Appliance disaggregation (NILM)
 - [Sequential Thinking server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#sequential-thinking-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Serena (semantic code retrieval and editing toolkit)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#serena-semantic-code-retrieval-and-editing-toolkit) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [server.json schema (MCP Registry)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#serverjson-schema-mcp-registry) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [Sesame CSM-1B](../speech-audio/voice-cloning-and-expressive-speech.md#sesame-csm-1b) — Voice cloning and expressive speech
 - [Sesame CSM-1B](../tiny-tinyml-on-device/tiny-text-to-speech.md#sesame-csm-1b) — Tiny text-to-speech
 - [SESR-M5 (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#sesr-m5-qualcomm-ai-hub) — Tiny super-resolution
@@ -438,10 +439,15 @@
 - [SK2Decompile (struct and ident, 6.7B)](../security-ops/neural-decompilation.md#sk2decompile-struct-and-ident-67b) — Neural decompilation
 - [Skeletonize-and-trace (scikit-image, sknw, OSMnx)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#skeletonize-and-trace-scikit-image-sknw-osmnx) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [skforecast](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#skforecast) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [skill-mcp (Rust crate)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skill-mcp-rust-crate) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
+- [skill-mcp-server](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skill-mcp-server) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b) — Tool and skill retrieval for agents
 - [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#skill-venus-embedding-06b) — Text embeddings
 - [SkillFinder](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skillfinder) — Tool and skill retrieval for agents
 - [SkillFlow](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skillflow) — Tool and skill retrieval for agents
+- [skills-mcp (leezhuuuuu)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skills-mcp-leezhuuuuu) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
+- [skills-ref (Agent Skills reference library)](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skills-ref-agent-skills-reference-library) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
+- [Skillz](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#skillz) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [Skin-colour segmentation and convexity-defect finger counting (OpenCV)](../tiny-tinyml-on-device/hand-gesture-recognition.md#skin-colour-segmentation-and-convexity-defect-finger-counting-opencv) — Hand gesture recognition
 - [Skin-colour thresholding with OpenCV](../vision/nsfw-image-detection.md#skin-colour-thresholding-with-opencv) — NSFW image detection
 - [SkinTokens (TokenRig)](../generation-image-3d-animation/automatic-rigging.md#skintokens-tokenrig) — Automatic rigging
@@ -515,6 +521,7 @@
 - [Smile (Statistical Machine Intelligence and Learning Engine)](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#smile-statistical-machine-intelligence-and-learning-engine) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [smina](../science-bio-medical/molecular-docking-and-virtual-screening.md#smina) — Molecular docking and virtual screening
 - [SMIRK / EMOCA (3D expression capture)](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#smirk--emoca-3d-expression-capture) — Facial landmarks, blendshapes, expression and blink detection
+- [Smithery (registry, CLI and hosting)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#smithery-registry-cli-and-hosting) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [smolagents](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#smolagents) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
 - [smolagents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#smolagents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [SmolDocling-256M-preview](../documents-text/document-ocr-and-parsing-small-vlms.md#smoldocling-256m-preview) — Document OCR and parsing (small VLMs)
@@ -554,6 +561,7 @@
 - [snowflake-arctic-embed-l-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-l-v20) — Text embeddings
 - [snowflake-arctic-embed-xs / m-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-xs--m-v20) — Text embeddings
 - [Snyk Agent Scan (formerly mcp-scan)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#snyk-agent-scan-formerly-mcp-scan) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
+- [snyk-agent-scan (formerly Invariant mcp-scan)](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#snyk-agent-scan-formerly-invariant-mcp-scan) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [SO-ARM100 / SO-101 low-cost arms](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#so-arm100--so-101-low-cost-arms) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
 - [so-vits-svc (original SoftVC VITS)](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-original-softvc-vits) — Voice and singing conversion
 - [so-vits-svc-fork](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-fork) — Voice and singing conversion
@@ -704,6 +712,7 @@
 - [Sports2D](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#sports2d) — 3D human pose, mesh recovery and markerless motion capture
 - [Sports2D and Pose2Sim](../long-tail-domains/exercise-pose-and-rep-counting.md#sports2d-and-pose2sim) — Exercise pose and rep counting
 - [Spotlight](../time-series-tabular-classic-ml/recommender-systems.md#spotlight) — Recommender systems
+- [Spring AI MCP server starters](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#spring-ai-mcp-server-starters) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [sprite-diffusion](../generation-image-3d-animation/pixel-art-and-sprites.md#sprite-diffusion) — Pixel art and sprites
 - [sprite-flow](../generation-image-3d-animation/pixel-art-and-sprites.md#sprite-flow) — Pixel art and sprites
 - [Sprite-Sheet-Diffusion](../generation-image-3d-animation/sprite-animation.md#sprite-sheet-diffusion) — Sprite animation

@@ -670,28 +670,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "ReFinED",
-     "org": "Amazon Science",
-     "kind": "neural-model",
-     "params": "single Transformer; not stated",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "Single-pass mention detection, fine-grained typing (1,000+ classes) and disambiguation against Wikipedia/Wikidata; a variant also tags numbers and dates.",
-     "good_at": "Speed on web-scale text; permissive licence; GPU optional (the README times AIDA test at about 30 seconds on CPU).",
-     "weak_at": "Last news entry is November 2022; English-only; 18 open issues.",
-     "people_say": "The README claims it is cheap enough for web-scale processing; there is little recent discussion and the repo appears dormant.",
-     "links": {
-      "repo": "https://github.com/amazon-science/ReFinED"
-     },
-     "community_links": []
-    },
-    {
      "name": "SpEL",
      "org": "Shavarani and Sarkar",
      "kind": "neural-model",
@@ -1059,27 +1037,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "neuralcoref",
-     "org": "Hugging Face",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2018",
-     "status": "superseded",
-     "does": "spaCy 2.x extension giving English coreference with a pretrained model.",
-     "good_at": "Historically easy to install for spaCy 2.",
-     "weak_at": "Archived; tied to old spaCy and Python; English only.",
-     "people_say": "Repository is archived and read-only.",
-     "links": {
-      "repo": "https://github.com/huggingface/neuralcoref"
-     },
-     "community_links": []
-    },
-    {
      "name": "Inline coreference Qwen fine-tunes (lattice-nlp)",
      "org": "lattice-nlp (community)",
      "kind": "neural-model",
@@ -1254,28 +1211,6 @@
      "people_say": "About 250 stars; 5 open issues; people use it as a reference implementation.",
      "links": {
       "repo": "https://github.com/achernodub/targer"
-     },
-     "community_links": []
-    },
-    {
-     "name": "roberta-argument (chkla)",
-     "org": "community (chkla)",
-     "kind": "neural-model",
-     "params": "about 125M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "not listed",
-     "released": "2021",
-     "status": "stale",
-     "does": "RoBERTa classifier that tags a sentence as an argument type.",
-     "good_at": "Quick sentence-level argument detection.",
-     "weak_at": "Training data domain unknown from listing.",
-     "people_say": "Modest use with 16 likes.",
-     "links": {
-      "hf": "https://huggingface.co/chkla/roberta-argument"
      },
      "community_links": []
     },

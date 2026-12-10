@@ -1,21 +1,17 @@
 # T
 
-519 entries. [All letters](../INDEX.md) · [families](../README.md)
+510 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [t-SNE (method)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#t-sne-method) — Clustering and dimensionality reduction
 - [t0 (alpha, beta, gamma)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#t0-alpha-beta-gamma) — Time-series foundation models (zero-shot forecasting)
 - [T2I-Adapter](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#t2i-adapter) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [T2M-GPT](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#t2m-gpt) — Text-to-motion (3D character animation)
 - [T5 / BLOOM ToTTo table-to-text fine-tunes](../documents-text/text-simplification-and-generation-from-tables.md#t5--bloom-totto-table-to-text-fine-tunes) — Text simplification and generation-from-tables
-- [T5 article and abstract title generators](../documents-text/tiny-title-generation.md#t5-article-and-abstract-title-generators) — Tiny title generation
 - [T5 grammar correctors (vennify t5-base, Gramformer-style, visheratin efficient-mini/tiny)](../documents-text/spelling-and-grammar-checking.md#t5-grammar-correctors-vennify-t5-base-gramformer-style-visheratin-efficient-minitiny) — Spelling and grammar checking
 - [T5 grammar-correction fine-tunes (vennify, pszemraj)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#t5-grammar-correction-fine-tunes-vennify-pszemraj) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
-- [T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)](../long-tail-domains/tutoring-and-question-generation.md#t5-question-generation-valhalla-patil-suraj-iarfmoose-mrm8488) — Tutoring and question generation
 - [t5-base-tag-generation](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#t5-base-tag-generation) — Bookmark and note auto-tagging
 - [t5-query-reformulation-RL](../documents-text/query-rewriting.md#t5-query-reformulation-rl) — Query rewriting
-- [t5-small / bart-large text-simplification fine-tunes](../documents-text/text-simplification-and-generation-from-tables.md#t5-small--bart-large-text-simplification-fine-tunes) — Text simplification and generation-from-tables
 - [t5-small-awesome-text-to-sql](../documents-text/text-to-sql.md#t5-small-awesome-text-to-sql) — Text-to-SQL
-- [t5-small-finetuned-en-to-regex](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#t5-small-finetuned-en-to-regex) — Text-to-regex and spreadsheet formula generation
 - [t5-small-recipes-ingredients](../long-tail-domains/ingredient-substitution-and-food-pairing.md#t5-small-recipes-ingredients) — Ingredient substitution and food pairing
 - [T5-XXL and umT5-XXL encoder GGUFs](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#t5-xxl-and-umt5-xxl-encoder-ggufs) — Prompt enhancers and text-encoder LLMs for image and video generators
 - [TA-Lib candlestick pattern functions](../time-series-tabular-classic-ml/financial-candlestick-models.md#ta-lib-candlestick-pattern-functions) — Financial candlestick models
@@ -26,7 +22,6 @@
 - [TabDDPM](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#tabddpm) — Synthetic tabular data generation (SDV, CTGAN)
 - [TabDPT](../time-series-tabular-classic-ml/tabular-foundation-models.md#tabdpt) — Tabular foundation models
 - [taBello](../long-tail-domains/guitar-tab-conversion-and-transcription.md#tabello) — Guitar tab conversion and transcription
-- [TaBERT](../documents-text/table-question-answering-legacy.md#tabert) — Table question answering (legacy)
 - [TabFM 1.0 / 1.1](../time-series-tabular-classic-ml/tabular-foundation-models.md#tabfm-10--11) — Tabular foundation models
 - [TabICL v1 / v2](../time-series-tabular-classic-ml/tabular-foundation-models.md#tabicl-v1--v2) — Tabular foundation models
 - [Table Transformer (TATR)](../documents-text/layout-and-table-structure-detection.md#table-transformer-tatr) — Layout and table structure detection
@@ -134,7 +129,6 @@
 - [TensorFlow Serving](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#tensorflow-serving) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [TensorFlow.js](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#tensorflowjs) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [TensorFlow.js models](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#tensorflowjs-models) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
-- [tensorflow_chessbot](../robotics-games-simulation/board-photo-to-position-fen.md#tensorflow_chessbot) — Board photo to position (FEN)
 - [TensorRT-LLM](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#tensorrt-llm) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [TEOChat](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#teochat) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [Ternary Bonsai (v1) 1.7B / 4B / 8B](../tiny-tinyml-on-device/1-bit-ternary-llms.md#ternary-bonsai-v1-17b--4b--8b) — 1-bit / ternary LLMs
@@ -226,7 +220,6 @@
 - [THX-02](../documents-text/zero-shot-and-few-shot-text-classification.md#thx-02) — Zero-shot and few-shot text classification
 - [TI edgeai-tensorlab](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#ti-edgeai-tensorlab) — Microcontroller model compilers and quantisers
 - [TI edgeai-tensorlab (edgeai-modelzoo, TIDL)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#ti-edgeai-tensorlab-edgeai-modelzoo-tidl) — Other hardware-vendor edge model zoos
-- [TI IWR6843 gesture TinyML projects](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#ti-iwr6843-gesture-tinyml-projects) — Radar gesture and presence sensing
 - [Tianshou](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#tianshou) — Reinforcement learning (agents that learn by trial and error)
 - [tidymodels, caret and mlr3 (R machine learning frameworks)](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#tidymodels-caret-and-mlr3-r-machine-learning-frameworks) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [TIES-Merging](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#ties-merging) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
@@ -417,7 +410,6 @@
 - [TransNet V2](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#transnet-v2) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [transnetv2-pytorch](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#transnetv2-pytorch) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [Transolver](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#transolver) — Neural PDE surrogates and physics-informed models
-- [TransQuest](../documents-text/machine-translation-quality-estimation-comet-kiwi-style-reference-free.md#transquest) — Machine-translation quality estimation (COMET-Kiwi style, reference-free)
 - [TransReID](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#transreid) — Vehicle make, model, colour and vehicle re-identification
 - [TransReID and CLIP-ReID](../vision/person-re-identification-and-tracking.md#transreid-and-clip-reid) — Person re-identification and tracking
 - [Trealla Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#trealla-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
@@ -437,7 +429,6 @@
 - [TRELLIS.2-4B](../generation-image-3d-animation/text-to-3d.md#trellis2-4b) — Text-to-3D
 - [trellis.cpp](../vision/image-to-3d-single-object.md#trelliscpp) — Image-to-3D (single object)
 - [Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)](../security-ops/security-domain-and-offensive-security-llms.md#trendyol-cybersecurity-llm-qwen3-32b-q4_k_m) — Security-domain and offensive-security LLMs
-- [Trex](../security-ops/binary-code-similarity-and-function-matching.md#trex) — Binary code similarity and function matching
 - [Tribuo](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#tribuo) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [TrID](../security-ops/file-type-identification.md#trid) — File type identification
 - [TriLM (Spectra suite)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#trilm-spectra-suite) — 1-bit / ternary LLMs

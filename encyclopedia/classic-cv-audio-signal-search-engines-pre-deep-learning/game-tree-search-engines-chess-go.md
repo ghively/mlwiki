@@ -1,6 +1,6 @@
 # Game-tree search engines (chess, Go)
 
-*Family: [Classic CV, audio signal & search engines (pre-deep-learning)](README.md) · 43 entries · maturity: mature · researched 2026-12-02*
+*Family: [Classic CV, audio signal & search engines (pre-deep-learning)](README.md) · 42 entries · maturity: mature · researched 2026-12-02*
 
 Play board games by searching move trees (alpha-beta or Monte Carlo tree search) guided by a small evaluation network or handcrafted rules, and ship with GUI protocols (UCI, GTP) so any front-end can drive them.
 
@@ -58,7 +58,6 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 | [GNU Go](#gnu-go) | tool-app | 50 MB | ≤16 GB | cpu | GPL-3.0 | stale |
 | [Koivisto](#koivisto) | classical-method | 0.1 GB | ≤16 GB | cpu | GPL-3.0 | stale |
 | [Leela Zero](#leela-zero) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, amd | GPL-3.0-or-later with an extra permission for NVIDIA CUDA, cuDNN and TensorRT | superseded |
-| [Minigo](#minigo) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 | [postflop-solver](#postflop-solver) | library | 2 GB | ≤16 GB | cpu | AGPL-3.0 | stale |
 | [searchless_chess (DeepMind)](#searchless_chess-deepmind) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | Code Apache-2.0; weights CC-BY-4.0; datasets CC0 and CC-BY-4.0 | stale |
 
@@ -566,17 +565,6 @@ Reliable GNU Backgammon, checkers and Scrabble engine coverage was thin because 
 - **Discussion:** [1](https://github.com/lightvector/KataGo/issues/88)
 - **Popularity:** 5,596 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49642759) · [2](https://github.com/leela-zero/leela-zero/issues/1113)
-
-### Minigo
-
-**neural-model** · by Google/community · configurable params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2018 · stale
-
-- **What it does:** Open-source implementation of AlphaGo Zero on TensorFlow; the repo was archived and last pushed in March 2021.
-- **Good at:** Readable reference for self-play training pipelines.
-- **Weak at:** Archived; superseded by KataGo for practical play.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/tensorflow/minigo)
-- **Popularity:** 3,534 GitHub stars · licence on record: Apache-2.0
 
 ### postflop-solver
 

@@ -2166,28 +2166,6 @@
      "community_links": []
     },
     {
-     "name": "RecipeNLG GPT-2",
-     "org": "mbien (INLG 2020)",
-     "kind": "neural-model",
-     "params": "0.18B",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "unspecified",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "GPT-2-class model released with the RecipeNLG dataset paper for semi-structured recipe text generation.",
-     "good_at": "Baseline tied to the standard recipe corpus",
-     "weak_at": "No licence; dated; free-form output",
-     "people_say": "Many community GPT-2 and distilGPT-2 clones exist; none stand out.",
-     "links": {
-      "hf": "https://huggingface.co/mbien/recipenlg"
-     },
-     "community_links": []
-    },
-    {
      "name": "Qwen3-8B Cooking Assistant",
      "org": "HumanjavaEnterprises",
      "kind": "neural-model",

@@ -1,6 +1,6 @@
 # S
 
-1004 entries. [All letters](../INDEX.md) · [families](../README.md)
+994 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [S-LoRA](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#s-lora) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [s-nlp roberta_toxicity_classifier and textdetox classifiers](../documents-text/toxicity-and-profanity-detection.md#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) — Toxicity and profanity detection
@@ -84,12 +84,10 @@
 - [SaProt 650M (structure-aware)](../science-bio-medical/protein-language-models.md#saprot-650m-structure-aware) — Protein language models
 - [SAR2SAR despeckling](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sar2sar-despeckling) — SAR imagery analysis and ship detection
 - [SARCLIP](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sarclip) — SAR imagery analysis and ship detection
-- [SARfish](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#sarfish) — SAR imagery analysis and ship detection
 - [Sarvam-1](../mid-size-single-job-llms/multilingual-small-chat.md#sarvam-1) — Multilingual small chat
 - [sas-sample-generator (Stable Audio 3 one-shot and instrument packs)](../generation-video-music-sound/loops-and-samples.md#sas-sample-generator-stable-audio-3-one-shot-and-instrument-packs) — Loops and samples
 - [SASRec (and PyTorch port)](../time-series-tabular-classic-ml/recommender-systems.md#sasrec-and-pytorch-port) — Recommender systems
 - [SaT (Segment any Text) / wtpsplit](../documents-text/sentence-boundary-detection-and-text-segmentation.md#sat-segment-any-text--wtpsplit) — Sentence boundary detection and text segmentation
-- [Sat2Graph](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#sat2graph) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [SatCLIP](../geospatial-earth-observation/earth-observation-foundation-models.md#satclip) — Earth-observation foundation models
 - [SatCLIP location embeddings](../geospatial-earth-observation/precomputed-earth-embedding-data-products-tessera-clay-alphaearth-olmo.md#satclip-location-embeddings) — Precomputed Earth embedding data products (TESSERA, Clay, AlphaEarth, OlmoEarth)
 - [Satlas super-resolution (ESRGAN family)](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#satlas-super-resolution-esrgan-family) — Satellite super-resolution (SEN2SR, LDSR-S2)
@@ -110,7 +108,6 @@
 - [ScaNN](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#scann) — Vector indexes and local vector databases
 - [Scanpy](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scanpy) — Single-cell and transcriptomics foundation models
 - [ScanTailor Advanced](../documents-text/document-image-pre-processing-orientation-deskew-dewarp-binarisation.md#scantailor-advanced) — Document image pre-processing (orientation, deskew, dewarp, binarisation)
-- [scBERT](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scbert) — Single-cell and transcriptomics foundation models
 - [SceneGen](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#scenegen) — Scene-level image-to-3D (multi-object)
 - [SceneScript](../vision/room-layout-estimation.md#scenescript) — Room layout estimation
 - [scFoundation](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#scfoundation) — Single-cell and transcriptomics foundation models
@@ -428,8 +425,6 @@
 - [SimpleStories (1.25M, 5M, 11M, 35M)](../tiny-tinyml-on-device/pico-story-models-10m.md#simplestories-125m-5m-11m-35m) — Pico story models (<10M)
 - [SimpleTuner](../runtimes-tooling-serving/generative-model-lora-trainers-for-image-video-and-music-ai-toolkit-mu.md#simpletuner) — Generative-model LoRA trainers for image, video and music (ai-toolkit, musubi-tuner, diffusion-pipe, stable-audio-tools)
 - [Simplified graph convolution (SGC)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#simplified-graph-convolution-sgc) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
-- [SimSwap](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#simswap) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
-- [Sinergise field-delineation (ResUNet-a)](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#sinergise-field-delineation-resunet-a) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
 - [Singular](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#singular) — Computer algebra systems (SymPy, Maxima, PARI/GP)
 - [Sinsy (HMM singing synthesis)](../speech-audio/singing-voice-synthesis.md#sinsy-hmm-singing-synthesis) — Singing voice synthesis
 - [Sint Albedo Tileable Textures LoRA](../generation-image-3d-animation/seamless-texture-tiling.md#sint-albedo-tileable-textures-lora) — Seamless texture tiling
@@ -553,7 +548,6 @@
 - [SnapMoGen (MoMask++)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#snapmogen-momask) — Text-to-motion (3D character animation)
 - [SnapRef Moss PRE1](../generation-video-music-sound/character-and-pose-driven-animation.md#snapref-moss-pre1) — Character and pose-driven animation
 - [Snapshot Classifier (Teachable Machine)](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#snapshot-classifier-teachable-machine) — Few-shot camera-state sensors (Local vision)
-- [Snips NLU](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#snips-nlu) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [Snips NLU](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#snips-nlu) — Intent classification (voice assistants)
 - [snnTorch](../vision/event-camera-neuromorphic-vision.md#snntorch) — Event-camera (neuromorphic) vision
 - [Snort 3](../security-ops/network-intrusion-detection-signatures-and-ml.md#snort-3) — Network intrusion detection (signatures and ML)
@@ -573,7 +567,6 @@
 - [Solara](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#solara) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Solaris and SpaceNet challenge solutions](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#solaris-and-spacenet-challenge-solutions) — Aerial building and feature segmentation
 - [SolNet](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#solnet) — Solar PV and home-energy forecasting
-- [SOLOv2 / CondInst (AdelaiDet)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#solov2--condinst-adelaidet) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
 - [SOLV3R](../vision/multi-view-3d-reconstruction.md#solv3r) — Multi-view 3D reconstruction
 - [SOMA Retargeter](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#soma-retargeter) — Motion retargeting and skeleton mapping
 - [Sonata](../retrieval-embeddings/3d-point-cloud-encoders.md#sonata) — 3D point-cloud encoders
@@ -627,7 +620,6 @@
 - [SparkFun VL53L5CX Arduino Library](../tiny-tinyml-on-device/time-of-flight-and-thermal-array-gesture-and-presence-sensing.md#sparkfun-vl53l5cx-arduino-library) — Time-of-flight and thermal-array gesture and presence sensing
 - [Sparrowhawk](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#sparrowhawk) — Text normalisation, inverse text normalisation and truecasing
 - [SparseDrive and UniAD](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#sparsedrive-and-uniad) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
-- [SparseInst](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#sparseinst) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
 - [SpatialLM](../vision/room-layout-estimation.md#spatiallm) — Room layout estimation
 - [SpatialVLA, UniVLA, NORA, FLOWER, MiniVLA, TinyVLA](../robotics-games-simulation/robot-vision-language-action-policies.md#spatialvla-univla-nora-flower-minivla-tinyvla) — Robot vision-language-action policies
 - [spconv](../retrieval-embeddings/3d-point-cloud-encoders.md#spconv) — 3D point-cloud encoders
@@ -842,7 +834,6 @@
 - [StereoPilot](../generation-video-music-sound/2d-to-stereo-3d-video.md#stereopilot) — 2D-to-stereo 3D video
 - [StereoSpace](../generation-video-music-sound/2d-to-stereo-3d-video.md#stereospace) — 2D-to-stereo 3D video
 - [StereoSplat](../generation-image-3d-animation/image-to-gaussian-splat.md#stereosplat) — Image-to-Gaussian splat
-- [STgram-MFN](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#stgram-mfn) — Machine sound anomaly on microcontrollers
 - [Stillpoint (open-hardware 60 GHz ceiling sensor)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#stillpoint-open-hardware-60-ghz-ceiling-sensor) — Radar gesture and presence sensing
 - [STL / MSTL decomposition](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#stl--mstl-decomposition) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [stm (Structural Topic Model, R)](../time-series-tabular-classic-ml/topic-modelling.md#stm-structural-topic-model-r) — Topic modelling
@@ -887,7 +878,6 @@
 - [StyleTTS 2](../speech-audio/text-to-speech.md#styletts-2) — Text-to-speech
 - [stylo (R package)](../documents-text/authorship-attribution-and-stylometry.md#stylo-r-package) — Authorship attribution and stylometry
 - [stylometry (jpotts18)](../documents-text/authorship-attribution-and-stylometry.md#stylometry-jpotts18) — Authorship attribution and stylometry
-- [StyTR-2](../generation-image-3d-animation/neural-style-transfer.md#stytr-2) — Neural style transfer
 - [subarr](../long-tail-domains/subtitle-generation.md#subarr) — Subtitle generation
 - [Subgen](../long-tail-domains/subtitle-generation.md#subgen) — Subtitle generation
 - [subliminal](../long-tail-domains/subtitle-translation-and-matching.md#subliminal) — Subtitle translation and matching

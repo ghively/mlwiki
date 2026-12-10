@@ -1,6 +1,6 @@
 # M
 
-866 entries. [All letters](../INDEX.md) · [families](../README.md)
+854 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [M-Prometheus (3B, 7B, 14B)](../long-tail-domains/automated-essay-and-short-answer-grading.md#m-prometheus-3b-7b-14b) — Automated essay and short-answer grading
 - [m2cgen](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#m2cgen) — Gradient-boosted trees for tables
@@ -325,7 +325,6 @@
 - [megadetector (PyPI package)](../science-bio-medical/camera-trap-wildlife-detection.md#megadetector-pypi-package) — Camera-trap wildlife detection
 - [MegaLoc](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#megaloc) — Photo geolocation (GeoCLIP, StreetCLIP)
 - [MegaLoc](../vision/visual-place-recognition-and-loop-closure.md#megaloc) — Visual place recognition and loop closure
-- [MegaPose](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#megapose) — 6-DoF object pose estimation (FoundationPose and similar)
 - [Meilisearch](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#meilisearch) — Classic keyword search ranking (BM25)
 - [Meilisearch hybrid search](../retrieval-embeddings/hybrid-search-fusion.md#meilisearch-hybrid-search) — Hybrid search fusion
 - [Meissonic](../generation-image-3d-animation/tiny-trainable-text-to-image.md#meissonic) — Tiny / trainable text-to-image
@@ -476,7 +475,6 @@
 - [MiniCPM-V 4.7 1B](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#minicpm-v-47-1b) — NVR / camera AI descriptions
 - [MiniCPM-V 4.7 1B (and 4.6)](../vision/small-vision-language-models-image-chat.md#minicpm-v-47-1b-and-46) — Small vision-language models (image chat)
 - [MiniCPM-V 4.7 1B (as a captioner)](../vision/image-captioning.md#minicpm-v-47-1b-as-a-captioner) — Image captioning
-- [Minigo](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#minigo) — Game-tree search engines (chess, Go)
 - [minilm-uncased-squad2](../documents-text/extractive-question-answering-legacy.md#minilm-uncased-squad2) — Extractive question answering (legacy)
 - [MINIMA](../vision/feature-matching.md#minima) — Feature matching
 - [MiniMax-H3](../generation-video-music-sound/joint-video-audio-generation.md#minimax-h3) — Joint video + audio generation
@@ -509,7 +507,6 @@
 - [Mirage](../vision/small-vision-language-models-image-chat.md#mirage) — Small vision-language models (image chat)
 - [Mirage](../vision/open-vocabulary-detection.md#mirage) — Open-vocabulary detection
 - [Miril-DroneVLM-2B-2](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#miril-dronevlm-2b-2) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
-- [MIRNet and MIRNet-v2](../long-tail-domains/image-denoise-and-low-light-enhancement.md#mirnet-and-mirnet-v2) — Image denoise and low-light enhancement
 - [Misaki](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#misaki) — Grapheme-to-phoneme and phonemizers
 - [MIST](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#mist) — Spectroscopy and mass-spec machine learning
 - [Mistral Multimodal Embed 1B (Clipstral)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#mistral-multimodal-embed-1b-clipstral) — Multimodal embeddings (text + image + audio)
@@ -535,7 +532,6 @@
 - [ML Kit GenAI Speech Recognition](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#ml-kit-genai-speech-recognition) — OS built-in and SDK speech recognition
 - [ML Kit Text Recognition v2](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#ml-kit-text-recognition-v2) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [ML PV Forecast for Home Assistant](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#ml-pv-forecast-for-home-assistant) — Solar PV and home-energy forecasting
-- [ml6team keyphrase-extraction-distilbert-inspec](../documents-text/keyword-and-keyphrase-extraction.md#ml6team-keyphrase-extraction-distilbert-inspec) — Keyword and keyphrase extraction
 - [ml6team keyphrase-extraction-kbir-inspec](../documents-text/keyword-and-keyphrase-extraction.md#ml6team-keyphrase-extraction-kbir-inspec) — Keyword and keyphrase extraction
 - [ml6team keyphrase-generation-t5-small-inspec](../documents-text/keyword-and-keyphrase-extraction.md#ml6team-keyphrase-generation-t5-small-inspec) — Keyword and keyphrase extraction
 - [MLC LLM](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#mlc-llm) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
@@ -578,7 +574,6 @@
 - [MMDetection (OpenMMLab)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#mmdetection-openmmlab) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [MMDetection and RTMDet](../vision/object-detection.md#mmdetection-and-rtmdet) — Object detection
 - [MMDetection3D](../vision/3d-lidar-object-detection.md#mmdetection3d) — 3D lidar object detection
-- [mmFall (4D mmWave radar + variational RNN autoencoder)](../tiny-tinyml-on-device/fall-detection.md#mmfall-4d-mmwave-radar--variational-rnn-autoencoder) — Fall detection
 - [MMLW retrieval models (roberta-base, roberta-large-v2, e5-small)](../retrieval-embeddings/language-specific-retrieval-models.md#mmlw-retrieval-models-roberta-base-roberta-large-v2-e5-small) — Language-specific retrieval models
 - [MMOCR](../documents-text/cpu-only-ocr.md#mmocr) — CPU-only OCR
 - [MMPose](../long-tail-domains/exercise-pose-and-rep-counting.md#mmpose) — Exercise pose and rep counting
@@ -678,12 +673,10 @@
 - [Moirai 2.0 (small)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#moirai-20-small) — Solar PV and home-energy forecasting
 - [Moirai 2.0 (small)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moirai-20-small) — Time-series foundation models (zero-shot forecasting)
 - [Molecular Transformer](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#molecular-transformer) — Retrosynthesis and reaction prediction
-- [MoLeR](../science-bio-medical/molecular-generation-and-de-novo-design.md#moler) — Molecular generation and de novo design
 - [molfeat](../science-bio-medical/cheminformatics-toolkits.md#molfeat) — Cheminformatics toolkits
 - [MoLFormer-XL](../science-bio-medical/cheminformatics-toolkits.md#molformer-xl) — Cheminformatics toolkits
 - [MoLFormer-XL (10 percent checkpoint)](../science-bio-medical/molecular-property-prediction.md#molformer-xl-10-percent-checkpoint) — Molecular property prediction
 - [MolGen (zjunlp)](../science-bio-medical/molecular-generation-and-de-novo-design.md#molgen-zjunlp) — Molecular generation and de novo design
-- [MolGPT](../science-bio-medical/molecular-generation-and-de-novo-design.md#molgpt) — Molecular generation and de novo design
 - [Molmo 7B-D](../vision/small-vision-language-models-image-chat.md#molmo-7b-d) — Small vision-language models (image chat)
 - [Molmo-7B-D](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#molmo-7b-d) — Visual grounding and pointing (referring expressions to boxes or points)
 - [Molmo2 (4B / 8B)](../vision/video-question-answering-small-video-llms.md#molmo2-4b--8b) — Video question answering (small video LLMs)
@@ -720,7 +713,6 @@
 - [Moondream 3.1 and Moondream 2 (detect, point)](../vision/open-vocabulary-detection.md#moondream-31-and-moondream-2-detect-point) — Open-vocabulary detection
 - [Moondream query skill](../vision/visual-question-answering-classic.md#moondream-query-skill) — Visual question answering (classic)
 - [Moonfire NVR](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#moonfire-nvr) — Motion and background-subtraction detection
-- [Moonlight (TensorFlow)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#moonlight-tensorflow) — Optical music recognition (sheet music to MusicXML)
 - [Moonshine](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#moonshine) — Desktop dictation apps
 - [Moonshine (base/tiny)](../long-tail-domains/subtitle-generation.md#moonshine-basetiny) — Subtitle generation
 - [Moonshine (tiny/base and streaming tiny/small/medium)](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#moonshine-tinybase-and-streaming-tinysmallmedium) — Tiny speech recognition (CPU/phone)
@@ -772,9 +764,7 @@
 - [MoveNet (Lightning / Thunder)](../vision/keypoint-and-pose-estimation.md#movenet-lightning--thunder) — Keypoint and pose estimation
 - [MoveNet (Lightning and Thunder)](../long-tail-domains/exercise-pose-and-rep-counting.md#movenet-lightning-and-thunder) — Exercise pose and rep counting
 - [MoverScore](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#moverscore) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
-- [Mozilla DeepSpeech](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#mozilla-deepspeech) — Classic speech recognition (Kaldi-era)
 - [Mozilla DeepSpeech](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#mozilla-deepspeech) — OS built-in and SDK speech recognition
-- [Mozilla DeepSpeech / Coqui STT](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#mozilla-deepspeech--coqui-stt) — Tiny speech recognition (CPU/phone)
 - [Mozilla query-intent-detection (MobileBERT)](../documents-text/query-rewriting.md#mozilla-query-intent-detection-mobilebert) — Query rewriting
 - [Mozilla Readability.js](../documents-text/html-to-markdown-conversion.md#mozilla-readabilityjs) — HTML to Markdown conversion
 - [Mozilla smart-pii-redactor v1](../documents-text/pii-detection-and-scrubbing.md#mozilla-smart-pii-redactor-v1) — PII detection and scrubbing
@@ -842,7 +832,6 @@
 - [musicnn](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#musicnn) — Music tagging, key, mood and genre analysis
 - [MUSIQ](../long-tail-domains/photo-quality-metrics.md#musiq) — Photo quality metrics
 - [MUSIQ](../vision/aesthetic-scoring-and-photo-culling.md#musiq) — Aesthetic scoring and photo culling
-- [MUSS](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#muss) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
 - [MUSS (Multilingual Unsupervised Sentence Simplification)](../documents-text/text-simplification-and-generation-from-tables.md#muss-multilingual-unsupervised-sentence-simplification) — Text simplification and generation-from-tables
 - [Mustang Project and Factur-X libraries (e-invoice XML)](../documents-text/receipt-and-invoice-extraction-to-json.md#mustang-project-and-factur-x-libraries-e-invoice-xml) — Receipt and invoice extraction to JSON
 - [Mustango](../generation-video-music-sound/instrumental-music-generation.md#mustango) — Instrumental music generation
@@ -866,5 +855,4 @@
 - [mxbai-rerank-base-v2](../tiny-tinyml-on-device/tiny-rerankers.md#mxbai-rerank-base-v2) — Tiny rerankers
 - [mxbai-rerank-v2 (base 0.5B / large 1.5B)](../retrieval-embeddings/rerankers.md#mxbai-rerank-v2-base-05b--large-15b) — Rerankers
 - [mxbai-rerank-xsmall-v1](../retrieval-embeddings/rerankers.md#mxbai-rerank-xsmall-v1) — Rerankers
-- [Mycroft Precise](../speech-audio/wake-word-detection.md#mycroft-precise) — Wake word detection
 - [Mycroft Precise](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#mycroft-precise) — Keyword spotting on microcontrollers

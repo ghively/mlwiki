@@ -1,6 +1,6 @@
 # Tiny, TinyML & on-device
 
-32 categories · 555 entries · [all families](../README.md)
+32 categories · 549 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -19,20 +19,20 @@
 | [Hash embeddings](hash-embeddings.md) | 17 | early | Replace the big token-embedding table in a text model with hashed or projected lookups (or drop the transformer for static vectors) so embedding and classification models shrink from tens of MB to under a few MB. |
 | [Tiny rerankers](tiny-rerankers.md) | 23 | moving-fast | Take a search query and a short list of candidate passages and re-score them with a model that reads query and passage together (cross-encoder) or token by token (late-interaction), so the best passages end up first. |
 | [Tiny jailbreak / guard classifiers](tiny-jailbreak-guard-classifiers.md) | 26 | moving-fast | Small classifiers that read a prompt, a tool output or a model response and flag prompt injection, jailbreaks, toxicity or unsafe content before it reaches (or leaves) an LLM. |
-| [Keyword spotting on microcontrollers](keyword-spotting-on-microcontrollers.md) | 19 | mature | Always-on tiny neural networks that listen to a microphone stream and fire when they hear a wake word or one of a few command words, running in kilobytes of RAM on a microcontroller. |
+| [Keyword spotting on microcontrollers](keyword-spotting-on-microcontrollers.md) | 18 | mature | Always-on tiny neural networks that listen to a microphone stream and fire when they hear a wake word or one of a few command words, running in kilobytes of RAM on a microcontroller. |
 | [Open-vocabulary speech recognition on microcontrollers](open-vocabulary-speech-recognition-on-microcontrollers.md) | 4 | early | Transcribes free-form speech (any words, not a fixed command list) on a microcontroller-class chip with no cloud, no GPU and usually no neural accelerator. |
-| [Tiny speech recognition (CPU/phone)](tiny-speech-recognition-cpu-phone.md) | 28 | moving-fast | Turns speech into text with models small enough to run on an ordinary CPU, a Raspberry Pi, a browser tab or a phone, without a GPU or the cloud. |
+| [Tiny speech recognition (CPU/phone)](tiny-speech-recognition-cpu-phone.md) | 27 | moving-fast | Turns speech into text with models small enough to run on an ordinary CPU, a Raspberry Pi, a browser tab or a phone, without a GPU or the cloud. |
 | [Tiny text-to-speech](tiny-text-to-speech.md) | 33 | moving-fast | Reads text aloud with synthetic voices small enough to run in real time on a CPU, a phone, a browser tab or even a microcontroller. |
-| [Tiny audio event tagging and denoise](tiny-audio-event-tagging-and-denoise.md) | 17 | mature | Labels what sounds are present in audio (speech, dog bark, siren, bird species) and removes background noise from speech, using models and filters small enough for a phone, Raspberry Pi or microcontroller. |
+| [Tiny audio event tagging and denoise](tiny-audio-event-tagging-and-denoise.md) | 16 | mature | Labels what sounds are present in audio (speech, dog bark, siren, bird species) and removes background noise from speech, using models and filters small enough for a phone, Raspberry Pi or microcontroller. |
 | [Person detection / visual wake word](person-detection-visual-wake-word.md) | 8 | mature | Decides whether a person is in a camera frame (a yes/no visual wake word) or where people are, on hardware from a coin-cell microcontroller up to a home-server NVR. |
 | [Tiny object detection (CPU/NPU)](tiny-object-detection-cpu-npu.md) | 16 | moving-fast | Finds and labels objects with boxes in images or video using small detectors that run on CPUs, phone NPUs, Raspberry Pi, microcontrollers with NPUs or a laptop without a GPU. |
 | [Face detection on microcontrollers](face-detection-on-microcontrollers.md) | 10 | mature | Locates faces (and often five landmarks) in a camera image using detectors small enough for a microcontroller or very weak CPU. |
 | [Hand gesture recognition](hand-gesture-recognition.md) | 8 | mature | Detects hands in camera images, locates finger joints and classifies the gesture (thumbs up, open palm, swipe) with models small enough for a phone, browser, Raspberry Pi or NPU. |
 | [Tiny image backbones and zero-shot](tiny-image-backbones-and-zero-shot.md) | 19 | mature | Small image encoders that classify images or turn them into feature vectors, and small CLIP-style models that name or search images from free text with no task-specific training. |
 | [Human activity recognition (IMU)](human-activity-recognition-imu.md) | 16 | mature | Classifies what a person is doing (walking, sitting, running, stairs, cycling and so on) from short windows of accelerometer and gyroscope data. |
-| [Fall detection](fall-detection.md) | 17 | unsolved | Detects that a person has fallen, from a wearable accelerometer, a camera pose, a radar or Wi-Fi signal, and raises an alert. |
-| [Radar gesture and presence sensing](radar-gesture-and-presence-sensing.md) | 14 | moving-fast | Uses a small mmWave or pulsed radar chip to detect presence, micro-motion and hand gestures without a camera. |
-| [Machine sound anomaly on microcontrollers](machine-sound-anomaly-on-microcontrollers.md) | 17 | moving-fast | Learns what a healthy machine sounds like (or vibrates like) and flags when the sound or vibration drifts, often with only normal data to train on. |
+| [Fall detection](fall-detection.md) | 16 | unsolved | Detects that a person has fallen, from a wearable accelerometer, a camera pose, a radar or Wi-Fi signal, and raises an alert. |
+| [Radar gesture and presence sensing](radar-gesture-and-presence-sensing.md) | 13 | moving-fast | Uses a small mmWave or pulsed radar chip to detect presence, micro-motion and hand gestures without a camera. |
+| [Machine sound anomaly on microcontrollers](machine-sound-anomaly-on-microcontrollers.md) | 16 | moving-fast | Learns what a healthy machine sounds like (or vibrates like) and flags when the sound or vibration drifts, often with only normal data to train on. |
 | [Tiny super-resolution](tiny-super-resolution.md) | 30 | mature | Upscales images or video with very small models or classical filters that run in real time on a phone, microcontroller-class NPU, browser or video player. |
 | [On-device translation](on-device-translation.md) | 26 | moving-fast | Translates text or speech fully offline on a laptop, phone, browser or small board using compact neural machine translation models or small LLMs. |
 | [Microcontroller model compilers and quantisers](microcontroller-model-compilers-and-quantisers.md) | 27 | mature | Turns a trained model into a tiny, quantised C or runtime package that fits in kilobytes of flash and RAM on a microcontroller or small NPU. |

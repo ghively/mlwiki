@@ -1190,29 +1190,6 @@
      "community_links": []
     },
     {
-     "name": "CodeRL (CodeT5 770M)",
-     "org": "Salesforce Research",
-     "kind": "neural-model",
-     "params": "770M",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "BSD-3-Clause",
-     "released": "2022-06",
-     "status": "superseded",
-     "does": "The original deep-RL-for-code work: pretrained CodeT5 models improved with unit-test feedback and a critic, with a generate-repair-sample loop at inference.",
-     "good_at": "Historical reference point for RL on code with test rewards.",
-     "weak_at": "Far below current reasoners.",
-     "people_say": "Repo still has a long issue list; viewed as a research artefact.",
-     "links": {
-      "repo": "https://github.com/salesforce/CodeRL"
-     },
-     "community_links": []
-    },
-    {
      "name": "AlphaCodium flow",
      "org": "Qodo (CodiumAI)",
      "kind": "library",

@@ -1,6 +1,6 @@
 # Object detection
 
-*Family: [Vision](README.md) · 28 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 25 entries · maturity: mature · researched 2026-12-02*
 
 Find and box every instance of a fixed set of object classes (people, cars, your custom classes) in an image or video frame.
 
@@ -36,15 +36,12 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 | [YOLOv10 and YOLOv12 (academic forks)](#yolov10-and-yolov12-academic-forks) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | AGPL-3.0 | maintained |
 | [YOLOv13](#yolov13) | neural-model | 0.2 GB | ≤16 GB | nvidia, cpu | AGPL-3.0 | maintained |
 | [YOLOX (nano, tiny, S, M, L, X)](#yolox-nano-tiny-s-m-l-x) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, phone, npu | Apache-2.0 | maintained |
-| [DAMO-YOLO](#damo-yolo) | neural-model | 0.1 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 | [DETR, Deformable DETR and YOLOS (transformers)](#detr-deformable-detr-and-yolos-transformers) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | stale |
 | [Haar cascades (OpenCV) and HOG + SVM detectors (dlib)](#haar-cascades-opencv-and-hog--svm-detectors-dlib) | classical-method | 50 MB | ≤16 GB | cpu, mcu, phone, browser | Apache-2.0 (OpenCV); Boost Software Licence (dlib) | stale |
 | [LW-DETR](#lw-detr) | neural-model | 0.3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 | [MMDetection and RTMDet](#mmdetection-and-rtmdet) | library | 0.2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (mmdetection); GPL-3.0 (mmyolo) | stale |
-| [NanoDet-Plus](#nanodet-plus) | neural-model | 20 MB | ≤16 GB | cpu, phone, npu | Apache-2.0 | stale |
 | [OpenVINO Open Model Zoo](#openvino-open-model-zoo) | library | 0.1 GB | ≤16 GB | cpu, nvidia, npu | Apache-2.0 | stale |
 | [YOLO-NAS](#yolo-nas) | neural-model | 0.2 GB | ≤16 GB | nvidia, cpu | Training code Apache-2.0 (super-gradients); pretrained weights under a separate restrictive Deci licence (no resale or managed services) | stale |
-| [YOLOv6 (and YOLOv6Lite)](#yolov6-and-yolov6lite) | neural-model | 0.1 GB | ≤16 GB | nvidia, cpu, phone | GPL-3.0 | stale |
 | [YOLOv9 (and YOLOv7)](#yolov9-and-yolov7) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, npu, apple | GPL-3.0 | stale |
 
 ## Entries
@@ -272,17 +269,6 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 - **Popularity:** 10,733 GitHub stars · 2 Hugging Face likes · 2,854 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50309703) · [2](https://news.ycombinator.com/item?id=43694225)
 
-### DAMO-YOLO
-
-**neural-model** · by Alibaba DAMO (tinyvision) · 1.4M-42M params · needs about 0.1 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2022-11 · stale
-
-- **What it does:** Detector found by neural architecture search, with Ns, Nm, Nl light models and T to L general models.
-- **Good at:** Permissive licence and tiny light variants.
-- **Weak at:** Last dated update April 2023; releases page is empty.
-- **Research note (no link, unverified):** Apache-2.0 is the main reason people choose it over Ultralytics in licence threads; development has stopped.
-- **Links:** [Repo](https://github.com/tinyvision/DAMO-YOLO)
-- **Popularity:** 3,195 GitHub stars · licence on record: Apache-2.0
-
 ### DETR, Deformable DETR and YOLOS (transformers)
 
 **neural-model** · by Meta; SenseTime; HUST · 6M-60M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, browser · licence: Apache-2.0 · released 2020-05 · stale
@@ -333,18 +319,6 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 - **How it works, from the project's page** (picked by a model, not rewritten): “MMDetection is an open source object detection toolbox based on PyTorch.” [source](https://github.com/open-mmlab/mmdetection)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The toolbox directly supports multiple detection tasks such as object detection, instance segmentation, panoptic segmentation, and semi-supervised object detection.” [source](https://github.com/open-mmlab/mmdetection)
 
-### NanoDet-Plus
-
-**neural-model** · by RangiLyu · 1.2M-2.4M (0.98 MB int8) params · needs about 20 MB of memory (estimate) · runs on cpu, phone, npu · licence: Apache-2.0 · released 2020-10 · stale
-
-- **What it does:** Ultra-light anchor-free detector, under a megabyte quantized, for mobile and Raspberry Pi class CPUs.
-- **Good at:** Very small and fast on ARM CPUs.
-- **Weak at:** Last push August 2024 and surpassed by YOLO nano and RT-DETR small models.
-- **Research note (no link, unverified):** Still cited in embedded projects for its size.
-- **Links:** [Repo](https://github.com/RangiLyu/nanodet)
-- **Popularity:** 6,286 GitHub stars · licence on record: Apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “In NanoDet-Plus, we propose a novel label assignment strategy with a simple assign guidance module (AGM) and a dynamic soft label assigner (DSLA) to solve the optimal label assignment problem in lightweight model training.” [source](https://github.com/RangiLyu/nanodet)
-
 ### OpenVINO Open Model Zoo
 
 **library** · by Intel · varies params · needs about 0.1 GB of memory (estimate) · runs on cpu, nvidia, npu · licence: Apache-2.0 · released 2018 · stale
@@ -367,17 +341,6 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 - **Links:** [Repo](https://github.com/Deci-AI/super-gradients)
 - **Discussion:** [1](https://pypi.org/project/libreyolo/)
 - **Popularity:** 5,078 GitHub stars · licence on record: Apache-2.0
-
-### YOLOv6 (and YOLOv6Lite)
-
-**neural-model** · by Meituan · 0.55M-140M params · needs about 0.1 GB of memory (estimate) · runs on nvidia, cpu, phone · licence: GPL-3.0 · released 2022-06 · stale
-
-- **What it does:** Industrial-focused single-stage detector with N-L sizes plus very small YOLOv6Lite mobile variants; segmentation added in 2023.
-- **Good at:** Quantization-friendly; mobile Lite models are tiny.
-- **Weak at:** No dated update since September 2023; GPL-3.0 copyleft.
-- **Research note (no link, unverified):** Repo has 5.9k stars but 256 open issues, which suggests it is no longer actively triaged.
-- **Links:** [Repo](https://github.com/meituan/YOLOv6)
-- **Popularity:** 5,895 GitHub stars · licence on record: GPL-3.0
 
 ### YOLOv9 (and YOLOv7)
 

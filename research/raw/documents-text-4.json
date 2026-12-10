@@ -270,30 +270,6 @@
      ]
     },
     {
-     "name": "ml6team keyphrase-extraction-distilbert-inspec",
-     "org": "ML6",
-     "kind": "neural-model",
-     "params": "about 66M",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "MIT",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Smaller DistilBERT version of the same token-classification keyphrase tagger, with KPTimes and OpenKP variants for news and web text.",
-     "good_at": "CPU-friendly tagging when KBIR is too heavy; news and web variants exist.",
-     "weak_at": "Lower quality than KBIR; same short-text and 512-token limits.",
-     "people_say": "Little discussion; used as the lightweight fallback in the same family.",
-     "links": {
-      "hf": "https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec"
-     },
-     "community_links": []
-    },
-    {
      "name": "KeyBART",
      "org": "Bloomberg",
      "kind": "neural-model",
@@ -1554,29 +1530,6 @@
      "people_say": "No practitioner thread read.",
      "links": {
       "hf": "https://huggingface.co/prhegde/t5-query-reformulation-RL"
-     },
-     "community_links": []
-    },
-    {
-     "name": "castorini t5-base-canard",
-     "org": "Waterloo Castorini lab",
-     "kind": "neural-model",
-     "params": "0.22B",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "not declared on the Hub",
-     "released": "2021-06",
-     "status": "superseded",
-     "does": "T5-base trained on the CANARD dataset to turn a follow-up question into a self-contained one given the conversation history.",
-     "good_at": "Classic conversational query rewriting baseline.",
-     "weak_at": "2021 model, small training set, no maintained successor from the same group.",
-     "people_say": "No practitioner thread read.",
-     "links": {
-      "hf": "https://huggingface.co/castorini/t5-base-canard"
      },
      "community_links": []
     },
@@ -3378,30 +3331,6 @@
       "https://github.com/open-webui/open-webui/pull/18460",
       "https://github.com/open-webui/open-webui/issues/16236"
      ]
-    },
-    {
-     "name": "T5 article and abstract title generators",
-     "org": "community (fabiochiu, czearing, Callidior, pbmstrk and others)",
-     "kind": "neural-model",
-     "params": "60M to 770M",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "mixed: MIT (czearing), Apache-2.0 (Callidior), many undeclared",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "T5 and BERT2BERT models trained on Medium article titles, arXiv abstracts and news to propose a title from text.",
-     "good_at": "Established small baselines for article-style titles; t5-small variants run anywhere.",
-     "weak_at": "Not chat-oriented; training licences unclear; no updates since 2022 to 2023.",
-     "people_say": "The Medium-trained t5-base and t5-small versions each have about ten likes and several hundred downloads, so they are used as starting points.",
-     "links": {
-      "hf": "https://huggingface.co/fabiochiu/t5-small-medium-title-generation"
-     },
-     "community_links": []
     },
     {
      "name": "Multilingual title and headline generators (sonoisa, gsarti it5, UBC-NLP AraT5)",

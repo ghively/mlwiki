@@ -1,6 +1,6 @@
 # N
 
-340 entries. [All letters](../INDEX.md) · [families](../README.md)
+334 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [NAFNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#nafnet) — Image denoise and low-light enhancement
@@ -17,7 +17,6 @@
 - [nanochat d32 weights (karpathy/nanochat-d32)](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanochat-d32-weights-karpathynanochat-d32) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
 - [NanoDet / NanoDet-Plus](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#nanodet--nanodet-plus) — Tiny object detection (CPU/NPU)
 - [NanoDet-m (NXP int8 for i.MX RT / NPU)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#nanodet-m-nxp-int8-for-imx-rt--npu) — Tiny object detection (CPU/NPU)
-- [NanoDet-Plus](../vision/object-detection.md#nanodet-plus) — Object detection
 - [NanoEdge AI Studio](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#nanoedge-ai-studio) — Predictive maintenance and remaining-useful-life estimation
 - [NanoEdge AI Studio](../tiny-tinyml-on-device/human-activity-recognition-imu.md#nanoedge-ai-studio) — Human activity recognition (IMU)
 - [NanoEdge AI Studio](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#nanoedge-ai-studio) — Microcontroller model compilers and quantisers
@@ -113,7 +112,6 @@
 - [nerd-dictation](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#nerd-dictation) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
 - [nerfstudio (nerfacto and Splatfacto)](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#nerfstudio-nerfacto-and-splatfacto) — Gaussian-splat and NeRF training from posed photos
 - [Nes2Net anti-spoofing family](../speech-audio/audio-deepfake-and-ai-music-detection.md#nes2net-anti-spoofing-family) — Audio deepfake and AI-music detection
-- [NeSymReS (Neural Symbolic Regression that Scales)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#nesymres-neural-symbolic-regression-that-scales) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 - [NetAlertX](../security-ops/iot-device-fingerprinting.md#netalertx) — IoT device fingerprinting
 - [netcal](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#netcal) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
 - [Netdata ML anomaly detection](../security-ops/metric-anomaly-detection.md#netdata-ml-anomaly-detection) — Metric anomaly detection
@@ -145,13 +143,11 @@
 - [neural-style-pt](../generation-image-3d-animation/neural-style-transfer.md#neural-style-pt) — Neural style transfer
 - [NeuralAmpModelerCore and NeuralAmpModelerPlugin](../speech-audio/neural-amp-and-audio-effect-modelling.md#neuralampmodelercore-and-neuralampmodelerplugin) — Neural amp and audio-effect modelling
 - [NeuralAudio](../speech-audio/neural-amp-and-audio-effect-modelling.md#neuralaudio) — Neural amp and audio-effect modelling
-- [neuralcoref](../documents-text/coreference-resolution.md#neuralcoref) — Coreference resolution
 - [NeuralDaredevil-8B-abliterated](../mid-size-single-job-llms/abliterated-uncensored-builds.md#neuraldaredevil-8b-abliterated) — Abliterated / uncensored builds
 - [NeuralForecast](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#neuralforecast) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [NeuralForecast](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#neuralforecast) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [NeuralGCM](../geospatial-earth-observation/ml-weather-prediction.md#neuralgcm) — ML weather prediction
 - [NeuralKG](../retrieval-embeddings/knowledge-graph-embeddings-and-link-prediction.md#neuralkg) — Knowledge-graph embeddings and link prediction
-- [NeuralLog](../security-ops/log-anomaly-detection.md#neurallog) — Log anomaly detection
 - [NeuralNote (v2 with MuScriptor)](../speech-audio/audio-to-midi-transcription.md#neuralnote-v2-with-muscriptor) — Audio-to-MIDI transcription
 - [neuraloperator (FNO, TFNO, UNO, GINO and more)](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#neuraloperator-fno-tfno-uno-gino-and-more) — Neural PDE surrogates and physics-informed models
 - [NeuralProphet](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#neuralprophet) — Classic statistical forecasting (ARIMA, ETS, Theta)
@@ -194,7 +190,6 @@
 - [NIMA (idealo Keras version and LiteRT port)](../long-tail-domains/photo-quality-metrics.md#nima-idealo-keras-version-and-litert-port) — Photo quality metrics
 - [NIMBLE](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#nimble) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
 - [Nimbus](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#nimbus) — Solar PV and home-energy forecasting
-- [nind-denoise](../vision/raw-photo-denoise-and-neural-isp.md#nind-denoise) — Raw photo denoise and neural ISP
 - [NISQA](../speech-audio/audio-quality-aesthetics-scoring.md#nisqa) — Audio quality / aesthetics scoring
 - [Nitro-E](../generation-image-3d-animation/tiny-trainable-text-to-image.md#nitro-e) — Tiny / trainable text-to-image
 - [Nitro-T 0.6B / 1.2B](../generation-image-3d-animation/tiny-trainable-text-to-image.md#nitro-t-06b--12b) — Tiny / trainable text-to-image
@@ -275,7 +270,6 @@
 - [NSQL (350M and Llama-2 7B)](../documents-text/text-to-sql.md#nsql-350m-and-llama-2-7b) — Text-to-SQL
 - [ntopng](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#ntopng) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [NTv3](../science-bio-medical/dna-rna-and-genomic-language-models.md#ntv3) — DNA, RNA and genomic language models
-- [NU-Wave 2](../speech-audio/audio-super-resolution-bandwidth-extension.md#nu-wave-2) — Audio super-resolution (bandwidth extension)
 - [Nucleotide Transformer v2](../science-bio-medical/dna-rna-and-genomic-language-models.md#nucleotide-transformer-v2) — DNA, RNA and genomic language models
 - [Nucleus-Image](../generation-image-3d-animation/text-to-image-general.md#nucleus-image) — Text-to-image (general)
 - [NudeNet (v3)](../vision/nsfw-image-detection.md#nudenet-v3) — NSFW image detection

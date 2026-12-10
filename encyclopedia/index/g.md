@@ -1,6 +1,6 @@
 # G
 
-502 entries. [All letters](../INDEX.md) · [families](../README.md)
+497 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [g2o](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#g2o) — SLAM (live mapping and localisation)
 - [g2o](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#g2o) — Kalman filters and state estimation
@@ -23,7 +23,6 @@
 - [gaussian-vrm](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#gaussian-vrm) — 3D Gaussian head and body avatars
 - [GaussianAvatars](../generation-image-3d-animation/3d-gaussian-head-and-body-avatars.md#gaussianavatars) — 3D Gaussian head and body avatars
 - [GaussianDreamer and Kiss3DGen](../generation-image-3d-animation/text-to-3d.md#gaussiandreamer-and-kiss3dgen) — Text-to-3D
-- [gaze-estimation-adas-0002 (OpenVINO Open Model Zoo)](../long-tail-domains/gaze-tracking.md#gaze-estimation-adas-0002-openvino-open-model-zoo) — Gaze tracking
 - [Gaze-LLE](../long-tail-domains/gaze-tracking.md#gaze-lle) — Gaze tracking
 - [GazeAnywhere](../long-tail-domains/gaze-tracking.md#gazeanywhere) — Gaze tracking
 - [GazeFollower](../long-tail-domains/gaze-tracking.md#gazefollower) — Gaze tracking
@@ -116,7 +115,6 @@
 - [gemma4-E2B-recipe-vision](../long-tail-domains/recipe-generation.md#gemma4-e2b-recipe-vision) — Recipe generation
 - [GemmaX2-28 (2B, 9B)](../documents-text/machine-translation.md#gemmax2-28-2b-9b) — Machine translation
 - [Gen.jl](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#genjl) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
-- [Gen6D](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#gen6d) — 6-DoF object pose estimation (FoundationPose and similar)
 - [GENA-LM](../science-bio-medical/dna-rna-and-genomic-language-models.md#gena-lm) — DNA, RNA and genomic language models
 - [GenCast (WeatherNext Gen)](../geospatial-earth-observation/ml-weather-prediction.md#gencast-weathernext-gen) — ML weather prediction
 - [Geneformer](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#geneformer) — Single-cell and transcriptomics foundation models
@@ -180,7 +178,6 @@
 - [GhidraMCP and ReVa](../security-ops/neural-decompilation.md#ghidramcp-and-reva) — Neural decompilation
 - [GhidrAssist](../security-ops/neural-decompilation.md#ghidrassist) — Neural decompilation
 - [ghidriff](../security-ops/binary-code-similarity-and-function-matching.md#ghidriff) — Binary code similarity and function matching
-- [GHOST](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#ghost) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
 - [GhostNet](../vision/image-classification.md#ghostnet) — Image classification
 - [GhostNet and EfficientNet-Lite](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#ghostnet-and-efficientnet-lite) — Tiny image backbones and zero-shot
 - [giacomoarienti/nsfw-classifier](../vision/nsfw-image-detection.md#giacomoarientinsfw-classifier) — NSFW image detection
@@ -200,7 +197,6 @@
 - [GISMo (InverseCooking 2.0 substitution module)](../long-tail-domains/ingredient-substitution-and-food-pairing.md#gismo-inversecooking-20-substitution-module) — Ingredient substitution and food pairing
 - [GISMo ingredient substitution](../long-tail-domains/recipe-generation.md#gismo-ingredient-substitution) — Recipe generation
 - [GIT base (COCO, TextCaps)](../vision/image-captioning.md#git-base-coco-textcaps) — Image captioning
-- [GIT base VQAv2 / TextVQA](../vision/visual-question-answering-classic.md#git-base-vqav2--textvqa) — Visual question answering (classic)
 - [Git LFS](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#git-lfs) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
 - [Git server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#git-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [git-commit-3B](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-commit-3b) — Commit message and PR review models
@@ -425,7 +421,6 @@
 - [GraphGPS](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphgps) — Graph ML and graph foundation models
 - [GraphHopper](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#graphhopper) — Pathfinding and classic game AI
 - [GraphHopper](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#graphhopper) — Geocoding and routing (non-ML infrastructure)
-- [GraphINVENT](../science-bio-medical/molecular-generation-and-de-novo-design.md#graphinvent) — Molecular generation and de novo design
 - [Graphiti](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#graphiti) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Graphiti, Cognee, Letta, MemOS, LangMem, OpenViking](../agents-safety/memory-extraction-and-query-expansion.md#graphiti-cognee-letta-memos-langmem-openviking) — Memory extraction and query expansion
 - [Graphormer](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphormer) — Graph ML and graph foundation models

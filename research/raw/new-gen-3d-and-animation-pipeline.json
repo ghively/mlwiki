@@ -2271,27 +2271,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "AlacGAN",
-     "org": "orashi",
-     "kind": "neural-model",
-     "params": "GAN-based",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2018",
-     "status": "stale",
-     "does": "User-guided deep anime line-art colourisation with conditional GANs and colour hint strokes.",
-     "good_at": "A compact reference implementation with hint support.",
-     "weak_at": "Unmaintained since 2018; low resolution.",
-     "people_say": "About 90 stars; mainly historical.",
-     "links": {
-      "repo": "https://github.com/orashi/AlacGAN"
-     },
-     "community_links": []
-    },
-    {
      "name": "Krita Colorize Mask and trapped-ball fill",
      "org": "Krita team / classical CV",
      "kind": "classical-method",

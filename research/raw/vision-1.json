@@ -1895,28 +1895,6 @@
      "community_links": []
     },
     {
-     "name": "GIT base VQAv2 / TextVQA",
-     "org": "Microsoft",
-     "kind": "neural-model",
-     "params": "0.18B",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-12",
-     "status": "stale",
-     "does": "Generative image-to-text transformer fine-tuned on VQAv2 and TextVQA.",
-     "good_at": "Tiny MIT-licensed VQA.",
-     "weak_at": "Old, low download counts, little support.",
-     "people_say": "Rarely discussed now.",
-     "links": {
-      "hf": "https://huggingface.co/microsoft/git-base-vqav2"
-     },
-     "community_links": []
-    },
-    {
      "name": "BLIP-2 (OPT-2.7B, Flan-T5-XL)",
      "org": "Salesforce",
      "kind": "neural-model",
@@ -2002,28 +1980,6 @@
      "people_say": "No community thread found.",
      "links": {
       "hf": "https://huggingface.co/unum-cloud/uform-gen2-dpo"
-     },
-     "community_links": []
-    },
-    {
-     "name": "LXMERT / VisualBERT VQA heads",
-     "org": "UNC / UCLA (research)",
-     "kind": "neural-model",
-     "params": "0.1-0.2B",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0 / not clearly stated on the Hub",
-     "released": "2019",
-     "status": "superseded",
-     "does": "Region-feature (Faster R-CNN) based VQA transformers from the pre-CLIP era.",
-     "good_at": "Historic baselines only.",
-     "weak_at": "Need an external detector for region features; essentially unused.",
-     "people_say": "No active discussion.",
-     "links": {
-      "hf": "https://huggingface.co/uclanlp/visualbert-vqa"
      },
      "community_links": []
     },
@@ -3738,29 +3694,6 @@
      ]
     },
     {
-     "name": "NanoDet-Plus",
-     "org": "RangiLyu",
-     "kind": "neural-model",
-     "params": "1.2M-2.4M (0.98 MB int8)",
-     "footprint_gb": 0.02,
-     "runs_on": [
-      "cpu",
-      "phone",
-      "npu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "Ultra-light anchor-free detector, under a megabyte quantized, for mobile and Raspberry Pi class CPUs.",
-     "good_at": "Very small and fast on ARM CPUs.",
-     "weak_at": "Last push August 2024 and surpassed by YOLO nano and RT-DETR small models.",
-     "people_say": "Still cited in embedded projects for its size.",
-     "links": {
-      "repo": "https://github.com/RangiLyu/nanodet"
-     },
-     "community_links": []
-    },
-    {
      "name": "PaddleDetection (PP-YOLOE, PicoDet, RT-DETR)",
      "org": "Baidu PaddlePaddle",
      "kind": "library",
@@ -4029,51 +3962,6 @@
       "https://github.com/iMoonLab/yolov13/issues/23"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "YOLOv6 (and YOLOv6Lite)",
-     "org": "Meituan",
-     "kind": "neural-model",
-     "params": "0.55M-140M",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "nvidia",
-      "cpu",
-      "phone"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022-06",
-     "status": "stale",
-     "does": "Industrial-focused single-stage detector with N-L sizes plus very small YOLOv6Lite mobile variants; segmentation added in 2023.",
-     "good_at": "Quantization-friendly; mobile Lite models are tiny.",
-     "weak_at": "No dated update since September 2023; GPL-3.0 copyleft.",
-     "people_say": "Repo has 5.9k stars but 256 open issues, which suggests it is no longer actively triaged.",
-     "links": {
-      "repo": "https://github.com/meituan/YOLOv6"
-     },
-     "community_links": []
-    },
-    {
-     "name": "DAMO-YOLO",
-     "org": "Alibaba DAMO (tinyvision)",
-     "kind": "neural-model",
-     "params": "1.4M-42M",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Detector found by neural architecture search, with Ns, Nm, Nl light models and T to L general models.",
-     "good_at": "Permissive licence and tiny light variants.",
-     "weak_at": "Last dated update April 2023; releases page is empty.",
-     "people_say": "Apache-2.0 is the main reason people choose it over Ultralytics in licence threads; development has stopped.",
-     "links": {
-      "repo": "https://github.com/tinyvision/DAMO-YOLO"
-     },
-     "community_links": []
     },
     {
      "name": "Detectron2",

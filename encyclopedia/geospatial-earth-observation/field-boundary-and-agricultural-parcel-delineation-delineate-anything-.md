@@ -1,6 +1,6 @@
 # Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
 
-*Family: [Geospatial & earth observation](README.md) · 7 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 5 entries · maturity: moving-fast · researched 2026-12-02*
 
 Finds the outlines of individual agricultural fields or parcels in satellite and aerial images and returns them as polygons.
 
@@ -23,8 +23,6 @@ Nothing open predicts legal cadastral parcels with confidence scores or separate
 | [Fields of the Planet (FTP-PRUE+ B3 and B7)](#fields-of-the-planet-ftp-prue-b3-and-b7) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 (non-commercial) | active |
 | [Fields of the World baselines and ftw CLI](#fields-of-the-world-baselines-and-ftw-cli) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | MIT (code); model weights have their own licences (some CC-BY, some non-commercial) | active |
 | [Mean-shift and watershed segmentation (OTB, scikit-image)](#mean-shift-and-watershed-segmentation-otb-scikit-image) | classical-method | 2 GB | ≤16 GB | cpu | Apache-2.0 (OTB); BSD-3-Clause (scikit-image) | active |
-| [DECODE (Fractal ResUNet)](#decode-fractal-resunet) | neural-model | 4 GB | ≤16 GB | nvidia | no licence file | stale |
-| [Sinergise field-delineation (ResUNet-a)](#sinergise-field-delineation-resunet-a) | neural-model | 6 GB | ≤16 GB | nvidia | MIT (repository archived) | stale |
 
 ## Entries
 
@@ -86,29 +84,6 @@ Nothing open predicts legal cadastral parcels with confidence scores or separate
 - **Research note (no link, unverified):** Used as the baseline in many field-boundary papers.
 - **Links:** [Repo](https://github.com/orfeotoolbox/OTB)
 - **Popularity:** 397 GitHub stars · licence on record: Apache-2.0
-
-### DECODE (Fractal ResUNet)
-
-**neural-model** · by Francois Waldner (CSIRO) and colleagues · Fractal ResUNet (MXNet) params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: no licence file · released 2020-11 · stale
-
-- **What it does:** Python code for the DECODE method: a fractal ResUNet predicts field extent, boundary and distance, then conventional segmentation closes contours.
-- **Good at:** An early convolutional approach to boundaries that explains the 3-output design reused by later models.
-- **Weak at:** MXNet code and no licence; not maintained since 2021.
-- **Links:** [Repo](https://github.com/waldnerf/decode)
-- **Popularity:** 55 GitHub stars
-- **Discussions that name it:** [1](https://github.com/waldnerf/decode/issues/1)
-
-### Sinergise field-delineation (ResUNet-a)
-
-**neural-model** · by Sinergise (Sentinel Hub) · ResUNet-a (tens of millions) params · needs about 6 GB of memory (estimate) · runs on nvidia · licence: MIT (repository archived) · released 2020-10 · stale
-
-- **What it does:** A Sentinel-2 field-delineation pipeline built on eo-learn and the ResUNet-a architecture, producing extent, boundary and distance masks.
-- **Good at:** A documented, end-to-end open recipe for per-field extents from Sentinel-2.
-- **Weak at:** Archived; superseded by newer models.
-- **Research note (no link, unverified):** Cited as an early reference.
-- **Links:** [Repo](https://github.com/sentinel-hub/field-delineation)
-- **Popularity:** 165 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://github.com/sentinel-hub/field-delineation/issues/19) · [2](https://github.com/sentinel-hub/field-delineation/issues/14) · [3](https://github.com/sentinel-hub/field-delineation/issues/1)
 
 ## Where to watch
 

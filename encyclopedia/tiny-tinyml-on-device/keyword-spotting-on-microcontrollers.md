@@ -1,6 +1,6 @@
 # Keyword spotting on microcontrollers
 
-*Family: [Tiny, TinyML & on-device](README.md) · 19 entries · maturity: mature · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 18 entries · maturity: mature · researched 2026-12-02*
 
 Always-on tiny neural networks that listen to a microphone stream and fire when they hear a wake word or one of a few command words, running in kilobytes of RAM on a microcontroller.
 
@@ -34,7 +34,6 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 | [TFLite Micro micro_speech](#tflite-micro-micro_speech) | neural-model | 0 MB | ≤16 GB | mcu, cpu | Apache-2.0 | maintained |
 | [WeKws (WeNet keyword spotting)](#wekws-wenet-keyword-spotting) | library | 20 MB | ≤16 GB | cpu, phone, mcu | Apache-2.0 | maintained |
 | [Willow (ESP32-S3-BOX voice assistant)](#willow-esp32-s3-box-voice-assistant) | tool-app | 2 MB | ≤16 GB | mcu | Apache-2.0 | maintained |
-| [Arm ML-Zoo keyword spotting models](#arm-ml-zoo-keyword-spotting-models) | neural-model | 0 MB | ≤16 GB | mcu, npu | Apache-2.0 (repository) | stale |
 | [Hugging Face wav2vec2 / AST keyword-spotting fine-tunes](#hugging-face-wav2vec2--ast-keyword-spotting-fine-tunes) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 / BSD-3-Clause | stale |
 | [Mycroft Precise](#mycroft-precise) | neural-model | 20 MB | ≤16 GB | cpu | Apache-2.0 | stale |
 
@@ -232,17 +231,6 @@ No open, commercially licensed library of high-quality pretrained wake words exi
 - **Links:** [Repo](https://github.com/toverainc/willow)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=35948462) · [2](https://news.ycombinator.com/item?id=42467194)
 - **Popularity:** 3,149 GitHub stars · licence on record: Apache-2.0
-
-### Arm ML-Zoo keyword spotting models
-
-**neural-model** · by Arm · tens of thousands to a few hundred thousand (CNN, DNN, DS-CNN, GRU/LSTM families) params · needs about 0 MB of memory (estimate) · runs on mcu, npu · licence: Apache-2.0 (repository) · released 2020 · stale
-
-- **What it does:** Pre-trained int8 TFLite keyword-spotting networks (CNN, DNN and DS-CNN in small/medium/large sizes) derived from Arm's KWS-for-MCU research, ready for Cortex-M and Ethos-U.
-- **Good at:** A curated set of ready-to-flash KWS networks with documented sizes.
-- **Weak at:** Fixed word set (Speech Commands); not updated for years.
-- **Research note (no link, unverified):** A reference set cited in chip vendor tutorials.
-- **Links:** [Repo](https://github.com/ARM-software/ML-zoo)
-- **Popularity:** 264 GitHub stars · licence on record: Apache-2.0
 
 ### Hugging Face wav2vec2 / AST keyword-spotting fine-tunes
 

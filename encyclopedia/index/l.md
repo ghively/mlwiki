@@ -1,6 +1,6 @@
 # L
 
-597 entries. [All letters](../INDEX.md) · [families](../README.md)
+593 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [L1BSR](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#l1bsr) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [L2CS-Gaze360 LiteRT (litert-community)](../long-tail-domains/gaze-tracking.md#l2cs-gaze360-litert-litert-community) — Gaze tracking
@@ -128,7 +128,6 @@
 - [Learning to See in the Dark (SID)](../long-tail-domains/image-denoise-and-low-light-enhancement.md#learning-to-see-in-the-dark-sid) — Image denoise and low-light enhancement
 - [LED large book-summary (Longformer-Encoder-Decoder)](../documents-text/summarization.md#led-large-book-summary-longformer-encoder-decoder) — Summarization
 - [led-large-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#led-large-book-summary) — Book and long-document summarisation
-- [LED2-Net](../vision/room-layout-estimation.md#led2-net) — Room layout estimation
 - [Leela Chess Zero (Lc0)](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#leela-chess-zero-lc0) — Game-tree search engines (chess, Go)
 - [Leela Chess Zero (Lc0)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#leela-chess-zero-lc0) — Reinforcement learning (agents that learn by trial and error)
 - [Leela Zero](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#leela-zero) — Game-tree search engines (chess, Go)
@@ -342,7 +341,6 @@
 - [LitServe](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#litserve) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [LittleLamb 0.3B Tool-Calling](../agents-safety/tool-function-calling-small-llms.md#littlelamb-03b-tool-calling) — Tool / function calling small LLMs
 - [Live2D Cubism Editor and SDK](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#live2d-cubism-editor-and-sdk) — 2D puppet rigging (Live2D-style)
-- [LiveChess2FEN](../robotics-games-simulation/board-photo-to-position-fen.md#livechess2fen) — Board photo to position (FEN)
 - [LiveKit Agents](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#livekit-agents) — Voice agent frameworks and pipeline orchestration
 - [LiveKit Agents](../speech-audio/small-audio-llms-and-speech-to-speech.md#livekit-agents) — Small audio LLMs and speech-to-speech
 - [LiveKit turn-detector](../speech-audio/end-of-turn-turn-taking-detection.md#livekit-turn-detector) — End-of-turn (turn-taking) detection
@@ -531,7 +529,6 @@
 - [Long-CLIP](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#long-clip) — Prompt enhancers and text-encoder LLMs for image and video generators
 - [long-t5-tglobal-base-16384-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#long-t5-tglobal-base-16384-book-summary) — Book and long-document summarisation
 - [long-t5-tglobal-base-sci-simplify](../documents-text/text-simplification-and-generation-from-tables.md#long-t5-tglobal-base-sci-simplify) — Text simplification and generation-from-tables
-- [long-t5-tglobal-xl-16384-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#long-t5-tglobal-xl-16384-book-summary) — Book and long-document summarisation
 - [LongCat-Image](../generation-image-3d-animation/text-to-image-general.md#longcat-image) — Text-to-image (general)
 - [LongCat-Image-Edit](../generation-image-3d-animation/image-editing-and-inpainting.md#longcat-image-edit) — Image editing and inpainting
 - [LongCat-Video](../generation-video-music-sound/text-to-video.md#longcat-video) — Text-to-video
@@ -595,7 +592,6 @@
 - [lv-chordia](../long-tail-domains/chord-recognition.md#lv-chordia) — Chord recognition
 - [LVCD](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#lvcd) — Line-art colourisation and paint-bucket automation
 - [LW-DETR](../vision/object-detection.md#lw-detr) — Object detection
-- [LXMERT / VisualBERT VQA heads](../vision/visual-question-answering-classic.md#lxmert--visualbert-vqa-heads) — Visual question answering (classic)
 - [Lynis](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#lynis) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
 - [Lynx](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#lynx) — Subject and identity-preserving video generation
 - [LZJD (pyLZJD)](../security-ops/fuzzy-and-similarity-hashing.md#lzjd-pylzjd) — Fuzzy and similarity hashing

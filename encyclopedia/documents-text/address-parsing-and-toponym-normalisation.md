@@ -1,6 +1,6 @@
 # Address parsing and toponym normalisation
 
-*Family: [Documents & text](README.md) · 15 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 14 entries · maturity: mature · researched 2026-12-02*
 
 Splits a free-form address into labelled parts (street, city, postcode) and finds and resolves place names in text to standard entries.
 
@@ -32,7 +32,6 @@ No small open model parses addresses well across all scripts and countries; libp
 | [pypostal](#pypostal) | library | 2 GB | ≤16 GB | cpu | MIT | active |
 | [toponym-19thC-en](#toponym-19thc-en) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 | maintained |
 | [usaddress](#usaddress) | library | 0.1 GB | ≤16 GB | cpu | MIT | maintained |
-| [reddit-ner-place_names](#reddit-ner-place_names) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 
 ## Entries
 
@@ -211,17 +210,6 @@ No small open model parses addresses well across all scripts and countries; libp
 - **Popularity:** 1,638 GitHub stars · licence on record: MIT
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “What this cannot do: It cannot identify address components with perfect accuracy, nor can it verify that a given address is correct/valid.” [source](https://github.com/datamade/usaddress)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=9282918)
-
-### reddit-ner-place_names
-
-**neural-model** · by community (cjber) · 0.11B params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2022-09 · stale
-
-- **What it does:** BERT place-name tagger trained on Reddit posts about places.
-- **Good at:** Informal text and abbreviated place names.
-- **Weak at:** Trained on social media; old.
-- **Research note (no link, unverified):** Moderate downloads.
-- **Links:** [Hugging Face](https://huggingface.co/cjber/reddit-ner-place_names)
-- **Popularity:** 8 Hugging Face likes · 1,773 recent downloads · licence on record: mit
 
 ## Where to watch
 

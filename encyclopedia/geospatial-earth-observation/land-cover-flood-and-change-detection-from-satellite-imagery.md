@@ -1,6 +1,6 @@
 # Land cover, flood and change detection from satellite imagery
 
-*Family: [Geospatial & earth observation](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
 
 Labels each pixel of satellite or aerial imagery as land-cover class, water or flooded area, or marks where two dates differ, using fine-tuned foundation models, small segmentation networks or classical index and time-series methods.
 
@@ -31,7 +31,6 @@ No open, globally trained land-cover model with released weights comparable to D
 | [TerraMind-base-Flood](#terramind-base-flood) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [torchange (AnyChange, Changen2)](#torchange-anychange-changen2) | library | 8 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [BIT (Bitemporal Image Transformer)](#bit-bitemporal-image-transformer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | no licence file | stale |
-| [ChangeFormer](#changeformer) | neural-model | 3 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [Flood foundation Prithvi 600M (chrimerss)](#flood-foundation-prithvi-600m-chrimerss) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [Fully convolutional Siamese change detection (FC-EF, FC-Siam-conc, FC-Siam-diff)](#fully-convolutional-siamese-change-detection-fc-ef-fc-siam-conc-fc-siam-diff) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | no licence file | stale |
 | [Prithvi-EO-1.0 100M Sen1Floods11 flood checkpoint](#prithvi-eo-10-100m-sen1floods11-flood-checkpoint) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
@@ -194,18 +193,6 @@ No open, globally trained land-cover model with released weights comparable to D
 - **Research note (no link, unverified):** Often cited and reimplemented in later toolkits.
 - **Links:** [Repo](https://github.com/justchenhao/BIT_CD)
 - **Popularity:** 526 GitHub stars
-
-### ChangeFormer
-
-**neural-model** · by Wele Gedara Chaminda Bandara, Vishal Patel (Johns Hopkins) · tens of millions (transformer Siamese) params · needs about 3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021-12 · stale
-
-- **What it does:** A hierarchical transformer Siamese network that compares two aligned images and predicts a binary change map.
-- **Good at:** A well-known transformer baseline for building-change datasets like LEVIR-CD and DSIFN.
-- **Weak at:** Binary change only out of the box; users keep asking how to extend it to multiple classes or new datasets.
-- **What people say:** The most-commented issues are about multi-class labels and training on new datasets, which suggests people adopt it as a starting recipe and then struggle to adapt it.
-- **Links:** [Repo](https://github.com/wgcban/ChangeFormer)
-- **Discussion:** [1](https://github.com/wgcban/ChangeFormer/issues/42) · [2](https://github.com/wgcban/ChangeFormer/issues/40)
-- **Popularity:** 632 GitHub stars · licence on record: MIT
 
 ### Flood foundation Prithvi 600M (chrimerss)
 

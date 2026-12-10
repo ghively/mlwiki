@@ -1,6 +1,6 @@
 # E
 
-305 entries. [All letters](../INDEX.md) · [families](../README.md)
+303 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
@@ -115,7 +115,6 @@
 - [ElNeMeR Receipt-Forgery-Detector (ONNX)](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#elnemer-receipt-forgery-detector-onnx) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [EMA-VFI](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#ema-vfi) — 2D in-betweening (cartoon frame interpolation)
 - [EMAGE (PantoMatrix / character-policy)](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#emage-pantomatrix--character-policy) — Audio-driven gesture and dance generation
-- [Embedded Topic Model (ETM)](../time-series-tabular-classic-ml/topic-modelling.md#embedded-topic-model-etm) — Topic modelling
 - [Embedding Atlas](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#embedding-atlas) — Clustering and dimensionality reduction
 - [Embedding model plus logistic regression (linear probe)](../documents-text/zero-shot-and-few-shot-text-classification.md#embedding-model-plus-logistic-regression-linear-probe) — Zero-shot and few-shot text classification
 - [Embedding quantization in sentence-transformers (binary and int8)](../retrieval-embeddings/embedding-compression.md#embedding-quantization-in-sentence-transformers-binary-and-int8) — Embedding compression
@@ -151,7 +150,6 @@
 - [EnAmouur Qwen3.5-4B BetterNote v1 (French meeting notes)](../documents-text/summarization.md#enamouur-qwen35-4b-betternote-v1-french-meeting-notes) — Summarization
 - [EnCLAP](../speech-audio/audio-captioning.md#enclap) — Audio captioning
 - [EnCodec](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#encodec) — Neural audio codecs and vocoders
-- [End-to-end symbolic regression with transformers (E2E)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#end-to-end-symbolic-regression-with-transformers-e2e) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 - [Endgame dga_predict](../security-ops/dga-and-malicious-domain-detection.md#endgame-dga_predict) — DGA and malicious-domain detection
 - [Energy and zero-crossing endpointing](../speech-audio/voice-activity-detection.md#energy-and-zero-crossing-endpointing) — Voice activity detection
 - [Energy-TSPulse](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#energy-tspulse) — Time-series anomaly, imputation and classification

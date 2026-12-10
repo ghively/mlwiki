@@ -1,6 +1,6 @@
 # Science, bio & medical
 
-30 categories · 457 entries · [all families](../README.md)
+30 categories · 451 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -14,19 +14,19 @@
 | [Insect and marine species identification](insect-and-marine-species-identification.md) | 9 | early | Identify insects from images or DNA barcodes and detect or classify underwater animals and plankton, for biodiversity monitoring. |
 | [Astronomy source detection and light-curve classification](astronomy-source-detection-and-light-curve-classification.md) | 12 | mature | Find stars and galaxies in telescope images, measure their brightness, and classify variable stars, transients and exoplanet candidates from how their brightness changes over time. |
 | [Neural PDE surrogates and physics-informed models](neural-pde-surrogates-and-physics-informed-models.md) | 9 | research-only | Learn a fast approximation of a physics simulation (fluid flow, heat, waves) from data or from the equations, so new cases can be predicted in milliseconds instead of running a full solver. |
-| [Protein structure and complex prediction](protein-structure-and-complex-prediction.md) | 15 | moving-fast | Predicts the 3D shape of proteins, and in newer models of whole complexes with DNA, RNA, ligands and ions, from sequence. |
+| [Protein structure and complex prediction](protein-structure-and-complex-prediction.md) | 14 | moving-fast | Predicts the 3D shape of proteins, and in newer models of whole complexes with DNA, RNA, ligands and ions, from sequence. |
 | [Protein and biomolecular design](protein-and-biomolecular-design.md) | 19 | moving-fast | Generates new protein backbones, sequences, binders and enzymes, or redesigns sequences for a given structure or ligand. |
 | [DNA, RNA and genomic language models](dna-rna-and-genomic-language-models.md) | 18 | moving-fast | Models trained on nucleotide sequences that embed genomes, predict regulatory function or variant effect, and in some cases generate new DNA. |
-| [Single-cell and transcriptomics foundation models](single-cell-and-transcriptomics-foundation-models.md) | 14 | early | Pretrained models on millions of single-cell expression profiles that embed cells, annotate types, integrate batches or predict perturbation responses. |
+| [Single-cell and transcriptomics foundation models](single-cell-and-transcriptomics-foundation-models.md) | 13 | early | Pretrained models on millions of single-cell expression profiles that embed cells, annotate types, integrate batches or predict perturbation responses. |
 | [Machine-learned interatomic potentials and MD engines](machine-learned-interatomic-potentials-and-md-engines.md) | 21 | moving-fast | Neural network force fields that approximate quantum-chemistry energies and forces fast enough for molecular dynamics and geometry optimisation, plus the engines and semiempirical methods that run them. |
 | [Molecular docking and virtual screening](molecular-docking-and-virtual-screening.md) | 13 | mature | Predicts how a small molecule binds a protein pocket and ranks many molecules by likely affinity. |
 | [Retrosynthesis and reaction prediction](retrosynthesis-and-reaction-prediction.md) | 13 | moving-fast | Suggests how to make a target molecule from purchasable starting materials, and predicts the products or atom mapping of reactions. |
-| [Molecular generation and de novo design](molecular-generation-and-de-novo-design.md) | 16 | moving-fast | Generates new molecules, usually as SMILES, guided toward a property or target by reinforcement learning, language models or diffusion. |
+| [Molecular generation and de novo design](molecular-generation-and-de-novo-design.md) | 13 | moving-fast | Generates new molecules, usually as SMILES, guided toward a property or target by reinforcement learning, language models or diffusion. |
 | [Cheminformatics toolkits](cheminformatics-toolkits.md) | 19 | mature | Libraries for reading, writing, searching, standardising and featurising molecules, from file conversion to ML-ready descriptors. |
 | [Spectroscopy and mass-spec machine learning](spectroscopy-and-mass-spec-machine-learning.md) | 23 | moving-fast | Methods that interpret spectra (mass spectrometry, Raman, X-ray diffraction, NMR) to identify molecules, peptides or phases. |
 | [Protein language models](protein-language-models.md) | 35 | moving-fast | Models that read amino-acid sequences (sometimes plus 3D structure tokens) and produce embeddings, mutation-effect scores, designed sequences or predicted structures. |
 | [Molecular property prediction](molecular-property-prediction.md) | 26 | mature | Predicts chemical properties (solubility, toxicity, activity, energies) from a molecule given as SMILES, a graph or 3D coordinates, using fingerprints, graph networks, chemical language models or learned interatomic potentials. |
-| [Medical imaging zero-shot](medical-imaging-zero-shot.md) | 31 | moving-fast | Models that classify, retrieve or segment medical images from text prompts or a box without task-specific training, using CLIP-style encoders, medical vision-language models or promptable segmenters. |
+| [Medical imaging zero-shot](medical-imaging-zero-shot.md) | 30 | moving-fast | Models that classify, retrieve or segment medical images from text prompts or a box without task-specific training, using CLIP-style encoders, medical vision-language models or promptable segmenters. |
 | [Biosignals: sleep, ECG, PPG](biosignals-sleep-ecg-ppg.md) | 20 | moving-fast | Methods that clean, segment and classify physiological waveforms (ECG, PPG, EEG, EDA) to get heart rate, HRV, arrhythmia labels or sleep stages. |
 | [Species identification (photos, all taxa)](species-identification-photos-all-taxa.md) | 10 | moving-fast | Names an organism from a photo across animals, plants and fungi, either with a taxonomy-aware CLIP model that matches photos against species names or with a species classifier trained on iNaturalist-style data. |
 | [Fungi identification](fungi-identification.md) | 5 | unsolved | Names mushroom and fungus species from photos, with models trained on large expert-labelled sets like Danish Fungi and FungiTastic or on iNaturalist data. |

@@ -1,6 +1,6 @@
 # R
 
-434 entries. [All letters](../INDEX.md) · [families](../README.md)
+425 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
@@ -114,13 +114,11 @@
 - [ReBeL (Liar's Dice)](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#rebel-liars-dice) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [ReCamMaster](../generation-video-music-sound/video-to-video-and-video-upscaling.md#recammaster) — Video-to-video and video upscaling
 - [ReCamMaster](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#recammaster) — Video editing, inpainting and camera re-direction
-- [recasepunc](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#recasepunc) — Text normalisation, inverse text normalisation and truecasing
 - [Recast and Detour (DetourCrowd)](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#recast-and-detour-detourcrowd) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
 - [Recast Navigation (Recast and Detour)](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#recast-navigation-recast-and-detour) — Pathfinding and classic game AI
 - [RecBole](../time-series-tabular-classic-ml/recommender-systems.md#recbole) — Recommender systems
 - [ReChorus](../time-series-tabular-classic-ml/recommender-systems.md#rechorus) — Recommender systems
 - [recipe-lens-4b](../long-tail-domains/recipe-generation.md#recipe-lens-4b) — Recipe generation
-- [RecipeNLG GPT-2](../long-tail-domains/recipe-generation.md#recipenlg-gpt-2) — Recipe generation
 - [Reciprocal Rank Fusion (RRF)](../retrieval-embeddings/hybrid-search-fusion.md#reciprocal-rank-fusion-rrf) — Hybrid search fusion
 - [Reckless](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#reckless) — Game-tree search engines (chess, Go)
 - [Recog (Rapid7)](../security-ops/iot-device-fingerprinting.md#recog-rapid7) — IoT device fingerprinting
@@ -131,15 +129,12 @@
 - [RecPack](../time-series-tabular-classic-ml/recommender-systems.md#recpack) — Recommender systems
 - [RecTools](../time-series-tabular-classic-ml/recommender-systems.md#rectools) — Recommender systems
 - [Recurrent neural network (RNN)](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#recurrent-neural-network-rnn) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
-- [reddit-ner-place_names](../documents-text/address-parsing-and-toponym-normalisation.md#reddit-ner-place_names) — Address parsing and toponym normalisation
-- [ReDet](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#redet) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
 - [ReDimNet / ReDimNet2 (B0-B6) and ReDimNet2+](../speech-audio/speaker-verification-voiceprint.md#redimnet--redimnet2-b0-b6-and-redimnet2) — Speaker verification (voiceprint)
 - [RedPen](../documents-text/prose-linting-and-style-checking-vale-proselint-write-good.md#redpen) — Prose linting and style checking (Vale, proselint, write-good)
 - [Redpen Slop 11M](../documents-text/ai-text-slop-detection.md#redpen-slop-11m) — AI-text ("slop") detection
 - [ReEvo](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#reevo) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
 - [ReF-Decompile](../security-ops/neural-decompilation.md#ref-decompile) — Neural decompilation
 - [refextract (INSPIRE)](../documents-text/scholarly-pdf-and-reference-parsing.md#refextract-inspire) — Scholarly PDF and reference parsing
-- [ReFinED](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#refined) — Entity linking and knowledge-graph triple extraction
 - [Reflex](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#reflex) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [regex (Python module)](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#regex-python-module) — Fuzzy string matching and text clean-up utilities
 - [Regex and checksum recognisers](../documents-text/pii-detection-and-scrubbing.md#regex-and-checksum-recognisers) — PII detection and scrubbing
@@ -185,7 +180,6 @@
 - [ResNet-18 and classic CNNs (timm / torchvision)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#resnet-18-and-classic-cnns-timm--torchvision) — Tiny image backbones and zero-shot
 - [ResNet-50 / ResNet-18 (timm a1 recipe)](../vision/image-classification.md#resnet-50--resnet-18-timm-a1-recipe) — Image classification
 - [REST (retrieval-based speculative decoding)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#rest-retrieval-based-speculative-decoding) — Model-free speculative decoding (n-gram drafting)
-- [RestoreFormer / RestoreFormer++](../vision/face-restoration.md#restoreformer--restoreformer) — Face restoration
 - [Restormer](../long-tail-domains/image-denoise-and-low-light-enhancement.md#restormer) — Image denoise and low-light enhancement
 - [Restormer](../vision/photo-and-footage-restoration-and-colourisation.md#restormer) — Photo and footage restoration and colourisation
 - [Resynthesizer (GIMP) / image quilting](../generation-image-3d-animation/seamless-texture-tiling.md#resynthesizer-gimp--image-quilting) — Seamless texture tiling
@@ -293,7 +287,6 @@
 - [RoadTracer](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#roadtracer) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [RoBERTa (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#roberta-base-large) — Multiple-choice and fill-mask (BERT-era tasks)
 - [RoBERTa base](../documents-text/encoder-base-models.md#roberta-base) — Encoder base models
-- [roberta-argument (chkla)](../documents-text/stance-detection-and-argument-mining.md#roberta-argument-chkla) — Stance detection and argument mining
 - [roberta-base-cuad](../long-tail-domains/legal-text-models.md#roberta-base-cuad) — Legal text models
 - [roberta-base-go_emotions (and ONNX int8)](../documents-text/sentiment-and-emotion-classification.md#roberta-base-go_emotions-and-onnx-int8) — Sentiment and emotion classification
 - [roberta-base-openai-detector (and large)](../documents-text/ai-text-slop-detection.md#roberta-base-openai-detector-and-large) — AI-text ("slop") detection
@@ -358,7 +351,6 @@
 - [rouge-score](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#rouge-score) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
 - [RouteLLM](../agents-safety/model-routers.md#routellm) — Model routers
 - [rPPG pulse-signal methods (pyVHR)](../security-ops/face-liveness-anti-spoofing.md#rppg-pulse-signal-methods-pyvhr) — Face liveness / anti-spoofing
-- [rpunct (bert-restore-punctuation)](../documents-text/punctuation-restoration.md#rpunct-bert-restore-punctuation) — Punctuation restoration
 - [RQ-VAE-Recommender (TIGER-style generative retrieval)](../time-series-tabular-classic-ml/recommender-systems.md#rq-vae-recommender-tiger-style-generative-retrieval) — Recommender systems
 - [RS Blender Quick build (SmolLM2-360M)](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#rs-blender-quick-build-smollm2-360m) — Blender / bpy and 3D scripting coders
 - [rs-embed](../geospatial-earth-observation/earth-observation-foundation-models.md#rs-embed) — Earth-observation foundation models
@@ -376,7 +368,6 @@
 - [rtdl-num-embeddings](../time-series-tabular-classic-ml/tabular-deep-learning-trained-per-dataset-tabm-realmlp-ft-transformer-.md#rtdl-num-embeddings) — Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)
 - [RTLCoder (Mistral-7B and DeepSeek-Coder-6.7B versions)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#rtlcoder-mistral-7b-and-deepseek-coder-67b-versions) — Hardware description (Verilog/RTL) coders
 - [RTMDet (tiny and small)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#rtmdet-tiny-and-small) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
-- [RTMDet-Ins](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#rtmdet-ins) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
 - [rtmlib](../vision/keypoint-and-pose-estimation.md#rtmlib) — Keypoint and pose estimation
 - [RTMPose (MMPose)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#rtmpose-mmpose) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [RTMPose (MMPose)](../vision/keypoint-and-pose-estimation.md#rtmpose-mmpose) — Keypoint and pose estimation

@@ -308,28 +308,6 @@
      "community_links": []
     },
     {
-     "name": "Bumble Private Detector",
-     "org": "Bumble",
-     "kind": "neural-model",
-     "params": "unknown (EfficientNetV2-class)",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-10",
-     "status": "stale",
-     "does": "TensorFlow SavedModel trained to detect lewd images, released by the dating company that built it for unsolicited-photo blurring.",
-     "good_at": "Production-origin model with a permissive licence.",
-     "weak_at": "Repo untouched since late 2023; TensorFlow only; trained for a dating-app context.",
-     "people_say": "No recent community threads found.",
-     "links": {
-      "repo": "https://github.com/bumble-tech/private-detector"
-     },
-     "community_links": []
-    },
-    {
      "name": "LAION CLIP-based NSFW Detector",
      "org": "LAION",
      "kind": "neural-model",
@@ -1212,30 +1190,6 @@
      ]
     },
     {
-     "name": "RestoreFormer / RestoreFormer++",
-     "org": "Wenzhe Zhou et al.",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Transformer that uses cross-attention between degraded features and a learned face dictionary; ++ adds a multi-scale dictionary. MLX, OpenVINO, CoreML and web ports exist.",
-     "good_at": "Permissive licence and strong in its own evaluation; ports to Apple and Intel runtimes.",
-     "weak_at": "Later comparison papers note it can introduce obvious artefacts under heavy degradation; repos untouched since 2024.",
-     "people_say": "Offered as an alternative face model in FaceFusion/ComfyUI chains; no substantial forum threads found.",
-     "links": {
-      "repo": "https://github.com/wzhouxiff/RestoreFormerPlusPlus",
-      "paper": "https://arxiv.org/pdf/2201.06374"
-     },
-     "community_links": []
-    },
-    {
      "name": "GPEN",
      "org": "Alibaba DAMO Academy (Yang Tao et al.)",
      "kind": "neural-model",
@@ -1260,28 +1214,6 @@
       "https://github.com/yangxy/GPEN/issues/74"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "VQFR",
-     "org": "Tencent ARC",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "see repo (no machine-readable licence)",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "Vector-quantised dictionary face restorer (ECCV 2022 oral) that keeps more high-frequency detail than GFPGAN.",
-     "good_at": "Sharper detail than earlier GAN-prior models on mild degradation.",
-     "weak_at": "Artefacts under heavy degradation per later comparisons; not updated since December 2022.",
-     "people_say": "No substantial community threads found.",
-     "links": {
-      "repo": "https://github.com/TencentARC/VQFR"
-     },
-     "community_links": []
     },
     {
      "name": "PMRF (Posterior-Mean Rectified Flow)",

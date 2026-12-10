@@ -1,6 +1,6 @@
 # A
 
-520 entries. [All letters](../INDEX.md) · [families](../README.md)
+514 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [A* Pathfinding Project](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#a-pathfinding-project) — Pathfinding and classic game AI
 - [A2M and Pianoscribe](../speech-audio/audio-to-midi-transcription.md#a2m-and-pianoscribe) — Audio-to-MIDI transcription
@@ -63,7 +63,6 @@
 - [adskalman (Rust)](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#adskalman-rust) — Kalman filters and state estimation
 - [ADTK](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#adtk) — Time-series anomaly, imputation and classification
 - [ADTK (Anomaly Detection Toolkit)](../security-ops/metric-anomaly-detection.md#adtk-anomaly-detection-toolkit) — Metric anomaly detection
-- [ADTLib](../speech-audio/drum-transcription-and-drum-stem-separation.md#adtlib) — Drum transcription and drum stem separation
 - [ADTOF](../speech-audio/drum-transcription-and-drum-stem-separation.md#adtof) — Drum transcription and drum stem separation
 - [ADTOF (automatic drum transcription)](../speech-audio/audio-to-midi-transcription.md#adtof-automatic-drum-transcription) — Audio-to-MIDI transcription
 - [ADTOF-pytorch](../speech-audio/drum-transcription-and-drum-stem-separation.md#adtof-pytorch) — Drum transcription and drum stem separation
@@ -150,7 +149,6 @@
 - [AiZynthFinder](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#aizynthfinder) — Retrosynthesis and reaction prediction
 - [AKAZE, KAZE and BRISK](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#akaze-kaze-and-brisk) — Classic feature detection and image processing (OpenCV)
 - [Aksharamukha](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#aksharamukha) — Transliteration, romanisation and diacritic restoration
-- [AlacGAN](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#alacgan) — Line-art colourisation and paint-bucket automation
 - [alass](../long-tail-domains/subtitle-translation-and-matching.md#alass) — Subtitle translation and matching
 - [ALBERT (base-v2)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#albert-base-v2) — Multiple-choice and fill-mask (BERT-era tasks)
 - [alberto-chord-crnn](../long-tail-domains/chord-recognition.md#alberto-chord-crnn) — Chord recognition
@@ -198,7 +196,6 @@
 - [AlphaFold 2](../science-bio-medical/protein-structure-and-complex-prediction.md#alphafold-2) — Protein structure and complex prediction
 - [AlphaFold 3](../science-bio-medical/protein-structure-and-complex-prediction.md#alphafold-3) — Protein structure and complex prediction
 - [AlphaPeptDeep](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#alphapeptdeep) — Spectroscopy and mass-spec machine learning
-- [AlphaPose](../vision/keypoint-and-pose-estimation.md#alphapose) — Keypoint and pose estimation
 - [AlphaVerus](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#alphaverus) — Formal verification of code (Dafny, Verus, Lean program proofs)
 - [ALPR Database](../vision/licence-plate-recognition.md#alpr-database) — Licence plate recognition
 - [alt-profanity-check](../long-tail-domains/kids-safe-text-filtering.md#alt-profanity-check) — Kids-safe text filtering
@@ -385,7 +382,6 @@
 - [Arm Accuracy Super Resolution (ASR)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#arm-accuracy-super-resolution-asr) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
 - [Arm Ethos-U Vela compiler](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#arm-ethos-u-vela-compiler) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [Arm ML-Zoo](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#arm-ml-zoo) — Other hardware-vendor edge model zoos
-- [Arm ML-Zoo keyword spotting models](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#arm-ml-zoo-keyword-spotting-models) — Keyword spotting on microcontrollers
 - [Arm Neural Frame Rate Upscaling (NFRU)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#arm-neural-frame-rate-upscaling-nfru) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
 - [Arm Neural Graphics Model Gym](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#arm-neural-graphics-model-gym) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
 - [Arm Neural Super Sampling (NSS)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#arm-neural-super-sampling-nss) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
@@ -412,7 +408,6 @@
 - [astrodash](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#astrodash) — Astronomy source detection and light-curve classification
 - [ASTROMER](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#astromer) — Astronomy source detection and light-curve classification
 - [AstroPT](../science-bio-medical/galaxy-morphology.md#astropt) — Galaxy morphology
-- [AtlantaNet](../vision/room-layout-estimation.md#atlantanet) — Room layout estimation
 - [AtomicDance](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#atomicdance) — Audio-driven gesture and dance generation
 - [Atto sparse embeddings (17M / 28M)](../retrieval-embeddings/sparse-retrieval-encoders.md#atto-sparse-embeddings-17m--28m) — Sparse retrieval encoders
 - [aubio (pitch and onset)](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#aubio-pitch-and-onset) — Pitch (F0) and vocal melody tracking
@@ -469,7 +464,6 @@
 - [Auto-AVSR](../speech-audio/lip-reading.md#auto-avsr) — Lip reading
 - [auto-sklearn](../time-series-tabular-classic-ml/automl.md#auto-sklearn) — AutoML
 - [AutoAWQ](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#autoawq) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
-- [autochord](../long-tail-domains/chord-recognition.md#autochord) — Chord recognition
 - [AutoCompressors](../documents-text/prompt-compression-and-context-pruning.md#autocompressors) — Prompt compression and context pruning
 - [autocorrect (Python)](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#autocorrect-python) — Keyboard next-word prediction and autocorrect language models
 - [autodistill](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#autodistill) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)

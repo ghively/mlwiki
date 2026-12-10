@@ -573,29 +573,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "mmFall (4D mmWave radar + variational RNN autoencoder)",
-     "org": "radar-lab (research)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence file detected",
-     "released": "2020",
-     "status": "stale",
-     "does": "Treats a fall as an anomaly in radar point-cloud motion: a hybrid variational RNN autoencoder scores how unlike normal movement the current body motion is.",
-     "good_at": "Trains on normal motion only, which avoids collecting scarce real fall data.",
-     "weak_at": "Research code last updated in 2022 and tied to a specific TI radar.",
-     "people_say": "No forum threads read; the repo is mainly a paper companion.",
-     "links": {
-      "repo": "https://github.com/radar-lab/mmfall",
-      "paper": "https://arxiv.org/abs/2003.02386"
-     },
-     "community_links": []
-    },
-    {
      "name": "MMWave radar multi-human tracking and fall detection",
      "org": "community (DarkSZChao)",
      "kind": "neural-model",
@@ -997,28 +974,6 @@
      "community_links": []
     },
     {
-     "name": "TI IWR6843 gesture TinyML projects",
-     "org": "community (gigwegbe)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "cpu",
-      "mcu"
-     ],
-     "licence": "LGPL-2.1 (tinyml repo) and MIT (companion IWR6843 repo)",
-     "released": "2022",
-     "status": "stale",
-     "does": "Data collection scripts and models for gesture recognition on a Texas Instruments mmWave radar, aimed at running small models on microcontrollers.",
-     "good_at": "Shows a full TI radar to TinyML flow including firmware flashing.",
-     "weak_at": "Needs TI mmWave SDK 2.01 and a specific board; stale since early 2023.",
-     "people_say": "No community discussion found.",
-     "links": {
-      "repo": "https://github.com/gigwegbe/gesture-recognition-with-mmwave-radar-tinyml"
-     },
-     "community_links": []
-    },
-    {
      "name": "OpenRadar (PreSense)",
      "org": "PreSense team",
      "kind": "library",
@@ -1243,30 +1198,6 @@
       "https://github.com/mlcommons/tiny/issues/101"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "STgram-MFN",
-     "org": "community (liuyoude)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence file detected",
-     "released": "2022",
-     "status": "stale",
-     "does": "Anomalous sound detection that fuses spectral and temporal-gram features and uses a MobileFaceNet to classify machine IDs for self-supervised training on DCASE 2020 data.",
-     "good_at": "A popular, simple stable baseline for the 2020 challenge.",
-     "weak_at": "Last updated 2023, no licence, config tied to the 2020 machine IDs.",
-     "people_say": "GitHub issues are mostly about setting the number of ID classes and dataset layout, which is typical of research code.",
-     "links": {
-      "repo": "https://github.com/liuyoude/STgram-MFN"
-     },
-     "community_links": [
-      "https://github.com/liuyoude/STgram-MFN/issues/8"
-     ]
     },
     {
      "name": "Noisy-ArcMix / TASTgram-MFN",

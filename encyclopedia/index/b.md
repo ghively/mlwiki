@@ -1,6 +1,6 @@
 # B
 
-303 entries. [All letters](../INDEX.md) · [families](../README.md)
+301 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [B-SOiD](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#b-soid) — Lab animal pose and behaviour tracking
 - [Baal (Bayesian active learning)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#baal-bayesian-active-learning) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
@@ -137,7 +137,6 @@
 - [BidirLM-Omni-2.5B-Embedding](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#bidirlm-omni-25b-embedding) — Multimodal embeddings (text + image + audio)
 - [Bielik-1.5B-Ingredient-Parser](../long-tail-domains/ingredient-parsing.md#bielik-15b-ingredient-parser) — Ingredient parsing
 - [BigBird syscall malware classifier](../security-ops/malware-classification.md#bigbird-syscall-malware-classifier) — Malware classification
-- [BigBird-Pegasus (arXiv, PubMed)](../documents-text/summarization.md#bigbird-pegasus-arxiv-pubmed) — Summarization
 - [BigBird_Syscall_Malware](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#bigbird_syscall_malware) — Dynamic malware analysis and sandbox report classification
 - [BigVGAN v2](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#bigvgan-v2) — Neural audio codecs and vocoders
 - [BindCraft](../science-bio-medical/protein-and-biomolecular-design.md#bindcraft) — Protein and biomolecular design
@@ -289,7 +288,6 @@
 - [bubblewrap (bwrap)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#bubblewrap-bwrap) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
 - [build123d](../long-tail-domains/text-to-cad.md#build123d) — Text-to-CAD
 - [Building-Regulariser](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#building-regulariser) — Aerial building and feature segmentation
-- [Bumble Private Detector](../vision/nsfw-image-detection.md#bumble-private-detector) — NSFW image detection
 - [BunkaTopics](../time-series-tabular-classic-ml/topic-modelling.md#bunkatopics) — Topic modelling
 - [BunkerWeb](../security-ops/bot-and-scraper-defence.md#bunkerweb) — Bot and scraper defence
 - [bupaR (bupaverse)](../time-series-tabular-classic-ml/process-mining-pm4py.md#bupar-bupaverse) — Process mining (pm4py)

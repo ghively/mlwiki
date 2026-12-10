@@ -1,6 +1,6 @@
 # Laboratory ultrasonic vocalisation analysis
 
-*Family: [Speech & audio](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 9 entries · maturity: mature · researched 2026-12-02*
 
 Finds and classifies rodent ultrasonic calls (above 20 kHz) in lab recordings, turning spectrograms into call counts, call types and repertoires.
 
@@ -27,7 +27,6 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 | [MUPET (Mouse Ultrasonic Profile ExTractor)](#mupet-mouse-ultrasonic-profile-extractor) | classical-method | 2 GB | ≤16 GB | cpu | Apache-2.0 (needs MATLAB) | stale |
 | [TrackUSF](#trackusf) | classical-method | 2 GB | ≤16 GB | cpu | No licence file listed | stale |
 | [USV_AutoDetection (XBAT template matching)](#usv_autodetection-xbat-template-matching) | classical-method | 2 GB | ≤16 GB | cpu | GPL-2.0 | stale |
-| [VocalMat](#vocalmat) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 (needs MATLAB and Git LFS) | stale |
 
 ## Entries
 
@@ -134,19 +133,6 @@ No maintained, non-MATLAB tool that both detects and classifies mouse and rat ca
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/djamesbarker/USV_AutoDetection)
 - **Popularity:** 4 GitHub stars · licence on record: GPL-2.0
-
-### VocalMat
-
-**neural-model** · by Antonio Fonseca et al. (Yale) · needs about 4 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 (needs MATLAB and Git LFS) · released 2021 · stale
-
-- **What it does:** MATLAB pipeline that segments mouse USVs from spectrogram images with image processing and classifies each into call types with a CNN; the eLife paper counts 11 types and the README lists 12.
-- **Good at:** Mouse call types, with a training script included to retrain on your own labelled images.
-- **Weak at:** Constant narrowband noise can be read as one very long call and swallow real calls; last pushed in mid-2023.
-- **What people say:** One user compared it with a corrected DeepSqueak run and found a gap where calls were missed; the author traced it to background noise computed across the whole frequency range rather than per band and said they had not found a clean fix.
-- **Links:** [Repo](https://github.com/ahof1704/VocalMat) · [Paper](https://elifesciences.org/articles/59161)
-- **Discussion:** [1](https://github.com/ahof1704/VocalMat/issues/20) · [2](https://github.com/ahof1704/VocalMat/issues/8)
-- **Popularity:** 34 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://github.com/ahof1704/VocalMat/issues/15) · [2](https://github.com/ahof1704/VocalMat/issues/9) · [3](https://github.com/ahof1704/VocalMat/issues/23)
 
 ## Where to watch
 

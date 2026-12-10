@@ -1,6 +1,6 @@
 # Medical imaging zero-shot
 
-*Family: [Science, bio & medical](README.md) · 31 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 30 entries · maturity: moving-fast · researched 2026-12-02*
 
 Models that classify, retrieve or segment medical images from text prompts or a box without task-specific training, using CLIP-style encoders, medical vision-language models or promptable segmenters.
 
@@ -48,7 +48,6 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 | [TotalSegmentator](#totalsegmentator) | tool-app | 8 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 code; some task models need a licence key with free non-commercial use and a paid commercial licence; one task is CC-BY-NC with no commercial licence | active |
 | [CheXagent-8b](#chexagent-8b) | neural-model | 6 GB | ≤16 GB | nvidia, apple | not stated on Hub metadata | stale |
 | [PLIP and QuiltNet-B-32 (pathology CLIP models)](#plip-and-quiltnet-b-32-pathology-clip-models) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | QuiltNet MIT; PLIP card states none | stale |
-| [PubMedCLIP](#pubmedclip) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | stale |
 
 ## Entries
 
@@ -399,16 +398,6 @@ Open, permissively licensed zero-shot models for 3D CT and MRI with text prompts
 - **Weak at:** Surpassed by gated foundation models for most tasks; PLIP licence unclear.
 - **Research note (no link, unverified):** PLIP has about 6 million Hub downloads.
 - **Links:** [Hugging Face](https://hf.co/wisdomik/QuiltNet-B-32)
-
-### PubMedCLIP
-
-**neural-model** · by Eslami et al. (community release by flaviagiammarino) · about 150M (ViT-B/32) params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: MIT · released 2021-12 · stale
-
-- **What it does:** CLIP fine-tuned on medical figures and captions from PubMed.
-- **Good at:** Plain transformers CLIP loading; tiny.
-- **Weak at:** Older and weaker than BiomedCLIP or MedSigLIP.
-- **Research note (no link, unverified):** About 3 million Hub downloads.
-- **Links:** [Hugging Face](https://hf.co/flaviagiammarino/pubmed-clip-vit-base-patch32) · [Paper](https://arxiv.org/abs/2112.13906)
 
 ## Where to watch
 

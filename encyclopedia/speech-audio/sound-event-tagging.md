@@ -1,6 +1,6 @@
 # Sound-event tagging
 
-*Family: [Speech & audio](README.md) · 14 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 13 entries · maturity: mature · researched 2026-12-02*
 
 Labels what is happening in an audio clip (dog bark, glass breaking, alarm, speech, music, hundreds of everyday sound classes), either per clip or over time.
 
@@ -28,7 +28,6 @@ No small open tagger tuned for home-security classes (glass break, smoke alarm, 
 | [sherpa-onnx audio tagging (zipformer / CED)](#sherpa-onnx-audio-tagging-zipformer--ced) | library | 0.1 GB | ≤16 GB | cpu, phone, browser, npu | Apache-2.0 | active |
 | [YAMNet](#yamnet) | neural-model | 50 MB | ≤16 GB | cpu, phone, browser, mcu, npu | Apache-2.0 | maintained |
 | [AST (Audio Spectrogram Transformer)](#ast-audio-spectrogram-transformer) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | BSD-3-Clause | stale |
-| [HTS-AT](#hts-at) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [OpenL3 and VGGish embeddings](#openl3-and-vggish-embeddings) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | MIT (OpenL3); Apache-2.0 (VGGish) | superseded |
 | [PANNs (CNN14, CNN10, CNN6, MobileNetV1/V2)](#panns-cnn14-cnn10-cnn6-mobilenetv1v2) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, phone | MIT code; weights published on Zenodo | stale |
 | [Whisper-AT](#whisper-at) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | BSD-2-Clause | stale |
@@ -163,18 +162,6 @@ No small open tagger tuned for home-security classes (glass break, smoke alarm, 
 - **Family** (as declared on Hugging Face): others here built on it: [AI-Music-Detection AST classifiers](../speech-audio/audio-deepfake-and-ai-music-detection.md#ai-music-detection-ast-classifiers), [Community fine-tunes of AST and wav2vec2 for heart sounds](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#community-fine-tunes-of-ast-and-wav2vec2-for-heart-sounds)
 - **Popularity:** 1,485 GitHub stars · 384 Hugging Face likes · 1,576,518 recent downloads · licence on record: bsd-3-clause
 - **Discussions that name it:** [1](https://github.com/YuanGongND/ast/issues/62) · [2](https://github.com/YuanGongND/ast/issues/84) · [3](https://github.com/YuanGongND/ast/issues/91)
-
-### HTS-AT
-
-**neural-model** · by Chen et al. · ~30M params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2022 · stale
-
-- **What it does:** Swin-style hierarchical audio transformer for classification and event detection.
-- **Good at:** Efficient classification and DESED localisation.
-- **Weak at:** Single-GPU training; 26 open issues.
-- **Research note (no link, unverified):** Used as the audio encoder in CLAP.
-- **Links:** [Repo](https://github.com/RetroCirce/HTS-Audio-Transformer)
-- **Popularity:** 511 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “HTS-AT is an efficient and light-weight audio transformer with a hierarchical structure and has only 30 million parameters.” [source](https://github.com/RetroCirce/HTS-Audio-Transformer)
 
 ### OpenL3 and VGGish embeddings
 

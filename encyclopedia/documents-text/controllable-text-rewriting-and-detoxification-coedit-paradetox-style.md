@@ -1,6 +1,6 @@
 # Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
 
-*Family: [Documents & text](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-02*
 
 Rewrites a sentence under an instruction or constraint (fix grammar, simplify, make formal, paraphrase, remove toxicity) while preserving meaning.
 
@@ -29,7 +29,6 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 | [CoEdIT (large / xl / xxl)](#coedit-large--xl--xxl) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-4.0, non-commercial | stale |
 | [CoEdIT-small (community port)](#coedit-small-community-port) | neural-model | 0.5 GB | ≤16 GB | cpu, phone, browser, apple, nvidia | Apache-2.0 per card (training dataset licence not stated) | stale |
 | [GECToR](#gector) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
-| [MUSS](#muss) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | CC-BY-NC, non-commercial | superseded |
 | [T5 grammar-correction fine-tunes (vennify, pszemraj)](#t5-grammar-correction-fine-tunes-vennify-pszemraj) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, browser | CC-BY-NC-SA-4.0 (vennify t5-base); CC-BY-NC-SA-4.0 or Apache-2.0 (pszemraj flan-t5-large-grammar-synthesis) | stale |
 
 ## Entries
@@ -169,17 +168,6 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **Links:** [Repo](https://github.com/grammarly/gector)
 - **Popularity:** 982 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=35330092) · [2](https://github.com/grammarly/gector/issues/163) · [3](https://github.com/grammarly/gector/issues/11)
-
-### MUSS
-
-**neural-model** · by Meta (FAIR) · BART-large based (English, French, Spanish, Portuguese) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: CC-BY-NC, non-commercial · released 2021-04 · superseded
-
-- **What it does:** Unsupervised multilingual sentence simplification trained on mined paraphrases, with controllable simplification parameters.
-- **Good at:** Simplification in four languages without parallel data.
-- **Weak at:** Repository archived in October 2023; non-commercial; pre-LLM approach.
-- **Links:** [Repo](https://github.com/facebookresearch/muss)
-- **Popularity:** 97 GitHub stars
-- **Discussions that name it:** [1](https://github.com/facebookresearch/muss/issues/34) · [2](https://github.com/facebookresearch/muss/issues/5)
 
 ### T5 grammar-correction fine-tunes (vennify, pszemraj)
 

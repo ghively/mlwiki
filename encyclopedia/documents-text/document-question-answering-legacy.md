@@ -1,6 +1,6 @@
 # Document question answering (legacy)
 
-*Family: [Documents & text](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 9 entries · maturity: mature · researched 2026-12-02*
 
 Answers a natural-language question about a document image, such as an invoice, form or report page, by reading its text and layout.
 
@@ -24,7 +24,6 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 | [Donut (DocVQA fine-tune)](#donut-docvqa-fine-tune) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, browser | MIT | superseded |
 | [Florence-2 DocVQA fine-tune](#florence-2-docvqa-fine-tune) | neural-model | 1.8 GB | ≤16 GB | nvidia, cpu, apple | not stated on the card (base Florence-2 is MIT) | superseded |
 | [impira layoutlm-document-qa](#impira-layoutlm-document-qa) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
-| [impira layoutlm-invoices](#impira-layoutlm-invoices) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 (non-commercial) | superseded |
 | [PaliGemma 3B DocVQA (896)](#paligemma-3b-docvqa-896) | neural-model | 3 GB | ≤16 GB | nvidia, cpu, apple | Gemma terms (gated, manual approval) | superseded |
 | [Pix2Struct (DocVQA base and large)](#pix2struct-docvqa-base-and-large) | neural-model | 1.2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | superseded |
 | [UDOP](#udop) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
@@ -112,18 +111,6 @@ None for modern use (small general VLMs fill it); the legacy models mostly lack 
 - **Popularity:** 1,211 Hugging Face likes · 360,755 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on documents.” [source](https://huggingface.co/impira/layoutlm-document-qa)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on documents.” [source](https://huggingface.co/impira/layoutlm-document-qa)
-
-### impira layoutlm-invoices
-
-**neural-model** · by Impira · about 128M params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia · licence: CC-BY-NC-SA-4.0 (non-commercial) · released 2022-09 · superseded
-
-- **What it does:** LayoutLM tuned on invoices for question-based field extraction.
-- **Good at:** Invoice fields from OCR output in a very small model.
-- **Weak at:** Non-commercial licence; English invoices only.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/impira/layoutlm-invoices)
-- **Popularity:** 229 Hugging Face likes · 2,610 recent downloads · licence on record: cc-by-nc-sa-4.0
-- **When to use it, from the project's page** (picked by a model, not rewritten): “This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on invoices and other documents.” [source](https://huggingface.co/impira/layoutlm-invoices)
 
 ### PaliGemma 3B DocVQA (896)
 

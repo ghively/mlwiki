@@ -600,28 +600,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "DewarpNet",
-     "org": "Stony Brook CVLab",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2019-10",
-     "status": "stale",
-     "does": "Single-image document unwarping using stacked 3D and 2D regression networks, with the Doc3D synthetic training dataset.",
-     "good_at": "Established method with permissive code licence and a public dataset.",
-     "weak_at": "Superseded by later rectification models; little maintenance.",
-     "people_say": "Mostly cited as the origin of Doc3D data and a historical baseline.",
-     "links": {
-      "repo": "https://github.com/cvlab-stonybrook/DewarpNet"
-     },
-     "community_links": []
-    },
-    {
      "name": "DvD (generative document dewarping)",
      "org": "Hanquan Sanren et al.",
      "kind": "neural-model",
@@ -3270,28 +3248,6 @@
      "people_say": "The card itself spells out the training-data bias toward four English locations.",
      "links": {
       "hf": "https://huggingface.co/Livingwithmachines/toponym-19thC-en"
-     },
-     "community_links": []
-    },
-    {
-     "name": "reddit-ner-place_names",
-     "org": "community (cjber)",
-     "kind": "neural-model",
-     "params": "0.11B",
-     "footprint_gb": 0.6,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-09",
-     "status": "stale",
-     "does": "BERT place-name tagger trained on Reddit posts about places.",
-     "good_at": "Informal text and abbreviated place names.",
-     "weak_at": "Trained on social media; old.",
-     "people_say": "Moderate downloads; no threads found.",
-     "links": {
-      "hf": "https://huggingface.co/cjber/reddit-ner-place_names"
      },
      "community_links": []
     },

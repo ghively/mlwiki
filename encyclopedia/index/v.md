@@ -1,6 +1,6 @@
 # V
 
-232 entries. [All letters](../INDEX.md) · [families](../README.md)
+225 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [V-Express](../generation-image-3d-animation/portrait-animation.md#v-express) — Portrait animation
 - [V-JEPA 2](../robotics-games-simulation/world-models-and-interactive-video.md#v-jepa-2) — World models and interactive video
@@ -121,7 +121,6 @@
 - [Viseron](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#viseron) — Home Assistant add-ons and HACS
 - [Viseron](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#viseron) — NVR / camera AI descriptions
 - [Viseron](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#viseron) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
-- [VISinger2](../speech-audio/singing-voice-synthesis.md#visinger2) — Singing voice synthesis
 - [Vision-Braille-Qwen3-8B](../long-tail-domains/braille-ocr.md#vision-braille-qwen3-8b) — Braille OCR
 - [Vision-Braille-Qwen3-8B](../long-tail-domains/braille-translation-liblouis-louis-rs.md#vision-braille-qwen3-8b) — Braille translation (liblouis, louis-rs)
 - [Vision-language models on AI Hub (Qwen3-VL 2B to 8B, Qwen2.5-VL-7B, SmolVLM2, Intern3.5-VL, LFM3-VL)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#vision-language-models-on-ai-hub-qwen3-vl-2b-to-8b-qwen25-vl-7b-smolvlm2-intern35-vl-lfm3-vl) — Qualcomm AI Hub
@@ -132,7 +131,6 @@
 - [vismatch (image-matching-models)](../vision/feature-matching.md#vismatch-image-matching-models) — Feature matching
 - [ViSQOL](../speech-audio/audio-quality-aesthetics-scoring.md#visqol) — Audio quality / aesthetics scoring
 - [VisRAG-Ret](../retrieval-embeddings/visual-document-retrieval.md#visrag-ret) — Visual document retrieval
-- [Visual Speech Recognition for Multiple Languages](../speech-audio/lip-reading.md#visual-speech-recognition-for-multiple-languages) — Lip reading
 - [VisualQuality-R1-7B](../long-tail-domains/photo-quality-metrics.md#visualquality-r1-7b) — Photo quality metrics
 - [ViT base (google/vit-base-patch16-224) and DeiT](../vision/image-classification.md#vit-base-googlevit-base-patch16-224-and-deit) — Image classification
 - [ViT fine-tunes on Oxford-IIIT Pets (37 breeds)](../long-tail-domains/pet-breed-and-animal-pose.md#vit-fine-tunes-on-oxford-iiit-pets-37-breeds) — Pet breed and animal pose
@@ -169,15 +167,12 @@
 - [VobSub2SRT](../long-tail-domains/subtitle-ocr-pgs-vobsub-bitmap-subtitles-to-srt.md#vobsub2srt) — Subtitle OCR (PGS/VobSub bitmap subtitles to SRT)
 - [Vocal separation then Whisper (stem-then-transcribe recipe)](../speech-audio/lyrics-transcription-lyrics-to-audio-alignment-and-singing-note-transc.md#vocal-separation-then-whisper-stem-then-transcribe-recipe) — Lyrics transcription, lyrics-to-audio alignment and singing note transcription
 - [Vocalinux](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#vocalinux) — Desktop dictation apps
-- [VocalMat](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#vocalmat) — Laboratory ultrasonic vocalisation analysis
 - [Vocode (vocode-core)](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#vocode-vocode-core) — Voice agent frameworks and pipeline orchestration
 - [vocoder watermark detectors (small and large)](../speech-audio/audio-watermarking.md#vocoder-watermark-detectors-small-and-large) — Audio watermarking
 - [Vocos](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#vocos) — Neural audio codecs and vocoders
 - [voi-slop-detect-380M (and 4B sibling)](../documents-text/ai-text-slop-detection.md#voi-slop-detect-380m-and-4b-sibling) — AI-text ("slop") detection
 - [Voice Dream Reader](../long-tail-domains/ebook-to-audiobook.md#voice-dream-reader) — Ebook to audiobook
 - [voice2json and Rhasspy 3](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#voice2json-and-rhasspy-3) — Classic speech recognition (Kaldi-era)
-- [VoiceFilter (community implementations)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#voicefilter-community-implementations) — Target-speaker extraction and multi-speaker speech separation
-- [VoiceFixer](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#voicefixer) — Speech enhancement, isolation and echo cancellation
 - [VoiceInk](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#voiceink) — Desktop dictation apps
 - [VOICEVOX (song feature)](../speech-audio/singing-voice-synthesis.md#voicevox-song-feature) — Singing voice synthesis
 - [VOID (Video Object and Interaction Deletion)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#void-video-object-and-interaction-deletion) — Video editing, inpainting and camera re-direction
@@ -216,11 +211,9 @@
 - [Voxtype](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#voxtype) — Desktop dictation apps
 - [Voyager](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#voyager) — Vector indexes and local vector databases
 - [VPT and MineStudio (STEVE-1)](../robotics-games-simulation/game-playing-and-npc-agents.md#vpt-and-minestudio-steve-1) — Game-playing and NPC agents
-- [VQ-BeT and Behavior Transformers](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#vq-bet-and-behavior-transformers) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
 - [VQ-Font](../generation-image-3d-animation/font-generation.md#vq-font) — Font generation
 - [VQAScore (t2v_metrics)](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#vqascore-t2v_metrics) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
 - [VQF (versatile quaternion-based filter)](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#vqf-versatile-quaternion-based-filter) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
-- [VQFR](../vision/face-restoration.md#vqfr) — Face restoration
 - [VRMBG-3.0](../vision/background-removal-and-matting.md#vrmbg-30) — Background removal and matting
 - [VROOM](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#vroom) — Geocoding and routing (non-ML infrastructure)
 - [VROOM](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#vroom) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)

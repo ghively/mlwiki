@@ -1,6 +1,6 @@
 # Image denoise and low-light enhancement
 
-*Family: [Long-tail domains](README.md) · 24 entries · maturity: mature · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 23 entries · maturity: mature · researched 2026-12-02*
 
 Removes sensor noise from photos and brightens dark images while recovering detail and colour.
 
@@ -38,7 +38,6 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 | [SCI (Self-Calibrated Illumination)](#sci-self-calibrated-illumination) | neural-model | 10 MB | ≤16 GB | cpu, nvidia, phone | not stated (no licence file) | maintained |
 | [KAIR toolbox: DnCNN, FFDNet and DRUNet](#kair-toolbox-dncnn-ffdnet-and-drunet) | library | 0.5 GB | ≤16 GB | cpu, nvidia, phone | MIT (KAIR and DPIR) | stale |
 | [Learning to See in the Dark (SID)](#learning-to-see-in-the-dark-sid) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
-| [MIRNet and MIRNet-v2](#mirnet-and-mirnet-v2) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | custom academic licence (GitHub shows no standard licence); treat as non-commercial | stale |
 | [SCUNet](#scunet) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | stale |
 | [SwinIR](#swinir) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 | [Zero-DCE and Zero-DCE++](#zero-dce-and-zero-dce) | neural-model | 50 MB | ≤16 GB | cpu, nvidia, phone, browser | non-commercial (academic research only, CC BY-NC 4.0 on the extension repo); the LiteRT port is tagged Apache-2.0 but the weights likely carry the original terms | stale |
@@ -288,17 +287,6 @@ No open, commercial-friendly learned raw denoiser that is a drop-in for photogra
 - **Research note (no link, unverified):** Still cited as the origin of learned raw low-light work and starred more than 5,000 times.
 - **Links:** [Repo](https://github.com/cchen156/Learning-to-See-in-the-Dark)
 - **Popularity:** 5,568 GitHub stars · licence on record: MIT
-
-### MIRNet and MIRNet-v2
-
-**neural-model** · by Syed Waqas Zamir et al. (Inception Institute) · ~6M (MIRNet-v2) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: custom academic licence (GitHub shows no standard licence); treat as non-commercial · released 2020 · stale
-
-- **What it does:** Multi-scale residual network for denoising, low-light enhancement and deblurring; the Keras example port made it the common tutorial model for low-light enhancement.
-- **Good at:** Joint low-light and denoise in one small network; easy Keras tutorial path.
-- **Weak at:** Superseded by Restormer, NAFNet and Retinexformer; repository untouched since 2024-04.
-- **Research note (no link, unverified):** Mostly encountered through the keras-io low-light tutorial (dozens of Hub likes) rather than fresh discussion.
-- **Links:** [Hugging Face](https://huggingface.co/keras-io/lowlight-enhance-mirnet) · [Repo](https://github.com/swz30/MIRNetv2)
-- **Popularity:** 489 GitHub stars · 35 Hugging Face likes · 49 recent downloads
 
 ### SCUNet
 

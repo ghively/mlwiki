@@ -1,6 +1,6 @@
 # Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
 
-*Family: [Vision](README.md) · 11 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
 
 Finds tiny objects in very large images by slicing them into overlapping tiles, or finds objects at arbitrary angles by predicting rotated rather than axis-aligned boxes.
 
@@ -28,7 +28,6 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 | [MMRotate (Oriented R-CNN, RTMDet-R, RoI-Transformer family)](#mmrotate-oriented-r-cnn-rtmdet-r-roi-transformer-family) | library | 2 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [MMYOLO (RTMDet-Rotated)](#mmyolo-rtmdet-rotated) | library | 1.5 GB | ≤16 GB | nvidia | GPL-3.0 | stale |
 | [OBBDetection](#obbdetection) | library | 2 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
-| [ReDet](#redet) | neural-model | 2 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 
 ## Entries
 
@@ -148,17 +147,6 @@ No actively maintained open rotated-DETR with a pip-install experience; oriented
 - **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/jbwang1997/OBBDetection)
 - **Popularity:** 612 GitHub stars · licence on record: Apache-2.0
-
-### ReDet
-
-**neural-model** · by Wuhan University · ~30M params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2021-01 · stale
-
-- **What it does:** Rotation-equivariant detector for aerial objects (CVPR 2021).
-- **Good at:** Reference method for rotated detection.
-- **Weak at:** Old and unmaintained.
-- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
-- **Links:** [Repo](https://github.com/csuhan/ReDet)
-- **Popularity:** 428 GitHub stars · licence on record: Apache-2.0
 
 ## Where to watch
 

@@ -1,6 +1,6 @@
 # Low-resource and dialect speech recognition
 
-*Family: [Speech & audio](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
 
 Transcribes speech in languages and dialects that mainstream ASR covers poorly, using massively multilingual models or per-language fine-tunes.
 
@@ -35,7 +35,6 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 | [Vosk](#vosk) | library | 0.1 GB | ≤16 GB | cpu, phone | Apache-2.0 | active |
 | [XLS-R and w2v-BERT 2.0 (pretrained encoders)](#xls-r-and-w2v-bert-20-pretrained-encoders) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (XLS-R) and MIT (w2v-BERT 2.0) | maintained |
 | [Coqui STT and Mozilla DeepSpeech](#coqui-stt-and-mozilla-deepspeech) | neural-model | 0.2 GB | ≤16 GB | cpu, phone | MPL-2.0 | superseded |
-| [IndicWav2Vec](#indicwav2vec) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 
 ## Entries
 
@@ -249,17 +248,6 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **Research note (no link, unverified):** Mentioned mostly as a legacy dependency being migrated away from.
 - **Links:** [Repo](https://github.com/coqui-ai/STT)
 - **Popularity:** 2,603 GitHub stars · licence on record: MPL-2.0
-
-### IndicWav2Vec
-
-**neural-model** · by AI4Bharat · 0.3B params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2021-07 · stale
-
-- **What it does:** Wav2vec2 models pretrained and fine-tuned for Indian languages, with recipes.
-- **Good at:** Indian-language coverage with open recipes.
-- **Weak at:** Older; later Indic Whisper and Omnilingual models compete.
-- **Research note (no link, unverified):** Repo still receives occasional commits.
-- **Links:** [Repo](https://github.com/AI4Bharat/IndicWav2Vec)
-- **Popularity:** 123 GitHub stars · licence on record: MIT
 
 ## Where to watch
 

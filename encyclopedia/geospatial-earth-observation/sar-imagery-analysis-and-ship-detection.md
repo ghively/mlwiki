@@ -1,6 +1,6 @@
 # SAR imagery analysis and ship detection
 
-*Family: [Geospatial & earth observation](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
 
 Processes synthetic aperture radar (radar) satellite imagery, mainly Sentinel-1, to detect ships and other objects, map floods and land cover, filter speckle noise, and measure ground motion with interferometry.
 
@@ -32,7 +32,6 @@ There are few open, well-documented SAR ship detectors trained on diverse sensor
 | [Two-parameter CFAR ship detection](#two-parameter-cfar-ship-detection) | classical-method | 0.5 GB | ≤16 GB | cpu | MIT (example repository) | active |
 | [Ai2 vessel-detection-sentinels (Skylight)](#ai2-vessel-detection-sentinels-skylight) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (repository archived) | stale |
 | [SAR2SAR despeckling](#sar2sar-despeckling) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | no licence file | stale |
-| [SARfish](#sarfish) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 
 ## Entries
 
@@ -197,19 +196,6 @@ There are few open, well-documented SAR ship detectors trained on diverse sensor
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/emanueledalsasso/SAR2SAR)
 - **Popularity:** 49 GitHub stars
-
-### SARfish
-
-**neural-model** · by MJCruickshank (GitHub) · Faster R-CNN with ResNet-50-FPN (LS-SSDD trained) params · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2022-08 · stale
-
-- **What it does:** A command-line OSINT helper that splits a Sentinel-1 VH GeoTIFF into 800 by 800 tiles, detects possible ships and writes a GeoJSON of points.
-- **Good at:** A simple, readable baseline to see Sentinel-1 ship detection end to end.
-- **Weak at:** The README warns outputs should not be relied on; trained on one dataset; low maintenance.
-- **What people say:** An issue proposes making it pip- and conda-installable and the maintainers welcomed the idea; another asks for an older GDAL version.
-- **Links:** [Repo](https://github.com/MJCruickshank/SARfish)
-- **Discussion:** [1](https://github.com/MJCruickshank/SARfish/issues/5)
-- **Popularity:** 163 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “SARfish is a program designed to help Open Source Intelligence (OSINT) researchers investigate maritime traffic.” “The program runs on a Faster R-CNN model with a ResNet-50-FPN backbone retrained on the Large-Scale SAR Ship Detection Dataset-v1.0 (LS-SSDD-v1.0).” [source](https://github.com/MJCruickshank/SARfish)
 
 ## Where to watch
 

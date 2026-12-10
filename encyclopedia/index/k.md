@@ -1,6 +1,6 @@
 # K
 
-181 entries. [All letters](../INDEX.md) · [families](../README.md)
+180 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [k-means and Gaussian mixtures (methods)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#k-means-and-gaussian-mixtures-methods) — Clustering and dimensionality reduction
 - [K-means and GMM anomaly blocks](../ecosystems-hubs-catalogs/edge-impulse.md#k-means-and-gmm-anomaly-blocks) — Edge Impulse
@@ -52,7 +52,6 @@
 - [KBLab swedish-ocr-correction](../documents-text/ocr-quality-estimation-and-post-correction.md#kblab-swedish-ocr-correction) — OCR quality estimation and post-correction
 - [KD-GAT (CAN intrusion detection)](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#kd-gat-can-intrusion-detection) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [Kedro](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#kedro) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
-- [Keep it Simple (KiS)](../documents-text/text-simplification-and-generation-from-tables.md#keep-it-simple-kis) — Text simplification and generation-from-tables
 - [KenLM](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#kenlm) — Classic speech recognition (Kaldi-era)
 - [KenLM (n-gram language model)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#kenlm-n-gram-language-model) — Multiple-choice and fill-mask (BERT-era tasks)
 - [KenLM perplexity filtering](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#kenlm-perplexity-filtering) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)

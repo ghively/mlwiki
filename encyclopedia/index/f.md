@@ -1,6 +1,6 @@
 # F
 
-443 entries. [All letters](../INDEX.md) · [families](../README.md)
+442 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
 - [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
@@ -201,7 +201,6 @@
 - [Firecracker](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#firecracker) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Firecrawl (self-hosted)](../documents-text/html-to-markdown-conversion.md#firecrawl-self-hosted) — HTML to Markdown conversion
 - [Firejail](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firejail) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
-- [FireNET and YOLOv5 fire detection repos](../vision/fire-and-smoke-detection.md#firenet-and-yolov5-fire-detection-repos) — Fire and smoke detection
 - [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr) — Document OCR and parsing (small VLMs)
 - [FireRedASR2 (AED and LLM)](../speech-audio/speech-to-text-offline-transcription.md#fireredasr2-aed-and-llm) — Speech-to-text (offline transcription)
 - [FireRedChat](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#fireredchat) — Voice agent frameworks and pipeline orchestration

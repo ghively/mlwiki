@@ -1552,31 +1552,6 @@
      ]
     },
     {
-     "name": "PubMedCLIP",
-     "org": "Eslami et al. (community release by flaviagiammarino)",
-     "kind": "neural-model",
-     "params": "about 150M (ViT-B/32)",
-     "footprint_gb": 0.7,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "MIT",
-     "released": "2021-12",
-     "status": "stale",
-     "does": "CLIP fine-tuned on medical figures and captions from PubMed.",
-     "good_at": "Plain transformers CLIP loading; tiny.",
-     "weak_at": "Older and weaker than BiomedCLIP or MedSigLIP.",
-     "people_say": "No thread read; about 3 million Hub downloads.",
-     "links": {
-      "hf": "https://hf.co/flaviagiammarino/pubmed-clip-vit-base-patch32",
-      "paper": "https://arxiv.org/abs/2112.13906"
-     },
-     "community_links": []
-    },
-    {
      "name": "MedSigLIP-448",
      "org": "Google (Health AI Developer Foundations)",
      "kind": "neural-model",

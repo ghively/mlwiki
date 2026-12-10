@@ -1,6 +1,6 @@
 # Face restoration
 
-*Family: [Vision](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 8 entries · maturity: mature · researched 2026-12-02*
 
 Repairs blurry, noisy or damaged faces in photos and video frames, usually by borrowing a learned prior of what faces look like, then pastes the result back into the image.
 
@@ -26,8 +26,6 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 | [PMRF (Posterior-Mean Rectified Flow)](#pmrf-posterior-mean-rectified-flow) | neural-model | 1.2 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [scikit-image Wiener / Richardson-Lucy deconvolution](#scikit-image-wiener--richardson-lucy-deconvolution) | classical-method | 50 MB | ≤16 GB | cpu | BSD-3-Clause | maintained |
 | [facexlib](#facexlib) | library | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [RestoreFormer / RestoreFormer++](#restoreformer--restoreformer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
-| [VQFR](#vqfr) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | see repo (no machine-readable licence) | stale |
 
 ## Entries
 
@@ -128,28 +126,6 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 - **Research note (no link, unverified):** Infrastructure: appears in the install errors people report for GFPGAN/CodeFormer rather than in praise.
 - **Links:** [Repo](https://github.com/xinntao/facexlib)
 - **Popularity:** 984 GitHub stars · licence on record: MIT
-
-### RestoreFormer / RestoreFormer++
-
-**neural-model** · by Wenzhe Zhou et al. · tens of millions params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2022-03 · stale
-
-- **What it does:** Transformer that uses cross-attention between degraded features and a learned face dictionary; ++ adds a multi-scale dictionary. MLX, OpenVINO, CoreML and web ports exist.
-- **Good at:** Permissive licence and strong in its own evaluation; ports to Apple and Intel runtimes.
-- **Weak at:** Later comparison papers note it can introduce obvious artefacts under heavy degradation; repos untouched since 2024.
-- **Research note (no link, unverified):** Offered as an alternative face model in FaceFusion/ComfyUI chains.
-- **Links:** [Repo](https://github.com/wzhouxiff/RestoreFormerPlusPlus) · [Paper](https://arxiv.org/pdf/2201.06374)
-- **Popularity:** 293 GitHub stars · licence on record: Apache-2.0
-
-### VQFR
-
-**neural-model** · by Tencent ARC · tens of millions params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: see repo (no machine-readable licence) · released 2022-05 · stale
-
-- **What it does:** Vector-quantised dictionary face restorer (ECCV 2022 oral) that keeps more high-frequency detail than GFPGAN.
-- **Good at:** Sharper detail than earlier GAN-prior models on mild degradation.
-- **Weak at:** Artefacts under heavy degradation per later comparisons; not updated since December 2022.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/TencentARC/VQFR)
-- **Popularity:** 355 GitHub stars
 
 ## Where to watch
 

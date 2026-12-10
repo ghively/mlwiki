@@ -1,6 +1,6 @@
 # Photo culling (bursts, blinks, best shot)
 
-*Family: [Long-tail domains](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
 
 Scores and groups a shoot to reject blurry, mis-focused, closed-eye and duplicate frames and to suggest the best shot from each burst.
 
@@ -34,7 +34,6 @@ No open model trained to pick the keeper from a burst with photographers' own ch
 | [ShotSieve](#shotsieve) | tool-app | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | AGPL-3.0-or-later (model weights separate, own terms) | active |
 | [SuperPicky](#superpicky) | tool-app | ? | ? | apple, nvidia, cpu | AGPL-3.0 | active |
 | [cafe_aesthetic](#cafe_aesthetic) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | stale |
-| [idealo image-quality-assessment (NIMA)](#idealo-image-quality-assessment-nima) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
 
 ## Entries
 
@@ -231,18 +230,6 @@ No open model trained to pick the keeper from a burst with photographers' own ch
 - **Links:** [Hugging Face](https://huggingface.co/cafeai/cafe_aesthetic)
 - **Discussion:** [1](https://huggingface.co/cafeai/cafe_aesthetic)
 - **Popularity:** 56 Hugging Face likes · 1,552 recent downloads · licence on record: agpl-3.0
-
-### idealo image-quality-assessment (NIMA)
-
-**neural-model** · by idealo · MobileNet-based NIMA params · needs about 0.1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2018-06 · superseded
-
-- **What it does:** Keras implementation of Google's NIMA that predicts aesthetic and technical quality distributions. The repository is archived.
-- **Good at:** Historical small baseline.
-- **Weak at:** Archived; outclassed by CLIP-based scorers.
-- **Research note (no link, unverified):** Appears in older culling tutorials.
-- **Links:** [Repo](https://github.com/idealo/image-quality-assessment)
-- **Popularity:** 2,240 GitHub stars · licence on record: Apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “NIMA consists of two models that aim to predict the aesthetic and technical quality of images, respectively.” [source](https://github.com/idealo/image-quality-assessment)
 
 ## Where to watch
 

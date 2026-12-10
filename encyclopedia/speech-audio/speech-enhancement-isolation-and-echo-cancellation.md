@@ -1,6 +1,6 @@
 # Speech enhancement, isolation and echo cancellation
 
-*Family: [Speech & audio](README.md) · 21 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 19 entries · maturity: mature · researched 2026-12-02*
 
 Cleans up speech audio by removing background noise, reverberation and speaker-playback echo, or by pulling one voice or sound out of a mixture.
 
@@ -36,9 +36,7 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 | [WebRTC audio processing (AEC3, noise suppression, AGC)](#webrtc-audio-processing-aec3-noise-suppression-agc) | classical-method | 10 MB | ≤16 GB | cpu, phone, browser | BSD-3-Clause | maintained |
 | [WeSep (target speaker extraction)](#wesep-target-speaker-extraction) | library | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Demucs denoiser (facebookresearch/denoiser)](#demucs-denoiser-facebookresearchdenoiser) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
-| [DTLN and DTLN-aec](#dtln-and-dtln-aec) | neural-model | 50 MB | ≤16 GB | cpu, phone, mcu | MIT | stale |
 | [Resemble Enhance](#resemble-enhance) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [VoiceFixer](#voicefixer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 
 ## Entries
 
@@ -266,17 +264,6 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **Popularity:** 1,893 GitHub stars
 - **How it works, from the project's page** (picked by a model, not rewritten): “The proposed model is based on an encoder-decoder architecture with skip-connections.” [source](https://github.com/facebookresearch/denoiser)
 
-### DTLN and DTLN-aec
-
-**neural-model** · by Nils Westhausen (community) · 1.8M-10.4M params · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu · licence: MIT · released 2020 · stale
-
-- **What it does:** Dual-signal transformation LSTM network for 16 kHz real-time noise suppression, with a separate echo-cancellation version in three sizes shipped as TFLite and ONNX.
-- **Good at:** Small enough for embedded and mobile CPU use; open echo-cancelling weights.
-- **Weak at:** Repos have been idle since 2022-2023; 16 kHz only; quality behind newer models.
-- **Research note (no link, unverified):** Still the open AEC reference that newer Core ML and ONNX conversions cite.
-- **Links:** [Repo](https://github.com/breizhn/DTLN-aec) · [Paper](https://arxiv.org/abs/2010.14337)
-- **Popularity:** 396 GitHub stars · licence on record: MIT
-
 ### Resemble Enhance
 
 **neural-model** · by Resemble AI · n/a (denoiser plus enhancer) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2023-12 · stale
@@ -290,17 +277,6 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **Popularity:** 2,520 GitHub stars · 203 Hugging Face likes · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “Resemble Enhance is an AI-powered tool that aims to improve the overall quality of speech by performing denoising and enhancement.” “It consists of two modules: a denoiser, which separates speech from a noisy audio, and an enhancer, which further boosts the perceptual audio quality by restoring audio distortions and extending the audio bandwidth.” [source](https://huggingface.co/ResembleAI/resemble-enhance)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It consists of two modules: a denoiser, which separates speech from a noisy audio, and an enhancer, which further boosts the perceptual audio quality by restoring audio distortions and extending the audio bandwidth.” [source](https://huggingface.co/ResembleAI/resemble-enhance)
-
-### VoiceFixer
-
-**neural-model** · by Haohe Liu · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021 · stale
-
-- **What it does:** General speech restoration that handles noise, reverberation, low resolution and clipping at once.
-- **Good at:** Single model for several degradations including old, band-limited recordings.
-- **Weak at:** 44.1 kHz vocoder gives a slightly synthetic voice; development paused.
-- **Research note (no link, unverified):** Mentioned alongside Resemble Enhance as the older generative option.
-- **Links:** [Repo](https://github.com/haoheliu/voicefixer)
-- **Popularity:** 1,409 GitHub stars · licence on record: MIT
 
 ## Where to watch
 

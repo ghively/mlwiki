@@ -491,30 +491,6 @@
      "community_links": []
     },
     {
-     "name": "t5-small-finetuned-en-to-regex",
-     "org": "rymaju (community)",
-     "kind": "neural-model",
-     "params": "about 60M (T5-small)",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "browser"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "A T5-small fine-tuned to translate English descriptions to regexes, in the line of the 2016 DeepRegex task.",
-     "good_at": "Tiny demonstration model.",
-     "weak_at": "Not documented, 2022-era, and likely limited to simple patterns.",
-     "people_say": "No discussion found.",
-     "links": {
-      "hf": "https://huggingface.co/rymaju/t5-small-finetuned-en-to-regex",
-      "paper": "https://arxiv.org/abs/1608.03000"
-     },
-     "community_links": []
-    },
-    {
      "name": "grex",
      "org": "Peter M. Stahl (pemistahl)",
      "kind": "classical-method",

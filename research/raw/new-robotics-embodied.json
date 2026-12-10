@@ -1085,32 +1085,6 @@
      ]
     },
     {
-     "name": "VQ-BeT and Behavior Transformers",
-     "org": "NYU (Seungjae Lee, Lerrel Pinto et al.)",
-     "kind": "neural-model",
-     "params": "about 40M (LeRobot PushT checkpoint)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "apple",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2022-06",
-     "status": "stale",
-     "does": "Behaviour-cloning transformers that discretise actions with vector quantization to represent many behaviour modes, with a LeRobot port.",
-     "good_at": "Small, fast multi-modal behaviour cloning.",
-     "weak_at": "Original repos untouched since 2023-2024; the LeRobot version is the practical way to use it.",
-     "people_say": "Mostly discussed in the LeRobot pull request adding it; little independent commentary.",
-     "links": {
-      "hf": "https://huggingface.co/lerobot/vqbet_pusht",
-      "repo": "https://github.com/jayLEE0301/vq_bet_official"
-     },
-     "community_links": [
-      "https://github.com/huggingface/lerobot/pull/166"
-     ]
-    },
-    {
      "name": "3D Diffusion Policy (DP3)",
      "org": "Tsinghua / Shanghai Qi Zhi (Yanjie Ze et al.)",
      "kind": "neural-model",
@@ -1613,31 +1587,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "MegaPose",
-     "org": "Inria and NVIDIA",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": 8,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Render-and-compare 6D pose estimation of novel objects from an RGB image and a CAD model, with a coarse-to-fine refinement network (CoRL 2022).",
-     "good_at": "Permissively licensed, works on unseen objects with only RGB.",
-     "weak_at": "Slow multi-hypothesis rendering; last updated 2024-12.",
-     "people_say": "Issues are about custom-object predictions where the position looks right but visualisation fails, multiprocessing hangs and render caching.",
-     "links": {
-      "repo": "https://github.com/megapose6d/megapose6d",
-      "paper": "https://arxiv.org/abs/2212.06870"
-     },
-     "community_links": [
-      "https://github.com/megapose6d/megapose6d/issues/12",
-      "https://github.com/megapose6d/megapose6d/issues/66"
-     ]
-    },
-    {
      "name": "GigaPose",
      "org": "Inria / ENPC (Van Nguyen Nguyen et al.)",
      "kind": "neural-model",
@@ -1727,27 +1676,6 @@
      "people_say": "No community threads were read.",
      "links": {
       "repo": "https://github.com/zju3dv/OnePose_Plus_Plus"
-     },
-     "community_links": []
-    },
-    {
-     "name": "Gen6D",
-     "org": "HKU / UPenn (Yuan Liu et al.)",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022-04",
-     "status": "stale",
-     "does": "Model-free 6-DoF pose estimation of unseen objects from RGB using a set of reference images.",
-     "good_at": "No CAD model needed.",
-     "weak_at": "GPL licence; superseded by newer foundation approaches.",
-     "people_say": "No community threads were read.",
-     "links": {
-      "repo": "https://github.com/liuyuan-pal/Gen6D"
      },
      "community_links": []
     },

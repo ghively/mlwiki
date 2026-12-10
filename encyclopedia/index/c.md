@@ -1,6 +1,6 @@
 # C
 
-645 entries. [All letters](../INDEX.md) · [families](../README.md)
+634 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [C# SDK (ModelContextProtocol NuGet)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#c-sdk-modelcontextprotocol-nuget) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
@@ -24,7 +24,6 @@
 - [cadrille](../long-tail-domains/text-to-cad.md#cadrille) — Text-to-CAD
 - [Caduceus](../science-bio-medical/dna-rna-and-genomic-language-models.md#caduceus) — DNA, RNA and genomic language models
 - [cafe_aesthetic](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#cafe_aesthetic) — Photo culling (bursts, blinks, best shot)
-- [cafe_aesthetic](../vision/aesthetic-scoring-and-photo-culling.md#cafe_aesthetic) — Aesthetic scoring and photo culling
 - [cafe_aesthetic (cafeai)](../long-tail-domains/photo-quality-metrics.md#cafe_aesthetic-cafeai) — Photo quality metrics
 - [cafe_aesthetic and Aesthetic Shadow](../generation-image-3d-animation/generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md#cafe_aesthetic-and-aesthetic-shadow) — Generated-image preference and reward scorers (PickScore, ImageReward, HPS)
 - [Caissa](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#caissa) — Game-tree search engines (chess, Go)
@@ -95,7 +94,6 @@
 - [Cascade routing (eth-sri/cascade-routing)](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#cascade-routing-eth-sricascade-routing) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
 - [CaseHOLD legalbert (Harvard case-law pretraining)](../long-tail-domains/legal-text-models.md#casehold-legalbert-harvard-case-law-pretraining) — Legal text models
 - [CaseLawModernBERT](../long-tail-domains/legal-text-models.md#caselawmodernbert) — Legal text models
-- [castorini t5-base-canard](../documents-text/query-rewriting.md#castorini-t5-base-canard) — Query rewriting
 - [Castwright](../long-tail-domains/ebook-to-audiobook.md#castwright) — Ebook to audiobook
 - [Cat breed ViT classifiers (dima806)](../long-tail-domains/pet-breed-and-animal-pose.md#cat-breed-vit-classifiers-dima806) — Pet breed and animal pose
 - [Cat Shell Risk Commander](../agents-safety/shell-command-risk-classification.md#cat-shell-risk-commander) — Shell-command risk classification
@@ -162,7 +160,6 @@
 - [Chandra OCR 2](../documents-text/document-ocr-and-parsing-small-vlms.md#chandra-ocr-2) — Document OCR and parsing (small VLMs)
 - [Chandra OCR 2](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#chandra-ocr-2) — Document-management AI (paperless pipelines)
 - [Chandra OCR 2 (handwriting use)](../documents-text/handwriting-recognition.md#chandra-ocr-2-handwriting-use) — Handwriting recognition
-- [ChangeFormer](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#changeformer) — Land cover, flood and change detection from satellite imagery
 - [ChangeMamba](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#changemamba) — Land cover, flood and change detection from satellite imagery
 - [changepoint (R package)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#changepoint-r-package) — Change-point detection (ruptures, BOCPD)
 - [Chaplin](../speech-audio/lip-reading.md#chaplin) — Lip reading
@@ -206,7 +203,6 @@
 - [CheMeleon](../science-bio-medical/molecular-property-prediction.md#chemeleon) — Molecular property prediction
 - [Chemformer](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#chemformer) — Retrosynthesis and reaction prediction
 - [ChemGPT](../science-bio-medical/molecular-generation-and-de-novo-design.md#chemgpt) — Molecular generation and de novo design
-- [ChemGPT (4.7M and 1.2B)](../mid-size-single-job-llms/chemistry-llms.md#chemgpt-47m-and-12b) — Chemistry LLMs
 - [ChemLLM-7B-Chat-1.5](../mid-size-single-job-llms/chemistry-llms.md#chemllm-7b-chat-15) — Chemistry LLMs
 - [Chemprop](../mid-size-single-job-llms/chemistry-llms.md#chemprop) — Chemistry LLMs
 - [Chemprop](../science-bio-medical/cheminformatics-toolkits.md#chemprop) — Cheminformatics toolkits
@@ -352,7 +348,6 @@
 - [CMSIS-DSP](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#cmsis-dsp) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
 - [CMSIS-NN](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#cmsis-nn) — Microcontroller model compilers and quantisers
 - [CMUdict and ipa-dict](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#cmudict-and-ipa-dict) — Grapheme-to-phoneme and phonemizers
-- [CoANet](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#coanet) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [Coba](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#coba) — Contextual bandits and online learning (Vowpal Wabbit, River)
 - [Cobra](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#cobra) — Line-art colourisation and paint-bucket automation
 - [Cobra (voice activity detection)](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#cobra-voice-activity-detection) — Picovoice (proprietary voice stack)
@@ -360,7 +355,6 @@
 - [CoDA-1.7B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#coda-17b-instruct) — Diffusion language models
 - [code-index-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#code-index-mcp) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [CodeBERT / UniXcoder fine-tunes on Devign (community)](../security-ops/source-code-vulnerability-detection.md#codebert--unixcoder-fine-tunes-on-devign-community) — Source-code vulnerability detection
-- [codebert-base-finetuned-detect-insecure-code](../security-ops/source-code-vulnerability-detection.md#codebert-base-finetuned-detect-insecure-code) — Source-code vulnerability detection
 - [Codec 2](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#codec-2) — Neural audio codecs and vocoders
 - [CodeFormer](../vision/photo-and-footage-restoration-and-colourisation.md#codeformer) — Photo and footage restoration and colourisation
 - [CodeFormer](../vision/face-restoration.md#codeformer) — Face restoration
@@ -370,7 +364,6 @@
 - [CodeQL](../security-ops/source-code-vulnerability-detection.md#codeql) — Source-code vulnerability detection
 - [CodeRankEmbed](../retrieval-embeddings/code-embeddings-and-code-search.md#coderankembed) — Code embeddings and code search
 - [CodeReviewer](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#codereviewer) — Commit message and PR review models
-- [CodeRL (CodeT5 770M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#coderl-codet5-770m) — Competitive-programming reasoners (14B and under, RL-trained)
 - [CodeS (1B, 3B, 7B)](../documents-text/text-to-sql.md#codes-1b-3b-7b) — Text-to-SQL
 - [CodeSage v2 (small / base / large)](../retrieval-embeddings/code-embeddings-and-code-search.md#codesage-v2-small--base--large) — Code embeddings and code search
 - [Codestral 22B v0.1](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#codestral-22b-v01) — Fill-in-the-middle code completion
@@ -459,7 +452,6 @@
 - [commitlint, Commitizen and git-cliff](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#commitlint-commitizen-and-git-cliff) — Commit message and PR review models
 - [Common Crawl](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#common-crawl) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
 - [Community bert-hash fine-tunes (Turkish ColBERT, Arabic, STS, prompt-injection)](../tiny-tinyml-on-device/hash-embeddings.md#community-bert-hash-fine-tunes-turkish-colbert-arabic-sts-prompt-injection) — Hash embeddings
-- [Community cough and COVID classifiers on COUGHVID-style data](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#community-cough-and-covid-classifiers-on-coughvid-style-data) — Medical audio: cough, heart and lung sound classification
 - [Community fine-tunes of AST and wav2vec2 for heart sounds](../speech-audio/medical-audio-cough-heart-and-lung-sound-classification.md#community-fine-tunes-of-ast-and-wav2vec2-for-heart-sounds) — Medical audio: cough, heart and lung sound classification
 - [Community Forensics DeepfakeDet-ViT](../security-ops/image-and-video-deepfake-detection.md#community-forensics-deepfakedet-vit) — Image and video deepfake detection
 - [Community FUTO keyboard LMs (French, Russian, German)](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#community-futo-keyboard-lms-french-russian-german) — Keyboard next-word prediction and autocorrect language models
@@ -517,7 +509,6 @@
 - [ConvSearch-R1 query rewriters (Qwen2.5-3B, Llama-3.2-3B)](../agents-safety/memory-extraction-and-query-expansion.md#convsearch-r1-query-rewriters-qwen25-3b-llama-32-3b) — Memory extraction and query expansion
 - [Copernicus-FM](../geospatial-earth-observation/earth-observation-foundation-models.md#copernicus-fm) — Earth-observation foundation models
 - [copisteria (copista)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#copisteria-copista) — Optical music recognition (sheet music to MusicXML)
-- [Coqui STT](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#coqui-stt) — Classic speech recognition (Kaldi-era)
 - [Coqui STT](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#coqui-stt) — OS built-in and SDK speech recognition
 - [Coqui STT and Mozilla DeepSpeech](../speech-audio/low-resource-and-dialect-speech-recognition.md#coqui-stt-and-mozilla-deepspeech) — Low-resource and dialect speech recognition
 - [Coral platform (RISC-V NPU, LiteRT/PyTorch/JAX via MLIR)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#coral-platform-risc-v-npu-litertpytorchjax-via-mlir) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
@@ -564,12 +555,10 @@
 - [creative-writing-control-vectors (jukofyork)](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#creative-writing-control-vectors-jukofyork) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [creative-writing-control-vectors-v3.0](../mid-size-single-job-llms/creative-writing-and-roleplay.md#creative-writing-control-vectors-v30) — Creative writing and roleplay
 - [CredSweeper](../security-ops/secret-detection-in-code-and-logs.md#credsweeper) — Secret detection in code and logs
-- [crema](../long-tail-domains/chord-recognition.md#crema) — Chord recognition
 - [CREPE](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#crepe) — Pitch (F0) and vocal melody tracking
 - [CREPE (monophonic pitch tracker)](../speech-audio/audio-to-midi-transcription.md#crepe-monophonic-pitch-tracker) — Audio-to-MIDI transcription
 - [CREPE LiteRT build](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#crepe-litert-build) — Pitch (F0) and vocal melody tracking
 - [crepes](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#crepes) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
-- [CRESI (City-scale Road Extraction from Satellite Imagery)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#cresi-city-scale-road-extraction-from-satellite-imagery) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [CREST](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#crest) — Machine-learned interatomic potentials and MD engines
 - [CREStereo](../vision/stereo-matching-and-disparity.md#crestereo) — Stereo matching and disparity
 - [CrewAI](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#crewai) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)

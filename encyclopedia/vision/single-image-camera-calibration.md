@@ -1,6 +1,6 @@
 # Single-image camera calibration
 
-*Family: [Vision](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-02*
 
 Recovers camera intrinsics (focal length, field of view, sometimes lens distortion) and orientation (roll, pitch, gravity direction) from one image.
 
@@ -24,7 +24,6 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 | [OpenCV camera calibration (checkerboard, ChArUco, fisheye)](#opencv-camera-calibration-checkerboard-charuco-fisheye) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Apache-2.0 | active |
 | [UniDepth V2 intrinsics head](#unidepth-v2-intrinsics-head) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 | maintained |
 | [camera_calibration (generic camera models)](#camera_calibration-generic-camera-models) | library | 0.2 GB | ≤16 GB | cpu | BSD-3-Clause | stale |
-| [DeepCalib](#deepcalib) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | no licence stated | stale |
 | [DeepSingleImageCalibration](#deepsingleimagecalibration) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | no licence stated | stale |
 | [OnlinefR](#onlinefr) | classical-method | 0.1 GB | ≤16 GB | cpu | no licence stated | stale |
 | [Perspective Fields](#perspective-fields) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Adobe Research License (non-commercial) | stale |
@@ -103,17 +102,6 @@ Thin category. No small, permissive, maintained model estimates gravity, intrins
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/puzzlepaint/camera_calibration)
 - **Popularity:** 832 GitHub stars · licence on record: BSD-3-Clause
-
-### DeepCalib
-
-**neural-model** · by academic (Bogdan et al.) · small CNN params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: no licence stated · released 2018 · stale
-
-- **What it does:** CNN that estimates focal length and a distortion parameter for wide field-of-view and fisheye cameras.
-- **Good at:** Handles fisheye, which most newer models ignore.
-- **Weak at:** Old, no licence file, built for video frames.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/alexvbogdan/DeepCalib)
-- **Popularity:** 402 GitHub stars
 
 ### DeepSingleImageCalibration
 

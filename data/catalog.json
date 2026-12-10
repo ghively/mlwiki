@@ -12322,45 +12322,6 @@
      }
     },
     {
-     "name": "Snips NLU",
-     "org": "Snips (now Sonos)",
-     "kind": "neural-model",
-     "params": "tiny (CRF plus classifier)",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2017-02",
-     "status": "stale",
-     "does": "Python library that trains an intent classifier and slot tagger from a small annotated dataset; once the standard offline NLU.",
-     "good_at": "Works from few examples; offline.",
-     "weak_at": "Not updated since 2023; supports few languages' resources.",
-     "people_say": "Mentioned mainly as a legacy option when migrating to template engines.",
-     "links": {
-      "repo": "https://github.com/snipsco/snips-nlu"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 3971,
-      "updated": "2023-05-22"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://news.ycombinator.com/item?id=18553298",
-       "https://news.ycombinator.com/item?id=17883568",
-       "https://news.ycombinator.com/item?id=17704628",
-       "https://news.ycombinator.com/item?id=17180223",
-       "https://news.ycombinator.com/item?id=16696090",
-       "https://github.com/snipsco/snips-nlu/pull/13"
-      ],
-      "checked": "2026-12-04",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Rasa Open Source NLU",
      "org": "Rasa",
      "kind": "library",
@@ -23421,68 +23382,6 @@
      }
     },
     {
-     "name": "Mozilla DeepSpeech",
-     "org": "Mozilla",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "phone"
-     ],
-     "licence": "MPL-2.0",
-     "released": "2017",
-     "status": "superseded",
-     "does": "Offline TensorFlow-based end-to-end speech-to-text engine based on Baidu's Deep Speech paper, once pitched as running in real time from a Raspberry Pi 4 up to GPU servers.",
-     "good_at": "Historically a simple offline engine with a Raspberry Pi path.",
-     "weak_at": "Discontinued: the repo was archived on 19 June 2025 and is read-only.",
-     "people_say": "Its fall-off is the reason people moved to Vosk, then to Whisper-class models.",
-     "links": {
-      "repo": "https://github.com/mozilla/DeepSpeech"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MPL-2.0",
-      "stars": 26767,
-      "updated": "2025-06-19"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "DeepSpeech is an open-source Speech-To-Text engine, using a model trained by machine learning techniques based on Baidu's Deep Speech research paper _."
-      ],
-      "url": "https://github.com/mozilla/DeepSpeech"
-     }
-    },
-    {
-     "name": "Coqui STT",
-     "org": "Coqui",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "phone"
-     ],
-     "licence": "MPL-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "DeepSpeech continuation with a training pipeline, streaming inference, multiple transcript candidates with confidences, a small-footprint acoustic model and multi-language bindings.",
-     "good_at": "Small streaming models and models still downloadable from the coqui-ai/STT-models releases.",
-     "weak_at": "The repo says it is no longer actively maintained and the hosted model zoo was shut down; the maintainers point people to Whisper.",
-     "people_say": "Mentioned mostly as a cautionary tale after the company wound down.",
-     "links": {
-      "repo": "https://github.com/coqui-ai/STT"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MPL-2.0",
-      "stars": 2603,
-      "updated": "2024-03-11"
-     }
-    },
-    {
      "name": "Talon Voice",
      "org": "Talon (Ryan Hileman)",
      "kind": "tool-app",
@@ -24411,33 +24310,6 @@
       "links": [],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "Minigo",
-     "org": "Google/community",
-     "kind": "neural-model",
-     "params": "configurable",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018",
-     "status": "stale",
-     "does": "Open-source implementation of AlphaGo Zero on TensorFlow; the repo was archived and last pushed in March 2021.",
-     "good_at": "Readable reference for self-play training pipelines.",
-     "weak_at": "Archived; superseded by KataGo for practical play.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/tensorflow/minigo"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 3534,
-      "updated": "2021-03-04"
      }
     },
     {
@@ -36660,46 +36532,6 @@
      }
     },
     {
-     "name": "impira layoutlm-invoices",
-     "org": "Impira",
-     "kind": "neural-model",
-     "params": "about 128M",
-     "footprint_gb": 0.6,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
-     "released": "2022-09",
-     "status": "superseded",
-     "does": "LayoutLM tuned on invoices for question-based field extraction.",
-     "good_at": "Invoice fields from OCR output in a very small model.",
-     "weak_at": "Non-commercial licence; English invoices only.",
-     "people_say": "",
-     "links": {
-      "hf": "https://huggingface.co/impira/layoutlm-invoices"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 2610,
-      "licence": "cc-by-nc-sa-4.0",
-      "likes": 229,
-      "updated": "2023-03-25"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "url": "https://huggingface.co/impira/layoutlm-invoices",
-      "when_to_use": [
-       "This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on invoices and other documents."
-      ]
-     }
-    },
-    {
      "name": "Donut (DocVQA fine-tune)",
      "org": "NAVER CLOVA",
      "kind": "neural-model",
@@ -37429,44 +37261,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "Donut invoice and receipt fine-tunes",
-     "org": "NAVER CLOVA plus community (katanaml, mychen76)",
-     "kind": "neural-model",
-     "params": "about 200M",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT (CORD v2 and katanaml); Apache-2.0 (mychen76); to-be invoices fine-tune is non-commercial",
-     "released": "2022-07",
-     "status": "superseded",
-     "does": "OCR-free encoder-decoder that reads a receipt or invoice image and generates JSON directly; fine-tuned releases for CORD receipts and invoices circulate on the Hub.",
-     "good_at": "Small, trainable on your own invoices, no OCR step.",
-     "weak_at": "Resolution limits on dense invoices; community fine-tunes vary in quality and licence.",
-     "people_say": "HN practitioners say Donut works better than Nougat for invoices and records but that both fail sometimes, so an LLM check is added.",
-     "links": {
-      "hf": "https://huggingface.co/naver-clova-ix/donut-base-finetuned-cord-v2",
-      "repo": "https://github.com/clovaai/donut"
-     },
-     "community_links": [
-      "https://news.ycombinator.com/item?id=41203306"
-     ],
-     "popularity": {
-      "licence": "mit",
-      "stars": 6923,
-      "updated": "2022-08-13",
-      "downloads": 2987,
-      "likes": 122
-     },
-     "excerpt": {
-      "how_it_works": [
-       "Donut consists of a vision encoder (Swin Transformer) and a text decoder (BART)."
-      ],
-      "url": "https://huggingface.co/naver-clova-ix/donut-base-finetuned-cord-v2"
      }
     },
     {
@@ -45118,50 +44912,6 @@
      }
     },
     {
-     "name": "rpunct (bert-restore-punctuation)",
-     "org": "felflare",
-     "kind": "neural-model",
-     "params": "BERT-base (about 110M)",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "English punctuation and truecasing from a bert-base-uncased fine-tune on Yelp reviews, restoring ! ? . , - : ; ' and upper-casing words; works on arbitrarily long text.",
-     "good_at": "English in one pass, including capitalisation; popular for tidying Whisper transcripts.",
-     "weak_at": "Trained on product reviews; hyphen and semicolon are essentially not learned and exclamation marks are weak; no maintenance.",
-     "people_say": "A Hub user fixing Whisper transcripts for their YouTube channel prefers it slightly over the fullstop model; ten Spaces use it.",
-     "links": {
-      "hf": "https://huggingface.co/felflare/bert-restore-punctuation"
-     },
-     "community_links": [
-      "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/7"
-     ],
-     "popularity": {
-      "downloads": 2253,
-      "licence": "mit",
-      "likes": 69,
-      "updated": "2021-05-24"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://news.ycombinator.com/item?id=32994972"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "url": "https://huggingface.co/felflare/bert-restore-punctuation",
-      "when_to_use": [
-       "This model is intended for direct use as a punctuation restoration model for the general English language."
-      ]
-     }
-    },
-    {
      "name": "NeMo punctuation_en_bert and punctuation_en_distilbert",
      "org": "NVIDIA",
      "kind": "neural-model",
@@ -46074,41 +45824,6 @@
       "licence": "apache-2.0",
       "likes": 121,
       "updated": "2025-12-29"
-     }
-    },
-    {
-     "name": "BigBird-Pegasus (arXiv, PubMed)",
-     "org": "Google",
-     "kind": "neural-model",
-     "params": "576M",
-     "footprint_gb": 1.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "Sparse-attention PEGASUS fine-tuned on scientific papers, handling inputs of a few thousand tokens.",
-     "good_at": "Abstract-style summaries of scientific papers.",
-     "weak_at": "Domain-limited to arXiv/PubMed style and no longer maintained.",
-     "people_say": "",
-     "links": {
-      "hf": "https://huggingface.co/google/bigbird-pegasus-large-arxiv",
-      "paper": "https://arxiv.org/abs/2007.14062"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 4532,
-      "licence": "apache-2.0",
-      "likes": 69,
-      "updated": "2023-01-24"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "BigBird, is a sparse-attention based transformer which extends Transformer based models, such as BERT to much longer sequences."
-      ],
-      "url": "https://huggingface.co/google/bigbird-pegasus-large-arxiv"
      }
     },
     {
@@ -47135,33 +46850,6 @@
      }
     },
     {
-     "name": "Keep it Simple (KiS)",
-     "org": "Laban et al.",
-     "kind": "neural-model",
-     "params": "about 124M (GPT-2)",
-     "footprint_gb": 0.7,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "Unsupervised paragraph-level simplification trained with reinforcement learning against fluency, simplicity and salience rewards; code, data and models released.",
-     "good_at": "Paragraph-level simplification without parallel data, and a clean example of reward-based training that the 2026 verifier-driven work echoes.",
-     "weak_at": "GPT-2 scale and 2021 recipe; no updates since 2023.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/tingofurro/keep_it_simple"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 39,
-      "updated": "2023-06-28"
-     }
-    },
-    {
      "name": "long-t5-tglobal-base-sci-simplify",
      "org": "pszemraj (community)",
      "kind": "neural-model",
@@ -47242,35 +46930,6 @@
        "Scientific Abstract Simplification (SAS) is a tool designed to rewrite complex scientific abstracts into simpler, more comprehensible versions."
       ],
       "url": "https://huggingface.co/haining/scientific_abstract_simplification"
-     }
-    },
-    {
-     "name": "t5-small / bart-large text-simplification fine-tunes",
-     "org": "community (mrm8488, eilamc14)",
-     "kind": "neural-model",
-     "params": "60M-406M",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "browser"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "Small T5 and BART checkpoints fine-tuned on WikiLarge/Turk-style sentence simplification; there are also Portuguese and Chinese variants.",
-     "good_at": "Tiny CPU-only baselines for sentence-level simplification experiments.",
-     "weak_at": "Sentence-level, Wikipedia-style data; low download counts and no maintenance.",
-     "people_say": "Used as quick baselines only.",
-     "links": {
-      "hf": "https://huggingface.co/mrm8488/t5-small-finetuned-text-simplification"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 191,
-      "licence": "apache-2.0",
-      "likes": 2,
-      "updated": "2022-09-15"
      }
     },
     {
@@ -47631,69 +47290,6 @@
        "TAPEX is based on the BART architecture, the transformer encoder-decoder (seq2seq) model with a bidirectional (BERT-like) encoder and an autoregressive (GPT-like) decoder."
       ],
       "url": "https://huggingface.co/microsoft/tapex-large-finetuned-wtq"
-     }
-    },
-    {
-     "name": "OmniTab",
-     "org": "NeuLab (CMU)",
-     "kind": "neural-model",
-     "params": "406M",
-     "footprint_gb": 0.9,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Not stated on the Hub card",
-     "released": "2022",
-     "status": "stale",
-     "does": "BART-large pre-trained on both natural and synthetic table QA data to work with few labelled examples; checkpoints for WTQ and WikiSQL.",
-     "good_at": "Few-shot table QA research baselines.",
-     "weak_at": "Low adoption and no updates since 2022.",
-     "people_say": "",
-     "links": {
-      "hf": "https://huggingface.co/neulab/omnitab-large-finetuned-wtq"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 63,
-      "likes": 7,
-      "updated": "2022-11-29"
-     }
-    },
-    {
-     "name": "TaBERT",
-     "org": "Meta AI / CMU",
-     "kind": "neural-model",
-     "params": "about 110M-340M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Not machine-detected (research, archived)",
-     "released": "2020",
-     "status": "superseded",
-     "does": "BERT jointly pre-trained on text and table rows to produce table-aware representations for semantic parsing.",
-     "good_at": "Historical encoder for text-to-SQL parsers.",
-     "weak_at": "Archived since 2021; not an end-to-end QA model.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/facebookresearch/TaBERT"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 612,
-      "updated": "2021-08-26"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "This repository contains source code for the TaBERT model, a pre-trained language model for learning joint representations of natural language utterances and (semi-)structured tables for semantic parsing.",
-       "TaBERT is pre-trained on a massive corpus of 26M Web tables and their associated natural language context, and could be used as a drop-in replacement of a semantic parsers original encoder to compute representations for utterances and table schemas (columns)."
-      ],
-      "url": "https://github.com/facebookresearch/TaBERT",
-      "when_to_use": [
-       "TaBERT could be used as a general-purpose representation learning layer for semantic parsing tasks over database tables."
-      ]
      }
     },
     {
@@ -53041,42 +52637,6 @@
      }
     },
     {
-     "name": "ml6team keyphrase-extraction-distilbert-inspec",
-     "org": "ML6",
-     "kind": "neural-model",
-     "params": "about 66M",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "MIT",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Smaller DistilBERT version of the same token-classification keyphrase tagger, with KPTimes and OpenKP variants for news and web text.",
-     "good_at": "CPU-friendly tagging when KBIR is too heavy; news and web variants exist.",
-     "weak_at": "Lower quality than KBIR; same short-text and 512-token limits.",
-     "people_say": "Used as the lightweight fallback in the same family.",
-     "links": {
-      "hf": "https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 1802,
-      "licence": "mit",
-      "likes": 31,
-      "updated": "2023-05-06"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "This model uses distilbert as its base model and fine-tunes it on the Inspec dataset."
-      ],
-      "url": "https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec"
-     }
-    },
-    {
      "name": "KeyBART",
      "org": "Bloomberg",
      "kind": "neural-model",
@@ -55192,40 +54752,6 @@
        "This is a generative model designed specifically for search query rewriting, employing a sequence-to-sequence architecture for generating reformulated queries."
       ],
       "url": "https://huggingface.co/prhegde/t5-query-reformulation-RL"
-     }
-    },
-    {
-     "name": "castorini t5-base-canard",
-     "org": "Waterloo Castorini lab",
-     "kind": "neural-model",
-     "params": "0.22B",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "not declared on the Hub",
-     "released": "2021-06",
-     "status": "superseded",
-     "does": "T5-base trained on the CANARD dataset to turn a follow-up question into a self-contained one given the conversation history.",
-     "good_at": "Classic conversational query rewriting baseline.",
-     "weak_at": "2021 model, small training set, no maintained successor from the same group.",
-     "people_say": "",
-     "links": {
-      "hf": "https://huggingface.co/castorini/t5-base-canard"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 669,
-      "likes": 4,
-      "updated": "2021-06-23"
-     },
-     "excerpt": {
-      "url": "https://huggingface.co/castorini/t5-base-canard",
-      "when_to_use": [
-       "This model is trained for conversational question rewriting."
-      ]
      }
     },
     {
@@ -58152,41 +57678,6 @@
      }
     },
     {
-     "name": "T5 article and abstract title generators",
-     "org": "community (fabiochiu, czearing, Callidior, pbmstrk and others)",
-     "kind": "neural-model",
-     "params": "60M to 770M",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "mixed: MIT (czearing), Apache-2.0 (Callidior), many undeclared",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "T5 and BERT2BERT models trained on Medium article titles, arXiv abstracts and news to propose a title from text.",
-     "good_at": "Established small baselines for article-style titles; t5-small variants run anywhere.",
-     "weak_at": "Not chat-oriented; training licences unclear; no updates since 2022 to 2023.",
-     "people_say": "The Medium-trained t5-base and t5-small versions each have about ten likes and several hundred downloads, so they are used as starting points.",
-     "links": {
-      "hf": "https://huggingface.co/fabiochiu/t5-small-medium-title-generation"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 193,
-      "likes": 10,
-      "updated": "2023-08-03"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-04",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Multilingual title and headline generators (sonoisa, gsarti it5, UBC-NLP AraT5)",
      "org": "community and university labs",
      "kind": "neural-model",
@@ -59633,41 +59124,6 @@
        "meta-llama/Llama-3.2-1B-Instruct"
       ]
      ]
-    },
-    {
-     "name": "t5-small-finetuned-en-to-regex",
-     "org": "rymaju (community)",
-     "kind": "neural-model",
-     "params": "about 60M (T5-small)",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "browser"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "A T5-small fine-tuned to translate English descriptions to regexes, in the line of the 2016 DeepRegex task.",
-     "good_at": "Tiny demonstration model.",
-     "weak_at": "Not documented, 2022-era, and likely limited to simple patterns.",
-     "people_say": "",
-     "links": {
-      "hf": "https://huggingface.co/rymaju/t5-small-finetuned-en-to-regex",
-      "paper": "https://arxiv.org/abs/1608.03000"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 154,
-      "licence": "apache-2.0",
-      "updated": "2022-11-07"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
     },
     {
      "name": "grex",
@@ -62871,50 +62327,6 @@
      }
     },
     {
-     "name": "ReFinED",
-     "org": "Amazon Science",
-     "kind": "neural-model",
-     "params": "single Transformer; not stated",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "Single-pass mention detection, fine-grained typing (1,000+ classes) and disambiguation against Wikipedia/Wikidata; a variant also tags numbers and dates.",
-     "good_at": "Speed on web-scale text; permissive licence; GPU optional (the README times AIDA test at about 30 seconds on CPU).",
-     "weak_at": "Last news entry is November 2022; English-only; 18 open issues.",
-     "people_say": "The README claims it is cheap enough for web-scale processing; there is little recent discussion and the repo appears dormant.",
-     "links": {
-      "repo": "https://github.com/amazon-science/ReFinED"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 253,
-      "updated": "2024-12-13"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/amazon-science/ReFinED/issues/19",
-       "https://github.com/amazon-science/ReFinED/issues/29",
-       "https://github.com/amazon-science/ReFinED/issues/26"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "ReFinED is an entity linking (EL) system which links entity mentions in documents to their corresponding entities in Wikipedia or Wikidata (over 30M entities).",
-       "In summary, ReFinED uses a Transformer model to perform mention detection, entity typing, and entity disambiguation for all mentions in a document in a single forward pass."
-      ],
-      "url": "https://github.com/amazon-science/ReFinED"
-     }
-    },
-    {
      "name": "SpEL",
      "org": "Shavarani and Sarkar",
      "kind": "neural-model",
@@ -63519,51 +62931,6 @@
      }
     },
     {
-     "name": "neuralcoref",
-     "org": "Hugging Face",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2018",
-     "status": "superseded",
-     "does": "spaCy 2.x extension giving English coreference with a pretrained model.",
-     "good_at": "Historically easy to install for spaCy 2.",
-     "weak_at": "Archived; tied to old spaCy and Python; English only.",
-     "people_say": "Repository is archived and read-only.",
-     "links": {
-      "repo": "https://github.com/huggingface/neuralcoref"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 2889,
-      "updated": "2023-04-13"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://news.ycombinator.com/item?id=16430016",
-       "https://news.ycombinator.com/item?id=16145914",
-       "https://github.com/huggingface/neuralcoref/issues/295",
-       "https://github.com/huggingface/neuralcoref/issues/197",
-       "https://github.com/huggingface/neuralcoref/issues/158",
-       "https://github.com/huggingface/neuralcoref/issues/260"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "NeuralCoref is a pipeline extension for spaCy 2.1+ which annotates and resolves coreference clusters using a neural network."
-      ],
-      "url": "https://github.com/huggingface/neuralcoref"
-     }
-    },
-    {
      "name": "Inline coreference Qwen fine-tunes (lattice-nlp)",
      "org": "lattice-nlp (community)",
      "kind": "neural-model",
@@ -63844,45 +63211,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "roberta-argument (chkla)",
-     "org": "community (chkla)",
-     "kind": "neural-model",
-     "params": "about 125M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "not listed",
-     "released": "2021",
-     "status": "stale",
-     "does": "RoBERTa classifier that tags a sentence as an argument type.",
-     "good_at": "Quick sentence-level argument detection.",
-     "weak_at": "Training data domain unknown from listing.",
-     "people_say": "Modest use with 16 likes.",
-     "links": {
-      "hf": "https://huggingface.co/chkla/roberta-argument"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 883,
-      "likes": 16,
-      "updated": "2023-03-22"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "url": "https://huggingface.co/chkla/roberta-argument",
-      "when_not_to_use": [
-       "Therefore, the model may perform less well on different topics and text types not included in the training set."
-      ]
      }
     },
     {
@@ -67273,33 +66601,6 @@
        "DocTr consists of two main components: a geometric unwarping transformer (GeoTr) and an illumination correction transformer (IllTr)."
       ],
       "url": "https://github.com/fh2019ustc/DocTr"
-     }
-    },
-    {
-     "name": "DewarpNet",
-     "org": "Stony Brook CVLab",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2019-10",
-     "status": "stale",
-     "does": "Single-image document unwarping using stacked 3D and 2D regression networks, with the Doc3D synthetic training dataset.",
-     "good_at": "Established method with permissive code licence and a public dataset.",
-     "weak_at": "Superseded by later rectification models; little maintenance.",
-     "people_say": "Mostly cited as the origin of Doc3D data and a historical baseline.",
-     "links": {
-      "repo": "https://github.com/cvlab-stonybrook/DewarpNet"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 629,
-      "updated": "2024-11-10"
      }
     },
     {
@@ -71824,34 +71125,6 @@
      }
     },
     {
-     "name": "reddit-ner-place_names",
-     "org": "community (cjber)",
-     "kind": "neural-model",
-     "params": "0.11B",
-     "footprint_gb": 0.6,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-09",
-     "status": "stale",
-     "does": "BERT place-name tagger trained on Reddit posts about places.",
-     "good_at": "Informal text and abbreviated place names.",
-     "weak_at": "Trained on social media; old.",
-     "people_say": "Moderate downloads.",
-     "links": {
-      "hf": "https://huggingface.co/cjber/reddit-ner-place_names"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 1773,
-      "licence": "mit",
-      "likes": 8,
-      "updated": "2023-10-31"
-     }
-    },
-    {
      "name": "GeoLM base toponym recognition",
      "org": "Knowledge Computing Lab (USC)",
      "kind": "neural-model",
@@ -72374,36 +71647,6 @@
       "links": [],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "TransQuest",
-     "org": "community (Tharindu Ranasinghe, academic)",
-     "kind": "neural-model",
-     "params": "XLM-R base/large encoders",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2020-03",
-     "status": "stale",
-     "does": "Transformer QE framework from the 2020 WMT winner: MonoTransQuest and SiameseTransQuest for sentence-level scores, MicroTransQuest for word-level error tags. Pretrained models exist for about fifteen language pairs.",
-     "good_at": "Permissive licence and word-level QE output in an open package.",
-     "weak_at": "Last commit in 2023; per-language-pair models rather than one multilingual model; behind current COMET and MetricX models.",
-     "people_say": "The repo has almost no open issues.",
-     "links": {
-      "hf": "https://huggingface.co/TransQuest/monotransquest-da-multilingual",
-      "repo": "https://github.com/TharinduDR/TransQuest"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "apache-2.0",
-      "stars": 113,
-      "updated": "2021-06-03",
-      "downloads": 156,
-      "likes": 1
      }
     },
     {
@@ -73836,41 +73079,6 @@
        "FacebookAI/xlm-roberta-large"
       ]
      ]
-    },
-    {
-     "name": "MUSS",
-     "org": "Meta (FAIR)",
-     "kind": "neural-model",
-     "params": "BART-large based (English, French, Spanish, Portuguese)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "CC-BY-NC, non-commercial",
-     "released": "2021-04",
-     "status": "superseded",
-     "does": "Unsupervised multilingual sentence simplification trained on mined paraphrases, with controllable simplification parameters.",
-     "good_at": "Simplification in four languages without parallel data.",
-     "weak_at": "Repository archived in October 2023; non-commercial; pre-LLM approach.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/facebookresearch/muss"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 97,
-      "updated": "2023-02-02"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/facebookresearch/muss/issues/34",
-       "https://github.com/facebookresearch/muss/issues/5"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
     },
     {
      "name": "chatgpt_paraphraser_on_T5_base",
@@ -86538,34 +85746,6 @@
       "home": "https://docs.edgeimpulse.com/studio/projects/learning-blocks/blocks/object-detection.md"
      },
      "community_links": []
-    },
-    {
-     "name": "YOLOv5 custom learning block",
-     "org": "Edge Impulse / Ultralytics",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": null,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "npu"
-     ],
-     "licence": "block code BSD-3-Clause-Clear; the Ultralytics YOLOv5 training code it calls is AGPL-3.0",
-     "released": "2021",
-     "status": "superseded",
-     "does": "Repository that pushes a YOLOv5 training pipeline into your own Edge Impulse organisation as a custom block and converts the result to TFLite.",
-     "good_at": "Lets you keep using YOLOv5-format workflows inside the Studio.",
-     "weak_at": "No longer a built-in block since 2025-02-28; you maintain it yourself, and the AGPL on the underlying trainer is your problem.",
-     "people_say": "The repo README states the removal was due to a new policy on hosting third-party training pipelines; YOLO-Pro was introduced as the in-house replacement.",
-     "links": {
-      "repo": "https://github.com/edgeimpulse/learning-block-yolov5"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "BSD-3-Clause-Clear",
-      "stars": 18,
-      "updated": "2026-10-16"
-     }
     },
     {
      "name": "Image transfer learning block (MobileNetV1/V2, EfficientNet)",
@@ -111855,40 +111035,6 @@
      }
     },
     {
-     "name": "AlacGAN",
-     "org": "orashi",
-     "kind": "neural-model",
-     "params": "GAN-based",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2018",
-     "status": "stale",
-     "does": "User-guided deep anime line-art colourisation with conditional GANs and colour hint strokes.",
-     "good_at": "A compact reference implementation with hint support.",
-     "weak_at": "Unmaintained since 2018; low resolution.",
-     "people_say": "About 90 stars; mainly historical.",
-     "links": {
-      "repo": "https://github.com/orashi/AlacGAN"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 90,
-      "updated": "2018-11-10"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/orashi/AlacGAN/issues/2"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Krita Colorize Mask and trapped-ball fill",
      "org": "Krita team / classical CV",
      "kind": "classical-method",
@@ -116139,78 +115285,6 @@
      ]
     },
     {
-     "name": "SimSwap",
-     "org": "NeuralChen (neuralchen)",
-     "kind": "neural-model",
-     "params": "arbitrary-identity swapper",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "not clearly stated (GitHub reports non-standard licence)",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "An arbitrary identity face-swap framework that preserves attributes like expression and pose.",
-     "good_at": "Open research baseline with video support.",
-     "weak_at": "Dated results; unclear licence for use.",
-     "people_say": "Still around 5k stars; superseded in practice by inswapper-based tools.",
-     "links": {
-      "repo": "https://github.com/neuralchen/SimSwap"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 5192,
-      "updated": "2026-11-23"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/neuralchen/SimSwap/issues/14",
-       "https://github.com/neuralchen/SimSwap/issues/252",
-       "https://github.com/neuralchen/SimSwap/issues/32",
-       "https://github.com/neuralchen/SimSwap/issues/104",
-       "https://github.com/neuralchen/SimSwap/issues/255"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "GHOST",
-     "org": "ai-forever (Sber AI)",
-     "kind": "neural-model",
-     "params": "one-shot face-swap model",
-     "footprint_gb": 6,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021-12",
-     "status": "stale",
-     "does": "A one-shot face swap pipeline for images and video with an Apache-licensed code base.",
-     "good_at": "Permissive licence on the code.",
-     "weak_at": "Dated; weights may carry other terms.",
-     "people_say": "About 1.6k stars.",
-     "links": {
-      "repo": "https://github.com/ai-forever/ghost"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 1606,
-      "updated": "2025-02-25"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/ai-forever/ghost/issues/11",
-       "https://github.com/ai-forever/ghost/issues/51"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "faceswap (deepfakes/faceswap)",
      "org": "community",
      "kind": "tool-app",
@@ -117830,33 +116904,6 @@
       "links": [],
       "checked": "2026-12-04",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "StyTR-2",
-     "org": "CASIA and collaborators (Yingying Deng et al.)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "not stated on the repository page",
-     "released": "2022",
-     "status": "stale",
-     "does": "CVPR 2022 transformer style transfer with separate content and style encoders and a transformer decoder, aimed at keeping content structure and avoiding the content leak seen in CNN methods.",
-     "good_at": "Better content preservation than AdaIN-style methods in the authors' comparisons.",
-     "weak_at": "Weights hosted on Google Drive, pinned to Python 3.6 and PyTorch 1.4, no stated licence, 21 open issues.",
-     "people_say": "Used as a comparison baseline in later papers; the repo has 444 stars and no recent changes visible.",
-     "links": {
-      "repo": "https://github.com/diyiiyiii/StyTR-2",
-      "paper": "https://arxiv.org/abs/2105.14576"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 444,
-      "updated": "2024-05-17"
      }
     },
     {
@@ -140473,36 +139520,6 @@
      }
     },
     {
-     "name": "ChangeFormer",
-     "org": "Wele Gedara Chaminda Bandara, Vishal Patel (Johns Hopkins)",
-     "kind": "neural-model",
-     "params": "tens of millions (transformer Siamese)",
-     "footprint_gb": 3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-12",
-     "status": "stale",
-     "does": "A hierarchical transformer Siamese network that compares two aligned images and predicts a binary change map.",
-     "good_at": "A well-known transformer baseline for building-change datasets like LEVIR-CD and DSIFN.",
-     "weak_at": "Binary change only out of the box; users keep asking how to extend it to multiple classes or new datasets.",
-     "people_say": "The most-commented issues are about multi-class labels and training on new datasets, which suggests people adopt it as a starting recipe and then struggle to adapt it.",
-     "links": {
-      "repo": "https://github.com/wgcban/ChangeFormer"
-     },
-     "community_links": [
-      "https://github.com/wgcban/ChangeFormer/issues/42",
-      "https://github.com/wgcban/ChangeFormer/issues/40"
-     ],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 632,
-      "updated": "2024-01-31"
-     }
-    },
-    {
      "name": "ChangeMamba",
      "org": "Hongruixuan Chen et al. (University of Tokyo / RIKEN)",
      "kind": "neural-model",
@@ -141935,75 +140952,6 @@
      }
     },
     {
-     "name": "Sinergise field-delineation (ResUNet-a)",
-     "org": "Sinergise (Sentinel Hub)",
-     "kind": "neural-model",
-     "params": "ResUNet-a (tens of millions)",
-     "footprint_gb": 6,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT (repository archived)",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "A Sentinel-2 field-delineation pipeline built on eo-learn and the ResUNet-a architecture, producing extent, boundary and distance masks.",
-     "good_at": "A documented, end-to-end open recipe for per-field extents from Sentinel-2.",
-     "weak_at": "Archived; superseded by newer models.",
-     "people_say": "Cited as an early reference.",
-     "links": {
-      "repo": "https://github.com/sentinel-hub/field-delineation"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 165,
-      "updated": "2023-08-10"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/sentinel-hub/field-delineation/issues/19",
-       "https://github.com/sentinel-hub/field-delineation/issues/14",
-       "https://github.com/sentinel-hub/field-delineation/issues/1"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "DECODE (Fractal ResUNet)",
-     "org": "Francois Waldner (CSIRO) and colleagues",
-     "kind": "neural-model",
-     "params": "Fractal ResUNet (MXNet)",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "no licence file",
-     "released": "2020-11",
-     "status": "stale",
-     "does": "Python code for the DECODE method: a fractal ResUNet predicts field extent, boundary and distance, then conventional segmentation closes contours.",
-     "good_at": "An early convolutional approach to boundaries that explains the 3-output design reused by later models.",
-     "weak_at": "MXNet code and no licence; not maintained since 2021.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/waldnerf/decode"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 55,
-      "updated": "2021-06-08"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/waldnerf/decode/issues/1"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Mean-shift and watershed segmentation (OTB, scikit-image)",
      "org": "Orfeo Toolbox and scikit-image communities",
      "kind": "classical-method",
@@ -142959,55 +141907,6 @@
      }
     },
     {
-     "name": "Sat2Graph",
-     "org": "MIT CSAIL (Songtao He et al.)",
-     "kind": "neural-model",
-     "params": "encoder-decoder producing graph-tensor encoding",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2020-07",
-     "status": "stale",
-     "does": "Extracts road graphs from satellite imagery by encoding the graph as a tensor that a standard segmentation-style network can predict, then decoding it back to vertices and edges. Comes with a Docker inference server and an iD editor demo.",
-     "good_at": "Directly connected road graphs rather than disjoint segments; docker server for use inside OSM editors.",
-     "weak_at": "Old stack (Go dependency for decoding); dataset download scripts broke.",
-     "people_say": "Issues include a broken data-download script and a user whose iD editor integration did nothing, where the author asked for browser console logs.",
-     "links": {
-      "repo": "https://github.com/songtaohe/Sat2Graph",
-      "paper": "https://arxiv.org/pdf/2007.09547.pdf"
-     },
-     "community_links": [
-      "https://github.com/songtaohe/Sat2Graph/issues/4",
-      "https://github.com/songtaohe/Sat2Graph/issues/6"
-     ],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 220,
-      "updated": "2023-04-09"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/songtaohe/Sat2Graph/issues/4",
-       "https://github.com/songtaohe/Sat2Graph/issues/6",
-       "https://github.com/songtaohe/Sat2Graph/issues/18",
-       "https://github.com/songtaohe/Sat2Graph/issues/15",
-       "https://github.com/songtaohe/Sat2Graph/issues/9"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "url": "https://github.com/songtaohe/Sat2Graph",
-      "when_not_to_use": [
-       "This is an experimental model and it performs poorly at places where high resolution satellite imagery is not available."
-      ]
-     }
-    },
-    {
      "name": "RNGDet++",
      "org": "Zhenhua Xu et al. (HKUST)",
      "kind": "neural-model",
@@ -143046,41 +141945,6 @@
        "https://github.com/TonyXuQAQ/RNGDetPlusPlus/issues/23",
        "https://github.com/TonyXuQAQ/RNGDetPlusPlus/issues/19"
       ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "CRESI (City-scale Road Extraction from Satellite Imagery)",
-     "org": "CosmiQ Works / In-Q-Tel (Adam Van Etten)",
-     "kind": "neural-model",
-     "params": "multi-class segmentation (U-Net/ResNet family) plus graph post-processing",
-     "footprint_gb": 8,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2019-07",
-     "status": "stale",
-     "does": "The SpaceNet 5 baseline: segments roads with speed classes, skeletonises them, and builds a graph with travel-time estimates.",
-     "good_at": "Routable graphs with speed and travel time, useful for emergency routing.",
-     "weak_at": "Tied to SpaceNet data formats and a docker environment; archived-feeling since 2022.",
-     "people_say": "Issues say graph generation fails on imagery that does not come from SpaceNet and report skeleton-to-graph key errors.",
-     "links": {
-      "repo": "https://github.com/avanetten/cresi"
-     },
-     "community_links": [
-      "https://github.com/avanetten/cresi/issues/15",
-      "https://github.com/avanetten/cresi/issues/18"
-     ],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 205,
-      "updated": "2022-08-25"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
      }
@@ -143167,49 +142031,6 @@
        "RoboSat is an end-to-end pipeline written in Python 3 for feature extraction from aerial and satellite imagery."
       ],
       "url": "https://github.com/mapbox/robosat"
-     }
-    },
-    {
-     "name": "CoANet",
-     "org": "Jie Mei et al. (Nankai University)",
-     "kind": "neural-model",
-     "params": "connectivity attention network",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "A road extraction network that adds strip convolution and connectivity attention to better preserve road connectivity in the predicted mask.",
-     "good_at": "Connected road predictions in segmentation form.",
-     "weak_at": "GPL-3.0 and mask-only output.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/mj129/CoANet"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "GPL-3.0",
-      "stars": 144,
-      "updated": "2022-11-19"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/mj129/CoANet/issues/9",
-       "https://github.com/mj129/CoANet/issues/7",
-       "https://github.com/mj129/CoANet/issues/4",
-       "https://github.com/mj129/CoANet/issues/1"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "We develop a strip convolution module (SCM) that leverages four strip convolutions to capture long-range context information from different directions and avoid interference from irrelevant regions."
-      ],
-      "url": "https://github.com/mj129/CoANet"
      }
     },
     {
@@ -143395,42 +142216,6 @@
       "links": [],
       "checked": "2026-12-04",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "SARfish",
-     "org": "MJCruickshank (GitHub)",
-     "kind": "neural-model",
-     "params": "Faster R-CNN with ResNet-50-FPN (LS-SSDD trained)",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2022-08",
-     "status": "stale",
-     "does": "A command-line OSINT helper that splits a Sentinel-1 VH GeoTIFF into 800 by 800 tiles, detects possible ships and writes a GeoJSON of points.",
-     "good_at": "A simple, readable baseline to see Sentinel-1 ship detection end to end.",
-     "weak_at": "The README warns outputs should not be relied on; trained on one dataset; low maintenance.",
-     "people_say": "An issue proposes making it pip- and conda-installable and the maintainers welcomed the idea; another asks for an older GDAL version.",
-     "links": {
-      "repo": "https://github.com/MJCruickshank/SARfish"
-     },
-     "community_links": [
-      "https://github.com/MJCruickshank/SARfish/issues/5"
-     ],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 163,
-      "updated": "2022-08-17"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "SARfish is a program designed to help Open Source Intelligence (OSINT) researchers investigate maritime traffic.",
-       "The program runs on a Faster R-CNN model with a ResNet-50-FPN backbone retrained on the Large-Scale SAR Ship Detection Dataset-v1.0 (LS-SSDD-v1.0)."
-      ],
-      "url": "https://github.com/MJCruickshank/SARfish"
      }
     },
     {
@@ -160085,39 +158870,6 @@
      }
     },
     {
-     "name": "RecipeNLG GPT-2",
-     "org": "mbien (INLG 2020)",
-     "kind": "neural-model",
-     "params": "0.18B",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "unspecified",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "GPT-2-class model released with the RecipeNLG dataset paper for semi-structured recipe text generation.",
-     "good_at": "Baseline tied to the standard recipe corpus",
-     "weak_at": "No licence; dated; free-form output",
-     "people_say": "Many community GPT-2 and distilGPT-2 clones exist; none stand out.",
-     "links": {
-      "hf": "https://huggingface.co/mbien/recipenlg"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 230,
-      "likes": 8,
-      "updated": "2023-08-30"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Qwen3-8B Cooking Assistant",
      "org": "HumanjavaEnterprises",
      "kind": "neural-model",
@@ -162983,33 +161735,6 @@
      }
     },
     {
-     "name": "gaze-estimation-adas-0002 (OpenVINO Open Model Zoo)",
-     "org": "Intel",
-     "kind": "neural-model",
-     "params": "small VGG-like CNN",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "cpu",
-      "npu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018-10",
-     "status": "stale",
-     "does": "Takes left-eye crop, right-eye crop and head-pose angles and outputs a 3D gaze vector. The Open Model Zoo is now in maintenance mode as a source of models.",
-     "good_at": "Tiny and fast on Intel CPUs and NPUs; clear input and output definitions.",
-     "weak_at": "Needs separate face, landmark and head-pose models; no longer a growing zoo.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/openvinotoolkit/open_model_zoo"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 4446,
-      "updated": "2026-11-27"
-     }
-    },
-    {
      "name": "GazeTracking (antoinelame)",
      "org": "community",
      "kind": "classical-method",
@@ -164054,33 +162779,6 @@
      }
     },
     {
-     "name": "Polyphonic-TrOMR",
-     "org": "NetEase",
-     "kind": "neural-model",
-     "params": "transformer encoder-decoder",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-10",
-     "status": "stale",
-     "does": "Transformer-based polyphonic OMR (TrOMR) code used in the paper; inference code was released, training code promised later. It underlies homr and a GGUF conversion.",
-     "good_at": "Per-staff polyphonic recognition of printed music; permissive licence on the code.",
-     "weak_at": "No commits since January 2023; training code never fully released.",
-     "people_say": "Seen mostly as an ancestor of homr.",
-     "links": {
-      "repo": "https://github.com/NetEase/Polyphonic-TrOMR"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 93,
-      "updated": "2023-01-21"
-     }
-    },
-    {
      "name": "Sheet Music Transformer (SMT and SMT++)",
      "org": "PRAIG, University of Alicante",
      "kind": "neural-model",
@@ -164541,33 +163239,6 @@
      ]
     },
     {
-     "name": "Moonlight (TensorFlow)",
-     "org": "Google (TensorFlow)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018-04",
-     "status": "superseded",
-     "does": "Experimental TensorFlow OMR engine that read PNG scores and wrote MusicXML. The repository is archived.",
-     "good_at": "Historical reference.",
-     "weak_at": "Archived since 2022 and superseded by everything above.",
-     "people_say": "Listed in OMR surveys as an early deep-learning engine.",
-     "links": {
-      "repo": "https://github.com/tensorflow/moonlight"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 331,
-      "updated": "2022-06-02"
-     }
-    },
-    {
      "name": "copisteria (copista)",
      "org": "KobiMusic",
      "kind": "neural-model",
@@ -164891,68 +163562,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "autochord",
-     "org": "community (cjbayron)",
-     "kind": "neural-model",
-     "params": "Bi-LSTM-CRF on NNLS chroma",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021-04",
-     "status": "stale",
-     "does": "Python library (TensorFlow) and JavaScript viewer for recognising chords in songs, from an ISMIR 2021 late-breaking demo.",
-     "good_at": "Simple chord charts; permissive licence.",
-     "weak_at": "Only simplified chords; needs the Vamp NNLS plugin; Linux-first.",
-     "people_say": "Users ask about aligning to bars, training the model and complex chords; it does only simplified chords according to issue replies.",
-     "links": {
-      "repo": "https://github.com/cjbayron/autochord",
-      "home": "https://cjbayron.github.io/autochord/"
-     },
-     "community_links": [
-      "https://github.com/cjbayron/autochord/issues/8",
-      "https://github.com/cjbayron/autochord/issues/5"
-     ],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 166,
-      "updated": "2023-04-09"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "Under the hood autochord.recognize() runs the NNLS-Chroma VAMP plugin to extract chroma features from the audio, and feeds it to a Bi-LSTM-CRF model in TensorFlow to recognize the chords."
-      ],
-      "url": "https://github.com/cjbayron/autochord"
-     }
-    },
-    {
-     "name": "crema",
-     "org": "Brian McFee",
-     "kind": "neural-model",
-     "params": "small CNN-RNN",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "BSD-2-Clause",
-     "released": "2017-04",
-     "status": "stale",
-     "does": "Convolutional and recurrent estimators for music analysis, including chord estimation.",
-     "good_at": "Permissive, clean API from a librosa maintainer.",
-     "weak_at": "Last push May 2024; TensorFlow-era stack.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/bmcfee/crema"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "BSD-2-Clause",
-      "stars": 99,
-      "updated": "2024-05-05"
      }
     },
     {
@@ -166611,68 +165220,6 @@
      }
     },
     {
-     "name": "pegasus-x-large-book-summary",
-     "org": "community (pszemraj)",
-     "kind": "neural-model",
-     "params": "569M",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0 and BSD-3-Clause",
-     "released": "2022-09",
-     "status": "stale",
-     "does": "PEGASUS-X fine-tuned on BookSum for SparkNotes-style summaries of arbitrary long text.",
-     "good_at": "Long inputs on a single GPU.",
-     "weak_at": "The card suggests trying it in Colab because of size; old base.",
-     "people_say": "The author recommends it as an alternative when the LongT5 model misbehaves.",
-     "links": {
-      "hf": "https://huggingface.co/pszemraj/pegasus-x-large-book-summary"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 172,
-      "licence": "apache-2.0",
-      "likes": 37,
-      "updated": "2025-12-29"
-     },
-     "lineage": [
-      [
-       "finetune",
-       "google/pegasus-x-large"
-      ]
-     ]
-    },
-    {
-     "name": "long-t5-tglobal-xl-16384-book-summary",
-     "org": "community (pszemraj)",
-     "kind": "neural-model",
-     "params": "2.85B",
-     "footprint_gb": 3.5,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0 and BSD-3-Clause",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Largest LongT5 book-summary model; an 8-bit version is also published to cut memory.",
-     "good_at": "Better writing than the base size when you have the memory.",
-     "weak_at": "Slow; the same transformers-version caveats.",
-     "people_say": "",
-     "links": {
-      "hf": "https://huggingface.co/pszemraj/long-t5-tglobal-xl-16384-book-summary"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 106,
-      "licence": "apache-2.0",
-      "likes": 20,
-      "updated": "2025-12-29"
-     }
-    },
-    {
      "name": "BART-large-CNN",
      "org": "Meta AI",
      "kind": "neural-model",
@@ -167747,39 +166294,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "idealo image-quality-assessment (NIMA)",
-     "org": "idealo",
-     "kind": "neural-model",
-     "params": "MobileNet-based NIMA",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018-06",
-     "status": "superseded",
-     "does": "Keras implementation of Google's NIMA that predicts aesthetic and technical quality distributions. The repository is archived.",
-     "good_at": "Historical small baseline.",
-     "weak_at": "Archived; outclassed by CLIP-based scorers.",
-     "people_say": "Appears in older culling tutorials.",
-     "links": {
-      "repo": "https://github.com/idealo/image-quality-assessment"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 2240,
-      "updated": "2024-07-12"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "NIMA consists of two models that aim to predict the aesthetic and technical quality of images, respectively."
-      ],
-      "url": "https://github.com/idealo/image-quality-assessment"
      }
     },
     {
@@ -169621,35 +168135,6 @@
      }
     },
     {
-     "name": "MIRNet and MIRNet-v2",
-     "org": "Syed Waqas Zamir et al. (Inception Institute)",
-     "kind": "neural-model",
-     "params": "~6M (MIRNet-v2)",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "custom academic licence (GitHub shows no standard licence); treat as non-commercial",
-     "released": "2020",
-     "status": "stale",
-     "does": "Multi-scale residual network for denoising, low-light enhancement and deblurring; the Keras example port made it the common tutorial model for low-light enhancement.",
-     "good_at": "Joint low-light and denoise in one small network; easy Keras tutorial path.",
-     "weak_at": "Superseded by Restormer, NAFNet and Retinexformer; repository untouched since 2024-04.",
-     "people_say": "Mostly encountered through the keras-io low-light tutorial (dozens of Hub likes) rather than fresh discussion.",
-     "links": {
-      "repo": "https://github.com/swz30/MIRNetv2",
-      "hf": "https://huggingface.co/keras-io/lowlight-enhance-mirnet"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 489,
-      "updated": "2024-07-05",
-      "downloads": 49,
-      "likes": 35
-     }
-    },
-    {
      "name": "CAREamics (Noise2Void, N2V2, CARE)",
      "org": "CAREamics / Jug lab",
      "kind": "library",
@@ -170319,32 +168804,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "OpenPifPaf",
-     "org": "VITA lab, EPFL (Sven Kreiss)",
-     "kind": "neural-model",
-     "params": "small (ResNet / ShuffleNet backbones)",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "AGPL-3.0-or-later (commercial terms offered separately)",
-     "released": "2019-02",
-     "status": "stale",
-     "does": "Bottom-up pose estimator that predicts body, foot and animal keypoints with part-association fields, built for crowded scenes.",
-     "good_at": "Many people in one frame without a person detector.",
-     "weak_at": "No push since 2024-08; AGPL licence; outclassed in speed by RTMO and YOLO pose.",
-     "people_say": "Still cited in research and some sports tools but rarely chosen for new fitness apps.",
-     "links": {
-      "repo": "https://github.com/openpifpaf/openpifpaf"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 1265,
-      "updated": "2024-08-15"
      }
     }
    ]
@@ -173299,40 +171758,6 @@
        "unsloth/gemma-4-E4B-it"
       ]
      ]
-    },
-    {
-     "name": "T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)",
-     "org": "community",
-     "kind": "neural-model",
-     "params": "60M (small) to 220M (base)",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "MIT (valhalla and the question_generation repo); others Apache-2.0 or unstated",
-     "released": "2020",
-     "status": "stale",
-     "does": "Fine-tuned T5 models that extract answer spans and write questions from a passage (answer-aware and end-to-end), the classic cheap quiz generators.",
-     "good_at": "CPU-only generation of simple factual questions from a paragraph.",
-     "weak_at": "Factual short questions only, brittle pipelines and English; fine-tuned on SQuAD so distractors and higher-order questions are not covered.",
-     "people_say": "The pipeline repo's most discussed issues are crashes when the extracted answer text no longer matches the sentence because of whitespace or encoding changes, a fragility many users hit.",
-     "links": {
-      "hf": "https://huggingface.co/valhalla/t5-base-qg-hl",
-      "repo": "https://github.com/patil-suraj/question_generation"
-     },
-     "community_links": [
-      "https://github.com/patil-suraj/question_generation/issues/11",
-      "https://github.com/patil-suraj/question_generation/issues/78"
-     ],
-     "popularity": {
-      "licence": "mit",
-      "stars": 1138,
-      "updated": "2021-06-23",
-      "downloads": 495,
-      "likes": 12
-     }
     },
     {
      "name": "MQAG and distractor models (potsawee T5-large, BART, T5 distractors)",
@@ -188335,41 +186760,6 @@
      }
     },
     {
-     "name": "ChemGPT (4.7M and 1.2B)",
-     "org": "Frey et al. (Neural Scaling of Deep Chemical Models)",
-     "kind": "neural-model",
-     "params": "4.7M to 1.2B",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "amd",
-      "apple"
-     ],
-     "licence": "not stated on cards",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "GPT-Neo style generative models over SELFIES strings that produce new molecules; released as a scaling study.",
-     "good_at": "Unconditional molecule generation and as a baseline.",
-     "weak_at": "No instruction following, no property control; stale since 2022.",
-     "people_say": "Low downloads (hundreds); a research artifact more than a tool.",
-     "links": {
-      "hf": "https://huggingface.co/ncfrey/ChemGPT-1.2B"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 309,
-      "likes": 17,
-      "updated": "2022-06-15"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "ChemGPT is a transformers model for generative molecular modeling, which was pretrained on the PubChem10M dataset."
-      ],
-      "url": "https://huggingface.co/ncfrey/ChemGPT-1.2B"
-     }
-    },
-    {
      "name": "GT4SD multitask-text-and-chemistry-t5-base-augm",
      "org": "IBM / GT4SD",
      "kind": "neural-model",
@@ -193712,34 +192102,6 @@
        "Qwen/Qwen2.5-14B-Instruct"
       ]
      ]
-    },
-    {
-     "name": "CodeRL (CodeT5 770M)",
-     "org": "Salesforce Research",
-     "kind": "neural-model",
-     "params": "770M",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "BSD-3-Clause",
-     "released": "2022-06",
-     "status": "superseded",
-     "does": "The original deep-RL-for-code work: pretrained CodeT5 models improved with unit-test feedback and a critic, with a generate-repair-sample loop at inference.",
-     "good_at": "Historical reference point for RL on code with test rewards.",
-     "weak_at": "Far below current reasoners.",
-     "people_say": "Repo still has a long issue list; viewed as a research artefact.",
-     "links": {
-      "repo": "https://github.com/salesforce/CodeRL"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "BSD-3-Clause",
-      "stars": 578,
-      "updated": "2026-06-02"
-     }
     },
     {
      "name": "AlphaCodium flow",
@@ -201311,49 +199673,6 @@
      }
     },
     {
-     "name": "VocalMat",
-     "org": "Antonio Fonseca et al. (Yale)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0 (needs MATLAB and Git LFS)",
-     "released": "2021",
-     "status": "stale",
-     "does": "MATLAB pipeline that segments mouse USVs from spectrogram images with image processing and classifies each into call types with a CNN; the eLife paper counts 11 types and the README lists 12.",
-     "good_at": "Mouse call types, with a training script included to retrain on your own labelled images.",
-     "weak_at": "Constant narrowband noise can be read as one very long call and swallow real calls; last pushed in mid-2023.",
-     "people_say": "One user compared it with a corrected DeepSqueak run and found a gap where calls were missed; the author traced it to background noise computed across the whole frequency range rather than per band and said they had not found a clean fix.",
-     "links": {
-      "repo": "https://github.com/ahof1704/VocalMat",
-      "paper": "https://elifesciences.org/articles/59161"
-     },
-     "community_links": [
-      "https://github.com/ahof1704/VocalMat/issues/20",
-      "https://github.com/ahof1704/VocalMat/issues/8"
-     ],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 34,
-      "updated": "2023-06-30"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/ahof1704/VocalMat/issues/8",
-       "https://github.com/ahof1704/VocalMat/issues/20",
-       "https://github.com/ahof1704/VocalMat/issues/15",
-       "https://github.com/ahof1704/VocalMat/issues/9",
-       "https://github.com/ahof1704/VocalMat/issues/23"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "MUPET (Mouse Ultrasonic Profile ExTractor)",
      "org": "Maarten Van Segbroeck et al. (USC)",
      "kind": "classical-method",
@@ -201908,38 +200227,6 @@
        "MIT/ast-finetuned-audioset-10-10-0.4593"
       ]
      ]
-    },
-    {
-     "name": "Community cough and COVID classifiers on COUGHVID-style data",
-     "org": "community",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Varies by repo",
-     "released": "2021",
-     "status": "stale",
-     "does": "GitHub projects that classify cough recordings (COVID versus healthy, or cough types) with CRNNs or EfficientNet on log-mel images, trained on the public COUGHVID set and similar data.",
-     "good_at": "Teaching examples of the spectrogram-plus-CNN recipe.",
-     "weak_at": "Labels come partly from crowd experts; one repo preparing the data warns the class labels need manual checking because the experts' opinions are sometimes wrong.",
-     "people_say": "Repo descriptions repeat that this is screening-style research, not diagnosis.",
-     "links": {
-      "repo": "https://github.com/toborobot/CoughDataset"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 5,
-      "updated": "2020-12-14"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
     },
     {
      "name": "Wavelet or MFCC features with an SVM or gradient boosting",
@@ -205602,42 +203889,6 @@
      }
     },
     {
-     "name": "ADTLib",
-     "org": "Carl Southall et al.",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "BSD-2-Clause",
-     "released": "2016",
-     "status": "stale",
-     "does": "Earlier open automatic drum transcription library detecting kick, snare and hi-hat onsets.",
-     "good_at": "Permissively licensed and simple.",
-     "weak_at": "Only three classes; old code (last push 2024-04).",
-     "people_say": "Superseded in practice by ADTOF and newer models.",
-     "links": {
-      "repo": "https://github.com/CarlSouthall/ADTLib"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "BSD-2-Clause",
-      "stars": 210,
-      "updated": "2024-04-06"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/CarlSouthall/ADTLib/issues/9",
-       "https://github.com/CarlSouthall/ADTLib/issues/10",
-       "https://github.com/CarlSouthall/ADTLib/issues/1"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Demucs drums stem and the MSST training toolkit",
      "org": "Meta (Demucs); ZFTurbo (MSST)",
      "kind": "library",
@@ -208676,42 +206927,6 @@
      }
     },
     {
-     "name": "DeepPhonemizer",
-     "org": "Axel Springer AI (as-ideas)",
-     "kind": "neural-model",
-     "params": "trainable transformer (size depends on config)",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-04",
-     "status": "stale",
-     "does": "Train-your-own transformer G2P with pretrained English models; commonly used as the phonemiser in ForwardTacotron-style TTS.",
-     "good_at": "Easy to train on a custom lexicon for a new language.",
-     "weak_at": "No new commits since 2023; porting to ONNX or TFLite needed hand work.",
-     "people_say": "Issues ask for ONNX and TFLite export instructions and about grapheme sets, indicating people want to ship it on-device.",
-     "links": {
-      "repo": "https://github.com/axelspringer/DeepPhonemizer"
-     },
-     "community_links": [
-      "https://github.com/axelspringer/DeepPhonemizer/issues/41",
-      "https://github.com/axelspringer/DeepPhonemizer/issues/23"
-     ],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 437,
-      "updated": "2023-12-08"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "DeepPhonemizer is a library for grapheme to phoneme conversion based on Transformer models."
-      ],
-      "url": "https://github.com/axelspringer/DeepPhonemizer"
-     }
-    },
-    {
      "name": "Phonetisaurus",
      "org": "community (Josef Novak)",
      "kind": "classical-method",
@@ -209270,50 +207485,6 @@
       "links": [],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "recasepunc",
-     "org": "community (benob)",
-     "kind": "neural-model",
-     "params": "BERT-sized",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "BSD-3-Clause",
-     "released": "2021-09",
-     "status": "stale",
-     "does": "Transformer tagger that recases and repunctuates ASR transcripts for a few languages.",
-     "good_at": "Pairs with Kaldi and Vosk pipelines that output lower-case text.",
-     "weak_at": "Few languages; last updated 2024.",
-     "people_say": "Used alongside Vosk-style outputs.",
-     "links": {
-      "repo": "https://github.com/benob/recasepunc"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "BSD-3-Clause",
-      "stars": 142,
-      "updated": "2024-04-10"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/benob/recasepunc/issues/20",
-       "https://github.com/benob/recasepunc/issues/6",
-       "https://github.com/benob/recasepunc/issues/5",
-       "https://github.com/benob/recasepunc/issues/4"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "This system converts a sequence of lowercase tokens without punctuation to a sequence of cased tokens with punctuation."
-      ],
-      "url": "https://github.com/benob/recasepunc"
      }
     },
     {
@@ -210478,33 +208649,6 @@
       "links": [],
       "checked": "2026-12-04",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "IndicWav2Vec",
-     "org": "AI4Bharat",
-     "kind": "neural-model",
-     "params": "0.3B",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2021-07",
-     "status": "stale",
-     "does": "Wav2vec2 models pretrained and fine-tuned for Indian languages, with recipes.",
-     "good_at": "Indian-language coverage with open recipes.",
-     "weak_at": "Older; later Indic Whisper and Omnilingual models compete.",
-     "people_say": "Repo still receives occasional commits.",
-     "links": {
-      "repo": "https://github.com/AI4Bharat/IndicWav2Vec"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 123,
-      "updated": "2025-08-28"
      }
     },
     {
@@ -211838,34 +209982,6 @@
      }
     },
     {
-     "name": "VoiceFilter (community implementations)",
-     "org": "Google method; reimplementation by nguyenvulebinh",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Open reimplementation of Google's VoiceFilter, which conditions on a speaker embedding to extract one voice.",
-     "good_at": "Simple speaker-embedding-conditioned baseline.",
-     "weak_at": "No official Google weights; small community repos.",
-     "people_say": "Hundreds of downloads only.",
-     "links": {
-      "hf": "https://huggingface.co/nguyenvulebinh/voice-filter"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 349,
-      "licence": "apache-2.0",
-      "likes": 5,
-      "updated": "2023-12-06"
-     }
-    },
-    {
      "name": "Asteroid toolkit (Conv-TasNet, DPRNN and others)",
      "org": "Asteroid team",
      "kind": "library",
@@ -212044,45 +210160,6 @@
        "A visual speech recognition (VSR) tool that reads your lips in real-time and types whatever you silently mouth."
       ],
       "url": "https://github.com/amanvirparhar/chaplin"
-     }
-    },
-    {
-     "name": "Visual Speech Recognition for Multiple Languages",
-     "org": "Imperial College London (mpc001)",
-     "kind": "neural-model",
-     "params": "Conformer-based",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "not auto-detected; check the repo's licence section",
-     "released": "2021-10",
-     "status": "stale",
-     "does": "Predecessor of Auto-AVSR with lip-reading models for several languages and datasets and a lip-landmark based pipeline.",
-     "good_at": "Multi-language VSR baselines.",
-     "weak_at": "Superseded by Auto-AVSR; last updated 2023.",
-     "people_say": "Chaplin and other apps pull model files from this lineage.",
-     "links": {
-      "repo": "https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages",
-      "paper": "https://arxiv.org/abs/2202.13084"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 492,
-      "updated": "2023-08-17"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/3",
-       "https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/22",
-       "https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/36",
-       "https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/13",
-       "https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages/issues/5"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
      }
     },
     {
@@ -219196,33 +217273,6 @@
      }
     },
     {
-     "name": "Mycroft Precise",
-     "org": "Mycroft AI (community)",
-     "kind": "neural-model",
-     "params": "small GRU",
-     "footprint_gb": 0.01,
-     "runs_on": [
-      "cpu",
-      "phone"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018",
-     "status": "stale",
-     "does": "A GRU-based wake-word listener trained from recordings; last pushed in November 2023.",
-     "good_at": "Historic Linux and Raspberry Pi wake-word option.",
-     "weak_at": "Unmaintained; needs hundreds of recordings to train.",
-     "people_say": "Listed in guides as legacy.",
-     "links": {
-      "repo": "https://github.com/MycroftAI/mycroft-precise"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 965,
-      "updated": "2023-11-25"
-     }
-    },
-    {
      "name": "Hugging Face wake-word fine-tunes (WakeHuBERT, Reachy wake)",
      "org": "community (TigreGotico, Pollen Robotics and others)",
      "kind": "neural-model",
@@ -221239,35 +219289,6 @@
      }
     },
     {
-     "name": "DTLN and DTLN-aec",
-     "org": "Nils Westhausen (community)",
-     "kind": "neural-model",
-     "params": "1.8M-10.4M",
-     "footprint_gb": 0.05,
-     "runs_on": [
-      "cpu",
-      "phone",
-      "mcu"
-     ],
-     "licence": "MIT",
-     "released": "2020",
-     "status": "stale",
-     "does": "Dual-signal transformation LSTM network for 16 kHz real-time noise suppression, with a separate echo-cancellation version in three sizes shipped as TFLite and ONNX.",
-     "good_at": "Small enough for embedded and mobile CPU use; open echo-cancelling weights.",
-     "weak_at": "Repos have been idle since 2022-2023; 16 kHz only; quality behind newer models.",
-     "people_say": "Still the open AEC reference that newer Core ML and ONNX conversions cite.",
-     "links": {
-      "repo": "https://github.com/breizhn/DTLN-aec",
-      "paper": "https://arxiv.org/abs/2010.14337"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 396,
-      "updated": "2022-04-26"
-     }
-    },
-    {
      "name": "Resemble Enhance",
      "org": "Resemble AI",
      "kind": "neural-model",
@@ -221306,33 +219327,6 @@
       "when_to_use": [
        "It consists of two modules: a denoiser, which separates speech from a noisy audio, and an enhancer, which further boosts the perceptual audio quality by restoring audio distortions and extending the audio bandwidth."
       ]
-     }
-    },
-    {
-     "name": "VoiceFixer",
-     "org": "Haohe Liu",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "General speech restoration that handles noise, reverberation, low resolution and clipping at once.",
-     "good_at": "Single model for several degradations including old, band-limited recordings.",
-     "weak_at": "44.1 kHz vocoder gives a slightly synthetic voice; development paused.",
-     "people_say": "Mentioned alongside Resemble Enhance as the older generative option.",
-     "links": {
-      "repo": "https://github.com/haoheliu/voicefixer"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 1409,
-      "updated": "2025-02-17"
      }
     },
     {
@@ -222047,43 +220041,6 @@
      }
     },
     {
-     "name": "NU-Wave 2",
-     "org": "MINDs Lab (maum-ai)",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 1,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "BSD-3-Clause",
-     "released": "2022",
-     "status": "stale",
-     "does": "Diffusion neural upsampler for various input rates up to 48 kHz using bandwidth-conditioned layers.",
-     "good_at": "Small and clean research implementation.",
-     "weak_at": "Slower than GAN approaches; idle since 2023; surpassed by newer models.",
-     "people_say": "Mainly cited as a baseline in newer super-resolution papers.",
-     "links": {
-      "repo": "https://github.com/maum-ai/nuwave2"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "BSD-3-Clause",
-      "stars": 316,
-      "updated": "2023-09-16"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/maum-ai/nuwave2/issues/18",
-       "https://github.com/maum-ai/nuwave2/issues/6",
-       "https://github.com/maum-ai/nuwave2/issues/4"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "ClearerVoice MossFormer2_SR_48K",
      "org": "Alibaba SpeechLab",
      "kind": "neural-model",
@@ -222748,39 +220705,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "HTS-AT",
-     "org": "Chen et al.",
-     "kind": "neural-model",
-     "params": "~30M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022",
-     "status": "stale",
-     "does": "Swin-style hierarchical audio transformer for classification and event detection.",
-     "good_at": "Efficient classification and DESED localisation.",
-     "weak_at": "Single-GPU training; 26 open issues.",
-     "people_say": "Used as the audio encoder in CLAP.",
-     "links": {
-      "repo": "https://github.com/RetroCirce/HTS-Audio-Transformer"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 511,
-      "updated": "2025-09-18"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "HTS-AT is an efficient and light-weight audio transformer with a hierarchical structure and has only 30 million parameters."
-      ],
-      "url": "https://github.com/RetroCirce/HTS-Audio-Transformer"
      }
     }
    ]
@@ -229352,31 +227276,6 @@
        "HeartMuLa: a music language model that generates music conditioned on lyrics and tags with multilingual support covering almost all languages."
       ],
       "url": "https://github.com/HeartMuLa/heartlib"
-     }
-    },
-    {
-     "name": "VISinger2",
-     "org": "academic (zhangyongmao)",
-     "kind": "neural-model",
-     "params": "about 0.1B",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "no licence file",
-     "released": "2022",
-     "status": "stale",
-     "does": "An end-to-end singing synthesis model (VITS-based) enhanced by a digital signal processing synthesiser.",
-     "good_at": "Compact end-to-end research model.",
-     "weak_at": "No licence file, last update 2024, limited tooling compared with DiffSinger.",
-     "people_say": "Mainly cited in papers.",
-     "links": {
-      "repo": "https://github.com/zhangyongmao/VISinger2"
-     },
-     "popularity": {
-      "stars": 357,
-      "updated": "2024-11-04"
      }
     },
     {
@@ -243255,82 +241154,6 @@
       "when_to_use": [
        "The package dso includes the core symbolic optimization algorithms, as well as support for two particular symbolic optimization tasks: (1) _symbolic regression_ (recovering tractable mathematical expressions from an input dataset) and (2) discovering _symbolic policies_ for reinforcement learning environments."
       ]
-     }
-    },
-    {
-     "name": "NeSymReS (Neural Symbolic Regression that Scales)",
-     "org": "Sapienza University of Rome and collaborators (Biggio, Bendinelli et al.)",
-     "kind": "neural-model",
-     "params": "n/a (small transformer)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "A transformer pretrained on millions of synthetic equations that proposes a formula from data points in one pass, with pretrained weights on Hugging Face.",
-     "good_at": "Fast inference once trained, with downloadable weights for small input dimensions.",
-     "weak_at": "Limited to the equation families and sizes it was pretrained on; weak on noisy or high-dimensional data.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales",
-      "hf": "https://huggingface.co/TommasoBendinelli/NeuralSymbolicRegressionThatScales",
-      "paper": "https://arxiv.org/abs/2106.06427"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "mit",
-      "stars": 116,
-      "updated": "2025-09-02",
-      "likes": 1
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/9",
-       "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/2",
-       "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/19",
-       "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/6",
-       "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales/issues/14"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "End-to-end symbolic regression with transformers (E2E)",
-     "org": "Meta AI (FAIR)",
-     "kind": "neural-model",
-     "params": "n/a (transformer, tens of millions)",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-04",
-     "status": "superseded",
-     "does": "A transformer that predicts the whole formula including constants, then refines the constants with a numeric optimiser.",
-     "good_at": "A baseline for pretrained SR models with accessible training code.",
-     "weak_at": "The GitHub repo is archived and has had no push since 2022.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/facebookresearch/symbolicregression",
-      "paper": "https://arxiv.org/abs/2204.10532"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 132,
-      "updated": "2022-11-13"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
      }
     },
     {
@@ -259154,37 +256977,6 @@
       ],
       "checked": "2026-12-04",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "Embedded Topic Model (ETM)",
-     "org": "Adji Dieng, Francisco Ruiz, David Blei",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2019-07",
-     "status": "stale",
-     "does": "Topic model that represents words and topics in an embedding space to cope with big vocabularies.",
-     "good_at": "Interpretable topics with large vocabularies and rare words.",
-     "weak_at": "Reference code untouched since 2023; superseded in practice by embedding-clustering tools.",
-     "people_say": "Most-commented GitHub issues: \"Example Code for Use\" (7 comments); \"Preprocessing\" (7 comments); \"Is that true that a lot of repeated topics appear?\" (7 comments).",
-     "links": {
-      "repo": "https://github.com/adjidieng/ETM",
-      "paper": "https://huggingface.co/papers/1907.04907"
-     },
-     "community_links": [
-      "https://github.com/adjidieng/ETM/issues/4",
-      "https://github.com/adjidieng/ETM/issues/1"
-     ],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 559,
-      "updated": "2023-10-03"
      }
     },
     {
@@ -283424,47 +281216,6 @@
      }
     },
     {
-     "name": "Perceiver IO optical flow",
-     "org": "DeepMind (via Hugging Face transformers)",
-     "kind": "neural-model",
-     "params": "41M",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "General Perceiver IO model applied to flow with no hand-built cost volume; easy to load via transformers.",
-     "good_at": "Simple Hub-native usage.",
-     "weak_at": "Slow and less accurate than RAFT-family models.",
-     "people_say": "Useful as an API example more than as a production model.",
-     "links": {
-      "hf": "https://huggingface.co/deepmind/optical-flow-perceiver"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 722,
-      "licence": "apache-2.0",
-      "likes": 19,
-      "updated": "2024-08-26"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "url": "https://huggingface.co/deepmind/optical-flow-perceiver",
-      "when_to_use": [
-       "Given two images of the same scene (e.g. two consecutive frames of a video), the task is to estimate the 2D displacement for each pixel in the first image.",
-       "You can use the raw model for predicting optical flow between a pair of images."
-      ]
-     }
-    },
-    {
      "name": "CoTracker3",
      "org": "Meta AI",
      "kind": "neural-model",
@@ -286061,40 +283812,6 @@
      }
     },
     {
-     "name": "RTMDet-Ins",
-     "org": "OpenMMLab",
-     "kind": "neural-model",
-     "params": "5M-100M",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-12",
-     "status": "stale",
-     "does": "Real-time instance segmentation from MMDetection with tiny to extra-large sizes; OpenVINO conversions exist.",
-     "good_at": "Fast, permissive licence, MMDetection tooling.",
-     "weak_at": "MMDetection hasn't had a push since 2024-08, so expect dependency friction.",
-     "people_say": "OpenVINO published tiny fp16/int8 builds on HF in 2026.",
-     "links": {
-      "repo": "https://github.com/open-mmlab/mmdetection",
-      "hf": "https://huggingface.co/OpenVINO/rtmdet_inst_tiny-int8-ov"
-     },
-     "popularity": {
-      "licence": "apache-2.0",
-      "stars": 33062,
-      "updated": "2026-11-04",
-      "downloads": 48
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "YOLACT / YOLACT++",
      "org": "UC Davis (dbolya)",
      "kind": "neural-model",
@@ -286130,69 +283847,6 @@
        "A simple, fully convolutional model for real-time instance segmentation."
       ],
       "url": "https://github.com/dbolya/yolact"
-     }
-    },
-    {
-     "name": "SparseInst",
-     "org": "HUST (hustvl)",
-     "kind": "neural-model",
-     "params": "~30M",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Fast query-based instance segmentation in Detectron2.",
-     "good_at": "Speed-accuracy balance for its time; permissive.",
-     "weak_at": "Last update 2023.",
-     "people_say": "The GitHub tracker is the main public discussion.",
-     "links": {
-      "repo": "https://github.com/hustvl/SparseInst"
-     },
-     "popularity": {
-      "licence": "MIT",
-      "stars": 622,
-      "updated": "2023-10-20"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "SparseInst presents a new object representation method, *i.e.*, Instance Activation Maps (IAM), to adaptively highlight informative regions of objects for recognition.",
-       "SparseInst is a conceptually novel, efficient, and fully convolutional framework for real-time instance segmentation.",
-       "In contrast to region boxes or anchors (centers), SparseInst adopts a sparse set of instance activation maps as object representation, to highlight informative regions for each foreground objects."
-      ],
-      "url": "https://github.com/hustvl/SparseInst"
-     }
-    },
-    {
-     "name": "SOLOv2 / CondInst (AdelaiDet)",
-     "org": "University of Adelaide",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Academic-use licence (repo licence shown as non-standard; check before commercial use)",
-     "released": "2020-03",
-     "status": "stale",
-     "does": "Box-free and conditional-convolution instance segmentation methods.",
-     "good_at": "Boundary quality and historical significance.",
-     "weak_at": "Licence and maintenance.",
-     "people_say": "The GitHub tracker is the main public discussion.",
-     "links": {
-      "repo": "https://github.com/aim-uofa/AdelaiDet"
-     },
-     "popularity": {
-      "stars": 3482,
-      "updated": "2024-08-23"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
      }
     },
     {
@@ -286471,31 +284125,6 @@
       "links": [],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "ReDet",
-     "org": "Wuhan University",
-     "kind": "neural-model",
-     "params": "~30M",
-     "footprint_gb": 2.0,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021-01",
-     "status": "stale",
-     "does": "Rotation-equivariant detector for aerial objects (CVPR 2021).",
-     "good_at": "Reference method for rotated detection.",
-     "weak_at": "Old and unmaintained.",
-     "people_say": "The GitHub tracker is the main public discussion.",
-     "links": {
-      "repo": "https://github.com/csuhan/ReDet"
-     },
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 428,
-      "updated": "2022-04-28"
      }
     },
     {
@@ -290268,39 +287897,6 @@
       "links": [],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "nind-denoise",
-     "org": "Benoit Brummer",
-     "kind": "neural-model",
-     "params": "UNet and UtNet",
-     "footprint_gb": 3,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2019",
-     "status": "stale",
-     "does": "Thesis code for denoising photos with a CNN trained on the Natural Image Noise Dataset; UtNet is recommended over the plain U-Net.",
-     "good_at": "Real-photo denoising trained on genuine multi-ISO shots instead of synthetic noise.",
-     "weak_at": "Training needs a large GPU and about 30 GB of data; CPU is slow; no GIMP or darktable plugin in this repo.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/trougnouf/nind-denoise"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "GPL-3.0",
-      "stars": 60,
-      "updated": "2026-05-05"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "Works with the Natural Image Noise Dataset to apply to real photographs, using a UNet network architecture by default."
-      ],
-      "url": "https://github.com/trougnouf/nind-denoise"
      }
     },
     {
@@ -295620,33 +293216,6 @@
      }
     },
     {
-     "name": "understand.ai anonymizer",
-     "org": "understand.ai",
-     "kind": "neural-model",
-     "params": "two segmentation-style networks",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2019",
-     "status": "superseded",
-     "does": "Archived tool that obfuscated faces and licence plates in street-scene images using two detection models.",
-     "good_at": "A reference design for plate and face blurring on driving data.",
-     "weak_at": "Archived and unmaintained since 2022.",
-     "people_say": "Still found in older dataset-release pipelines; newer work uses YuNet, SCRFD or EgoBlur.",
-     "links": {
-      "repo": "https://github.com/understand-ai/anonymizer"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 275,
-      "updated": "2022-04-11"
-     }
-    },
-    {
      "name": "Haar and HOG classical face detectors (OpenCV, dlib)",
      "org": "OpenCV / dlib",
      "kind": "classical-method",
@@ -297214,39 +294783,6 @@
      ]
     },
     {
-     "name": "FireNET and YOLOv5 fire detection repos",
-     "org": "Moses Olafenwa; spacewalk01",
-     "kind": "neural-model",
-     "params": "small CNN; YOLOv5s",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT code (YOLOv5 weights AGPL)",
-     "released": "2019",
-     "status": "stale",
-     "does": "Early open fire detectors for video and camera streams, widely copied in tutorials.",
-     "good_at": "Simple starting points.",
-     "weak_at": "Old frameworks, no smoke class in the original FireNET, unmaintained since 2023-2024.",
-     "people_say": "Still ranked in tutorials but largely replaced by YOLO11-class models.",
-     "links": {
-      "repo": "https://github.com/OlafenwaMoses/FireNET"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 336,
-      "updated": "2023-12-26"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Colour and motion rule-based flame and smoke detection",
      "org": "classical computer vision (Celik, Chen and others)",
      "kind": "classical-method",
@@ -298160,40 +295696,6 @@
      }
     },
     {
-     "name": "GIT base VQAv2 / TextVQA",
-     "org": "Microsoft",
-     "kind": "neural-model",
-     "params": "0.18B",
-     "footprint_gb": 0.8,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2022-12",
-     "status": "stale",
-     "does": "Generative image-to-text transformer fine-tuned on VQAv2 and TextVQA.",
-     "good_at": "Tiny MIT-licensed VQA.",
-     "weak_at": "Old, low download counts, little support.",
-     "people_say": "Rarely discussed now.",
-     "links": {
-      "hf": "https://huggingface.co/microsoft/git-base-vqav2"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 541,
-      "licence": "mit",
-      "likes": 22,
-      "updated": "2024-03-09"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "BLIP-2 (OPT-2.7B, Flan-T5-XL)",
      "org": "Salesforce",
      "kind": "neural-model",
@@ -298336,39 +295838,6 @@
       "licence": "apache-2.0",
       "likes": 46,
       "updated": "2024-04-24"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "LXMERT / VisualBERT VQA heads",
-     "org": "UNC / UCLA (research)",
-     "kind": "neural-model",
-     "params": "0.1-0.2B",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0 / not clearly stated on the Hub",
-     "released": "2019",
-     "status": "superseded",
-     "does": "Region-feature (Faster R-CNN) based VQA transformers from the pre-CLIP era.",
-     "good_at": "Historic baselines only.",
-     "weak_at": "Need an external detector for region features; essentially unused.",
-     "people_say": "",
-     "links": {
-      "hf": "https://huggingface.co/uclanlp/visualbert-vqa"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 154,
-      "likes": 4,
-      "updated": "2021-05-31"
      },
      "buildout": {
       "rules": 2,
@@ -300911,40 +298380,6 @@
      }
     },
     {
-     "name": "NanoDet-Plus",
-     "org": "RangiLyu",
-     "kind": "neural-model",
-     "params": "1.2M-2.4M (0.98 MB int8)",
-     "footprint_gb": 0.02,
-     "runs_on": [
-      "cpu",
-      "phone",
-      "npu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "Ultra-light anchor-free detector, under a megabyte quantized, for mobile and Raspberry Pi class CPUs.",
-     "good_at": "Very small and fast on ARM CPUs.",
-     "weak_at": "Last push August 2024 and surpassed by YOLO nano and RT-DETR small models.",
-     "people_say": "Still cited in embedded projects for its size.",
-     "links": {
-      "repo": "https://github.com/RangiLyu/nanodet"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 6286,
-      "updated": "2024-08-08"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "In NanoDet-Plus, we propose a novel label assignment strategy with a simple assign guidance module (AGM) and a dynamic soft label assigner (DSLA) to solve the optimal label assignment problem in lightweight model training."
-      ],
-      "url": "https://github.com/RangiLyu/nanodet"
-     }
-    },
-    {
      "name": "PaddleDetection (PP-YOLOE, PicoDet, RT-DETR)",
      "org": "Baidu PaddlePaddle",
      "kind": "library",
@@ -301356,61 +298791,6 @@
       "licence": "AGPL-3.0",
       "stars": 1717,
       "updated": "2025-11-18"
-     }
-    },
-    {
-     "name": "YOLOv6 (and YOLOv6Lite)",
-     "org": "Meituan",
-     "kind": "neural-model",
-     "params": "0.55M-140M",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "nvidia",
-      "cpu",
-      "phone"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022-06",
-     "status": "stale",
-     "does": "Industrial-focused single-stage detector with N-L sizes plus very small YOLOv6Lite mobile variants; segmentation added in 2023.",
-     "good_at": "Quantization-friendly; mobile Lite models are tiny.",
-     "weak_at": "No dated update since September 2023; GPL-3.0 copyleft.",
-     "people_say": "Repo has 5.9k stars but 256 open issues, which suggests it is no longer actively triaged.",
-     "links": {
-      "repo": "https://github.com/meituan/YOLOv6"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "GPL-3.0",
-      "stars": 5895,
-      "updated": "2024-08-07"
-     }
-    },
-    {
-     "name": "DAMO-YOLO",
-     "org": "Alibaba DAMO (tinyvision)",
-     "kind": "neural-model",
-     "params": "1.4M-42M",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Detector found by neural architecture search, with Ns, Nm, Nl light models and T to L general models.",
-     "good_at": "Permissive licence and tiny light variants.",
-     "weak_at": "Last dated update April 2023; releases page is empty.",
-     "people_say": "Apache-2.0 is the main reason people choose it over Ultralytics in licence threads; development has stopped.",
-     "links": {
-      "repo": "https://github.com/tinyvision/DAMO-YOLO"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 3195,
-      "updated": "2024-05-25"
      }
     },
     {
@@ -307405,38 +304785,6 @@
      }
     },
     {
-     "name": "DeepCalib",
-     "org": "academic (Bogdan et al.)",
-     "kind": "neural-model",
-     "params": "small CNN",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence stated",
-     "released": "2018",
-     "status": "stale",
-     "does": "CNN that estimates focal length and a distortion parameter for wide field-of-view and fisheye cameras.",
-     "good_at": "Handles fisheye, which most newer models ignore.",
-     "weak_at": "Old, no licence file, built for video frames.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/alexvbogdan/DeepCalib"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 402,
-      "updated": "2025-08-19"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "DeepSingleImageCalibration",
      "org": "ETH Zurich (thesis, Savio)",
      "kind": "neural-model",
@@ -308863,70 +306211,6 @@
      }
     },
     {
-     "name": "LED2-Net",
-     "org": "academic (Wang et al.)",
-     "kind": "neural-model",
-     "params": "ResNet-50 scale",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "Monocular 360 layout estimation with differentiable depth rendering of the layout.",
-     "good_at": "Handles layout as depth so it also gives a room depth map.",
-     "weak_at": "Repo quiet since early 2024.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/fuenwang/LED2-Net"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 115,
-      "updated": "2024-02-03"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "AtlantaNet",
-     "org": "CRS4",
-     "kind": "neural-model",
-     "params": "ResNet-50 scale",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020-08",
-     "status": "stale",
-     "does": "Infers 3D layout from a single 360 image under the Atlanta (non-Manhattan vertical-wall) assumption.",
-     "good_at": "Handles non-Manhattan rooms.",
-     "weak_at": "Dated; limited upkeep.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/crs4/AtlantaNet"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 84,
-      "updated": "2025-02-18"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "HoHoNet",
      "org": "academic (Sun et al.)",
      "kind": "neural-model",
@@ -309870,32 +307154,6 @@
        "SLEAP is an open-source deep-learning based framework for multi-animal pose tracking (Pereira et al., Nature Methods, 2022)."
       ],
       "url": "https://github.com/talmolab/sleap"
-     }
-    },
-    {
-     "name": "AlphaPose",
-     "org": "MVIG-SJTU",
-     "kind": "neural-model",
-     "params": "detector plus pose net (tens of M)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "free for non-commercial use only; commercial use needs a separate agreement from the authors",
-     "released": "2016",
-     "status": "stale",
-     "does": "Multi-person top-down pose estimator and tracker with COCO 17, Halpe 26 and Halpe 136 whole-body keypoint sets, PoseFlow tracking and HybrIK 3D body mesh.",
-     "good_at": "Many keypoint formats including whole-body and crowded scenes; built-in tracking.",
-     "weak_at": "Non-commercial licence; heavy install; newest README news item is from late 2022 so it looks quiet next to RTMPose.",
-     "people_say": "Still cited as a classic baseline, but the licence terms push product builders to RTMPose or ViTPose instead.",
-     "links": {
-      "repo": "https://github.com/MVIG-SJTU/AlphaPose"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 8633,
-      "updated": "2024-05-13"
      }
     }
    ]
@@ -313969,36 +311227,6 @@
      }
     },
     {
-     "name": "cafe_aesthetic",
-     "org": "cafeai",
-     "kind": "neural-model",
-     "params": "BEiT-base fine-tune",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "AGPL-3.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Binary-style classifier trained on about 3.5k real and anime images to drop aesthetically worthless images from a dataset.",
-     "good_at": "Simple dataset filter that errs toward keeping images.",
-     "weak_at": "Small training set; AGPL; very opinionated about manga and sketches.",
-     "people_say": "Author said people download it without knowing why and gave a purpose note: Waifu Diffusion dataset conditioning.",
-     "links": {
-      "hf": "https://huggingface.co/cafeai/cafe_aesthetic"
-     },
-     "community_links": [
-      "https://huggingface.co/cafeai/cafe_aesthetic"
-     ],
-     "popularity": {
-      "downloads": 1552,
-      "licence": "agpl-3.0",
-      "likes": 56,
-      "updated": "2022-11-23"
-     }
-    },
-    {
      "name": "pyiqa (IQA-PyTorch) metrics, including TOPIQ",
      "org": "Chaofeng Chen et al. (NTU S-Lab)",
      "kind": "library",
@@ -314870,33 +312098,6 @@
      "popularity": {
       "stars": 2113,
       "updated": "2024-02-26"
-     }
-    },
-    {
-     "name": "Bumble Private Detector",
-     "org": "Bumble",
-     "kind": "neural-model",
-     "params": "unknown (EfficientNetV2-class)",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-10",
-     "status": "stale",
-     "does": "TensorFlow SavedModel trained to detect lewd images, released by the dating company that built it for unsolicited-photo blurring.",
-     "good_at": "Production-origin model with a permissive licence.",
-     "weak_at": "Repo untouched since late 2023; TensorFlow only; trained for a dating-app context.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/bumble-tech/private-detector"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 1367,
-      "updated": "2023-11-05"
      }
     },
     {
@@ -316297,41 +313498,6 @@
      }
     },
     {
-     "name": "RestoreFormer / RestoreFormer++",
-     "org": "Wenzhe Zhou et al.",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "Transformer that uses cross-attention between degraded features and a learned face dictionary; ++ adds a multi-scale dictionary. MLX, OpenVINO, CoreML and web ports exist.",
-     "good_at": "Permissive licence and strong in its own evaluation; ports to Apple and Intel runtimes.",
-     "weak_at": "Later comparison papers note it can introduce obvious artefacts under heavy degradation; repos untouched since 2024.",
-     "people_say": "Offered as an alternative face model in FaceFusion/ComfyUI chains.",
-     "links": {
-      "repo": "https://github.com/wzhouxiff/RestoreFormerPlusPlus",
-      "paper": "https://arxiv.org/pdf/2201.06374"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 293,
-      "updated": "2024-09-01"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "GPEN",
      "org": "Alibaba DAMO Academy (Yang Tao et al.)",
      "kind": "neural-model",
@@ -316359,38 +313525,6 @@
      "popularity": {
       "stars": 2613,
       "updated": "2026-03-10"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "VQFR",
-     "org": "Tencent ARC",
-     "kind": "neural-model",
-     "params": "tens of millions",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "see repo (no machine-readable licence)",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "Vector-quantised dictionary face restorer (ECCV 2022 oral) that keeps more high-frequency detail than GFPGAN.",
-     "good_at": "Sharper detail than earlier GAN-prior models on mild degradation.",
-     "weak_at": "Artefacts under heavy degradation per later comparisons; not updated since December 2022.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/TencentARC/VQFR"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 355,
-      "updated": "2022-12-15"
      },
      "buildout": {
       "rules": 2,
@@ -338204,51 +335338,6 @@
      }
     },
     {
-     "name": "VQ-BeT and Behavior Transformers",
-     "org": "NYU (Seungjae Lee, Lerrel Pinto et al.)",
-     "kind": "neural-model",
-     "params": "about 40M (LeRobot PushT checkpoint)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "apple",
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2022-06",
-     "status": "stale",
-     "does": "Behaviour-cloning transformers that discretise actions with vector quantization to represent many behaviour modes, with a LeRobot port.",
-     "good_at": "Small, fast multi-modal behaviour cloning.",
-     "weak_at": "Original repos untouched since 2023-2024; the LeRobot version is the practical way to use it.",
-     "people_say": "Mostly discussed in the LeRobot pull request adding it; little independent commentary.",
-     "links": {
-      "hf": "https://huggingface.co/lerobot/vqbet_pusht",
-      "repo": "https://github.com/jayLEE0301/vq_bet_official"
-     },
-     "community_links": [
-      "https://github.com/huggingface/lerobot/pull/166"
-     ],
-     "popularity": {
-      "licence": "apache-2.0",
-      "stars": 221,
-      "updated": "2026-11-30",
-      "downloads": 418,
-      "likes": 5
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/jayLEE0301/vq_bet_official/issues/5",
-       "https://github.com/jayLEE0301/vq_bet_official/issues/4",
-       "https://github.com/jayLEE0301/vq_bet_official/issues/11",
-       "https://github.com/jayLEE0301/vq_bet_official/issues/8",
-       "https://github.com/jayLEE0301/vq_bet_official/issues/6"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "3D Diffusion Policy (DP3)",
      "org": "Tsinghua / Shanghai Qi Zhi (Yanjie Ze et al.)",
      "kind": "neural-model",
@@ -339095,46 +336184,6 @@
      }
     },
     {
-     "name": "MegaPose",
-     "org": "Inria and NVIDIA",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": 8,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Render-and-compare 6D pose estimation of novel objects from an RGB image and a CAD model, with a coarse-to-fine refinement network (CoRL 2022).",
-     "good_at": "Permissively licensed, works on unseen objects with only RGB.",
-     "weak_at": "Slow multi-hypothesis rendering; last updated 2024-12.",
-     "people_say": "Issues are about custom-object predictions where the position looks right but visualisation fails, multiprocessing hangs and render caching.",
-     "links": {
-      "repo": "https://github.com/megapose6d/megapose6d",
-      "paper": "https://arxiv.org/abs/2212.06870"
-     },
-     "community_links": [
-      "https://github.com/megapose6d/megapose6d/issues/12",
-      "https://github.com/megapose6d/megapose6d/issues/66"
-     ],
-     "popularity": {
-      "stars": 380,
-      "updated": "2024-12-12"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/megapose6d/megapose6d/issues/12",
-       "https://github.com/megapose6d/megapose6d/issues/27",
-       "https://github.com/megapose6d/megapose6d/issues/66",
-       "https://github.com/megapose6d/megapose6d/issues/65"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "GigaPose",
      "org": "Inria / ENPC (Van Nguyen Nguyen et al.)",
      "kind": "neural-model",
@@ -339296,44 +336345,6 @@
        "https://github.com/zju3dv/OnePose_Plus_Plus/issues/18",
        "https://github.com/zju3dv/OnePose_Plus_Plus/issues/15",
        "https://github.com/zju3dv/OnePose_Plus_Plus/issues/27"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "Gen6D",
-     "org": "HKU / UPenn (Yuan Liu et al.)",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022-04",
-     "status": "stale",
-     "does": "Model-free 6-DoF pose estimation of unseen objects from RGB using a set of reference images.",
-     "good_at": "No CAD model needed.",
-     "weak_at": "GPL licence; superseded by newer foundation approaches.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/liuyuan-pal/Gen6D"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "GPL-3.0",
-      "stars": 725,
-      "updated": "2025-10-26"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/liuyuan-pal/Gen6D/issues/65",
-       "https://github.com/liuyuan-pal/Gen6D/issues/141",
-       "https://github.com/liuyuan-pal/Gen6D/issues/43",
-       "https://github.com/liuyuan-pal/Gen6D/issues/136",
-       "https://github.com/liuyuan-pal/Gen6D/issues/29"
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
@@ -345522,84 +342533,6 @@
      }
     },
     {
-     "name": "LiveChess2FEN",
-     "org": "David Mallasen",
-     "kind": "neural-model",
-     "params": "small CNN (several variants)",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "AGPL-3.0",
-     "released": "2020",
-     "status": "stale",
-     "does": "A framework that digitises a live game from camera frames: LAPS board detection, then CNN piece classification, with a documented runtime-versus-accuracy trade-off for embedded boards.",
-     "good_at": "Fast piece classifiers chosen for small embedded computers.",
-     "weak_at": "Dated and AGPL-3.0 copyleft.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/davidmallasen/LiveChess2FEN"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "AGPL-3.0",
-      "stars": 96,
-      "updated": "2024-11-19"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/davidmallasen/LiveChess2FEN/pull/16"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "tensorflow_chessbot",
-     "org": "Sameer Ansari (Elucidation)",
-     "kind": "neural-model",
-     "params": "tiny TensorFlow CNN",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2016",
-     "status": "superseded",
-     "does": "An early Reddit chess bot that predicted FEN from screenshots of 2D digital boards.",
-     "good_at": "Historical reference for screenshot-only recognition.",
-     "weak_at": "Cannot read real photos and uses old TensorFlow.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/Elucidation/tensorflow_chessbot"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 567,
-      "updated": "2023-07-25"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [
-       "https://github.com/Elucidation/tensorflow_chessbot/issues/34",
-       "https://github.com/Elucidation/tensorflow_chessbot/issues/41",
-       "https://github.com/Elucidation/tensorflow_chessbot/issues/35",
-       "https://github.com/Elucidation/tensorflow_chessbot/pull/27"
-      ],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "A TensorFlow Convolutional Neural Network algorithm trained on 32x32 grayscale chess tiles predicts chessboards layouts from online chessboard screenshots."
-      ],
-      "url": "https://github.com/Elucidation/tensorflow_chessbot"
-     }
-    },
-    {
      "name": "Community YOLO chess-piece detectors",
      "org": "community (yamero999, NAKSTStudio, dopaul and others)",
      "kind": "neural-model",
@@ -351300,33 +348233,6 @@
      }
     },
     {
-     "name": "OmegaFold",
-     "org": "Helixon",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": null,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "MSA-free single-sequence structure predictor.",
-     "good_at": "Orphan proteins with few homologues, quick runs",
-     "weak_at": "No updates since 2022; overtaken by ESMFold2 and Boltz",
-     "people_say": "Last repo activity is December 2022.",
-     "links": {
-      "repo": "https://github.com/HeliXonProtein/OmegaFold"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 628,
-      "updated": "2022-12-12"
-     }
-    },
-    {
      "name": "ImmuneBuilder (ABodyBuilder2, NanoBodyBuilder2, TCRBuilder2)",
      "org": "Oxford Protein Informatics Group",
      "kind": "neural-model",
@@ -353566,39 +350472,6 @@
      }
     },
     {
-     "name": "scBERT",
-     "org": "Tencent AI Lab",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "BERT-like model for cell-type annotation from scRNA-seq.",
-     "good_at": "Annotation baseline",
-     "weak_at": "No updates since 2023; GPL",
-     "people_say": "Referenced mostly in comparison tables.",
-     "links": {
-      "repo": "https://github.com/TencentAILabHealthcare/scBERT"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "GPL-3.0",
-      "stars": 364,
-      "updated": "2023-12-13"
-     },
-     "excerpt": {
-      "url": "https://github.com/TencentAILabHealthcare/scBERT",
-      "when_not_to_use": [
-       "This tool is for research purpose and not approved for clinical use."
-      ]
-     }
-    },
-    {
      "name": "C2S-Scale Gemma-2 27B (Q4_K_M)",
      "org": "Yale vanDijk lab and Google",
      "kind": "neural-model",
@@ -355673,33 +352546,6 @@
      }
     },
     {
-     "name": "MolGPT",
-     "org": "Devalab",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "Small conditional GPT over SMILES.",
-     "good_at": "Property-conditioned generation baseline",
-     "weak_at": "Old",
-     "people_say": "Baseline in papers.",
-     "links": {
-      "repo": "https://github.com/devalab/molgpt"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 179,
-      "updated": "2023-07-15"
-     }
-    },
-    {
      "name": "GP-MoLFormer",
      "org": "IBM Research",
      "kind": "neural-model",
@@ -356030,67 +352876,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "MoLeR",
-     "org": "Microsoft Research",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "Scaffold-conditioned graph generator.",
-     "good_at": "Motif-based generation",
-     "weak_at": "Repository archived",
-     "people_say": "Archive flag set.",
-     "links": {
-      "repo": "https://github.com/microsoft/molecule-generation"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 327,
-      "updated": "2024-01-04"
-     }
-    },
-    {
-     "name": "GraphINVENT",
-     "org": "AstraZeneca",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020",
-     "status": "stale",
-     "does": "Graph-based generative model.",
-     "good_at": "Graph generation baseline",
-     "weak_at": "Archived",
-     "people_say": "Archived.",
-     "links": {
-      "repo": "https://github.com/MolecularAI/GraphINVENT"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 379,
-      "updated": "2023-03-11"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "GraphINVENT is a platform for graph-based molecular generation using graph neural networks.",
-       "GraphINVENT uses a tiered deep neural network architecture to probabilistically generate new molecules a single bond at a time."
-      ],
-      "url": "https://github.com/MolecularAI/GraphINVENT"
      }
     },
     {
@@ -359989,31 +356774,6 @@
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
      }
-    },
-    {
-     "name": "PubMedCLIP",
-     "org": "Eslami et al. (community release by flaviagiammarino)",
-     "kind": "neural-model",
-     "params": "about 150M (ViT-B/32)",
-     "footprint_gb": 0.7,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "apple",
-      "browser"
-     ],
-     "licence": "MIT",
-     "released": "2021-12",
-     "status": "stale",
-     "does": "CLIP fine-tuned on medical figures and captions from PubMed.",
-     "good_at": "Plain transformers CLIP loading; tiny.",
-     "weak_at": "Older and weaker than BiomedCLIP or MedSigLIP.",
-     "people_say": "About 3 million Hub downloads.",
-     "links": {
-      "hf": "https://hf.co/flaviagiammarino/pubmed-clip-vit-base-patch32",
-      "paper": "https://arxiv.org/abs/2112.13906"
-     },
-     "community_links": []
     },
     {
      "name": "MedSigLIP-448",
@@ -364725,33 +361485,6 @@
      }
     },
     {
-     "name": "Trex",
-     "org": "CUMLSec (Columbia and collaborators)",
-     "kind": "neural-model",
-     "params": "transformer (size not stated)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020-12",
-     "status": "stale",
-     "does": "Transfer-learning transformer over micro-traces of assembly functions for cross-architecture and cross-optimisation similarity.",
-     "good_at": "Uses execution-like micro-traces, which helps across architectures.",
-     "weak_at": "Last push October 2024; research code with heavy preprocessing.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/CUMLSec/trex"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 107,
-      "updated": "2024-10-23"
-     }
-    },
-    {
      "name": "HermesSim",
      "org": "NSSL-SJTU",
      "kind": "neural-model",
@@ -366176,41 +362909,6 @@
        "microsoft/codebert-base"
       ]
      ]
-    },
-    {
-     "name": "codebert-base-finetuned-detect-insecure-code",
-     "org": "community (mrm8488)",
-     "kind": "neural-model",
-     "params": "125M",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "amd",
-      "apple"
-     ],
-     "licence": "not declared on the Hub",
-     "released": "2022-03",
-     "status": "stale",
-     "does": "CodeBERT fine-tuned to classify C functions as insecure; one of the most downloaded older community classifiers.",
-     "good_at": "Quick demo and baseline.",
-     "weak_at": "Old, narrow dataset; no licence shown on the Hub.",
-     "people_say": "Still downloaded by hundreds per month despite its age.",
-     "links": {
-      "hf": "https://huggingface.co/mrm8488/codebert-base-finetuned-detect-insecure-code"
-     },
-     "community_links": [],
-     "popularity": {
-      "downloads": 572,
-      "likes": 37,
-      "updated": "2021-05-20"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-04",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
     },
     {
      "name": "LineVul",
@@ -374594,39 +371292,6 @@
      }
     },
     {
-     "name": "NeuralLog",
-     "org": "LogIntelligence",
-     "kind": "neural-model",
-     "params": "small transformer on BERT embeddings",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "Log anomaly detection without a parsing step: embeds raw log messages with a BERT-style encoder and classifies sequences with a transformer, avoiding parser errors.",
-     "good_at": "Skips template mining and copes with out-of-vocabulary words.",
-     "weak_at": "Supervised (needs labelled anomalies); last pushed mid-2023.",
-     "people_say": "It is a regular comparison baseline in later papers.",
-     "links": {
-      "repo": "https://github.com/LogIntelligence/NeuralLog"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 145,
-      "updated": "2023-06-20"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "NeuralLog extracts the semantic meaning of raw log messages and represents them as semantic vectors."
-      ],
-      "url": "https://github.com/LogIntelligence/NeuralLog"
-     }
-    },
-    {
      "name": "LogLLM",
      "org": "Wei Guan et al. (guanwei49)",
      "kind": "neural-model",
@@ -377334,66 +373999,6 @@
      }
     },
     {
-     "name": "dgaNN",
-     "org": "bfilar",
-     "kind": "neural-model",
-     "params": "small CNN/LSTM variants",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "PyTorch implementations of several deep-learning DGA classifiers.",
-     "good_at": "PyTorch alternative to the Keras models.",
-     "weak_at": "Single-author repo from 2020; GPL-3.0.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/bfilar/dgaNN"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "GPL-3.0",
-      "stars": 4,
-      "updated": "2020-10-23"
-     }
-    },
-    {
-     "name": "hmaccelerate/DGA_Detection",
-     "org": "hmaccelerate",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2018-11",
-     "status": "stale",
-     "does": "DGA detection with classical ML and deep learning, a typical hobby/research baseline under an MIT licence.",
-     "good_at": "Permissive licence for experiments.",
-     "weak_at": "Last pushed in 2019.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/hmaccelerate/DGA_Detection"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 54,
-      "updated": "2019-09-09"
-     },
-     "buildout": {
-      "rules": 2,
-      "links": [],
-      "checked": "2026-12-03",
-      "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
      "name": "Hub BERT DGA fine-tunes",
      "org": "community (victoriamgdln, YangYang-Research, vishnun0027)",
      "kind": "neural-model",
@@ -378067,32 +374672,6 @@
       ],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "URLTran",
-     "org": "bfilar",
-     "kind": "neural-model",
-     "params": "BERT-base scale",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "none declared",
-     "released": "2022",
-     "status": "stale",
-     "does": "A PyTorch and Hugging Face implementation of URLTran: transformers for phishing URL detection.",
-     "good_at": "Shows the transformer approach end to end.",
-     "weak_at": "No licence, last pushed in 2022.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/bfilar/URLTran"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 37,
-      "updated": "2022-08-24"
      }
     },
     {
@@ -382812,59 +379391,6 @@
       "licence": "Apache-2.0",
       "stars": 306,
       "updated": "2024-05-07"
-     }
-    },
-    {
-     "name": "DFDC challenge winner (selimsef)",
-     "org": "community (Selim Seferbekov)",
-     "kind": "neural-model",
-     "params": "ensemble of EfficientNets",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020-06",
-     "status": "stale",
-     "does": "Open solution that won the Facebook Deepfake Detection Challenge using an ensemble of EfficientNet face-crop classifiers.",
-     "good_at": "Documented training and inference code from a famous competition.",
-     "weak_at": "2019-2020 face-swap data; not updated since 2023.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/selimsef/dfdc_deepfake_challenge"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 868,
-      "updated": "2023-02-11"
-     }
-    },
-    {
-     "name": "DMimageDetection",
-     "org": "GRIP-UNINA",
-     "kind": "neural-model",
-     "params": "ResNet-50 class",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Detector for diffusion-model images with a published training and testing pipeline.",
-     "good_at": "Open weights from a respected media-forensics group.",
-     "weak_at": "Tuned to 2022-era diffusion models.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/grip-unina/DMimageDetection"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 242,
-      "updated": "2024-05-30"
      }
     },
     {
@@ -394816,33 +391342,6 @@
      }
     },
     {
-     "name": "Arm ML-Zoo keyword spotting models",
-     "org": "Arm",
-     "kind": "neural-model",
-     "params": "tens of thousands to a few hundred thousand (CNN, DNN, DS-CNN, GRU/LSTM families)",
-     "footprint_gb": 0.0005,
-     "runs_on": [
-      "mcu",
-      "npu"
-     ],
-     "licence": "Apache-2.0 (repository)",
-     "released": "2020",
-     "status": "stale",
-     "does": "Pre-trained int8 TFLite keyword-spotting networks (CNN, DNN and DS-CNN in small/medium/large sizes) derived from Arm's KWS-for-MCU research, ready for Cortex-M and Ethos-U.",
-     "good_at": "A curated set of ready-to-flash KWS networks with documented sizes.",
-     "weak_at": "Fixed word set (Speech Commands); not updated for years.",
-     "people_say": "A reference set cited in chip vendor tutorials.",
-     "links": {
-      "repo": "https://github.com/ARM-software/ML-zoo"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "Apache-2.0",
-      "stars": 264,
-      "updated": "2023-03-31"
-     }
-    },
-    {
      "name": "openWakeWord",
      "org": "David Scripka",
      "kind": "neural-model",
@@ -396051,26 +392550,6 @@
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
      }
-    },
-    {
-     "name": "Mozilla DeepSpeech / Coqui STT",
-     "org": "Mozilla / Coqui",
-     "kind": "neural-model",
-     "params": "about 50M class",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu",
-      "phone"
-     ],
-     "licence": "MPL-2.0",
-     "released": "2017",
-     "status": "superseded",
-     "does": "Early end-to-end CTC recognisers that ran on Raspberry Pi and Android; both projects were wound down and are listed so people recognise the name.",
-     "good_at": "Historic reference; small TFLite builds.",
-     "weak_at": "Unmaintained and well behind current models.",
-     "people_say": "Typically cited today as the thing Moonshine, Vosk and Whisper replaced.",
-     "links": {},
-     "community_links": []
     },
     {
      "name": "faster-whisper",
@@ -398539,34 +395018,6 @@
        "TEN VAD is a real-time voice activity detection system designed for enterprise use, providing accurate frame-level speech activity detection."
       ],
       "url": "https://huggingface.co/TEN-framework/ten-vad"
-     }
-    },
-    {
-     "name": "DTLN (Dual-signal Transformation LSTM Network)",
-     "org": "Nils Westhausen",
-     "kind": "neural-model",
-     "params": "about 1M",
-     "footprint_gb": 0.01,
-     "runs_on": [
-      "cpu",
-      "phone",
-      "mcu"
-     ],
-     "licence": "MIT",
-     "released": "2020-05",
-     "status": "stale",
-     "does": "A real-time speech-enhancement model of roughly one million parameters that runs on a Raspberry Pi and has TFLite and ONNX exports.",
-     "good_at": "Very small noise suppressor that is simple to deploy; quantised TFLite versions run on embedded boards.",
-     "weak_at": "Last code push in 2023; weaker than DeepFilterNet on hard noise.",
-     "people_say": "About 750 stars and 44 open issues, mostly deployment questions; still a common baseline for embedded denoise.",
-     "links": {
-      "repo": "https://github.com/breizhn/DTLN"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "MIT",
-      "stars": 748,
-      "updated": "2023-07-28"
      }
     },
     {
@@ -401973,39 +398424,6 @@
      }
     },
     {
-     "name": "mmFall (4D mmWave radar + variational RNN autoencoder)",
-     "org": "radar-lab (research)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence file detected",
-     "released": "2020",
-     "status": "stale",
-     "does": "Treats a fall as an anomaly in radar point-cloud motion: a hybrid variational RNN autoencoder scores how unlike normal movement the current body motion is.",
-     "good_at": "Trains on normal motion only, which avoids collecting scarce real fall data.",
-     "weak_at": "Research code last updated in 2022 and tied to a specific TI radar.",
-     "people_say": "The repo is mainly a paper companion.",
-     "links": {
-      "repo": "https://github.com/radar-lab/mmfall",
-      "paper": "https://arxiv.org/abs/2003.02386"
-     },
-     "community_links": [],
-     "popularity": {
-      "stars": 156,
-      "updated": "2022-07-27"
-     },
-     "excerpt": {
-      "how_it_works": [
-       "In this paper, we propose mmFall - a novel fall detection system, which comprises of (i) the emerging millimeter-wave (mmWave) radar sensor to collect the human body’s point cloud along with the body centroid, and (ii) a Hybrid Variational RNN AutoEncoder (HVRAE) to compute the anomaly level of the body motion based on the acquired point cloud."
-      ],
-      "url": "https://github.com/radar-lab/mmfall"
-     }
-    },
-    {
      "name": "MMWave radar multi-human tracking and fall detection",
      "org": "community (DarkSZChao)",
      "kind": "neural-model",
@@ -402604,33 +399022,6 @@
      }
     },
     {
-     "name": "TI IWR6843 gesture TinyML projects",
-     "org": "community (gigwegbe)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "cpu",
-      "mcu"
-     ],
-     "licence": "LGPL-2.1 (tinyml repo) and MIT (companion IWR6843 repo)",
-     "released": "2022",
-     "status": "stale",
-     "does": "Data collection scripts and models for gesture recognition on a Texas Instruments mmWave radar, aimed at running small models on microcontrollers.",
-     "good_at": "Shows a full TI radar to TinyML flow including firmware flashing.",
-     "weak_at": "Needs TI mmWave SDK 2.01 and a specific board; stale since early 2023.",
-     "people_say": "",
-     "links": {
-      "repo": "https://github.com/gigwegbe/gesture-recognition-with-mmwave-radar-tinyml"
-     },
-     "community_links": [],
-     "popularity": {
-      "licence": "LGPL-2.1",
-      "stars": 6,
-      "updated": "2023-02-11"
-     }
-    },
-    {
      "name": "OpenRadar (PreSense)",
      "org": "PreSense team",
      "kind": "library",
@@ -402966,34 +399357,6 @@
       "links": [],
       "checked": "2026-12-03",
       "by": "claude-haiku-5-5/b39b302b"
-     }
-    },
-    {
-     "name": "STgram-MFN",
-     "org": "community (liuyoude)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence file detected",
-     "released": "2022",
-     "status": "stale",
-     "does": "Anomalous sound detection that fuses spectral and temporal-gram features and uses a MobileFaceNet to classify machine IDs for self-supervised training on DCASE 2020 data.",
-     "good_at": "A popular, simple stable baseline for the 2020 challenge.",
-     "weak_at": "Last updated 2023, no licence, config tied to the 2020 machine IDs.",
-     "people_say": "GitHub issues are mostly about setting the number of ID classes and dataset layout, which is typical of research code.",
-     "links": {
-      "repo": "https://github.com/liuyoude/STgram-MFN"
-     },
-     "community_links": [
-      "https://github.com/liuyoude/STgram-MFN/issues/8"
-     ],
-     "popularity": {
-      "stars": 109,
-      "updated": "2023-03-28"
      }
     },
     {

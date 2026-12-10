@@ -1579,28 +1579,6 @@
      "community_links": []
     },
     {
-     "name": "Perceiver IO optical flow",
-     "org": "DeepMind (via Hugging Face transformers)",
-     "kind": "neural-model",
-     "params": "41M",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "General Perceiver IO model applied to flow with no hand-built cost volume; easy to load via transformers.",
-     "good_at": "Simple Hub-native usage.",
-     "weak_at": "Slow and less accurate than RAFT-family models.",
-     "people_say": "Useful as an API example more than as a production model.",
-     "links": {
-      "hf": "https://huggingface.co/deepmind/optical-flow-perceiver"
-     },
-     "community_links": []
-    },
-    {
      "name": "CoTracker3",
      "org": "Meta AI",
      "kind": "neural-model",

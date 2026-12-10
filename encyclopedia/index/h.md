@@ -1,6 +1,6 @@
 # H
 
-285 entries. [All letters](../INDEX.md) · [families](../README.md)
+283 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
@@ -130,7 +130,6 @@
 - [hloc (Hierarchical-Localization) with LightGlue](../vision/multi-view-3d-reconstruction.md#hloc-hierarchical-localization-with-lightglue) — Multi-view 3D reconstruction
 - [hls4ml](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#hls4ml) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
 - [hlyn prompt-injection-judge-deberta-70m](../agents-safety/prompt-injection-detection.md#hlyn-prompt-injection-judge-deberta-70m) — Prompt-injection detection
-- [hmaccelerate/DGA_Detection](../security-ops/dga-and-malicious-domain-detection.md#hmacceleratedga_detection) — DGA and malicious-domain detection
 - [HMMER (profile hidden Markov models)](../science-bio-medical/protein-language-models.md#hmmer-profile-hidden-markov-models) — Protein language models
 - [hmmlearn](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#hmmlearn) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [hmmlearn (hidden Markov models)](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#hmmlearn-hidden-markov-models) — Home statistical sensors (Bayesian, filters)
@@ -200,7 +199,6 @@
 - [html5-qrcode](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#html5-qrcode) — Barcode, QR code and machine-readable-zone reading
 - [HTR-VT](../documents-text/handwriting-recognition.md#htr-vt) — Handwriting recognition
 - [HTRflow and Swedish Lion Libre](../documents-text/handwriting-recognition.md#htrflow-and-swedish-lion-libre) — Handwriting recognition
-- [HTS-AT](../speech-audio/sound-event-tagging.md#hts-at) — Sound-event tagging
 - [httpmorph](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#httpmorph) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
 - [HuatuoGPT-3 (8B / 9B / 7B-Pangu)](../mid-size-single-job-llms/medical-llms.md#huatuogpt-3-8b--9b--7b-pangu) — Medical LLMs
 - [Hub BERT DGA fine-tunes](../security-ops/dga-and-malicious-domain-detection.md#hub-bert-dga-fine-tunes) — DGA and malicious-domain detection

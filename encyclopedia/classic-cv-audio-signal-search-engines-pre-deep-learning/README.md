@@ -1,6 +1,6 @@
 # Classic CV, audio signal & search engines (pre-deep-learning)
 
-18 categories · 350 entries · [all families](../README.md)
+18 categories · 347 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -10,8 +10,8 @@
 | [Motion and background-subtraction detection](motion-and-background-subtraction-detection.md) | 19 | mature | Spots what has changed between video frames, either by comparing each frame to a learned model of the static background or by measuring pixel and optical-flow differences. |
 | [Audio fingerprinting](audio-fingerprinting.md) | 12 | mature | Turns audio into compact fingerprints so a short or degraded clip can be matched against a database of known recordings. |
 | [Media segment markers (intros, credits, ads)](media-segment-markers-intros-credits-ads.md) | 17 | moving-fast | Finds the timestamps where a TV episode or movie has an intro, recap, credits, preview or ad break, so players can offer a skip button or cut them out. |
-| [Classic speech recognition (Kaldi-era)](classic-speech-recognition-kaldi-era.md) | 29 | mature | Turns speech into text with pre-transformer pipelines (acoustic model + pronunciation lexicon + n-gram language model + decoder graph) that run in tens of megabytes and let you change the vocabulary or grammar. |
-| [Game-tree search engines (chess, Go)](game-tree-search-engines-chess-go.md) | 43 | mature | Play board games by searching move trees (alpha-beta or Monte Carlo tree search) guided by a small evaluation network or handcrafted rules, and ship with GUI protocols (UCI, GTP) so any front-end can drive them. |
+| [Classic speech recognition (Kaldi-era)](classic-speech-recognition-kaldi-era.md) | 27 | mature | Turns speech into text with pre-transformer pipelines (acoustic model + pronunciation lexicon + n-gram language model + decoder graph) that run in tens of megabytes and let you change the vocabulary or grammar. |
+| [Game-tree search engines (chess, Go)](game-tree-search-engines-chess-go.md) | 42 | mature | Play board games by searching move trees (alpha-beta or Monte Carlo tree search) guided by a small evaluation network or handcrafted rules, and ship with GUI protocols (UCI, GTP) so any front-end can drive them. |
 | [Human-like game engines](human-like-game-engines.md) | 11 | moving-fast | Predict or choose the move a human of a given skill would play, or play at a chosen human strength with human-style mistakes, instead of playing perfectly. |
 | [Puzzle solvers](puzzle-solvers.md) | 15 | mature | Solve logic and combinatorial puzzles (Sudoku, Rubik's Cube, nonograms, crosswords, constraint puzzles) exactly with constraint solvers, SAT, dedicated search algorithms or, rarely, small learned models. |
 | [Pathfinding and classic game AI](pathfinding-and-classic-game-ai.md) | 24 | mature | Move characters and make game decisions with classic algorithms: A* and jump-point search on grids, navigation meshes, steering and collision avoidance, behaviour trees, planners and multi-agent path planning. |

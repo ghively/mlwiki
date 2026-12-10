@@ -1,6 +1,6 @@
 # Gaze tracking
 
-*Family: [Long-tail domains](README.md) · 21 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 20 entries · maturity: moving-fast · researched 2026-12-02*
 
 Estimates where a person is looking, either as a 3D gaze direction (yaw and pitch) from a face or eye image, or as a point on a screen after calibration, or as a target in a scene.
 
@@ -37,7 +37,6 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 | [RT-GENE and RT-BENE](#rt-gene-and-rt-bene) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [UniFace](#uniface) | library | 0.3 GB | ≤16 GB | cpu, nvidia, apple | MIT code (some pretrained weights carry other terms; check the licence page) | active |
 | [UniGaze](#unigaze) | neural-model | 0.5 GB | ≤16 GB | nvidia, cpu | ModelGo Attribution-NonCommercial-ResponsibleAI 2.0 (non-commercial) | active |
-| [gaze-estimation-adas-0002 (OpenVINO Open Model Zoo)](#gaze-estimation-adas-0002-openvino-open-model-zoo) | neural-model | 0.1 GB | ≤16 GB | cpu, npu | Apache-2.0 | stale |
 | [WebGazer.js](#webgazerjs) | library | 0.2 GB | ≤16 GB | browser | GPL-3.0-or-later | stale |
 
 ## Entries
@@ -283,17 +282,6 @@ No permissively licensed, maintained, screen-point webcam gaze model that works 
 - **Links:** [Hugging Face](https://huggingface.co/UniGaze/UniGaze-models) · [Repo](https://github.com/ut-vision/UniGaze) · [Paper](https://arxiv.org/pdf/2502.02307)
 - **Discussion:** [1](https://github.com/ut-vision/UniGaze/issues/1)
 - **Popularity:** 76 GitHub stars · 3 Hugging Face likes · licence on record: other
-
-### gaze-estimation-adas-0002 (OpenVINO Open Model Zoo)
-
-**neural-model** · by Intel · small VGG-like CNN params · needs about 0.1 GB of memory (estimate) · runs on cpu, npu · licence: Apache-2.0 · released 2018-10 · stale
-
-- **What it does:** Takes left-eye crop, right-eye crop and head-pose angles and outputs a 3D gaze vector. The Open Model Zoo is now in maintenance mode as a source of models.
-- **Good at:** Tiny and fast on Intel CPUs and NPUs; clear input and output definitions.
-- **Weak at:** Needs separate face, landmark and head-pose models; no longer a growing zoo.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/openvinotoolkit/open_model_zoo)
-- **Popularity:** 4,446 GitHub stars · licence on record: Apache-2.0
 
 ### WebGazer.js
 

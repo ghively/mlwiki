@@ -1,6 +1,6 @@
 # Ecosystems, hubs & catalogs
 
-30 categories · 392 entries · [all families](../README.md)
+30 categories · 391 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -24,7 +24,7 @@
 | [Rockchip RKNN Model Zoo and RKLLM](rockchip-rknn-model-zoo-and-rkllm.md) | 2 | moving-fast | Vendor toolchains and examples for running vision, speech and small language models on Rockchip RK35xx NPUs found in cheap ARM boards. |
 | [Luxonis OAK and Coral Edge TPU model zoos](luxonis-oak-and-coral-edge-tpu-model-zoos.md) | 3 | mature | Pre-compiled vision models for camera modules (Luxonis OAK) and Google Coral Edge TPU accelerators. |
 | [Microsoft Foundry Local and Windows on-device AI](microsoft-foundry-local-and-windows-on-device-ai.md) | 1 | moving-fast | Microsoft's local runtime and curated catalog that downloads the model variant matching the PC's CPU, GPU or NPU. |
-| [Edge Impulse](edge-impulse.md) | 14 | mature | A hosted studio plus open on-device runtimes for training small sensor, audio and camera models and exporting them as C++ libraries or Linux binaries for microcontrollers and small boards. |
+| [Edge Impulse](edge-impulse.md) | 13 | mature | A hosted studio plus open on-device runtimes for training small sensor, audio and camera models and exporting them as C++ libraries or Linux binaries for microcontrollers and small boards. |
 | [Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)](legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md) | 20 | mature | First-generation collections of pretrained vision, language and speech models that were the default way to fetch weights before Hugging Face, now mostly frozen or archived. |
 | [Home Assistant add-ons and HACS](home-assistant-add-ons-and-hacs.md) | 20 | moving-fast | Models and rule engines packaged as Home Assistant apps (formerly add-ons) and HACS custom integrations so that voice, camera and energy features run locally in a smart home. |
 | [Few-shot camera-state sensors (Local vision)](few-shot-camera-state-sensors-local-vision.md) | 8 | early | Turns a handful of example frames per state (garage door open, car parked, meter reading) into a sensor, without training a big model or sending images to a cloud. |

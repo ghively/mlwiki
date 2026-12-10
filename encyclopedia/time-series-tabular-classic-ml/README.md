@@ -1,6 +1,6 @@
 # Time series, tabular & classic ML
 
-47 categories · 828 entries · [all families](../README.md)
+47 categories · 825 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -29,7 +29,7 @@
 | [Causal inference and uplift modelling (EconML, DoWhy, CausalML)](causal-inference-and-uplift-modelling-econml-dowhy-causalml.md) | 13 | moving-fast | Estimates what would happen if you changed something (a price, a treatment, a campaign) rather than just predicting what usually happens, including who responds most (uplift). |
 | [Synthetic tabular data generation (SDV, CTGAN)](synthetic-tabular-data-generation-sdv-ctgan.md) | 12 | moving-fast | Learns the patterns in a real table (or set of linked tables) and generates new rows that look statistically similar, without copying real people's records. |
 | [Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)](data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md) | 9 | moving-fast | Checks whether the data a deployed model sees today has shifted from what it was trained on, and estimates whether its performance is slipping even when true labels have not arrived yet. |
-| [Symbolic regression and equation discovery (PySR, gplearn, PySINDy)](symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md) | 11 | moving-fast | Searches for a short mathematical formula or a set of differential equations that fits your data, instead of fitting a black-box model. |
+| [Symbolic regression and equation discovery (PySR, gplearn, PySINDy)](symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md) | 9 | moving-fast | Searches for a short mathematical formula or a set of differential equations that fits your data, instead of fitting a black-box model. |
 | [Record linkage and entity resolution (Splink, dedupe, recordlinkage)](record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md) | 10 | mature | Finds records that refer to the same real-world person, company or product across messy tables, and merges duplicates without a shared ID. |
 | [Automated feature engineering (featuretools, tsfresh)](automated-feature-engineering-featuretools-tsfresh.md) | 10 | mature | Automatically builds many candidate input columns from raw tables or time series (aggregates, ratios, statistical summaries) and keeps the useful ones, so a model needs less hand-made feature work. |
 | [Classic statistical forecasting (ARIMA, ETS, Theta)](classic-statistical-forecasting-arima-ets-theta.md) | 25 | mature | Forecasts a time series from its own past using fitted statistical models (exponential smoothing, ARIMA, Theta, decomposition), one model per series, with prediction intervals. |
@@ -46,7 +46,7 @@
 | [Recommender systems](recommender-systems.md) | 32 | mature | Predict which items (films, products, articles, songs) a given user will want, from past ratings, clicks or plays, item content, or session sequences. |
 | [Classic keyword search ranking (BM25)](classic-keyword-search-ranking-bm25.md) | 36 | mature | Rank documents against a keyword query by term frequency, rarity and document length (BM25), with no neural network needed. |
 | [Classic NLP pipelines](classic-nlp-pipelines.md) | 41 | mature | Split text into tokens and sentences, tag parts of speech, find names, dates and PII, detect language, check grammar and extract keywords using small trained taggers, rules and dictionaries rather than a chat-sized language model. |
-| [Topic modelling](topic-modelling.md) | 22 | moving-fast | Discover and label the themes in a pile of documents without predefined categories, either with probabilistic models like LDA or by clustering document embeddings. |
+| [Topic modelling](topic-modelling.md) | 21 | moving-fast | Discover and label the themes in a pile of documents without predefined categories, either with probabilistic models like LDA or by clustering document embeddings. |
 | [Reinforcement learning (agents that learn by trial and error)](reinforcement-learning-agents-that-learn-by-trial-and-error.md) | 39 | moving-fast | Train an agent by letting it act in an environment and rewarding good outcomes, producing small policies for games, control, robotics, bandits and decision problems. |
 | [Evolutionary and black-box optimisation](evolutionary-and-black-box-optimisation.md) | 34 | mature | Search for good settings of a function you can only evaluate (no gradients) using evolution strategies, genetic algorithms, Bayesian optimisation and similar methods. |
 | [Constraint, SAT and optimisation solvers](constraint-sat-and-optimisation-solvers.md) | 24 | mature | Find a provably valid or optimal answer to a precisely stated problem (schedules, routes, packings, logic puzzles, program properties) using exact or heuristic search rather than learned weights. |

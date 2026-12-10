@@ -4052,32 +4052,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "Embedded Topic Model (ETM)",
-     "org": "Adji Dieng, Francisco Ruiz, David Blei",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2019-07",
-     "status": "stale",
-     "does": "Topic model that represents words and topics in an embedding space to cope with big vocabularies.",
-     "good_at": "Interpretable topics with large vocabularies and rare words.",
-     "weak_at": "Reference code untouched since 2023; superseded in practice by embedding-clustering tools.",
-     "people_say": "Most-commented GitHub issues (read this pass): \"Example Code for Use\" (7 comments); \"Preprocessing\" (7 comments); \"Is that true that a lot of repeated topics appear?\" (7 comments).",
-     "links": {
-      "repo": "https://github.com/adjidieng/ETM",
-      "paper": "https://huggingface.co/papers/1907.04907"
-     },
-     "community_links": [
-      "https://github.com/adjidieng/ETM/issues/4",
-      "https://github.com/adjidieng/ETM/issues/1"
-     ]
-    },
-    {
      "name": "pyLDAvis",
      "org": "Ben Mabey and community",
      "kind": "library",

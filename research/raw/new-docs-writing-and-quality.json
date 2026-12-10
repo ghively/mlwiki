@@ -218,29 +218,6 @@
      "community_links": []
     },
     {
-     "name": "TransQuest",
-     "org": "community (Tharindu Ranasinghe, academic)",
-     "kind": "neural-model",
-     "params": "XLM-R base/large encoders",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2020-03",
-     "status": "stale",
-     "does": "Transformer QE framework from the 2020 WMT winner: MonoTransQuest and SiameseTransQuest for sentence-level scores, MicroTransQuest for word-level error tags. Pretrained models exist for about fifteen language pairs.",
-     "good_at": "Permissive licence and word-level QE output in an open package.",
-     "weak_at": "Last commit in 2023; per-language-pair models rather than one multilingual model; behind current COMET and MetricX models.",
-     "people_say": "No threads found; the repo has almost no open issues.",
-     "links": {
-      "hf": "https://huggingface.co/TransQuest/monotransquest-da-multilingual",
-      "repo": "https://github.com/TharinduDR/TransQuest"
-     },
-     "community_links": []
-    },
-    {
      "name": "OpenKiwi",
      "org": "Unbabel",
      "kind": "neural-model",
@@ -1071,28 +1048,6 @@
      "people_say": "No threads read.",
      "links": {
       "hf": "https://huggingface.co/textdetox/xlmr-large-toxicity-classifier-v2"
-     },
-     "community_links": []
-    },
-    {
-     "name": "MUSS",
-     "org": "Meta (FAIR)",
-     "kind": "neural-model",
-     "params": "BART-large based (English, French, Spanish, Portuguese)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "CC-BY-NC, non-commercial",
-     "released": "2021-04",
-     "status": "superseded",
-     "does": "Unsupervised multilingual sentence simplification trained on mined paraphrases, with controllable simplification parameters.",
-     "good_at": "Simplification in four languages without parallel data.",
-     "weak_at": "Repository archived in October 2023; non-commercial; pre-LLM approach.",
-     "people_say": "No threads read.",
-     "links": {
-      "repo": "https://github.com/facebookresearch/muss"
      },
      "community_links": []
     },

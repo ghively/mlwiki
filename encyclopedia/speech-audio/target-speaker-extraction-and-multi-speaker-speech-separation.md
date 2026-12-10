@@ -1,6 +1,6 @@
 # Target-speaker extraction and multi-speaker speech separation
 
-*Family: [Speech & audio](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-02*
 
 Splits overlapping voices into separate tracks (separation), or pulls out one chosen person's voice using an enrollment clip, video or other cue (target-speaker extraction).
 
@@ -28,7 +28,6 @@ No pretrained target-speaker extraction model with a one-line install and clear 
 | [TIGER](#tiger) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 on the Hub, MIT in the repo | active |
 | [WeSep](#wesep) | library | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [TD-SpeakerBeam and SpeakerBeam](#td-speakerbeam-and-speakerbeam) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 on ESPnet-hosted checkpoints; BUT repo licence not detected | stale |
-| [VoiceFilter (community implementations)](#voicefilter-community-implementations) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 
 ## Entries
 
@@ -159,17 +158,6 @@ No pretrained target-speaker extraction model with a one-line install and clear 
 - **Links:** [Hugging Face](https://huggingface.co/espnet/Wangyou_Zhang_librimix_train_enh_tse_td_speakerbeam_raw) · [Repo](https://github.com/BUTSpeechFIT/speakerbeam)
 - **Popularity:** 158 GitHub stars · 1 Hugging Face likes · 64 recent downloads · licence on record: cc-by-4.0
 - **Discussions that name it:** [1](https://github.com/BUTSpeechFIT/speakerbeam/issues/2) · [2](https://github.com/BUTSpeechFIT/speakerbeam/issues/1) · [3](https://github.com/BUTSpeechFIT/speakerbeam/issues/3)
-
-### VoiceFilter (community implementations)
-
-**neural-model** · by Google method; reimplementation by nguyenvulebinh · small params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2022-11 · stale
-
-- **What it does:** Open reimplementation of Google's VoiceFilter, which conditions on a speaker embedding to extract one voice.
-- **Good at:** Simple speaker-embedding-conditioned baseline.
-- **Weak at:** No official Google weights; small community repos.
-- **Research note (no link, unverified):** Hundreds of downloads only.
-- **Links:** [Hugging Face](https://huggingface.co/nguyenvulebinh/voice-filter)
-- **Popularity:** 5 Hugging Face likes · 349 recent downloads · licence on record: apache-2.0
 
 ## Where to watch
 

@@ -436,29 +436,6 @@
      "community_links": []
     },
     {
-     "name": "StyTR-2",
-     "org": "CASIA and collaborators (Yingying Deng et al.)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "not stated on the repository page",
-     "released": "2022",
-     "status": "stale",
-     "does": "CVPR 2022 transformer style transfer with separate content and style encoders and a transformer decoder, aimed at keeping content structure and avoiding the content leak seen in CNN methods.",
-     "good_at": "Better content preservation than AdaIN-style methods in the authors' comparisons.",
-     "weak_at": "Weights hosted on Google Drive, pinned to Python 3.6 and PyTorch 1.4, no stated licence, 21 open issues.",
-     "people_say": "Used as a comparison baseline in later papers; the repo has 444 stars and no recent changes visible.",
-     "links": {
-      "repo": "https://github.com/diyiiyiii/StyTR-2",
-      "paper": "https://arxiv.org/abs/2105.14576"
-     },
-     "community_links": []
-    },
-    {
      "name": "AnimeGANv2 (PyTorch port)",
      "org": "community (bryandlee), after Asher Chan",
      "kind": "neural-model",

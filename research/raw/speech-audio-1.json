@@ -4175,28 +4175,6 @@
      ]
     },
     {
-     "name": "Mycroft Precise",
-     "org": "Mycroft AI (community)",
-     "kind": "neural-model",
-     "params": "small GRU",
-     "footprint_gb": 0.01,
-     "runs_on": [
-      "cpu",
-      "phone"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018",
-     "status": "stale",
-     "does": "A GRU-based wake-word listener trained from recordings; last pushed in November 2023.",
-     "good_at": "Historic Linux and Raspberry Pi wake-word option.",
-     "weak_at": "Unmaintained; needs hundreds of recordings to train.",
-     "people_say": "No fresh threads; listed in guides as legacy.",
-     "links": {
-      "repo": "https://github.com/MycroftAI/mycroft-precise"
-     },
-     "community_links": []
-    },
-    {
      "name": "Hugging Face wake-word fine-tunes (WakeHuBERT, Reachy wake)",
      "org": "community (TigreGotico, Pollen Robotics and others)",
      "kind": "neural-model",

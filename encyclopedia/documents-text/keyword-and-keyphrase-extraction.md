@@ -1,6 +1,6 @@
 # Keyword and keyphrase extraction
 
-*Family: [Documents & text](README.md) · 20 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 19 entries · maturity: mature · researched 2026-12-02*
 
 Pulls the handful of words or short phrases that best summarise a document, either by statistics and graphs over the text or by small neural encoders and seq2seq models.
 
@@ -30,7 +30,6 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 | [EmbedRank (Swisscom)](#embedrank-swisscom) | library | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 | [KeyBART](#keybart) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
 | [KeyPhraseTransformer](#keyphrasetransformer) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT | stale |
-| [ml6team keyphrase-extraction-distilbert-inspec](#ml6team-keyphrase-extraction-distilbert-inspec) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | stale |
 | [ml6team keyphrase-extraction-kbir-inspec](#ml6team-keyphrase-extraction-kbir-inspec) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT | stale |
 | [ml6team keyphrase-generation-t5-small-inspec](#ml6team-keyphrase-generation-t5-small-inspec) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | stale |
 | [pke (Python Keyphrase Extraction)](#pke-python-keyphrase-extraction) | library | 0.2 GB | ≤16 GB | cpu | GPL-3.0 | stale |
@@ -193,18 +192,6 @@ No maintained, permissively licensed, long-context keyphrase generator that also
 - **Research note (no link, unverified):** Low usage; listed as an older alternative to KeyBERT.
 - **Links:** [Hugging Face](https://huggingface.co/snrspeaks/KeyPhraseTransformer)
 - **Popularity:** 9 Hugging Face likes · 468 recent downloads · licence on record: mit
-
-### ml6team keyphrase-extraction-distilbert-inspec
-
-**neural-model** · by ML6 · about 66M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: MIT · released 2022-03 · stale
-
-- **What it does:** Smaller DistilBERT version of the same token-classification keyphrase tagger, with KPTimes and OpenKP variants for news and web text.
-- **Good at:** CPU-friendly tagging when KBIR is too heavy; news and web variants exist.
-- **Weak at:** Lower quality than KBIR; same short-text and 512-token limits.
-- **Research note (no link, unverified):** Used as the lightweight fallback in the same family.
-- **Links:** [Hugging Face](https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec)
-- **Popularity:** 31 Hugging Face likes · 1,802 recent downloads · licence on record: mit
-- **How it works, from the project's page** (picked by a model, not rewritten): “This model uses distilbert as its base model and fine-tunes it on the Inspec dataset.” [source](https://huggingface.co/ml6team/keyphrase-extraction-distilbert-inspec)
 
 ### ml6team keyphrase-extraction-kbir-inspec
 

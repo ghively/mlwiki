@@ -271,28 +271,6 @@
      "community_links": []
     },
     {
-     "name": "OmegaFold",
-     "org": "Helixon",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": null,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "MSA-free single-sequence structure predictor.",
-     "good_at": "Orphan proteins with few homologues, quick runs",
-     "weak_at": "No updates since 2022; overtaken by ESMFold2 and Boltz",
-     "people_say": "Last repo activity is December 2022.",
-     "links": {
-      "repo": "https://github.com/HeliXonProtein/OmegaFold"
-     },
-     "community_links": []
-    },
-    {
      "name": "ImmuneBuilder (ABodyBuilder2, NanoBodyBuilder2, TCRBuilder2)",
      "org": "Oxford Protein Informatics Group",
      "kind": "neural-model",
@@ -1623,28 +1601,6 @@
       "repo": "https://github.com/snap-stanford/GEARS"
      },
      "community_links": []
-    },
-    {
-     "name": "scBERT",
-     "org": "Tencent AI Lab",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "BERT-like model for cell-type annotation from scRNA-seq.",
-     "good_at": "Annotation baseline",
-     "weak_at": "No updates since 2023; GPL",
-     "people_say": "Referenced mostly in comparison tables.",
-     "links": {
-      "repo": "https://github.com/TencentAILabHealthcare/scBERT"
-     },
-     "community_links": []
     }
    ],
    "watch": [
@@ -2869,28 +2825,6 @@
      "community_links": []
     },
     {
-     "name": "MolGPT",
-     "org": "Devalab",
-     "kind": "neural-model",
-     "params": "not stated",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "Small conditional GPT over SMILES.",
-     "good_at": "Property-conditioned generation baseline",
-     "weak_at": "Old",
-     "people_say": "Baseline in papers.",
-     "links": {
-      "repo": "https://github.com/devalab/molgpt"
-     },
-     "community_links": []
-    },
-    {
      "name": "GP-MoLFormer",
      "org": "IBM Research",
      "kind": "neural-model",
@@ -3087,50 +3021,6 @@
       "https://github.com/zjunlp/MolGen/issues/29"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "MoLeR",
-     "org": "Microsoft Research",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "Scaffold-conditioned graph generator.",
-     "good_at": "Motif-based generation",
-     "weak_at": "Repository archived",
-     "people_say": "Archive flag set.",
-     "links": {
-      "repo": "https://github.com/microsoft/molecule-generation"
-     },
-     "community_links": []
-    },
-    {
-     "name": "GraphINVENT",
-     "org": "AstraZeneca",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020",
-     "status": "stale",
-     "does": "Graph-based generative model.",
-     "good_at": "Graph generation baseline",
-     "weak_at": "Archived",
-     "people_say": "Archived.",
-     "links": {
-      "repo": "https://github.com/MolecularAI/GraphINVENT"
-     },
-     "community_links": []
     },
     {
      "name": "GB-GA (graph genetic algorithm)",

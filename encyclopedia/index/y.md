@@ -1,6 +1,6 @@
 # Y
 
-67 entries. [All letters](../INDEX.md) · [families](../README.md)
+65 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [yahoo/open_nsfw](../vision/nsfw-image-detection.md#yahooopen_nsfw) — NSFW image detection
 - [YAKE](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#yake) — Bookmark and note auto-tagging
@@ -42,9 +42,7 @@
 - [YOLOv10 and YOLOv12 (academic forks)](../vision/object-detection.md#yolov10-and-yolov12-academic-forks) — Object detection
 - [yolov11n-car-damage](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#yolov11n-car-damage) — Car damage and vehicle diagnostics
 - [YOLOv13](../vision/object-detection.md#yolov13) — Object detection
-- [YOLOv5 custom learning block](../ecosystems-hubs-catalogs/edge-impulse.md#yolov5-custom-learning-block) — Edge Impulse
 - [YOLOv5-seg](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#yolov5-seg) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
-- [YOLOv6 (and YOLOv6Lite)](../vision/object-detection.md#yolov6-and-yolov6lite) — Object detection
 - [YOLOv8 building and solar-panel segmenters](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#yolov8-building-and-solar-panel-segmenters) — Aerial building and feature segmentation
 - [YOLOv8 human detection (thermal)](../vision/thermal-and-infrared-image-analysis.md#yolov8-human-detection-thermal) — Thermal and infrared image analysis
 - [YOLOv8-face / YOLO5Face](../vision/visual-anonymisation-and-redaction.md#yolov8-face--yolo5face) — Visual anonymisation and redaction

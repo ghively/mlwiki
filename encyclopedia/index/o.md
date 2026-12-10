@@ -1,6 +1,6 @@
 # O
 
-475 entries. [All letters](../INDEX.md) · [families](../README.md)
+472 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Oasis 500M (Open-Oasis)](../robotics-games-simulation/world-models-and-interactive-video.md#oasis-500m-open-oasis) — World models and interactive video
 - [OBBDetection](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#obbdetection) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
@@ -85,7 +85,6 @@
 - [OlympicCoder-32B (Q4_K_M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#olympiccoder-32b-q4_k_m) — Competitive-programming reasoners (14B and under, RL-trained)
 - [OlympicCoder-7B](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#olympiccoder-7b) — Competitive-programming reasoners (14B and under, RL-trained)
 - [OmDet-Turbo](../vision/open-vocabulary-detection.md#omdet-turbo) — Open-vocabulary detection
-- [OmegaFold](../science-bio-medical/protein-structure-and-complex-prediction.md#omegafold) — Protein structure and complex prediction
 - [OminiControl](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#ominicontrol) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [OMNI-DC](../vision/depth-completion-and-lidar-prompted-depth.md#omni-dc) — Depth completion and LiDAR-prompted depth
 - [OmniAvatar](../generation-image-3d-animation/portrait-animation.md#omniavatar) — Portrait animation
@@ -110,7 +109,6 @@
 - [OmniSQL (7B, 14B)](../documents-text/table-question-answering-legacy.md#omnisql-7b-14b) — Table question answering (legacy)
 - [OmniSQL-32B (Q4_K_M)](../documents-text/text-to-sql.md#omnisql-32b-q4_k_m) — Text-to-SQL
 - [OmniSVG 1.1 (4B)](../generation-image-3d-animation/image-to-vector-svg.md#omnisvg-11-4b) — Image to vector (SVG)
-- [OmniTab](../documents-text/table-question-answering-legacy.md#omnitab) — Table question answering (legacy)
 - [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice) — Voice cloning and expressive speech
 - [OmniXAI](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#omnixai) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [Omnizart](../long-tail-domains/chord-recognition.md#omnizart) — Chord recognition
@@ -303,7 +301,6 @@
 - [OpenPCDet](../vision/3d-lidar-object-detection.md#openpcdet) — 3D lidar object detection
 - [OpenPCDet and mmdetection3d](../retrieval-embeddings/3d-point-cloud-encoders.md#openpcdet-and-mmdetection3d) — 3D point-cloud encoders
 - [openpie-0.6](../robotics-games-simulation/robot-vision-language-action-policies.md#openpie-06) — Robot vision-language-action policies
-- [OpenPifPaf](../long-tail-domains/exercise-pose-and-rep-counting.md#openpifpaf) — Exercise pose and rep counting
 - [openpilot driving models](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#openpilot-driving-models) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
 - [OpenPose](../long-tail-domains/exercise-pose-and-rep-counting.md#openpose) — Exercise pose and rep counting
 - [OpenPose](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#openpose) — 3D human pose, mesh recovery and markerless motion capture

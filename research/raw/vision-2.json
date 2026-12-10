@@ -2892,28 +2892,6 @@
      "community_links": []
     },
     {
-     "name": "DeepCalib",
-     "org": "academic (Bogdan et al.)",
-     "kind": "neural-model",
-     "params": "small CNN",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "no licence stated",
-     "released": "2018",
-     "status": "stale",
-     "does": "CNN that estimates focal length and a distortion parameter for wide field-of-view and fisheye cameras.",
-     "good_at": "Handles fisheye, which most newer models ignore.",
-     "weak_at": "Old, no licence file, built for video frames.",
-     "people_say": "No thread read for this entry.",
-     "links": {
-      "repo": "https://github.com/alexvbogdan/DeepCalib"
-     },
-     "community_links": []
-    },
-    {
      "name": "DeepSingleImageCalibration",
      "org": "ETH Zurich (thesis, Savio)",
      "kind": "neural-model",
@@ -3850,48 +3828,6 @@
       "https://github.com/zhijieshen-bjtu/DOPNet/issues/1"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "LED2-Net",
-     "org": "academic (Wang et al.)",
-     "kind": "neural-model",
-     "params": "ResNet-50 scale",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "Monocular 360 layout estimation with differentiable depth rendering of the layout.",
-     "good_at": "Handles layout as depth so it also gives a room depth map.",
-     "weak_at": "Repo quiet since early 2024.",
-     "people_say": "No thread read for this entry.",
-     "links": {
-      "repo": "https://github.com/fuenwang/LED2-Net"
-     },
-     "community_links": []
-    },
-    {
-     "name": "AtlantaNet",
-     "org": "CRS4",
-     "kind": "neural-model",
-     "params": "ResNet-50 scale",
-     "footprint_gb": 1.5,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020-08",
-     "status": "stale",
-     "does": "Infers 3D layout from a single 360 image under the Atlanta (non-Manhattan vertical-wall) assumption.",
-     "good_at": "Handles non-Manhattan rooms.",
-     "weak_at": "Dated; limited upkeep.",
-     "people_say": "No thread read for this entry.",
-     "links": {
-      "repo": "https://github.com/crs4/AtlantaNet"
-     },
-     "community_links": []
     },
     {
      "name": "HoHoNet",

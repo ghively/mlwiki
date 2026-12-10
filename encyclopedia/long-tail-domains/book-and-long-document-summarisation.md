@@ -1,6 +1,6 @@
 # Book and long-document summarisation
 
-*Family: [Long-tail domains](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
 
 Condenses very long text (chapters, books, reports) into a shorter summary that keeps the main points, using chunking workflows, long-context models or extractive ranking.
 
@@ -34,8 +34,6 @@ No small open model purpose-built and trained for faithful book-length abstracti
 | [BooookScore workflows (hierarchical merging and incremental updating)](#booookscore-workflows-hierarchical-merging-and-incremental-updating) | library | ? | ? | cpu | MIT | stale |
 | [led-large-book-summary](#led-large-book-summary) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 and BSD-3-Clause | stale |
 | [long-t5-tglobal-base-16384-book-summary](#long-t5-tglobal-base-16384-book-summary) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 and BSD-3-Clause (dual tags on the card) | stale |
-| [long-t5-tglobal-xl-16384-book-summary](#long-t5-tglobal-xl-16384-book-summary) | neural-model | 3.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 and BSD-3-Clause | stale |
-| [pegasus-x-large-book-summary](#pegasus-x-large-book-summary) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 and BSD-3-Clause | stale |
 
 ## Entries
 
@@ -238,29 +236,6 @@ No small open model purpose-built and trained for faithful book-length abstracti
 - **Links:** [Hugging Face](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary)
 - **Discussion:** [1](https://huggingface.co/pszemraj/long-t5-tglobal-base-16384-book-summary/discussions/23)
 - **Popularity:** 136 Hugging Face likes · 479 recent downloads · licence on record: apache-2.0
-
-### long-t5-tglobal-xl-16384-book-summary
-
-**neural-model** · by community (pszemraj) · 2.85B params · needs about 3.5 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 and BSD-3-Clause · released 2022-11 · stale
-
-- **What it does:** Largest LongT5 book-summary model; an 8-bit version is also published to cut memory.
-- **Good at:** Better writing than the base size when you have the memory.
-- **Weak at:** Slow; the same transformers-version caveats.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/pszemraj/long-t5-tglobal-xl-16384-book-summary)
-- **Popularity:** 20 Hugging Face likes · 106 recent downloads · licence on record: apache-2.0
-
-### pegasus-x-large-book-summary
-
-**neural-model** · by community (pszemraj) · 569M params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 and BSD-3-Clause · released 2022-09 · stale
-
-- **What it does:** PEGASUS-X fine-tuned on BookSum for SparkNotes-style summaries of arbitrary long text.
-- **Good at:** Long inputs on a single GPU.
-- **Weak at:** The card suggests trying it in Colab because of size; old base.
-- **Research note (no link, unverified):** The author recommends it as an alternative when the LongT5 model misbehaves.
-- **Links:** [Hugging Face](https://huggingface.co/pszemraj/pegasus-x-large-book-summary)
-- **Family** (as declared on Hugging Face): fine-tuned from [google/pegasus-x-large](https://huggingface.co/google/pegasus-x-large)
-- **Popularity:** 37 Hugging Face likes · 172 recent downloads · licence on record: apache-2.0
 
 ## Where to watch
 

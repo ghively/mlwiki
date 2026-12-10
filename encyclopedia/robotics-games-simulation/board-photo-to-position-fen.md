@@ -1,6 +1,6 @@
 # Board photo to position (FEN)
 
-*Family: [Robotics, games & simulation](README.md) · 8 entries · maturity: mature · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 6 entries · maturity: mature · researched 2026-12-02*
 
 Looks at a photograph or screenshot of a chessboard and outputs the position as FEN notation that an engine can analyse.
 
@@ -24,8 +24,6 @@ No permissively licensed (MIT or Apache) single-model photo-to-FEN checkpoint ma
 | [Classic computer-vision board localisation (OpenCV homography, Hough lines and LAPS)](#classic-computer-vision-board-localisation-opencv-homography-hough-lines-and-laps) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, browser, mcu | Apache-2.0 (OpenCV) | maintained |
 | [Community YOLO chess-piece detectors](#community-yolo-chess-piece-detectors) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, phone | mixed: Apache-2.0 (yamero999 YOLO11n), AGPL-3.0 (NAKSTStudio YOLOv8m, surawut YOLO11), unstated on dopaul models | active |
 | [chesscog](#chesscog) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [LiveChess2FEN](#livechess2fen) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | stale |
-| [tensorflow_chessbot](#tensorflow_chessbot) | neural-model | 0.2 GB | ≤16 GB | cpu | MIT | superseded |
 
 ## Entries
 
@@ -104,29 +102,6 @@ No permissively licensed (MIT or Apache) single-model photo-to-FEN checkpoint ma
 - **Popularity:** 151 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “The goal of this project is to develop a system that is able to map a photo of a chess position to a structured format that can be understood by chess engines, such as the widely-used Forsyth–Edwards Notation (FEN).” [source](https://github.com/georg-wolflein/chesscog)
 - **Discussions that name it:** [1](https://github.com/georg-wolflein/chesscog/issues/20) · [2](https://github.com/georg-wolflein/chesscog/issues/21) · [3](https://github.com/georg-wolflein/chesscog/issues/17) · [4](https://github.com/georg-wolflein/chesscog/issues/26) · [5](https://github.com/georg-wolflein/chesscog/issues/18)
-
-### LiveChess2FEN
-
-**neural-model** · by David Mallasen · small CNN (several variants) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: AGPL-3.0 · released 2020 · stale
-
-- **What it does:** A framework that digitises a live game from camera frames: LAPS board detection, then CNN piece classification, with a documented runtime-versus-accuracy trade-off for embedded boards.
-- **Good at:** Fast piece classifiers chosen for small embedded computers.
-- **Weak at:** Dated and AGPL-3.0 copyleft.
-- **Links:** [Repo](https://github.com/davidmallasen/LiveChess2FEN)
-- **Popularity:** 96 GitHub stars · licence on record: AGPL-3.0
-- **Discussions that name it:** [1](https://github.com/davidmallasen/LiveChess2FEN/pull/16)
-
-### tensorflow_chessbot
-
-**neural-model** · by Sameer Ansari (Elucidation) · tiny TensorFlow CNN params · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: MIT · released 2016 · superseded
-
-- **What it does:** An early Reddit chess bot that predicted FEN from screenshots of 2D digital boards.
-- **Good at:** Historical reference for screenshot-only recognition.
-- **Weak at:** Cannot read real photos and uses old TensorFlow.
-- **Links:** [Repo](https://github.com/Elucidation/tensorflow_chessbot)
-- **Popularity:** 567 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “A TensorFlow Convolutional Neural Network algorithm trained on 32x32 grayscale chess tiles predicts chessboards layouts from online chessboard screenshots.” [source](https://github.com/Elucidation/tensorflow_chessbot)
-- **Discussions that name it:** [1](https://github.com/Elucidation/tensorflow_chessbot/issues/34) · [2](https://github.com/Elucidation/tensorflow_chessbot/issues/41) · [3](https://github.com/Elucidation/tensorflow_chessbot/issues/35) · [4](https://github.com/Elucidation/tensorflow_chessbot/pull/27)
 
 ## Where to watch
 

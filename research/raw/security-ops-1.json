@@ -441,28 +441,6 @@
      ]
     },
     {
-     "name": "NeuralLog",
-     "org": "LogIntelligence",
-     "kind": "neural-model",
-     "params": "small transformer on BERT embeddings",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "Log anomaly detection without a parsing step: embeds raw log messages with a BERT-style encoder and classifies sequences with a transformer, avoiding parser errors.",
-     "good_at": "Skips template mining and copes with out-of-vocabulary words.",
-     "weak_at": "Supervised (needs labelled anomalies); last pushed mid-2023.",
-     "people_say": "No community thread read; it is a regular comparison baseline in later papers.",
-     "links": {
-      "repo": "https://github.com/LogIntelligence/NeuralLog"
-     },
-     "community_links": []
-    },
-    {
      "name": "LogLLM",
      "org": "Wei Guan et al. (guanwei49)",
      "kind": "neural-model",
@@ -2091,50 +2069,6 @@
      "community_links": []
     },
     {
-     "name": "dgaNN",
-     "org": "bfilar",
-     "kind": "neural-model",
-     "params": "small CNN/LSTM variants",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2020-10",
-     "status": "stale",
-     "does": "PyTorch implementations of several deep-learning DGA classifiers.",
-     "good_at": "PyTorch alternative to the Keras models.",
-     "weak_at": "Single-author repo from 2020; GPL-3.0.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/bfilar/dgaNN"
-     },
-     "community_links": []
-    },
-    {
-     "name": "hmaccelerate/DGA_Detection",
-     "org": "hmaccelerate",
-     "kind": "neural-model",
-     "params": "small",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2018-11",
-     "status": "stale",
-     "does": "DGA detection with classical ML and deep learning, a typical hobby/research baseline under an MIT licence.",
-     "good_at": "Permissive licence for experiments.",
-     "weak_at": "Last pushed in 2019.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/hmaccelerate/DGA_Detection"
-     },
-     "community_links": []
-    },
-    {
      "name": "Hub BERT DGA fine-tunes",
      "org": "community (victoriamgdln, YangYang-Research, vishnun0027)",
      "kind": "neural-model",
@@ -2545,28 +2479,6 @@
      "people_say": "No thread read.",
      "links": {
       "repo": "https://github.com/Antimalweb/URLNet"
-     },
-     "community_links": []
-    },
-    {
-     "name": "URLTran",
-     "org": "bfilar",
-     "kind": "neural-model",
-     "params": "BERT-base scale",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "none declared",
-     "released": "2022",
-     "status": "stale",
-     "does": "A PyTorch and Hugging Face implementation of URLTran: transformers for phishing URL detection.",
-     "good_at": "Shows the transformer approach end to end.",
-     "weak_at": "No licence, last pushed in 2022.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/bfilar/URLTran"
      },
      "community_links": []
     },

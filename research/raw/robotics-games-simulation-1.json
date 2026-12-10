@@ -2436,49 +2436,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "LiveChess2FEN",
-     "org": "David Mallasen",
-     "kind": "neural-model",
-     "params": "small CNN (several variants)",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "AGPL-3.0",
-     "released": "2020",
-     "status": "stale",
-     "does": "A framework that digitises a live game from camera frames: LAPS board detection, then CNN piece classification, with a documented runtime-versus-accuracy trade-off for embedded boards.",
-     "good_at": "Fast piece classifiers chosen for small embedded computers.",
-     "weak_at": "Dated and AGPL-3.0 copyleft.",
-     "people_say": "No forum threads read.",
-     "links": {
-      "repo": "https://github.com/davidmallasen/LiveChess2FEN"
-     },
-     "community_links": []
-    },
-    {
-     "name": "tensorflow_chessbot",
-     "org": "Sameer Ansari (Elucidation)",
-     "kind": "neural-model",
-     "params": "tiny TensorFlow CNN",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "MIT",
-     "released": "2016",
-     "status": "superseded",
-     "does": "An early Reddit chess bot that predicted FEN from screenshots of 2D digital boards.",
-     "good_at": "Historical reference for screenshot-only recognition.",
-     "weak_at": "Cannot read real photos and uses old TensorFlow.",
-     "people_say": "No recent discussion.",
-     "links": {
-      "repo": "https://github.com/Elucidation/tensorflow_chessbot"
-     },
-     "community_links": []
-    },
-    {
      "name": "Community YOLO chess-piece detectors",
      "org": "community (yamero999, NAKSTStudio, dopaul and others)",
      "kind": "neural-model",

@@ -1,6 +1,6 @@
 # U
 
-154 entries. [All letters](../INDEX.md) · [families](../README.md)
+152 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [U-Net](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#u-net) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [U2-Net](../vision/saliency-prediction-and-smart-cropping.md#u2-net) — Saliency prediction and smart cropping
@@ -62,7 +62,6 @@
 - [Umless-Lite-0.8B (and Umless app)](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#umless-lite-08b-and-umless-app) — Dictation transcript clean-up and rewrite models
 - [UMR (Unified Motion Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#umr-unified-motion-retargeting) — Motion retargeting and skeleton mapping
 - [Uncertainty Toolbox](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#uncertainty-toolbox) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
-- [understand.ai anonymizer](../vision/visual-anonymisation-and-redaction.md#understandai-anonymizer) — Visual anonymisation and redaction
 - [unfake.js / unfake.py](../generation-image-3d-animation/pixel-art-and-sprites.md#unfakejs--unfakepy) — Pixel art and sprites
 - [unfake.js / unfake.py](../generation-image-3d-animation/pixel-art-clean-up-and-downscaling.md#unfakejs--unfakepy) — Pixel-art clean-up and downscaling
 - [UNI and UNI2-h](../science-bio-medical/pathology-and-histology-foundation-models.md#uni-and-uni2-h) — Pathology and histology foundation models
@@ -137,7 +136,6 @@
 - [urlbert-tiny-v4-phishing-classifier](../documents-text/phishing-and-spam-email-classification.md#urlbert-tiny-v4-phishing-classifier) — Phishing and spam email classification
 - [urlbert-tiny-v6 (encoder with 10 classification heads)](../security-ops/phishing-url-detection.md#urlbert-tiny-v6-encoder-with-10-classification-heads) — Phishing URL detection
 - [URLNet](../security-ops/phishing-url-detection.md#urlnet) — Phishing URL detection
-- [URLTran](../security-ops/phishing-url-detection.md#urltran) — Phishing URL detection
 - [uroman](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#uroman) — Transliteration, romanisation and diacritic restoration
 - [US EPA PurpleAir correction equations](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#us-epa-purpleair-correction-equations) — Air quality, wildfire and ocean-wave forecasting
 - [usaddress](../documents-text/address-parsing-and-toponym-normalisation.md#usaddress) — Address parsing and toponym normalisation

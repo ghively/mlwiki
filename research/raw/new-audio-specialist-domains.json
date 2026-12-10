@@ -406,32 +406,6 @@
      ]
     },
     {
-     "name": "VocalMat",
-     "org": "Antonio Fonseca et al. (Yale)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 4,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0 (needs MATLAB and Git LFS)",
-     "released": "2021",
-     "status": "stale",
-     "does": "MATLAB pipeline that segments mouse USVs from spectrogram images with image processing and classifies each into call types with a CNN; the eLife paper counts 11 types and the README lists 12.",
-     "good_at": "Mouse call types, with a training script included to retrain on your own labelled images.",
-     "weak_at": "Constant narrowband noise can be read as one very long call and swallow real calls; last pushed in mid-2023.",
-     "people_say": "One user compared it with a corrected DeepSqueak run and found a gap where calls were missed; the author traced it to background noise computed across the whole frequency range rather than per band and said they had not found a clean fix.",
-     "links": {
-      "repo": "https://github.com/ahof1704/VocalMat",
-      "paper": "https://elifesciences.org/articles/59161"
-     },
-     "community_links": [
-      "https://github.com/ahof1704/VocalMat/issues/20",
-      "https://github.com/ahof1704/VocalMat/issues/8"
-     ]
-    },
-    {
      "name": "MUPET (Mouse Ultrasonic Profile ExTractor)",
      "org": "Maarten Van Segbroeck et al. (USC)",
      "kind": "classical-method",
@@ -784,28 +758,6 @@
      "people_say": "No threads read; treat as student-grade experiments.",
      "links": {
       "hf": "https://huggingface.co/Vladimirlv/ast-finetuned-audioset-10-10-0.4593-heart-sounds"
-     },
-     "community_links": []
-    },
-    {
-     "name": "Community cough and COVID classifiers on COUGHVID-style data",
-     "org": "community",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Varies by repo",
-     "released": "2021",
-     "status": "stale",
-     "does": "GitHub projects that classify cough recordings (COVID versus healthy, or cough types) with CRNNs or EfficientNet on log-mel images, trained on the public COUGHVID set and similar data.",
-     "good_at": "Teaching examples of the spectrogram-plus-CNN recipe.",
-     "weak_at": "Labels come partly from crowd experts; one repo preparing the data warns the class labels need manual checking because the experts' opinions are sometimes wrong.",
-     "people_say": "Repo descriptions repeat that this is screening-style research, not diagnosis.",
-     "links": {
-      "repo": "https://github.com/toborobot/CoughDataset"
      },
      "community_links": []
     },

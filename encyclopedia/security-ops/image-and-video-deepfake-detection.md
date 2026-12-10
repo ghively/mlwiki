@@ -1,6 +1,6 @@
 # Image and video deepfake detection
 
-*Family: [Security & ops](README.md) · 23 entries · maturity: unsolved · researched 2026-12-02*
+*Family: [Security & ops](README.md) · 21 entries · maturity: unsolved · researched 2026-12-02*
 
 Estimates whether an image or video is AI-generated or face-manipulated, or flags tampering, to support media verification.
 
@@ -38,8 +38,6 @@ No open detector is robust to unseen generators, resizing and recompression, and
 | [UniversalFakeDetect (UnivFD)](#universalfakedetect-univfd) | neural-model | 1.7 GB | ≤16 GB | nvidia, apple, cpu | MIT | maintained |
 | [AI-image-detector and sdxl-detector](#ai-image-detector-and-sdxl-detector) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, browser | umm-maybe CC-BY-4.0 (card body says CC BY-ND 4.0); sdxl-detector CC-BY-NC-3.0 (non-commercial) | superseded |
 | [deepfake_vs_real_image_detection](#deepfake_vs_real_image_detection) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
-| [DFDC challenge winner (selimsef)](#dfdc-challenge-winner-selimsef) | neural-model | ? | ? | nvidia | MIT | stale |
-| [DMimageDetection](#dmimagedetection) | neural-model | ? | ? | nvidia, cpu | Apache-2.0 | stale |
 | [MesoNet](#mesonet) | neural-model | 0.1 GB | ≤16 GB | cpu, phone | Apache-2.0 | superseded |
 
 ## Entries
@@ -283,28 +281,6 @@ No open detector is robust to unseen generators, resizing and recompression, and
 - **Discussion:** [1](https://huggingface.co/dima806/deepfake_vs_real_image_detection/discussions/1)
 - **Popularity:** 60 Hugging Face likes · 3,977 recent downloads · licence on record: apache-2.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Beware that this model is trained on a dataset collected about 3 years ago.” [source](https://huggingface.co/dima806/deepfake_vs_real_image_detection)
-
-### DFDC challenge winner (selimsef)
-
-**neural-model** · by community (Selim Seferbekov) · ensemble of EfficientNets params · memory need unknown · runs on nvidia · licence: MIT · released 2020-06 · stale
-
-- **What it does:** Open solution that won the Facebook Deepfake Detection Challenge using an ensemble of EfficientNet face-crop classifiers.
-- **Good at:** Documented training and inference code from a famous competition.
-- **Weak at:** 2019-2020 face-swap data; not updated since 2023.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/selimsef/dfdc_deepfake_challenge)
-- **Popularity:** 868 GitHub stars · licence on record: MIT
-
-### DMimageDetection
-
-**neural-model** · by GRIP-UNINA · ResNet-50 class params · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 · released 2022-11 · stale
-
-- **What it does:** Detector for diffusion-model images with a published training and testing pipeline.
-- **Good at:** Open weights from a respected media-forensics group.
-- **Weak at:** Tuned to 2022-era diffusion models.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/grip-unina/DMimageDetection)
-- **Popularity:** 242 GitHub stars · licence on record: Apache-2.0
 
 ### MesoNet
 

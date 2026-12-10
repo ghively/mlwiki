@@ -1,6 +1,6 @@
 # P
 
-710 entries. [All letters](../INDEX.md) · [families](../README.md)
+706 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [P-JiT 21K (Linum)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#p-jit-21k-linum) — Tiny / trainable text-to-image
 - [p0f](../security-ops/iot-device-fingerprinting.md#p0f) — IoT device fingerprinting
@@ -136,7 +136,6 @@
 - [Pedalboard](../speech-audio/automatic-mixing-and-mastering.md#pedalboard) — Automatic mixing and mastering
 - [PEFT (Parameter-Efficient Fine-Tuning)](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#peft-parameter-efficient-fine-tuning) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [PEGASUS (xsum, cnn_dailymail, large)](../documents-text/summarization.md#pegasus-xsum-cnn_dailymail-large) — Summarization
-- [pegasus-x-large-book-summary](../long-tail-domains/book-and-long-document-summarisation.md#pegasus-x-large-book-summary) — Book and long-document summarisation
 - [Pelias](../documents-text/address-parsing-and-toponym-normalisation.md#pelias) — Address parsing and toponym normalisation
 - [Pelias](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#pelias) — Geocoding and routing (non-ML infrastructure)
 - [Pelias parser and libpostal-service](../documents-text/address-parsing-and-toponym-normalisation.md#pelias-parser-and-libpostal-service) — Address parsing and toponym normalisation
@@ -147,7 +146,6 @@
 - [PENN (FCNF0++)](../speech-audio/pitch-f0-and-vocal-melody-tracking.md#penn-fcnf0) — Pitch (F0) and vocal melody tracking
 - [PeopleNet (DetectNet_v2 ResNet34)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#peoplenet-detectnet_v2-resnet34) — NVIDIA NGC (Riva, TAO)
 - [Per-identity LoRA training (ai-toolkit, kohya sd-scripts, OneTrainer)](../generation-image-3d-animation/identity-preserving-portraits.md#per-identity-lora-training-ai-toolkit-kohya-sd-scripts-onetrainer) — Identity-preserving portraits
-- [Perceiver IO optical flow](../vision/optical-flow-and-point-tracking.md#perceiver-io-optical-flow) — Optical flow and point tracking
 - [Perception Encoder (PE-Core)](../vision/zero-shot-image-classification-and-image-search-clip.md#perception-encoder-pe-core) — Zero-shot image classification and image search (CLIP)
 - [Perception Encoder (PE-Core)](../vision/image-feature-backbones.md#perception-encoder-pe-core) — Image feature backbones
 - [Perception-LM 3B](../vision/video-question-answering-small-video-llms.md#perception-lm-3b) — Video question answering (small video LLMs)
@@ -390,7 +388,6 @@
 - [PolyLayout](../vision/room-layout-estimation.md#polylayout) — Room layout estimation
 - [PolyLUT](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#polylut) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
 - [Polyphase / sinc resampling (SoX, libsoxr, FFmpeg aresample)](../speech-audio/audio-super-resolution-bandwidth-extension.md#polyphase--sinc-resampling-sox-libsoxr-ffmpeg-aresample) — Audio super-resolution (bandwidth extension)
-- [Polyphonic-TrOMR](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#polyphonic-tromr) — Optical music recognition (sheet music to MusicXML)
 - [pomegranate](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#pomegranate) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [Pony Diffusion V6 XL](../ecosystems-hubs-catalogs/civitai.md#pony-diffusion-v6-xl) — Civitai
 - [Porcupine](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#porcupine) — Picovoice (proprietary voice stack)
@@ -530,7 +527,6 @@
 - [pszemraj book-summary family (PEGASUS-X large, LongT5-XL)](../documents-text/summarization.md#pszemraj-book-summary-family-pegasus-x-large-longt5-xl) — Summarization
 - [ptgaze (pytorch_mpiigaze_demo)](../long-tail-domains/gaze-tracking.md#ptgaze-pytorch_mpiigaze_demo) — Gaze tracking
 - [Published TRM / HRM checkpoints](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#published-trm--hrm-checkpoints) — Tiny recursive puzzle solvers
-- [PubMedCLIP](../science-bio-medical/medical-imaging-zero-shot.md#pubmedclip) — Medical imaging zero-shot
 - [PufferLib](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pufferlib) — Reinforcement learning (agents that learn by trial and error)
 - [PufferLib](../robotics-games-simulation/game-playing-and-npc-agents.md#pufferlib) — Game-playing and NPC agents
 - [PuLID (SDXL and FLUX)](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#pulid-sdxl-and-flux) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)

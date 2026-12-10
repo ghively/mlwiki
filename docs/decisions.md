@@ -12,6 +12,7 @@
 | Copied commands are held too | "Copied word for word" is not "works": many docs are stale | Entries carry no install line |
 | Written guides are published only after a spot check passes | The judge alone missed 5 of 11 seriously wrong entries | Most of a paid batch is currently unused |
 | No benchmark numbers | They go stale and mislead out of context | Less comparable |
+| Obsolete entries are removed only by a human-reviewed change, with code checks on each removal | The bot gate blocks all removals, and an old model is still useful to readers who look for it by name | Each removal needs a newer successor in the same category; the list is in [removed-entries.md](removed-entries.md) |
 
 ## What went wrong
 

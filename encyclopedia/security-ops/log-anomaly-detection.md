@@ -1,6 +1,6 @@
 # Log anomaly detection
 
-*Family: [Security & ops](README.md) · 15 entries · maturity: unsolved · researched 2026-12-02*
+*Family: [Security & ops](README.md) · 14 entries · maturity: unsolved · researched 2026-12-02*
 
 Flags unusual log activity: a message type never seen before, a sequence of events in the wrong order, or a burst of messages that does not match the usual rhythm.
 
@@ -32,7 +32,6 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 | [LogFormer](#logformer) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | none declared | stale |
 | [Loglizer](#loglizer) | library | 0.5 GB | ≤16 GB | cpu | MIT | stale |
 | [LogRAG](#lograg) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
-| [NeuralLog](#neurallog) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 
 ## Entries
 
@@ -213,18 +212,6 @@ No maintained, small, pretrained model that works on an unseen system's logs out
 - **Links:** [Repo](https://github.com/WanhaoZhang/LogRAG)
 - **Popularity:** 33 GitHub stars · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “This framework conducts phased detection using both Log Tokens and Log Templates to mitigate the impact of log parsing errors.” [source](https://github.com/WanhaoZhang/LogRAG)
-
-### NeuralLog
-
-**neural-model** · by LogIntelligence · small transformer on BERT embeddings params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021 · stale
-
-- **What it does:** Log anomaly detection without a parsing step: embeds raw log messages with a BERT-style encoder and classifies sequences with a transformer, avoiding parser errors.
-- **Good at:** Skips template mining and copes with out-of-vocabulary words.
-- **Weak at:** Supervised (needs labelled anomalies); last pushed mid-2023.
-- **Research note (no link, unverified):** It is a regular comparison baseline in later papers.
-- **Links:** [Repo](https://github.com/LogIntelligence/NeuralLog)
-- **Popularity:** 145 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “NeuralLog extracts the semantic meaning of raw log messages and represents them as semantic vectors.” [source](https://github.com/LogIntelligence/NeuralLog)
 
 ## Where to watch
 

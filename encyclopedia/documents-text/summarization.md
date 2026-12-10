@@ -1,6 +1,6 @@
 # Summarization
 
-*Family: [Documents & text](README.md) · 40 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 39 entries · maturity: moving-fast · researched 2026-12-02*
 
 Shortens a document, transcript or conversation into a faithful, readable summary, either by picking key sentences (extractive) or by writing new text (abstractive).
 
@@ -49,7 +49,6 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 | [textsum](#textsum) | library | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [bart-large-cnn-samsum](#bart-large-cnn-samsum) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | MIT | stale |
 | [BertSum / bert-extractive-summarizer](#bertsum--bert-extractive-summarizer) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [BigBird-Pegasus (arXiv, PubMed)](#bigbird-pegasus-arxiv-pubmed) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [DistilBART-CNN-12-6](#distilbart-cnn-12-6) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | stale |
 | [Falconsai text_summarization (T5-small)](#falconsai-text_summarization-t5-small) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, phone, browser | Apache-2.0 | stale |
 | [Flan-T5 (base, large)](#flan-t5-base-large) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | superseded |
@@ -456,18 +455,6 @@ No small open model is purpose-trained for faithful long-document (not meeting) 
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/dmmiller612/bert-extractive-summarizer)
 - **Popularity:** 1,451 GitHub stars · licence on record: MIT
-
-### BigBird-Pegasus (arXiv, PubMed)
-
-**neural-model** · by Google · 576M params · needs about 1.3 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2021 · stale
-
-- **What it does:** Sparse-attention PEGASUS fine-tuned on scientific papers, handling inputs of a few thousand tokens.
-- **Good at:** Abstract-style summaries of scientific papers.
-- **Weak at:** Domain-limited to arXiv/PubMed style and no longer maintained.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/google/bigbird-pegasus-large-arxiv) · [Paper](https://arxiv.org/abs/2007.14062)
-- **Popularity:** 69 Hugging Face likes · 4,532 recent downloads · licence on record: apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “BigBird, is a sparse-attention based transformer which extends Transformer based models, such as BERT to much longer sequences.” [source](https://huggingface.co/google/bigbird-pegasus-large-arxiv)
 
 ### DistilBART-CNN-12-6
 

@@ -1,6 +1,6 @@
 # Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
 
-*Family: [Robotics, games & simulation](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 9 entries · maturity: mature · researched 2026-12-02*
 
 Small neural policies that learn to control a robot arm directly from camera images and joint states by copying human demonstrations.
 
@@ -27,7 +27,6 @@ Overlaps with the existing VLA category for ACT and Diffusion Policy; kept here 
 | [SO-ARM100 / SO-101 low-cost arms](#so-arm100--so-101-low-cost-arms) | tool-app | ? | ? | cpu | Apache-2.0 (open hardware designs) | active |
 | [UMI (Universal Manipulation Interface)](#umi-universal-manipulation-interface) | library | 4 GB | ≤16 GB | nvidia | MIT | maintained |
 | [BAKU](#baku) | neural-model | 3 GB | ≤16 GB | nvidia | MIT | stale |
-| [VQ-BeT and Behavior Transformers](#vq-bet-and-behavior-transformers) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu | MIT | stale |
 
 ## Entries
 
@@ -145,19 +144,6 @@ Overlaps with the existing VLA category for ACT and Diffusion Policy; kept here 
 - **Links:** [Repo](https://github.com/siddhanthaldar/BAKU)
 - **Popularity:** 135 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/siddhanthaldar/BAKU/issues/12) · [2](https://github.com/siddhanthaldar/BAKU/issues/11) · [3](https://github.com/siddhanthaldar/BAKU/issues/10)
-
-### VQ-BeT and Behavior Transformers
-
-**neural-model** · by NYU (Seungjae Lee, Lerrel Pinto et al.) · about 40M (LeRobot PushT checkpoint) params · needs about 2 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: MIT · released 2022-06 · stale
-
-- **What it does:** Behaviour-cloning transformers that discretise actions with vector quantization to represent many behaviour modes, with a LeRobot port.
-- **Good at:** Small, fast multi-modal behaviour cloning.
-- **Weak at:** Original repos untouched since 2023-2024; the LeRobot version is the practical way to use it.
-- **What people say:** Mostly discussed in the LeRobot pull request adding it; little independent commentary.
-- **Links:** [Hugging Face](https://huggingface.co/lerobot/vqbet_pusht) · [Repo](https://github.com/jayLEE0301/vq_bet_official)
-- **Discussion:** [1](https://github.com/huggingface/lerobot/pull/166)
-- **Popularity:** 221 GitHub stars · 5 Hugging Face likes · 418 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://github.com/jayLEE0301/vq_bet_official/issues/5) · [2](https://github.com/jayLEE0301/vq_bet_official/issues/4) · [3](https://github.com/jayLEE0301/vq_bet_official/issues/11) · [4](https://github.com/jayLEE0301/vq_bet_official/issues/8) · [5](https://github.com/jayLEE0301/vq_bet_official/issues/6)
 
 ## Where to watch
 

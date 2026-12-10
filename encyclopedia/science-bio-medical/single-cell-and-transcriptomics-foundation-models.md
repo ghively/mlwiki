@@ -1,6 +1,6 @@
 # Single-cell and transcriptomics foundation models
 
-*Family: [Science, bio & medical](README.md) · 14 entries · maturity: early · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 13 entries · maturity: early · researched 2026-12-02*
 
 Pretrained models on millions of single-cell expression profiles that embed cells, annotate types, integrate batches or predict perturbation responses.
 
@@ -31,7 +31,6 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 | [TranscriptFormer](#transcriptformer) | neural-model | 16 GB | ≤16 GB | nvidia | MIT | active |
 | [UCE (Universal Cell Embeddings)](#uce-universal-cell-embeddings) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [GEARS](#gears) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | MIT | stale |
-| [scBERT](#scbert) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | stale |
 
 ## Entries
 
@@ -208,18 +207,6 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 - **Links:** [Repo](https://github.com/snap-stanford/GEARS)
 - **Popularity:** 436 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “This repository hosts the official implementation of GEARS, a method that can predict transcriptional response to both single and multi-gene perturbations using single-cell RNA-sequencing data from perturbational screens.” [source](https://github.com/snap-stanford/GEARS)
-
-### scBERT
-
-**neural-model** · by Tencent AI Lab · not stated params · needs about 4 GB of memory (estimate) · runs on cpu, nvidia · licence: GPL-3.0 · released 2022 · stale
-
-- **What it does:** BERT-like model for cell-type annotation from scRNA-seq.
-- **Good at:** Annotation baseline
-- **Weak at:** No updates since 2023; GPL
-- **Research note (no link, unverified):** Referenced mostly in comparison tables.
-- **Links:** [Repo](https://github.com/TencentAILabHealthcare/scBERT)
-- **Popularity:** 364 GitHub stars · licence on record: GPL-3.0
-- **When not to use it, from the project's page** (picked by a model, not rewritten): “This tool is for research purpose and not approved for clinical use.” [source](https://github.com/TencentAILabHealthcare/scBERT)
 
 ## Where to watch
 

@@ -1,6 +1,6 @@
 # Classic speech recognition (Kaldi-era)
 
-*Family: [Classic CV, audio signal & search engines (pre-deep-learning)](README.md) · 29 entries · maturity: mature · researched 2026-12-02*
+*Family: [Classic CV, audio signal & search engines (pre-deep-learning)](README.md) · 27 entries · maturity: mature · researched 2026-12-02*
 
 Turns speech into text with pre-transformer pipelines (acoustic model + pronunciation lexicon + n-gram language model + decoder graph) that run in tens of megabytes and let you change the vocabulary or grammar.
 
@@ -41,8 +41,6 @@ No maintained, permissively licensed, modern Kaldi-style recipes for most langua
 | [WeNet](#wenet) | library | 0.5 GB | ≤16 GB | cpu, nvidia, phone | Apache-2.0 | active |
 | [aeneas](#aeneas) | classical-method | 0.2 GB | ≤16 GB | cpu | AGPL-3.0 | stale |
 | [Allosaurus](#allosaurus) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | stale |
-| [Coqui STT](#coqui-stt) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, phone | MPL-2.0 | stale |
-| [Mozilla DeepSpeech](#mozilla-deepspeech) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, phone | MPL-2.0 | superseded |
 | [Sphinx4](#sphinx4) | library | 0.5 GB | ≤16 GB | cpu | BSD-style (see repo LICENSE; GitHub shows no SPDX id) | stale |
 | [SRILM](#srilm) | library | 0.2 GB | ≤16 GB | cpu | SRILM research licence: free for non-profit research, commercial use needs a paid licence | stale |
 | [voice2json and Rhasspy 3](#voice2json-and-rhasspy-3) | tool-app | 0.5 GB | ≤16 GB | cpu | MIT | superseded |
@@ -340,29 +338,6 @@ No maintained, permissively licensed, modern Kaldi-style recipes for most langua
 - **Links:** [Repo](https://github.com/xinjli/allosaurus)
 - **Discussion:** [1](https://github.com/xinjli/allosaurus/issues/50) · [2](https://github.com/xinjli/allosaurus/issues/38)
 - **Popularity:** 758 GitHub stars · licence on record: GPL-3.0
-
-### Coqui STT
-
-**neural-model** · by Coqui · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, phone · licence: MPL-2.0 · released 2021 · stale
-
-- **What it does:** DeepSpeech continuation with a training pipeline, streaming inference, multiple transcript candidates with confidences, a small-footprint acoustic model and multi-language bindings.
-- **Good at:** Small streaming models and models still downloadable from the coqui-ai/STT-models releases.
-- **Weak at:** The repo says it is no longer actively maintained and the hosted model zoo was shut down; the maintainers point people to Whisper.
-- **Research note (no link, unverified):** Mentioned mostly as a cautionary tale after the company wound down.
-- **Links:** [Repo](https://github.com/coqui-ai/STT)
-- **Popularity:** 2,603 GitHub stars · licence on record: MPL-2.0
-
-### Mozilla DeepSpeech
-
-**neural-model** · by Mozilla · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, phone · licence: MPL-2.0 · released 2017 · superseded
-
-- **What it does:** Offline TensorFlow-based end-to-end speech-to-text engine based on Baidu's Deep Speech paper, once pitched as running in real time from a Raspberry Pi 4 up to GPU servers.
-- **Good at:** Historically a simple offline engine with a Raspberry Pi path.
-- **Weak at:** Discontinued: the repo was archived on 19 June 2025 and is read-only.
-- **Research note (no link, unverified):** Its fall-off is the reason people moved to Vosk, then to Whisper-class models.
-- **Links:** [Repo](https://github.com/mozilla/DeepSpeech)
-- **Popularity:** 26,767 GitHub stars · licence on record: MPL-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “DeepSpeech is an open-source Speech-To-Text engine, using a model trained by machine learning techniques based on Baidu's Deep Speech research paper _.” [source](https://github.com/mozilla/DeepSpeech)
 
 ### Sphinx4
 

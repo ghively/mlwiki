@@ -1,6 +1,6 @@
 # Tiny speech recognition (CPU/phone)
 
-*Family: [Tiny, TinyML & on-device](README.md) · 28 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 27 entries · maturity: moving-fast · researched 2026-12-02*
 
 Turns speech into text with models small enough to run on an ordinary CPU, a Raspberry Pi, a browser tab or a phone, without a GPU or the cloud.
 
@@ -45,7 +45,6 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 | [Whisper large-v3-turbo](#whisper-large-v3-turbo) | neural-model | 1.6 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | MIT | active |
 | [Whisper tiny / base / small](#whisper-tiny--base--small) | neural-model | 0.15 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | MIT (code and weights in the OpenAI repository; some Hugging Face model cards tag individual checkpoints Apache-2.0, e.g. whisper-small) | maintained |
 | [whisper.cpp](#whispercpp) | library | 0.2 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | MIT | active |
-| [Mozilla DeepSpeech / Coqui STT](#mozilla-deepspeech--coqui-stt) | neural-model | 0.2 GB | ≤16 GB | cpu, phone | MPL-2.0 | superseded |
 
 ## Entries
 
@@ -398,15 +397,6 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **Discussion:** [1](https://github.com/ggml-org/whisper.cpp/discussions)
 - **Popularity:** 55,809 GitHub stars · 1,716 Hugging Face likes · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50570433) · [2](https://news.ycombinator.com/item?id=50373071) · [3](https://news.ycombinator.com/item?id=50071395) · [4](https://news.ycombinator.com/item?id=50070754)
-
-### Mozilla DeepSpeech / Coqui STT
-
-**neural-model** · by Mozilla / Coqui · about 50M class params · needs about 0.2 GB of memory (estimate) · runs on cpu, phone · licence: MPL-2.0 · released 2017 · superseded
-
-- **What it does:** Early end-to-end CTC recognisers that ran on Raspberry Pi and Android; both projects were wound down and are listed so people recognise the name.
-- **Good at:** Historic reference; small TFLite builds.
-- **Weak at:** Unmaintained and well behind current models.
-- **Research note (no link, unverified):** Typically cited today as the thing Moonshine, Vosk and Whisper replaced.
 
 ## Where to watch
 

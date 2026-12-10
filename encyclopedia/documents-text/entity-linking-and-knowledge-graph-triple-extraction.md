@@ -1,6 +1,6 @@
 # Entity linking and knowledge-graph triple extraction
 
-*Family: [Documents & text](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-02*
 
 Links mentions in text to entries in a knowledge base such as Wikipedia, Wikidata or DBpedia, and extracts subject-relation-object triples to build knowledge graphs.
 
@@ -27,7 +27,6 @@ Commercially licensed small entity linkers and triple extractors are scarce: ReL
 | [BLINK](#blink) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
 | [GENRE / mGENRE](#genre--mgenre) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 | superseded |
 | [REBEL](#rebel) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 | stale |
-| [ReFinED](#refined) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [spaCy Entity Linker (egerber)](#spacy-entity-linker-egerber) | library | 3 GB | ≤16 GB | cpu | MIT | stale |
 | [SpEL](#spel) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | stale |
 | [Triplex](#triplex) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-SA-4.0, waived for organisations under 5M USD annual revenue | stale |
@@ -152,19 +151,6 @@ Commercially licensed small entity linkers and triple extractors are scarce: ReL
 - **Popularity:** 580 GitHub stars · 241 Hugging Face likes · 5,227 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we show how Relation Extraction can be simplified by expressing triplets as a sequence of text and we present REBEL, a seq2seq model based on BART that performs end-to-end relation extraction for more than 200 different relation types.” [source](https://huggingface.co/Babelscape/rebel-large)
 - **Discussions that name it:** [1](https://github.com/Babelscape/rebel/issues/10) · [2](https://github.com/Babelscape/rebel/issues/47) · [3](https://github.com/Babelscape/rebel/issues/23)
-
-### ReFinED
-
-**neural-model** · by Amazon Science · single Transformer; not stated params · needs about 4 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2022 · stale
-
-- **What it does:** Single-pass mention detection, fine-grained typing (1,000+ classes) and disambiguation against Wikipedia/Wikidata; a variant also tags numbers and dates.
-- **Good at:** Speed on web-scale text; permissive licence; GPU optional (the README times AIDA test at about 30 seconds on CPU).
-- **Weak at:** Last news entry is November 2022; English-only; 18 open issues.
-- **Research note (no link, unverified):** The README claims it is cheap enough for web-scale processing; there is little recent discussion and the repo appears dormant.
-- **Links:** [Repo](https://github.com/amazon-science/ReFinED)
-- **Popularity:** 253 GitHub stars · licence on record: Apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “ReFinED is an entity linking (EL) system which links entity mentions in documents to their corresponding entities in Wikipedia or Wikidata (over 30M entities).” “In summary, ReFinED uses a Transformer model to perform mention detection, entity typing, and entity disambiguation for all mentions in a document in a single forward pass.” [source](https://github.com/amazon-science/ReFinED)
-- **Discussions that name it:** [1](https://github.com/amazon-science/ReFinED/issues/19) · [2](https://github.com/amazon-science/ReFinED/issues/29) · [3](https://github.com/amazon-science/ReFinED/issues/26)
 
 ### spaCy Entity Linker (egerber)
 

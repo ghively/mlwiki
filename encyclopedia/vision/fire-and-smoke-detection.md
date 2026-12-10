@@ -1,6 +1,6 @@
 # Fire and smoke detection
 
-*Family: [Vision](README.md) · 8 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 7 entries · maturity: moving-fast · researched 2026-12-02*
 
 Detects flames and smoke in camera images or video so a person can be alerted early.
 
@@ -25,7 +25,6 @@ No small open detector with commercial-friendly weights (everything is Ultralyti
 | [Small wildfire VLMs (Qwen2-Wildfire-2B, lfm2.5-vl-450m-wildfire)](#small-wildfire-vlms-qwen2-wildfire-2b-lfm25-vl-450m-wildfire) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [YOLO fire and smoke fine-tunes (rabahdev, fireviewer and others)](#yolo-fire-and-smoke-fine-tunes-rabahdev-fireviewer-and-others) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple, phone | AGPL-3.0 (Ultralytics derived) | active |
 | [Colour and motion rule-based flame and smoke detection](#colour-and-motion-rule-based-flame-and-smoke-detection) | classical-method | 10 MB | ≤16 GB | cpu, mcu, phone | n/a (published methods; OpenCV Apache-2.0) | superseded |
-| [FireNET and YOLOv5 fire detection repos](#firenet-and-yolov5-fire-detection-repos) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | MIT code (YOLOv5 weights AGPL) | stale |
 
 ## Entries
 
@@ -113,17 +112,6 @@ No small open detector with commercial-friendly weights (everything is Ultralyti
 - **Research note (no link, unverified):** Common as a first project and for IoT demos; replaced by learned detectors for real alerts.
 - **Links:** [Repo](https://github.com/opencv/opencv)
 - **Popularity:** 91,819 GitHub stars · licence on record: Apache-2.0
-
-### FireNET and YOLOv5 fire detection repos
-
-**neural-model** · by Moses Olafenwa; spacewalk01 · small CNN; YOLOv5s params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT code (YOLOv5 weights AGPL) · released 2019 · stale
-
-- **What it does:** Early open fire detectors for video and camera streams, widely copied in tutorials.
-- **Good at:** Simple starting points.
-- **Weak at:** Old frameworks, no smoke class in the original FireNET, unmaintained since 2023-2024.
-- **Research note (no link, unverified):** Still ranked in tutorials but largely replaced by YOLO11-class models.
-- **Links:** [Repo](https://github.com/OlafenwaMoses/FireNET)
-- **Popularity:** 336 GitHub stars · licence on record: MIT
 
 ## Where to watch
 

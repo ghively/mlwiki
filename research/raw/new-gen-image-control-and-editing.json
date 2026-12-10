@@ -2052,48 +2052,6 @@
      ]
     },
     {
-     "name": "SimSwap",
-     "org": "NeuralChen (neuralchen)",
-     "kind": "neural-model",
-     "params": "arbitrary-identity swapper",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "not clearly stated (GitHub reports non-standard licence)",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "An arbitrary identity face-swap framework that preserves attributes like expression and pose.",
-     "good_at": "Open research baseline with video support.",
-     "weak_at": "Dated results; unclear licence for use.",
-     "people_say": "Still around 5k stars; superseded in practice by inswapper-based tools.",
-     "links": {
-      "repo": "https://github.com/neuralchen/SimSwap"
-     },
-     "community_links": []
-    },
-    {
-     "name": "GHOST",
-     "org": "ai-forever (Sber AI)",
-     "kind": "neural-model",
-     "params": "one-shot face-swap model",
-     "footprint_gb": 6,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021-12",
-     "status": "stale",
-     "does": "A one-shot face swap pipeline for images and video with an Apache-licensed code base.",
-     "good_at": "Permissive licence on the code.",
-     "weak_at": "Dated; weights may carry other terms.",
-     "people_say": "About 1.6k stars; few current user threads.",
-     "links": {
-      "repo": "https://github.com/ai-forever/ghost"
-     },
-     "community_links": []
-    },
-    {
      "name": "faceswap (deepfakes/faceswap)",
      "org": "community",
      "kind": "tool-app",

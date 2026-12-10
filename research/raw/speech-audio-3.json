@@ -2357,27 +2357,6 @@
      ]
     },
     {
-     "name": "VISinger2",
-     "org": "academic (zhangyongmao)",
-     "kind": "neural-model",
-     "params": "about 0.1B",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "no licence file",
-     "released": "2022",
-     "status": "stale",
-     "does": "An end-to-end singing synthesis model (VITS-based) enhanced by a digital signal processing synthesiser.",
-     "good_at": "Compact end-to-end research model.",
-     "weak_at": "No licence file, last update 2024, limited tooling compared with DiffSinger.",
-     "people_say": "Mainly cited in papers; no practitioner threads found.",
-     "links": {
-      "repo": "https://github.com/zhangyongmao/VISinger2"
-     }
-    },
-    {
      "name": "NNSVS",
      "org": "community (r9y9)",
      "kind": "library",

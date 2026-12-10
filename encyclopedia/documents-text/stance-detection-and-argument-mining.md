@@ -1,6 +1,6 @@
 # Stance detection and argument mining
 
-*Family: [Documents & text](README.md) · 9 entries · maturity: early · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 8 entries · maturity: early · researched 2026-12-02*
 
 Stance detection labels whether text is for, against or neutral toward a target; argument mining finds claims, premises and their support or attack relations.
 
@@ -24,7 +24,6 @@ No maintained general-purpose, multilingual stance or argument-structure model w
 | [deberta-v3-large-zeroshot-v2.0](#deberta-v3-large-zeroshot-v20) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT (training data licences vary; -c variants use commercially friendly data) | maintained |
 | [debertav3-stance-detection](#debertav3-stance-detection) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Fine-tuned small LLMs for stance (Llama-3.2-1B stance fine-tunes)](#fine-tuned-small-llms-for-stance-llama-32-1b-stance-fine-tunes) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Llama 3.1 / 3.2 community licences | maintained |
-| [roberta-argument (chkla)](#roberta-argument-chkla) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | not listed | stale |
 | [SetFit stance for Spanish news headlines](#setfit-stance-for-spanish-news-headlines) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | not listed | stale |
 | [TARGER](#targer) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | not stated in repo | stale |
 
@@ -99,18 +98,6 @@ No maintained general-purpose, multilingual stance or argument-structure model w
 - **Links:** [Hugging Face](https://huggingface.co/yanggangu/Llama-3.2-1B-Instruct-FT-C-STANCE)
 - **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.2 1B Instruct](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#llama-32-1b-instruct)
 - **Popularity:** 125 recent downloads · licence on record: llama3.2
-
-### roberta-argument (chkla)
-
-**neural-model** · by community (chkla) · about 125M params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: not listed · released 2021 · stale
-
-- **What it does:** RoBERTa classifier that tags a sentence as an argument type.
-- **Good at:** Quick sentence-level argument detection.
-- **Weak at:** Training data domain unknown from listing.
-- **Research note (no link, unverified):** Modest use with 16 likes.
-- **Links:** [Hugging Face](https://huggingface.co/chkla/roberta-argument)
-- **Popularity:** 16 Hugging Face likes · 883 recent downloads
-- **When not to use it, from the project's page** (picked by a model, not rewritten): “Therefore, the model may perform less well on different topics and text types not included in the training set.” [source](https://huggingface.co/chkla/roberta-argument)
 
 ### SetFit stance for Spanish news headlines
 

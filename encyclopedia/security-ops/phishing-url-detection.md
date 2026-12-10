@@ -1,6 +1,6 @@
 # Phishing URL detection
 
-*Family: [Security & ops](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Security & ops](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
 
 Flags links and web pages that are trying to steal credentials, from the URL text alone or from how the page looks and behaves.
 
@@ -31,7 +31,6 @@ No open URL classifier whose reported behaviour is independent of its training d
 | [ealvaradob/bert-finetuned-phishing](#ealvaradobbert-finetuned-phishing) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
 | [kmack/malicious-url-detection](#kmackmalicious-url-detection) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
 | [URLNet](#urlnet) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
-| [URLTran](#urltran) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | none declared | stale |
 
 ## Entries
 
@@ -188,17 +187,6 @@ No open URL classifier whose reported behaviour is independent of its training d
 - **Links:** [Repo](https://github.com/Antimalweb/URLNet)
 - **Popularity:** 175 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/Antimalweb/URLNet/issues/19) · [2](https://github.com/Antimalweb/URLNet/issues/9) · [3](https://github.com/Antimalweb/URLNet/issues/7) · [4](https://github.com/Antimalweb/URLNet/issues/16) · [5](https://github.com/Antimalweb/URLNet/issues/10)
-
-### URLTran
-
-**neural-model** · by bfilar · BERT-base scale params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: none declared · released 2022 · stale
-
-- **What it does:** A PyTorch and Hugging Face implementation of URLTran: transformers for phishing URL detection.
-- **Good at:** Shows the transformer approach end to end.
-- **Weak at:** No licence, last pushed in 2022.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/bfilar/URLTran)
-- **Popularity:** 37 GitHub stars
 
 ## Where to watch
 

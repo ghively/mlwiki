@@ -3177,28 +3177,6 @@
      "community_links": []
     },
     {
-     "name": "impira layoutlm-invoices",
-     "org": "Impira",
-     "kind": "neural-model",
-     "params": "about 128M",
-     "footprint_gb": 0.6,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "CC-BY-NC-SA-4.0 (non-commercial)",
-     "released": "2022-09",
-     "status": "superseded",
-     "does": "LayoutLM tuned on invoices for question-based field extraction.",
-     "good_at": "Invoice fields from OCR output in a very small model.",
-     "weak_at": "Non-commercial licence; English invoices only.",
-     "people_say": "No recent forum discussion found.",
-     "links": {
-      "hf": "https://huggingface.co/impira/layoutlm-invoices"
-     },
-     "community_links": []
-    },
-    {
      "name": "Donut (DocVQA fine-tune)",
      "org": "NAVER CLOVA",
      "kind": "neural-model",
@@ -3600,31 +3578,6 @@
      },
      "community_links": [
       "https://news.ycombinator.com/item?id=43651477"
-     ]
-    },
-    {
-     "name": "Donut invoice and receipt fine-tunes",
-     "org": "NAVER CLOVA plus community (katanaml, mychen76)",
-     "kind": "neural-model",
-     "params": "about 200M",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "MIT (CORD v2 and katanaml); Apache-2.0 (mychen76); to-be invoices fine-tune is non-commercial",
-     "released": "2022-07",
-     "status": "superseded",
-     "does": "OCR-free encoder-decoder that reads a receipt or invoice image and generates JSON directly; fine-tuned releases for CORD receipts and invoices circulate on the Hub.",
-     "good_at": "Small, trainable on your own invoices, no OCR step.",
-     "weak_at": "Resolution limits on dense invoices; community fine-tunes vary in quality and licence.",
-     "people_say": "HN practitioners say Donut works better than Nougat for invoices and records but that both fail sometimes, so an LLM check is added.",
-     "links": {
-      "hf": "https://huggingface.co/naver-clova-ix/donut-base-finetuned-cord-v2",
-      "repo": "https://github.com/clovaai/donut"
-     },
-     "community_links": [
-      "https://news.ycombinator.com/item?id=41203306"
      ]
     },
     {

@@ -1770,28 +1770,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "understand.ai anonymizer",
-     "org": "understand.ai",
-     "kind": "neural-model",
-     "params": "two segmentation-style networks",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2019",
-     "status": "superseded",
-     "does": "Archived tool that obfuscated faces and licence plates in street-scene images using two detection models.",
-     "good_at": "A reference design for plate and face blurring on driving data.",
-     "weak_at": "Archived and unmaintained since 2022.",
-     "people_say": "Still found in older dataset-release pipelines; newer work uses YuNet, SCRFD or EgoBlur.",
-     "links": {
-      "repo": "https://github.com/understand-ai/anonymizer"
-     },
-     "community_links": []
-    },
-    {
      "name": "Haar and HOG classical face detectors (OpenCV, dlib)",
      "org": "OpenCV / dlib",
      "kind": "classical-method",
@@ -2790,28 +2768,6 @@
      },
      "community_links": [],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "FireNET and YOLOv5 fire detection repos",
-     "org": "Moses Olafenwa; spacewalk01",
-     "kind": "neural-model",
-     "params": "small CNN; YOLOv5s",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT code (YOLOv5 weights AGPL)",
-     "released": "2019",
-     "status": "stale",
-     "does": "Early open fire detectors for video and camera streams, widely copied in tutorials.",
-     "good_at": "Simple starting points.",
-     "weak_at": "Old frameworks, no smoke class in the original FireNET, unmaintained since 2023-2024.",
-     "people_say": "Still ranked in tutorials but largely replaced by YOLO11-class models.",
-     "links": {
-      "repo": "https://github.com/OlafenwaMoses/FireNET"
-     },
-     "community_links": []
     },
     {
      "name": "Colour and motion rule-based flame and smoke detection",

@@ -3836,30 +3836,6 @@
      ]
     },
     {
-     "name": "rpunct (bert-restore-punctuation)",
-     "org": "felflare",
-     "kind": "neural-model",
-     "params": "BERT-base (about 110M)",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021",
-     "status": "stale",
-     "does": "English punctuation and truecasing from a bert-base-uncased fine-tune on Yelp reviews, restoring ! ? . , - : ; ' and upper-casing words; works on arbitrarily long text.",
-     "good_at": "English in one pass, including capitalisation; popular for tidying Whisper transcripts.",
-     "weak_at": "Trained on product reviews; hyphen and semicolon are essentially not learned and exclamation marks are weak; no maintenance.",
-     "people_say": "A Hub user fixing Whisper transcripts for their YouTube channel prefers it slightly over the fullstop model; ten Spaces use it.",
-     "links": {
-      "hf": "https://huggingface.co/felflare/bert-restore-punctuation"
-     },
-     "community_links": [
-      "https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/7"
-     ]
-    },
-    {
      "name": "NeMo punctuation_en_bert and punctuation_en_distilbert",
      "org": "NVIDIA",
      "kind": "neural-model",

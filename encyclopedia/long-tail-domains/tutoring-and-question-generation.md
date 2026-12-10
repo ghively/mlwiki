@@ -1,6 +1,6 @@
 # Tutoring and question generation
 
-*Family: [Long-tail domains](README.md) · 16 entries · maturity: early · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 15 entries · maturity: early · researched 2026-12-02*
 
 Makes a model teach by asking guiding questions, writes quiz questions and flashcards from text, and schedules reviews so learners remember.
 
@@ -33,7 +33,6 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 | [TutorRL-7B and TutorRL-7B-think](#tutorrl-7b-and-tutorrl-7b-think) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 on the Hugging Face card; the code repo LICENSE appears to be CC-BY-4.0, so check before commercial use | maintained |
 | [MQAG and distractor models (potsawee T5-large, BART, T5 distractors)](#mqag-and-distractor-models-potsawee-t5-large-bart-t5-distractors) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [SocraticLM](#socraticlm) | neural-model | 5 GB | ≤16 GB | nvidia, apple | custom licence (listed as other; main repo is gated with automatic approval) | stale |
-| [T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)](#t5-question-generation-valhalla-patil-suraj-iarfmoose-mrm8488) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT (valhalla and the question_generation repo); others Apache-2.0 or unstated | stale |
 
 ## Entries
 
@@ -226,18 +225,6 @@ No open tutor trained for non-maths subjects with verified pedagogy, no small mo
 - **Research note (no link, unverified):** Small adoption; hobbyist adapters and GGUFs exist.
 - **Links:** [Hugging Face](https://huggingface.co/CogBase-USTC/SocraticLM)
 - **Popularity:** 16 Hugging Face likes · 43 recent downloads · licence on record: other
-
-### T5 question generation (valhalla, patil-suraj, iarfmoose, mrm8488)
-
-**neural-model** · by community · 60M (small) to 220M (base) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT (valhalla and the question_generation repo); others Apache-2.0 or unstated · released 2020 · stale
-
-- **What it does:** Fine-tuned T5 models that extract answer spans and write questions from a passage (answer-aware and end-to-end), the classic cheap quiz generators.
-- **Good at:** CPU-only generation of simple factual questions from a paragraph.
-- **Weak at:** Factual short questions only, brittle pipelines and English; fine-tuned on SQuAD so distractors and higher-order questions are not covered.
-- **What people say:** The pipeline repo's most discussed issues are crashes when the extracted answer text no longer matches the sentence because of whitespace or encoding changes, a fragility many users hit.
-- **Links:** [Hugging Face](https://huggingface.co/valhalla/t5-base-qg-hl) · [Repo](https://github.com/patil-suraj/question_generation)
-- **Discussion:** [1](https://github.com/patil-suraj/question_generation/issues/11) · [2](https://github.com/patil-suraj/question_generation/issues/78)
-- **Popularity:** 1,138 GitHub stars · 12 Hugging Face likes · 495 recent downloads · licence on record: mit
 
 ## Where to watch
 

@@ -1,6 +1,6 @@
 # Mid-size single-job LLMs
 
-23 categories · 408 entries · [all families](../README.md)
+23 categories · 406 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -17,13 +17,13 @@
 | [Long-context specialists](long-context-specialists.md) | 15 | moving-fast | Models built or extended to read very long inputs (hundreds of thousands to millions of tokens) with a memory footprint that grows slowly, using hybrid state-space layers, linear attention or rope stretching. |
 | [Medical LLMs](medical-llms.md) | 17 | moving-fast | Language and vision-language models tuned on clinical and biomedical text to answer medical questions, summarise notes, read images such as X-rays and extract clinical entities. |
 | [Finance LLMs](finance-llms.md) | 15 | early | Models tuned on financial text and reasoning to analyse filings, answer finance questions, classify sentiment, and in some cases forecast market series. |
-| [Chemistry LLMs](chemistry-llms.md) | 16 | moving-fast | Models that read and write molecular structures (SMILES), explain reactions, plan syntheses and answer chemistry questions, usually next to classical cheminformatics tools. |
+| [Chemistry LLMs](chemistry-llms.md) | 15 | moving-fast | Models that read and write molecular structures (SMILES), explain reactions, plan syntheses and answer chemistry questions, usually next to classical cheminformatics tools. |
 | [Legal LLMs](legal-llms.md) | 15 | unsolved | Language models tuned for legal text to classify court documents, summarise and draft with legal vocabulary, or answer questions about statutes and cases. |
 | [Multilingual small chat](multilingual-small-chat.md) | 22 | moving-fast | Small chat models trained or tuned to work well in many languages, including low-resource ones, with a footprint of a few GB. |
 | [Diffusion language models](diffusion-language-models.md) | 18 | early | Language models that generate text by iteratively denoising a block of tokens in parallel instead of predicting one token at a time, aiming for faster decoding. |
 | [Abliterated / uncensored builds](abliterated-uncensored-builds.md) | 21 | moving-fast | Copies of popular open models whose refusal behaviour has been edited out of the weights (abliteration, Heretic) or trained away, so they answer prompts the original would decline. Listed so the catalog is complete about what exists, not as a recommendation: check licence, source and the law where you are before using one. |
 | [Hardware description (Verilog/RTL) coders](hardware-description-verilog-rtl-coders.md) | 18 | moving-fast | Language models fine-tuned to write, repair and test hardware description code (Verilog, SystemVerilog, VHDL, Chisel) from a plain-English spec. |
 | [Formal verification of code (Dafny, Verus, Lean program proofs)](formal-verification-of-code-dafny-verus-lean-program-proofs.md) | 14 | early | Models and verifiers that write or repair the annotations, specifications and proofs a program verifier needs, so a program is machine-checked as correct rather than just tested. |
-| [Competitive-programming reasoners (14B and under, RL-trained)](competitive-programming-reasoners-14b-and-under-rl-trained.md) | 18 | moving-fast | Reasoning models tuned with reinforcement learning on code problems with test cases, so they think at length before writing a solution to a contest-style algorithm problem. |
+| [Competitive-programming reasoners (14B and under, RL-trained)](competitive-programming-reasoners-14b-and-under-rl-trained.md) | 17 | moving-fast | Reasoning models tuned with reinforcement learning on code problems with test cases, so they think at length before writing a solution to a contest-style algorithm problem. |
 | [Model editing and steering (control vectors, abliteration toolchains, weight edits)](model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md) | 23 | moving-fast | Methods that change a model's behaviour or stored facts without ordinary training, by adding vectors to activations, projecting a direction out of the weights, or directly editing weights. |
 | [Mid-size vision-language models](mid-size-vision-language-models.md) | 2 | mature | General image-plus-text models in the 20-32B class that run locally. |

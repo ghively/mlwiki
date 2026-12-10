@@ -4351,28 +4351,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "Arm ML-Zoo keyword spotting models",
-     "org": "Arm",
-     "kind": "neural-model",
-     "params": "tens of thousands to a few hundred thousand (CNN, DNN, DS-CNN, GRU/LSTM families)",
-     "footprint_gb": 0.0005,
-     "runs_on": [
-      "mcu",
-      "npu"
-     ],
-     "licence": "Apache-2.0 (repository)",
-     "released": "2020",
-     "status": "stale",
-     "does": "Pre-trained int8 TFLite keyword-spotting networks (CNN, DNN and DS-CNN in small/medium/large sizes) derived from Arm's KWS-for-MCU research, ready for Cortex-M and Ethos-U.",
-     "good_at": "A curated set of ready-to-flash KWS networks with documented sizes.",
-     "weak_at": "Fixed word set (Speech Commands); not updated for years.",
-     "people_say": "A reference set cited in chip vendor tutorials; no user threads read.",
-     "links": {
-      "repo": "https://github.com/ARM-software/ML-zoo"
-     },
-     "community_links": []
-    },
-    {
      "name": "openWakeWord",
      "org": "David Scripka",
      "kind": "neural-model",

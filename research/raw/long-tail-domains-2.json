@@ -530,28 +530,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "gaze-estimation-adas-0002 (OpenVINO Open Model Zoo)",
-     "org": "Intel",
-     "kind": "neural-model",
-     "params": "small VGG-like CNN",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "cpu",
-      "npu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018-10",
-     "status": "stale",
-     "does": "Takes left-eye crop, right-eye crop and head-pose angles and outputs a 3D gaze vector. The Open Model Zoo is now in maintenance mode as a source of models.",
-     "good_at": "Tiny and fast on Intel CPUs and NPUs; clear input and output definitions.",
-     "weak_at": "Needs separate face, landmark and head-pose models; no longer a growing zoo.",
-     "people_say": "No recent discussion read.",
-     "links": {
-      "repo": "https://github.com/openvinotoolkit/open_model_zoo"
-     },
-     "community_links": []
-    },
-    {
      "name": "GazeTracking (antoinelame)",
      "org": "community",
      "kind": "classical-method",
@@ -1224,28 +1202,6 @@
      ]
     },
     {
-     "name": "Polyphonic-TrOMR",
-     "org": "NetEase",
-     "kind": "neural-model",
-     "params": "transformer encoder-decoder",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-10",
-     "status": "stale",
-     "does": "Transformer-based polyphonic OMR (TrOMR) code used in the paper; inference code was released, training code promised later. It underlies homr and a GGUF conversion.",
-     "good_at": "Per-staff polyphonic recognition of printed music; permissive licence on the code.",
-     "weak_at": "No commits since January 2023; training code never fully released.",
-     "people_say": "Seen mostly as an ancestor of homr.",
-     "links": {
-      "repo": "https://github.com/NetEase/Polyphonic-TrOMR"
-     },
-     "community_links": []
-    },
-    {
      "name": "Sheet Music Transformer (SMT and SMT++)",
      "org": "PRAIG, University of Alicante",
      "kind": "neural-model",
@@ -1539,28 +1495,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "Moonlight (TensorFlow)",
-     "org": "Google (TensorFlow)",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": 1.0,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018-04",
-     "status": "superseded",
-     "does": "Experimental TensorFlow OMR engine that read PNG scores and wrote MusicXML. The repository is archived.",
-     "good_at": "Historical reference.",
-     "weak_at": "Archived since 2022 and superseded by everything above.",
-     "people_say": "Listed in OMR surveys as an early deep-learning engine.",
-     "links": {
-      "repo": "https://github.com/tensorflow/moonlight"
-     },
-     "community_links": []
-    },
-    {
      "name": "copisteria (copista)",
      "org": "KobiMusic",
      "kind": "neural-model",
@@ -1776,52 +1710,6 @@
      "community_links": [
       "https://github.com/CPJKU/madmom/issues/390"
      ]
-    },
-    {
-     "name": "autochord",
-     "org": "community (cjbayron)",
-     "kind": "neural-model",
-     "params": "Bi-LSTM-CRF on NNLS chroma",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021-04",
-     "status": "stale",
-     "does": "Python library (TensorFlow) and JavaScript viewer for recognising chords in songs, from an ISMIR 2021 late-breaking demo.",
-     "good_at": "Simple chord charts; permissive licence.",
-     "weak_at": "Only simplified chords; needs the Vamp NNLS plugin; Linux-first.",
-     "people_say": "Users ask about aligning to bars, training the model and complex chords; it does only simplified chords according to issue replies.",
-     "links": {
-      "repo": "https://github.com/cjbayron/autochord",
-      "home": "https://cjbayron.github.io/autochord/"
-     },
-     "community_links": [
-      "https://github.com/cjbayron/autochord/issues/8",
-      "https://github.com/cjbayron/autochord/issues/5"
-     ]
-    },
-    {
-     "name": "crema",
-     "org": "Brian McFee",
-     "kind": "neural-model",
-     "params": "small CNN-RNN",
-     "footprint_gb": 0.3,
-     "runs_on": [
-      "cpu"
-     ],
-     "licence": "BSD-2-Clause",
-     "released": "2017-04",
-     "status": "stale",
-     "does": "Convolutional and recurrent estimators for music analysis, including chord estimation.",
-     "good_at": "Permissive, clean API from a librosa maintainer.",
-     "weak_at": "Last push May 2024; TensorFlow-era stack.",
-     "people_say": "No forum threads read.",
-     "links": {
-      "repo": "https://github.com/bmcfee/crema"
-     },
-     "community_links": []
     },
     {
      "name": "Essentia and librosa chroma tools",
@@ -2833,50 +2721,6 @@
      ]
     },
     {
-     "name": "pegasus-x-large-book-summary",
-     "org": "community (pszemraj)",
-     "kind": "neural-model",
-     "params": "569M",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0 and BSD-3-Clause",
-     "released": "2022-09",
-     "status": "stale",
-     "does": "PEGASUS-X fine-tuned on BookSum for SparkNotes-style summaries of arbitrary long text.",
-     "good_at": "Long inputs on a single GPU.",
-     "weak_at": "The card suggests trying it in Colab because of size; old base.",
-     "people_say": "The author recommends it as an alternative when the LongT5 model misbehaves.",
-     "links": {
-      "hf": "https://huggingface.co/pszemraj/pegasus-x-large-book-summary"
-     },
-     "community_links": []
-    },
-    {
-     "name": "long-t5-tglobal-xl-16384-book-summary",
-     "org": "community (pszemraj)",
-     "kind": "neural-model",
-     "params": "2.85B",
-     "footprint_gb": 3.5,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0 and BSD-3-Clause",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Largest LongT5 book-summary model; an 8-bit version is also published to cut memory.",
-     "good_at": "Better writing than the base size when you have the memory.",
-     "weak_at": "Slow; the same transformers-version caveats.",
-     "people_say": "No forum feedback read specifically.",
-     "links": {
-      "hf": "https://huggingface.co/pszemraj/long-t5-tglobal-xl-16384-book-summary"
-     },
-     "community_links": []
-    },
-    {
      "name": "BART-large-CNN",
      "org": "Meta AI",
      "kind": "neural-model",
@@ -3410,28 +3254,6 @@
       "https://github.com/chaofengc/IQA-PyTorch/issues/195"
      ],
      "voices_checked": "2026-12-02"
-    },
-    {
-     "name": "idealo image-quality-assessment (NIMA)",
-     "org": "idealo",
-     "kind": "neural-model",
-     "params": "MobileNet-based NIMA",
-     "footprint_gb": 0.1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2018-06",
-     "status": "superseded",
-     "does": "Keras implementation of Google's NIMA that predicts aesthetic and technical quality distributions. The repository is archived.",
-     "good_at": "Historical small baseline.",
-     "weak_at": "Archived; outclassed by CLIP-based scorers.",
-     "people_say": "Appears in older culling tutorials.",
-     "links": {
-      "repo": "https://github.com/idealo/image-quality-assessment"
-     },
-     "community_links": []
     },
     {
      "name": "cafe_aesthetic",

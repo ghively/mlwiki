@@ -1,6 +1,6 @@
 # Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
 
-*Family: [Generation: image, 3D & animation](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 9 entries · maturity: moving-fast · researched 2026-12-02*
 
 Tools and models that replace one person's face (or head) with another's in images, video or a live webcam feed.
 
@@ -26,9 +26,7 @@ No open face-swap model with a commercial-friendly licence at usable quality; in
 | [ReActor (ComfyUI-ReActor, sd-webui-reactor)](#reactor-comfyui-reactor-sd-webui-reactor) | tool-app | 4 GB | ≤16 GB | nvidia, amd, cpu | GPL-3.0 | active |
 | [Rope](#rope) | tool-app | 4 GB | ≤16 GB | nvidia | no licence file on the repo | maintained |
 | [DeepFaceLab](#deepfacelab) | tool-app | 8 GB | ≤16 GB | nvidia, amd | GPL-3.0 | superseded |
-| [GHOST](#ghost) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [roop](#roop) | tool-app | 4 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | superseded |
-| [SimSwap](#simswap) | neural-model | 4 GB | ≤16 GB | nvidia | not clearly stated (GitHub reports non-standard licence) | stale |
 
 ## Entries
 
@@ -133,18 +131,6 @@ No open face-swap model with a commercial-friendly licence at usable quality; in
 - **Popularity:** 19,260 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/iperov/DeepFaceLab/issues/906) · [2](https://github.com/iperov/DeepFaceLab/issues/82) · [3](https://news.ycombinator.com/item?id=27973232) · [4](https://news.ycombinator.com/item?id=30698228)
 
-### GHOST
-
-**neural-model** · by ai-forever (Sber AI) · one-shot face-swap model params · needs about 6 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2021-12 · stale
-
-- **What it does:** A one-shot face swap pipeline for images and video with an Apache-licensed code base.
-- **Good at:** Permissive licence on the code.
-- **Weak at:** Dated; weights may carry other terms.
-- **Research note (no link, unverified):** About 1.6k stars.
-- **Links:** [Repo](https://github.com/ai-forever/ghost)
-- **Popularity:** 1,606 GitHub stars · licence on record: Apache-2.0
-- **Discussions that name it:** [1](https://github.com/ai-forever/ghost/issues/11) · [2](https://github.com/ai-forever/ghost/issues/51)
-
 ### roop
 
 **tool-app** · by s0md3v · uses inswapper_128 params · needs about 4 GB of memory (estimate) · runs on cpu, nvidia · licence: AGPL-3.0 · released 2023-06 · superseded
@@ -156,18 +142,6 @@ No open face-swap model with a commercial-friendly licence at usable quality; in
 - **Links:** [Repo](https://github.com/s0md3v/roop)
 - **Popularity:** 3,548 GitHub stars · licence on record: AGPL-3.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It will help artists with tasks such as animating a custom character or using the character as a model for clothing etc.” [source](https://github.com/s0md3v/roop)
-
-### SimSwap
-
-**neural-model** · by NeuralChen (neuralchen) · arbitrary-identity swapper params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: not clearly stated (GitHub reports non-standard licence) · released 2021-06 · stale
-
-- **What it does:** An arbitrary identity face-swap framework that preserves attributes like expression and pose.
-- **Good at:** Open research baseline with video support.
-- **Weak at:** Dated results; unclear licence for use.
-- **Research note (no link, unverified):** Still around 5k stars; superseded in practice by inswapper-based tools.
-- **Links:** [Repo](https://github.com/neuralchen/SimSwap)
-- **Popularity:** 5,192 GitHub stars
-- **Discussions that name it:** [1](https://github.com/neuralchen/SimSwap/issues/14) · [2](https://github.com/neuralchen/SimSwap/issues/252) · [3](https://github.com/neuralchen/SimSwap/issues/32) · [4](https://github.com/neuralchen/SimSwap/issues/104) · [5](https://github.com/neuralchen/SimSwap/issues/255)
 
 ## Where to watch
 

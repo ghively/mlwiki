@@ -1,6 +1,6 @@
 # 6-DoF object pose estimation (FoundationPose and similar)
 
-*Family: [Robotics, games & simulation](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 9 entries · maturity: moving-fast · researched 2026-12-02*
 
 Estimates the 3D position and orientation of known or novel objects from camera images and depth, so a robot knows exactly where something is.
 
@@ -25,9 +25,7 @@ Pose methods are research-licensed more often than not; there is little permissi
 | [Isaac ROS pose estimation (FoundationPose, DOPE, CenterPose nodes)](#isaac-ros-pose-estimation-foundationpose-dope-centerpose-nodes) | library | 8 GB | ≤16 GB | nvidia | Apache-2.0 (nodes); model weights under their own NVIDIA licences | active |
 | [OnePose++](#onepose) | neural-model | ? | ? | nvidia | see repo (no SPDX identifier) | maintained |
 | [CosyPose](#cosypose) | neural-model | ? | ? | nvidia | MIT | superseded |
-| [Gen6D](#gen6d) | neural-model | ? | ? | nvidia | GPL-3.0 | stale |
 | [GigaPose](#gigapose) | neural-model | 6 GB | ≤16 GB | nvidia | MIT | stale |
-| [MegaPose](#megapose) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [SAM-6D](#sam-6d) | neural-model | 12 GB | ≤16 GB | nvidia | see repo (no SPDX identifier) | stale |
 
 ## Entries
@@ -123,17 +121,6 @@ Pose methods are research-licensed more often than not; there is little permissi
 - **Popularity:** 353 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/yannlabb/cosypose/issues/17) · [2](https://github.com/yannlabb/cosypose/issues/25) · [3](https://github.com/yannlabb/cosypose/issues/1) · [4](https://github.com/yannlabb/cosypose/issues/2) · [5](https://github.com/yannlabb/cosypose/issues/18)
 
-### Gen6D
-
-**neural-model** · by HKU / UPenn (Yuan Liu et al.) · not stated params · memory need unknown · runs on nvidia · licence: GPL-3.0 · released 2022-04 · stale
-
-- **What it does:** Model-free 6-DoF pose estimation of unseen objects from RGB using a set of reference images.
-- **Good at:** No CAD model needed.
-- **Weak at:** GPL licence; superseded by newer foundation approaches.
-- **Links:** [Repo](https://github.com/liuyuan-pal/Gen6D)
-- **Popularity:** 725 GitHub stars · licence on record: GPL-3.0
-- **Discussions that name it:** [1](https://github.com/liuyuan-pal/Gen6D/issues/65) · [2](https://github.com/liuyuan-pal/Gen6D/issues/141) · [3](https://github.com/liuyuan-pal/Gen6D/issues/43) · [4](https://github.com/liuyuan-pal/Gen6D/issues/136) · [5](https://github.com/liuyuan-pal/Gen6D/issues/29)
-
 ### GigaPose
 
 **neural-model** · by Inria / ENPC (Van Nguyen Nguyen et al.) · not stated params · needs about 6 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2023-11 · stale
@@ -146,19 +133,6 @@ Pose methods are research-licensed more often than not; there is little permissi
 - **Popularity:** 300 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “TL;DR: GigaPose is a "hybrid" template-patch correspondence approach to estimate 6D pose of novel objects in RGB images: GigaPose first uses templates, rendered images of the CAD models, to recover the out-of-plane rotation (2DoF) and then uses patch correspondences to estimate the remaining 4DoF.” [source](https://github.com/nv-nguyen/gigapose)
 - **Discussions that name it:** [1](https://github.com/nv-nguyen/gigapose/issues/22) · [2](https://github.com/nv-nguyen/gigapose/issues/15) · [3](https://github.com/nv-nguyen/gigapose/issues/7) · [4](https://github.com/nv-nguyen/gigapose/issues/3)
-
-### MegaPose
-
-**neural-model** · by Inria and NVIDIA · not stated params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2022-11 · stale
-
-- **What it does:** Render-and-compare 6D pose estimation of novel objects from an RGB image and a CAD model, with a coarse-to-fine refinement network (CoRL 2022).
-- **Good at:** Permissively licensed, works on unseen objects with only RGB.
-- **Weak at:** Slow multi-hypothesis rendering; last updated 2024-12.
-- **What people say:** Issues are about custom-object predictions where the position looks right but visualisation fails, multiprocessing hangs and render caching.
-- **Links:** [Repo](https://github.com/megapose6d/megapose6d) · [Paper](https://arxiv.org/abs/2212.06870)
-- **Discussion:** [1](https://github.com/megapose6d/megapose6d/issues/12) · [2](https://github.com/megapose6d/megapose6d/issues/66)
-- **Popularity:** 380 GitHub stars
-- **Discussions that name it:** [1](https://github.com/megapose6d/megapose6d/issues/27) · [2](https://github.com/megapose6d/megapose6d/issues/65)
 
 ### SAM-6D
 

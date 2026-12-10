@@ -1,6 +1,6 @@
 # Fall detection
 
-*Family: [Tiny, TinyML & on-device](README.md) · 17 entries · maturity: unsolved · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 16 entries · maturity: unsolved · researched 2026-12-02*
 
 Detects that a person has fallen, from a wearable accelerometer, a camera pose, a radar or Wi-Fi signal, and raises an alert.
 
@@ -32,7 +32,6 @@ No open, validated fall model that is permissively licensed and tested on real o
 | [SisFall-style classical ML (SVM, random forest, XGBoost)](#sisfall-style-classical-ml-svm-random-forest-xgboost) | classical-method | 0.1 GB | ≤16 GB | cpu, mcu | varies; most example repos have no licence | maintained |
 | [ST MoveNet and YOLOv8n-pose (STM32 zoo pose backbones)](#st-movenet-and-yolov8n-pose-stm32-zoo-pose-backbones) | neural-model | 50 MB | ≤16 GB | mcu, npu | ST custom licence (shown as 'other' on Hugging Face) | active |
 | [WiSense (Wi-Fi CSI presence, falls, breathing)](#wisense-wi-fi-csi-presence-falls-breathing) | library | 0.2 GB | ≤16 GB | cpu | MIT | active |
-| [mmFall (4D mmWave radar + variational RNN autoencoder)](#mmfall-4d-mmwave-radar--variational-rnn-autoencoder) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | no licence file detected | stale |
 | [Threshold and posture heuristics (classical accelerometer)](#threshold-and-posture-heuristics-classical-accelerometer) | classical-method | 0 MB | ≤16 GB | mcu, phone, cpu | varies by repo; many have no licence | stale |
 | [YOLOv8-pose rule-based fall detector (ncnn)](#yolov8-pose-rule-based-fall-detector-ncnn) | neural-model | 0.5 GB | ≤16 GB | cpu, phone | Apache-2.0 repo; the YOLOv8 pose weights it relies on are AGPL-3.0 from Ultralytics | stale |
 
@@ -206,18 +205,6 @@ No open, validated fall model that is permissively licensed and tested on real o
 - **Links:** [Repo](https://github.com/collabray/wisense)
 - **Discussion:** [1](https://github.com/ki-sum/kisum-fall-detection)
 - **Popularity:** 37 GitHub stars · licence on record: MIT
-
-### mmFall (4D mmWave radar + variational RNN autoencoder)
-
-**neural-model** · by radar-lab (research) · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: no licence file detected · released 2020 · stale
-
-- **What it does:** Treats a fall as an anomaly in radar point-cloud motion: a hybrid variational RNN autoencoder scores how unlike normal movement the current body motion is.
-- **Good at:** Trains on normal motion only, which avoids collecting scarce real fall data.
-- **Weak at:** Research code last updated in 2022 and tied to a specific TI radar.
-- **Research note (no link, unverified):** The repo is mainly a paper companion.
-- **Links:** [Repo](https://github.com/radar-lab/mmfall) · [Paper](https://arxiv.org/abs/2003.02386)
-- **Popularity:** 156 GitHub stars
-- **How it works, from the project's page** (picked by a model, not rewritten): “In this paper, we propose mmFall - a novel fall detection system, which comprises of (i) the emerging millimeter-wave (mmWave) radar sensor to collect the human body’s point cloud along with the body centroid, and (ii) a Hybrid Variational RNN AutoEncoder (HVRAE) to compute the anomaly level of the body motion based on the acquired point cloud.” [source](https://github.com/radar-lab/mmfall)
 
 ### Threshold and posture heuristics (classical accelerometer)
 

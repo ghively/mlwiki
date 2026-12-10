@@ -1,6 +1,6 @@
 # Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
 
-*Family: [Vision](README.md) · 11 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 8 entries · maturity: mature · researched 2026-12-02*
 
 Detects each object of a fixed set of classes and outlines it with its own mask, so touching objects of the same class stay separate.
 
@@ -25,9 +25,6 @@ Permissively licensed real-time instance segmenters that match YOLO's tooling ar
 | [YOLOE (segmentation variants)](#yoloe-segmentation-variants) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | AGPL-3.0 | maintained |
 | [YOLOv5-seg](#yolov5-seg) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, phone | AGPL-3.0 | maintained |
 | [Mask DINO](#mask-dino) | neural-model | 2.5 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
-| [RTMDet-Ins](#rtmdet-ins) | neural-model | 0.8 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
-| [SOLOv2 / CondInst (AdelaiDet)](#solov2--condinst-adelaidet) | neural-model | 1.5 GB | ≤16 GB | nvidia | Academic-use licence (repo licence shown as non-standard; check before commercial use) | stale |
-| [SparseInst](#sparseinst) | neural-model | 1 GB | ≤16 GB | nvidia | MIT | stale |
 | [YOLACT / YOLACT++](#yolact--yolact) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
 
 ## Entries
@@ -119,40 +116,6 @@ Permissively licensed real-time instance segmenters that match YOLO's tooling ar
 - **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
 - **Links:** [Repo](https://github.com/IDEA-Research/MaskDINO)
 - **Popularity:** 1,574 GitHub stars · licence on record: Apache-2.0
-
-### RTMDet-Ins
-
-**neural-model** · by OpenMMLab · 5M-100M params · needs about 0.8 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2022-12 · stale
-
-- **What it does:** Real-time instance segmentation from MMDetection with tiny to extra-large sizes; OpenVINO conversions exist.
-- **Good at:** Fast, permissive licence, MMDetection tooling.
-- **Weak at:** MMDetection hasn't had a push since 2024-08, so expect dependency friction.
-- **Research note (no link, unverified):** OpenVINO published tiny fp16/int8 builds on HF in 2026.
-- **Links:** [Hugging Face](https://huggingface.co/OpenVINO/rtmdet_inst_tiny-int8-ov) · [Repo](https://github.com/open-mmlab/mmdetection)
-- **Popularity:** 33,062 GitHub stars · 48 recent downloads · licence on record: apache-2.0
-
-### SOLOv2 / CondInst (AdelaiDet)
-
-**neural-model** · by University of Adelaide · needs about 1.5 GB of memory (estimate) · runs on nvidia · licence: Academic-use licence (repo licence shown as non-standard; check before commercial use) · released 2020-03 · stale
-
-- **What it does:** Box-free and conditional-convolution instance segmentation methods.
-- **Good at:** Boundary quality and historical significance.
-- **Weak at:** Licence and maintenance.
-- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
-- **Links:** [Repo](https://github.com/aim-uofa/AdelaiDet)
-- **Popularity:** 3,482 GitHub stars
-
-### SparseInst
-
-**neural-model** · by HUST (hustvl) · ~30M params · needs about 1 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2022-03 · stale
-
-- **What it does:** Fast query-based instance segmentation in Detectron2.
-- **Good at:** Speed-accuracy balance for its time; permissive.
-- **Weak at:** Last update 2023.
-- **Research note (no link, unverified):** The GitHub tracker is the main public discussion.
-- **Links:** [Repo](https://github.com/hustvl/SparseInst)
-- **Popularity:** 622 GitHub stars · licence on record: MIT
-- **How it works, from the project's page** (picked by a model, not rewritten): “SparseInst presents a new object representation method, *i.e.*, Instance Activation Maps (IAM), to adaptively highlight informative regions of objects for recognition.” “SparseInst is a conceptually novel, efficient, and fully convolutional framework for real-time instance segmentation.” “In contrast to region boxes or anchors (centers), SparseInst adopts a sparse set of instance activation maps as object representation, to highlight informative regions for each foreground objects.” [source](https://github.com/hustvl/SparseInst)
 
 ### YOLACT / YOLACT++
 

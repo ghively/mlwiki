@@ -2250,53 +2250,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "NeSymReS (Neural Symbolic Regression that Scales)",
-     "org": "Sapienza University of Rome and collaborators (Biggio, Bendinelli et al.)",
-     "kind": "neural-model",
-     "params": "n/a (small transformer)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2021-06",
-     "status": "stale",
-     "does": "A transformer pretrained on millions of synthetic equations that proposes a formula from data points in one pass, with pretrained weights on Hugging Face.",
-     "good_at": "Fast inference once trained, with downloadable weights for small input dimensions.",
-     "weak_at": "Limited to the equation families and sizes it was pretrained on; weak on noisy or high-dimensional data.",
-     "people_say": "No community thread was read for this entry.",
-     "links": {
-      "repo": "https://github.com/SymposiumOrganization/NeuralSymbolicRegressionThatScales",
-      "hf": "https://huggingface.co/TommasoBendinelli/NeuralSymbolicRegressionThatScales",
-      "paper": "https://arxiv.org/abs/2106.06427"
-     },
-     "community_links": []
-    },
-    {
-     "name": "End-to-end symbolic regression with transformers (E2E)",
-     "org": "Meta AI (FAIR)",
-     "kind": "neural-model",
-     "params": "n/a (transformer, tens of millions)",
-     "footprint_gb": 4,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-04",
-     "status": "superseded",
-     "does": "A transformer that predicts the whole formula including constants, then refines the constants with a numeric optimiser.",
-     "good_at": "A baseline for pretrained SR models with accessible training code.",
-     "weak_at": "The GitHub repo is archived and has had no push since 2022.",
-     "people_say": "No community thread was read for this entry.",
-     "links": {
-      "repo": "https://github.com/facebookresearch/symbolicregression",
-      "paper": "https://arxiv.org/abs/2204.10532"
-     },
-     "community_links": []
-    },
-    {
      "name": "TPSR (Transformer-based Planning for Symbolic Regression)",
      "org": "Deep Symbolic Mathematics group (NeurIPS 2023)",
      "kind": "neural-model",

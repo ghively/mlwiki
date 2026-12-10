@@ -1,6 +1,6 @@
 # Recipe generation
 
-*Family: [Long-tail domains](README.md) · 8 entries · maturity: early · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 7 entries · maturity: early · researched 2026-12-02*
 
 Writes a recipe (title, ingredients, steps) from ingredients, a dish name or a photo, or adapts one by scaling or substituting.
 
@@ -25,7 +25,6 @@ No open small model that generates safe, grounded recipes with correct quantitie
 | [Chef Transformer (t5-recipe-generation)](#chef-transformer-t5-recipe-generation) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | unspecified | stale |
 | [GISMo ingredient substitution](#gismo-ingredient-substitution) | neural-model | ? | ? | cpu, nvidia | unclear (GitHub detection none) | stale |
 | [Inverse Cooking (im2recipe)](#inverse-cooking-im2recipe) | neural-model | ? | ? | nvidia, cpu | MIT | superseded |
-| [RecipeNLG GPT-2](#recipenlg-gpt-2) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia | unspecified | stale |
 
 ## Entries
 
@@ -111,17 +110,6 @@ No open small model that generates safe, grounded recipes with correct quantitie
 - **Links:** [Repo](https://github.com/facebookresearch/inversecooking)
 - **Popularity:** 628 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://github.com/facebookresearch/inversecooking/issues/10) · [2](https://github.com/facebookresearch/inversecooking/issues/13) · [3](https://github.com/facebookresearch/inversecooking/issues/5) · [4](https://github.com/facebookresearch/inversecooking/issues/2)
-
-### RecipeNLG GPT-2
-
-**neural-model** · by mbien (INLG 2020) · 0.18B params · needs about 0.8 GB of memory (estimate) · runs on cpu, nvidia · licence: unspecified · released 2022-03 · stale
-
-- **What it does:** GPT-2-class model released with the RecipeNLG dataset paper for semi-structured recipe text generation.
-- **Good at:** Baseline tied to the standard recipe corpus
-- **Weak at:** No licence; dated; free-form output
-- **Research note (no link, unverified):** Many community GPT-2 and distilGPT-2 clones exist; none stand out.
-- **Links:** [Hugging Face](https://huggingface.co/mbien/recipenlg)
-- **Popularity:** 8 Hugging Face likes · 230 recent downloads
 
 ## Where to watch
 

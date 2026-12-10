@@ -1,6 +1,6 @@
 # Singing voice synthesis
 
-*Family: [Speech & audio](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-02*
 
 Turns lyrics and a melody (notes or pitch contour) into a sung vocal, either from a trained singer voicebank or zero-shot from a reference voice.
 
@@ -30,7 +30,6 @@ There is no open, zero-shot, score-controlled singer that is both high quality a
 | [ESPnet-Muskits](#espnet-muskits) | library | 2 GB | ≤16 GB | nvidia | Apache-2.0 | stale |
 | [NNSVS](#nnsvs) | library | 1 GB | ≤16 GB | nvidia, cpu | MIT | stale |
 | [Sinsy (HMM singing synthesis)](#sinsy-hmm-singing-synthesis) | classical-method | 0.2 GB | ≤16 GB | cpu | open source (check upstream) | stale |
-| [VISinger2](#visinger2) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | no licence file | stale |
 
 ## Entries
 
@@ -188,17 +187,6 @@ There is no open, zero-shot, score-controlled singer that is both high quality a
 - **Links:** [Home](https://news.ycombinator.com/item?id=17213314)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=17213314)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=39496636) · [2](https://news.ycombinator.com/item?id=33550077)
-
-### VISinger2
-
-**neural-model** · by academic (zhangyongmao) · about 0.1B params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: no licence file · released 2022 · stale
-
-- **What it does:** An end-to-end singing synthesis model (VITS-based) enhanced by a digital signal processing synthesiser.
-- **Good at:** Compact end-to-end research model.
-- **Weak at:** No licence file, last update 2024, limited tooling compared with DiffSinger.
-- **Research note (no link, unverified):** Mainly cited in papers.
-- **Links:** [Repo](https://github.com/zhangyongmao/VISinger2)
-- **Popularity:** 357 GitHub stars
 
 ## Where to watch
 

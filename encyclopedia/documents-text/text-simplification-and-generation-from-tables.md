@@ -1,6 +1,6 @@
 # Text simplification and generation-from-tables
 
-*Family: [Documents & text](README.md) · 14 entries · maturity: early · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 12 entries · maturity: early · researched 2026-12-02*
 
 Rewrites text at an easier reading level without losing meaning (simplification), and turns tables or structured records into fluent sentences (data-to-text).
 
@@ -27,11 +27,9 @@ No maintained small open model for controllable text simplification with a fidel
 | [Vale](#vale) | tool-app | 0.1 GB | ≤16 GB | cpu | MIT | active |
 | [ACCESS (controllable sentence simplification)](#access-controllable-sentence-simplification) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Not machine-detected on the repo (research code; check before use) | superseded |
 | [CoEdIT (large, xl, xxl)](#coedit-large-xl-xxl) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, browser | CC-BY-NC-4.0 (non-commercial) | stale |
-| [Keep it Simple (KiS)](#keep-it-simple-kis) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [MUSS (Multilingual Unsupervised Sentence Simplification)](#muss-multilingual-unsupervised-sentence-simplification) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | CC-BY-NC (non-commercial) | superseded |
 | [MVP data-to-text](#mvp-data-to-text) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [T5 / BLOOM ToTTo table-to-text fine-tunes](#t5--bloom-totto-table-to-text-fine-tunes) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | Not stated on the cards | stale |
-| [t5-small / bart-large text-simplification fine-tunes](#t5-small--bart-large-text-simplification-fine-tunes) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 | stale |
 
 ## Entries
 
@@ -143,17 +141,6 @@ No maintained small open model for controllable text simplification with a fidel
 - **Links:** [Hugging Face](https://huggingface.co/grammarly/coedit-large) · [Paper](https://arxiv.org/abs/2305.09857)
 - **Popularity:** 163 Hugging Face likes · 2,530 recent downloads · licence on record: cc-by-nc-4.0
 
-### Keep it Simple (KiS)
-
-**neural-model** · by Laban et al. · about 124M (GPT-2) params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2021 · stale
-
-- **What it does:** Unsupervised paragraph-level simplification trained with reinforcement learning against fluency, simplicity and salience rewards; code, data and models released.
-- **Good at:** Paragraph-level simplification without parallel data, and a clean example of reward-based training that the 2026 verifier-driven work echoes.
-- **Weak at:** GPT-2 scale and 2021 recipe; no updates since 2023.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/tingofurro/keep_it_simple)
-- **Popularity:** 39 GitHub stars · licence on record: Apache-2.0
-
 ### MUSS (Multilingual Unsupervised Sentence Simplification)
 
 **neural-model** · by Meta AI · about 400M (BART-large) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: CC-BY-NC (non-commercial) · released 2020 · superseded
@@ -187,17 +174,6 @@ No maintained small open model for controllable text simplification with a fidel
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Narrativa/t5-base-finetuned-totto-table-to-text)
 - **Popularity:** 5 Hugging Face likes · 292 recent downloads
-
-### t5-small / bart-large text-simplification fine-tunes
-
-**neural-model** · by community (mrm8488, eilamc14) · 60M-406M params · needs about 0.2 GB of memory (estimate) · runs on cpu, nvidia, browser · licence: Apache-2.0 · released 2022 · stale
-
-- **What it does:** Small T5 and BART checkpoints fine-tuned on WikiLarge/Turk-style sentence simplification; there are also Portuguese and Chinese variants.
-- **Good at:** Tiny CPU-only baselines for sentence-level simplification experiments.
-- **Weak at:** Sentence-level, Wikipedia-style data; low download counts and no maintenance.
-- **Research note (no link, unverified):** Used as quick baselines only.
-- **Links:** [Hugging Face](https://huggingface.co/mrm8488/t5-small-finetuned-text-simplification)
-- **Popularity:** 2 Hugging Face likes · 191 recent downloads · licence on record: apache-2.0
 
 ## Where to watch
 

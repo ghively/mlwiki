@@ -1,6 +1,6 @@
 # Query rewriting
 
-*Family: [Documents & text](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
 
 Rewrites or expands a user's search query (resolving conversation context, fixing spelling, adding synonyms or hypothetical answers) so a retriever finds better results.
 
@@ -28,7 +28,6 @@ No standard small query-rewriting model with a published evaluation and a permis
 | [SPLADE and Splade_PP (learned sparse expansion)](#splade-and-splade_pp-learned-sparse-expansion) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-SA-4.0 (Naver, non-commercial); Qdrant/Splade_PP_en_v1 Apache-2.0 | maintained |
 | [SymSpell](#symspell) | classical-method | 0.1 GB | ≤16 GB | cpu, browser, phone | MIT | maintained |
 | [Synonym, stemming and WordNet expansion (Lucene, Elasticsearch, NLTK)](#synonym-stemming-and-wordnet-expansion-lucene-elasticsearch-nltk) | classical-method | 50 MB | ≤16 GB | cpu | Apache-2.0 (Lucene); WordNet licence for the data | active |
-| [castorini t5-base-canard](#castorini-t5-base-canard) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | not declared on the Hub | superseded |
 | [doc2query / docT5query and BeIR query-gen](#doc2query--doct5query-and-beir-query-gen) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 for the doc2query org checkpoints; others undeclared | stale |
 | [query-expansion Qwen2.5 and Llama-3.2 GGUFs (s-emanuilov)](#query-expansion-qwen25-and-llama-32-ggufs-s-emanuilov) | neural-model | 2.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 on Qwen builds; Llama 3.2 licence on the 3B Llama build | stale |
 | [SlimPLM query rewriting](#slimplm-query-rewriting) | neural-model | 4.5 GB | ≤16 GB | nvidia, apple, cpu | Llama 2 licence | stale |
@@ -157,18 +156,6 @@ No standard small query-rewriting model with a published evaluation and a permis
 - **Research note (no link, unverified):** Kept as the baseline every neural rewriter has to beat.
 - **Links:** [Home](https://github.com/castorini/anserini)
 - **Popularity:** 1,265 GitHub stars · licence on record: Apache-2.0
-
-### castorini t5-base-canard
-
-**neural-model** · by Waterloo Castorini lab · 0.22B params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: not declared on the Hub · released 2021-06 · superseded
-
-- **What it does:** T5-base trained on the CANARD dataset to turn a follow-up question into a self-contained one given the conversation history.
-- **Good at:** Classic conversational query rewriting baseline.
-- **Weak at:** 2021 model, small training set, no maintained successor from the same group.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Hugging Face](https://huggingface.co/castorini/t5-base-canard)
-- **Popularity:** 4 Hugging Face likes · 669 recent downloads
-- **When to use it, from the project's page** (picked by a model, not rewritten): “This model is trained for conversational question rewriting.” [source](https://huggingface.co/castorini/t5-base-canard)
 
 ### doc2query / docT5query and BeIR query-gen
 

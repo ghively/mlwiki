@@ -1,6 +1,6 @@
 # Punctuation restoration
 
-*Family: [Documents & text](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 9 entries · maturity: mature · researched 2026-12-02*
 
 Adds missing punctuation (and often capitalisation) to unpunctuated text such as speech-recognition transcripts, subtitles and scraped chat.
 
@@ -27,7 +27,6 @@ No open punctuation model is trained on conversational, disfluent speech across 
 | [Silero text enhancement (silero_te)](#silero-text-enhancement-silero_te) | neural-model | ? | ? | cpu | CC-BY-NC-4.0 (non-commercial; the repo licence file was not retrieved, verify) | maintained |
 | [Whisper-class ASR with built-in punctuation](#whisper-class-asr-with-built-in-punctuation) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | MIT (Whisper); CC-BY-4.0 (Canary on its card) | active |
 | [xlm-roberta_punctuation_fullstop_truecase (pcs_47lang ONNX)](#xlm-roberta_punctuation_fullstop_truecase-pcs_47lang-onnx) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
-| [rpunct (bert-restore-punctuation)](#rpunct-bert-restore-punctuation) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 
 ## Entries
 
@@ -138,20 +137,6 @@ No open punctuation model is trained on conversational, disfluent speech across 
 - **Research note (no link, unverified):** Hub shows about 8.1M downloads and 71 likes, probably because ASR pipelines pull it in.
 - **Links:** [Hugging Face](https://huggingface.co/1-800-BAD-CODE/xlm-roberta_punctuation_fullstop_truecase)
 - **Popularity:** 71 Hugging Face likes · 269,565 recent downloads · licence on record: apache-2.0
-
-### rpunct (bert-restore-punctuation)
-
-**neural-model** · by felflare · BERT-base (about 110M) params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2021 · stale
-
-- **What it does:** English punctuation and truecasing from a bert-base-uncased fine-tune on Yelp reviews, restoring ! ? . , - : ; ' and upper-casing words; works on arbitrarily long text.
-- **Good at:** English in one pass, including capitalisation; popular for tidying Whisper transcripts.
-- **Weak at:** Trained on product reviews; hyphen and semicolon are essentially not learned and exclamation marks are weak; no maintenance.
-- **What people say:** A Hub user fixing Whisper transcripts for their YouTube channel prefers it slightly over the fullstop model; ten Spaces use it.
-- **Links:** [Hugging Face](https://huggingface.co/felflare/bert-restore-punctuation)
-- **Discussion:** [1](https://huggingface.co/oliverguhr/fullstop-punctuation-multilang-large/discussions/7)
-- **Popularity:** 69 Hugging Face likes · 2,253 recent downloads · licence on record: mit
-- **When to use it, from the project's page** (picked by a model, not rewritten): “This model is intended for direct use as a punctuation restoration model for the general English language.” [source](https://huggingface.co/felflare/bert-restore-punctuation)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=32994972)
 
 ## Where to watch
 

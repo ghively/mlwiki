@@ -1,6 +1,6 @@
 # Tiny audio event tagging and denoise
 
-*Family: [Tiny, TinyML & on-device](README.md) · 17 entries · maturity: mature · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 16 entries · maturity: mature · researched 2026-12-02*
 
 Labels what sounds are present in audio (speech, dog bark, siren, bird species) and removes background noise from speech, using models and filters small enough for a phone, Raspberry Pi or microcontroller.
 
@@ -33,7 +33,6 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 | [SpeechBrain SepFormer (DNS4 16 kHz)](#speechbrain-sepformer-dns4-16-khz) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [TEN VAD](#ten-vad) | neural-model | 5 MB | ≤16 GB | cpu, browser, phone | Apache-2.0 with additional conditions (read the repository LICENSE; GitHub does not classify it) | active |
 | [WebRTC audio processing and SpeexDSP](#webrtc-audio-processing-and-speexdsp) | classical-method | 5 MB | ≤16 GB | cpu, phone, browser, mcu | BSD-style | maintained |
-| [DTLN (Dual-signal Transformation LSTM Network)](#dtln-dual-signal-transformation-lstm-network) | neural-model | 10 MB | ≤16 GB | cpu, phone, mcu | MIT | stale |
 | [YAMNet](#yamnet) | neural-model | 20 MB | ≤16 GB | cpu, phone, browser, npu | Apache-2.0 | stale |
 
 ## Entries
@@ -220,17 +219,6 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 - **Good at:** Near-zero CPU, deterministic, battle-tested for calls.
 - **Weak at:** Less effective than neural suppressors on non-stationary noise.
 - **Research note (no link, unverified):** Considered the baseline all neural suppressors are compared against; not sourced from a specific thread.
-
-### DTLN (Dual-signal Transformation LSTM Network)
-
-**neural-model** · by Nils Westhausen · about 1M params · needs about 10 MB of memory (estimate) · runs on cpu, phone, mcu · licence: MIT · released 2020-05 · stale
-
-- **What it does:** A real-time speech-enhancement model of roughly one million parameters that runs on a Raspberry Pi and has TFLite and ONNX exports.
-- **Good at:** Very small noise suppressor that is simple to deploy; quantised TFLite versions run on embedded boards.
-- **Weak at:** Last code push in 2023; weaker than DeepFilterNet on hard noise.
-- **Research note (no link, unverified):** About 750 stars and 44 open issues, mostly deployment questions; still a common baseline for embedded denoise.
-- **Links:** [Repo](https://github.com/breizhn/DTLN)
-- **Popularity:** 748 GitHub stars · licence on record: MIT
 
 ### YAMNet
 

@@ -1,6 +1,6 @@
 # Agents & safety
 
-25 categories · 418 entries · [all families](../README.md)
+25 categories · 417 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -18,7 +18,7 @@
 | [GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)](gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md) | 27 | moving-fast | Vision-language models that look at a screenshot and output the next click, keystroke or scroll (or just the pixel coordinates of a named element) so an agent can drive a browser, desktop or phone. |
 | [Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)](agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md) | 8 | early | Models and rule systems that read an agent's full trajectory (messages, reasoning, tool calls and results), or its next proposed action, and judge whether it is safe, aligned with the user's goal, or likely to succeed. |
 | [Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)](structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md) | 18 | mature | Methods that steer or restrict token choice during generation so the model emits valid JSON, matches a grammar or regex, avoids banned phrases, or repeats itself less. |
-| [Rule and template intent engines for voice and command control (HassIL, Rhino grammars)](rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md) | 12 | mature | Deterministic parsers that match a spoken or typed command against hand-written sentence templates or grammars and return an intent plus slots, with no LLM in the loop. |
+| [Rule and template intent engines for voice and command control (HassIL, Rhino grammars)](rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md) | 11 | mature | Deterministic parsers that match a spoken or typed command against hand-written sentence templates or grammars and return an intent plus slots, with no LLM in the loop. |
 | [LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)](llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md) | 15 | moving-fast | Open tools that fire large batteries of attack prompts (jailbreaks, prompt injection, data leakage, toxicity) at a model or app and score the responses, so you can measure how well a model or guardrail holds up. |
 | [Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)](agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md) | 12 | mature | Operating-system level isolation that limits which files, network hosts and system calls an agent-launched process can reach, without trusting the model to behave. |
 | [Answer verifiers and process reward models (Math-Verify, general-verifier, step-level PRMs)](answer-verifiers-and-process-reward-models-math-verify-general-verifie.md) | 15 | moving-fast | Tools and small models that decide whether a model's final answer matches a reference (answer verifiers) or score each reasoning step for correctness (process reward models). |

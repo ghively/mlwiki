@@ -1,6 +1,6 @@
 # I
 
-214 entries. [All letters](../INDEX.md) · [families](../README.md)
+211 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [i-vector and phonotactic LID (Kaldi recipes)](../speech-audio/spoken-language-identification.md#i-vector-and-phonotactic-lid-kaldi-recipes) — Spoken language identification
 - [IBM biomed.omics MAMMAL (458M)](../science-bio-medical/molecular-property-prediction.md#ibm-biomedomics-mammal-458m) — Molecular property prediction
@@ -18,7 +18,6 @@
 - [ICP with FPFH / RANSAC (classical registration)](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#icp-with-fpfh--ransac-classical-registration) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [ICSim](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#icsim) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [ICU transliterator](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#icu-transliterator) — Transliteration, romanisation and diacritic restoration
-- [idealo image-quality-assessment (NIMA)](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#idealo-image-quality-assessment-nima) — Photo culling (bursts, blinks, best shot)
 - [IDEAW](../speech-audio/audio-watermarking.md#ideaw) — Audio watermarking
 - [Idefics3-8B-Llama3](../vision/small-vision-language-models-image-chat.md#idefics3-8b-llama3) — Small vision-language models (image chat)
 - [Ideogram 4 (open fp8)](../generation-image-3d-animation/text-to-image-general.md#ideogram-4-open-fp8) — Text-to-image (general)
@@ -72,7 +71,6 @@
 - [imodels](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#imodels) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [impfuzzy](../security-ops/fuzzy-and-similarity-hashing.md#impfuzzy) — Fuzzy and similarity hashing
 - [impira layoutlm-document-qa](../documents-text/document-question-answering-legacy.md#impira-layoutlm-document-qa) — Document question answering (legacy)
-- [impira layoutlm-invoices](../documents-text/document-question-answering-legacy.md#impira-layoutlm-invoices) — Document question answering (legacy)
 - [Impish_Bloodmoon_12B](../mid-size-single-job-llms/creative-writing-and-roleplay.md#impish_bloodmoon_12b) — Creative writing and roleplay
 - [implicit](../time-series-tabular-classic-ml/recommender-systems.md#implicit) — Recommender systems
 - [impresso OCR quality assessor (unigram)](../documents-text/ocr-quality-estimation-and-post-correction.md#impresso-ocr-quality-assessor-unigram) — OCR quality estimation and post-correction
@@ -88,7 +86,6 @@
 - [IndicSBERT (L3Cube MahaNLP)](../retrieval-embeddings/language-specific-retrieval-models.md#indicsbert-l3cube-mahanlp) — Language-specific retrieval models
 - [IndicTrans2 (AI4Bharat)](../tiny-tinyml-on-device/on-device-translation.md#indictrans2-ai4bharat) — On-device translation
 - [IndicTrans2 (distilled 200M, 1B)](../documents-text/machine-translation.md#indictrans2-distilled-200m-1b) — Machine translation
-- [IndicWav2Vec](../speech-audio/low-resource-and-dialect-speech-recognition.md#indicwav2vec) — Low-resource and dialect speech recognition
 - [IndicXlit](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#indicxlit) — Transliteration, romanisation and diacritic restoration
 - [Indra OCR](../documents-text/cpu-only-ocr.md#indra-ocr) — CPU-only OCR
 - [Inductive Miner, Alpha Miner and Heuristics Miner (discovery algorithms)](../time-series-tabular-classic-ml/process-mining-pm4py.md#inductive-miner-alpha-miner-and-heuristics-miner-discovery-algorithms) — Process mining (pm4py)

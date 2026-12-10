@@ -1,6 +1,6 @@
 # Radar gesture and presence sensing
 
-*Family: [Tiny, TinyML & on-device](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
 
 Uses a small mmWave or pulsed radar chip to detect presence, micro-motion and hand gestures without a camera.
 
@@ -31,7 +31,6 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 | [FMCW gesture recognition for BGT60TR13C (CNN + LSTM)](#fmcw-gesture-recognition-for-bgt60tr13c-cnn--lstm) | neural-model | 0.2 GB | ≤16 GB | cpu | no licence file detected | stale |
 | [OpenRadar (PreSense)](#openradar-presense) | library | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 | [RadHAR (point-cloud activity recognition)](#radhar-point-cloud-activity-recognition) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | BSD | stale |
-| [TI IWR6843 gesture TinyML projects](#ti-iwr6843-gesture-tinyml-projects) | neural-model | 0.1 GB | ≤16 GB | cpu, mcu | LGPL-2.1 (tinyml repo) and MIT (companion IWR6843 repo) | stale |
 
 ## Entries
 
@@ -185,17 +184,6 @@ No permissive, pretrained, well-maintained gesture model for a mainstream 60 GHz
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/nesl/RadHAR)
 - **Popularity:** 244 GitHub stars · licence on record: BSD-3-Clause
-
-### TI IWR6843 gesture TinyML projects
-
-**neural-model** · by community (gigwegbe) · needs about 0.1 GB of memory (estimate) · runs on cpu, mcu · licence: LGPL-2.1 (tinyml repo) and MIT (companion IWR6843 repo) · released 2022 · stale
-
-- **What it does:** Data collection scripts and models for gesture recognition on a Texas Instruments mmWave radar, aimed at running small models on microcontrollers.
-- **Good at:** Shows a full TI radar to TinyML flow including firmware flashing.
-- **Weak at:** Needs TI mmWave SDK 2.01 and a specific board; stale since early 2023.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/gigwegbe/gesture-recognition-with-mmwave-radar-tinyml)
-- **Popularity:** 6 GitHub stars · licence on record: LGPL-2.1
 
 ## Where to watch
 

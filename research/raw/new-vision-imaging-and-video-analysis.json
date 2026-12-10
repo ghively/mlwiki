@@ -596,28 +596,6 @@
      "voices_checked": "2026-12-02"
     },
     {
-     "name": "nind-denoise",
-     "org": "Benoit Brummer",
-     "kind": "neural-model",
-     "params": "UNet and UtNet",
-     "footprint_gb": 3,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "GPL-3.0",
-     "released": "2019",
-     "status": "stale",
-     "does": "Thesis code for denoising photos with a CNN trained on the Natural Image Noise Dataset; UtNet is recommended over the plain U-Net.",
-     "good_at": "Real-photo denoising trained on genuine multi-ISO shots instead of synthetic noise.",
-     "weak_at": "Training needs a large GPU and about 30 GB of data; CPU is slow; no GIMP or darktable plugin in this repo.",
-     "people_say": "Not checked: repo notes it should be run on unsharpened images and sharpened afterwards.",
-     "links": {
-      "repo": "https://github.com/trougnouf/nind-denoise"
-     },
-     "community_links": []
-    },
-    {
      "name": "RawRefinery",
      "org": "community (rymuelle)",
      "kind": "tool-app",

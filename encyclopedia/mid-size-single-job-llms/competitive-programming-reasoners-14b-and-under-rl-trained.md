@@ -1,6 +1,6 @@
 # Competitive-programming reasoners (14B and under, RL-trained)
 
-*Family: [Mid-size single-job LLMs](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
 
 Reasoning models tuned with reinforcement learning on code problems with test cases, so they think at length before writing a solution to a contest-style algorithm problem.
 
@@ -34,7 +34,6 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 | [VibeThinker-1.5B](#vibethinker-15b) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, amd, phone | MIT | maintained |
 | [VibeThinker-3B](#vibethinker-3b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple, phone | MIT | active |
 | [AlphaCodium flow](#alphacodium-flow) | library | ? | ? | cpu | AGPL-3.0 | stale |
-| [CodeRL (CodeT5 770M)](#coderl-codet5-770m) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | BSD-3-Clause | superseded |
 | [Skywork-OR1-7B](#skywork-or1-7b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (repo; the HF card sets none) | stale |
 
 ## Entries
@@ -245,17 +244,6 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **Links:** [Repo](https://github.com/Codium-ai/AlphaCodium) · [Paper](https://arxiv.org/abs/2401.08500)
 - **Popularity:** 3,968 GitHub stars · licence on record: AGPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=40396880) · [2](https://news.ycombinator.com/item?id=41846067) · [3](https://news.ycombinator.com/item?id=42324214) · [4](https://news.ycombinator.com/item?id=39180181)
-
-### CodeRL (CodeT5 770M)
-
-**neural-model** · by Salesforce Research · 770M params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: BSD-3-Clause · released 2022-06 · superseded
-
-- **What it does:** The original deep-RL-for-code work: pretrained CodeT5 models improved with unit-test feedback and a critic, with a generate-repair-sample loop at inference.
-- **Good at:** Historical reference point for RL on code with test rewards.
-- **Weak at:** Far below current reasoners.
-- **Research note (no link, unverified):** Repo still has a long issue list; viewed as a research artefact.
-- **Links:** [Repo](https://github.com/salesforce/CodeRL)
-- **Popularity:** 578 GitHub stars · licence on record: BSD-3-Clause
 
 ### Skywork-OR1-7B
 

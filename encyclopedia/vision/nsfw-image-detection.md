@@ -1,6 +1,6 @@
 # NSFW image detection
 
-*Family: [Vision](README.md) · 20 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 19 entries · maturity: mature · researched 2026-12-02*
 
 Flags nudity, sexual content or other unsafe imagery in a picture, either as a whole-image label or as boxes around exposed body parts.
 
@@ -32,7 +32,6 @@ No maintained, permissively licensed body-part detector exists that is free of t
 | [ShieldGemma 2 (4B)](#shieldgemma-2-4b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | Gemma terms (gated, manual approval) | maintained |
 | [Stable Diffusion Safety Checker](#stable-diffusion-safety-checker) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple | not stated on the model card | maintained |
 | [viddexa nsfw-detection-2 (nano / mini)](#viddexa-nsfw-detection-2-nano--mini) | neural-model | 50 MB | ≤16 GB | cpu, nvidia, phone | Apache-2.0 | active |
-| [Bumble Private Detector](#bumble-private-detector) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 | [EraX-NSFW-V1.0](#erax-nsfw-v10) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 per card (built on Ultralytics YOLO11, which is AGPL-3.0 - check) | stale |
 | [GantMan nsfw_model](#gantman-nsfw_model) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, browser | unclear (no standard licence detected in repo) | stale |
 | [LAION CLIP-based NSFW Detector](#laion-clip-based-nsfw-detector) | neural-model | 1.7 GB | ≤16 GB | cpu, nvidia | unclear (no standard licence detected in repo) | stale |
@@ -214,17 +213,6 @@ No maintained, permissively licensed body-part detector exists that is free of t
 - **Family** (as declared on Hugging Face): fine-tuned from [google/efficientnet-b4](https://huggingface.co/google/efficientnet-b4)
 - **Popularity:** 14 Hugging Face likes · 1,022 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This model is designed to detect explicit nudity alone.” [source](https://huggingface.co/viddexa/nsfw-detection-2-mini)
-
-### Bumble Private Detector
-
-**neural-model** · by Bumble · unknown (EfficientNetV2-class) params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2022-10 · stale
-
-- **What it does:** TensorFlow SavedModel trained to detect lewd images, released by the dating company that built it for unsolicited-photo blurring.
-- **Good at:** Production-origin model with a permissive licence.
-- **Weak at:** Repo untouched since late 2023; TensorFlow only; trained for a dating-app context.
-- **What people say:** No community discussion linked yet.
-- **Links:** [Repo](https://github.com/bumble-tech/private-detector)
-- **Popularity:** 1,367 GitHub stars · licence on record: Apache-2.0
 
 ### EraX-NSFW-V1.0
 

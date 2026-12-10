@@ -141,29 +141,6 @@
      "community_links": []
     },
     {
-     "name": "YOLOv5 custom learning block",
-     "org": "Edge Impulse / Ultralytics",
-     "kind": "neural-model",
-     "params": "n/a",
-     "footprint_gb": null,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "npu"
-     ],
-     "licence": "block code BSD-3-Clause-Clear; the Ultralytics YOLOv5 training code it calls is AGPL-3.0",
-     "released": "2021",
-     "status": "superseded",
-     "does": "Repository that pushes a YOLOv5 training pipeline into your own Edge Impulse organisation as a custom block and converts the result to TFLite.",
-     "good_at": "Lets you keep using YOLOv5-format workflows inside the Studio.",
-     "weak_at": "No longer a built-in block since 2025-02-28; you maintain it yourself, and the AGPL on the underlying trainer is your problem.",
-     "people_say": "The repo README states the removal was due to a new policy on hosting third-party training pipelines; YOLO-Pro was introduced as the in-house replacement.",
-     "links": {
-      "repo": "https://github.com/edgeimpulse/learning-block-yolov5"
-     },
-     "community_links": []
-    },
-    {
      "name": "Image transfer learning block (MobileNetV1/V2, EfficientNet)",
      "org": "Edge Impulse",
      "kind": "neural-model",

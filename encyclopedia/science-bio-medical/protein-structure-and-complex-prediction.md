@@ -1,6 +1,6 @@
 # Protein structure and complex prediction
 
-*Family: [Science, bio & medical](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
 
 Predicts the 3D shape of proteins, and in newer models of whole complexes with DNA, RNA, ligands and ions, from sequence.
 
@@ -32,7 +32,6 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 | [RoseTTAFold3 (RF3, in Foundry)](#rosettafold3-rf3-in-foundry) | neural-model | ? | ? | nvidia | see repo (not SPDX-detected) | active |
 | [Boltz-1](#boltz-1) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
 | [ESMFold (v1)](#esmfold-v1) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | superseded |
-| [OmegaFold](#omegafold) | neural-model | ? | ? | cpu, nvidia | Apache-2.0 | stale |
 
 ## Entries
 
@@ -212,17 +211,6 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 - **Research note (no link, unverified):** Still the default 'does my designed sequence fold' check in many design pipelines because it needs no database. The original repo is archived and weights now live under the biohub namespace.
 - **Links:** [Hugging Face](https://huggingface.co/biohub/esmfold_v1) · [Repo](https://github.com/Biohub/esm-archive)
 - **Popularity:** 4,175 GitHub stars · 59 Hugging Face likes · 290,075 recent downloads · licence on record: mit
-
-### OmegaFold
-
-**neural-model** · by Helixon · not stated params · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released 2022 · stale
-
-- **What it does:** MSA-free single-sequence structure predictor.
-- **Good at:** Orphan proteins with few homologues, quick runs
-- **Weak at:** No updates since 2022; overtaken by ESMFold2 and Boltz
-- **Research note (no link, unverified):** Last repo activity is December 2022.
-- **Links:** [Repo](https://github.com/HeliXonProtein/OmegaFold)
-- **Popularity:** 628 GitHub stars · licence on record: Apache-2.0
 
 ## Where to watch
 

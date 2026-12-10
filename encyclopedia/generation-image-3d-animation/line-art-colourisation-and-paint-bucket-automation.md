@@ -1,6 +1,6 @@
 # Line-art colourisation and paint-bucket automation
 
-*Family: [Generation: image, 3D & animation](README.md) · 9 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 8 entries · maturity: moving-fast · researched 2026-12-02*
 
 Fills line art with colour automatically, either by matching regions to a reference character sheet or by propagating colours from keyframes across animation frames.
 
@@ -24,7 +24,6 @@ No permissively licensed paint-bucket model equivalent to BasicPBC; reference-di
 | [ColorizeDiffusion](#colorizediffusion) | neural-model | ? | ? | nvidia | CC-BY-NC-SA 4.0 (non-commercial) | maintained |
 | [Krita Colorize Mask and trapped-ball fill](#krita-colorize-mask-and-trapped-ball-fill) | classical-method | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | GPL-3.0 (Krita); trapped-ball fill implemented in several repos | active |
 | [manga-colorization-v2](#manga-colorization-v2) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | not stated | maintained |
-| [AlacGAN](#alacgan) | neural-model | 4 GB | ≤16 GB | nvidia | MIT | stale |
 | [LVCD](#lvcd) | neural-model | ? | ? | nvidia | not stated | stale |
 | [style2paints](#style2paints) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | superseded |
 
@@ -103,18 +102,6 @@ No permissively licensed paint-bucket model equivalent to BasicPBC; reference-di
 - **Discussion:** [1](https://github.com/qweasdd/manga-colorization-v2/issues/17) · [2](https://github.com/qweasdd/manga-colorization-v2/issues/21) · [3](https://github.com/qweasdd/manga-colorization-v2/issues/4) · [4](https://github.com/qweasdd/manga-colorization-v2/issues/10)
 - **Popularity:** 278 GitHub stars
 - **Discussions that name it:** [1](https://github.com/qweasdd/manga-colorization-v2/issues/25)
-
-### AlacGAN
-
-**neural-model** · by orashi · GAN-based params · needs about 4 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2018 · stale
-
-- **What it does:** User-guided deep anime line-art colourisation with conditional GANs and colour hint strokes.
-- **Good at:** A compact reference implementation with hint support.
-- **Weak at:** Unmaintained since 2018; low resolution.
-- **Research note (no link, unverified):** About 90 stars; mainly historical.
-- **Links:** [Repo](https://github.com/orashi/AlacGAN)
-- **Popularity:** 90 GitHub stars · licence on record: MIT
-- **Discussions that name it:** [1](https://github.com/orashi/AlacGAN/issues/2)
 
 ### LVCD
 

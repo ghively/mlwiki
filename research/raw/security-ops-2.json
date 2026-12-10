@@ -2172,49 +2172,6 @@
      "community_links": []
     },
     {
-     "name": "DFDC challenge winner (selimsef)",
-     "org": "community (Selim Seferbekov)",
-     "kind": "neural-model",
-     "params": "ensemble of EfficientNets",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia"
-     ],
-     "licence": "MIT",
-     "released": "2020-06",
-     "status": "stale",
-     "does": "Open solution that won the Facebook Deepfake Detection Challenge using an ensemble of EfficientNet face-crop classifiers.",
-     "good_at": "Documented training and inference code from a famous competition.",
-     "weak_at": "2019-2020 face-swap data; not updated since 2023.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/selimsef/dfdc_deepfake_challenge"
-     },
-     "community_links": []
-    },
-    {
-     "name": "DMimageDetection",
-     "org": "GRIP-UNINA",
-     "kind": "neural-model",
-     "params": "ResNet-50 class",
-     "footprint_gb": null,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Detector for diffusion-model images with a published training and testing pipeline.",
-     "good_at": "Open weights from a respected media-forensics group.",
-     "weak_at": "Tuned to 2022-era diffusion models.",
-     "people_say": "No thread read.",
-     "links": {
-      "repo": "https://github.com/grip-unina/DMimageDetection"
-     },
-     "community_links": []
-    },
-    {
      "name": "TruFor",
      "org": "GRIP-UNINA",
      "kind": "neural-model",

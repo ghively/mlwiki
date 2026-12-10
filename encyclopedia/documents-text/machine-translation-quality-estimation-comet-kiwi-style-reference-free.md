@@ -1,6 +1,6 @@
 # Machine-translation quality estimation (COMET-Kiwi style, reference-free)
 
-*Family: [Documents & text](README.md) · 11 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
 
 Scores how good a machine translation is from the source sentence and the translation alone, with no human reference, and sometimes marks the error spans.
 
@@ -28,7 +28,6 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 | [COMET-QE legacy (wmt20-comet-qe-da)](#comet-qe-legacy-wmt20-comet-qe-da) | neural-model | 3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
 | [MetricX-23-QE (Large / XL / XXL)](#metricx-23-qe-large--xl--xxl) | neural-model | 3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
 | [OpenKiwi](#openkiwi) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | stale |
-| [TransQuest](#transquest) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | stale |
 
 ## Entries
 
@@ -156,17 +155,6 @@ No small (under 1B) reference-free QE model that is both permissively licensed a
 - **Popularity:** 236 GitHub stars · licence on record: AGPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Framework for training QE models and using pre-trained models for evaluating MT.” [source](https://github.com/Unbabel/OpenKiwi)
 - **Discussions that name it:** [1](https://github.com/Unbabel/OpenKiwi/issues/43) · [2](https://github.com/Unbabel/OpenKiwi/issues/18) · [3](https://github.com/Unbabel/OpenKiwi/issues/99)
-
-### TransQuest
-
-**neural-model** · by community (Tharindu Ranasinghe, academic) · XLM-R base/large encoders params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2020-03 · stale
-
-- **What it does:** Transformer QE framework from the 2020 WMT winner: MonoTransQuest and SiameseTransQuest for sentence-level scores, MicroTransQuest for word-level error tags. Pretrained models exist for about fifteen language pairs.
-- **Good at:** Permissive licence and word-level QE output in an open package.
-- **Weak at:** Last commit in 2023; per-language-pair models rather than one multilingual model; behind current COMET and MetricX models.
-- **Research note (no link, unverified):** The repo has almost no open issues.
-- **Links:** [Hugging Face](https://huggingface.co/TransQuest/monotransquest-da-multilingual) · [Repo](https://github.com/TharinduDR/TransQuest)
-- **Popularity:** 113 GitHub stars · 1 Hugging Face likes · 156 recent downloads · licence on record: apache-2.0
 
 ## Where to watch
 

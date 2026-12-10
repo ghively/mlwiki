@@ -1921,30 +1921,6 @@
      "voices_checked": "2026-12-03"
     },
     {
-     "name": "ChemGPT (4.7M and 1.2B)",
-     "org": "Frey et al. (Neural Scaling of Deep Chemical Models)",
-     "kind": "neural-model",
-     "params": "4.7M to 1.2B",
-     "footprint_gb": 2.5,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "amd",
-      "apple"
-     ],
-     "licence": "not stated on cards",
-     "released": "2022-05",
-     "status": "stale",
-     "does": "GPT-Neo style generative models over SELFIES strings that produce new molecules; released as a scaling study.",
-     "good_at": "Unconditional molecule generation and as a baseline.",
-     "weak_at": "No instruction following, no property control; stale since 2022.",
-     "people_say": "Low downloads (hundreds); a research artifact more than a tool.",
-     "links": {
-      "hf": "https://huggingface.co/ncfrey/ChemGPT-1.2B"
-     },
-     "community_links": []
-    },
-    {
      "name": "GT4SD multitask-text-and-chemistry-t5-base-augm",
      "org": "IBM / GT4SD",
      "kind": "neural-model",

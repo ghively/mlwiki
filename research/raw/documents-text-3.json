@@ -443,29 +443,6 @@
      "community_links": []
     },
     {
-     "name": "BigBird-Pegasus (arXiv, PubMed)",
-     "org": "Google",
-     "kind": "neural-model",
-     "params": "576M",
-     "footprint_gb": 1.3,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "Sparse-attention PEGASUS fine-tuned on scientific papers, handling inputs of a few thousand tokens.",
-     "good_at": "Abstract-style summaries of scientific papers.",
-     "weak_at": "Domain-limited to arXiv/PubMed style and no longer maintained.",
-     "people_say": "No recent discussion found.",
-     "links": {
-      "hf": "https://huggingface.co/google/bigbird-pegasus-large-arxiv",
-      "paper": "https://arxiv.org/abs/2007.14062"
-     },
-     "community_links": []
-    },
-    {
      "name": "mT5 multilingual XL-Sum",
      "org": "BUET CSE NLP",
      "kind": "neural-model",
@@ -1029,28 +1006,6 @@
      "community_links": []
     },
     {
-     "name": "Keep it Simple (KiS)",
-     "org": "Laban et al.",
-     "kind": "neural-model",
-     "params": "about 124M (GPT-2)",
-     "footprint_gb": 0.7,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2021",
-     "status": "stale",
-     "does": "Unsupervised paragraph-level simplification trained with reinforcement learning against fluency, simplicity and salience rewards; code, data and models released.",
-     "good_at": "Paragraph-level simplification without parallel data, and a clean example of reward-based training that the 2026 verifier-driven work echoes.",
-     "weak_at": "GPT-2 scale and 2021 recipe; no updates since 2023.",
-     "people_say": "No recent community discussion found.",
-     "links": {
-      "repo": "https://github.com/tingofurro/keep_it_simple"
-     },
-     "community_links": []
-    },
-    {
      "name": "long-t5-tglobal-base-sci-simplify",
      "org": "pszemraj (community)",
      "kind": "neural-model",
@@ -1096,29 +1051,6 @@
      },
      "community_links": [],
      "voices_checked": "2026-12-03"
-    },
-    {
-     "name": "t5-small / bart-large text-simplification fine-tunes",
-     "org": "community (mrm8488, eilamc14)",
-     "kind": "neural-model",
-     "params": "60M-406M",
-     "footprint_gb": 0.2,
-     "runs_on": [
-      "cpu",
-      "nvidia",
-      "browser"
-     ],
-     "licence": "Apache-2.0",
-     "released": "2022",
-     "status": "stale",
-     "does": "Small T5 and BART checkpoints fine-tuned on WikiLarge/Turk-style sentence simplification; there are also Portuguese and Chinese variants.",
-     "good_at": "Tiny CPU-only baselines for sentence-level simplification experiments.",
-     "weak_at": "Sentence-level, Wikipedia-style data; low download counts and no maintenance.",
-     "people_say": "Used as quick baselines only.",
-     "links": {
-      "hf": "https://huggingface.co/mrm8488/t5-small-finetuned-text-simplification"
-     },
-     "community_links": []
     },
     {
      "name": "Small instruct LLM plus readability gate (recipe)",
@@ -1360,50 +1292,6 @@
      "links": {
       "hf": "https://huggingface.co/microsoft/tapex-large-finetuned-wtq",
       "repo": "https://github.com/microsoft/Table-Pretraining"
-     },
-     "community_links": []
-    },
-    {
-     "name": "OmniTab",
-     "org": "NeuLab (CMU)",
-     "kind": "neural-model",
-     "params": "406M",
-     "footprint_gb": 0.9,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Not stated on the Hub card",
-     "released": "2022",
-     "status": "stale",
-     "does": "BART-large pre-trained on both natural and synthetic table QA data to work with few labelled examples; checkpoints for WTQ and WikiSQL.",
-     "good_at": "Few-shot table QA research baselines.",
-     "weak_at": "Low adoption and no updates since 2022.",
-     "people_say": "No community discussion found.",
-     "links": {
-      "hf": "https://huggingface.co/neulab/omnitab-large-finetuned-wtq"
-     },
-     "community_links": []
-    },
-    {
-     "name": "TaBERT",
-     "org": "Meta AI / CMU",
-     "kind": "neural-model",
-     "params": "about 110M-340M",
-     "footprint_gb": 1,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "Not machine-detected (research, archived)",
-     "released": "2020",
-     "status": "superseded",
-     "does": "BERT jointly pre-trained on text and table rows to produce table-aware representations for semantic parsing.",
-     "good_at": "Historical encoder for text-to-SQL parsers.",
-     "weak_at": "Archived since 2021; not an end-to-end QA model.",
-     "people_say": "No recent discussion found.",
-     "links": {
-      "repo": "https://github.com/facebookresearch/TaBERT"
      },
      "community_links": []
     },

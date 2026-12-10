@@ -1,6 +1,6 @@
 # Aesthetic scoring and photo culling
 
-*Family: [Vision](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
 
 Predicts how good a photo looks and finds blurry, blinking or duplicate shots so you can keep the best.
 
@@ -31,7 +31,6 @@ A permissively licensed, photography-trained (not AVA or stock-art) aesthetic an
 | [pyiqa (IQA-PyTorch) metrics, including TOPIQ](#pyiqa-iqa-pytorch-metrics-including-topiq) | library | 1 GB | ≤16 GB | nvidia, cpu, apple | PolyForm Noncommercial 1.0.0 plus NTU S-Lab licence for some components (README); weights CC BY-NC-SA 4.0 per Facet | active |
 | [Q-ReAlign](#q-realign) | neural-model | 2 GB | ≤16 GB | nvidia, apple | MIT code and Apache-2.0 weights per Facet licence table | active |
 | [SuperPicky](#superpicky) | tool-app | 2 GB | ≤16 GB | apple, nvidia, cpu | GPL-3.0 or AGPL-3.0 (page says both); BirdTrace weights CC BY-NC 4.0 | active |
-| [cafe_aesthetic](#cafe_aesthetic) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | AGPL-3.0 | stale |
 | [MUSIQ](#musiq) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | not shown on the directory page; google-research repo, verify before commercial use | stale |
 | [Q-Align / OneAlign](#q-align--onealign) | neural-model | 8 GB | ≤16 GB | nvidia, apple | S-Lab licence (see repo; treat as non-commercial) | superseded |
 
@@ -181,18 +180,6 @@ A permissively licensed, photography-trained (not AVA or stock-art) aesthetic an
 - **Research note (no link, unverified):** Marketing says about 0.25 s per photo on an M3 Max; the research did not find independent tests.
 - **Links:** [Repo](https://github.com/jamesphotography/SuperPicky)
 - **Popularity:** 179 GitHub stars · licence on record: AGPL-3.0
-
-### cafe_aesthetic
-
-**neural-model** · by cafeai · BEiT-base fine-tune params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: AGPL-3.0 · released 2022-11 · stale
-
-- **What it does:** Binary-style classifier trained on about 3.5k real and anime images to drop aesthetically worthless images from a dataset.
-- **Good at:** Simple dataset filter that errs toward keeping images.
-- **Weak at:** Small training set; AGPL; very opinionated about manga and sketches.
-- **What people say:** Author said people download it without knowing why and gave a purpose note: Waifu Diffusion dataset conditioning.
-- **Links:** [Hugging Face](https://huggingface.co/cafeai/cafe_aesthetic)
-- **Discussion:** [1](https://huggingface.co/cafeai/cafe_aesthetic)
-- **Popularity:** 56 Hugging Face likes · 1,552 recent downloads · licence on record: agpl-3.0
 
 ### MUSIQ
 

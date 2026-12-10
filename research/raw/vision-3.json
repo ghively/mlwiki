@@ -476,28 +476,6 @@
       "repo": "https://github.com/talmolab/sleap"
      },
      "community_links": []
-    },
-    {
-     "name": "AlphaPose",
-     "org": "MVIG-SJTU",
-     "kind": "neural-model",
-     "params": "detector plus pose net (tens of M)",
-     "footprint_gb": 2,
-     "runs_on": [
-      "nvidia",
-      "cpu"
-     ],
-     "licence": "free for non-commercial use only; commercial use needs a separate agreement from the authors",
-     "released": "2016",
-     "status": "stale",
-     "does": "Multi-person top-down pose estimator and tracker with COCO 17, Halpe 26 and Halpe 136 whole-body keypoint sets, PoseFlow tracking and HybrIK 3D body mesh.",
-     "good_at": "Many keypoint formats including whole-body and crowded scenes; built-in tracking.",
-     "weak_at": "Non-commercial licence; heavy install; newest README news item is from late 2022 so it looks quiet next to RTMPose.",
-     "people_say": "Still cited as a classic baseline, but the licence terms push product builders to RTMPose or ViTPose instead.",
-     "links": {
-      "repo": "https://github.com/MVIG-SJTU/AlphaPose"
-     },
-     "community_links": []
     }
    ],
    "watch": [
@@ -3259,30 +3237,6 @@
      },
      "community_links": [
       "https://github.com/ncoevoet/facet/blob/master/docs/THIRD_PARTY_MODELS.md"
-     ]
-    },
-    {
-     "name": "cafe_aesthetic",
-     "org": "cafeai",
-     "kind": "neural-model",
-     "params": "BEiT-base fine-tune",
-     "footprint_gb": 0.5,
-     "runs_on": [
-      "cpu",
-      "nvidia"
-     ],
-     "licence": "AGPL-3.0",
-     "released": "2022-11",
-     "status": "stale",
-     "does": "Binary-style classifier trained on about 3.5k real and anime images to drop aesthetically worthless images from a dataset.",
-     "good_at": "Simple dataset filter that errs toward keeping images.",
-     "weak_at": "Small training set; AGPL; very opinionated about manga and sketches.",
-     "people_say": "Author said people download it without knowing why and gave a purpose note: Waifu Diffusion dataset conditioning.",
-     "links": {
-      "hf": "https://huggingface.co/cafeai/cafe_aesthetic"
-     },
-     "community_links": [
-      "https://huggingface.co/cafeai/cafe_aesthetic"
      ]
     },
     {

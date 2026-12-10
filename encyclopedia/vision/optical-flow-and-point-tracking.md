@@ -1,6 +1,6 @@
 # Optical flow and point tracking
 
-*Family: [Vision](README.md) · 10 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 9 entries · maturity: mature · researched 2026-12-02*
 
 Estimates per-pixel motion between frames (optical flow) or follows chosen points through a whole video (point tracking).
 
@@ -27,7 +27,6 @@ No permissively licensed point tracker with CoTracker3-level occlusion handling 
 | [TAPNext / TAPNext++](#tapnext--tapnext) | neural-model | 4 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [FlowFormer++](#flowformer) | neural-model | ? | ? | nvidia | no licence file shown on GitHub | stale |
 | [NeuFlow v2](#neuflow-v2) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
-| [Perceiver IO optical flow](#perceiver-io-optical-flow) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 
 ## Entries
 
@@ -138,18 +137,6 @@ No permissively licensed point tracker with CoTracker3-level occlusion handling 
 - **Research note (no link, unverified):** Community ONNX packagings (for example NeuFlowV2-ONNX) exist, showing interest for edge deployment.
 - **Links:** [Hugging Face](https://huggingface.co/bukuroo/NeuFlowV2-ONNX) · [Repo](https://github.com/neufieldrobotics/NeuFlow_v2)
 - **Popularity:** 224 GitHub stars · licence on record: mit
-
-### Perceiver IO optical flow
-
-**neural-model** · by DeepMind (via Hugging Face transformers) · 41M params · needs about 2 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2022 · stale
-
-- **What it does:** General Perceiver IO model applied to flow with no hand-built cost volume; easy to load via transformers.
-- **Good at:** Simple Hub-native usage.
-- **Weak at:** Slow and less accurate than RAFT-family models.
-- **Research note (no link, unverified):** Useful as an API example more than as a production model.
-- **Links:** [Hugging Face](https://huggingface.co/deepmind/optical-flow-perceiver)
-- **Popularity:** 19 Hugging Face likes · 722 recent downloads · licence on record: apache-2.0
-- **When to use it, from the project's page** (picked by a model, not rewritten): “Given two images of the same scene (e.g. two consecutive frames of a video), the task is to estimate the 2D displacement for each pixel in the first image.” “You can use the raw model for predicting optical flow between a pair of images.” [source](https://huggingface.co/deepmind/optical-flow-perceiver)
 
 ## Where to watch
 

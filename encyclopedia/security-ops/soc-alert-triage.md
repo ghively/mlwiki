@@ -124,7 +124,7 @@ No small open model with a published, independent track record on real alert str
 - **Weak at:** Not a generator; needs task heads.
 - **Research note (no link, unverified):** The original SecureBERT from 2022 (ehsanaghaei, OpenRAIL-M licence) is the superseded predecessor.
 - **Links:** [Hugging Face](https://huggingface.co/cisco-ai/SecureBERT2.0-base) · [Paper](https://arxiv.org/abs/2510.00240)
-- **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large); others here built on it: [SecureBERT 2.0 NER](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-ner), [SecureBERT 2.0 bi-encoder](../retrieval-embeddings/command-line-embeddings.md#securebert-20-bi-encoder), [SecureBERT 2.0 code vulnerability detector](../security-ops/source-code-vulnerability-detection.md#securebert-20-code-vulnerability-detector)
+- **Family** (as declared on Hugging Face): fine-tuned from [ModernBERT (base, large)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#modernbert-base-large); others here built on it: [SecureBERT 2.0 NER](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-ner), [SecureBERT 2.0 bi-encoder and cross-encoder](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-20-bi-encoder-and-cross-encoder), [SecureBERT 2.0 code vulnerability detector](../security-ops/source-code-vulnerability-detection.md#securebert-20-code-vulnerability-detector)
 - **Popularity:** 34 Hugging Face likes · 2,343 recent downloads · licence on record: apache-2.0
 
 ### SecurityClaw

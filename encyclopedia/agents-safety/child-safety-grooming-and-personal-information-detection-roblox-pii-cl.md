@@ -130,7 +130,7 @@ There are no open, multilingual grooming classifiers with released training data
 - **Weak at:** A Hub discussion alleges it can be bypassed with Morse code or Unicode tricks and flags harmless messages such as greetings; another thread raises licensing and naming concerns.
 - **What people say:** One user claims they were banned on Roblox after a benign message and calls the model low quality; a reply noted it is just a LoRA. This is a single unverified account, but it shows the false-positive worry.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/Llama-3.1-8B-Instruct-RobloxGuard-1.0) · [Repo](https://github.com/Roblox/RobloxGuard-1.0)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://huggingface.co/Roblox/Llama-3.1-8B-Instruct-RobloxGuard-1.0/discussions/2)
 - **Popularity:** 68 GitHub stars · 21 Hugging Face likes · 82 recent downloads · licence on record: openrail
 - **Discussions that name it:** [1](https://github.com/Roblox/RobloxGuard-1.0/issues/10)

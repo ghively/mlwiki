@@ -1,7 +1,8 @@
 # Y
 
-65 entries. [All letters](../INDEX.md) · [families](../README.md)
+67 entries. [All letters](../INDEX.md) · [families](../README.md)
 
+- [YaCy](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#yacy) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [yahoo/open_nsfw](../vision/nsfw-image-detection.md#yahooopen_nsfw) — NSFW image detection
 - [YAKE](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#yake) — Bookmark and note auto-tagging
 - [YAKE](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#yake) — Classic NLP pipelines
@@ -11,11 +12,12 @@
 - [YAMNet](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#yamnet) — Tiny audio event tagging and denoise
 - [yanekyuk bert-uncased-keyword-extractor](../documents-text/keyword-and-keyphrase-extraction.md#yanekyuk-bert-uncased-keyword-extractor) — Keyword and keyphrase extraction
 - [YaneuraOu](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#yaneuraou) — Game-tree search engines (chess, Go)
+- [YARA](../security-ops/malware-and-file-scanning-static.md#yara) — Malware and file scanning (static)
 - [YARA](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara) — Detection-rule generation (Sigma, YARA, Suricata)
 - [YARA and YARA-X](../security-ops/malware-classification.md#yara-and-yara-x) — Malware classification
 - [yara-signator](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-signator) — Detection-rule generation (Sigma, YARA, Suricata)
-- [YARA-X](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-x) — Detection-rule generation (Sigma, YARA, Suricata)
 - [YARA-X](../security-ops/malware-and-file-scanning-static.md#yara-x) — Malware and file scanning (static)
+- [YARA-X](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yara-x) — Detection-rule generation (Sigma, YARA, Suricata)
 - [yarGen](../security-ops/detection-rule-generation-sigma-yara-suricata.md#yargen) — Detection-rule generation (Sigma, YARA, Suricata)
 - [YASA](../science-bio-medical/biosignals-sleep-ecg-ppg.md#yasa) — Biosignals: sleep, ECG, PPG
 - [YaTC (Yet Another Traffic Classifier)](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#yatc-yet-another-traffic-classifier) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)

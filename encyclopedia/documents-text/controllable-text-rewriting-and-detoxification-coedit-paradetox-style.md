@@ -79,7 +79,7 @@ Nothing recent: the specialist rewriting models are 2020-2023 and often non-comm
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### ParaDetox detoxifiers (bart-base-detox, t5-paranmt-detox)

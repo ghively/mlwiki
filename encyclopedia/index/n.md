@@ -1,8 +1,9 @@
 # N
 
-334 entries. [All letters](../INDEX.md) · [families](../README.md)
+344 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
+- [n8n](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#n8n) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [NAFNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#nafnet) — Image denoise and low-light enhancement
 - [NAFNet](../vision/photo-and-footage-restoration-and-colourisation.md#nafnet) — Photo and footage restoration and colourisation
 - [Naiscorp car-damage-detection](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#naiscorp-car-damage-detection) — Car damage and vehicle diagnostics
@@ -12,6 +13,7 @@
 - [nano-agent-core](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#nano-agent-core) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
 - [nano-graphrag](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#nano-graphrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [nano-trm and other TRM re-implementations](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#nano-trm-and-other-trm-re-implementations) — Tiny recursive puzzle solvers
+- [Nanobrowser](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#nanobrowser) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [nanochat](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanochat) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
 - [nanochat d32](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#nanochat-d32) — Tiny language models (100-600M)
 - [nanochat d32 weights (karpathy/nanochat-d32)](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanochat-d32-weights-karpathynanochat-d32) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
@@ -123,6 +125,7 @@
 - [netrack dnscnn](../security-ops/dns-tunnelling-and-exfiltration-detection-rita-ndpi-dns-risk.md#netrack-dnscnn) — DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)
 - [netrack/learn (DNS exfiltration datasets and detection)](../security-ops/dga-and-malicious-domain-detection.md#netracklearn-dns-exfiltration-datasets-and-detection) — DGA and malicious-domain detection
 - [NetraEmbed](../retrieval-embeddings/visual-document-retrieval.md#netraembed) — Visual document retrieval
+- [Netron](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#netron) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [Netryx (original, CosPlace + ALIKED/DISK + LightGlue)](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#netryx-original-cosplace--alikeddisk--lightglue) — Photo geolocation (GeoCLIP, StreetCLIP)
 - [Netryx Astra V2](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#netryx-astra-v2) — Photo geolocation (GeoCLIP, StreetCLIP)
 - [NetVLAD (and Patch-NetVLAD)](../vision/visual-place-recognition-and-loop-closure.md#netvlad-and-patch-netvlad) — Visual place recognition and loop closure
@@ -156,6 +159,7 @@
 - [NeuralTrust prompt-guard-oss-small](../agents-safety/agent-defence-frameworks.md#neuraltrust-prompt-guard-oss-small) — Agent defence frameworks
 - [NeuroKit2](../science-bio-medical/biosignals-sleep-ecg-ppg.md#neurokit2) — Biosignals: sleep, ECG, PPG
 - [NeuroMANCER](../science-bio-medical/neural-pde-surrogates-and-physics-informed-models.md#neuromancer) — Neural PDE surrogates and physics-informed models
+- [Neuronpedia](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#neuronpedia) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [Neuspell](../documents-text/spelling-and-grammar-checking.md#neuspell) — Spelling and grammar checking
 - [NeuSpell](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#neuspell) — Keyboard next-word prediction and autocorrect language models
 - [NeuTTS (Air / Nano)](../speech-audio/voice-cloning-and-expressive-speech.md#neutts-air--nano) — Voice cloning and expressive speech
@@ -216,6 +220,7 @@
 - [NNI](../time-series-tabular-classic-ml/automl.md#nni) — AutoML
 - [nnInteractive](../science-bio-medical/medical-image-segmentation.md#nninteractive) — Medical image segmentation
 - [NNoM](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#nnom) — Microcontroller model compilers and quantisers
+- [nnsight](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#nnsight) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [NNSVS](../speech-audio/singing-voice-synthesis.md#nnsvs) — Singing voice synthesis
 - [nnU-Net](../science-bio-medical/medical-imaging-zero-shot.md#nnu-net) — Medical imaging zero-shot
 - [nnU-Net v2](../science-bio-medical/medical-image-segmentation.md#nnu-net-v2) — Medical image segmentation
@@ -224,6 +229,8 @@
 - [NobodyWho](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#nobodywho) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
 - [NobodyWho](../robotics-games-simulation/npc-dialogue-fine-tunes.md#nobodywho) — NPC dialogue fine-tunes
 - [NODE](../time-series-tabular-classic-ml/tabular-deep-learning-trained-per-dataset-tabm-realmlp-ft-transformer-.md#node) — Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)
+- [Node-RED](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#node-red) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
+- [node-red-contrib-ollama](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#node-red-contrib-ollama) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [node2vec / DeepWalk / Karate Club](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#node2vec--deepwalk--karate-club) — Graph ML and graph foundation models
 - [Noise2Void (N2V)](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#noise2void-n2v) — Microscopy cell segmentation and restoration
 - [Noiseprint](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#noiseprint) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
@@ -304,6 +311,7 @@
 - [NVIDIA cuOpt](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#nvidia-cuopt) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [NVIDIA cuOpt](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#nvidia-cuopt) — Constraint, SAT and optimisation solvers
 - [NVIDIA cuVSLAM and Isaac ROS Visual SLAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#nvidia-cuvslam-and-isaac-ros-visual-slam) — SLAM (live mapping and localisation)
+- [NVIDIA DeepStream SDK](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#nvidia-deepstream-sdk) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [NVIDIA ESS (isaac_ros_dnn_stereo_depth)](../vision/stereo-matching-and-disparity.md#nvidia-ess-isaac_ros_dnn_stereo_depth) — Stereo matching and disparity
 - [NVIDIA FLARE (NVFlare)](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#nvidia-flare-nvflare) — Federated and on-device training (Flower, on-device fine-tuning)
 - [NVIDIA Frame-VAD MarbleNet v2.0](../speech-audio/voice-activity-detection.md#nvidia-frame-vad-marblenet-v20) — Voice activity detection
@@ -314,8 +322,10 @@
 - [NVIDIA Merlin (NVTabular, Models, Systems)](../time-series-tabular-classic-ml/recommender-systems.md#nvidia-merlin-nvtabular-models-systems) — Recommender systems
 - [NVIDIA Model Optimizer](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#nvidia-model-optimizer) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [NVIDIA Model Optimizer (ModelOpt)](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#nvidia-model-optimizer-modelopt) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [NVIDIA Model Optimizer (ModelOpt)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#nvidia-model-optimizer-modelopt) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [NVIDIA NeMo clustering / MSDD diarizer (with TitaNet)](../speech-audio/speaker-diarization-who-spoke-when.md#nvidia-nemo-clustering--msdd-diarizer-with-titanet) — Speaker diarization (who spoke when)
 - [NVIDIA NeMo Forced Aligner (NFA)](../speech-audio/forced-alignment.md#nvidia-nemo-forced-aligner-nfa) — Forced alignment
+- [NVIDIA Nemotron 3 Nano 30B-A3B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#nvidia-nemotron-3-nano-30b-a3b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [NVIDIA Nemotron Nano 12B v2 VL](../vision/small-vision-language-models-image-chat.md#nvidia-nemotron-nano-12b-v2-vl) — Small vision-language models (image chat)
 - [NVIDIA Nemotron Nano 12B v2 VL (BF16)](../documents-text/document-ocr-and-parsing-small-vlms.md#nvidia-nemotron-nano-12b-v2-vl-bf16) — Document OCR and parsing (small VLMs)
 - [NVIDIA Nemotron Nano 9B v2](../mid-size-single-job-llms/small-math-reasoners.md#nvidia-nemotron-nano-9b-v2) — Small math reasoners

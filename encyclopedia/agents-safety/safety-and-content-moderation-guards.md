@@ -172,7 +172,7 @@ No open guard is robust to adaptive attacks, multilingual quality outside major 
 - **Weak at:** Two stacked licences; fixed categories; 8B is the practical floor.
 - **What people say:** Download volume is mostly through third-party FP8 and NVFP4 merges; limited discussion.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://vdf.ai/blog/open-weight-guard-models-on-premises-ai/)
 - **Popularity:** 27 Hugging Face likes · 9,188 recent downloads · licence on record: other
 

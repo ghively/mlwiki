@@ -197,7 +197,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **Good at:** Speed per GB; good test model for quant and offload tooling.
 - **Weak at:** Weaker than dense 32B on hard tasks.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-30B-A3B](https://huggingface.co/Qwen/Qwen3-30B-A3B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-30b-a3b)
 - **Popularity:** 295 Hugging Face likes · 94,579 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50611398) · [2](https://news.ycombinator.com/item?id=50679137) · [3](https://news.ycombinator.com/item?id=50679408)
 
@@ -210,7 +210,7 @@ GGUF with its K-quant and IQ-quant family is the de facto local-inference format
 - **Weak at:** Little headroom for long context on 24 GB.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-Coder-30B-A3B-Instruct (Q4_K_M GGUF)

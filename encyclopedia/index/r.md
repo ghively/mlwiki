@@ -1,6 +1,6 @@
 # R
 
-425 entries. [All letters](../INDEX.md) · [families](../README.md)
+431 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
@@ -25,6 +25,7 @@
 - [rake-nltk (RAKE)](../documents-text/keyword-and-keyphrase-extraction.md#rake-nltk-rake) — Keyword and keyphrase extraction
 - [RAM and Tag2Text](../vision/image-tagging-multi-label.md#ram-and-tag2text) — Image tagging (multi-label)
 - [RAM++ (Recognize Anything Plus)](../vision/image-tagging-multi-label.md#ram-recognize-anything-plus) — Image tagging (multi-label)
+- [RamaLama](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#ramalama) — Self-hosted model servers with built-in galleries
 - [RamaLama](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#ramalama) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
 - [RamanSPy](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#ramanspy) — Spectroscopy and mass-spec machine learning
 - [RamanSPy](../science-bio-medical/mineral-and-rock-identification.md#ramanspy) — Mineral and rock identification
@@ -259,12 +260,15 @@
 - [River (online anomaly detectors)](../security-ops/metric-anomaly-detection.md#river-online-anomaly-detectors) — Metric anomaly detection
 - [River (streaming anomaly detection)](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#river-streaming-anomaly-detection) — Time-series anomaly, imputation and classification
 - [River drift detectors (ADWIN, DDM, Page-Hinkley)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#river-drift-detectors-adwin-ddm-page-hinkley) — Change-point detection (ruptures, BOCPD)
+- [Rivet (Ironclad)](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#rivet-ironclad) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [RKLLM (rknn-llm toolkit and runtime)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rkllm-rknn-llm-toolkit-and-runtime) — Rockchip RKNN Model Zoo and RKLLM
 - [RKLLM (rknn-llm toolkit and runtime)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#rkllm-rknn-llm-toolkit-and-runtime) — Other hardware-vendor edge model zoos
 - [RKLLM (rknn-llm) and ezrknn-llm](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#rkllm-rknn-llm-and-ezrknn-llm) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [RKNN Model Zoo](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#rknn-model-zoo) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [RKNN Model Zoo (rknn_model_zoo)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rknn-model-zoo-rknn_model_zoo) — Rockchip RKNN Model Zoo and RKLLM
 - [RKNN Model Zoo (rknn_model_zoo)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#rknn-model-zoo-rknn_model_zoo) — Other hardware-vendor edge model zoos
+- [RKNN-Toolkit-Lite2 (on-board Python runtime)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rknn-toolkit-lite2-on-board-python-runtime) — Rockchip RKNN Model Zoo and RKLLM
+- [RKNN-Toolkit2 (conversion toolkit)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#rknn-toolkit2-conversion-toolkit) — Rockchip RKNN Model Zoo and RKLLM
 - [RL Baselines3 Zoo](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#rl-baselines3-zoo) — Reinforcement learning (agents that learn by trial and error)
 - [RL4CO](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#rl4co) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [rl_games](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#rl_games) — Reinforcement learning (agents that learn by trial and error)
@@ -310,6 +314,7 @@
 - [RoboBrain 2.5 (4B and 8B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#robobrain-25-4b-and-8b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [RoboBrain2.0-32B (Q4_K_M GGUF)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#robobrain20-32b-q4_k_m-gguf) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [Roboflow Inference](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#roboflow-inference) — Frigate+ and Roboflow Universe
+- [Roboflow Inference](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#roboflow-inference) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [Roboflow Trackers](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#roboflow-trackers) — Frigate+ and Roboflow Universe
 - [Roboflow trackers](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#roboflow-trackers) — Kalman filters and state estimation
 - [Roboflow trackers](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#roboflow-trackers) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
@@ -338,6 +343,7 @@
 - [RoMa / RoMa v2 / Tiny-RoMa](../vision/feature-matching.md#roma--roma-v2--tiny-roma) — Feature matching
 - [RoMa and RoMa v2 (dense feature matchers)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#roma-and-roma-v2-dense-feature-matchers) — Classic feature detection and image processing (OpenCV)
 - [ROME, MEMIT and AlphaEdit](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#rome-memit-and-alphaedit) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
+- [Roo Code](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#roo-code) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [Roo Code (archived)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#roo-code-archived) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [RoofCast](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#roofcast) — Solar PV and home-energy forecasting
 - [room-assistant](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#room-assistant) — Home statistical sensors (Bayesian, filters)

@@ -1,6 +1,6 @@
 # H
 
-283 entries. [All letters](../INDEX.md) · [families](../README.md)
+288 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
@@ -21,12 +21,15 @@
 - [Haar cascades and HOG with SVM](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#haar-cascades-and-hog-with-svm) — Classic feature detection and image processing (OpenCV)
 - [HaGRID baselines (YOLOv10n gesture detector, MobileNetV3 classifier)](../tiny-tinyml-on-device/hand-gesture-recognition.md#hagrid-baselines-yolov10n-gesture-detector-mobilenetv3-classifier) — Hand gesture recognition
 - [haiku.rag](../retrieval-embeddings/hybrid-search-fusion.md#haikurag) — Hybrid search fusion
+- [Hailo Model Zoo](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#hailo-model-zoo) — Vendor model zoos and edge-device catalogs
 - [Hailo Model Zoo](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-model-zoo) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [Hailo Model Zoo (hailo_model_zoo)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#hailo-model-zoo-hailo_model_zoo) — Hailo Model Zoo and Raspberry Pi AI HAT
 - [Hailo Model Zoo (hailo_model_zoo)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#hailo-model-zoo-hailo_model_zoo) — Other hardware-vendor edge model zoos
+- [Hailo Model Zoo GenAI (hailo_model_zoo_genai)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#hailo-model-zoo-genai-hailo_model_zoo_genai) — Hailo Model Zoo and Raspberry Pi AI HAT
 - [Hailo-10H (Raspberry Pi AI HAT+ 2)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-10h-raspberry-pi-ai-hat-2) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [Hailo-8 and Hailo-8L (Raspberry Pi AI HAT+, M.2)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-8-and-hailo-8l-raspberry-pi-ai-hat-m2) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [hailo-apps and hailo-rpi5-examples](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailo-apps-and-hailo-rpi5-examples) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
+- [hailo-apps reference application suite](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#hailo-apps-reference-application-suite) — Hailo Model Zoo and Raspberry Pi AI HAT
 - [Hailo-Ollama / Hailo Model Zoo GenAI](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#hailo-ollama--hailo-model-zoo-genai) — Other hardware-vendor edge model zoos
 - [HailoRT and PCIe driver](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#hailort-and-pcie-driver) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [Half-life regression (HLR)](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#half-life-regression-hlr) — Spaced repetition and knowledge tracing (FSRS, pyKT)
@@ -90,6 +93,7 @@
 - [Heretic](../mid-size-single-job-llms/abliterated-uncensored-builds.md#heretic) — Abliterated / uncensored builds
 - [Heretic](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#heretic) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Hermes 3 and Hermes 4 (NousResearch)](../agents-safety/tool-function-calling-small-llms.md#hermes-3-and-hermes-4-nousresearch) — Tool / function calling small LLMs
+- [Hermes 4 14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#hermes-4-14b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [hermes-skill-search](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#hermes-skill-search) — Tool and skill retrieval for agents
 - [HermesSim](../security-ops/binary-code-similarity-and-function-matching.md#hermessim) — Binary code similarity and function matching
 - [Hertz-dev](../speech-audio/small-audio-llms-and-speech-to-speech.md#hertz-dev) — Small audio LLMs and speech-to-speech
@@ -210,6 +214,7 @@
 - [HuBERT-ECG (base and small)](../science-bio-medical/biosignals-sleep-ecg-ppg.md#hubert-ecg-base-and-small) — Biosignals: sleep, ECG, PPG
 - [HuBERT-large DUSHA Russian emotion](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#hubert-large-dusha-russian-emotion) — Speaker traits (age, gender, emotion from voice)
 - [Hugging Face Accelerate](../neural-networks-and-graph-learning/neural-network-training-toolkits-lightning-flax-optax-einops.md#hugging-face-accelerate) — Neural network training toolkits (Lightning, Flax, Optax, einops)
+- [Hugging Face Accelerate](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#hugging-face-accelerate) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [Hugging Face Evaluate](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#hugging-face-evaluate) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
 - [Hugging Face Hub](../ecosystems-hubs-catalogs/hugging-face-hub.md#hugging-face-hub) — Hugging Face Hub
 - [Hugging Face Hub hardware compatibility panel and quant size list](../runtimes-tooling-serving/hardware-fit-and-memory-estimators-hf-mem-llmfit-hub-hardware-panel.md#hugging-face-hub-hardware-compatibility-panel-and-quant-size-list) — Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)

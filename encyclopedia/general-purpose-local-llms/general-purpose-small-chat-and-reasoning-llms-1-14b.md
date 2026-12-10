@@ -1,0 +1,341 @@
+# General-purpose small chat and reasoning LLMs (1-14B)
+
+*Family: [General-purpose local LLMs](README.md) · 26 entries · maturity: moving-fast · researched 2026-12-10*
+
+Holds open-ended chat, writing, summarising and step-by-step reasoning in a model small enough for a laptop or desktop.
+
+**Uses:** Drafting and editing emails, notes and short documents offline; Answering questions over pasted text with a local model; Working through maths or logic puzzles in a reasoning mode; Summarising meeting notes or long articles on a single machine; Serving a private chat assistant to a small team on one GPU
+
+## State of play
+
+Several families now cover the 1 to 14 billion parameter range with open weights: Qwen3 and Qwen3.5 (Apache-2.0), Gemma 4 (listed as Apache-2.0 on its Hugging Face card, where Gemma 3 used the Gemma terms), IBM Granite 4.0 (Apache-2.0) and OLMo 3 7B (Apache-2.0). A 4-bit GGUF build of a 4B to 9B model is a few gigabytes and runs on an ordinary laptop, while 12B to 14B builds need roughly 7 to 9 GB. Thinking-capable models such as Qwen3 can switch between a reasoning mode and a direct mode, and Phi-4-reasoning-plus and the DeepSeek-R1 distillations are built around long reasoning traces. Llama 3.1 and 3.2, Gemma 3 and Mistral Nemo are still common but have been succeeded in their families by newer releases. The 1 to 2 billion models (LFM2.5, Qwen3.5 2B, Gemma 4 E2B) trade depth for speed and low memory.
+
+## What's still missing
+
+Licence traps: Llama 3.x uses the Llama Community Licence, which adds an acceptable-use policy and a large-user clause; Gemma 3 uses the Gemma Terms of Use and its Hugging Face files are gated; Ministral 8B is under the Mistral Research Licence, which does not cover commercial use without a separate agreement; LFM2 is under the LFM Open License. Distilled reasoning models carry the MIT label of the distilled weights but also the licence of their base model. Small models still lose accuracy on long multi-step tasks, and long context windows add memory on top of the weights.
+
+## At a glance
+
+| Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
+|---|---|---|---|---|---|---|
+| [Gemma 4 12B-it](#gemma-4-12b-it) | neural-model | 7.1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Gemma 4 E2B-it (GGUF)](#gemma-4-e2b-it-gguf) | neural-model | 3.1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Gemma 4 E4B-it](#gemma-4-e4b-it) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Granite 4.0 H Micro](#granite-40-h-micro) | neural-model | 1.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Granite 4.0 Micro](#granite-40-micro) | neural-model | 2.1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Hermes 4 14B](#hermes-4-14b) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [LFM2-8B-A1B](#lfm2-8b-a1b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | LFM Open License v1.0 | active |
+| [LFM2.5-1.2B-Instruct](#lfm25-12b-instruct) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, amd, apple | LFM Open License v1.0 | active |
+| [OLMo 3 7B Instruct](#olmo-3-7b-instruct) | neural-model | 4.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Phi-4-reasoning-plus](#phi-4-reasoning-plus) | neural-model | 9.1 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
+| [Qwen3-14B](#qwen3-14b) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3-4B](#qwen3-4b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3-8B](#qwen3-8b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3.5-2B](#qwen35-2b) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3.5-4B](#qwen35-4b) | neural-model | 2.7 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3.5-9B](#qwen35-9b) | neural-model | 5.7 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [SmolLM3-3B](#smollm3-3b) | neural-model | 1.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [DeepSeek-R1-Distill-Qwen-14B](#deepseek-r1-distill-qwen-14b) | neural-model | 9 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT (weights); base model licence also applies | stale |
+| [DeepSeek-R1-Distill-Qwen-7B](#deepseek-r1-distill-qwen-7b) | neural-model | 4.7 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT (weights); base model licence also applies | stale |
+| [Gemma 3 12B-it](#gemma-3-12b-it) | neural-model | 7.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Gemma Terms of Use | superseded |
+| [Gemma 3 4B-it](#gemma-3-4b-it) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Gemma Terms of Use | superseded |
+| [Llama 3.1 8B Instruct](#llama-31-8b-instruct) | neural-model | 4.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.1 Community License | stale |
+| [Llama 3.2 3B Instruct](#llama-32-3b-instruct) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.2 Community License | stale |
+| [Ministral 8B Instruct 2410](#ministral-8b-instruct-2410) | neural-model | 4.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Mistral Research License (MRL-0.1) | stale |
+| [Mistral Nemo Instruct 2407](#mistral-nemo-instruct-2407) | neural-model | 7.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | stale |
+| [OLMo 2 7B Instruct (1124)](#olmo-2-7b-instruct-1124) | neural-model | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | superseded |
+
+## Entries
+
+### Gemma 4 12B-it
+
+**neural-model** · by Google · 12B params · needs about 7.1 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-05 · active
+
+- **What it does:** A 12 billion parameter instruction-tuned Gemma 4 model.
+- **Good at:** A mid-size general model that fits a 12 GB or 16 GB card in 4-bit form.
+- **Weak at:** Newer architecture; community tooling is still catching up in some runtimes.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-12B-it)
+- **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-12B](https://huggingface.co/google/gemma-4-12B); others here built on it: [Gemma-4-12B-it AEON Abliterated (K4 biprojection)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#gemma-4-12b-it-aeon-abliterated-k4-biprojection), [Gemma-4-12B-StyleTune](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-4-12b-styletune), [Gemma 4 12B-it (bf16)](../vision/small-vision-language-models-image-chat.md#gemma-4-12b-it-bf16)
+- **Popularity:** 1,766 Hugging Face likes · 1,544,483 recent downloads · licence on record: apache-2.0
+
+### Gemma 4 E2B-it (GGUF)
+
+**neural-model** · by Google · E2B (about 5B with per-layer embeddings) params · needs about 3.1 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** The smallest Gemma 4 instruction model, sized for low-memory devices and computers.
+- **Good at:** Very low memory use for chat and short tasks.
+- **Weak at:** Limited depth; long-form output is weaker than the larger members.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF)
+
+### Gemma 4 E4B-it
+
+**neural-model** · by Google · E4B (about 8B with per-layer embeddings) params · needs about 5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-03 · active
+
+- **What it does:** An instruction-tuned Gemma 4 model with an effective size near 4B, built for on-device use.
+- **Good at:** Chat and light multimodal use in a few gigabytes; a small footprint for its class.
+- **Weak at:** The effective-parameter design means quality is below a dense model of the same file size.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/google/gemma-4-E4B-it)
+- **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-4-E4B](https://huggingface.co/google/gemma-4-E4B); others here built on it: [OpenVINO model hub on Hugging Face (LLMs, Whisper, Kokoro, rerankers as -ov repos)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-model-hub-on-hugging-face-llms-whisper-kokoro-rerankers-as--ov-repos), [Gemma-4-E4B Godot (bekoozkan)](../mid-size-single-job-llms/engine-verified-language-coders.md#gemma-4-e4b-godot-bekoozkan), [HeliosLM HDL E4B](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#helioslm-hdl-e4b)
+- **Popularity:** 1,984 Hugging Face likes · 3,782,915 recent downloads · licence on record: apache-2.0
+
+### Granite 4.0 H Micro
+
+**neural-model** · by IBM · 3B (hybrid Mamba and transformer) params · needs about 1.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** A 3B hybrid model from IBM Granite 4.0 that mixes state-space and attention layers.
+- **Good at:** Permissive licence, low memory use and lower memory growth on long inputs than a pure transformer of the same size.
+- **Weak at:** Small model; hybrid architecture needs a runtime that supports it.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-h-micro)
+- **Family** (as declared on Hugging Face): others here built on it: [Sentinel PII Redaction (Granite 4.0 Micro)](../documents-text/pii-detection-and-scrubbing.md#sentinel-pii-redaction-granite-40-micro)
+
+### Granite 4.0 Micro
+
+**neural-model** · by IBM · 3B params · needs about 2.1 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** A 3B dense transformer from IBM Granite 4.0.
+- **Good at:** Permissive licence and enterprise-oriented instruction following at a small size.
+- **Weak at:** Limited depth on open-ended reasoning.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-micro)
+- **Popularity:** 275 Hugging Face likes · 19,441 recent downloads · licence on record: apache-2.0
+
+### Hermes 4 14B
+
+**neural-model** · by Nous Research · 14B params · needs about 9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-08 · active
+
+- **What it does:** A 14B fine-tune of a Qwen3 base with a hybrid reasoning style and a focus on steerable chat.
+- **Good at:** Steerable instruction following and tool use under Apache-2.0.
+- **Weak at:** Fine-tune of a base model, so inherits that model's limits; quality depends on the system prompt.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/NousResearch/Hermes-4-14B)
+
+### LFM2-8B-A1B
+
+**neural-model** · by Liquid AI · 8.3B mixture of experts (about 1B active) params · needs about 5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: LFM Open License v1.0 · released 2025-10 · active
+
+- **What it does:** A mixture-of-experts model that activates about 1 billion parameters per token.
+- **Good at:** Fast token generation for its total size on CPU-class hardware.
+- **Weak at:** Custom licence with use conditions; check the licence text before commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-8B-A1B)
+
+### LFM2.5-1.2B-Instruct
+
+**neural-model** · by Liquid AI · 1.2B params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: LFM Open License v1.0 · released 2026-01 · active
+
+- **What it does:** A 1.2B instruction model in the LFM2.5 generation for devices with little memory.
+- **Good at:** Very small footprint for chat, rewriting and extraction.
+- **Weak at:** Limited reasoning depth; custom licence applies.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [LiquidAI/LFM2.5-1.2B-Base](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Base); superseded by [LFM3 family (1.7B, VL-2B, Audio-2B, Omni-2B)](../ecosystems-hubs-catalogs/ollama-library.md#lfm3-family-17b-vl-2b-audio-2b-omni-2b)
+- **Popularity:** 671 Hugging Face likes · 57,676 recent downloads · licence on record: other
+
+### OLMo 3 7B Instruct
+
+**neural-model** · by Allen Institute for AI · 7.3B params · needs about 4.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-11 · active
+
+- **What it does:** A 7B instruction model in the OLMo 3 family, released with open training details.
+- **Good at:** Apache-2.0 licence with published training information; suitable for research and private use.
+- **Weak at:** Smaller models in other families are often stronger at chat for their size.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/allenai/Olmo-3-7B-Instruct)
+
+### Phi-4-reasoning-plus
+
+**neural-model** · by Microsoft · 14.7B params · needs about 9.1 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-04 · maintained
+
+- **What it does:** A 14B reasoning model tuned to produce long, checked reasoning traces before its answer.
+- **Good at:** Mathematics and multi-step logic under an MIT licence.
+- **Weak at:** Long reasoning output is slow; less suited to casual chat.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/microsoft/Phi-4-reasoning-plus)
+- **Family** (as declared on Hugging Face): fine-tuned from [microsoft/phi-4](https://huggingface.co/microsoft/phi-4)
+- **Popularity:** 349 Hugging Face likes · 8,342 recent downloads · licence on record: mit
+
+### Qwen3-14B
+
+**neural-model** · by Alibaba Qwen · 14B params · needs about 9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-04 · active
+
+- **What it does:** The 14B dense member of Qwen3, with the same thinking and direct modes.
+- **Good at:** More depth than the 8B model while still fitting a 12 GB or 16 GB card in 4-bit form.
+- **Weak at:** Heavier than the 4B and 8B models; needs room for a long context.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-14B)
+
+### Qwen3-4B
+
+**neural-model** · by Alibaba Qwen · 4B params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-04 · active
+
+- **What it does:** A small dense Qwen3 model with thinking and direct modes.
+- **Good at:** Runs on modest hardware and handles everyday chat and simple reasoning.
+- **Weak at:** Shallower reasoning than the 8B and 14B models on hard problems.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): others here built on it: [Jan-nano and Osmosis-MCP-4B](../agents-safety/tool-function-calling-small-llms.md#jan-nano-and-osmosis-mcp-4b), [OpenHands critic (4B)](../agents-safety/judges-and-reward-models.md#openhands-critic-4b), [Polaris-4B-Preview](../mid-size-single-job-llms/small-math-reasoners.md#polaris-4b-preview), [Pythagoras-Prover 4B](../mid-size-single-job-llms/theorem-proving-lean-4.md#pythagoras-prover-4b), [Skywork-Reward-V2 larger siblings (Qwen3-1.7B/4B/8B, Llama-3.2-1B/3B, Llama-3.1-8B)](../agents-safety/judges-and-reward-models.md#skywork-reward-v2-larger-siblings-qwen3-17b4b8b-llama-32-1b3b-llama-31-8b), [Pollux-4B-Judge (Russian)](../agents-safety/judges-and-reward-models.md#pollux-4b-judge-russian) and 2 more
+
+### Qwen3-8B
+
+**neural-model** · by Alibaba Qwen · 8B params · needs about 5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-04 · active
+
+- **What it does:** A general dense chat model with a switch between a reasoning mode and a direct answer mode.
+- **Good at:** Broad general chat, multilingual use and tool use at a modest memory cost.
+- **Weak at:** Long reasoning traces are slow on weak hardware; newer families have since replaced it.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): others here built on it: [SiliconMind-V1 (4B, 7B, 8B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#siliconmind-v1-4b-7b-8b), [Goedel-Code-Prover 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-code-prover-8b), [Goedel-Prover-V2 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-8b), [OVHaiLLM Qwen-Open-Finance-R-8B and Llama-Open-Finance-8B](../mid-size-single-job-llms/finance-llms.md#ovhaillm-qwen-open-finance-r-8b-and-llama-open-finance-8b), [RetroDFM-R-8B](../mid-size-single-job-llms/chemistry-llms.md#retrodfm-r-8b), [PedagogicalRL-Qwen3-8B (LoRA adapter)](../long-tail-domains/tutoring-and-question-generation.md#pedagogicalrl-qwen3-8b-lora-adapter) and 10 more
+
+### Qwen3.5-2B
+
+**neural-model** · by Alibaba Qwen · 2.3B params · needs about 1.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-02 · active
+
+- **What it does:** A very small Qwen3.5 model for low-memory machines.
+- **Good at:** Light tasks such as rewriting, classification and short answers on modest hardware.
+- **Weak at:** Weak on complex reasoning and long answers.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-2B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B / 9B)](../vision/video-question-answering-small-video-llms.md#rynnbrain-11-2b--9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
+- **Popularity:** 500 Hugging Face likes · 4,854,633 recent downloads · licence on record: apache-2.0
+
+### Qwen3.5-4B
+
+**neural-model** · by Alibaba Qwen · 4.7B params · needs about 2.7 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-02 · active
+
+- **What it does:** A small Qwen3.5 chat model for laptops.
+- **Good at:** Fast everyday chat in a few gigabytes of memory.
+- **Weak at:** Limited depth on long, multi-step problems.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-4B-Base](https://huggingface.co/Qwen/Qwen3.5-4B-Base); others here built on it: [Qwen3.5-4B-SFT-decompiler-O0 (community fine-tune)](../security-ops/neural-decompilation.md#qwen35-4b-sft-decompiler-o0-community-fine-tune), [EnAmouur Qwen3.5-4B BetterNote v1 (French meeting notes)](../documents-text/summarization.md#enamouur-qwen35-4b-betternote-v1-french-meeting-notes), [qwen3.5-4b-memory-v2 (ZeroMem)](../agents-safety/memory-extraction-and-query-expansion.md#qwen35-4b-memory-v2-zeromem), [chart2table-qwen3.5-4b-v1](../documents-text/chart-and-figure-to-data-table.md#chart2table-qwen35-4b-v1), [Transliteration 2.0 (UnimeType)](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#transliteration-20-unimetype), [DR-Tulu2-4B](../agents-safety/memory-extraction-and-query-expansion.md#dr-tulu2-4b) and 15 more
+- **Popularity:** 1,276 Hugging Face likes · 3,014,678 recent downloads · licence on record: apache-2.0
+
+### Qwen3.5-9B
+
+**neural-model** · by Alibaba Qwen · 9.7B params · needs about 5.7 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-02 · active
+
+- **What it does:** A newer dense Qwen3.5 chat model in the 9B size.
+- **Good at:** Current general chat and reasoning in a single-GPU size; GGUF builds are widely available.
+- **Weak at:** Newer architecture, so runtime support can lag behind older Qwen3 models.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-9B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-9B-Base](https://huggingface.co/Qwen/Qwen3.5-9B-Base); others here built on it: [scadcoder-qwen3.5-9b](../long-tail-domains/text-to-cad.md#scadcoder-qwen35-9b), [Estragon-9B](../mid-size-single-job-llms/engine-verified-language-coders.md#estragon-9b), [CaptchaKraken v1.2](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchakraken-v12), [Clairic-flash](../documents-text/receipt-and-invoice-extraction-to-json.md#clairic-flash), [Cloudflare Clef Flash (9B)](../agents-safety/decision-pick-one-of-n-encoders.md#cloudflare-clef-flash-9b), [Lumine 2](../robotics-games-simulation/game-playing-and-npc-agents.md#lumine-2) and 10 more
+- **Popularity:** 2,390 Hugging Face likes · 5,354,462 recent downloads · licence on record: apache-2.0
+
+### SmolLM3-3B
+
+**neural-model** · by Hugging Face · 3.1B params · needs about 1.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-07 · active
+
+- **What it does:** A fully open 3B model with a reasoning mode and long context support, from the SmolLM team.
+- **Good at:** Permissive licence and a small footprint with long-context support.
+- **Weak at:** Smaller than the 7B to 14B models for hard reasoning.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/HuggingFaceTB/SmolLM3-3B)
+- **Family** (as declared on Hugging Face): fine-tuned from [HuggingFaceTB/SmolLM3-3B-Base](https://huggingface.co/HuggingFaceTB/SmolLM3-3B-Base)
+- **Popularity:** 1,086 Hugging Face likes · 142,179 recent downloads · licence on record: apache-2.0
+
+### DeepSeek-R1-Distill-Qwen-14B
+
+**neural-model** · by DeepSeek · 14.8B params · needs about 9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT (weights); base model licence also applies · released 2025-01 · stale
+
+- **What it does:** A 14B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.
+- **Good at:** Long chain-of-thought reasoning in a single-GPU size.
+- **Weak at:** Verbose outputs; older generation compared with Qwen3 and Phi-4 reasoning models.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): others here built on it: [Fathom-R1-14B](../mid-size-single-job-llms/small-math-reasoners.md#fathom-r1-14b), [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau), [DeepCoder-14B-Preview](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#deepcoder-14b-preview), [Light-R1-14B-DS](../mid-size-single-job-llms/small-math-reasoners.md#light-r1-14b-ds)
+
+### DeepSeek-R1-Distill-Qwen-7B
+
+**neural-model** · by DeepSeek · 7.6B params · needs about 4.7 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT (weights); base model licence also applies · released 2025-01 · stale
+
+- **What it does:** A 7B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.
+- **Good at:** Reasoning-style answers on a laptop-class GPU.
+- **Weak at:** Verbose outputs and weaker general chat than newer small models.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+- **Family** (as declared on Hugging Face): others here built on it: [GenPRM (1.5B and 7B)](../agents-safety/answer-verifiers-and-process-reward-models-math-verify-general-verifie.md#genprm-15b-and-7b), [Skywork-OR1 (Math-7B, 7B)](../mid-size-single-job-llms/small-math-reasoners.md#skywork-or1-math-7b-7b), [StepFun-Prover-Preview 7B](../mid-size-single-job-llms/theorem-proving-lean-4.md#stepfun-prover-preview-7b)
+
+### Gemma 3 12B-it
+
+**neural-model** · by Google · 12B params · needs about 7.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Gemma Terms of Use · released 2025-03 · superseded
+
+- **What it does:** An earlier 12B Gemma 3 instruction model.
+- **Good at:** Mid-size chat with broad runtime support.
+- **Weak at:** Superseded by Gemma 4 12B; Gemma terms apply.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-12b-it)
+
+### Gemma 3 4B-it
+
+**neural-model** · by Google · 4.3B params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Gemma Terms of Use · released 2025-03 · superseded
+
+- **What it does:** An earlier small Gemma 3 instruction model with image input.
+- **Good at:** Compact chat model with wide runtime support.
+- **Weak at:** Succeeded by Gemma 4 in the same size class; licence is the Gemma terms, not an OSI licence.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-4b-it)
+- **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-4b-pt](https://huggingface.co/google/gemma-3-4b-pt); others here built on it: [NetraEmbed](../retrieval-embeddings/visual-document-retrieval.md#netraembed), [Nemotron Content Safety Reasoning 4B](../agents-safety/safety-and-content-moderation-guards.md#nemotron-content-safety-reasoning-4b), [gemma-3-4b-it-shell-risk (QLoRA adapter)](../agents-safety/shell-command-risk-classification.md#gemma-3-4b-it-shell-risk-qlora-adapter)
+- **Popularity:** 1,730 Hugging Face likes · 1,037,991 recent downloads · licence on record: gemma
+
+### Llama 3.1 8B Instruct
+
+**neural-model** · by Meta · 8B params · needs about 4.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Llama 3.1 Community License · released 2024-07 · stale
+
+- **What it does:** An 8 billion parameter Llama 3.1 instruction model.
+- **Good at:** Mature chat model with the largest ecosystem of fine-tunes and guides.
+- **Weak at:** Superseded in most respects by newer 7B to 9B models; the Llama licence applies.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): others here built on it: [BaronLLM (offensive security)](../security-ops/security-domain-and-offensive-security-llms.md#baronllm-offensive-security), [Selene-1-Mini-Llama-3.1-8B](../agents-safety/judges-and-reward-models.md#selene-1-mini-llama-31-8b), [NatureLM-audio](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#naturelm-audio), [Llasa-8B (bf16)](../speech-audio/voice-cloning-and-expressive-speech.md#llasa-8b-bf16), [LLaMA-Omni (Llama-3.1-8B-Omni, bf16)](../speech-audio/small-audio-llms-and-speech-to-speech.md#llama-omni-llama-31-8b-omni-bf16), [calme-2.3-legalkit-8b](../mid-size-single-job-llms/legal-llms.md#calme-23-legalkit-8b) and 6 more
+
+### Llama 3.2 3B Instruct
+
+**neural-model** · by Meta · 3.2B params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Llama 3.2 Community License · released 2024-09 · stale
+
+- **What it does:** A small Llama 3.2 instruction model for on-device chat.
+- **Good at:** Compact chat with very wide runtime and fine-tune support.
+- **Weak at:** Older model; newer 3B to 4B models in this list are generally stronger for their size. Licence is custom.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct)
+- **Popularity:** 3,142 Hugging Face likes · 607,488 recent downloads · licence on record: llama3.2
+
+### Ministral 8B Instruct 2410
+
+**neural-model** · by Mistral AI · 8B params · needs about 4.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Mistral Research License (MRL-0.1) · released 2024-10 · stale
+
+- **What it does:** An 8B edge-oriented instruction model from Mistral AI.
+- **Good at:** Compact chat for local use on modest hardware.
+- **Weak at:** Research-only licence: commercial use needs a separate agreement with Mistral AI.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/mistralai/Ministral-8B-Instruct-2410)
+
+### Mistral Nemo Instruct 2407
+
+**neural-model** · by Mistral AI with NVIDIA · 12.2B params · needs about 7.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-07 · stale
+
+- **What it does:** A 12B chat model from Mistral AI, released with NVIDIA, under Apache-2.0.
+- **Good at:** Permissive licence and a 12B size that fits a 12 GB card in 4-bit form.
+- **Weak at:** Older generation; newer models in the 12B to 14B range are generally preferred.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407)
+- **Family** (as declared on Hugging Face): others here built on it: [Rocinante-X-12B-v1](../mid-size-single-job-llms/creative-writing-and-roleplay.md#rocinante-x-12b-v1)
+
+### OLMo 2 7B Instruct (1124)
+
+**neural-model** · by Allen Institute for AI · 7.3B params · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-12 · superseded
+
+- **What it does:** The earlier 7B OLMo 2 instruction model with open training data and code.
+- **Good at:** Permissive licence and transparent training documentation.
+- **Weak at:** Superseded by OLMo 3; footprint not measured here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct)
+
+## Where to watch
+
+- Hugging Face model pages of Qwen, Google, Microsoft, IBM Granite, AI2, Liquid AI and Nous Research
+- Unsloth GGUF repositories, which usually publish quantised builds within days of a release
+- llama.cpp release notes for new architecture support

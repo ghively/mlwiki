@@ -349,7 +349,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **Weak at:** Q8 leaves almost no context room on 32 GB.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### MonkeyOCR v2
@@ -665,7 +665,7 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **Weak at:** Superseded by Qwen3-VL-32B.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/bartowski/Qwen_Qwen2.5-VL-32B-Instruct-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen2.5-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct)
+- **Family** (as declared on Hugging Face): quantized from [Qwen2.5-VL-32B-Instruct](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen25-vl-32b-instruct)
 - **Popularity:** 8 Hugging Face likes · 76,358 recent downloads · licence on record: apache-2.0
 
 ### SmolDocling-256M-preview

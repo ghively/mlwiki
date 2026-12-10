@@ -108,7 +108,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **Weak at:** Narrow task and language; no licence declared; research artefact.
 - **Research note (no link, unverified):** GGUFs were uploaded by mradermacher within days.
 - **Links:** [Hugging Face](https://huggingface.co/yxy919/LegalEvolver-Qwen3-8B) · [Repo](https://github.com/yxy-919/LegalEvolver)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 3 GitHub stars · 512 recent downloads
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This release supports research in legal retrieval and judgment prediction using Chinese criminal-case benchmarks.” [source](https://huggingface.co/yxy919/LegalEvolver-Qwen3-8B)
 
@@ -156,7 +156,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **Weak at:** Old; no independent testing.
 - **Research note (no link, unverified):** 23 likes, tens of downloads for the base weights and about 1K for the GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/MaziyarPanahi/calme-2.3-legalkit-8b)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 23 Hugging Face likes · 66 recent downloads · licence on record: llama3.1
 
 ### Lawma 8B (also 360M and 135M)

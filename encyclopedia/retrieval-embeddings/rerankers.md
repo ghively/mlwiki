@@ -336,7 +336,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **Weak at:** Slow compared to BERT cross-encoders; Q4 GGUFs are community-made.
 - **Research note (no link, unverified):** zerank-2 has 151 likes and community GGUFs.
 - **Links:** [Hugging Face](https://huggingface.co/zeroentropy/zerank-1-small-reranker)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 68 Hugging Face likes · 24,035 recent downloads · licence on record: apache-2.0
 
 ### bge-reranker-base

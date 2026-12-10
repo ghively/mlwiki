@@ -115,7 +115,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **Weak at:** Needs the surrounding hierarchical search harness; evaluated on only a few benchmarks.
 - **Research note (no link, unverified):** Low downloads so far.
 - **Links:** [Hugging Face](https://huggingface.co/Goedel-LM/Goedel-Code-Prover-8B) · [Repo](https://github.com/goedelcodeprover/Goedel-Code-Prover) · [Paper](https://arxiv.org/abs/2603.19329)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 138 GitHub stars · 12 Hugging Face likes · 100 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Goedel-Code-Prover-8B is a Lean 4 proof generation model specialized in proof decomposition for code correctness verification.” [source](https://huggingface.co/Goedel-LM/Goedel-Code-Prover-8B)
 
@@ -128,7 +128,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **Weak at:** Pinned to an older Lean/Mathlib setup (Lean 4.9 in the repo); weak on theorems outside competition style; training data overlap with MiniF2F is likely.
 - **What people say:** On the Lean Zulip a user ran it locally: it proved a sequence-constancy theorem, but failed on set-extensionality and a list isSuffixOf theorem. HF threads are only card edits.
 - **Links:** [Hugging Face](https://huggingface.co/Goedel-LM/Goedel-Prover-V2-8B) · [Repo](https://github.com/Goedel-LM/Goedel-Prover-V2)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Discussion:** [1](https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/great.208b.20models.20for.20generating.20lean.20proofs.3F.html)
 - **Popularity:** 202 GitHub stars · 29 Hugging Face likes · 7,922 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/Goedel-LM/Goedel-Prover-V2/issues/8) · [2](https://github.com/Goedel-LM/Goedel-Prover-V2/issues/4)
@@ -141,7 +141,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **Good at:** Formal proofs of competition-style statements.
 - **Weak at:** Needs a Lean checker loop; not a general chat model.
 - **Links:** [Hugging Face](https://huggingface.co/Goedel-LM/Goedel-Prover-V2-32B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
 - **Popularity:** 78 Hugging Face likes · 1,605 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44675803)
 
@@ -180,7 +180,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **Weak at:** Distillation dataset not released; competition-math focused.
 - **What people say:** An HF thread asks whether the distillation dataset will be released; no answer found.
 - **Links:** [Hugging Face](https://huggingface.co/project-numina/Kimina-Prover-Distill-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Discussion:** [1](https://huggingface.co/project-numina/Kimina-Prover-Distill-1.7B/discussions/1)
 - **Popularity:** 8 Hugging Face likes · 1,459 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “AI-MO/Kimina-Prover-Distill-8B is a theorem proving model developed by Project Numina and Kimi teams, focusing on competition style problem solving capabilities in Lean 4.” [source](https://huggingface.co/project-numina/Kimina-Prover-Distill-8B)
@@ -270,7 +270,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **Weak at:** Claims are the authors' own; paper link on the card is still a placeholder.
 - **Research note (no link, unverified):** A Lean-focused web search surfaces it as a notable small prover.
 - **Links:** [Hugging Face](https://huggingface.co/Pythagoras-LM/Pythagoras-Prover-4B) · [Repo](https://github.com/Pythagoras-LM/Pythagoras-Prover)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 9 GitHub stars · 9 Hugging Face likes · 2,382 recent downloads · licence on record: apache-2.0
 
 ### DeepSeek-Prover-V1.5-RL (7B)
@@ -317,7 +317,7 @@ No small open prover reliable on current Mathlib and Lean versions or on researc
 - **Weak at:** Preview release; superseded by later agentic provers.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-7B)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b)
 - **Popularity:** 3 Hugging Face likes · 2,140 recent downloads · licence on record: apache-2.0
 
 ### StepFun-Prover-Preview-32B (Q4_K_M)

@@ -285,7 +285,7 @@ No open model tuned for subtitle line length, reading speed and speaker context 
 - **Weak at:** Not translation-specific; superseded by Gemma 4.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-3-27b-it-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B-it QAT (Q4_0)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-3-27b-it-qat-q4_0)
+- **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B (vision, instruction-tuned)](../mid-size-single-job-llms/mid-size-vision-language-models.md#gemma-3-27b-vision-instruction-tuned)
 - **Popularity:** 212 Hugging Face likes · 68,619 recent downloads · licence on record: gemma
 
 ### Hy-MT2 / HY-MT1.5 (earlier Tencent MT)

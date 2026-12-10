@@ -1,9 +1,10 @@
 # Mid-size single-job LLMs
 
-23 categories · 406 entries · [all families](../README.md)
+23 categories · 416 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
+| [Mid-size vision-language models](mid-size-vision-language-models.md) | 12 | moving-fast | Vision-language models with roughly 10 to 40 billion parameters that read images, screenshots or documents alongside text and answer questions, describe scenes or extract content. |
 | [Fill-in-the-middle code completion](fill-in-the-middle-code-completion.md) | 20 | mature | Completes code at the cursor using both the text before and after it, so inline suggestions fit the surrounding code. |
 | [Next-edit prediction](next-edit-prediction.md) | 11 | moving-fast | Predicts the next edit you are about to make from your recent changes, not just the cursor position, and suggests it as a jump-and-apply. |
 | [Small coding agents](small-coding-agents.md) | 34 | moving-fast | Models and harnesses that read a repository, edit several files, run commands and tests, and iterate until a task is done. |
@@ -26,4 +27,3 @@
 | [Formal verification of code (Dafny, Verus, Lean program proofs)](formal-verification-of-code-dafny-verus-lean-program-proofs.md) | 14 | early | Models and verifiers that write or repair the annotations, specifications and proofs a program verifier needs, so a program is machine-checked as correct rather than just tested. |
 | [Competitive-programming reasoners (14B and under, RL-trained)](competitive-programming-reasoners-14b-and-under-rl-trained.md) | 17 | moving-fast | Reasoning models tuned with reinforcement learning on code problems with test cases, so they think at length before writing a solution to a contest-style algorithm problem. |
 | [Model editing and steering (control vectors, abliteration toolchains, weight edits)](model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md) | 23 | moving-fast | Methods that change a model's behaviour or stored facts without ordinary training, by adding vectors to activations, projecting a direction out of the weights, or directly editing weights. |
-| [Mid-size vision-language models](mid-size-vision-language-models.md) | 2 | mature | General image-plus-text models in the 20-32B class that run locally. |

@@ -1,6 +1,6 @@
 # I
 
-211 entries. [All letters](../INDEX.md) · [families](../README.md)
+218 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [i-vector and phonotactic LID (Kaldi recipes)](../speech-audio/spoken-language-identification.md#i-vector-and-phonotactic-lid-kaldi-recipes) — Spoken language identification
 - [IBM biomed.omics MAMMAL (458M)](../science-bio-medical/molecular-property-prediction.md#ibm-biomedomics-mammal-458m) — Molecular property prediction
@@ -31,6 +31,7 @@
 - [II-Medical-32B-Preview (Q4_K_M)](../mid-size-single-job-llms/medical-llms.md#ii-medical-32b-preview-q4_k_m) — Medical LLMs
 - [II-Medical-32B-Preview (Q4_K_M)](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#ii-medical-32b-preview-q4_k_m) — Clinical and biomedical text NLP, including de-identification
 - [II-Medical-8B](../mid-size-single-job-llms/medical-llms.md#ii-medical-8b) — Medical LLMs
+- [II-Researcher](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#ii-researcher) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [ik_llama.cpp (IQK and trellis quants)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#ik_llamacpp-iqk-and-trellis-quants) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [iki](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#iki) — 2D puppet rigging (Live2D-style)
 - [ilastik](../vision/semantic-and-panoptic-segmentation.md#ilastik) — Semantic and panoptic segmentation
@@ -121,6 +122,7 @@
 - [Inochi2D](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#inochi2d) — 2D puppet rigging (Live2D-style)
 - [Inpaint-Anything / BrushNet / PowerPaint / MagicQuill](../generation-image-3d-animation/image-editing-and-inpainting.md#inpaint-anything--brushnet--powerpaint--magicquill) — Image editing and inpainting
 - [Insect Detect](../science-bio-medical/insect-and-marine-species-identification.md#insect-detect) — Insect and marine species identification
+- [Inseq](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#inseq) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [InsightFace (detection and recognition packs)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#insightface-detection-and-recognition-packs) — Face detection on microcontrollers
 - [InsightFace antelopev2](../vision/face-recognition-and-clustering.md#insightface-antelopev2) — Face recognition and clustering
 - [InsightFace buffalo_l (SCRFD + ArcFace R50)](../vision/face-recognition-and-clustering.md#insightface-buffalo_l-scrfd--arcface-r50) — Face recognition and clustering
@@ -148,10 +150,12 @@
 - [Instructor and PydanticAI](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#instructor-and-pydanticai) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [Instrumenta-2](../generation-video-music-sound/instrumental-music-generation.md#instrumenta-2) — Instrumental music generation
 - [Integral](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#integral) — Game-tree search engines (chess, Go)
+- [Intel DL Streamer (Deep Learning Streamer)](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#intel-dl-streamer-deep-learning-streamer) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [Intel fight-and-violence-detection and fire-and-smoke-detection (Qwen3.5-2B VLM recipes)](../vision/image-safety-moderation-beyond-nudity.md#intel-fight-and-violence-detection-and-fire-and-smoke-detection-qwen35-2b-vlm-recipes) — Image safety moderation beyond nudity
 - [Intel fire-and-smoke-detection (Qwen3.5-2B VLM)](../vision/fire-and-smoke-detection.md#intel-fire-and-smoke-detection-qwen35-2b-vlm) — Fire and smoke detection
 - [Intel Labs older Hugging Face models (DPT and ZoeDepth depth, neural-chat, sd-1.5 quantized)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#intel-labs-older-hugging-face-models-dpt-and-zoedepth-depth-neural-chat-sd-15-quantized) — Intel Geti and OpenVINO Open Model Zoo
 - [Intel license-plate-recognition (OpenVINO)](../vision/licence-plate-recognition.md#intel-license-plate-recognition-openvino) — Licence plate recognition
+- [Intel Neural Compressor](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#intel-neural-compressor) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [Intel NPU driver for Linux](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#intel-npu-driver-for-linux) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [Intel object-counting (DL Streamer + OpenVINO)](../vision/class-agnostic-and-exemplar-based-object-counting-including-crowd-dens.md#intel-object-counting-dl-streamer--openvino) — Class-agnostic and exemplar-based object counting (including crowd density counting)
 - [Intel Open Image Denoise (OIDN)](../long-tail-domains/image-denoise-and-low-light-enhancement.md#intel-open-image-denoise-oidn) — Image denoise and low-light enhancement
@@ -168,11 +172,13 @@
 - [InternVideo2 (1B)](../vision/video-understanding-action-recognition.md#internvideo2-1b) — Video understanding (action recognition)
 - [InternVideo2 CLIP / distilled S, B, L](../vision/video-embeddings-and-video-text-retrieval.md#internvideo2-clip--distilled-s-b-l) — Video embeddings and video-text retrieval
 - [InternVideo2.5 Chat (8B)](../vision/video-question-answering-small-video-llms.md#internvideo25-chat-8b) — Video question answering (small video LLMs)
+- [InternVL3-38B](../mid-size-single-job-llms/mid-size-vision-language-models.md#internvl3-38b) — Mid-size vision-language models
 - [InternVL3.5 (1B to 8B)](../vision/small-vision-language-models-image-chat.md#internvl35-1b-to-8b) — Small vision-language models (image chat)
 - [InternVL3.5 (1B to 8B)](../vision/video-question-answering-small-video-llms.md#internvl35-1b-to-8b) — Video question answering (small video LLMs)
 - [InternVL3.5-30B-A3B (Q4_K_M, MoE)](../vision/small-vision-language-models-image-chat.md#internvl35-30b-a3b-q4_k_m-moe) — Small vision-language models (image chat)
 - [InternVL3.5-38B (Q4_K_M)](../documents-text/document-ocr-and-parsing-small-vlms.md#internvl35-38b-q4_k_m) — Document OCR and parsing (small VLMs)
 - [InternVL3.5-38B (Q4_K_M)](../documents-text/chart-and-figure-to-data-table.md#internvl35-38b-q4_k_m) — Chart and figure to data table
+- [InternVL3.5-38B (Q4_K_M)](../mid-size-single-job-llms/mid-size-vision-language-models.md#internvl35-38b-q4_k_m) — Mid-size vision-language models
 - [InternVL3.5-38B (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#internvl35-38b-q4_k_m) — Small vision-language models (image chat)
 - [InternVL3.5-38B (Q4_K_M)](../vision/video-question-answering-small-video-llms.md#internvl35-38b-q4_k_m) — Video question answering (small video LLMs)
 - [InternVLA-A1-3B](../robotics-games-simulation/robot-vision-language-action-policies.md#internvla-a1-3b) — Robot vision-language-action policies
@@ -185,6 +191,7 @@
 - [Inverse Cooking (im2recipe)](../long-tail-domains/recipe-generation.md#inverse-cooking-im2recipe) — Recipe generation
 - [invisible-watermark](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#invisible-watermark) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
 - [invoice2data](../documents-text/receipt-and-invoice-extraction-to-json.md#invoice2data) — Receipt and invoice extraction to JSON
+- [InvokeAI](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#invokeai) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [InvokeAI / SD.Next / Fooocus](../generation-image-3d-animation/text-to-image-general.md#invokeai--sdnext--fooocus) — Text-to-image (general)
 - [ioc-finder and iocextract](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#ioc-finder-and-iocextract) — Threat-intel extraction: security NER and ATT&CK mapping
 - [iOS-OCR-Server](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#ios-ocr-server) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)

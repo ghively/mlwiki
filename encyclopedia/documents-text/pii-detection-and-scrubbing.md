@@ -363,7 +363,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **Weak at:** Trained on only 1,500 examples for one epoch; output format depends on the prompt; model-id inconsistencies in the card.
 - **Research note (no link, unverified):** Appeared in a search for local redaction models.
 - **Links:** [Hugging Face](https://huggingface.co/cernis-intelligence/sentinel)
-- **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-h-micro](https://huggingface.co/ibm-granite/granite-4.0-h-micro)
+- **Family** (as declared on Hugging Face): fine-tuned from [Granite 4.0 H Micro](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#granite-40-h-micro)
 - **Popularity:** 19 recent downloads · licence on record: apache-2.0
 
 ### tabularisai eu-pii-safeguard

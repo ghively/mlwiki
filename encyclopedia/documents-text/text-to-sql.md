@@ -69,7 +69,7 @@ No small open model reliably handles large enterprise schemas or non-SQLite dial
 - **Weak at:** Trained on a narrow task format (one or two tables); the headline comparison is the company's own.
 - **Research note (no link, unverified):** Small download counts; part of a wider trend of per-task distilled small models.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 13 Hugging Face likes · 42 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A fine-tuned Qwen3-4B model for converting natural language questions into SQL queries.” [source](https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql)
 

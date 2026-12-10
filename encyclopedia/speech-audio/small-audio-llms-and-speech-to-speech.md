@@ -415,7 +415,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 - **Weak at:** Older; licence terms need checking before reuse.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 420 Hugging Face likes · 101 recent downloads · licence on record: other
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Our model is intended for academic research purposes only and may NOT be used for commercial purposes.” [source](https://huggingface.co/ICTNLP/Llama-3.1-8B-Omni)
 

@@ -59,7 +59,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **Weak at:** Gated; tiny following; licence is ambiguous because of the Llama base.
 - **Research note (no link, unverified):** About 11 likes and 500 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/weidawang/Chem-R-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 11 Hugging Face likes · 29 recent downloads · licence on record: apache-2.0
 
 ### ChemBERTa (77M and 10M, MLM and MTR)
@@ -171,7 +171,7 @@ There is no permissively licensed small chemistry chat model with an active comm
 - **Weak at:** Single-purpose; needs RDKit-style checks on the SMILES it outputs.
 - **Research note (no link, unverified):** The authors report double-blind chemist assessments in the card.
 - **Links:** [Hugging Face](https://huggingface.co/OpenDFM/RetroDFM-R-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 98 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “RetroDFM-R is a reasoning-driven large language model designed for chemical retrosynthesis.” “RetroDFM-R is trained through a three-stage pipeline: (1) continual pretraining on retrosynthesis-focused chemical data, (2) supervised fine-tuning on distilled chain-of-thought reasoning samples, and (3) reinforcement learning to further enhance step-by-step reasoning and prediction quality.” [source](https://huggingface.co/OpenDFM/RetroDFM-R-8B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Current version of RetroDFM-R may generate incorrect or misleading information.” [source](https://huggingface.co/OpenDFM/RetroDFM-R-8B)

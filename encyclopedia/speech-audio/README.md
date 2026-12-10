@@ -1,6 +1,6 @@
 # Speech & audio
 
-54 categories · 694 entries · [all families](../README.md)
+55 categories · 708 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -10,6 +10,7 @@
 | [Voice moderation and scam-call detection](voice-moderation-and-scam-call-detection.md) | 8 | early | Flags toxic or abusive speech in live voice chat and spots scam-style calls, using audio classifiers, speech-to-text plus text classifiers, or simple behavioural rules. |
 | [Voice agent frameworks and pipeline orchestration](voice-agent-frameworks-and-pipeline-orchestration.md) | 13 | moving-fast | Provides the plumbing for real-time voice agents: audio transport, voice activity detection, turn handling, interruption, and swappable speech-to-text, LLM and text-to-speech stages. |
 | [Small omni (any-to-any) models with text, image and audio in and speech out](small-omni-any-to-any-models-with-text-image-and-audio-in-and-speech-o.md) | 12 | moving-fast | Single models that take text, images, audio and sometimes video and answer in text and spoken audio, replacing a separate recogniser, vision model, LLM and speech synthesiser. |
+| [Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)](local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md) | 14 | moving-fast | These are programs that keep speech models loaded on one machine and expose them over a network interface, either as an OpenAI-style HTTP API, as a socket protocol used by home voice assistants, or as a streaming service. |
 | [Pitch (F0) and vocal melody tracking](pitch-f0-and-vocal-melody-tracking.md) | 13 | mature | Estimates the fundamental frequency (the sung or played pitch) of audio frame by frame, either for a single voice or for the lead melody inside a full mix. |
 | [Beat, tempo and downbeat tracking](beat-tempo-and-downbeat-tracking.md) | 10 | moving-fast | Finds beat positions, downbeats (bar starts) and the tempo of recorded music, and in some tools also the song sections. |
 | [Music tagging, key, mood and genre analysis](music-tagging-key-mood-and-genre-analysis.md) | 12 | moving-fast | Labels a recording with genre, mood, instruments, danceability, key or a numeric embedding that can be searched for similar tracks. |

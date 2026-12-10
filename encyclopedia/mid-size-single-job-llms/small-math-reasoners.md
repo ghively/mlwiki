@@ -127,7 +127,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Tight fit in 16 GB; a vLLM example bug left the answer unset; not maths-only.
 - **What people say:** HF threads cover a vLLM inference bug and wanting JSON-schema enforcement; widely downloaded in GGUF.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Magistral-Small-2509)
-- **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
 - **Discussion:** [1](https://huggingface.co/mistralai/Magistral-Small-2509/discussions/9) · [2](https://huggingface.co/mistralai/Magistral-Small-2509/discussions/8)
 - **Popularity:** 306 Hugging Face likes · 20,553 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46134276) · [2](https://news.ycombinator.com/item?id=45642739)
@@ -410,7 +410,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Short context by design; older.
 - **Research note (no link, unverified):** Over 280 likes.
 - **Links:** [Hugging Face](https://huggingface.co/FractalAIResearch/Fathom-R1-14B)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b)
 - **Popularity:** 284 Hugging Face likes · 125 recent downloads · licence on record: mit
 
 ### Light-R1-14B-DS
@@ -422,7 +422,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Maths-specific; long reasoning chains; ageing.
 - **Research note (no link, unverified):** Liked on HF (dozens of likes).
 - **Links:** [Hugging Face](https://huggingface.co/qihoo360/Light-R1-14B-DS)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b)
 - **Popularity:** 37 Hugging Face likes · 77 recent downloads · licence on record: apache-2.0
 
 ### Mathstral-7B and DeepSeekMath-7B
@@ -456,7 +456,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Preview release; overtaken by Qwen3.5.
 - **Research note (no link, unverified):** Over 140 likes.
 - **Links:** [Hugging Face](https://huggingface.co/POLARIS-Project/Polaris-4B-Preview) · [Repo](https://github.com/ChenxinAn-fdu/POLARIS)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 698 GitHub stars · 142 Hugging Face likes · 143 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Polaris is an open-source post-training method that uses reinforcement learning (RL) scaling to refine and enhance models with advanced reasoning abilities.” [source](https://huggingface.co/POLARIS-Project/Polaris-4B-Preview)
 
@@ -494,7 +494,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Weak at:** Licence not stated in metadata; long outputs; overtaken by Qwen3 thinking models.
 - **What people say:** A user posted an M1 Max test on the card; otherwise sparse discussion.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-OR1-7B)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b)
 - **Discussion:** [1](https://huggingface.co/Skywork/Skywork-OR1-7B/discussions/1)
 - **Popularity:** 14 Hugging Face likes · 2,111 recent downloads
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Skywork-OR1 (Open Reasoner 1) model series consists of powerful math and code reasoning models trained using large-scale rule-based reinforcement learning with carefully designed datasets and training recipes.” [source](https://huggingface.co/Skywork/Skywork-OR1-7B)

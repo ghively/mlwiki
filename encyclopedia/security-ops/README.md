@@ -1,9 +1,11 @@
 # Security & ops
 
-42 categories · 496 entries · [all families](../README.md)
+42 categories · 518 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
+| [Malware and file scanning (static)](malware-and-file-scanning-static.md) | 14 | mature | Tools that inspect a file without running it, using signatures, parsers, fuzzy hashes or small classifiers to decide whether it is known-bad, suspicious or simply a particular type. |
+| [Network and runtime intrusion detection](network-and-runtime-intrusion-detection.md) | 13 | mature | Tools that watch network traffic or system activity in real time, match it against rules or behaviour baselines, and raise alerts about possible intrusions or abuse. |
 | [Dynamic malware analysis and sandbox report classification](dynamic-malware-analysis-and-sandbox-report-classification.md) | 11 | mature | Runs a suspicious file in an instrumented sandbox or emulator, records what it does (API calls, syscalls, files, network), and then labels the behaviour or malware family from that trace or report. |
 | [Fuzzy and similarity hashing](fuzzy-and-similarity-hashing.md) | 9 | mature | Produces a short digest of a file such that similar files get similar digests, so near-duplicates and variants can be found without storing or comparing the whole content. |
 | [Binary code similarity and function matching](binary-code-similarity-and-function-matching.md) | 12 | moving-fast | Compares compiled functions or whole binaries across compilers, optimisation levels or architectures to find the same or related code, either with learned embeddings or with classical graph matching. |
@@ -44,5 +46,3 @@
 | [Image and video deepfake detection](image-and-video-deepfake-detection.md) | 21 | unsolved | Estimates whether an image or video is AI-generated or face-manipulated, or flags tampering, to support media verification. |
 | [Face liveness / anti-spoofing](face-liveness-anti-spoofing.md) | 11 | mature | Decides whether a face in front of a camera is a live person rather than a printed photo, a screen replay or a mask. |
 | [Config drift detection](config-drift-detection.md) | 15 | mature | Detects when a system, cluster or cloud account no longer matches its declared or baseline configuration. |
-| [Malware and file scanning (static)](malware-and-file-scanning-static.md) | 3 | mature | Matches files against signature, pattern and capability rules to flag malware without a cloud service. |
-| [Network and runtime intrusion detection](network-and-runtime-intrusion-detection.md) | 2 | mature | Watches network traffic or kernel events and raises alerts when they match rules or look abnormal. |

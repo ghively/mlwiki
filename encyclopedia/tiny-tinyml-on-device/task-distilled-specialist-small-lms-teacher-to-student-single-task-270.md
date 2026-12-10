@@ -96,7 +96,7 @@ Few of these have independent, reproducible evaluations; most accuracy claims ar
 - **Weak at:** Large unseen schemas, vendor-specific SQL dialect quirks and anything needing multi-step data exploration.
 - **What people say:** Distil Labs' own write-up of tuning twelve small bases reported that the Qwen3 family is the best overall base and that small Llamas gain most from tuning; this is vendor-authored, so treat as one data point.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/Distil-Qwen3-4B-Text2SQL)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46206325)
 - **Popularity:** 13 Hugging Face likes · 42 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “A fine-tuned Qwen3-4B model for converting natural language questions into SQL queries.” [source](https://huggingface.co/distil-labs/Distil-Qwen3-4B-Text2SQL)

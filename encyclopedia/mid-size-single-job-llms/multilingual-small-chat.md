@@ -79,7 +79,7 @@ Low-resource languages still rely on non-commercial Tiny Aya or large models; th
 - **Weak at:** Restrictive licence.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B)
-- **Family** (as declared on Hugging Face): fine-tuned from [LGAI-EXAONE/EXAONE-4.0-32B](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B)
+- **Family** (as declared on Hugging Face): fine-tuned from [EXAONE 4.0 32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#exaone-40-32b)
 - **Popularity:** 28 Hugging Face likes · 8,266 recent downloads · licence on record: other
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The EXAONE 4.0 models can be used as agents with their tool calling capabilities.” [source](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B)
 

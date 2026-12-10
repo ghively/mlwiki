@@ -1,6 +1,6 @@
 # D
 
-534 entries. [All letters](../INDEX.md) · [families](../README.md)
+543 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [D-FINE (N, S, M, L, X) and D-FINE-seg](../vision/object-detection.md#d-fine-n-s-m-l-x-and-d-fine-seg) — Object detection
 - [D-FINE (nano / small)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#d-fine-nano--small) — Tiny object detection (CPU/NPU)
@@ -169,12 +169,15 @@
 - [DeepSeek-Prover-V2-7B](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#deepseek-prover-v2-7b) — Formal verification of code (Dafny, Verus, Lean program proofs)
 - [DeepSeek-Prover-V2-7B](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#deepseek-prover-v2-7b) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [DeepSeek-R1-0528-Qwen3-8B](../mid-size-single-job-llms/small-math-reasoners.md#deepseek-r1-0528-qwen3-8b) — Small math reasoners
+- [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [DeepSeek-R1-Distill-Qwen-32B (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#deepseek-r1-distill-qwen-32b-q4_k_m) — Small math reasoners
+- [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b) — General-purpose small chat and reasoning LLMs (1-14B)
 - [DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic](../mid-size-single-job-llms/abliterated-uncensored-builds.md#deepseek-v4-pro-qwen35-9b-uncensored-heretic) — Abliterated / uncensored builds
 - [DeepSeek-VL2-Tiny](../vision/small-vision-language-models-image-chat.md#deepseek-vl2-tiny) — Small vision-language models (image chat)
 - [DeepSingleImageCalibration](../vision/single-image-camera-calibration.md#deepsingleimagecalibration) — Single-image camera calibration
 - [DeepSORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#deepsort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [DeepSORT](../vision/person-re-identification-and-tracking.md#deepsort) — Person re-identification and tracking
+- [DeepSpeed](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#deepspeed) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [DeepSqueak](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#deepsqueak) — Laboratory ultrasonic vocalisation analysis
 - [DeepSqueak](../speech-audio/bioacoustics-birds-bats-wildlife.md#deepsqueak) — Bioacoustics (birds, bats, wildlife)
 - [DeepSurv (original code)](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#deepsurv-original-code) — Survival analysis and time-to-event models (lifelines, scikit-survival)
@@ -228,6 +231,7 @@
 - [Depth Pro 2 focal-length estimator](../vision/single-image-camera-calibration.md#depth-pro-2-focal-length-estimator) — Single-image camera calibration
 - [depth-anything.cpp](../vision/relative-depth-estimation.md#depth-anythingcpp) — Relative depth estimation
 - [Depth-image-based rendering (DIBR) with disparity warp and hole filling](../generation-video-music-sound/2d-to-stereo-3d-video.md#depth-image-based-rendering-dibr-with-disparity-warp-and-hole-filling) — 2D-to-stereo 3D video
+- [DepthAI Python library](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#depthai-python-library) — Luxonis OAK and Coral Edge TPU model zoos
 - [depthai-model-zoo (legacy)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#depthai-model-zoo-legacy) — Luxonis OAK and Coral Edge TPU model zoos
 - [depthai-model-zoo (legacy)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#depthai-model-zoo-legacy) — Other hardware-vendor edge model zoos
 - [DepthCrafter](../generation-video-music-sound/2d-to-stereo-3d-video.md#depthcrafter) — 2D-to-stereo 3D video
@@ -242,6 +246,7 @@
 - [Desktop Commander](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#desktop-commander) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Desktop Postflop](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#desktop-postflop) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [Destructive Command Guard (dcg)](../agents-safety/shell-command-risk-classification.md#destructive-command-guard-dcg) — Shell-command risk classification
+- [Detect It Easy (DiE)](../security-ops/malware-and-file-scanning-static.md#detect-it-easy-die) — Malware and file scanning (static)
 - [Detect It Easy (DiE)](../security-ops/file-type-identification.md#detect-it-easy-die) — File type identification
 - [detect-secrets](../security-ops/secret-detection-in-code-and-logs.md#detect-secrets) — Secret detection in code and logs
 - [DetectGPT](../documents-text/ai-text-slop-detection.md#detectgpt) — AI-text ("slop") detection
@@ -327,6 +332,7 @@
 - [DiffusionDrive](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#diffusiondrive) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
 - [DiffusionGemma 26B-A4B-it](../mid-size-single-job-llms/diffusion-language-models.md#diffusiongemma-26b-a4b-it) — Diffusion language models
 - [DiffVG](../generation-image-3d-animation/image-to-vector-svg.md#diffvg) — Image to vector (SVG)
+- [Dify](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#dify) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [digiKam face recognition](../vision/face-recognition-and-clustering.md#digikam-face-recognition) — Face recognition and clustering
 - [digiKam Image Quality Sorter](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#digikam-image-quality-sorter) — Photo culling (bursts, blinks, best shot)
 - [DiLightNet](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#dilightnet) — Image relighting (IC-Light and relighting models)
@@ -371,6 +377,7 @@
 - [distilbert-base-multilingual-cased-sentiments-student](../documents-text/sentiment-and-emotion-classification.md#distilbert-base-multilingual-cased-sentiments-student) — Sentiment and emotion classification
 - [Distill-Any-Depth](../vision/relative-depth-estimation.md#distill-any-depth) — Relative depth estimation
 - [Distill-MOS](../speech-audio/audio-quality-aesthetics-scoring.md#distill-mos) — Audio quality / aesthetics scoring
+- [DistillKit (Arcee AI)](../neural-networks-and-graph-learning/neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md#distillkit-arcee-ai) — Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)
 - [DiT-base fine-tuned on RVL-CDIP](../documents-text/document-and-page-type-classification.md#dit-base-fine-tuned-on-rvl-cdip) — Document and page-type classification
 - [DiT-large fine-tuned on RVL-CDIP](../documents-text/document-and-page-type-classification.md#dit-large-fine-tuned-on-rvl-cdip) — Document and page-type classification
 - [DiT-XL/2 (256 and 512)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#dit-xl2-256-and-512) — Unconditional / class-conditional image generation
@@ -412,6 +419,7 @@
 - [Docker MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#docker-mcp-gateway) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 - [Docker MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#docker-mcp-gateway) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Docker MCP Toolkit and Gateway (Dynamic MCP)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#docker-mcp-toolkit-and-gateway-dynamic-mcp) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
+- [Docker Model Runner](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#docker-model-runner) — Self-hosted model servers with built-in galleries
 - [Docker Model Runner (DMR)](../runtimes-tooling-serving/oci-and-container-model-registries-docker-model-runner-docker-hub-ai-r.md#docker-model-runner-dmr) — OCI and container model registries (Docker Model Runner, Docker Hub ai/, RamaLama)
 - [DocLayout-YOLO](../documents-text/layout-and-table-structure-detection.md#doclayout-yolo) — Layout and table structure detection
 - [Docling](../documents-text/document-ocr-and-parsing-small-vlms.md#docling) — Document OCR and parsing (small VLMs)
@@ -472,6 +480,7 @@
 - [Drain3](../security-ops/log-template-mining.md#drain3) — Log template mining
 - [Drake](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#drake) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [DRAKVUF Sandbox](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#drakvuf-sandbox) — Dynamic malware analysis and sandbox report classification
+- [Draw Things](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#draw-things) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [Draw Things](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#draw-things) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
 - [draw-your-font](../generation-image-3d-animation/font-generation.md#draw-your-font) — Font generation
 - [DRBA (Distance Ratio Based Adjuster)](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#drba-distance-ratio-based-adjuster) — 2D in-betweening (cartoon frame interpolation)

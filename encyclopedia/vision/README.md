@@ -1,10 +1,11 @@
 # Vision
 
-70 categories · 1041 entries · [all families](../README.md)
+71 categories · 1050 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
 | [Small vision-language models (image chat)](small-vision-language-models-image-chat.md) | 66 | moving-fast | Take a photo or screenshot plus a question and answer in plain language, often also reading text, drawing boxes or pointing at things. |
+| [Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)](video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md) | 9 | mature | Runs a chain of video decoding, neural inference, tracking and analytics stages over camera streams on one machine, usually as a GStreamer or similar graph. |
 | [Stereo matching and disparity](stereo-matching-and-disparity.md) | 10 | moving-fast | Turns a rectified left/right camera pair into a per-pixel disparity (and so metric depth) map by matching points between the two views. |
 | [Surface normals and intrinsic image decomposition](surface-normals-and-intrinsic-image-decomposition.md) | 7 | moving-fast | Predicts per-pixel surface orientation, and separates an image into albedo, shading, roughness or metallic layers, from a single photo. |
 | [Depth completion and LiDAR-prompted depth](depth-completion-and-lidar-prompted-depth.md) | 5 | moving-fast | Fills in or upsamples a sparse or low-resolution depth measurement (LiDAR, ToF, SfM points) into a dense, sharp depth map guided by the RGB image. |

@@ -76,7 +76,7 @@ Neural provers are tied to specific Lean and Mathlib versions, and there is no o
 - **Weak at:** Tied to a specific Lean 4 and Mathlib version for the provided pipeline; not a general chat model.
 - **What people say:** Users ask for the inference settings behind the reported miniF2F pass@32 results, including for the 8B model. One user hit a missing-tensor error when loading the 32B checkpoint with transformers.
 - **Links:** [Hugging Face](https://hf.co/Goedel-LM/Goedel-Prover-V2-8B) · [Repo](https://github.com/Goedel-LM/Goedel-Prover-V2) · [Paper](https://arxiv.org/abs/2508.03613)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Discussion:** [1](https://github.com/Goedel-LM/Goedel-Prover-V2/issues/8) · [2](https://github.com/Goedel-LM/Goedel-Prover-V2/issues/4)
 - **Popularity:** 202 GitHub stars
 

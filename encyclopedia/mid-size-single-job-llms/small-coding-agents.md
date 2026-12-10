@@ -319,7 +319,7 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **Weak at:** Dense and slower than A3B MoE; older than Qwen3.5.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
 - **Popularity:** 80 Hugging Face likes · 123,282 recent downloads · licence on record: apache-2.0
 
 ### Qwen3-Coder-30B-A3B-Instruct

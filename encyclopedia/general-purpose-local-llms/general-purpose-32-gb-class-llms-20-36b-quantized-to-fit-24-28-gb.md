@@ -1,0 +1,198 @@
+# General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
+
+*Family: [General-purpose local LLMs](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-10*
+
+Runs general chat, writing, coding help and reasoning in a 20 to 36 billion parameter model quantised to fit a 24 GB to 32 GB machine.
+
+**Uses:** Long-form drafting and editing on a 24 GB GPU or a 32 GB unified-memory machine; Reviewing and explaining source code from a local repository; Multi-step analysis of long documents with a local model; Reasoning over maths or planning tasks in a thinking mode; Private question answering over an internal document store
+
+## State of play
+
+This band is where mixture-of-experts models give the most capability per gigabyte: Qwen3-30B-A3B activates about 3 billion parameters per token, and its 4-bit GGUF file is about 18.6 GB. Dense models such as Qwen3-32B, OLMo 3.1 32B and Seed-OSS-36B fit as 4-bit builds of roughly 19 to 22 GB, which leaves little room for a long context on a 24 GB card. gpt-oss-20b ships natively quantised, and its 4-bit file is about 11.6 GB, so it is the lightest option here. Mistral Small 3.2 and Magistral Small (24B) are dense models at about 14 GB and are common choices for chat and reasoning. Gemma 3 27B is still used but has been succeeded in its family by Gemma 4. Several reasoning variants write long traces, which raise runtime token counts and memory use.
+
+## What's still missing
+
+Footprints here are weights only: the context cache and runtime overhead add memory on top, so a 24 GB card has limited headroom with the 19 to 22 GB files. The Nemotron 3 Nano file size could not be read from the Hub, so its footprint is recorded as unknown. Licence traps: the NVIDIA Open Model License and the EXAONE AI Model License are custom terms with use conditions, Gemma 3 uses the Gemma Terms of Use, and most other entries are Apache-2.0 or MIT. Reasoning models can produce very long answers, which makes local responses slow on modest hardware.
+
+## At a glance
+
+| Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
+|---|---|---|---|---|---|---|
+| [EXAONE 4.0 32B](#exaone-40-32b) | neural-model | 19.3 GB | 32 GB class | cpu, nvidia, amd, apple | EXAONE AI Model License (custom; not an OSI licence) | maintained |
+| [GLM-4-32B-0414](#glm-4-32b-0414) | neural-model | 19.7 GB | 32 GB class | cpu, nvidia, amd, apple | MIT | maintained |
+| [gpt-oss-20b](#gpt-oss-20b) | neural-model | 11.6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (with OpenAI usage policy) | active |
+| [Magistral Small 2509](#magistral-small-2509) | neural-model | 14.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Mistral Small 3.2 24B Instruct 2506](#mistral-small-32-24b-instruct-2506) | neural-model | 14.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [NVIDIA Nemotron 3 Nano 30B-A3B](#nvidia-nemotron-3-nano-30b-a3b) | neural-model | ? | ? | cpu, nvidia, amd, apple | NVIDIA Nemotron Open Model License | active |
+| [OLMo 3 32B Think](#olmo-3-32b-think) | neural-model | 19.5 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [OLMo 3.1 32B Instruct](#olmo-31-32b-instruct) | neural-model | 19.5 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3-30B-A3B](#qwen3-30b-a3b) | neural-model | 18.6 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3-30B-A3B-Instruct-2507](#qwen3-30b-a3b-instruct-2507) | neural-model | 18.6 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3-30B-A3B-Thinking-2507](#qwen3-30b-a3b-thinking-2507) | neural-model | 18.6 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3-32B](#qwen3-32b) | neural-model | 19.8 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Seed-OSS-36B-Instruct](#seed-oss-36b-instruct) | neural-model | 21.8 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [Gemma 3 27B-it](#gemma-3-27b-it) | neural-model | 16.6 GB | 32 GB class | cpu, nvidia, amd, apple | Gemma Terms of Use | superseded |
+
+## Entries
+
+### EXAONE 4.0 32B
+
+**neural-model** · by LG AI Research · 32B params · needs about 19.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: EXAONE AI Model License (custom; not an OSI licence) · released 2025-07 · maintained
+
+- **What it does:** A 32B bilingual Korean and English model with a hybrid reasoning mode.
+- **Good at:** Korean and English chat and reasoning in a 24 GB-class size.
+- **Weak at:** Custom licence with use conditions; check the current licence text before commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B)
+- **Family** (as declared on Hugging Face): others here built on it: [EXAONE 4.0.1 32B (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#exaone-401-32b-q4_k_m)
+
+### GLM-4-32B-0414
+
+**neural-model** · by Zhipu AI (Z.ai) · 32.6B params · needs about 19.7 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-04 · maintained
+
+- **What it does:** A 32B dense bilingual chat and coding model from Z.ai.
+- **Good at:** MIT licence and strong general chat and code writing in a 24 GB-class size.
+- **Weak at:** Dense 32B model; newer Z.ai releases in this list are mixture-of-experts.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-4-32B-0414)
+- **Popularity:** 488 Hugging Face likes · 12,515 recent downloads · licence on record: mit
+
+### gpt-oss-20b
+
+**neural-model** · by OpenAI · 20.9B mixture of experts (3.6B active) params · needs about 11.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 (with OpenAI usage policy) · released 2025-08 · active
+
+- **What it does:** An open-weight mixture-of-experts model with adjustable reasoning effort, released by OpenAI.
+- **Good at:** Light memory use for the class; runs on a 16 GB machine with the weights alone.
+- **Weak at:** Usage policy applies on top of Apache-2.0; output style differs from other open chat models.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/openai/gpt-oss-20b)
+- **Family** (as declared on Hugging Face): others here built on it: [gpt-oss-safeguard-20b](../agents-safety/safety-and-content-moderation-guards.md#gpt-oss-safeguard-20b)
+- **Popularity:** 5,270 Hugging Face likes · 5,330,788 recent downloads · licence on record: apache-2.0
+
+### Magistral Small 2509
+
+**neural-model** · by Mistral AI · 24B params · needs about 14.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** A 24B reasoning model from Mistral AI built on Mistral Small 3.2.
+- **Good at:** Reasoning-style answers under Apache-2.0 at a size that fits a 24 GB card.
+- **Weak at:** Reasoning traces add runtime cost; less suited to very short replies.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/mistralai/Magistral-Small-2509)
+- **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
+- **Popularity:** 306 Hugging Face likes · 20,553 recent downloads · licence on record: apache-2.0
+
+### Mistral Small 3.2 24B Instruct 2506
+
+**neural-model** · by Mistral AI · 24B params · needs about 14.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-06 · maintained
+
+- **What it does:** A 24B dense instruction model from Mistral AI with image input in some builds.
+- **Good at:** Permissive licence and a dense 24B model that leaves room for context on a 24 GB card.
+- **Weak at:** Dense models at this size are slower than the 3B-active mixture-of-experts options.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506)
+- **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-3.1-24B-Base-2503](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Base-2503); others here built on it: [Cydonia-24B-v4.3](../mid-size-single-job-llms/creative-writing-and-roleplay.md#cydonia-24b-v43), [Magistral Small 1.2 (2509, vision reasoning)](../mid-size-single-job-llms/mid-size-vision-language-models.md#magistral-small-12-2509-vision-reasoning), [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/document-ocr-and-parsing-small-vlms.md#mistral-small-32-24b-instruct-q8_0)
+- **Popularity:** 631 Hugging Face likes · 112,298 recent downloads · licence on record: apache-2.0
+
+### NVIDIA Nemotron 3 Nano 30B-A3B
+
+**neural-model** · by NVIDIA · 31.6B mixture of experts (about 3B active) params · memory need unknown · runs on cpu, nvidia, amd, apple · licence: NVIDIA Nemotron Open Model License · released 2025-12 · active
+
+- **What it does:** A mixture-of-experts hybrid model from NVIDIA that activates about 3 billion parameters per token.
+- **Good at:** Fast generation for its total size and open weights from a large vendor.
+- **Weak at:** No 4-bit file size could be read from the Hub here, so the footprint is unknown; custom licence applies.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
+- **Popularity:** 832 Hugging Face likes · 493,296 recent downloads · licence on record: other
+
+### OLMo 3 32B Think
+
+**neural-model** · by Allen Institute for AI · 32.2B params · needs about 19.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-11 · active
+
+- **What it does:** A 32B reasoning model from the OLMo 3 family.
+- **Good at:** Long reasoning traces under Apache-2.0 with open training information.
+- **Weak at:** Very long traces are slow; reasoning is not always needed for chat.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/allenai/Olmo-3-32B-Think)
+
+### OLMo 3.1 32B Instruct
+
+**neural-model** · by Allen Institute for AI · 32.2B params · needs about 19.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-12 · active
+
+- **What it does:** A 32B instruction model in the OLMo 3.1 release with open training details.
+- **Good at:** Apache-2.0 licence and transparent training information at a 24 GB-class size.
+- **Weak at:** Dense 32B model; heavy at long context on a 24 GB card.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/allenai/Olmo-3.1-32B-Instruct)
+
+### Qwen3-30B-A3B
+
+**neural-model** · by Alibaba Qwen · 30.5B mixture of experts (3.3B active) params · needs about 18.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-04 · active
+
+- **What it does:** A mixture-of-experts Qwen3 model with thinking and direct modes that activates about 3 billion parameters per token.
+- **Good at:** Fast generation for its total size; the 4-bit file fits a 24 GB card with room for context.
+- **Weak at:** Total weights still need the full memory; quality per token is below a dense 32B model.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-30B-A3B)
+- **Family** (as declared on Hugging Face): others here built on it: [Qwen3-30B-A3B (Q4_K_M GGUF)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#qwen3-30b-a3b-q4_k_m-gguf)
+
+### Qwen3-30B-A3B-Instruct-2507
+
+**neural-model** · by Alibaba Qwen · 30.5B mixture of experts (3.3B active) params · needs about 18.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-07 · active
+
+- **What it does:** An updated non-thinking Qwen3 mixture-of-experts model from the 2507 release.
+- **Good at:** Direct chat and instruction following without long reasoning traces.
+- **Weak at:** Not a reasoning model; hard multi-step problems need the Thinking variant.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen3-30b-a3b-instruct-2507-q4_k_m)
+- **Popularity:** 327 Hugging Face likes · 250,136 recent downloads · licence on record: apache-2.0
+
+### Qwen3-30B-A3B-Thinking-2507
+
+**neural-model** · by Alibaba Qwen · 30.5B mixture of experts (3.3B active) params · needs about 18.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-07 · active
+
+- **What it does:** The reasoning-focused 2507 Qwen3 mixture-of-experts model that writes long thinking traces.
+- **Good at:** Multi-step maths, planning and code reasoning on a 24 GB card in 4-bit form.
+- **Weak at:** Long traces make responses slow; uses many tokens per answer.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF)
+
+### Qwen3-32B
+
+**neural-model** · by Alibaba Qwen · 32.8B params · needs about 19.8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-04 · active
+
+- **What it does:** A dense 32B Qwen3 model with thinking and direct modes.
+- **Good at:** A capable general dense model that fits a 24 GB card in 4-bit form with a short context.
+- **Weak at:** Heavy for a 24 GB card at long context; slower per token than the mixture-of-experts sibling.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): others here built on it: [Goedel-Prover-V2-32B (Q4_K_M)](../mid-size-single-job-llms/theorem-proving-lean-4.md#goedel-prover-v2-32b-q4_k_m), [Qwen3-32B (Q4_K_M)](../documents-text/summarization.md#qwen3-32b-q4_k_m), [Qwen3-32B (Q4_K_M)](../long-tail-domains/legal-text-models.md#qwen3-32b-q4_k_m)
+
+### Seed-OSS-36B-Instruct
+
+**neural-model** · by ByteDance Seed · 36.2B params · needs about 21.8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-08 · maintained
+
+- **What it does:** A 36B dense instruction model with an adjustable thinking budget, released by ByteDance Seed.
+- **Good at:** Permissive licence and long-context support in a 36B dense model.
+- **Weak at:** At 21.8 GB for the 4-bit file, it leaves the least headroom in this list on a 24 GB card.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
+- **Popularity:** 506 Hugging Face likes · 51,085 recent downloads · licence on record: apache-2.0
+
+### Gemma 3 27B-it
+
+**neural-model** · by Google · 27.4B params · needs about 16.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Gemma Terms of Use · released 2025-03 · superseded
+
+- **What it does:** A 27B instruction-tuned Gemma 3 model with image input.
+- **Good at:** Mature chat model with broad runtime support.
+- **Weak at:** Succeeded by Gemma 4 in this size band; Gemma terms apply and the Hugging Face files are gated.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/google/gemma-3-27b-it)
+- **Family** (as declared on Hugging Face): fine-tuned from [google/gemma-3-27b-pt](https://huggingface.co/google/gemma-3-27b-pt); others here built on it: [Gemma 3 27B-it (Q4_K_M)](../long-tail-domains/subtitle-translation-and-matching.md#gemma-3-27b-it-q4_k_m)
+- **Popularity:** 2,081 Hugging Face likes · 194,874 recent downloads · licence on record: gemma
+
+## Where to watch
+
+- Hugging Face model pages of Alibaba Qwen, OpenAI, Mistral AI, AI2, ByteDance Seed, Z.ai, LG AI Research and NVIDIA
+- Unsloth and bartowski GGUF repositories, which publish quantised builds for new releases
+- llama.cpp release notes for new architectures and mixture-of-experts support

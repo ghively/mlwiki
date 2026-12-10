@@ -1,6 +1,6 @@
 # V
 
-225 entries. [All letters](../INDEX.md) · [families](../README.md)
+230 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [V-Express](../generation-image-3d-animation/portrait-animation.md#v-express) — Portrait animation
 - [V-JEPA 2](../robotics-games-simulation/world-models-and-interactive-video.md#v-jepa-2) — World models and interactive video
@@ -21,6 +21,7 @@
 - [VAMP (Vector-Accelerated Motion Planning)](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#vamp-vector-accelerated-motion-planning) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [Vampire](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#vampire) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [Vane (formerly Perplexica)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#vane-formerly-perplexica) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
+- [Vane (formerly Perplexica)](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#vane-formerly-perplexica) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Vanna (archived)](../documents-text/table-question-answering-legacy.md#vanna-archived) — Table question answering (legacy)
 - [Vanna and WrenAI (open text-to-SQL frameworks)](../documents-text/text-to-sql.md#vanna-and-wrenai-open-text-to-sql-frameworks) — Text-to-SQL
 - [VAR (Visual AutoRegressive modeling)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#var-visual-autoregressive-modeling) — Unconditional / class-conditional image generation
@@ -31,6 +32,7 @@
 - [vec1 (SQLite official vector module)](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#vec1-sqlite-official-vector-module) — Vector indexes and local vector databases
 - [VectorChord-bm25](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#vectorchord-bm25) — Classic keyword search ranking (BM25)
 - [Vela agent guard (secrets, injection, risky tool calls)](../agents-safety/agent-defence-frameworks.md#vela-agent-guard-secrets-injection-risky-tool-calls) — Agent defence frameworks
+- [Velociraptor](../security-ops/malware-and-file-scanning-static.md#velociraptor) — Malware and file scanning (static)
 - [VelvetVoice](../tiny-tinyml-on-device/tiny-text-to-speech.md#velvetvoice) — Tiny text-to-speech
 - [vengi (voxedit)](../generation-image-3d-animation/voxel-and-brick-models.md#vengi-voxedit) — Voxel and brick models
 - [Venn-ABERS](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#venn-abers) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
@@ -119,6 +121,7 @@
 - [Viridithas](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#viridithas) — Game-tree search engines (chess, Go)
 - [Viseron](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#viseron) — Motion and background-subtraction detection
 - [Viseron](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#viseron) — Home Assistant add-ons and HACS
+- [Viseron](../ecosystems-hubs-catalogs/open-source-nvr-hubs-scrypted.md#viseron) — Open-source NVR hubs (Scrypted)
 - [Viseron](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#viseron) — NVR / camera AI descriptions
 - [Viseron](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#viseron) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [Vision-Braille-Qwen3-8B](../long-tail-domains/braille-ocr.md#vision-braille-qwen3-8b) — Braille OCR
@@ -136,6 +139,7 @@
 - [ViT fine-tunes on Oxford-IIIT Pets (37 breeds)](../long-tail-domains/pet-breed-and-animal-pose.md#vit-fine-tunes-on-oxford-iiit-pets-37-breeds) — Pet breed and animal pose
 - [vit-base-violence-detection](../vision/image-safety-moderation-beyond-nudity.md#vit-base-violence-detection) — Image safety moderation beyond nudity
 - [ViT-GPT2 image captioning](../vision/image-captioning.md#vit-gpt2-image-captioning) — Image captioning
+- [vit-prisma](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#vit-prisma) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [Viterbi, Baum-Welch and forward-backward (core HMM algorithms)](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#viterbi-baum-welch-and-forward-backward-core-hmm-algorithms) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [Vitis AI (DPU stack)](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#vitis-ai-dpu-stack) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
 - [Vitis AI (Xilinx FPGA and Versal inference stack)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#vitis-ai-xilinx-fpga-and-versal-inference-stack) — AMD Ryzen AI / Vitis AI
@@ -187,6 +191,7 @@
 - [Vosk grammar-constrained recognition](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#vosk-grammar-constrained-recognition) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [Vosk models (small and big, 20+ languages)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#vosk-models-small-and-big-20-languages) — Classic speech recognition (Kaldi-era)
 - [Vosk Server](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#vosk-server) — Classic speech recognition (Kaldi-era)
+- [Vosk server](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#vosk-server) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [Vosk with grammar and dynamic vocabulary](../speech-audio/constrained-phrase-speech-recognition.md#vosk-with-grammar-and-dynamic-vocabulary) — Constrained-phrase speech recognition
 - [Vowpal Wabbit](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#vowpal-wabbit) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [Vowpal Wabbit (contextual bandits)](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#vowpal-wabbit-contextual-bandits) — Contextual bandits and online learning (Vowpal Wabbit, River)

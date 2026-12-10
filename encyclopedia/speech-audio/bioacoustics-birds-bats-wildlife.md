@@ -190,7 +190,7 @@ No openly licensed (commercial-friendly) model with broad frog, insect and bat c
 - **Weak at:** Large for a classifier (quantized to fit 16 GB); non-commercial; much more expensive than BirdNET or Perch for plain detection.
 - **What people say:** Over 100,000 Hub downloads, though practitioner threads are scarce.
 - **Links:** [Hugging Face](https://huggingface.co/EarthSpeciesProject/NatureLM-audio) · [Repo](https://github.com/earthspecies/NatureLM-audio)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42294403)
 - **Popularity:** 113 GitHub stars · 40 Hugging Face likes · 116,000 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “NatureLM-audio is the first audio-language foundation model specifically designed for bioacoustics.” “The model uses a BEATs audio encoder, Q-Former for connecting audio embeddings to the LLM, and Llama-3.1-8B-Instruct as the text generator.” [source](https://huggingface.co/EarthSpeciesProject/NatureLM-audio)

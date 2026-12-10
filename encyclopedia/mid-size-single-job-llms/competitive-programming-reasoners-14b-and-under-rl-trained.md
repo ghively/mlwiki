@@ -73,7 +73,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **Weak at:** Overthinks simple requests; one tester asked it to write a short regex script and watched it loop for minutes.
 - **What people say:** On Hacker News one user with 16 GB VRAM got a solid Delphi method in Q4 but not fully correct; another thought it far from useful after a simple regex task. HF users ask what sampling to use; the answer was temperature 0.6, top_p 0.95 and long max tokens.
 - **Links:** [Hugging Face](https://huggingface.co/agentica-org/DeepCoder-14B-Preview) · [Repo](https://github.com/agentica-project/rllm)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=43629058) · [2](https://huggingface.co/agentica-org/DeepCoder-14B-Preview/discussions/1)
 - **Popularity:** 419 GitHub stars · 683 Hugging Face likes · 1,054 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “DeepCoder-14B-Preview is a code reasoning LLM fine-tuned from DeepSeek-R1-Distilled-Qwen-14B using distributed reinforcement learning (RL) to scale up to long context lengths.” [source](https://huggingface.co/agentica-org/DeepCoder-14B-Preview)
@@ -254,7 +254,7 @@ No small RL-trained model that also handles tool use or agentic editing; most tr
 - **Weak at:** Not updated since mid-2025.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Skywork/Skywork-OR1-7B) · [Repo](https://github.com/SkyworkAI/Skywork-OR1) · [Paper](https://arxiv.org/abs/2505.22312)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b)
 - **Popularity:** 738 GitHub stars · 14 Hugging Face likes · 2,111 recent downloads · licence on record: Apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The Skywork-OR1 (Open Reasoner 1) model series consists of powerful math and code reasoning models trained using large-scale rule-based reinforcement learning with carefully designed datasets and training recipes.” [source](https://huggingface.co/Skywork/Skywork-OR1-7B)
 

@@ -101,7 +101,7 @@ UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is
 - **Weak at:** 8B means quantised builds only on 8-12 GB cards; new, little third-party tooling yet.
 - **What people say:** Reported problems include the 4B pretrained checkpoint describing video input as a photograph while the 8B checkpoint describes it correctly, a VideoPoint dataset with empty point columns, and a missing molmo2-yt-vis dataset and loader files that dataset cards reference but the repo lacks.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/MolmoPoint-8B) · [Repo](https://github.com/allenai/molmo2)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Discussion:** [1](https://github.com/allenai/molmo2/issues/19) · [2](https://github.com/allenai/molmo2/issues/24) · [3](https://github.com/allenai/molmo2/issues/7) · [4](https://github.com/allenai/molmo2/issues/25)
 - **Popularity:** 771 GitHub stars · 32 Hugging Face likes · 4,621 recent downloads · licence on record: apache-2.0
 

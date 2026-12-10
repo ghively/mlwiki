@@ -1,0 +1,1361 @@
+{
+ "chunk": "fill-thin-misc",
+ "family": "Ecosystems, hubs & catalogs",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Open-source NVR hubs (Scrypted)",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "Network video recorder (NVR) hubs take camera streams, record them, and run detection or alerting on the video, all on a home or small-office machine instead of a vendor cloud.",
+   "uses": [
+    "Record RTSP and ONVIF cameras to local disk with motion or object-triggered clips",
+    "Run person, vehicle and animal detection on a local GPU, Coral TPU or NPU",
+    "Bridge cameras from brands with closed cloud apps into a local dashboard",
+    "Send local push or chat alerts when a zone is entered, without a cloud account",
+    "Re-stream one camera to several viewers or to HomeKit and WebRTC clients through a relay",
+    "Keep a short local event timeline for review and export"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Most local setups use a small set of mature projects. Frigate and Scrypted are the two most common hubs with object detection, and Frigate is the usual choice for detection-first builds on a GPU or an edge TPU. Viseron and ZoneMinder cover the plugin-style and older-platform cases. Streaming relays such as go2rtc are often placed under a hub so that one camera connection feeds several consumers. Detection quality depends more on camera placement, resolution and the chosen detector than on the hub itself. Recent work has focused on local vision-language descriptions of events, which add a heavier model on top of the detector, and on easier camera discovery and firmware bridging. Several projects in this group are GPL-licensed, so embedding one in a product has different obligations from running it at home.",
+   "gap": "Camera firmware changes and brand-specific bridges break often, and most hubs depend on volunteers to fix them. Plugins that add facial recognition or language-model descriptions are heavier than the core detector and are not always documented for small machines. Licence traps: Scrypted's core is open but several add-ons and its cloud features are not, Frigate's name and logo are trademarks even though its code is MIT, and Shinobi's Pro edition is a paid, differently licensed product. Agent DVR is freeware but closed source, so it does not qualify as open source.",
+   "watch": [
+    "https://docs.frigate.video",
+    "https://github.com/blakeblackshear/frigate/discussions",
+    "https://github.com/koush/scrypted/discussions",
+    "https://github.com/roflcoopter/viseron/discussions"
+   ],
+   "entries": [
+    {
+     "name": "Frigate (NVR, open source core)",
+     "org": "Frigate / Blake Blackshear",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "npu"
+     ],
+     "licence": "MIT (code); Frigate name and logo are trademarks",
+     "released": "2019",
+     "status": "active",
+     "does": "A camera NVR built around object detection, which records only the frames and clips where objects are found.",
+     "good_at": "Detection-first recording with clear event review and a wide range of detector back ends.",
+     "weak_at": "Needs a detector accelerator for good frame rates; configuration is file based and takes time to learn.",
+     "people_say": "",
+     "links": {
+      "home": "https://frigate.video",
+      "repo": "https://github.com/blakeblackshear/frigate"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Viseron",
+     "org": "Viseron contributors (roflcoopter)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "2020-08",
+     "status": "active",
+     "does": "A self-hosted NVR that adds object detection and a component system so users can switch detectors and notifiers.",
+     "good_at": "Modular design with a web interface and per-camera detection settings.",
+     "weak_at": "Smaller community than Frigate, so fewer ready-made integrations.",
+     "people_say": "",
+     "links": {
+      "home": "https://viseron.netlify.app",
+      "repo": "https://github.com/roflcoopter/viseron"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ZoneMinder",
+     "org": "ZoneMinder community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2013",
+     "status": "active",
+     "does": "A long-running Linux NVR for capturing, recording and motion-analysing many cameras, with a plugin ecosystem for extra analysis.",
+     "good_at": "Mature recording and zone-based motion detection that has run for many years on modest hardware.",
+     "weak_at": "Machine-learning analysis depends on separate add-ons (for example community event-notification bridges), which add setup work; the interface is dated.",
+     "people_say": "",
+     "links": {
+      "home": "https://zoneminder.readthedocs.io",
+      "repo": "https://github.com/ZoneMinder/zoneminder"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kerberos Agent (kerberos.io)",
+     "org": "Kerberos.io",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "phone"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "A lightweight agent that turns an IP camera or device into a recorder that can stream and upload clips to a hub.",
+     "good_at": "Very low footprint and easy to run on a small board next to a camera.",
+     "weak_at": "Detection features and integrations are narrower than full NVR hubs.",
+     "people_say": "",
+     "links": {
+      "home": "https://doc.kerberos.io",
+      "repo": "https://github.com/kerberos-io/agent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Shinobi CE (Community Edition)",
+     "org": "Shinobi Systems",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0 (Community Edition); Pro edition is separately licensed",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Node.js video surveillance server with recording, streaming and a plugin system for detection.",
+     "good_at": "Runs on modest hardware and supports many camera types through its web interface.",
+     "weak_at": "Community edition receives slower updates than the Pro edition, and community pull requests are not always merged.",
+     "people_say": "",
+     "links": {
+      "home": "https://shinobi.video",
+      "repo": "https://github.com/ShinobiCCTV/Shinobi"
+     },
+     "community_links": []
+    },
+    {
+     "name": "go2rtc",
+     "org": "AlexxIT (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A camera stream relay that connects to RTSP and other camera sources once and re-serves them as WebRTC, HLS, MJPEG or HomeKit streams.",
+     "good_at": "Reduces the load on cameras by keeping one connection and fanning it out to several viewers and hubs.",
+     "weak_at": "A relay only: it does not record or detect objects, so it must sit under a hub or a viewer.",
+     "people_say": "",
+     "links": {
+      "home": "https://go2rtc.org",
+      "repo": "https://github.com/AlexxIT/go2rtc"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Self-hosted model servers with built-in galleries",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "Model servers and desktop runners that download, list and run open model files from a built-in catalogue, so a user can pick a model from a menu instead of finding weights by hand.",
+   "uses": [
+    "Browse a curated list of quantized chat models and download one with a click",
+    "Pull a named model from a registry with one command and serve it over an OpenAI-style API",
+    "Run a catalogue of vision, speech and embedding models next to chat models",
+    "Switch between models in a local desktop chat app without touching a terminal",
+    "Give a team one local server that everyone on the network can query"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most people who run models locally now start from a gallery rather than from raw weight files. Ollama's registry and LM Studio's catalogue are the most used entry points, and Jan and GPT4All offer desktop-first catalogues. Server-side projects such as LocalAI and Xinference ship their own lists of supported models, and llamafile packages model and runtime into one file. Many galleries are thin wrappers over Hugging Face files, so the real question is which quantization and which runtime a given entry uses. Recent changes include more vision and embedding models in the galleries and more support for the same file across several runners.",
+   "gap": "Galleries rarely state footprint, context limit or tested hardware for each model, so the user must check file size against memory. Entries can point to repackaged copies whose licence differs from the upstream model, and model licences are often custom terms rather than OSI open source. Some catalogues mix free local models with paid cloud models, so the list must be filtered for local use. Several projects in this group are closed source (LM Studio) or have a slower release cadence than the models they list.",
+   "watch": [
+    "https://ollama.com/blog",
+    "https://github.com/ollama/ollama/releases",
+    "https://github.com/xorbitsai/inference/releases",
+    "https://github.com/mozilla-ai/llamafile/releases"
+   ],
+   "entries": [
+    {
+     "name": "Ollama (registry and local server)",
+     "org": "Ollama",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (source); free app; paid cloud tiers excluded here",
+     "released": "2023-07",
+     "status": "active",
+     "does": "A local model server with a public model library; a single command downloads a quantized model and serves it over a local API.",
+     "good_at": "Simple pull-and-run workflow and a large public library of tagged models.",
+     "weak_at": "Library entries are repackaged copies, so the upstream licence and the exact quantization must be checked on each page.",
+     "people_say": "",
+     "links": {
+      "home": "https://ollama.com/library",
+      "repo": "https://github.com/ollama/ollama"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jan (desktop app and model hub)",
+     "org": "janhq",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per the official site)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A desktop chat app with a built-in model hub that downloads local models and can also connect to remote APIs.",
+     "good_at": "Friendly interface for choosing and switching local models without a terminal.",
+     "weak_at": "Hub contents depend on upstream Hugging Face files; footprint and tested hardware are not always listed.",
+     "people_say": "",
+     "links": {
+      "home": "https://jan.ai",
+      "repo": "https://github.com/janhq/jan"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GPT4All",
+     "org": "Nomic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "stale",
+     "does": "A desktop runner with a curated model list and a local document feature for question answering over files.",
+     "good_at": "Runs on ordinary CPUs and includes a short, curated list of models.",
+     "weak_at": "The curated list is small and updated less often than the larger hubs.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.nomic.ai/gpt4all",
+      "repo": "https://github.com/nomic-ai/gpt4all"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LM Studio (desktop app and llmster)",
+     "org": "LM Studio",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Proprietary freeware: licence for personal and internal business use, no source; hosted cloud tiers are paid",
+     "released": "2023-05",
+     "status": "active",
+     "does": "A desktop app with a model catalogue that downloads and runs local models and exposes a local server.",
+     "good_at": "Clear catalogue with size and format hints and a local server for other tools.",
+     "weak_at": "Closed source, so the runtime cannot be audited or rebuilt; the licence is freeware, not open source.",
+     "people_say": "",
+     "links": {
+      "home": "https://lmstudio.ai",
+      "repo": "https://github.com/lmstudio-ai/lmstudio-js"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Xinference (Xorbits Inference)",
+     "org": "Xorbits",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per the PyPI package metadata)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A model serving framework with a built-in model list covering language, embedding, image, audio and rerank models, plus custom model registration.",
+     "good_at": "Covers many model types in one server with a single launch command.",
+     "weak_at": "Built-in model list is long and uneven, so each entry needs its own footprint and licence check.",
+     "people_say": "",
+     "links": {
+      "home": "https://inference.readthedocs.io",
+      "repo": "https://github.com/xorbitsai/inference"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenLLM (BentoML)",
+     "org": "BentoML",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the PyPI package metadata)",
+     "released": "unknown",
+     "status": "superseded",
+     "does": "A command-line tool that started as a model gallery and serving wrapper, later reduced to a vLLM-based backend.",
+     "good_at": "Gives a repeatable way to serve a few supported open models behind an API.",
+     "weak_at": "Its docs now point to the BentoVLLM route, so it is not a good starting point for new setups; check the current BentoML pages before use.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/openllm/",
+      "repo": "https://github.com/bentoml/OpenLLM"
+     },
+     "community_links": []
+    },
+    {
+     "name": "llamafile",
+     "org": "Mozilla.ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (changes to llama.cpp and whisper.cpp are MIT)",
+     "released": "2023-09",
+     "status": "maintained",
+     "does": "A single-file packaging of a model with a built-in runtime; the file runs on several operating systems without an install step.",
+     "good_at": "Portable one-file distribution that is easy to hand to someone else.",
+     "weak_at": "Each file is one model, so the gallery is a set of separate downloads rather than a managed library.",
+     "people_say": "",
+     "links": {
+      "home": "https://mozilla-ai.github.io/llamafile/",
+      "repo": "https://github.com/mozilla-ai/llamafile"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RamaLama",
+     "org": "Containers project (Red Hat)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-09",
+     "status": "active",
+     "does": "A command-line tool that pulls models from several registries and runs them in a container or on the host with a matching runtime.",
+     "good_at": "Pulls from multiple model registries with one tool and picks a runtime for the local hardware.",
+     "weak_at": "Depends on container tooling for the isolated path; the list of supported runtimes changes between releases.",
+     "people_say": "",
+     "links": {
+      "home": "https://ramalama.ai",
+      "repo": "https://github.com/containers/ramalama"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Docker Model Runner",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per the project metadata; container images carry extra terms)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A Docker-integrated runner that pulls packaged models and serves them through a local, OpenAI-compatible endpoint.",
+     "good_at": "Familiar workflow for people who already use Docker, with a model catalogue on Docker Hub.",
+     "weak_at": "Container images for CUDA variants carry NVIDIA base-layer terms in addition to the project licence.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.docker.com/ai/model-runner/",
+      "repo": "https://github.com/docker/model-runner"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Vendor model zoos and edge-device catalogs",
+   "family": "Ecosystems, hubs & catalogs",
+   "does": "Collections of pre-trained models that a chip or board vendor has converted, tested and documented for its own neural accelerator or microcontroller, so developers can start from a known-good file.",
+   "uses": [
+    "Start from a tested keyword-spotting or person-detection model for a microcontroller",
+    "Compile a vendor-tested detector for a small NPU board instead of converting it by hand",
+    "Compare a few vendor-tested models on one edge board",
+    "Pick a pose or face model that already has vendor quantization settings",
+    "Learn a vendor toolchain from its sample models before building a product"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Every major edge accelerator vendor now publishes a model zoo or a model explorer. Most entries are convolutional vision models (classification, detection, pose, segmentation) and small audio models, pre-converted for the vendor's compiler. Software stacks differ, so a model that compiles for one chip usually needs a separate conversion for another. Several vendors have recently moved from static zoos to searchable explorers that show measured figures and compiled files. The useful entries are the ones with a documented conversion path and a licence on the model files, and many zoos do not state the model licence separately from the toolkit licence.",
+   "gap": "Model licences are often unstated or differ from the toolkit licence, so each model file must be checked before a product ships. Compiled files only run on the matching chip, and vendor compilers are sometimes proprietary (for example the Axelera EULA). Zoos can lag behind newer architectures, so transformer and large-language-model support on small NPUs is thin. Some well-known zoos are archived or no longer updated.",
+   "watch": [
+    "https://developer.memryx.com",
+    "https://www.hailo.ai/developer-zone/",
+    "https://edgeai.st.com/model-explorer/models",
+    "https://huggingface.co/Synaptics"
+   ],
+   "entries": [
+    {
+     "name": "Hailo Model Zoo",
+     "org": "Hailo",
+     "kind": "library",
+     "params": "n/a (per model)",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "MIT (code); licence for pre-trained model files not stated in the sources reviewed, check each model",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A repository and model documentation set of vision models compiled for Hailo accelerators, with evaluation scripts.",
+     "good_at": "Clear per-model documentation and a single toolchain path for the Hailo-8 family.",
+     "weak_at": "Support depends on which Hailo generation and branch is used; model file terms need separate checking.",
+     "people_say": "",
+     "links": {
+      "home": "https://hailo.ai/developer-zone/model-zoo/",
+      "repo": "https://github.com/hailo-ai/hailo_model_zoo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MemryX Model Explorer and developer hub",
+     "org": "MemryX",
+     "kind": "library",
+     "params": "n/a (per model)",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Software repositories vary (MIT, MPL-2.0); each model follows its upstream licence",
+     "released": "2024-11",
+     "status": "active",
+     "does": "A reference catalogue of public models compiled for the MX3 accelerator, with compiled files and runtime examples; source models are kept unchanged.",
+     "good_at": "Keeps original model graphs intact, which simplifies tracing back to the upstream model.",
+     "weak_at": "Coverage is a selected list rather than a full zoo, and the catalogue is oriented to the vendor's own hardware.",
+     "people_say": "",
+     "links": {
+      "home": "https://developer.memryx.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Coral model catalogue (Edge TPU)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "small (per model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Unknown for the model files; code samples are Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A catalogue of image classification, detection and pose models compiled for the Coral Edge TPU.",
+     "good_at": "Small models that run on very low-power hardware with a long track record in tutorials.",
+     "weak_at": "Models target older TensorFlow Lite conversions and a single accelerator family; licence of each model file must be checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://coral.ai/models/all/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ST Edge AI Model Explorer (successor to STM32 AI Model Zoo)",
+     "org": "STMicroelectronics",
+     "kind": "library",
+     "params": "n/a (per model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "mcu",
+      "npu",
+      "cpu"
+     ],
+     "licence": "mixed (per model; service code under the stm32ai-modelzoo-services licence)",
+     "released": "2026",
+     "status": "active",
+     "does": "A browsable catalogue of models with conversion and deployment options for ST microcontrollers and neural accelerators.",
+     "good_at": "Covers microcontroller-class models with a documented deployment path.",
+     "weak_at": "Licence terms differ per model and per service; check each entry before shipping.",
+     "people_say": "",
+     "links": {
+      "home": "https://edgeai.st.com/model-explorer/models",
+      "repo": "https://github.com/STMicroelectronics/stm32ai-modelzoo-services"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Synaptics Astra SR100 person detection and pose models",
+     "org": "Synaptics",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": null,
+     "runs_on": [
+      "mcu",
+      "npu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Person detection and pose estimation models published on Hugging Face for a Synaptics edge processor.",
+     "good_at": "Ready-made person models for a low-power edge board.",
+     "weak_at": "Limited documentation of the model architecture and size on the public page.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Synaptics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Axelera Metis and Voyager SDK",
+     "org": "Axelera AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "npu"
+     ],
+     "licence": "Axelera End User Licence Agreement (proprietary, must be accepted)",
+     "released": "2024",
+     "status": "active",
+     "does": "A toolkit and model set for the Metis accelerator that compiles vision models for on-device inference.",
+     "good_at": "Ships tested pipelines for common vision tasks on the accelerator.",
+     "weak_at": "Proprietary licence and a hardware-specific compiler; models do not move to other accelerators.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.axelera.ai",
+      "repo": "https://github.com/axelera-ai-hub/voyager-sdk"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Malware and file scanning (static)",
+   "family": "Security & ops",
+   "does": "Tools that inspect a file without running it, using signatures, parsers, fuzzy hashes or small classifiers to decide whether it is known-bad, suspicious or simply a particular type.",
+   "uses": [
+    "Scan uploaded files for known signatures with a local antivirus engine before they reach a share",
+    "Write and test YARA rules that flag families or packers in a sample set",
+    "Parse Windows PE, ELF and Office files to pull out imports, sections and embedded strings",
+    "Identify file types for mixed uploads, including when extensions are wrong",
+    "Compare suspicious files by fuzzy hash to group near-duplicates",
+    "Triage documents for macro and embedded-object indicators"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Signature engines and parsers remain the core of local static analysis: ClamAV for broad signature scanning, YARA and YARA-X for rule-based matching, and pefile, LIEF and Detect It Easy for structure. Small learned models are now common for file-type detection (Magika) and for malware classification from raw bytes (MalConv-style networks), but they complement rather than replace signatures. Fuzzy hashes such as TLSH group related samples. Analysts usually chain a few tools: a parser, a rule engine, a classifier, and an sandbox outside this category. Rules from public collections need review before use because false positives are common in broad generic rules.",
+   "gap": "Learned classifiers trained on old corpora miss newer packers and obfuscation, and they can flag benign installers. Signature databases carry their own terms, and some scanner rule sets are licensed separately from the engine (for example Nextron's THOR). Licence traps: ClamAV is GPL, Velociraptor is AGPL, and Strelka is Apache-2.0 but its companion projects differ. Tool coverage for macOS and mobile binaries is thinner than for Windows PE.",
+   "watch": [
+    "https://blog.virustotal.com",
+    "https://virustotal.github.io/yara-x/",
+    "https://docs.clamav.net",
+    "https://github.com/Cisco-Talos/clamav/releases"
+   ],
+   "entries": [
+    {
+     "name": "YARA",
+     "org": "VirusTotal",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2012-12",
+     "status": "maintained",
+     "does": "A pattern-matching language and engine for describing and scanning files and memory with rules.",
+     "good_at": "The standard way to share detection rules; many collections and tools speak it.",
+     "weak_at": "Broad generic rules generate false positives, and rule quality depends on the author.",
+     "people_say": "",
+     "links": {
+      "home": "https://virustotal.github.io/yara/",
+      "repo": "https://github.com/VirusTotal/yara"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Detect It Easy (DiE)",
+     "org": "horsicq",
+     "kind": "tool-app",
+     "params": "n/a (signature scripts)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2014-06",
+     "status": "active",
+     "does": "A file-identification tool that reports compilers, packers and file formats using a script library.",
+     "good_at": "Quick view of packers and compilers, with a command-line mode for batch use.",
+     "weak_at": "Identification depends on the signature scripts, which need updates for new packers.",
+     "people_say": "",
+     "links": {
+      "home": "https://horsicq.github.io",
+      "repo": "https://github.com/horsicq/Detect-It-Easy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LIEF",
+     "org": "LIEF project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-03",
+     "status": "active",
+     "does": "A library that parses and modifies ELF, PE, Mach-O and related binary formats from Python or C++.",
+     "good_at": "One API across several executable formats for scripted analysis.",
+     "weak_at": "Parsing of unusual or malformed files can fail, which is the case analysts most need.",
+     "people_say": "",
+     "links": {
+      "home": "https://lief.re",
+      "repo": "https://github.com/lief-project/LIEF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "pefile",
+     "org": "Ero Carrera",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A pure-Python parser for Windows PE files that exposes headers, sections, imports and resources.",
+     "good_at": "Simple to script and easy to read; a common first step in Python triage.",
+     "weak_at": "Limited to PE; no support for formats other than PE.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/pefile/",
+      "repo": "https://github.com/erocarrera/pefile"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Magika",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "small (per file type model)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-07",
+     "status": "active",
+     "does": "A small deep-learning classifier that identifies the content type of a file, including when its extension is misleading.",
+     "good_at": "Fast, CPU-friendly file-type detection across many formats, including text.",
+     "weak_at": "Identifies type, not maliciousness; ambiguous formats can be labelled with lower confidence.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/magika/",
+      "repo": "https://github.com/google/magika"
+     },
+     "community_links": []
+    },
+    {
+     "name": "python-tlsh",
+     "org": "Trend Micro (TLSH project)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 or BSD (per the PyPI metadata)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A locality-sensitive fuzzy hash that produces a fixed-length digest so similar files can be compared by distance.",
+     "good_at": "Groups near-duplicate samples and variants of one family.",
+     "weak_at": "Very small files give weak digests; a distance threshold must be tuned for each corpus.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/python-tlsh/",
+      "repo": "https://github.com/trendmicro/tlsh"
+     },
+     "community_links": []
+    },
+    {
+     "name": "oletools",
+     "org": "Philippe Lagadec (decalage)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD (per the PyPI metadata)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A set of Python tools that parse Microsoft Office files and extract macros, embedded objects and suspicious indicators.",
+     "good_at": "Thorough macro and OLE object triage for legacy and modern Office documents.",
+     "weak_at": "Macro obfuscation can hide behaviour, so results still need a manual or sandboxed look.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/oletools/",
+      "repo": "https://github.com/decalage2/oletools"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FLOSS (FLARE Obfuscated String Solver)",
+     "org": "Mandiant",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A command-line tool that extracts strings from binaries, including strings built or decoded at run time.",
+     "good_at": "Recovers hidden strings that a plain string dump misses.",
+     "weak_at": "Slower on large binaries and limited to the techniques it knows about.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/flare-floss/",
+      "repo": "https://github.com/mandiant/flare-floss"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Strelka",
+     "org": "Target",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 1.0,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the project README)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A container-based file scanning system that extracts metadata and runs rules over files at scale for hunting and incident response.",
+     "good_at": "Scales across many files with a queue and a rule layer.",
+     "weak_at": "Heavier to deploy than a single command-line scanner, and it needs its own infrastructure.",
+     "people_say": "",
+     "links": {
+      "home": "https://target.github.io/strelka/",
+      "repo": "https://github.com/target/strelka"
+     },
+     "community_links": []
+    },
+    {
+     "name": "THOR Lite",
+     "org": "Nextron Systems",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Proprietary EULA for the free Lite edition (not open source)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A free scanner from Nextron that checks hosts for indicators using signatures, including YARA-based checks.",
+     "good_at": "Free to run for a single-host check with a regularly updated signature set.",
+     "weak_at": "Closed source and licensed by EULA, so it cannot be redistributed or embedded freely.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.nextron-systems.com/thor-lite/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Velociraptor",
+     "org": "Rapid7 (originally Velocidex)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (per secondary sources)",
+     "released": "unknown",
+     "status": "active",
+     "does": "An endpoint investigation tool that runs queries and YARA scans across many machines and collects artifacts.",
+     "good_at": "Can run YARA scans as part of hunts across an estate with one console.",
+     "weak_at": "Bulk YARA scanning is expensive on disk reads, and the AGPL terms apply if it is modified and offered as a service.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.velociraptor.app",
+      "repo": "https://github.com/Velocidex/velociraptor"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Network and runtime intrusion detection",
+   "family": "Security & ops",
+   "does": "Tools that watch network traffic or system activity in real time, match it against rules or behaviour baselines, and raise alerts about possible intrusions or abuse.",
+   "uses": [
+    "Run signature detection on a mirrored network link or a home router's traffic",
+    "Record network metadata for later hunting with a scripting engine",
+    "Detect suspicious process, file or network behaviour on Linux hosts with eBPF probes",
+    "Query host state with SQL to spot unexpected listeners or users",
+    "Score network flows with a small autoencoder for unusual traffic (research-grade)",
+    "Forward alerts from several sensors into a local dashboard"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Signature engines (Suricata and Snort 3) and protocol analysers (Zeek) remain the standard for network sensing, and most local deployments pick one of the first two plus Zeek for logs. For hosts, eBPF-based runtime tools (Falco, Tetragon, Tracee) and query tools such as osquery cover behaviour. Wazuh and CrowdSec bring host monitoring, rule sets and community blocklists. Machine-learning intrusion detection is still mainly a research topic: Kitsune-style autoencoders and flow-feature tools (CICFlowMeter) are used to generate features or detect novelty, and they are rarely the sole alert source in practice.",
+   "gap": "Rule sets need constant tuning, and most ML detectors are trained on old datasets that do not match current traffic, so false alarms are high. Encrypted traffic limits what signatures can see, which pushes users to metadata and host-side tools. Licence traps: Snort 3 and Suricata are GPL-2.0, Security Onion uses the Elastic License 2.0 (source-available, not OSI open source), and Wazuh mixes GPL and AGPL components. Some commercial rule feeds are separate from the open engine.",
+   "watch": [
+    "https://suricata.io/news/",
+    "https://zeek.org",
+    "https://falco.org/blog/",
+    "https://crowdsec.net/blog"
+   ],
+   "entries": [
+    {
+     "name": "Zeek",
+     "org": "Zeek project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD (per the project repository)",
+     "released": "1990s (as Bro)",
+     "status": "active",
+     "does": "A network analysis framework that turns traffic into structured logs and runs scripts for detection and investigation.",
+     "good_at": "Rich protocol logs that support hunting even when no signature fires.",
+     "weak_at": "Writing detection logic needs its own scripting language and is not a turnkey alert engine.",
+     "people_say": "",
+     "links": {
+      "home": "https://zeek.org",
+      "repo": "https://github.com/zeek/zeek"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Snort 3",
+     "org": "Cisco Talos",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "2014-12",
+     "status": "maintained",
+     "does": "A signature-based intrusion detection and prevention engine with a rule language and multi-threaded inspection.",
+     "good_at": "Widely used rule format and a mature detection engine.",
+     "weak_at": "Rule updates from the paid vendor feed are the best quality source; community rules need curation.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.snort.org",
+      "repo": "https://github.com/snort3/snort3"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tetragon",
+     "org": "Cilium project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "An eBPF observability and enforcement agent that applies policy in the kernel to filter events and block selected actions.",
+     "good_at": "Low overhead because filters run in the kernel, with Kubernetes-aware policies.",
+     "weak_at": "Kernel and cluster requirements are strict; most value is in Kubernetes-style deployments.",
+     "people_say": "",
+     "links": {
+      "home": "https://tetragon.io",
+      "repo": "https://github.com/cilium/tetragon"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Tracee",
+     "org": "Aqua Security",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A runtime security and forensics tool that traces system calls and other events with eBPF and matches them to behavioural signatures.",
+     "good_at": "Good for container and process behaviour, with signature-based rules.",
+     "weak_at": "Needs a reasonably recent Linux kernel, and rule coverage is narrower than Falco's ecosystem.",
+     "people_say": "",
+     "links": {
+      "home": "https://aquasecurity.github.io/tracee/",
+      "repo": "https://github.com/aquasecurity/tracee"
+     },
+     "community_links": []
+    },
+    {
+     "name": "osquery",
+     "org": "osquery project (Linux Foundation)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 or GPL-2.0",
+     "released": "2014",
+     "status": "active",
+     "does": "A host instrumentation layer that exposes operating system state as SQL tables for queries and scheduled checks.",
+     "good_at": "Simple way to ask questions such as which processes listen on which ports.",
+     "weak_at": "Query results are a snapshot model, so short-lived activity can be missed without event tables.",
+     "people_say": "",
+     "links": {
+      "home": "https://osquery.io",
+      "repo": "https://github.com/osquery/osquery"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Wazuh",
+     "org": "Wazuh Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 4,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 for most code; engine under AGPL-3.0 or later; some libraries dual-licensed",
+     "released": "2015",
+     "status": "active",
+     "does": "A host and log monitoring platform with intrusion-detection rules, file integrity checks and a dashboard.",
+     "good_at": "Combines host sensors, log analysis and rule-based alerts in one stack.",
+     "weak_at": "Several components and licences to track; the indexer and dashboard need sizable memory.",
+     "people_say": "",
+     "links": {
+      "home": "https://wazuh.com",
+      "repo": "https://github.com/wazuh/wazuh"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Security Onion",
+     "org": "Security Onion Solutions",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Elastic License 2.0 (source-available, not OSI open source)",
+     "released": "2018-02",
+     "status": "active",
+     "does": "A packaged distribution that bundles Suricata, Zeek, Elastic components and dashboards for network security monitoring.",
+     "good_at": "One install gives sensors, storage and hunt dashboards together.",
+     "weak_at": "Heavy for a single small machine; the licence limits offering it as a managed service.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.securityonion.net",
+      "repo": "https://github.com/Security-Onion-Solutions/securityonion"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrowdSec Security Engine",
+     "org": "CrowdSec",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020",
+     "status": "active",
+     "does": "A log-driven detection engine that applies scenario rules to logs and shares decisions through a community blocklist.",
+     "good_at": "Lightweight, log-based detection with community-sourced blocks.",
+     "weak_at": "Detects only what its log sources show, and community blocklists need trust decisions.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.crowdsec.net",
+      "repo": "https://github.com/crowdsecurity/crowdsec"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Maltrail",
+     "org": "stamparm (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.25,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (engine); the static trails set has separate terms for commercial use",
+     "released": "2014-12",
+     "status": "active",
+     "does": "A malicious traffic detector that matches domains, addresses and user agents against blocklists and simple heuristics.",
+     "good_at": "Easy to run on a small sensor with a web view of alerts.",
+     "weak_at": "Blocklist-driven, so it finds known indicators rather than new behaviour.",
+     "people_say": "",
+     "links": {
+      "home": "https://maltrail.github.io",
+      "repo": "https://github.com/stamparm/maltrail"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CICFlowMeter",
+     "org": "community (Python port)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-11",
+     "status": "maintained",
+     "does": "A flow feature extractor that turns captured packets into per-flow statistics used as input to machine-learning intrusion models.",
+     "good_at": "Produces standard flow features for training and testing detectors.",
+     "weak_at": "Produces features only; the detector and labelling must be supplied, and feature definitions differ by port.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/cicflowmeter/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kitsune (Kitsune-py, KitNET)",
+     "org": "Yisroel Mirsky et al.",
+     "kind": "neural-model",
+     "params": "ensemble of tiny autoencoders",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (per the Kitsune-py repository); the PyPI package kitsune lists GPL-3.0",
+     "released": "2018-07",
+     "status": "stale",
+     "does": "An ensemble of small autoencoders that scores network packets for novelty without labelled attacks.",
+     "good_at": "Runs on a CPU and needs no attack labels for training.",
+     "weak_at": "Dated evaluation data and high false alarms on modern traffic; treat as a research baseline.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/kitsune/",
+      "repo": "https://github.com/ymirsky/Kitsune-py"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Mid-size vision-language models",
+   "family": "Mid-size single-job LLMs",
+   "does": "Vision-language models with roughly 10 to 40 billion parameters that read images, screenshots or documents alongside text and answer questions, describe scenes or extract content.",
+   "uses": [
+    "Answer questions about a photo or a scanned form on a single workstation",
+    "Extract tables and fields from a document image into structured text",
+    "Describe a screenshot for accessibility or for indexing",
+    "Check a product or inspection photo against a written rule",
+    "Caption or tag a local photo library in a batch job"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Open vision-language models in the 20 to 40 billion range now cover most everyday image tasks on a 24 to 32 GB machine at 4-bit quantization. The Qwen-VL line, InternVL, Gemma 3 and the Mistral Small vision variants are the common choices, and Mistral's 24B size is popular because it fits comfortably. Mixture-of-experts designs such as Aria and Kimi-VL trade total size for faster generation. Quality on documents and charts has improved most, while fine spatial reasoning and counting remain weak in most models. Several recent releases add a reasoning mode that produces long outputs, which can be slow on local hardware.",
+   "gap": "Local runtimes do not all support the vision encoder for every model; some GGUF builds ship without it, so image input silently fails. Memory use grows with image resolution, which a footprint figure at 4-bit does not capture. Licence traps: Gemma uses custom Gemma terms, DeepSeek-VL2 uses its own model licence, and several Qwen and InternVL releases differ from the Apache-2.0 base. Few models are tested for multilingual document text on local hardware.",
+   "watch": [
+    "https://huggingface.co/Qwen",
+    "https://huggingface.co/OpenGVLab",
+    "https://huggingface.co/mistralai",
+    "https://huggingface.co/google"
+   ],
+   "entries": [
+    {
+     "name": "Qwen2.5-VL-32B-Instruct",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 21,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025",
+     "status": "superseded",
+     "does": "A 32-billion-parameter vision-language model for images, documents and video frames with grounding output.",
+     "good_at": "Strong document and chart reading for its size, with an Apache-2.0 licence.",
+     "weak_at": "Superseded in the family by the Qwen3-VL releases; large context costs memory.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct",
+      "paper": "https://arxiv.org/abs/2502.13923"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B (vision, instruction-tuned)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 17,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Gemma Terms of Use (open weights, custom licence; not OSI open source)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "A 27-billion-parameter multimodal model that accepts images with text and handles long context.",
+     "good_at": "Balanced general-purpose model with good instruction following and multilingual text.",
+     "weak_at": "Custom Gemma terms apply; quantized quality-of-vision depends on the runtime's image support.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-27b-it",
+      "paper": "https://arxiv.org/abs/2503.19786"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.1 24B Instruct (vision)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "A 24-billion-parameter instruction model with a vision encoder that handles images and text.",
+     "good_at": "Apache-2.0 licence and a size that fits a 24 GB GPU at 4-bit.",
+     "weak_at": "Superseded by the 3.2 update in the same family.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Magistral Small 1.2 (2509, vision reasoning)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A 24-billion-parameter reasoning model that adds image input to its long reasoning traces.",
+     "good_at": "Reasoning over images and text with an Apache-2.0 licence.",
+     "weak_at": "The GGUF card says its recommended build does not use the vision encoder, so image input may fail in some runtimes; reasoning output is long and slow locally.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Magistral-Small-2509"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.2 24B Instruct (vision)",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 14,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A 24-billion-parameter instruction model with a vision encoder for images, documents and text.",
+     "good_at": "Apache-2.0 licence with a compact size that suits a single 24 GB GPU.",
+     "weak_at": "Long images use a lot of memory; document detail is good but not best in class for this size.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Aria (multimodal mixture-of-experts)",
+     "org": "Rhymes AI",
+     "kind": "neural-model",
+     "params": "25.3B total, about 3.9B active",
+     "footprint_gb": 15,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-10",
+     "status": "maintained",
+     "does": "A mixture-of-experts model that reads images, video and text, using a small active set per token for faster generation.",
+     "good_at": "Lower compute per token than dense models of the same total size.",
+     "weak_at": "Local runtime support is uneven, and the memory needed for all experts is still large.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/rhymes-ai/Aria",
+      "paper": "https://arxiv.org/abs/2410.05993"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVL3-38B",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "38B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A 38-billion-parameter vision-language model in the InternVL3 line for documents, charts and general images.",
+     "good_at": "Broad visual coverage and document reading at a size that fits a 24 GB GPU at 4-bit.",
+     "weak_at": "Tight fit on 24 GB cards once the vision encoder and cache are added; quantized builds vary by runtime.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/OpenGVLab/InternVL3-38B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "InternVL3.5-38B (Q4_K_M)",
+     "org": "OpenGVLab",
+     "kind": "neural-model",
+     "params": "38B",
+     "footprint_gb": 22,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "amd",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "The 3.5 generation of the 38B InternVL model with improved reasoning mode and document reading.",
+     "good_at": "Newer generation with the same Apache-2.0 licence and a 4-bit build that fits a 24 GB GPU.",
+     "weak_at": "Large for a single consumer GPU; quantized builds are third-party.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/bartowski/OpenGVLab_InternVL3_5-38B-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kimi-VL-A3B (Instruct / Thinking)",
+     "org": "Moonshot AI",
+     "kind": "neural-model",
+     "params": "16.4B total MoE, about 3B active",
+     "footprint_gb": 10,
+     "runs_on": [
+      "nvidia",
+      "apple",
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A mixture-of-experts vision-language model with a small active parameter count for faster local generation.",
+     "good_at": "MIT licence and fast generation for its total size.",
+     "weak_at": "Community runtime support for its vision path varies; reasoning variant produces long outputs.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
+      "paper": "https://arxiv.org/abs/2504.07491"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pixtral 12B",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 8,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-09",
+     "status": "superseded",
+     "does": "A 12-billion-parameter vision model that accepts multiple images in one prompt.",
+     "good_at": "Small enough for a 12 GB GPU and handles several images per request.",
+     "weak_at": "Superseded by newer Mistral Small vision releases.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Pixtral-12B-2409"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

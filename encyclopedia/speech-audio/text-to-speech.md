@@ -343,7 +343,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **Weak at:** 3B is heavy for pure TTS; repo quiet since December 2025.
 - **Research note (no link, unverified):** Still downloaded in MLX form (250k) but newer small models have taken the buzz.
 - **Links:** [Hugging Face](https://huggingface.co/mlx-community/orpheus-3b-0.1-ft-bf16) · [Repo](https://github.com/canopyai/Orpheus-TTS)
-- **Family** (as declared on Hugging Face): fine-tuned from [Orpheus TTS 3B](../tiny-tinyml-on-device/tiny-text-to-speech.md#orpheus-tts-3b)
+- **Family** (as declared on Hugging Face): fine-tuned from [Orpheus-FastAPI](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#orpheus-fastapi)
 - **Popularity:** 6,421 GitHub stars · 4 Hugging Face likes · 252,098 recent downloads · licence on record: apache-2.0
 
 ### SpeechT5 TTS

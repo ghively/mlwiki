@@ -97,7 +97,7 @@ There is no shared, automated compatibility matrix of model x server x harness f
 - **Weak at:** Tight at 16 GB with long contexts; reported to answer in text when a harness fails to expose tools.
 - **What people say:** Appears in the OpenCode report above as one of the local models that behaved correctly in direct mode but not in subagents.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Devstral-Small-2507)
-- **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-3.1-24B-Instruct-2503](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503)
+- **Family** (as declared on Hugging Face): fine-tuned from [Mistral Small 3.1 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-31-24b-instruct-vision)
 - **Discussion:** [1](https://github.com/anomalyco/opencode/issues/51268)
 - **Popularity:** 368 Hugging Face likes · 4,769 recent downloads · licence on record: apache-2.0
 

@@ -1,6 +1,6 @@
 # F
 
-442 entries. [All letters](../INDEX.md) · [families](../README.md)
+453 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
 - [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
@@ -53,6 +53,7 @@
 - [Fara1.5 (4B / 9B)](../vision/screen-and-gui-parsing.md#fara15-4b--9b) — Screen and GUI parsing
 - [Fara1.5 (4B and 9B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#fara15-4b-and-9b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [Fara1.5-27B (Q4_K_M)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#fara15-27b-q4_k_m) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [Farfalle](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#farfalle) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [FashionCLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#fashionclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [FASHN Human Parser](../vision/human-parsing-and-human-centric-dense-prediction.md#fashn-human-parser) — Human parsing and human-centric dense prediction
 - [FASHN VTON v1.5](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fashn-vton-v15) — Virtual try-on (CatVTON, IDM-VTON class)
@@ -200,6 +201,7 @@
 - [Firecracker](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firecracker) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
 - [Firecracker](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#firecracker) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Firecrawl (self-hosted)](../documents-text/html-to-markdown-conversion.md#firecrawl-self-hosted) — HTML to Markdown conversion
+- [Firecrawl (self-hosted)](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#firecrawl-self-hosted) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Firejail](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firejail) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
 - [FireRed-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#firered-ocr) — Document OCR and parsing (small VLMs)
 - [FireRedASR2 (AED and LLM)](../speech-audio/speech-to-text-offline-transcription.md#fireredasr2-aed-and-llm) — Speech-to-text (offline transcription)
@@ -220,6 +222,8 @@
 - [Flan-T5 (base, large)](../documents-text/summarization.md#flan-t5-base-large) — Summarization
 - [Flan-T5 level-generation fine-tunes](../robotics-games-simulation/level-and-content-generation.md#flan-t5-level-generation-fine-tunes) — Level and content generation
 - [flan-t5-large-grammar-synthesis (and base, small, XL)](../documents-text/spelling-and-grammar-checking.md#flan-t5-large-grammar-synthesis-and-base-small-xl) — Spelling and grammar checking
+- [FlashAttention-2 (flash-attn package)](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#flashattention-2-flash-attn-package) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
+- [FlashAttention-3](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#flashattention-3) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [FlashDepth](../vision/video-depth-with-temporal-consistency.md#flashdepth) — Video depth with temporal consistency
 - [FlashDrive DFlash draft models for Alpamayo](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#flashdrive-dflash-draft-models-for-alpamayo) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
 - [FlashRank](../retrieval-embeddings/rerankers.md#flashrank) — Rerankers
@@ -250,6 +254,7 @@
 - [FlorisBoard](../documents-text/swipe-keyboard-decoding.md#florisboard) — Swipe-keyboard decoding
 - [FlorisBoard](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#florisboard) — Keyboard next-word prediction and autocorrect language models
 - [FLOSS](../security-ops/malware-classification.md#floss) — Malware classification
+- [FLOSS (FLARE Obfuscated String Solver)](../security-ops/malware-and-file-scanning-static.md#floss-flare-obfuscated-string-solver) — Malware and file scanning (static)
 - [Flow-Judge-v0.1](../agents-safety/judges-and-reward-models.md#flow-judge-v01) — Judges and reward models
 - [FlowDroid](../security-ops/android-app-malware-analysis.md#flowdroid) — Android app malware analysis
 - [Flower](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#flower) — Federated and on-device training (Flower, on-device fine-tuning)
@@ -257,6 +262,7 @@
 - [Flowframes](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#flowframes) — 2D in-betweening (cartoon frame interpolation)
 - [Flowframes](../generation-video-music-sound/frame-interpolation.md#flowframes) — Frame interpolation
 - [FLowHigh](../speech-audio/audio-super-resolution-bandwidth-extension.md#flowhigh) — Audio super-resolution (bandwidth extension)
+- [Flowise](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#flowise) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [FlowPic and tcbench](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#flowpic-and-tcbench) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
 - [FlowState](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#flowstate) — Time-series foundation models (zero-shot forecasting)
 - [Fluid Speech Pro](../speech-audio/speech-to-text-offline-transcription.md#fluid-speech-pro) — Speech-to-text (offline transcription)
@@ -346,6 +352,7 @@
 - [FoundationPose](../robotics-games-simulation/6-dof-object-pose-estimation-foundationpose-and-similar.md#foundationpose) — 6-DoF object pose estimation (FoundationPose and similar)
 - [FoundationStereo](../vision/stereo-matching-and-disparity.md#foundationstereo) — Stereo matching and disparity
 - [Foundry Local](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#foundry-local) — Microsoft Foundry Local and Windows on-device AI
+- [Foundry Local Python SDK (foundry-local-sdk)](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#foundry-local-python-sdk-foundry-local-sdk) — Microsoft Foundry Local and Windows on-device AI
 - [FourCastNet 3 (and Makani)](../geospatial-earth-observation/ml-weather-prediction.md#fourcastnet-3-and-makani) — ML weather prediction
 - [fpocket](../science-bio-medical/molecular-docking-and-virtual-screening.md#fpocket) — Molecular docking and virtual screening
 - [Frame differencing and optical flow (OpenCV)](../vision/video-understanding-action-recognition.md#frame-differencing-and-optical-flow-opencv) — Video understanding (action recognition)
@@ -371,17 +378,21 @@
 - [Frigate](../long-tail-domains/pet-breed-and-animal-pose.md#frigate) — Pet breed and animal pose
 - [Frigate](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#frigate) — Person detection / visual wake word
 - [Frigate (NVR, open source core)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-nvr-open-source-core) — Frigate+ and Roboflow Universe
+- [Frigate (NVR, open source core)](../ecosystems-hubs-catalogs/open-source-nvr-hubs-scrypted.md#frigate-nvr-open-source-core) — Open-source NVR hubs (Scrypted)
 - [Frigate audio detection](../speech-audio/sound-event-tagging.md#frigate-audio-detection) — Sound-event tagging
 - [Frigate bird classification (MobileNet iNat)](../science-bio-medical/bird-photo-classification.md#frigate-bird-classification-mobilenet-inat) — Bird photo classification
 - [Frigate default detectors (SSD MobileDet on Coral, CPU TFLite)](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#frigate-default-detectors-ssd-mobiledet-on-coral-cpu-tflite) — Frigate+ and Roboflow Universe
+- [Frigate Edge TPU detector](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#frigate-edge-tpu-detector) — Luxonis OAK and Coral Edge TPU model zoos
 - [Frigate face recognition](../vision/face-recognition-and-clustering.md#frigate-face-recognition) — Face recognition and clustering
 - [Frigate GenAI (object and review descriptions)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-genai-object-and-review-descriptions) — NVR / camera AI descriptions
 - [Frigate GenAI review](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#frigate-genai-review) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [Frigate license plate recognition (YOLOv9 plate detector + PaddleOCR)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-license-plate-recognition-yolov9-plate-detector--paddleocr) — NVR / camera AI descriptions
 - [Frigate LPR](../vision/licence-plate-recognition.md#frigate-lpr) — Licence plate recognition
+- [Frigate NVR](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#frigate-nvr) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [Frigate NVR](../vision/object-detection.md#frigate-nvr) — Object detection
 - [Frigate NVR](../vision/video-understanding-action-recognition.md#frigate-nvr) — Video understanding (action recognition)
 - [Frigate object classification](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#frigate-object-classification) — Few-shot camera-state sensors (Local vision)
+- [Frigate object detector (Hailo backend)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#frigate-object-detector-hailo-backend) — Hailo Model Zoo and Raspberry Pi AI HAT
 - [Frigate object detectors (YOLOv9, YOLO-NAS, YOLOv6n, SSD MobileNet)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-object-detectors-yolov9-yolo-nas-yolov6n-ssd-mobilenet) — NVR / camera AI descriptions
 - [Frigate Semantic Search (Jina CLIP)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-semantic-search-jina-clip) — NVR / camera AI descriptions
 - [Frigate state classification](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#frigate-state-classification) — Few-shot camera-state sensors (Local vision)

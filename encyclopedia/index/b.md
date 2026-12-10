@@ -1,6 +1,6 @@
 # B
 
-301 entries. [All letters](../INDEX.md) · [families](../README.md)
+304 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [B-SOiD](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#b-soid) — Lab animal pose and behaviour tracking
 - [Baal (Bayesian active learning)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#baal-bayesian-active-learning) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
@@ -194,6 +194,7 @@
 - [bitnet.cpp](../tiny-tinyml-on-device/1-bit-ternary-llms.md#bitnetcpp) — 1-bit / ternary LLMs
 - [bitnet.cpp (1-bit and ternary models)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#bitnetcpp-1-bit-and-ternary-models) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [BitNetMCU](../tiny-tinyml-on-device/1-bit-ternary-llms.md#bitnetmcu) — 1-bit / ternary LLMs
+- [bitsandbytes](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#bitsandbytes) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [bitsandbytes, HQQ, TorchAO, optimum-quanto](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#bitsandbytes-hqq-torchao-optimum-quanto) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [BlackJAX](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#blackjax) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
 - [Blackstone (spaCy)](../long-tail-domains/legal-text-models.md#blackstone-spacy) — Legal text models
@@ -217,6 +218,7 @@
 - [BLIP VQA (base, capfilt-large)](../vision/visual-question-answering-classic.md#blip-vqa-base-capfilt-large) — Visual question answering (classic)
 - [BLIP-2 (OPT-2.7B, Flan-T5-XL)](../vision/image-captioning.md#blip-2-opt-27b-flan-t5-xl) — Image captioning
 - [BLIP-2 (OPT-2.7B, Flan-T5-XL)](../vision/visual-question-answering-classic.md#blip-2-opt-27b-flan-t5-xl) — Visual question answering (classic)
+- [blobconverter](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#blobconverter) — Luxonis OAK and Coral Edge TPU model zoos
 - [BM25 (bm25s, rank_bm25, Lucene-family)](../tiny-tinyml-on-device/tiny-rerankers.md#bm25-bm25s-rank_bm25-lucene-family) — Tiny rerankers
 - [bm25 (Rust crate)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#bm25-rust-crate) — Classic keyword search ranking (BM25)
 - [BM25 or embedding sentence selection (classical pruning)](../documents-text/prompt-compression-and-context-pruning.md#bm25-or-embedding-sentence-selection-classical-pruning) — Prompt compression and context pruning
@@ -278,6 +280,7 @@
 - [brms](../time-series-tabular-classic-ml/probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md#brms) — Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)
 - [BRouter](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#brouter) — Geocoding and routing (non-ML infrastructure)
 - [browser-use](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#browser-use) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
+- [browser-use](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#browser-use) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Brush](../generation-image-3d-animation/image-to-gaussian-splat.md#brush) — Image-to-Gaussian splat
 - [Brush](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#brush) — Gaussian-splat and NeRF training from posed photos
 - [BS-RoFormer (band-split RoPE transformer)](../speech-audio/music-stem-separation.md#bs-roformer-band-split-rope-transformer) — Music stem separation

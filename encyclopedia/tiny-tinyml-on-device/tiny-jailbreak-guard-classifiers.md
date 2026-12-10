@@ -152,7 +152,7 @@ No small open guard is robust to adaptive attacks: every open detector tested in
 - **Weak at:** Custom licence; large.
 - **Research note (no link, unverified):** About 145K downloads.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) · [Paper](https://arxiv.org/abs/2508.01710)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 27 Hugging Face likes · 9,188 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Llama-3.1-Nemotron-Safety-Guard-8B-v3 is a multilingual content safety model that moderates human-LLM interaction content and classifies user prompts and LLM responses as safe or unsafe.” [source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
 

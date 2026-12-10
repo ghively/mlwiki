@@ -1,6 +1,6 @@
 # Neural networks and graph learning
 
-6 categories · 67 entries · [all families](../README.md)
+9 categories · 113 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -10,3 +10,6 @@
 | [Neural network training toolkits (Lightning, Flax, Optax, einops)](neural-network-training-toolkits-lightning-flax-optax-einops.md) | 9 | mature | Libraries that sit on top of a framework and handle layers, optimisers, training loops and multi-device setup. |
 | [Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)](core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md) | 14 | mature | The standard building blocks that most neural models are made from. |
 | [Alternative architectures: continuous-time, spiking, state-space and liquid networks](alternative-architectures-continuous-time-spiking-state-space-and-liqu.md) | 10 | early | Neural network designs that depart from the usual stack of layers: ones built on differential equations, spikes, state-space recurrences or symmetry. |
+| [Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)](distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md) | 18 | mature | Libraries and techniques that let a model be trained or fine-tuned on hardware with less memory or across several GPUs by sharding state, recomputing activations, lowering precision or fusing kernels. |
+| [Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)](mechanistic-interpretability-and-model-internals-tooling-transformerle.md) | 16 | moving-fast | Software and pretrained artefacts that let people read, record, edit and trace the activations and internal features of a neural network, along with viewers for model files. |
+| [Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)](neural-network-pruning-and-knowledge-distillation-toolkits-torch-pruni.md) | 12 | moving-fast | Makes a trained network smaller or cheaper to run by removing weights, channels, heads or layers, or by training a smaller student model to copy a larger teacher. |

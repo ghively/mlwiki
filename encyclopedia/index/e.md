@@ -1,6 +1,6 @@
 # E
 
-303 entries. [All letters](../INDEX.md) · [families](../README.md)
+308 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
@@ -22,6 +22,7 @@
 - [EarthMind (4B)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#earthmind-4b) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [EASE (Enhanced AI Scoring Engine)](../long-tail-domains/automated-essay-and-short-answer-grading.md#ease-enhanced-ai-scoring-engine) — Automated essay and short-answer grading
 - [EASSE](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#easse) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [Easy Diffusion](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#easy-diffusion) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [Easy Effects, NoiseTorch and noise-suppression-for-voice (RNNoise wrappers)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#easy-effects-noisetorch-and-noise-suppression-for-voice-rnnoise-wrappers) — Speech enhancement, isolation and echo cancellation
 - [Easy Rules](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#easy-rules) — Rule engines and expert systems
 - [Easy Turn](../speech-audio/end-of-turn-turn-taking-detection.md#easy-turn) — End-of-turn (turn-taking) detection
@@ -61,6 +62,8 @@
 - [Edge Impulse for Linux (EIM runner, SDKs, GStreamer plugin)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-for-linux-eim-runner-sdks-gstreamer-plugin) — Edge Impulse
 - [Edge Impulse inferencing SDK (C++)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-inferencing-sdk-c) — Edge Impulse
 - [Edge Impulse Studio](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-studio) — Edge Impulse
+- [Edge TPU Compiler (edgetpu_compiler)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#edge-tpu-compiler-edgetpu_compiler) — Luxonis OAK and Coral Edge TPU model zoos
+- [Edge TPU Python API (deprecated)](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#edge-tpu-python-api-deprecated) — Luxonis OAK and Coral Edge TPU model zoos
 - [EdgeCoder-31M / Multilingual-61M](../retrieval-embeddings/text-embeddings.md#edgecoder-31m--multilingual-61m) — Text embeddings
 - [EdgeFace](../vision/face-recognition-and-clustering.md#edgeface) — Face recognition and clustering
 - [EdgeRazor (Qwen3-0.6B / 1.7B and MobileLLM-350M at 1.58-2.79 bit)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#edgerazor-qwen3-06b--17b-and-mobilellm-350m-at-158-279-bit) — 1-bit / ternary LLMs
@@ -278,6 +281,7 @@
 - [evosax](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evosax) — Evolutionary and black-box optimisation
 - [EvoTorch](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evotorch) — Evolutionary and black-box optimisation
 - [EVREAL](../vision/event-camera-neuromorphic-vision.md#evreal) — Event-camera (neuromorphic) vision
+- [EXAONE 4.0 32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#exaone-40-32b) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [EXAONE 4.0.1 32B (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#exaone-401-32b-q4_k_m) — Multilingual small chat
 - [EXAONE Forecast for Finance 1.0](../mid-size-single-job-llms/finance-llms.md#exaone-forecast-for-finance-10) — Finance LLMs
 - [EXAONE Forecast for Finance 1.0](../time-series-tabular-classic-ml/financial-candlestick-models.md#exaone-forecast-for-finance-10) — Financial candlestick models
@@ -301,7 +305,8 @@
 - [Extractive and heuristic titling (first-line truncation, KeyBERT, YAKE, c-TF-IDF)](../documents-text/tiny-title-generation.md#extractive-and-heuristic-titling-first-line-truncation-keybert-yake-c-tf-idf) — Tiny title generation
 - [ExtraHop DGA training dataset](../security-ops/dga-and-malicious-domain-detection.md#extrahop-dga-training-dataset) — DGA and malicious-domain detection
 - [Eye Aspect Ratio (EAR) blink and drowsiness detection](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#eye-aspect-ratio-ear-blink-and-drowsiness-detection) — Facial landmarks, blendshapes, expression and blink detection
-- [eyecite](../long-tail-domains/legal-text-models.md#eyecite) — Legal text models
 - [eyecite](../mid-size-single-job-llms/legal-llms.md#eyecite) — Legal LLMs
+- [eyecite](../long-tail-domains/legal-text-models.md#eyecite) — Legal text models
 - [EyeTrax](../long-tail-domains/gaze-tracking.md#eyetrax) — Gaze tracking
 - [EzAudio](../generation-video-music-sound/sound-effects-generation.md#ezaudio) — Sound effects generation
+- [ezrkllm-collection (pre-converted RKLLM models)](../ecosystems-hubs-catalogs/rockchip-rknn-model-zoo-and-rkllm.md#ezrkllm-collection-pre-converted-rkllm-models) — Rockchip RKNN Model Zoo and RKLLM

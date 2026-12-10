@@ -105,7 +105,7 @@ No open model trained on real Braille photographs; no open photo-to-text model f
 - **Weak at:** Does not read images; Chinese Braille only; non-commercial licence.
 - **Research note (no link, unverified):** Third-party GGUF quants have more downloads than the original repo, which suggests people are running it locally.
 - **Links:** [Hugging Face](https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B) · [Repo](https://github.com/AlanYWu/VisionBraille) · [Home](https://visionbraille.org)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 24 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “This is a research prototype, not a deployable assistive tool.” [source](https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B)
 

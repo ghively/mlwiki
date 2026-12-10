@@ -157,7 +157,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Weak at:** Older than Gemma 4.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/gemma-3-27b-it-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B-it QAT (Q4_0)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#gemma-3-27b-it-qat-q4_0)
+- **Family** (as declared on Hugging Face): quantized from [Gemma 3 27B (vision, instruction-tuned)](../mid-size-single-job-llms/mid-size-vision-language-models.md#gemma-3-27b-vision-instruction-tuned)
 - **Popularity:** 212 Hugging Face likes · 68,619 recent downloads · licence on record: gemma
 
 ### Gemma 4 12B Unified
@@ -396,7 +396,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Weak at:** Tight on 16 GB: little room for context or the image encoder; slower than 8-12B VLMs.
 - **What people say:** Run locally by several users. One found it faster than gpt-oss:20b on a single GPU, and it has been used for summarizing, sentiment mapping, and as the LLM in a streaming speech pipeline.
 - **Links:** [Hugging Face](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506)
-- **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-3.1-24B-Base-2503](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Base-2503); others here built on it: [Cydonia-24B-v4.3](../mid-size-single-job-llms/creative-writing-and-roleplay.md#cydonia-24b-v43), [Magistral Small 2509 (24B)](../mid-size-single-job-llms/small-math-reasoners.md#magistral-small-2509-24b), [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/document-ocr-and-parsing-small-vlms.md#mistral-small-32-24b-instruct-q8_0)
+- **Family** (as declared on Hugging Face): fine-tuned from [mistralai/Mistral-Small-3.1-24B-Base-2503](https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Base-2503); others here built on it: [Cydonia-24B-v4.3](../mid-size-single-job-llms/creative-writing-and-roleplay.md#cydonia-24b-v43), [Magistral Small 1.2 (2509, vision reasoning)](../mid-size-single-job-llms/mid-size-vision-language-models.md#magistral-small-12-2509-vision-reasoning), [Mistral Small 3.2 24B Instruct (Q8_0)](../documents-text/document-ocr-and-parsing-small-vlms.md#mistral-small-32-24b-instruct-q8_0)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44801839) · [2](https://news.ycombinator.com/item?id=44815446) · [3](https://news.ycombinator.com/item?id=46752256) · [4](https://news.ycombinator.com/item?id=46547302) · [5](https://news.ycombinator.com/item?id=46742667) · [6](https://news.ycombinator.com/item?id=46047519)
 - **Popularity:** 631 Hugging Face likes · 112,298 recent downloads · licence on record: apache-2.0
 
@@ -409,7 +409,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Weak at:** Weaker vision than Qwen3-VL.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
 - **Popularity:** 201 Hugging Face likes · 87,583 recent downloads · licence on record: apache-2.0
 
 ### mlx-vlm
@@ -434,7 +434,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Weak at:** Smaller ecosystem than Qwen; fewer GGUF/Ollama builds.
 - **What people say:** Praised as a fully open-data vision model that can point at and track things in images and video. One user found it promising for analyzing images that other models misread.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/Molmo2-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46463632) · [2](https://news.ycombinator.com/item?id=48715538) · [3](https://news.ycombinator.com/item?id=46291301)
 - **Popularity:** 201 Hugging Face likes · 60,748 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Molmo2 is a family of open vision-language models developed by the Allen Institute for AI (Ai2) that support image, video and multi-image understanding and grounding.” [source](https://huggingface.co/allenai/Molmo2-8B)

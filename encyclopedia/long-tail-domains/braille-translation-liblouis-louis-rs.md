@@ -100,7 +100,7 @@ No learned model beats the rule tables for forward translation, and the learned 
 - **Weak at:** The card calls it a research prototype, not a deployable assistive tool: trained on synthetic braille, it drops quality on human-written or OCR-recovered braille and can fall into repetition loops.
 - **Research note (no link, unverified):** Quantised GGUF builds have the most downloads among braille models on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B) · [Repo](https://github.com/AlanYWu/VisionBraille)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 24 recent downloads · licence on record: cc-by-nc-sa-4.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “This is a research prototype, not a deployable assistive tool.” [source](https://huggingface.co/Violet-yo/Vision-Braille-Qwen3-8B)
 

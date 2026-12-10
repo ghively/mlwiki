@@ -107,7 +107,7 @@ No open model that writes Verus proofs end to end with local weights, no Lean mo
 - **Weak at:** Maths-focused; users ask for evaluation parameters and tool use.
 - **What people say:** GitHub issues ask for miniF2F evaluation parameters, training scripts and tool use.
 - **Links:** [Hugging Face](https://huggingface.co/Goedel-LM/Goedel-Prover-V2-8B) · [Repo](https://github.com/Goedel-LM/Goedel-Prover-V2)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Discussion:** [1](https://github.com/Goedel-LM/Goedel-Prover-V2/issues/8)
 - **Popularity:** 202 GitHub stars · 29 Hugging Face likes · 7,922 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/Goedel-LM/Goedel-Prover-V2/issues/4)

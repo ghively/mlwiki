@@ -1,0 +1,287 @@
+{
+ "chunk": "new-lowcode-automation",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Tools that let people chain language-model calls, data sources and integrations into visual or declarative flows, which can run on one machine.",
+   "uses": [
+    "Routing an incoming message through a local model and a web lookup",
+    "Scheduled summaries of local files sent to a local model",
+    "Exposing a visual flow as an MCP tool for another agent",
+    "Event-driven automations that call a local Ollama server",
+    "Internal RAG chatbots with a document store"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Several mature platforms now run fully on one machine with a local model server such as Ollama or llama.cpp, typically in Docker. n8n, Flowise, Langflow and Dify cover the LLM-first case, and Node-RED, Windmill and Kestra cover general automation with model steps added. Most publish a visual editor, so flows can be shared as files. Release cadence is fast, and flows made in one version often need edits after an upgrade. Several projects pair a fair-code or source-available licence with a paid enterprise tier, so the open core and the licence need checking for each use.",
+   "gap": "Few of these tools set resource limits for local models, so the model server must be sized separately. Fair-code and modified-Apache terms (n8n, Dify) restrict some hosted or multi-tenant uses. Testing and version pinning of flows are weak in most tools, and exporting flows between platforms is not supported.",
+   "watch": [
+    "https://docs.n8n.io/",
+    "https://docs.flowiseai.com/",
+    "https://docs.langflow.org/",
+    "https://docs.dify.ai/en/getting-started/install-self-hosted/docker-compose",
+    "https://nodered.org/docs/",
+    "https://flows.nodered.org/",
+    "https://docs.windmill.dev/",
+    "https://kestra.io/docs/installation"
+   ],
+   "entries": [
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "n8n",
+     "org": "n8n GmbH",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Sustainable Use License (fair-code)",
+     "released": "2019-04",
+     "status": "active",
+     "does": "Node-based workflow automation with a large library of service integrations, a code node for custom logic, and LLM and agent nodes. It can be self-hosted with Docker and paired with a model server such as Ollama.",
+     "good_at": "Wiring business apps, webhooks and schedules into flows; mixing no-code nodes with short scripts; keeping data on the host it runs on.",
+     "weak_at": "The fair-code licence limits offering it as a paid hosted service, so it is not plain open source. Model serving is a separate process, so the flow engine alone does not make a local model run.",
+     "links": {
+      "home": "https://docs.n8n.io/"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Flowise",
+     "org": "FlowiseAI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (as stated by the project; the npm package points to a LICENSE.md file)",
+     "released": "2023-04",
+     "status": "active",
+     "does": "Drag-and-drop builder for LLM chains and agents, served as a Node.js web app that starts with one npm command. Its component library includes a ChatOllama chat-model node for local models.",
+     "good_at": "Quick prototyping of retrieval and agent flows on one machine; a documented ChatOllama node; running fully offline with local models and vector stores.",
+     "weak_at": "Complex flows become hard to read on a large canvas; the project's own component names change between major versions, so older flows can need edits.",
+     "links": {
+      "home": "https://docs.flowiseai.com/",
+      "repo": "https://github.com/FlowiseAI/Flowise"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Langflow",
+     "org": "Langflow project (langflow-ai)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-03",
+     "status": "active",
+     "does": "Python visual framework for building LLM apps as component graphs. Each flow can also be exposed as an MCP server, and it can connect to external MCP servers as a client.",
+     "good_at": "Exposing a visual flow as a tool for other agents over MCP; running locally with a single uv command; Python extensibility.",
+     "weak_at": "Release cadence is fast, so flows and components can break between versions; the Python dependency tree is large for a small machine.",
+     "links": {
+      "home": "https://docs.langflow.org/",
+      "repo": "https://github.com/langflow-ai/langflow"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Dify",
+     "org": "LangGenius",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Modified Apache-2.0 (Dify licence: running the web frontend as a multi-tenant service needs a commercial licence)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Self-hosted app platform for LLM apps, agents and RAG pipelines, with a visual workflow editor, a model-provider layer and an API for each app. The Community Edition is deployed with Docker Compose.",
+     "good_at": "A full stack in one deployment: workflows, knowledge base, API and a team admin UI.",
+     "weak_at": "The licence is not OSI-approved open source, and the project describes it as source-available with conditions. The full Docker stack is heavy for a laptop, and it needs several supporting services running.",
+     "links": {
+      "home": "https://docs.dify.ai/en/getting-started/install-self-hosted/docker-compose",
+      "repo": "https://github.com/langgenius/dify"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Node-RED",
+     "org": "OpenJS Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2013-09",
+     "status": "active",
+     "does": "Browser-based flow editor for event-driven wiring of nodes. It has a large public library of community nodes, and AI nodes can be added as ordinary packages.",
+     "good_at": "Event and sensor pipelines; running on small single-board computers; a long-established library of community nodes.",
+     "weak_at": "No built-in LLM workflow model; AI features depend on third-party packages whose maintenance varies. Flow JSON is hard to review in large diffs.",
+     "links": {
+      "home": "https://nodered.org/docs/"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "node-red-contrib-ollama",
+     "org": "community",
+     "kind": "library",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "A set of Node-RED nodes that send chat and generation requests to a local Ollama server from inside a flow.",
+     "good_at": "Calling a local Ollama model from an existing Node-RED flow without writing code.",
+     "weak_at": "Covers only the Ollama API; features follow the package's own release cycle, not Ollama's.",
+     "links": {
+      "home": "https://registry.npmjs.org/node-red-contrib-ollama"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Activepieces",
+     "org": "Activepieces",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT (core; enterprise features need a licence key)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Open-source automation platform with a visual flow builder, AI agent steps and an installer script, self-hosted with Docker or Kubernetes.",
+     "good_at": "Quick self-hosted install with a Docker option; a flow builder that mixes SaaS connectors and code.",
+     "weak_at": "Some features sit behind a licence key, so a fully open setup has limits. Local model support depends on the model server configured in the flow.",
+     "links": {
+      "home": "https://www.activepieces.com/docs"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Windmill",
+     "org": "Windmill Labs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Open-source core (AGPL-3.0 per upstream; not confirmed on a fetched page); windmill-cli is Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Code-first platform that runs scripts and workflows written in several languages, with a web UI built on top. The site describes it as open source and easy to self-host.",
+     "good_at": "Turning Python or TypeScript scripts into scheduled jobs and internal apps; Git-based collaboration.",
+     "weak_at": "Code-first, so it suits developers more than no-code users. LLM steps need a model server elsewhere.",
+     "links": {
+      "home": "https://docs.windmill.dev/",
+      "repo": "https://github.com/windmill-labs/windmill"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Kestra",
+     "org": "Kestra Technologies",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Declarative orchestration engine for data, AI and infrastructure pipelines, defined as YAML and run on a JVM with Docker, VM or JAR installs.",
+     "good_at": "Scheduled and event-triggered pipelines that include model calls; auditable YAML flows.",
+     "weak_at": "Not chat-first; building an LLM app means writing YAML steps. The JVM and the database add overhead on a small machine.",
+     "links": {
+      "home": "https://kestra.io/docs/installation",
+      "repo": "https://github.com/kestra-io/kestra"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Rivet (Ironclad)",
+     "org": "Ironclad",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "Visual graph editor for prompts, agents and tool calls, with a TypeScript core library that runs the same graphs in code.",
+     "good_at": "Designing prompt and agent graphs visually and running them from code.",
+     "weak_at": "The last core library release on npm is from mid-2025, so long-term upkeep is unclear; check before adopting.",
+     "links": {
+      "home": "https://rivet.ironcladapp.com/docs"
+     }
+    },
+    {
+     "footprint_gb": null,
+     "community_links": [],
+     "people_say": "",
+     "name": "Sim Studio (Sim)",
+     "org": "Sim",
+     "kind": "tool-app",
+     "params": "n/a",
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per the simstudio npm package; core licence not confirmed on a fetched page)",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Open-source agent workspace with a visual workflow canvas, integrations and model providers, which the site says can be self-hosted.",
+     "good_at": "Visual agent workflows with self-hosting on one machine.",
+     "weak_at": "The npm CLI package has not been released since mid-2025, so check the main project for activity before adopting.",
+     "links": {
+      "home": "https://www.sim.ai/"
+     }
+    }
+   ]
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "why": "No category covers visual LLM workflow builders and general automation platforms that run locally; the catalog has only ComfyUI-style node graphs for image work and Node-RED in a smart-home context."
+  }
+ ]
+}

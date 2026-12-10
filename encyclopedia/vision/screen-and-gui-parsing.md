@@ -167,7 +167,7 @@ No small permissively licensed model gives pixel-accurate grounding on desktop a
 - **Weak at:** No official quant; Q4 estimate unverified.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/xlangai/OpenCUA-32B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen2.5-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen2.5-VL-32B-Instruct](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen25-vl-32b-instruct)
 - **Popularity:** 29 Hugging Face likes · 258 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “OpenCUA models (OpenCUA-7B, OpenCUA-32B, and OpenCUA-72B) are end-to-end computer-use foundation models that can produce executable actions in the computer environments with great planning and grounding capabilities.” [source](https://huggingface.co/xlangai/OpenCUA-32B)
 

@@ -77,7 +77,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **Weak at:** Barely fits 16 GB, so context length is limited.
 - **Research note (no link, unverified):** It is the most-downloaded Drummer GGUF repo on the Hub, but the card has almost no discussion; the one thread is a language-settings failure report.
 - **Links:** [Hugging Face](https://huggingface.co/TheDrummer/Cydonia-24B-v4.3-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B (vision)](../vision/small-vision-language-models-image-chat.md#mistral-small-32-24b-vision)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Small 3.2 24B Instruct (vision)](../mid-size-single-job-llms/mid-size-vision-language-models.md#mistral-small-32-24b-instruct-vision)
 - **Popularity:** 116 Hugging Face likes · 174,974 recent downloads
 
 ### DRY and XTC samplers (llama.cpp / KoboldCpp)
@@ -208,7 +208,7 @@ There is no neutral, reproducible way to compare roleplay models; most evidence 
 - **Weak at:** The author says intelligence and problem solving are not the priority.
 - **What people say:** Users ask how it compares with the Rivermind-Lux 12B they use daily and plan to test it.
 - **Links:** [Hugging Face](https://huggingface.co/TheDrummer/Rocinante-X-12B-v1-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [mistralai/Mistral-Nemo-Instruct-2407](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407)
+- **Family** (as declared on Hugging Face): quantized from [Mistral Nemo Instruct 2407](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#mistral-nemo-instruct-2407)
 - **Discussion:** [1](https://huggingface.co/TheDrummer/Rocinante-X-12B-v1-GGUF/discussions/1)
 - **Popularity:** 47 Hugging Face likes · 42,150 recent downloads
 

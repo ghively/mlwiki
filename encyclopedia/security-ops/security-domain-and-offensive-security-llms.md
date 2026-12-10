@@ -46,7 +46,7 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **Weak at:** Dual-use content; licence label does not match the base model; maker claims safety constraints but behaviour is community-tuned.
 - **What people say:** One commenter asked how to run it locally inside Docker on an 8 GB M1 MacBook, and whether a more powerful machine was needed.
 - **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Cybersecurity-BaronLLM_Offensive_Security_LLM_Q6_K_GGUF)
-- **Family** (as declared on Hugging Face): quantized from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): quantized from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47088771)
 - **Popularity:** 400 Hugging Face likes · 5,779 recent downloads · licence on record: mit
 

@@ -54,7 +54,7 @@ No maintained, small, easily fine-tuned class-agnostic counter packaged for ONNX
 - **Weak at:** Misses or double-counts in very dense scenes; 8B means heavy hardware.
 - **Research note (no link, unverified):** Pointing-based counting is an advertised capability of the Molmo family; see the grounding category. Accuracy in very dense scenes is the open question.
 - **Links:** [Hugging Face](https://huggingface.co/allenai/MolmoPoint-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 32 Hugging Face likes · 4,621 recent downloads · licence on record: apache-2.0
 
 ### GeCo2

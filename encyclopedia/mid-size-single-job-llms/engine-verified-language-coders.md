@@ -122,7 +122,7 @@ No open small model for Unity C#, Unreal Blueprints or C++, shader languages, or
 - **Weak at:** No engine verification stated; reasoning base is older.
 - **Research note (no link, unverified):** Low download counts.
 - **Links:** [Hugging Face](https://huggingface.co/TorpedoSoftware/R1-Distill-Qwen-14B-Roblox-Luau)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-14B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-14b)
 - **Popularity:** 4 Hugging Face likes · 161 recent downloads · licence on record: mit
 
 ## Where to watch

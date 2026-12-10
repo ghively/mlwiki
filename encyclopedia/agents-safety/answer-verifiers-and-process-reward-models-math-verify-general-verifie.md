@@ -78,7 +78,7 @@ Few open PRMs are trained on long chain-of-thought traces from current reasoning
 - **Weak at:** Slow because it generates reasoning per step.
 - **Research note (no link, unverified):** Appears in PRM comparison papers.
 - **Links:** [Hugging Face](https://huggingface.co/GenPRM/GenPRM-7B)
-- **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-7B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+- **Family** (as declared on Hugging Face): fine-tuned from [DeepSeek-R1-Distill-Qwen-7B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#deepseek-r1-distill-qwen-7b)
 - **Popularity:** 6 Hugging Face likes · 121 recent downloads · licence on record: mit
 
 ### Granite-3.3-8B Math PRM v2

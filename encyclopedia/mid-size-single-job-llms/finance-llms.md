@@ -173,7 +173,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 - **Weak at:** Gated download; no independent evaluation; plain Q&A tuning rather than reasoning traces.
 - **Research note (no link, unverified):** Modest likes (17 and 50) and a few thousand downloads; three Hub demo Spaces exist.
 - **Links:** [Hugging Face](https://huggingface.co/OVHaiLLM/Qwen-Open-Finance-R-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 18 Hugging Face likes · 89 recent downloads · licence on record: apache-2.0
 
 ### QuantLib

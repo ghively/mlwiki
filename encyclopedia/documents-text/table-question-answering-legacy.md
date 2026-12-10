@@ -63,7 +63,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **Weak at:** Trained on a single fixed task and data distribution; check new schemas carefully and execute SQL in a read-only sandbox.
 - **Research note (no link, unverified):** Small but real interest (the 4B has double-digit likes); vendor-authored evaluation only.
 - **Links:** [Hugging Face](https://huggingface.co/distil-labs/distil-qwen3-4b-text2sql)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 13 Hugging Face likes · 42 recent downloads · licence on record: apache-2.0
 
 ### LLM writes pandas or SQL, you execute it (method)
@@ -152,7 +152,7 @@ No small open model reliably handles messy real-world spreadsheets (merged cells
 - **Weak at:** Chinese-heavy data; static knowledge; chat template quirks around the think tag; only community GGUFs.
 - **Research note (no link, unverified):** Community GGUF quants have appeared.
 - **Links:** [Hugging Face](https://huggingface.co/tablegpt/TableGPT-R1)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-8B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-8b)
 - **Popularity:** 11 Hugging Face likes · 58 recent downloads · licence on record: apache-2.0
 
 ### TableGPT2-7B

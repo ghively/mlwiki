@@ -64,7 +64,7 @@ Few pretrained open anomaly detectors exist outside TSPulse and MOMENT; zero-sho
 - **Weak at:** Only meter-style data; very new.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/EnergyFM/energy-tspulse)
-- **Family** (as declared on Hugging Face): fine-tuned from [TSPulse](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tspulse)
+- **Family** (as declared on Hugging Face): fine-tuned from [IBM Granite TSPulse r1](../security-ops/metric-anomaly-detection.md#ibm-granite-tspulse-r1)
 - **Popularity:** 46 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Energy-TSPulse is a domain-specific Time Series Foundation Model (TSFM) for energy meter data analytics, pretrained on large-scale real-world smart meter data from the EnergyBench corpus.” [source](https://huggingface.co/EnergyFM/energy-tspulse)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “It can be adapted to a variety of downstream energy analytics tasks, including anomaly detection, appliance classification, and missing value imputation.” [source](https://huggingface.co/EnergyFM/energy-tspulse)

@@ -1,0 +1,1023 @@
+{
+ "chunk": "new-general-llms",
+ "family": "General-purpose local LLMs",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "General-purpose small chat and reasoning LLMs (1-14B)",
+   "family": "General-purpose local LLMs",
+   "does": "Holds open-ended chat, writing, summarising and step-by-step reasoning in a model small enough for a laptop or desktop.",
+   "uses": [
+    "Drafting and editing emails, notes and short documents offline",
+    "Answering questions over pasted text with a local model",
+    "Working through maths or logic puzzles in a reasoning mode",
+    "Summarising meeting notes or long articles on a single machine",
+    "Serving a private chat assistant to a small team on one GPU"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Several families now cover the 1 to 14 billion parameter range with open weights: Qwen3 and Qwen3.5 (Apache-2.0), Gemma 4 (listed as Apache-2.0 on its Hugging Face card, where Gemma 3 used the Gemma terms), IBM Granite 4.0 (Apache-2.0) and OLMo 3 7B (Apache-2.0). A 4-bit GGUF build of a 4B to 9B model is a few gigabytes and runs on an ordinary laptop, while 12B to 14B builds need roughly 7 to 9 GB. Thinking-capable models such as Qwen3 can switch between a reasoning mode and a direct mode, and Phi-4-reasoning-plus and the DeepSeek-R1 distillations are built around long reasoning traces. Llama 3.1 and 3.2, Gemma 3 and Mistral Nemo are still common but have been succeeded in their families by newer releases. The 1 to 2 billion models (LFM2.5, Qwen3.5 2B, Gemma 4 E2B) trade depth for speed and low memory.",
+   "gap": "Licence traps: Llama 3.x uses the Llama Community Licence, which adds an acceptable-use policy and a large-user clause; Gemma 3 uses the Gemma Terms of Use and its Hugging Face files are gated; Ministral 8B is under the Mistral Research Licence, which does not cover commercial use without a separate agreement; LFM2 is under the LFM Open License. Distilled reasoning models carry the MIT label of the distilled weights but also the licence of their base model. Small models still lose accuracy on long multi-step tasks, and long context windows add memory on top of the weights.",
+   "watch": [
+    "Hugging Face model pages of Qwen, Google, Microsoft, IBM Granite, AI2, Liquid AI and Nous Research",
+    "Unsloth GGUF repositories, which usually publish quantised builds within days of a release",
+    "llama.cpp release notes for new architecture support"
+   ],
+   "entries": [
+    {
+     "name": "Qwen3-8B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A general dense chat model with a switch between a reasoning mode and a direct answer mode.",
+     "good_at": "Broad general chat, multilingual use and tool use at a modest memory cost.",
+     "weak_at": "Long reasoning traces are slow on weak hardware; newer families have since replaced it.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-8B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-14B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "The 14B dense member of Qwen3, with the same thinking and direct modes.",
+     "good_at": "More depth than the 8B model while still fitting a 12 GB or 16 GB card in 4-bit form.",
+     "weak_at": "Heavier than the 4B and 8B models; needs room for a long context.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-4B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A small dense Qwen3 model with thinking and direct modes.",
+     "good_at": "Runs on modest hardware and handles everyday chat and simple reasoning.",
+     "weak_at": "Shallower reasoning than the 8B and 14B models on hard problems.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-9B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "9.7B",
+     "footprint_gb": 5.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A newer dense Qwen3.5 chat model in the 9B size.",
+     "good_at": "Current general chat and reasoning in a single-GPU size; GGUF builds are widely available.",
+     "weak_at": "Newer architecture, so runtime support can lag behind older Qwen3 models.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-4B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "4.7B",
+     "footprint_gb": 2.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A small Qwen3.5 chat model for laptops.",
+     "good_at": "Fast everyday chat in a few gigabytes of memory.",
+     "weak_at": "Limited depth on long, multi-step problems.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.5-2B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "2.3B",
+     "footprint_gb": 1.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A very small Qwen3.5 model for low-memory machines.",
+     "good_at": "Light tasks such as rewriting, classification and short answers on modest hardware.",
+     "weak_at": "Weak on complex reasoning and long answers.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.5-2B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 E4B-it",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E4B (about 8B with per-layer embeddings)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "An instruction-tuned Gemma 4 model with an effective size near 4B, built for on-device use.",
+     "good_at": "Chat and light multimodal use in a few gigabytes; a small footprint for its class.",
+     "weak_at": "The effective-parameter design means quality is below a dense model of the same file size.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-E4B-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 E2B-it (GGUF)",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "E2B (about 5B with per-layer embeddings)",
+     "footprint_gb": 3.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "The smallest Gemma 4 instruction model, sized for low-memory devices and computers.",
+     "good_at": "Very low memory use for chat and short tasks.",
+     "weak_at": "Limited depth; long-form output is weaker than the larger members.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 4 12B-it",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "A 12 billion parameter instruction-tuned Gemma 4 model.",
+     "good_at": "A mid-size general model that fits a 12 GB or 16 GB card in 4-bit form.",
+     "weak_at": "Newer architecture; community tooling is still catching up in some runtimes.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-4-12B-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 4B-it",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "4.3B",
+     "footprint_gb": 2.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Gemma Terms of Use",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "An earlier small Gemma 3 instruction model with image input.",
+     "good_at": "Compact chat model with wide runtime support.",
+     "weak_at": "Succeeded by Gemma 4 in the same size class; licence is the Gemma terms, not an OSI licence.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-4b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 12B-it",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "12B",
+     "footprint_gb": 7.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Gemma Terms of Use",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "An earlier 12B Gemma 3 instruction model.",
+     "good_at": "Mid-size chat with broad runtime support.",
+     "weak_at": "Superseded by Gemma 4 12B; Gemma terms apply.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-12b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama 3.2 3B Instruct",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "3.2B",
+     "footprint_gb": 2.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3.2 Community License",
+     "released": "2024-09",
+     "status": "stale",
+     "does": "A small Llama 3.2 instruction model for on-device chat.",
+     "good_at": "Compact chat with very wide runtime and fine-tune support.",
+     "weak_at": "Older model; newer 3B to 4B models in this list are generally stronger for their size. Licence is custom.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Llama 3.1 8B Instruct",
+     "org": "Meta",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 4.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Llama 3.1 Community License",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "An 8 billion parameter Llama 3.1 instruction model.",
+     "good_at": "Mature chat model with the largest ecosystem of fine-tunes and guides.",
+     "weak_at": "Superseded in most respects by newer 7B to 9B models; the Llama licence applies.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Phi-4-reasoning-plus",
+     "org": "Microsoft",
+     "kind": "neural-model",
+     "params": "14.7B",
+     "footprint_gb": 9.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A 14B reasoning model tuned to produce long, checked reasoning traces before its answer.",
+     "good_at": "Mathematics and multi-step logic under an MIT licence.",
+     "weak_at": "Long reasoning output is slow; less suited to casual chat.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/microsoft/Phi-4-reasoning-plus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Nemo Instruct 2407",
+     "org": "Mistral AI with NVIDIA",
+     "kind": "neural-model",
+     "params": "12.2B",
+     "footprint_gb": 7.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "stale",
+     "does": "A 12B chat model from Mistral AI, released with NVIDIA, under Apache-2.0.",
+     "good_at": "Permissive licence and a 12B size that fits a 12 GB card in 4-bit form.",
+     "weak_at": "Older generation; newer models in the 12B to 14B range are generally preferred.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ministral 8B Instruct 2410",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 4.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Mistral Research License (MRL-0.1)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "An 8B edge-oriented instruction model from Mistral AI.",
+     "good_at": "Compact chat for local use on modest hardware.",
+     "weak_at": "Research-only licence: commercial use needs a separate agreement with Mistral AI.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Ministral-8B-Instruct-2410"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite 4.0 H Micro",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "3B (hybrid Mamba and transformer)",
+     "footprint_gb": 1.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A 3B hybrid model from IBM Granite 4.0 that mixes state-space and attention layers.",
+     "good_at": "Permissive licence, low memory use and lower memory growth on long inputs than a pure transformer of the same size.",
+     "weak_at": "Small model; hybrid architecture needs a runtime that supports it.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.0-h-micro"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite 4.0 Micro",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 2.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A 3B dense transformer from IBM Granite 4.0.",
+     "good_at": "Permissive licence and enterprise-oriented instruction following at a small size.",
+     "weak_at": "Limited depth on open-ended reasoning.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.0-micro"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SmolLM3-3B",
+     "org": "Hugging Face",
+     "kind": "neural-model",
+     "params": "3.1B",
+     "footprint_gb": 1.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A fully open 3B model with a reasoning mode and long context support, from the SmolLM team.",
+     "good_at": "Permissive licence and a small footprint with long-context support.",
+     "weak_at": "Smaller than the 7B to 14B models for hard reasoning.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OLMo 3 7B Instruct",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "7.3B",
+     "footprint_gb": 4.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A 7B instruction model in the OLMo 3 family, released with open training details.",
+     "good_at": "Apache-2.0 licence with published training information; suitable for research and private use.",
+     "weak_at": "Smaller models in other families are often stronger at chat for their size.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/allenai/Olmo-3-7B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OLMo 2 7B Instruct (1124)",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "7.3B",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "superseded",
+     "does": "The earlier 7B OLMo 2 instruction model with open training data and code.",
+     "good_at": "Permissive licence and transparent training documentation.",
+     "weak_at": "Superseded by OLMo 3; footprint not measured here.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/allenai/OLMo-2-1124-7B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LFM2-8B-A1B",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "8.3B mixture of experts (about 1B active)",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "LFM Open License v1.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A mixture-of-experts model that activates about 1 billion parameters per token.",
+     "good_at": "Fast token generation for its total size on CPU-class hardware.",
+     "weak_at": "Custom licence with use conditions; check the licence text before commercial use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-8B-A1B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LFM2.5-1.2B-Instruct",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "1.2B",
+     "footprint_gb": 0.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "LFM Open License v1.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A 1.2B instruction model in the LFM2.5 generation for devices with little memory.",
+     "good_at": "Very small footprint for chat, rewriting and extraction.",
+     "weak_at": "Limited reasoning depth; custom licence applies.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSeek-R1-Distill-Qwen-14B",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "14.8B",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (weights); base model licence also applies",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "A 14B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.",
+     "good_at": "Long chain-of-thought reasoning in a single-GPU size.",
+     "weak_at": "Verbose outputs; older generation compared with Qwen3 and Phi-4 reasoning models.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DeepSeek-R1-Distill-Qwen-7B",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "7.6B",
+     "footprint_gb": 4.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (weights); base model licence also applies",
+     "released": "2025-01",
+     "status": "stale",
+     "does": "A 7B model distilled from DeepSeek-R1 reasoning traces onto a Qwen2.5 base.",
+     "good_at": "Reasoning-style answers on a laptop-class GPU.",
+     "weak_at": "Verbose outputs and weaker general chat than newer small models.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hermes 4 14B",
+     "org": "Nous Research",
+     "kind": "neural-model",
+     "params": "14B",
+     "footprint_gb": 9.0,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A 14B fine-tune of a Qwen3 base with a hybrid reasoning style and a focus on steerable chat.",
+     "good_at": "Steerable instruction following and tool use under Apache-2.0.",
+     "weak_at": "Fine-tune of a base model, so inherits that model's limits; quality depends on the system prompt.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/NousResearch/Hermes-4-14B"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)",
+   "family": "General-purpose local LLMs",
+   "does": "Runs general chat, writing, coding help and reasoning in a 20 to 36 billion parameter model quantised to fit a 24 GB to 32 GB machine.",
+   "uses": [
+    "Long-form drafting and editing on a 24 GB GPU or a 32 GB unified-memory machine",
+    "Reviewing and explaining source code from a local repository",
+    "Multi-step analysis of long documents with a local model",
+    "Reasoning over maths or planning tasks in a thinking mode",
+    "Private question answering over an internal document store"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "This band is where mixture-of-experts models give the most capability per gigabyte: Qwen3-30B-A3B activates about 3 billion parameters per token, and its 4-bit GGUF file is about 18.6 GB. Dense models such as Qwen3-32B, OLMo 3.1 32B and Seed-OSS-36B fit as 4-bit builds of roughly 19 to 22 GB, which leaves little room for a long context on a 24 GB card. gpt-oss-20b ships natively quantised, and its 4-bit file is about 11.6 GB, so it is the lightest option here. Mistral Small 3.2 and Magistral Small (24B) are dense models at about 14 GB and are common choices for chat and reasoning. Gemma 3 27B is still used but has been succeeded in its family by Gemma 4. Several reasoning variants write long traces, which raise runtime token counts and memory use.",
+   "gap": "Footprints here are weights only: the context cache and runtime overhead add memory on top, so a 24 GB card has limited headroom with the 19 to 22 GB files. The Nemotron 3 Nano file size could not be read from the Hub, so its footprint is recorded as unknown. Licence traps: the NVIDIA Open Model License and the EXAONE AI Model License are custom terms with use conditions, Gemma 3 uses the Gemma Terms of Use, and most other entries are Apache-2.0 or MIT. Reasoning models can produce very long answers, which makes local responses slow on modest hardware.",
+   "watch": [
+    "Hugging Face model pages of Alibaba Qwen, OpenAI, Mistral AI, AI2, ByteDance Seed, Z.ai, LG AI Research and NVIDIA",
+    "Unsloth and bartowski GGUF repositories, which publish quantised builds for new releases",
+    "llama.cpp release notes for new architectures and mixture-of-experts support"
+   ],
+   "entries": [
+    {
+     "name": "Qwen3-30B-A3B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30.5B mixture of experts (3.3B active)",
+     "footprint_gb": 18.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A mixture-of-experts Qwen3 model with thinking and direct modes that activates about 3 billion parameters per token.",
+     "good_at": "Fast generation for its total size; the 4-bit file fits a 24 GB card with room for context.",
+     "weak_at": "Total weights still need the full memory; quality per token is below a dense 32B model.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-30B-A3B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-30B-A3B-Instruct-2507",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30.5B mixture of experts (3.3B active)",
+     "footprint_gb": 18.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "An updated non-thinking Qwen3 mixture-of-experts model from the 2507 release.",
+     "good_at": "Direct chat and instruction following without long reasoning traces.",
+     "weak_at": "Not a reasoning model; hard multi-step problems need the Thinking variant.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-30B-A3B-Thinking-2507",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "30.5B mixture of experts (3.3B active)",
+     "footprint_gb": 18.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "The reasoning-focused 2507 Qwen3 mixture-of-experts model that writes long thinking traces.",
+     "good_at": "Multi-step maths, planning and code reasoning on a 24 GB card in 4-bit form.",
+     "weak_at": "Long traces make responses slow; uses many tokens per answer.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3-32B",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "32.8B",
+     "footprint_gb": 19.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "A dense 32B Qwen3 model with thinking and direct modes.",
+     "good_at": "A capable general dense model that fits a 24 GB card in 4-bit form with a short context.",
+     "weak_at": "Heavy for a 24 GB card at long context; slower per token than the mixture-of-experts sibling.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3-32B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Gemma 3 27B-it",
+     "org": "Google",
+     "kind": "neural-model",
+     "params": "27.4B",
+     "footprint_gb": 16.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Gemma Terms of Use",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "A 27B instruction-tuned Gemma 3 model with image input.",
+     "good_at": "Mature chat model with broad runtime support.",
+     "weak_at": "Succeeded by Gemma 4 in this size band; Gemma terms apply and the Hugging Face files are gated.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/google/gemma-3-27b-it"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mistral Small 3.2 24B Instruct 2506",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 14.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "A 24B dense instruction model from Mistral AI with image input in some builds.",
+     "good_at": "Permissive licence and a dense 24B model that leaves room for context on a 24 GB card.",
+     "weak_at": "Dense models at this size are slower than the 3B-active mixture-of-experts options.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Magistral Small 2509",
+     "org": "Mistral AI",
+     "kind": "neural-model",
+     "params": "24B",
+     "footprint_gb": 14.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A 24B reasoning model from Mistral AI built on Mistral Small 3.2.",
+     "good_at": "Reasoning-style answers under Apache-2.0 at a size that fits a 24 GB card.",
+     "weak_at": "Reasoning traces add runtime cost; less suited to very short replies.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mistralai/Magistral-Small-2509"
+     },
+     "community_links": []
+    },
+    {
+     "name": "gpt-oss-20b",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "20.9B mixture of experts (3.6B active)",
+     "footprint_gb": 11.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (with OpenAI usage policy)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "An open-weight mixture-of-experts model with adjustable reasoning effort, released by OpenAI.",
+     "good_at": "Light memory use for the class; runs on a 16 GB machine with the weights alone.",
+     "weak_at": "Usage policy applies on top of Apache-2.0; output style differs from other open chat models.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/openai/gpt-oss-20b"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OLMo 3.1 32B Instruct",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "32.2B",
+     "footprint_gb": 19.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A 32B instruction model in the OLMo 3.1 release with open training details.",
+     "good_at": "Apache-2.0 licence and transparent training information at a 24 GB-class size.",
+     "weak_at": "Dense 32B model; heavy at long context on a 24 GB card.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/allenai/Olmo-3.1-32B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OLMo 3 32B Think",
+     "org": "Allen Institute for AI",
+     "kind": "neural-model",
+     "params": "32.2B",
+     "footprint_gb": 19.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "A 32B reasoning model from the OLMo 3 family.",
+     "good_at": "Long reasoning traces under Apache-2.0 with open training information.",
+     "weak_at": "Very long traces are slow; reasoning is not always needed for chat.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/allenai/Olmo-3-32B-Think"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Seed-OSS-36B-Instruct",
+     "org": "ByteDance Seed",
+     "kind": "neural-model",
+     "params": "36.2B",
+     "footprint_gb": 21.8,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "maintained",
+     "does": "A 36B dense instruction model with an adjustable thinking budget, released by ByteDance Seed.",
+     "good_at": "Permissive licence and long-context support in a 36B dense model.",
+     "weak_at": "At 21.8 GB for the 4-bit file, it leaves the least headroom in this list on a 24 GB card.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-4-32B-0414",
+     "org": "Zhipu AI (Z.ai)",
+     "kind": "neural-model",
+     "params": "32.6B",
+     "footprint_gb": 19.7,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "maintained",
+     "does": "A 32B dense bilingual chat and coding model from Z.ai.",
+     "good_at": "MIT licence and strong general chat and code writing in a 24 GB-class size.",
+     "weak_at": "Dense 32B model; newer Z.ai releases in this list are mixture-of-experts.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-4-32B-0414"
+     },
+     "community_links": []
+    },
+    {
+     "name": "EXAONE 4.0 32B",
+     "org": "LG AI Research",
+     "kind": "neural-model",
+     "params": "32B",
+     "footprint_gb": 19.3,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "EXAONE AI Model License (custom; not an OSI licence)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "A 32B bilingual Korean and English model with a hybrid reasoning mode.",
+     "good_at": "Korean and English chat and reasoning in a 24 GB-class size.",
+     "weak_at": "Custom licence with use conditions; check the current licence text before commercial use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NVIDIA Nemotron 3 Nano 30B-A3B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "31.6B mixture of experts (about 3B active)",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "NVIDIA Nemotron Open Model License",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A mixture-of-experts hybrid model from NVIDIA that activates about 3 billion parameters per token.",
+     "good_at": "Fast generation for its total size and open weights from a large vendor.",
+     "weak_at": "No 4-bit file size could be read from the Hub here, so the footprint is unknown; custom licence applies.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "General-purpose small chat and reasoning LLMs (1-14B)",
+   "family": "General-purpose local LLMs",
+   "why": "Small (1-14B) open chat and reasoning models were not in the catalog as their own category; the existing small-model categories cover tool calling, safety and specialist uses."
+  },
+  {
+   "name": "General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)",
+   "family": "General-purpose local LLMs",
+   "why": "The 20-36B general-purpose models that fit 24-28 GB at 4-bit were missing; the catalog only had them under tool use, OCR or judging categories."
+  }
+ ]
+}

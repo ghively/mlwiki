@@ -1,6 +1,6 @@
 # O
 
-472 entries. [All letters](../INDEX.md) · [families](../README.md)
+483 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Oasis 500M (Open-Oasis)](../robotics-games-simulation/world-models-and-interactive-video.md#oasis-500m-open-oasis) — World models and interactive video
 - [OBBDetection](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#obbdetection) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
@@ -60,10 +60,13 @@
 - [Olaf](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#olaf) — Music and audio embeddings / similarity
 - [Olaf (Overly Lightweight Acoustic Fingerprinting)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#olaf-overly-lightweight-acoustic-fingerprinting) — Audio fingerprinting
 - [Older open judges (JudgeLM, Skywork-Critic-Llama-3.1-8B, Patronus Lynx 8B)](../agents-safety/judges-and-reward-models.md#older-open-judges-judgelm-skywork-critic-llama-31-8b-patronus-lynx-8b) — Judges and reward models
+- [oletools](../security-ops/malware-and-file-scanning-static.md#oletools) — Malware and file scanning (static)
+- [Olive (olive-ai)](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#olive-olive-ai) — Microsoft Foundry Local and Windows on-device AI
 - [Olla](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#olla) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
 - [Ollama](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#ollama) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [Ollama](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#ollama) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Ollama](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#ollama) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [Ollama (registry and local server)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#ollama-registry-and-local-server) — Self-hosted model servers with built-in galleries
 - [Ollama (runtime and registry)](../ecosystems-hubs-catalogs/ollama-library.md#ollama-runtime-and-registry) — Ollama library
 - [Ollama (vision models)](../vision/small-vision-language-models-image-chat.md#ollama-vision-models) — Small vision-language models (image chat)
 - [Ollama hf.co direct pull](../ecosystems-hubs-catalogs/ollama-library.md#ollama-hfco-direct-pull) — Ollama library
@@ -73,6 +76,10 @@
 - [ollama-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#ollama-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [ollama-subtitle-translator](../long-tail-domains/subtitle-translation-and-matching.md#ollama-subtitle-translator) — Subtitle translation and matching
 - [Ollaya](../agents-safety/decision-pick-one-of-n-encoders.md#ollaya) — Decision / pick-one-of-N encoders
+- [OLMo 2 7B Instruct (1124)](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#olmo-2-7b-instruct-1124) — General-purpose small chat and reasoning LLMs (1-14B)
+- [OLMo 3 32B Think](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#olmo-3-32b-think) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
+- [OLMo 3 7B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#olmo-3-7b-instruct) — General-purpose small chat and reasoning LLMs (1-14B)
+- [OLMo 3.1 32B Instruct](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#olmo-31-32b-instruct) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Olmo-3-7B-Think](../mid-size-single-job-llms/small-math-reasoners.md#olmo-3-7b-think) — Small math reasoners
 - [Olmo-3.1-32B-Think (Q4_K_M)](../mid-size-single-job-llms/small-math-reasoners.md#olmo-31-32b-think-q4_k_m) — Small math reasoners
 - [olmOCR](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#olmocr) — Document-management AI (paperless pipelines)
@@ -128,6 +135,7 @@
 - [ONNX Model Zoo](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#onnx-model-zoo) — Vendor model zoos and edge-device catalogs
 - [ONNX Model Zoo](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#onnx-model-zoo) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [ONNX Runtime](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#onnx-runtime) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
+- [ONNX Runtime GenAI (onnxruntime-genai)](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#onnx-runtime-genai-onnxruntime-genai) — Microsoft Foundry Local and Windows on-device AI
 - [ONNX Runtime Web](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#onnx-runtime-web) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [ONNX Runtime Web (onnxruntime-web)](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#onnx-runtime-web-onnxruntime-web) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [onnx-wakeword](../speech-audio/wake-word-detection.md#onnx-wakeword) — Wake word detection
@@ -274,6 +282,7 @@
 - [OpenL3 and VGGish embeddings](../speech-audio/sound-event-tagging.md#openl3-and-vggish-embeddings) — Sound-event tagging
 - [OpenLID-v3](../documents-text/language-identification.md#openlid-v3) — Language identification
 - [OpenLIT](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#openlit) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [OpenLLM (BentoML)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#openllm-bentoml) — Self-hosted model servers with built-in galleries
 - [OpenLLMetry](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#openllmetry) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 - [OpenLRM (mix-large-1.1)](../vision/image-to-3d-single-object.md#openlrm-mix-large-11) — Image-to-3D (single object)
 - [OpenMath-Nemotron (1.5B, 7B, 14B)](../mid-size-single-job-llms/small-math-reasoners.md#openmath-nemotron-15b-7b-14b) — Small math reasoners
@@ -433,6 +442,7 @@
 - [ormbg (Open Remove Background Model)](../vision/background-removal-and-matting.md#ormbg-open-remove-background-model) — Background removal and matting
 - [Orpheus TTS 3B](../speech-audio/text-to-speech.md#orpheus-tts-3b) — Text-to-speech
 - [Orpheus TTS 3B](../tiny-tinyml-on-device/tiny-text-to-speech.md#orpheus-tts-3b) — Tiny text-to-speech
+- [Orpheus-FastAPI](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#orpheus-fastapi) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [Ory Hydra](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#ory-hydra) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Ory Keto](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#ory-keto) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [OS accessibility trees (AT-SPI, UI Automation, AXUIElement)](../vision/screen-and-gui-parsing.md#os-accessibility-trees-at-spi-ui-automation-axuielement) — Screen and GUI parsing
@@ -441,6 +451,7 @@
 - [OSMnx](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#osmnx) — Geocoding and routing (non-ML infrastructure)
 - [Oso (legacy open-source library)](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#oso-legacy-open-source-library) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [OSQP, Clarabel and SCS (convex solvers)](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#osqp-clarabel-and-scs-convex-solvers) — Constraint, SAT and optimisation solvers
+- [osquery](../security-ops/network-and-runtime-intrusion-detection.md#osquery) — Network and runtime intrusion detection
 - [osquery](../security-ops/host-intrusion-detection-and-file-integrity-monitoring-wazuh-ossec-fai.md#osquery) — Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)
 - [osquery](../security-ops/config-drift-detection.md#osquery) — Config drift detection
 - [OSRM](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#osrm) — Pathfinding and classic game AI

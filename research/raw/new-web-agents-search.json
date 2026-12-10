@@ -1,0 +1,570 @@
+{
+ "chunk": "new-web-agents-search",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Lets a program or a language model drive a real web browser or read web pages, either to carry out a task on a site or to gather sources for a written research report.",
+   "uses": [
+    "Filling in forms and clicking through a web workflow from a plain-language instruction",
+    "Turning a messy web page into clean Markdown for a local model to read",
+    "Extracting structured fields from pages that have no API",
+    "Running a planner that searches, reads several pages and writes a cited summary",
+    "Testing a web app by letting an agent follow the same steps a user would"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most of these tools drive a Chromium browser through Playwright or the Chrome DevTools Protocol and send the page to a language model that chooses the next action. Local use is practical when the model is served by a local runtime such as Ollama or llama.cpp, though many projects were built around hosted model APIs and their defaults still assume one. Deep-research style projects, which write a report from many searches, are common and usually pair a local model with a search backend such as SearXNG or DuckDuckGo. Activity is high: several projects shipped releases in the last months, and the interfaces change often. Reliability on real sites is the main trade-off, because bot defences, login walls and changing page layouts break scripted or model-driven steps. Scraping-only libraries such as Scrapling avoid the model entirely and are often the more dependable choice for fixed extraction jobs.",
+   "gap": "Small local models often struggle with long multi-step browser plans and with reading dense pages, so many workflows still need a larger model than the rest of a local stack. Anti-bot protection and CAPTCHAs are not solved locally. Licence traps: Skyvern's core is AGPL-3.0, so a modified network-served copy must publish its source; Firecrawl's core is AGPL-3.0 while its SDKs are MIT, and its self-hosted edition leaves out several hosted features. Several projects document hosted model providers first, so the local path needs checking for each tool.",
+   "watch": [
+    "https://pypi.org/project/browser-use/",
+    "https://registry.npmjs.org/@browserbasehq/stagehand",
+    "https://pypi.org/project/skyvern/",
+    "https://docs.crawl4ai.com",
+    "https://scrapling.readthedocs.io/en/latest/",
+    "https://docs.gptr.dev",
+    "https://playwright.dev"
+   ],
+   "entries": [
+    {
+     "name": "browser-use",
+     "org": "browser-use",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A Python library that lets a language model control a Chromium browser through its DevTools protocol, reading the page state and choosing actions in a loop.",
+     "good_at": "Ties the browser to a model in a few lines of Python and works with local Chrome as well as cloud browsers.",
+     "weak_at": "Results depend on the chosen model; small local models need more guidance and fail more often on long tasks.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/browser-use/browser-use",
+      "home": "https://pypi.org/project/browser-use/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stagehand",
+     "org": "Browserbase",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A TypeScript and Python SDK that mixes fixed Playwright code with natural-language actions, extraction and observation calls that a model resolves at run time.",
+     "good_at": "Lets a developer keep deterministic steps in code and use a model only where a page changes, which limits model calls.",
+     "weak_at": "Its natural-language calls need a configured language model; local-model setups are not covered in depth in the material checked here.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/browserbase/stagehand",
+      "home": "https://registry.npmjs.org/@browserbasehq/stagehand"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Skyvern",
+     "org": "Skyvern-AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A self-hostable workflow automation tool that uses a language model and computer vision to fill in and submit web forms across sites.",
+     "good_at": "Packages browser workflows with a visual interface and a server, so non-developers can run them; supports Ollama through LiteLLM.",
+     "weak_at": "Heavy to run (server, database and browser); the AGPL-3.0 licence applies to modified network-served copies; anti-bot measures are kept in the paid cloud edition.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/Skyvern-AI/skyvern",
+      "home": "https://pypi.org/project/skyvern/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Scrapling",
+     "org": "D4Vinci",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-10",
+     "status": "active",
+     "does": "A Python web scraping framework with adaptive element matching, fetchers for plain and browser-based requests, and a spider for crawling many pages.",
+     "good_at": "Fixed extraction jobs that do not need a model; re-finds elements after small page changes.",
+     "weak_at": "Not an autonomous agent; the user writes the extraction rules, and stealth features do not guarantee access to protected sites.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/D4Vinci/Scrapling",
+      "home": "https://scrapling.readthedocs.io/en/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Crawl4AI",
+     "org": "unclecode",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "An open-source crawler that renders pages in a headless browser and outputs clean Markdown or structured JSON for language-model pipelines.",
+     "good_at": "Turns many web pages into LLM-ready text in one run; cross-listed here because it is also a browser-driven research input.",
+     "weak_at": "Browser dependency makes it heavier than a plain HTML fetcher; licence could not be confirmed from the pages checked here.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/unclecode/crawl4ai",
+      "home": "https://docs.crawl4ai.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Firecrawl (self-hosted)",
+     "org": "Firecrawl",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A web crawling and scraping service that can be run on one's own machine with Docker and returns page content as Markdown or JSON for agents.",
+     "good_at": "Gives agents a single endpoint for crawling a site and getting clean content; the SDKs are MIT-licensed.",
+     "weak_at": "The self-hosted edition omits several hosted features (for example some anti-bot service, screenshots and the agent and browser products), and the AGPL-3.0 core applies to modified network-served copies.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/firecrawl/firecrawl",
+      "home": "https://docs.firecrawl.dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Playwright",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "A browser automation library for Chromium, Firefox and WebKit that most browser agents use as their control layer.",
+     "good_at": "Reliable, scriptable control of real browsers across three engines; the substrate under many agent projects.",
+     "weak_at": "It is a control library, not an agent: planning and the language model must be added by the project using it.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/microsoft/playwright",
+      "home": "https://playwright.dev"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nanobrowser",
+     "org": "Nanobrowser",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Chrome extension that runs several cooperating agents, a planner and a navigator, to carry out a task in the browser from a typed instruction.",
+     "good_at": "Runs inside the browser the user already uses and shows each step; the model is chosen by the user.",
+     "weak_at": "Quality depends on the configured model and on the site; not designed as a headless server.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/nanobrowser/nanobrowser",
+      "home": "https://chromewebstore.google.com/detail/imbddededgmcgfhfpcjmijokokekbkal"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LaVague",
+     "org": "LaVague (Mithril Security)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "A Python framework that turns natural-language instructions into Selenium or Playwright code, using a world model and an action engine.",
+     "good_at": "Early example of generating browser code from text; useful to study the design.",
+     "weak_at": "The latest PyPI upload checked is from mid-2024, so it may lag current browsers and models.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/lavague-ai/LaVague",
+      "home": "https://docs.lavague.ai/en/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GPT Researcher",
+     "org": "Assaf Elovic",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "An autonomous research agent that plans sub-questions, searches the web, reads sources and writes a cited report; it has a Python package and a web interface.",
+     "good_at": "Produces long cited reports from a single question; pluggable search and model settings.",
+     "weak_at": "Its default configuration assumes hosted model and search APIs; the PyPI listing shows no upload after 2024-10, so check the repository for current releases.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.gptr.dev",
+      "paper": "https://pypi.org/project/gpt-researcher/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Local Deep Research",
+     "org": "LearningCircuit",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Python research assistant that runs iterative searches and summarises results, aimed at running on local models through Ollama and a local SearXNG.",
+     "good_at": "Designed for a fully local stack and keeps sources with the report.",
+     "weak_at": "Output quality depends on the local model; setup needs both a model server and a search backend.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/LearningCircuit/local-deep-research",
+      "home": "https://pypi.org/project/local-deep-research/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Local Deep Researcher (ollama-deep-researcher)",
+     "org": "langchain-ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A LangGraph research assistant that loops between a local model and a web search tool, then writes a Markdown summary with the sources it used.",
+     "good_at": "Runs against a local model served by Ollama or LM Studio; default search is DuckDuckGo, which needs no key.",
+     "weak_at": "Licence and recent release activity were not confirmed from the material checked; the project is run through LangGraph Studio.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/langchain-ai/local-deep-researcher",
+      "home": "https://landscape.jimmysong.io/projects/local-deep-researcher/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "II-Researcher",
+     "org": "Intelligent-Internet",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "A Python framework for building search and research agents that plans queries, searches, and generates answers with citations.",
+     "good_at": "Open framework that mirrors the deep-research pattern in a small codebase.",
+     "weak_at": "The latest PyPI upload checked is from 2025-05; it depends on hosted model and search APIs in its documented setup.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/Intelligent-Internet/ii-researcher",
+      "home": "https://pypi.org/project/ii-researcher/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Runs a metasearch or own-index search service on a user's machine so that an agent or chat front end can get search results without a commercial search API.",
+   "uses": [
+    "Giving a local chat model live web results without sending queries to a commercial search provider",
+    "Feeding a deep-research agent a search tool that the user controls",
+    "Searching a private or intranet index with a peer-to-peer or self-crawled engine",
+    "Exposing search to an agent through the Model Context Protocol"
+   ],
+   "maturity": "mature",
+   "state_of_play": "SearXNG is the usual choice for a local search backend: it is a self-hosted metasearch engine that queries many public engines and returns JSON, and most agent projects, including Open WebUI, Vane and the local deep-research tools, accept a SearXNG URL. Several MCP servers wrap a SearXNG instance so an agent can call it as a tool. Vane, formerly Perplexica, is a self-hosted answering engine that uses SearXNG for retrieval and can use a local model through Ollama. YaCy and Marginalia and Stract are different: they run their own crawl and index rather than querying other engines. Whoogle proxies Google results but depends on scraping, which breaks when Google changes its pages. The practical trade-off is freshness and coverage versus effort: metasearch gives broad results with more moving parts, while a self-built index is narrower and needs storage and crawl time.",
+   "gap": "Upstream engines rate-limit or block self-hosted instances, so SearXNG results can be patchy without careful engine selection. Own-index projects (YaCy, Marginalia, Stract) need substantial disk and crawl time before they are useful for general queries. Licence traps: SearXNG, Marginalia and Stract are AGPL-3.0, so a modified instance offered to other users over a network must publish its source; YaCy is GPL-2.0-or-later. A public instance can see queries, so anonymity needs a private self-hosted deployment.",
+   "watch": [
+    "https://docs.searxng.org/",
+    "https://github.com/searxng/searxng",
+    "https://docs.openwebui.com/features/web-search",
+    "https://yacy.net/",
+    "https://marginalia.nu",
+    "https://stract.com"
+   ],
+   "entries": [
+    {
+     "name": "SearXNG",
+     "org": "SearXNG project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A self-hosted metasearch engine that queries many public search engines at once and returns results through a web page or a JSON API.",
+     "good_at": "The common backend that chat and agent tools call; can run in a small container without a GPU.",
+     "weak_at": "Results depend on upstream engines that may throttle or block the server; the AGPL-3.0 licence applies to modified network-served copies.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/searxng/searxng",
+      "home": "https://docs.searxng.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Vane (formerly Perplexica)",
+     "org": "ItzCrazyKns",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A self-hosted AI answering engine that searches the web through SearXNG and writes a cited answer, using either a local model via Ollama or a hosted model.",
+     "good_at": "Perplexity-style answers on a local stack; the project was renamed from Perplexica.",
+     "weak_at": "Depends on a working SearXNG instance and on the chosen model; the rename means older guides may name it Perplexica.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ItzCrazyKns/Vane",
+      "home": "https://korben.info/en/vane-perplexica-new-name.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "YaCy",
+     "org": "YaCy project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-or-later",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A peer-to-peer search engine that crawls and indexes pages on the user's own machine and can join a shared network, with an intranet mode for local files and servers.",
+     "good_at": "Keeps its own index so queries do not go to a third-party engine; can index internal HTTP, FTP and SMB resources.",
+     "weak_at": "General-web coverage depends on crawl time and peers; the index needs substantial disk; the peer network is not a fixed service.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/yacy/yacy_search_server",
+      "home": "https://yacy.net/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Whoogle Search",
+     "org": "benbusby",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A self-hosted proxy that returns Google results without ads or tracking by fetching and rewriting Google's pages.",
+     "good_at": "Simple to run as a container and gives Google-style results to a single user.",
+     "weak_at": "Depends on scraping Google, so it breaks whenever Google changes its markup or blocks the server; not a general API for agents.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/benbusby/whoogle-search",
+      "home": "https://pypi.org/project/whoogle-search/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Marginalia Search",
+     "org": "Marginalia Search",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "An independent search engine focused on the non-commercial web, with its own crawler and index, and a self-hostable build.",
+     "good_at": "Useful for finding small independent sites that general engines rank low; the code is open.",
+     "weak_at": "Full-scale indexing is heavy in storage and memory; a self-hosted instance covers a narrower slice of the web than a metasearch front end.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/MarginaliaSearch/MarginaliaSearch",
+      "home": "https://marginalia.nu"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Stract",
+     "org": "StractOrg",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "An open-source web search engine written in Rust, with its own crawler and index, that can be built and run locally.",
+     "good_at": "Independent index and a Rust codebase; a local build is possible for experiments.",
+     "weak_at": "The maintainers steer most users to the hosted service; running a full index locally needs significant resources; the licence was taken from third-party listings.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/StractOrg/stract",
+      "home": "https://stract.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-searxng",
+     "org": "ihor-sokoliuk",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Node.js Model Context Protocol server that exposes a SearXNG instance to an agent as a search tool with pagination and suggestions.",
+     "good_at": "Widely used general MCP wrapper; setup is a single environment variable pointing at the SearXNG URL.",
+     "weak_at": "Needs a running SearXNG instance; a public instance can log queries.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ihor-sokoliuk/mcp-searxng",
+      "home": "https://registry.npmjs.org/mcp-searxng"
+     },
+     "community_links": []
+    },
+    {
+     "name": "searxng-mcp (PyPI)",
+     "org": "Knuckles-Team",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A Python Model Context Protocol server for agents that searches through SearXNG, with optional agent-to-agent server mode.",
+     "good_at": "Python-native alternative to the Node wrapper for Python agent stacks.",
+     "weak_at": "Needs a running SearXNG instance; the feature set varies by release.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/searxng-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Farfalle",
+     "org": "rashadphz",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per third-party review; LICENSE file not checked)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A self-hosted Perplexity-style search app that gathers results and writes an answer, able to use a local model through Ollama and SearXNG.",
+     "good_at": "Fully local combination is possible with SearXNG and Ollama.",
+     "weak_at": "Some search providers in its default setup are cloud services; the local path needs deliberate configuration.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/rashadphz/farfalle",
+      "home": "https://medevel.com/farfalle/"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "why": "Browser-driven and web-research agents are not covered by existing agent, scraping or search categories; several are local-capable deep-research tools."
+  },
+  {
+   "name": "Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "why": "Self-hosted search backends that agents call (SearXNG, Vane/Perplexica, YaCy, own-index engines, MCP wrappers) have no category of their own."
+  }
+ ]
+}

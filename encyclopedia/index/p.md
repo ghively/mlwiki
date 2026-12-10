@@ -1,6 +1,6 @@
 # P
 
-706 entries. [All letters](../INDEX.md) · [families](../README.md)
+715 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [P-JiT 21K (Linum)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#p-jit-21k-linum) — Tiny / trainable text-to-image
 - [p0f](../security-ops/iot-device-fingerprinting.md#p0f) — IoT device fingerprinting
@@ -134,6 +134,7 @@
 - [Peach-9B-8k-Roleplay and Peach-2.0-9B-8k-Roleplay](../mid-size-single-job-llms/creative-writing-and-roleplay.md#peach-9b-8k-roleplay-and-peach-20-9b-8k-roleplay) — Creative writing and roleplay
 - [PedagogicalRL-Qwen3-8B (LoRA adapter)](../long-tail-domains/tutoring-and-question-generation.md#pedagogicalrl-qwen3-8b-lora-adapter) — Tutoring and question generation
 - [Pedalboard](../speech-audio/automatic-mixing-and-mastering.md#pedalboard) — Automatic mixing and mastering
+- [pefile](../security-ops/malware-and-file-scanning-static.md#pefile) — Malware and file scanning (static)
 - [PEFT (Parameter-Efficient Fine-Tuning)](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#peft-parameter-efficient-fine-tuning) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [PEGASUS (xsum, cnn_dailymail, large)](../documents-text/summarization.md#pegasus-xsum-cnn_dailymail-large) — Summarization
 - [Pelias](../documents-text/address-parsing-and-toponym-normalisation.md#pelias) — Address parsing and toponym normalisation
@@ -203,6 +204,7 @@
 - [Phi-4-multimodal-instruct (speech mode)](../speech-audio/speech-to-text-offline-transcription.md#phi-4-multimodal-instruct-speech-mode) — Speech-to-text (offline transcription)
 - [Phi-4-reasoning (14B)](../mid-size-single-job-llms/small-math-reasoners.md#phi-4-reasoning-14b) — Small math reasoners
 - [Phi-4-reasoning-plus](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#phi-4-reasoning-plus) — Competitive-programming reasoners (14B and under, RL-trained)
+- [Phi-4-reasoning-plus](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#phi-4-reasoning-plus) — General-purpose small chat and reasoning LLMs (1-14B)
 - [Phi-4-reasoning-vision (15B)](../vision/small-vision-language-models-image-chat.md#phi-4-reasoning-vision-15b) — Small vision-language models (image chat)
 - [Phi-Ground](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#phi-ground) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [Phikon and Phikon-v2](../science-bio-medical/pathology-and-histology-foundation-models.md#phikon-and-phikon-v2) — Pathology and histology foundation models
@@ -318,6 +320,7 @@
 - [pixelsprite canvas v2](../generation-image-3d-animation/pixel-art-and-sprites.md#pixelsprite-canvas-v2) — Pixel art and sprites
 - [pixelsprite canvas v3](../generation-image-3d-animation/pixel-art-and-sprites.md#pixelsprite-canvas-v3) — Pixel art and sprites
 - [PixelWave FLUX.1-dev](../generation-image-3d-animation/pixel-art-and-sprites.md#pixelwave-flux1-dev) — Pixel art and sprites
+- [Pixtral 12B](../mid-size-single-job-llms/mid-size-vision-language-models.md#pixtral-12b) — Mid-size vision-language models
 - [Pixtral 12B](../vision/small-vision-language-models-image-chat.md#pixtral-12b) — Small vision-language models (image chat)
 - [pke (Python Keyphrase Extraction)](../documents-text/keyword-and-keyphrase-extraction.md#pke-python-keyphrase-extraction) — Keyword and keyphrase extraction
 - [Pl@ntNet MobileNetV4 PlantCLEF 2024 models](../science-bio-medical/species-identification-photos-all-taxa.md#plntnet-mobilenetv4-plantclef-2024-models) — Species identification (photos, all taxa)
@@ -335,6 +338,7 @@
 - [planutils](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#planutils) — Classical AI planning (PDDL planners: Fast Downward)
 - [Platypus and jMetal / jMetalPy](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#platypus-and-jmetal--jmetalpy) — Evolutionary and black-box optimisation
 - [Playground v2.5](../generation-image-3d-animation/text-to-image-general.md#playground-v25) — Text-to-image (general)
+- [Playwright](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#playwright) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [Playwright MCP](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#playwright-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Pleias-RAG-350M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#pleias-rag-350m) — Tiny language models (100-600M)
 - [Plex Media Server markers (intro, credits, ads)](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#plex-media-server-markers-intro-credits-ads) — Media segment markers (intros, credits, ads)
@@ -521,6 +525,7 @@
 - [Provence (provence-reranker-debertav3-v1)](../documents-text/prompt-compression-and-context-pruning.md#provence-provence-reranker-debertav3-v1) — Prompt compression and context pruning
 - [Provence / open-provence](../retrieval-embeddings/rerankers.md#provence--open-provence) — Rerankers
 - [Prowl](../security-ops/secret-detection-in-code-and-logs.md#prowl) — Secret detection in code and logs
+- [ProxyAI](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#proxyai) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [PRX (Photoroom Experimental)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#prx-photoroom-experimental) — Tiny / trainable text-to-image
 - [PSCC-Net](../security-ops/image-forgery-localisation-and-tamper-detection-trufor-claim-photo-and.md#pscc-net) — Image forgery localisation and tamper detection (TruFor, claim-photo and receipt edit detection)
 - [PSD2Live](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#psd2live) — 2D puppet rigging (Live2D-style)
@@ -569,6 +574,7 @@
 - [PyCaret](../time-series-tabular-classic-ml/automl.md#pycaret) — AutoML
 - [pyccd (CCDC continuous change detection)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#pyccd-ccdc-continuous-change-detection) — Land cover, flood and change detection from satellite imagery
 - [pycma (CMA-ES)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#pycma-cma-es) — Evolutionary and black-box optimisation
+- [PyCoral library](../ecosystems-hubs-catalogs/luxonis-oak-and-coral-edge-tpu-model-zoos.md#pycoral-library) — Luxonis OAK and Coral Edge TPU model zoos
 - [pycox](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#pycox) — Survival analysis and time-to-event models (lifelines, scikit-survival)
 - [PyCrown](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#pycrown) — Tree crowns and aerial wildlife counting
 - [PydanticAI](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#pydanticai) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
@@ -618,9 +624,9 @@
 - [pynini and OpenGrm](../speech-audio/text-normalisation-inverse-text-normalisation-and-truecasing.md#pynini-and-opengrm) — Text normalisation, inverse text normalisation and truecasing
 - [pynogram](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#pynogram) — Puzzle solvers
 - [PYNQ](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#pynq) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
-- [PyOD](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#pyod) — Classic anomaly detection (isolation forest, LOF)
 - [PyOD](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#pyod) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
 - [PyOD](../security-ops/metric-anomaly-detection.md#pyod) — Metric anomaly detection
+- [PyOD](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#pyod) — Classic anomaly detection (isolation forest, LOF)
 - [Pyomo, PuLP, python-mip and JuMP (modelling layers)](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#pyomo-pulp-python-mip-and-jump-modelling-layers) — Constraint, SAT and optimisation solvers
 - [pyopenjtalk](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#pyopenjtalk) — Grapheme-to-phoneme and phonemizers
 - [pypdfium2](../documents-text/layout-and-table-structure-detection.md#pypdfium2) — Layout and table structure detection
@@ -683,10 +689,12 @@
 - [python-OBD](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#python-obd) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [Python-RVO2](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#python-rvo2) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
 - [python-ssdeep](../security-ops/fuzzy-and-similarity-hashing.md#python-ssdeep) — Fuzzy and similarity hashing
+- [python-tlsh](../security-ops/malware-and-file-scanning-static.md#python-tlsh) — Malware and file scanning (static)
 - [PythonRobotics](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#pythonrobotics) — Pathfinding and classic game AI
 - [PyTorch](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#pytorch) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [PyTorch Forecasting](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#pytorch-forecasting) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [PyTorch Forecasting](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#pytorch-forecasting) — Classic statistical forecasting (ARIMA, ETS, Theta)
+- [PyTorch FSDP (Fully Sharded Data Parallel, FSDP2 fully_shard)](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#pytorch-fsdp-fully-sharded-data-parallel-fsdp2-fully_shard) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [PyTorch Geometric (PyG)](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#pytorch-geometric-pyg) — Graph ML and graph foundation models
 - [PyTorch Geometric Temporal](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#pytorch-geometric-temporal) — Graph neural network libraries and toolkits
 - [PyTorch Hub](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#pytorch-hub) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
@@ -702,6 +710,7 @@
 - [PyTorch-Wildlife](../long-tail-domains/pet-breed-and-animal-pose.md#pytorch-wildlife) — Pet breed and animal pose
 - [PyTorch-Wildlife (discontinued, now SPARROW)](../science-bio-medical/camera-trap-wildlife-detection.md#pytorch-wildlife-discontinued-now-sparrow) — Camera-trap wildlife detection
 - [pytorch_tabular](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#pytorch_tabular) — Gradient-boosted trees for tables
+- [pyvene](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#pyvene) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [PyVRP](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#pyvrp) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [PyVRP and VROOM](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#pyvrp-and-vroom) — Constraint, SAT and optimisation solvers
 - [PyWavelets](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#pywavelets) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)

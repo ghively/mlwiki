@@ -100,7 +100,7 @@ No mature open model watches a long coding or computer-use session end to end on
 - **Weak at:** An April 2025 experimental 32B critic preceded it but is too large for 16 GB. Built for OpenHands-style trajectories and rubrics; classification head means you need vLLM's classify task, not a plain chat endpoint.
 - **Research note (no link, unverified):** Hub likes are low (about 10); the paper (Wang, Chen, Ji, Neubig) is the main source.
 - **Links:** [Hugging Face](https://huggingface.co/OpenHands/openhands-critic-4b-v1.0) · [Repo](https://github.com/OpenHands/software-agent-sdk) · [Paper](https://arxiv.org/abs/2603.03800)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 1,441 GitHub stars · 10 Hugging Face likes · 115 recent downloads · licence on record: mit
 - **When to use it, from the project's page** (picked by a model, not rewritten): “A 4B parameter critic model for evaluating AI agent trajectories, trained to predict behavioral rubrics and task success.” [source](https://huggingface.co/OpenHands/openhands-critic-4b-v1.0)
 

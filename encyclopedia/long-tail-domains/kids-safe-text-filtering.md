@@ -209,7 +209,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **Weak at:** Custom NVIDIA licence and Llama base; heavier than encoder classifiers.
 - **Research note (no link, unverified):** Used mainly in NVIDIA NeMo Guardrails stacks.
 - **Links:** [Hugging Face](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 27 Hugging Face likes · 9,188 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Llama-3.1-Nemotron-Safety-Guard-8B-v3 is a multilingual content safety model that moderates human-LLM interaction content and classifies user prompts and LLM responses as safe or unsafe.” [source](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3)
 
@@ -259,7 +259,7 @@ No open model tuned to age bands or to child-appropriate (rather than adult-mode
 - **Weak at:** Responsible-AI licence with use restrictions; 8B for a filter.
 - **What people say:** This text guard has no thread of its own; Hacker News reaction to Roblox's earlier open-sourced voice safety model split between interest and discomfort with always-on moderation of private speech, and commenters noted players invent evasion slang like 'go commit die'.
 - **Links:** [Hugging Face](https://huggingface.co/Roblox/Llama-3.1-8B-Instruct-RobloxGuard-1.0) · [Paper](https://arxiv.org/abs/2512.05339)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=40910304)
 - **Popularity:** 21 Hugging Face likes · 82 recent downloads · licence on record: openrail
 

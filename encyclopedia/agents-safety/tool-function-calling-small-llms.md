@@ -377,7 +377,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **Weak at:** Old Llama base; less used than Qwen or Gemma based tools.
 - **Research note (no link, unverified):** Over fifty likes on the Hub; the GGUF re-uploads have more downloads than the original.
 - **Links:** [Hugging Face](https://huggingface.co/Team-ACE/ToolACE-2-Llama-3.1-8B)
-- **Family** (as declared on Hugging Face): fine-tuned from [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)
+- **Family** (as declared on Hugging Face): fine-tuned from [Llama 3.1 8B Instruct](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#llama-31-8b-instruct)
 - **Popularity:** 53 Hugging Face likes · 287 recent downloads · licence on record: apache-2.0
 
 ### xLAM-2 (1B, 3B, 8B function-calling)
@@ -412,7 +412,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **Weak at:** Surpassed by Qwen3.5 4B and newer; limited upkeep.
 - **Research note (no link, unverified):** Jan-nano has hundreds of likes and a lot of third-party GGUF merges, which shows how popular a small MCP researcher was in mid-2025.
 - **Links:** [Hugging Face](https://huggingface.co/Menlo/Jan-nano) · [Home](https://huggingface.co/osmosis-ai/osmosis-mcp-4b)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-4B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#qwen3-4b)
 - **Popularity:** 510 Hugging Face likes · 1,057 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Jan-Nano is a compact 4-billion parameter language model specifically designed and trained for deep research tasks.” [source](https://huggingface.co/Menlo/Jan-nano)
 

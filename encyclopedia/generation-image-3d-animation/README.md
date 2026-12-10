@@ -1,6 +1,6 @@
 # Generation: image, 3D & animation
 
-47 categories · 664 entries · [all families](../README.md)
+48 categories · 673 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -51,3 +51,4 @@
 | [Neural style transfer](neural-style-transfer.md) | 12 | mature | Re-renders a content image in the look of a style image or style prompt (painting, anime, sketch) while keeping the content's structure. |
 | [Generated-image preference and reward scorers (PickScore, ImageReward, HPS)](generated-image-preference-and-reward-scorers-pickscore-imagereward-hp.md) | 11 | moving-fast | Scores how much people would prefer a generated image (often given the prompt), used to rank candidates, filter datasets and as the reward in RL fine-tuning of image models. |
 | [Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)](neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md) | 12 | early | Uses small neural networks or hand-tuned temporal shaders on a phone GPU to render fewer pixels or fewer frames and reconstruct the rest in real time. |
+| [Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)](local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md) | 9 | moving-fast | These are the applications people open to run image models on their own computer: a browser or desktop interface that loads checkpoints, LoRAs and control models, then runs text-to-image, image-to-image and inpainting jobs. |

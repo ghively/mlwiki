@@ -1,6 +1,6 @@
 # J
 
-83 entries. [All letters](../INDEX.md) · [families](../README.md)
+84 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [ja-address-ner-v1 and chinese-address-ner](../documents-text/address-parsing-and-toponym-normalisation.md#ja-address-ner-v1-and-chinese-address-ner) — Address parsing and toponym normalisation
 - [JA3](../security-ops/iot-device-fingerprinting.md#ja3) — IoT device fingerprinting
@@ -15,6 +15,7 @@
 - [JamSpell](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#jamspell) — Keyboard next-word prediction and autocorrect language models
 - [Jan](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#jan) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Jan](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#jan) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [Jan (desktop app and model hub)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#jan-desktop-app-and-model-hub) — Self-hosted model servers with built-in galleries
 - [Jan-Code-4B](../mid-size-single-job-llms/small-coding-agents.md#jan-code-4b) — Small coding agents
 - [Jan-nano and Osmosis-MCP-4B](../agents-safety/tool-function-calling-small-llms.md#jan-nano-and-osmosis-mcp-4b) — Tool / function calling small LLMs
 - [Jan-v1-edge](../tiny-tinyml-on-device/tiny-tool-callers.md#jan-v1-edge) — Tiny tool callers

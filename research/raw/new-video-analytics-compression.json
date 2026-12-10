@@ -1,0 +1,531 @@
+{
+ "chunk": "new-video-analytics-compression",
+ "family": "Vision",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)",
+   "family": "Vision",
+   "does": "Runs a chain of video decoding, neural inference, tracking and analytics stages over camera streams on one machine, usually as a GStreamer or similar graph.",
+   "uses": [
+    "running several detectors and a tracker over a set of RTSP camera feeds on one GPU",
+    "counting people or vehicles crossing zones in a live video stream",
+    "reading licence plates or attributes from detected crops on an edge box",
+    "decoding and inferring on Intel CPUs or NPUs for a low-power kiosk",
+    "re-encoding or restreaming processed video while running analytics"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Pipeline frameworks for streaming video are well established. NVIDIA DeepStream is built on GStreamer and is the usual choice on NVIDIA GPUs and Jetson boards; its documentation now describes parts of the SDK as open source since version 9.2, while the binary libraries stay proprietary. Savant is an open-source Python and YAML layer that runs on top of DeepStream. Intel's DL Streamer adds OpenVINO inference elements to GStreamer under an MIT licence. Roboflow Inference is a server for running vision models, with an Apache-2.0 core. Ingest and restreaming tools such as MediaMTX and go2rtc sit in front of these pipelines to handle camera protocols. Most local deployments combine one of the GStreamer-based frameworks with a separate ingest server.",
+   "gap": "Vendor SDKs tie performance to one hardware family, and the best-performing path on NVIDIA hardware depends on proprietary binaries. Model licences are a separate trap: several detector families that ship in these frameworks carry AGPL-3.0 or other restrictive terms, and Roboflow's own docs say commercial self-hosting of some models needs a separate licence. Cross-vendor pipelines that run the same graph on NVIDIA, Intel and AMD are still uncommon.",
+   "watch": [
+    "https://docs.nvidia.com/deepstream/9.2/llms.txt",
+    "https://docs.nvidia.com/deepstream/text/DS_Monorepo_FAQ.md",
+    "https://github.com/insight-platform/Savant",
+    "https://github.com/open-edge-platform/dlstreamer",
+    "https://inference.roboflow.com/",
+    "https://gstreamer.freedesktop.org/"
+   ],
+   "entries": [
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "NVIDIA DeepStream SDK",
+     "org": "NVIDIA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA proprietary for the binary libraries; some components open source from DeepStream 9.2 (see the monorepo FAQ)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A GStreamer-based SDK for multi-stream video inference on NVIDIA GPUs and Jetson boards, with reference applications and plugins.",
+     "good_at": "Many camera streams per GPU, hardware decode and encode, and a large library of sample applications.",
+     "weak_at": "Works only on NVIDIA hardware. Parts of the stack remain closed binaries, so behaviour cannot be fully inspected.",
+     "links": {
+      "home": "https://docs.nvidia.com/metropolis/deepstream/9.1/index.html"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Savant",
+     "org": "insight-platform",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "open source (licence text not confirmed from the project's own files)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A high-level Python framework that declares DeepStream pipelines in YAML and adds custom Python logic and a client SDK for feeding frames into a running module.",
+     "good_at": "Describing pipelines declaratively, with Python hooks for custom logic and Docker-based deployment on Jetson or data-centre GPUs.",
+     "weak_at": "Tied to DeepStream and its version matrix, so upgrades must follow that compatibility table.",
+     "links": {
+      "repo": "https://github.com/insight-platform/Savant",
+      "home": "https://sourceforge.net/projects/savant-ai"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "GStreamer",
+     "org": "GStreamer project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "LGPL",
+     "released": "unknown",
+     "status": "active",
+     "does": "The general-purpose multimedia graph framework that DeepStream, DL Streamer and many other analytics pipelines are built on.",
+     "good_at": "Wide codec and hardware-acceleration support across Linux, Windows, macOS and mobile, and bindings for Python and other languages.",
+     "weak_at": "Pipelines are verbose to write by hand, and debugging negotiation errors takes practice.",
+     "links": {
+      "home": "https://gstreamer.freedesktop.org/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Intel DL Streamer (Deep Learning Streamer)",
+     "org": "Intel (Open Edge Platform)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "npu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A GStreamer plugin set that runs OpenVINO inference inside media pipelines on Intel CPUs, GPUs and NPUs.",
+     "good_at": "Adds detection, classification and vision-language elements to ordinary GStreamer graphs on Intel hardware.",
+     "weak_at": "Best suited to Intel hardware. Older documentation describes an earlier Inference Engine setup that no longer matches current installs.",
+     "links": {
+      "repo": "https://github.com/open-edge-platform/dlstreamer",
+      "home": "https://docs.openedgeplatform.intel.com/2026.1/edge-ai-libraries/dlstreamer/elements/elements.html"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Roboflow Inference",
+     "org": "Roboflow",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 for the core; enterprise code is under a separate licence; model licences vary (some AGPL-3.0)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A self-hosted server and Python package that runs computer-vision models and multi-step workflows behind an HTTP API.",
+     "good_at": "Turning a trained model into a local endpoint with a workflow layer for detection, tracking and filtering.",
+     "weak_at": "Model licences differ from the code licence, so each model must be checked before commercial use. Some features need the Enterprise add-on.",
+     "links": {
+      "repo": "https://github.com/roboflow/inference",
+      "home": "https://inference.roboflow.com/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "supervision",
+     "org": "Roboflow",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A model-agnostic Python toolkit for loading detections, drawing annotations, filtering, counting in zones and evaluating results.",
+     "good_at": "Glueing detector output to tracking, zone counting and annotation without tying to one model family.",
+     "weak_at": "Utility code only: it does not decode video or run a model by itself.",
+     "links": {
+      "repo": "https://github.com/roboflow/supervision",
+      "home": "https://supervision.roboflow.com/latest/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Frigate NVR",
+     "org": "Frigate, Inc.",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT (the name and logo are trademarks)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A network video recorder that runs object detection on camera streams, using CPU, Coral, OpenVINO or NVIDIA detectors.",
+     "good_at": "Turning a set of IP cameras into a recorder with event detection, using a chosen detector backend.",
+     "weak_at": "Detector choice limits the models; only one detector family can be used for object detection at a time.",
+     "links": {
+      "home": "https://frigate.video/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "MediaMTX",
+     "org": "bluenviron",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (licence text not confirmed)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A media server and proxy that accepts and re-serves RTSP, RTMP, SRT, WebRTC and LL-HLS streams.",
+     "good_at": "Acting as the ingest and restream layer in front of an analytics pipeline.",
+     "weak_at": "Does not run analytics. Licence should be checked from the repository before redistribution.",
+     "links": {
+      "repo": "https://github.com/bluenviron/mediamtx",
+      "home": "https://mediamtx.org/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "go2rtc",
+     "org": "AlexxIT",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (per the project's Go package listing)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A single-binary stream hub that converts and restreams camera feeds over RTSP, WebRTC, HLS and MP4, with FFmpeg for codec conversion.",
+     "good_at": "Small footprint and many protocols in one binary, which suits an ingest step before inference.",
+     "weak_at": "Does not run neural inference. Transcoding through FFmpeg adds CPU load.",
+     "links": {
+      "repo": "https://github.com/AlexxIT/go2rtc",
+      "home": "https://go2rtc.org/"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Neural network pruning and knowledge-distillation toolkits (Torch-Pruning, NNI, Model Optimizer, TextBrewer)",
+   "family": "Neural networks and graph learning",
+   "does": "Makes a trained network smaller or cheaper to run by removing weights, channels, heads or layers, or by training a smaller student model to copy a larger teacher.",
+   "uses": [
+    "physically removing channels from a CNN so it runs faster on a laptop GPU",
+    "pruning attention heads and MLP width of a small language model before quantising it",
+    "distilling a large teacher classifier into a student that fits a phone or browser",
+    "searching for a cheaper architecture under a memory budget",
+    "applying a teacher-student loss to a fine-tuned NLP model with a few lines of config"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Structural pruning, which removes whole channels or heads so the saved model is genuinely smaller, is now handled by general libraries such as Torch-Pruning for PyTorch models. NVIDIA's Model Optimizer covers pruning (for example the Minitron recipe for language models), distillation and quantisation in one package and exports to TensorRT-LLM, TensorRT, vLLM and SGLang. Intel's Neural Compressor offers pruning and quantisation for CPU-first deployment. Distillation toolkits range from research-oriented configuration frameworks to LLM-focused tools such as Arcee's DistillKit. Several older toolkits such as TextBrewer and NNI have not seen recent releases, and Neural Magic's SparseML is now marked deprecated on PyPI. Unstructured one-shot methods for large language models, such as SparseGPT and Wanda, are published as methods with papers rather than as maintained general toolkits.",
+   "gap": "Pruned models usually need a distillation or fine-tuning pass to recover accuracy, and that step still needs a lot of compute. Many toolkits are tied to one framework or one vendor's runtime. Licence terms vary a lot between toolkits and between the papers' reference code, so the licence of each method's code should be checked before reuse.",
+   "watch": [
+    "https://pypi.org/project/torch-pruning/",
+    "https://github.com/VainF/Torch-Pruning",
+    "https://nvidia.github.io/Model-Optimizer/",
+    "https://intel.github.io/neural-compressor/",
+    "https://nni.readthedocs.io/en/stable/",
+    "https://docs.arcee.ai/"
+   ],
+   "entries": [
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Torch-Pruning",
+     "org": "VainF",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "A structural pruning library for PyTorch that builds a dependency graph so coupled layers, such as those joined by skip connections, are pruned together and the saved model is physically smaller.",
+     "good_at": "Pruning CNNs, vision transformers, detectors and some LLMs with one API, and saving a smaller architecture rather than a masked one.",
+     "weak_at": "Pruned models still need fine-tuning to recover accuracy. The dependency graph requires autograd to stay enabled while it is built.",
+     "links": {
+      "repo": "https://github.com/VainF/Torch-Pruning",
+      "home": "https://pypi.org/project/torch-pruning/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "NVIDIA Model Optimizer (ModelOpt)",
+     "org": "NVIDIA",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "A unified library for pruning, distillation, quantisation, sparsity and speculative decoding, with an mtp.prune API that includes the Minitron and Puzzletron pruning methods.",
+     "good_at": "Producing optimised checkpoints for TensorRT-LLM, TensorRT, vLLM and SGLang from PyTorch or ONNX models.",
+     "weak_at": "Strongest on NVIDIA GPUs and its own export targets. Pruning recipes for large models need a lot of compute for the recovery step.",
+     "links": {
+      "repo": "https://github.com/NVIDIA/Model-Optimizer",
+      "home": "https://nvidia.github.io/Model-Optimizer/",
+      "paper": "https://arxiv.org/abs/2408.11796"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Minitron pruning and distillation recipe",
+     "org": "NVIDIA",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (method described in a paper; code is in NVIDIA Model Optimizer)",
+     "released": "2024",
+     "status": "active",
+     "does": "Prunes width and depth of a language model using importance estimates, then recovers accuracy with knowledge distillation from the original model.",
+     "good_at": "Shrinking a larger language model to a smaller one while reusing much of its training.",
+     "weak_at": "Needs a distillation dataset and training compute; described as a recipe rather than a one-line command.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2408.11796",
+      "home": "https://nvidia.github.io/Model-Optimizer/guides/3_pruning.html"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Intel Neural Compressor",
+     "org": "Intel",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A toolkit for quantisation, pruning and distillation of models in PyTorch, TensorFlow and ONNX, aimed mainly at Intel hardware.",
+     "good_at": "CPU-oriented deployment, with recipes for low-precision and sparse models.",
+     "weak_at": "The project's own notes say GPU and AMD CPU support has limited testing.",
+     "links": {
+      "repo": "https://github.com/intel/neural-compressor",
+      "home": "https://intel.github.io/neural-compressor/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Microsoft NNI (Neural Network Intelligence)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2023-09",
+     "status": "stale",
+     "does": "An AutoML toolkit with pruning, quantisation, distillation and architecture search modules, plus hyperparameter tuning.",
+     "good_at": "Running several compression or search experiments with one configuration system.",
+     "weak_at": "The latest PyPI release dates from September 2023, so compatibility with newer PyTorch versions should be tested first.",
+     "links": {
+      "home": "https://nni.readthedocs.io/en/stable/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "TextBrewer",
+     "org": "HFL (project homepage)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-12",
+     "status": "stale",
+     "does": "A PyTorch knowledge-distillation toolkit for NLP models that trains a student from a teacher with configurable losses and intermediate-layer matching.",
+     "good_at": "Distilling BERT-style encoders into smaller students with a short configuration.",
+     "weak_at": "The latest PyPI release dates from 2020, so it predates current transformer libraries and recent distillation methods.",
+     "links": {
+      "home": "https://pypi.org/project/textbrewer/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "torchdistill",
+     "org": "Yoshitomo Matsubara (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A configuration-driven knowledge-distillation framework for PyTorch models that keeps teacher and student training settings in YAML files.",
+     "good_at": "Reproducing published distillation setups from configuration files, with logs and trained models provided by the project.",
+     "weak_at": "Framework learning curve from its configuration format; mostly vision-oriented examples.",
+     "links": {
+      "repo": "https://github.com/yoshitomo-matsubara/torchdistill",
+      "home": "https://pypi.org/project/torchdistill/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "DistillKit (Arcee AI)",
+     "org": "Arcee AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (a third-party index lists AGPL-3.0; the repository licence file was not confirmed)",
+     "released": "2024-08",
+     "status": "stale",
+     "does": "A toolkit for distilling large language models with online and offline workflows and logit compression.",
+     "good_at": "Distilling a larger instruct model into a smaller one with a small set of scripts.",
+     "weak_at": "Licence must be confirmed from the repository before use. No release evidence after 2024 was found in the sources read.",
+     "links": {
+      "repo": "https://github.com/arcee-ai/DistillKit",
+      "home": "https://docs.arcee.ai/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "SparseML (Neural Magic)",
+     "org": "Neural Magic (now part of Red Hat)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "superseded",
+     "does": "A library that applies sparsification and quantisation recipes to PyTorch and Keras models with a few lines of code.",
+     "good_at": "Reusing published recipes for sparse models that run on CPU runtimes.",
+     "weak_at": "Marked deprecated on PyPI, so new work should use a successor toolkit.",
+     "links": {
+      "repo": "https://github.com/neuralmagic/sparseml",
+      "home": "https://neuralmagic.com/"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "SparseGPT",
+     "org": "IST Austria (academic authors)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (method paper; reference code licence not confirmed)",
+     "released": "2023-01",
+     "status": "stale",
+     "does": "A one-shot method that removes weights from large language models layer by layer, using second-order information to choose which weights to zero.",
+     "good_at": "Pruning a large model to a sparse pattern without retraining it from scratch.",
+     "weak_at": "Mostly used as a research baseline. Its speed-up depends on sparse kernels in the runtime.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2301.00774"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "Wanda (pruning by weights and activations)",
+     "org": "community (academic authors)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "unknown (method paper; reference code licence not confirmed)",
+     "released": "2023-06",
+     "status": "stale",
+     "does": "A one-shot pruning method for large language models that scores each weight by its magnitude times the norm of its input activation, with no weight update.",
+     "good_at": "Fast pruning without a training step, with a simple scoring rule.",
+     "weak_at": "Unstructured sparsity needs runtime support to become faster; accuracy loss rises at high sparsity.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2306.11695"
+     }
+    },
+    {
+     "people_say": "",
+     "community_links": [],
+     "name": "LLM-Pruner",
+     "org": "community (academic authors)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown (paper; code licence not confirmed)",
+     "released": "2023-05",
+     "status": "stale",
+     "does": "A structural pruning method for large language models that removes coupled groups of weights and then recovers quality with a short fine-tune.",
+     "good_at": "Producing smaller dense models that keep the standard architecture.",
+     "weak_at": "Needs a recovery fine-tune. Newer structural methods have since been published.",
+     "links": {
+      "paper": "https://arxiv.org/abs/2305.11627"
+     }
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

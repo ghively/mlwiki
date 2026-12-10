@@ -130,7 +130,7 @@ No open, well-maintained small model that does citation-grounded legal question 
 - **Good at:** Step-by-step explanations, rubric-style judging, reasoning.
 - **Weak at:** Slow on Apple Silicon versus MoE; thinking mode costs tokens.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3-32B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3-32B](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#qwen3-32b)
 - **Popularity:** 104 Hugging Face likes · 60,856 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50449829) · [2](https://news.ycombinator.com/item?id=50110478)
 

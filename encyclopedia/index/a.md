@@ -1,6 +1,6 @@
 # A
 
-514 entries. [All letters](../INDEX.md) · [families](../README.md)
+520 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [A* Pathfinding Project](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#a-pathfinding-project) — Pathfinding and classic game AI
 - [A2M and Pianoscribe](../speech-audio/audio-to-midi-transcription.md#a2m-and-pianoscribe) — Audio-to-MIDI transcription
@@ -33,6 +33,7 @@
 - [acestep.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#acestepcpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [ACT (Action Chunking Transformer)](../robotics-games-simulation/robot-vision-language-action-policies.md#act-action-chunking-transformer) — Robot vision-language-action policies
 - [ACT (Action Chunking with Transformers)](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#act-action-chunking-with-transformers) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
+- [Activepieces](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#activepieces) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
 - [AdaCLIP](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#adaclip) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
 - [AdaFace (and CVLface toolkit)](../vision/face-recognition-and-clustering.md#adaface-and-cvlface-toolkit) — Face recognition and clustering
 - [Adafruit AHRS](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#adafruit-ahrs) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
@@ -108,6 +109,7 @@
 - [AI File Sorter](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#ai-file-sorter) — Bookmark and note auto-tagging
 - [AI music detector (spectral fakeprint, lofcz)](../speech-audio/audio-deepfake-and-ai-music-detection.md#ai-music-detector-spectral-fakeprint-lofcz) — Audio deepfake and AI-music detection
 - [AI Sprite Animation (Unity package)](../generation-image-3d-animation/sprite-animation.md#ai-sprite-animation-unity-package) — Sprite animation
+- [AI Toolkit for Visual Studio Code](../ecosystems-hubs-catalogs/microsoft-foundry-local-and-windows-on-device-ai.md#ai-toolkit-for-visual-studio-code) — Microsoft Foundry Local and Windows on-device AI
 - [ai-image-detector (lynote-ai)](../security-ops/image-and-video-deepfake-detection.md#ai-image-detector-lynote-ai) — Image and video deepfake detection
 - [AI-image-detector and sdxl-detector](../security-ops/image-and-video-deepfake-detection.md#ai-image-detector-and-sdxl-detector) — Image and video deepfake detection
 - [ai-image-detector-deploy (SwinV2)](../security-ops/image-and-video-deepfake-detection.md#ai-image-detector-deploy-swinv2) — Image and video deepfake detection
@@ -321,6 +323,7 @@
 - [APISR](../vision/image-upscaling-super-resolution.md#apisr) — Image upscaling (super-resolution)
 - [APKiD](../security-ops/android-app-malware-analysis.md#apkid) — Android app malware analysis
 - [Apktool](../security-ops/android-app-malware-analysis.md#apktool) — Android app malware analysis
+- [APOLLO (apollo-torch)](../neural-networks-and-graph-learning/distributed-and-memory-efficient-training-deepspeed-fsdp-accelerate-li.md#apollo-apollo-torch) — Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)
 - [Apollo (music restoration for lossy audio)](../speech-audio/audio-super-resolution-bandwidth-extension.md#apollo-music-restoration-for-lossy-audio) — Audio super-resolution (bandwidth extension)
 - [Apostate](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#apostate) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Apple Core ML gallery vision models (FastViT, MobileNetV2, ResNet-50, DeepLabV3, DETR-ResNet50 segmentation, YOLOv3)](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#apple-core-ml-gallery-vision-models-fastvit-mobilenetv2-resnet-50-deeplabv3-detr-resnet50-segmentation-yolov3) — Apple Core ML models and Foundation Models adapters
@@ -374,6 +377,7 @@
 - [Argus-ColQwen3.5 (2B / 4B / 9B)](../retrieval-embeddings/visual-document-retrieval.md#argus-colqwen35-2b--4b--9b) — Visual document retrieval
 - [Aria (aria-medium)](../generation-video-music-sound/text-to-midi-and-symbolic-music.md#aria-aria-medium) — Text-to-MIDI and symbolic music
 - [Aria (aria-medium-gen)](../generation-video-music-sound/live-music-jamming.md#aria-aria-medium-gen) — Live music jamming
+- [Aria (multimodal mixture-of-experts)](../mid-size-single-job-llms/mid-size-vision-language-models.md#aria-multimodal-mixture-of-experts) — Mid-size vision-language models
 - [Aria-AMT](../speech-audio/audio-to-midi-transcription.md#aria-amt) — Audio-to-MIDI transcription
 - [ARIMA / SARIMAX](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#arima--sarimax) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [Arize Phoenix](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#arize-phoenix) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
@@ -496,6 +500,7 @@
 - [AuxIVA and ILRMA blind source separation](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#auxiva-and-ilrma-blind-source-separation) — Target-speaker extraction and multi-speaker speech separation
 - [AV-HuBERT and MuAViC ports](../speech-audio/lip-reading.md#av-hubert-and-muavic-ports) — Lip reading
 - [AV-MossFormer2 target speaker extraction](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#av-mossformer2-target-speaker-extraction) — Target-speaker extraction and multi-speaker speech separation
+- [avante.nvim](../agent-frameworks-mcp-local-ai-apps/editor-and-ide-coding-assistants-for-local-models-continue-cline-roo-c.md#avantenvim) — Editor and IDE coding assistants for local models (Continue, Cline, Roo Code, Kilo Code, Tabby, llama.vscode, Zed)
 - [AVClass / AVClass2](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#avclass--avclass2) — Dynamic malware analysis and sandbox report classification
 - [AVES / AVEX (animal vocalization encoders) and BioLingual](../speech-audio/bioacoustics-birds-bats-wildlife.md#aves--avex-animal-vocalization-encoders-and-biolingual) — Bioacoustics (birds, bats, wildlife)
 - [AVES / AVEX animal vocalization encoders](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#aves--avex-animal-vocalization-encoders) — Underwater and marine passive acoustic monitoring
@@ -508,6 +513,7 @@
 - [AWN (adaptive wavelet network) and AMC-Net](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#awn-adaptive-wavelet-network-and-amc-net) — Radio-frequency signal classification for SDR (modulation recognition)
 - [AWQ (llm-awq)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#awq-llm-awq) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [Ax (Adaptive Experimentation Platform)](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#ax-adaptive-experimentation-platform) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
+- [Axelera Metis and Voyager SDK](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#axelera-metis-and-voyager-sdk) — Vendor model zoos and edge-device catalogs
 - [Axelera Metis and Voyager SDK](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#axelera-metis-and-voyager-sdk) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [AXERA bird classifier (NPU build)](../science-bio-medical/bird-photo-classification.md#axera-bird-classifier-npu-build) — Bird photo classification
 - [AXERA-TECH model zoo (AXERA-TECH on Hugging Face)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#axera-tech-model-zoo-axera-tech-on-hugging-face) — Other hardware-vendor edge model zoos

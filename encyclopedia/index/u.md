@@ -77,9 +77,9 @@
 - [UniDepth V2](../vision/metric-depth-estimation.md#unidepth-v2) — Metric depth estimation
 - [UniDepth V2 intrinsics head](../vision/single-image-camera-calibration.md#unidepth-v2-intrinsics-head) — Single-image camera calibration
 - [UniEval](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#unieval) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [UniFace](../security-ops/face-liveness-anti-spoofing.md#uniface) — Face liveness / anti-spoofing
 - [UniFace](../long-tail-domains/gaze-tracking.md#uniface) — Gaze tracking
 - [UniFace](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#uniface) — Facial landmarks, blendshapes, expression and blink detection
-- [UniFace](../security-ops/face-liveness-anti-spoofing.md#uniface) — Face liveness / anti-spoofing
 - [Unified Planning](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#unified-planning) — Pathfinding and classic game AI
 - [Unified Planning (AIPlan4EU)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#unified-planning-aiplan4eu) — Classical AI planning (PDDL planners: Fast Downward)
 - [UnifiedQA (T5)](../documents-text/extractive-question-answering-legacy.md#unifiedqa-t5) — Extractive question answering (legacy)

@@ -1,6 +1,6 @@
 # H
 
-288 entries. [All letters](../INDEX.md) · [families](../README.md)
+291 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
@@ -50,6 +50,7 @@
 - [HanLP](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#hanlp) — Classic NLP pipelines
 - [hansen-grooming-distilbert and PAN12-style detectors](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#hansen-grooming-distilbert-and-pan12-style-detectors) — Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
 - [HanziGen](../generation-image-3d-animation/font-generation.md#hanzigen) — Font generation
+- [Harbor](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#harbor) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Hark (zero-shot wake word)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#hark-zero-shot-wake-word) — Home Assistant add-ons and HACS
 - [HarmBench](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#harmbench) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
 - [HARNet / ssl-wearables (Oxford)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#harnet--ssl-wearables-oxford) — Human activity recognition (IMU)
@@ -63,6 +64,7 @@
 - [HassIL (Home Assistant Intent Language)](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#hassil-home-assistant-intent-language) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [HassIL and Home Assistant intents](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#hassil-and-home-assistant-intents) — Home Assistant add-ons and HACS
 - [HAT (Hybrid Attention Transformer)](../vision/image-upscaling-super-resolution.md#hat-hybrid-attention-transformer) — Image upscaling (super-resolution)
+- [Hatchet](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#hatchet) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Hate-speech and offensive-language classifiers (facebook, cardiffnlp, HateXplain, ToxiGen)](../documents-text/toxicity-and-profanity-detection.md#hate-speech-and-offensive-language-classifiers-facebook-cardiffnlp-hatexplain-toxigen) — Toxicity and profanity detection
 - [HaVen](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#haven) — Hardware description (Verilog/RTL) coders
 - [HawkEars](../speech-audio/bioacoustics-birds-bats-wildlife.md#hawkears) — Bioacoustics (birds, bats, wildlife)
@@ -94,6 +96,7 @@
 - [Heretic](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#heretic) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Hermes 3 and Hermes 4 (NousResearch)](../agents-safety/tool-function-calling-small-llms.md#hermes-3-and-hermes-4-nousresearch) — Tool / function calling small LLMs
 - [Hermes 4 14B](../general-purpose-local-llms/general-purpose-small-chat-and-reasoning-llms-1-14b.md#hermes-4-14b) — General-purpose small chat and reasoning LLMs (1-14B)
+- [Hermes Agent](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#hermes-agent) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
 - [hermes-skill-search](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#hermes-skill-search) — Tool and skill retrieval for agents
 - [HermesSim](../security-ops/binary-code-similarity-and-function-matching.md#hermessim) — Binary code similarity and function matching
 - [Hertz-dev](../speech-audio/small-audio-llms-and-speech-to-speech.md#hertz-dev) — Small audio LLMs and speech-to-speech

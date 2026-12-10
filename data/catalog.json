@@ -216021,6 +216021,675 @@
   }
  },
  "Agent frameworks, MCP & local AI apps": {
+  "Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)": {
+   "name": "Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)",
+   "does": "Harnesses, benchmark environments and run-recording tools that let a team run a tool-using agent on fixed tasks, record what it did and check the result.",
+   "uses": [
+    "Compare agent or model changes on the same fixed task set before shipping them",
+    "Run an agent's shell or browser actions inside containers so a failing run cannot touch the host",
+    "Test whether an agent can be tricked by hostile text in the data it reads",
+    "Score coding-agent patches with the official SWE-bench container checks",
+    "Keep run logs and traces so a failed trajectory can be replayed and inspected"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Agent evaluation has moved from single-prompt benchmarks to multi-step harnesses that run tools inside containers and log every action. Inspect AI from the UK AI Security Institute separates the model loop from sandboxes, and Harbor from the Terminal-Bench team runs third-party coding agents inside task containers. Software-engineering evaluation still relies on the official SWE task harness, with OpenHands providing a wrapper around it. AgentDojo is the most-cited open tool for prompt-injection evaluation of tool-calling agents, and it checks utility and attack outcomes against the environment state. Web and desktop environments such as BrowserGym, AppWorld, OSWorld and WebArena supply the state that agents act on, but each has its own setup and licence position. Trajectory tooling is thinner: trace platforms such as Arize Phoenix and Langfuse capture runs and support experiments, while most harnesses keep their own log formats.",
+   "gap": "No single open harness covers web, desktop, terminal and security tasks together, and each uses its own task format and container setup. Licence traps: Arize Phoenix is under Elastic-2.0, which bars offering it as a managed service; the licences of OSWorld, WebArena and Terminal-Bench were not confirmed on a loaded page; benchmark task data can carry terms separate from the code. Several tools lean on hosted model APIs or cloud sandboxes in their examples, and local OpenAI-compatible support was confirmed for none of them when checked. A common trajectory replay format was not found beyond each harness's own logs.",
+   "watch": [
+    "https://inspect.aisi.org.uk/",
+    "https://arxiv.org/abs/2506.07982",
+    "https://swebench.com",
+    "https://pypi.org/project/harbor/0.1.12/",
+    "https://agentdojo.spylab.ai"
+   ],
+   "source": "new-agent-eval-runtime",
+   "entries": [
+    {
+     "name": "Inspect AI",
+     "org": "UK AI Security Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Python framework that runs LLM and agent evaluations as tasks with solvers, scorers and sandboxes for the tools an agent calls.",
+     "good_at": "Sandboxed tool execution through pluggable sandboxes, with Docker built in and Kubernetes, Proxmox, Vagrant and cloud options; bridging of third-party agent frameworks.",
+     "weak_at": "Sandboxes other than built-in Docker need extra packages or infrastructure, and the cloud sandboxes need provider accounts.",
+     "people_say": "",
+     "links": {
+      "home": "https://inspect.aisi.org.uk/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AgentDojo",
+     "org": "ETH Zurich SPY Lab",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-06",
+     "status": "maintained",
+     "does": "Benchmark environment that tests whether tool-using agents finish tasks safely when the data they read contains hostile prompt injections.",
+     "good_at": "Utility and security checks are computed over the environment state rather than by another model, and the framework is built to take new tasks, attacks and defences.",
+     "weak_at": "The built-in tasks cover email, banking and travel style environments, so other domains need new code. A NIST fork adds an Inspect bridge.",
+     "people_say": "",
+     "links": {
+      "home": "https://agentdojo.spylab.ai",
+      "paper": "https://arxiv.org/abs/2406.13352",
+      "repo": "https://github.com/ethz-spylab/agentdojo"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "MIT",
+      "stars": 1095,
+      "updated": "2026-06-02"
+     }
+    },
+    {
+     "name": "tau2-bench",
+     "org": "Sierra Research",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (from a search snippet of the repository; not confirmed on a loaded page)",
+     "released": "2025-06",
+     "status": "maintained",
+     "does": "Simulation harness that runs a tool-using agent against a simulated user in airline, retail and telecom customer service domains, with policies, tools and scripted tasks.",
+     "good_at": "Clear domain structure of policy, tools and tasks, and a CLI with a result viewer.",
+     "weak_at": "The simulated user also needs a model, and the documented examples use hosted model names, so local OpenAI-compatible support was not confirmed. Results from versions below 1.0.1 are not comparable with later ones, and the successor project has been renamed in its README.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2506.07982",
+      "repo": "https://github.com/sierra-research/tau2-bench"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenHands benchmarks evaluation harness",
+     "org": "OpenHands",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Evaluation harness for the OpenHands coding agent that runs software-engineering task sets in containers, saves the agent output and passes it to the official evaluator of the SWE task harness.",
+     "good_at": "Joins agent runs to the official scoring step of the SWE task harness, with per-benchmark configuration.",
+     "weak_at": "Much of the documentation found was a third-party mirror, and the V0 and V1 layouts differ, so older guides may be out of date. Trajectory storage format docs were not found.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/openhands-ai/",
+      "repo": "https://github.com/OpenHands/benchmarks"
+     },
+     "community_links": []
+    },
+    {
+     "name": "SWE-bench harness",
+     "org": "SWE-bench project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Official Python evaluation harness that builds per-task containers and checks candidate code patches against each repository's tests. Tool only; this entry carries no scores.",
+     "good_at": "Reproducible container evaluation of model-written patches under the official procedure.",
+     "weak_at": "Needs Docker and a large amount of disk for the per-task images, and runs are slow on modest hardware.",
+     "people_say": "",
+     "links": {
+      "home": "https://swebench.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Harbor",
+     "org": "Terminal-Bench team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-11",
+     "status": "active",
+     "does": "Framework that runs third-party agents such as Claude Code, OpenHands and Codex CLI inside sandboxed task environments and collects the results.",
+     "good_at": "Listed as the official harness for Terminal-Bench 2.0, with local Docker runs and cloud sandbox providers selectable by a flag.",
+     "weak_at": "Package listings differ between versions and the official docs site was not reached from here, so the current interface may differ from what the listings describe.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/harbor/0.1.12/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Terminal-Bench",
+     "org": "Terminal-Bench team",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unknown (not confirmed on a loaded page)",
+     "released": "2026-01",
+     "status": "maintained",
+     "does": "Benchmark of hard command-line tasks in which an agent works in a container and a test script then checks the resulting state.",
+     "good_at": "Tasks come from real terminal work and are checked by container state rather than by a model's judgement.",
+     "weak_at": "Results depend on the agent, model and harness together, so one harness's numbers do not carry over to another. The licence and task-data terms were not confirmed.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2601.11868",
+      "home": "https://www.tbench.ai/news/announcement"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BrowserGym",
+     "org": "ServiceNow",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Gym-style Python environment that drives Chromium through Playwright and gives web agents multimodal observations and a standard action space.",
+     "good_at": "One interface for several web benchmarks, paired with AgentLab in the ServiceNow ecosystem; the paper says it is compatible with WebArena, MiniWoB and WebShop.",
+     "weak_at": "Needs Chromium and Playwright set up locally. WorkArena, which runs on this environment, is built on the ServiceNow platform.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/browsergym/",
+      "paper": "https://arxiv.org/pdf/2403.07718"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AppWorld",
+     "org": "Stony Brook NLP",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "maintained",
+     "does": "Controllable simulated world of apps and people in which coding agents act through app APIs to finish everyday tasks, reset between runs.",
+     "good_at": "Repeatable, controllable state that suits comparing agents on the same tasks.",
+     "weak_at": "Focused on API-driven agents rather than screen-based ones.",
+     "people_say": "",
+     "links": {
+      "home": "https://appworld.dev/",
+      "paper": "https://arxiv.org/abs/2407.18901"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arize Phoenix",
+     "org": "Arize AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Elastic-2.0 (source-available, not OSI open source)",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Self-hostable tracing and evaluation tool for LLM and agent applications, built on OpenTelemetry-style instrumentation, with datasets and experiments drawn from traces.",
+     "good_at": "Self-hosting with Docker Compose or Helm, and evaluation of runs captured as traces.",
+     "weak_at": "Elastic-2.0 bars offering it as a managed service, and a third-party comparison says online evaluations sit on the paid tier.",
+     "people_say": "",
+     "links": {
+      "home": "https://arize.com/docs/phoenix/",
+      "repo": "https://pypi.org/project/arize-phoenix/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Langfuse",
+     "org": "Langfuse",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT (Python SDK package metadata; server licence not checked here)",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Python SDK for tracing, datasets, experiments and LLM-as-a-judge evaluation, which talks to a Langfuse server that can be self-hosted.",
+     "good_at": "Tracing and evaluation experiments in one tool, with prompt management.",
+     "weak_at": "Running the self-hosted server is heavier than using the SDK alone, and that server's licence was not read.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/langfuse/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AgentOps",
+     "org": "AgentOps AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI classifier)",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Python SDK for recording and inspecting AI agent sessions, which PyPI describes as an observability and devtool platform for agents.",
+     "good_at": "Quick session recording and a dashboard view of agent runs.",
+     "weak_at": "Whether the service can run fully on a local machine was not confirmed, so treat it as cloud-first until checked. The last PyPI release is from 2025-08.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/agentops/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OSWorld",
+     "org": "XLANG Lab, University of Hong Kong and partners",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown (not confirmed on a loaded page)",
+     "released": "2024-04",
+     "status": "maintained",
+     "does": "Desktop environment on Ubuntu, Windows and macOS in which agents carry out open-ended computer tasks, each checked by its own execution script.",
+     "good_at": "Execution-based checks per task make results reproducible, and the project has since published updated and verified variants.",
+     "weak_at": "Each task needs a full virtual desktop, and some Google Drive tasks need manual setup according to the project's description.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2404.07972",
+      "home": "https://os-world.github.io"
+     },
+     "community_links": []
+    },
+    {
+     "name": "WebArena",
+     "org": "WebArena authors",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown (not confirmed on a loaded page)",
+     "released": "2023-07",
+     "status": "maintained",
+     "does": "Self-hosted set of four web applications in Docker containers (shopping, forums, code hosting and content management) with gym-style APIs for web agents.",
+     "good_at": "Reproducible self-hosted websites, and the project notes a machine image with the sites preinstalled.",
+     "weak_at": "Needs Docker and several site containers. Recent maintenance activity and the licence were not checked.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2307.13854v2",
+      "repo": "https://github.com/web-arena-x/webarena"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)": {
+   "name": "Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)",
+   "does": "Isolated places where an agent's generated code, shell commands or browser actions run, separated from the host by a container, a microVM or a process-level policy.",
+   "uses": [
+    "Run model-written Python or shell commands without giving them the host filesystem",
+    "Give a coding agent a disposable machine with its own kernel for each task",
+    "Keep state between code cells in a notebook-style agent session",
+    "Restrict what a coding CLI can write or reach on the network by default",
+    "Swap the execution backend of an agent framework between local, container and remote runs"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Running agent-written code in isolation is split between microVM runtimes and container-based sandboxes. Firecracker is the underlying monitor for several products, and newer open projects such as microsandbox, OpenSandbox and Arrakis wrap microVMs or containers behind SDKs. E2B publishes its core stack under Apache-2.0 for self-hosting, and the last open Daytona server release is AGPL-3.0 and no longer maintained. Containers remain the common default: Inspect, LLM Sandbox and the smolagents Docker executor all run code in Docker, and Podman and Kubernetes backends exist. Notebook-style execution relies on Jupyter kernels, but the kernel gateway package shows little recent release activity. Coding-agent CLIs ship their own host sandboxes, such as Codex on macOS, that restrict writes and network access rather than isolating a kernel.",
+   "gap": "Hosted-first projects make self-hosting hard to confirm: E2B self-hosting needs Linux with KVM and a Terraform-based cloud deployment. Licence traps: the Daytona server is AGPL-3.0, Open Interpreter's licence sources conflict, Arrakis is AGPL-3.0, and Nightona describes its own licence. Docker Sandboxes was left out because it is a Docker product whose open-source status was not confirmed. Pyodide, a browser WebAssembly runtime under MPL-2.0, was not added because no loading link was checked. No recent single-machine Firecracker tool was confirmed.",
+   "watch": [
+    "https://www.daytona.io/docs",
+    "https://open-sandbox.ai",
+    "https://developers.openai.com/codex/concepts/sandboxing",
+    "https://pypi.org/project/microsandbox/",
+    "https://pypi.org/project/e2b/"
+   ],
+   "source": "new-agent-eval-runtime",
+   "entries": [
+    {
+     "name": "E2B infrastructure (self-hosted runtime)",
+     "org": "E2B",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 for the runtime and control plane (per search summary of the project's open-source page); SDKs are MIT",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Sandbox infrastructure that starts Firecracker-based microVMs for agent code, with a control plane, snapshots and SDKs.",
+     "good_at": "Documented self-hosting path for teams with Linux hosts that expose KVM; Python and JavaScript SDKs.",
+     "weak_at": "The self-hosted stack is heavy: Terraform deployment, object storage, ClickHouse and Redis. Mirror pages disagree on which cloud is fully supported, so check the current repository before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/e2b/",
+      "repo": "https://github.com/e2b-dev/infra"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Daytona",
+     "org": "Daytona",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 for the last open server release (one source names GPL, which conflicts); Python and TypeScript SDKs are Apache-2.0",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Sandbox platform that creates development environments and agent sandboxes from container images and exposes them through a client SDK.",
+     "good_at": "Mature SDK surface, and Inspect and Harbor both list Daytona as a sandbox provider.",
+     "weak_at": "The public open-source repository is no longer maintained, and the AGPL-3.0 server terms apply to anyone who runs or changes it. The hosted service is the main path.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.daytona.io/docs",
+      "repo": "https://pypi.org/project/daytona/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nightona",
+     "org": "Nightona (community fork)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (self-described in its README)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Self-described community fork of the last open Daytona release, meant to keep the open server running.",
+     "good_at": "The README describes Docker Compose and Helm chart paths for running the full local stack.",
+     "weak_at": "Only its README was found, served through a CDN mirror, with no independent review, release history or third-party coverage. Check the repository before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://cdn.jsdelivr.net/gh/nightona-co/nightona@main/README.md"
+     },
+     "community_links": []
+    },
+    {
+     "name": "microsandbox",
+     "org": "superradcompany",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Runs untrusted code in lightweight microVMs built on libkrun, each with its own kernel, started from standard OCI images, with SDKs for several languages.",
+     "good_at": "Hardware-level isolation through KVM on Linux or Hypervisor.framework on macOS; ships an MCP server and agent skills for coding agents.",
+     "weak_at": "An earlier README labelled the project beta and warned of breaking changes, and no independent security audit was found.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/microsandbox/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenSandbox",
+     "org": "OpenSandbox project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Self-hosted control plane and SDKs that give agents isolated sandboxes for code, commands, files and browsers. The project describes itself as an Agentic AI Foundation project.",
+     "good_at": "Docker is the ready runtime and the project says Kubernetes is the scale path; SDKs cover Python, TypeScript, Java, Go, C# and a CLI.",
+     "weak_at": "The server package lists Kubernetes as planned rather than ready, so Docker is the tested path for now.",
+     "people_say": "",
+     "links": {
+      "home": "https://open-sandbox.ai",
+      "repo": "https://pypi.org/project/opensandbox/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LLM Sandbox",
+     "org": "vndee",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown (PyPI metadata does not state it; check the LICENSE file)",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Python library that runs LLM-generated code in disposable containers on Docker, Kubernetes or Podman backends.",
+     "good_at": "Choice of container backends and language support for Python, JavaScript, Java, C++ and Go according to its docs.",
+     "weak_at": "Container isolation shares the host kernel, unlike the microVM options in this category. The licence was not read.",
+     "people_say": "",
+     "links": {
+      "home": "https://vndee.github.io/llm-sandbox/",
+      "repo": "https://pypi.org/project/llm-sandbox/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Inspect sandbox plugins",
+     "org": "UK AI Security Institute",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT for Inspect core; plugin licences not checked",
+     "released": "2024-04",
+     "status": "active",
+     "does": "Sandbox layer of Inspect AI that runs an agent's shell and file tool calls inside Docker, Kubernetes, Proxmox, Vagrant or cloud sandboxes, with the evaluator outside the sandbox.",
+     "good_at": "Built-in Docker sandbox needs no extra package, and commands are issued from outside the sandbox, which the institute describes as its design.",
+     "weak_at": "The docs table marks Proxmox and Vagrant as not built in, and the cloud sandboxes (Daytona and Modal) need provider accounts.",
+     "people_say": "",
+     "links": {
+      "home": "https://inspect.aisi.org.uk/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Arrakis",
+     "org": "abshkbh (solo developer)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0 (per search summary)",
+     "released": "2025-04",
+     "status": "stale",
+     "does": "Self-hostable service that runs code and GUI sessions inside microVMs, with a REST API, a Python SDK and an MCP server.",
+     "good_at": "Snapshots and rollback of a running sandbox, including GUI state.",
+     "weak_at": "Sources disagree on the hypervisor (cloud-hypervisor versus Firecracker), and recent activity was not checked, so the status is provisional. The status is inferred from the lack of any recent release found, not from a checked release log.",
+     "people_say": "",
+     "links": {
+      "home": "https://ai.engineer/talks/arrakis-how-to-build-an-ai-sandbox-from-scratch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jupyter kernel gateway",
+     "org": "Jupyter project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "BSD (PyPI classifier; exact clause not read)",
+     "released": "2015-11",
+     "status": "stale",
+     "does": "Web server that starts Jupyter kernels and passes code execution requests from clients to them, which gives code agents stateful Python sessions.",
+     "good_at": "Familiar kernel model with state kept between cells, and it works with the standard Jupyter client libraries.",
+     "weak_at": "Not a security boundary: kernels run with the host's permissions unless they are wrapped in a container. The last PyPI release is from 2024-03.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/jupyter-kernel-gateway/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "smolagents executors",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown (PyPI metadata does not state it; check the LICENSE file)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Local Python executor for code written by smolagents agents, with optional E2B and Docker executors chosen through the executor_type setting.",
+     "good_at": "The same agent can run locally, in E2B or in Docker by changing one setting.",
+     "weak_at": "The docs say local execution carries inherent risk and that only remote options give robust isolation. Docs for different versions show different setup steps.",
+     "people_say": "",
+     "links": {
+      "home": "https://huggingface.co/docs/smolagents/en/reference/python_executors",
+      "repo": "https://pypi.org/project/smolagents/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open Interpreter",
+     "org": "Open Interpreter",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown: older sources say AGPL-3.0 for the Python project, and one 2026 review says the newer Rust codebase is Apache-2.0; not confirmed on a loaded page",
+     "released": "2023-08",
+     "status": "stale",
+     "does": "Chat tool that lets a language model write and run code on the local machine, with an optional safe mode that scans generated code.",
+     "good_at": "Works with local model servers and offers a safe mode that scans generated code using semgrep, with an option to stop automatic execution.",
+     "weak_at": "The docs call safe mode experimental with no safety guarantee and point to Docker for real isolation. The last PyPI release is from 2024-10.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.openinterpreter.com/safety/safe-mode"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Codex CLI sandbox",
+     "org": "OpenAI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (npm package metadata for the Codex CLI)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Sandbox built into the Codex CLI that limits file writes and network access by default; the official docs name Seatbelt on macOS, and the Linux mechanism is described differently across sources.",
+     "good_at": "The workspace-write mode keeps network access off until it is enabled in the config.",
+     "weak_at": "Linux mechanism and config format conflict between the mirrored docs pages, so confirm against the current official reference. This is a host policy, not a kernel boundary.",
+     "people_say": "",
+     "links": {
+      "home": "https://developers.openai.com/codex/concepts/sandboxing"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Firecracker",
+     "org": "AWS (open-sourced)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-11",
+     "status": "maintained",
+     "does": "Virtual machine monitor on KVM that boots lightweight microVMs and is the base of several agent sandbox products.",
+     "good_at": "Small device model with few emulated devices, which keeps the attack surface narrow.",
+     "weak_at": "Needs a Linux host with KVM and does not provide a sandbox API by itself, so products built on it need their own orchestration.",
+     "people_say": "",
+     "links": {
+      "home": "https://aws.amazon.com/fr/blogs/opensource/firecracker-open-source-secure-fast-microvm-serverless/"
+     },
+     "community_links": []
+    }
+   ]
+  },
   "Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)": {
    "name": "Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)",
    "does": "Python and TypeScript libraries that give a language model tools, memory, state and a control loop, so it can call functions, pass work between steps or agents, and keep going until a task is done.",
@@ -216777,6 +217446,730 @@
     }
    ]
   },
+  "Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)": {
+   "name": "Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)",
+   "does": "Gives LLM agents persistent memory across sessions by storing, summarising, linking and retrieving past interactions and facts, and by managing what is placed in the model context window.",
+   "uses": [
+    "Long-term recall of user preferences and facts across chat sessions",
+    "Keeping a long-running agent within a fixed context window by paging and summarising",
+    "Building a temporal knowledge graph of facts that change over time",
+    "Extracting and updating user profiles from conversations",
+    "Running background memory consolidation while the agent is idle"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Agent memory has moved from research prototypes to packaged libraries and servers in about two years. Letta, which grew out of the MemGPT paper, runs as a stateful agent server and can use local model servers such as Ollama. Cognee and Zep Graphiti both build knowledge graphs from text, and Cognee's official documentation describes a fully local setup with Ollama for generation and embeddings. mem0 and Memobase focus on extracting user facts and profiles from chats and expose them through an API. LangMem offers memory tools for LangGraph-style agents, while A-MEM and MIRIX are research systems whose code is published alongside papers. The field changes quickly: several projects renamed, split or added hosted tiers during 2025 and 2026, so version and licence checks have to be redone at each use.",
+   "gap": "Most libraries default to a hosted LLM or hosted embedding API, and local operation has to be configured by hand. Graphiti's default path calls OpenAI-style APIs, and its Ollama route comes from a community package rather than the main project. Licence statements are inconsistent across package indexes and repositories, and several entries here could not be confirmed from the project licence file. Evaluation claims in papers are self-reported and differ between sources, so no ranking is given. Memory quality depends heavily on the model that does extraction; small local models often fail at graph extraction or structured output.",
+   "watch": [
+    "Letta release notes",
+    "mem0 changelog",
+    "Graphiti releases",
+    "Cognee releases",
+    "LangMem releases",
+    "A-MEM paper revisions"
+   ],
+   "source": "new-agent-memory",
+   "entries": [
+    {
+     "name": "Letta (formerly MemGPT)",
+     "org": "Letta",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed (check the project LICENSE file)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Stateful agent framework and server that gives an agent editable core memory, archival memory and recall of its message history, with tools for the agent to manage its own memory.",
+     "good_at": "Persistent agents that remember across sessions and manage their own context window; a documented local mode and Ollama provider integration.",
+     "weak_at": "Setup has changed across versions (the memgpt command and the letta command differ), and the agent runtime is heavier than a plain memory library.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.letta.com",
+      "paper": "https://arxiv.org/abs/2310.08560",
+      "pypi": "https://pypi.org/project/letta/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mem0",
+     "org": "mem0ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed (a search listing says Apache-2.0; the PyPI record shows no licence field)",
+     "released": "2024-05",
+     "status": "active",
+     "does": "Memory layer that extracts facts from conversations, stores them in a vector store and optionally a graph store, and returns relevant memories on later queries.",
+     "good_at": "Simple add and search API for user memories, with a self-hosted open-source option documented by the project.",
+     "weak_at": "Graph features need LLMs with solid tool-calling; the official docs were not confirmed to cover Ollama, and third-party wrappers fill that gap.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.mem0.ai",
+      "pypi": "https://pypi.org/project/mem0ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Graphiti",
+     "org": "Zep",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (from secondary listings; the project LICENSE file was not opened)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Temporal knowledge graph library that builds an evolving graph of entities and facts from episodes of text, keeping validity times on each fact.",
+     "good_at": "Facts that change over time, with history kept rather than overwritten; the underlying paper describes the temporal design.",
+     "weak_at": "Default configuration calls hosted LLM and embedding APIs; a local Ollama route exists only through a community package, so it needs manual configuration.",
+     "people_say": "",
+     "links": {
+      "home": "https://help.getzep.com/graphiti/graphiti/overview",
+      "paper": "https://arxiv.org/abs/2501.13956",
+      "pypi": "https://pypi.org/project/graphiti-core/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cognee",
+     "org": "topoteretes",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (PyPI classifier)",
+     "released": "2024-03",
+     "status": "active",
+     "does": "Builds a semantic knowledge graph and vector index from documents and conversations, then answers queries by combining graph and vector retrieval.",
+     "good_at": "Official local guide for running generation and embeddings through Ollama with no API key; works with a local embedding model.",
+     "weak_at": "The docs warn that results depend heavily on the chosen local model, and some models produce compounding errors during graph construction; the API names changed between versions.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.cognee.ai/guides/local-ollama",
+      "pypi": "https://pypi.org/project/cognee/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangMem",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025",
+     "status": "maintained",
+     "does": "Prebuilt utilities for memory management: tools for an agent to write and search semantic and episodic memories, extraction of user profiles, and background memory processing.",
+     "good_at": "Fits agents built with the LangGraph ecosystem and separates hot-path memory writes from background consolidation.",
+     "weak_at": "Tied to the LangChain stack; the local-model path was not confirmed from the docs read, so it depends on which chat model the user wires in.",
+     "people_say": "",
+     "links": {
+      "home": "https://langchain-ai.github.io/langmem/",
+      "pypi": "https://pypi.org/project/langmem/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "A-MEM",
+     "org": "agiresearch (paper by Xu, Liang, Mei, Gao, Tan and Zhang)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "not confirmed",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Research memory system in which each new memory becomes a linked note, and new notes can update older notes, following a Zettelkasten-style organisation.",
+     "good_at": "Self-organising memory without predefined storage schema; the method is clearly described in the paper.",
+     "weak_at": "Research code rather than a packaged library; licence and model-compatibility details were not confirmed from the repository, which could not be opened here.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2502.12110",
+      "paper": "https://arxiv.org/abs/2502.12110"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MemOS",
+     "org": "MemTensor",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (PyPI record for the MemoryOS package)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Memory operating system for LLMs that treats plaintext, activation and parametric memory as schedulable resources behind one API.",
+     "good_at": "Broad scope covering several memory types, with the project stating compatibility with Ollama and Hugging Face models.",
+     "weak_at": "Wide scope makes it heavier to adopt; the performance claims in the paper are self-reported and were not independently checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://memos.openmem.net",
+      "paper": "https://arxiv.org/abs/2507.03724",
+      "pypi": "https://pypi.org/project/MemoryOS/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memobase",
+     "org": "memodb-io",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI record)",
+     "released": "2024-09",
+     "status": "maintained",
+     "does": "Backend for per-user memory that keeps a structured profile and an event timeline for each user, updated from batched chat buffers.",
+     "good_at": "Per-user profile and timeline design, with a client library and a self-hostable server.",
+     "weak_at": "Server-side setup is needed; local model support for profile extraction was not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/memobase/",
+      "pypi": "https://pypi.org/project/memobase/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MIRIX",
+     "org": "Mirix-AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (PyPI client record)",
+     "released": "2025-07",
+     "status": "maintained",
+     "does": "Multi-agent memory system with six memory types and a manager agent per type, plus a chat agent for querying the stored memories.",
+     "good_at": "Explicit split of memory into core, episodic, semantic, procedural, resource and knowledge-vault stores.",
+     "weak_at": "Several agents means several model calls per memory update; local-model operation was not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.mirix.io",
+      "paper": "https://arxiv.org/abs/2507.07957",
+      "pypi": "https://pypi.org/project/mirix/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Second Me",
+     "org": "Mindverse",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (from a search listing; the project LICENSE file was not opened)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Personal memory system that builds a model of a user's knowledge and style from their data, run as a local app.",
+     "good_at": "Designed to run on the user's own machine with local model deployment; the paper describes the memory design.",
+     "weak_at": "Some features are described as being integrated into the open-source code gradually, so the public code may lag the paper; hardware needs were not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2503.08102",
+      "paper": "https://arxiv.org/abs/2503.08102"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memoripy",
+     "org": "caspianmoon",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI classifier)",
+     "released": "2024-11",
+     "status": "stale",
+     "does": "Context-aware memory manager with short-term and long-term memory stores for interactive applications.",
+     "good_at": "Small, MIT-licensed library whose package description names both OpenAI and Ollama APIs.",
+     "weak_at": "Last PyPI release is from late 2024, so compatibility with current Python and model servers is uncertain.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/memoripy/",
+      "pypi": "https://pypi.org/project/memoripy/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memary",
+     "org": "kingjulio8238",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI classifier)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "Long-term memory layer for autonomous agents, storing past interactions and entity relations for later retrieval.",
+     "good_at": "Simple MIT-licensed design aimed at agents that accumulate knowledge over time.",
+     "weak_at": "Last PyPI release is from May 2024 and no local-model integration was confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/memary/",
+      "pypi": "https://pypi.org/project/memary/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sleep-time compute",
+     "org": "Letta and UC Berkeley researchers",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "n/a (method described in a paper)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Technique in which an agent reasons over its stored context while idle, so less reasoning is needed at query time.",
+     "good_at": "Lowers per-query compute when user queries are predictable from stored context; Letta ships it as sleep-time agents.",
+     "weak_at": "Benefit depends on how predictable queries are; secondary write-ups give differing figures, so the paper should be read directly.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2504.13171",
+      "paper": "https://arxiv.org/abs/2504.13171"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Rolling summary buffer and recursive summarisation",
+     "org": "classical technique (MemGPT paper describes recursive summaries)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "n/a (technique)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Keeps the newest messages verbatim and replaces older turns with a running summary so the conversation fits a fixed context window.",
+     "good_at": "Simple, model-agnostic and cheap; works with any local chat model.",
+     "weak_at": "Lossy: details dropped from the summary cannot be recovered, and summary quality depends on the model.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2310.08560",
+      "paper": "https://arxiv.org/abs/2310.08560"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Retrieval over chat history (RAG for memory)",
+     "org": "classical technique (Lewis et al. retrieval-augmented generation)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "n/a (technique)",
+     "released": "2020",
+     "status": "active",
+     "does": "Stores past messages or notes as chunks with embeddings and retrieves the most similar ones into the prompt when needed.",
+     "good_at": "Scales to large histories and works with any local embedding model served by Ollama or llama.cpp.",
+     "weak_at": "Retrieval misses facts that are phrased differently or spread across many chunks, and it does not update stored facts on its own.",
+     "people_say": "",
+     "links": {
+      "home": "https://arxiv.org/abs/2005.11401",
+      "paper": "https://arxiv.org/abs/2005.11401"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)": {
+   "name": "Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)",
+   "does": "Defines how agents find each other and exchange tasks (A2A, ACP, ANP, LMOS, AGNTCY), and how agent backends stream events to user interfaces (AG-UI) or to code editors (Agent Client Protocol).",
+   "uses": [
+    "Letting agents built with different frameworks hand tasks to one another",
+    "Streaming agent progress, tool calls and approval requests to a chat or web front end",
+    "Connecting a local coding agent to an editor such as Zed or a JetBrains IDE",
+    "Publishing an agent's capabilities so other agents can discover it",
+    "Adding identity and encryption between agents that run on different machines"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "A2A, under the Linux Foundation, has become the most common agent-to-agent specification, and IBM's ACP has been merged into it. AG-UI is the leading open event protocol between an agent backend and a user interface, with SDKs in Python and TypeScript. The Agent Client Protocol from Zed is the editor-to-agent standard and already has SDKs in several languages. ANP, LMOS and AGNTCY's OASF cover identity, routing and schemas, and each has a smaller user base. These protocols operate above the model, so they run on any local model server, but none of the material found confirmed direct support for Ollama, llama.cpp or vLLM by name. MCP connects an agent to tools and data, while these protocols connect agents to each other, to users and to editors.",
+   "gap": "No single protocol covers identity, discovery, task exchange and UI events together, and the parts are not yet tested against each other. Licence traps: NLWeb and the IBM ACP SDK have licences that were not confirmed, the Agent Client Protocol Python SDK lists no licence, and ANP sources disagree between Apache-2.0 and MIT. Agent Name Service is a proposal and an Internet-Draft, with no confirmed code release.",
+   "watch": [
+    "https://a2a-protocol.org/",
+    "https://zed.dev/acp",
+    "https://arxiv.org/html/2508.00007v1",
+    "https://datatracker.ietf.org/doc/html/draft-narajala-courtney-ansv2",
+    "https://datatracker.ietf.org/doc/html/draft-cui-ai-agent-discovery-invocation-01",
+    "agents.json (Wildcard), an early API-description specification with no confirmed licence"
+   ],
+   "source": "new-agent-protocols",
+   "entries": [
+    {
+     "name": "Agent2Agent (A2A) protocol",
+     "org": "Linux Foundation A2A project (contributed by Google)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "Open specification for agents to discover each other, exchange tasks and stream results over HTTP, using agent cards that describe capabilities.",
+     "good_at": "Neutral governance under the Linux Foundation and wide adoption by cloud platforms; IBM ACP merged into it.",
+     "weak_at": "A specification, not a runtime: you still choose an agent framework and a model server. Security and identity details depend on each implementation.",
+     "people_say": "",
+     "links": {
+      "home": "https://a2a-protocol.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "a2a-sdk (A2A Python SDK)",
+     "org": "A2A project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the Linux Foundation project announcement; the PyPI licence field is empty)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Python server and client library for the A2A protocol, so a local agent can expose an A2A endpoint or call remote A2A agents.",
+     "good_at": "Runs fully on a laptop, no hosted service needed; maintained alongside the specification.",
+     "weak_at": "Licence shown on the package page is blank, so check the repository before redistributing. Local model use is not part of the SDK itself.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/a2a-sdk/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "@a2a-js/sdk (A2A JavaScript SDK)",
+     "org": "A2A project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-06",
+     "status": "active",
+     "does": "TypeScript and JavaScript server and client library for A2A agents.",
+     "good_at": "Same protocol surface as the Python SDK, so mixed-language agent teams can talk to each other.",
+     "weak_at": "Smaller community footprint than the Python package in what the public registry shows.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/@a2a-js/sdk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AG-UI protocol (ag-ui-protocol Python SDK)",
+     "org": "CopilotKit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (per the project's npm package and summary)",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Event-stream protocol between an agent backend and a user interface: text, tool calls, state changes and requests for human input are sent as one ordered JSON event sequence over HTTP.",
+     "good_at": "Framework-agnostic: the event stream can sit in front of different agent frameworks, and it is designed to work alongside MCP and A2A.",
+     "weak_at": "It is a transport for UI events, not a model runner. The Python package listing has no description or licence field of its own.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/ag-ui-protocol/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "@ag-ui/core (AG-UI TypeScript definitions)",
+     "org": "CopilotKit",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "TypeScript type definitions and runtime schemas for AG-UI events, used by front ends and agent servers written in JavaScript or TypeScript.",
+     "good_at": "Lets a React or other web front end consume an agent's event stream with typed events.",
+     "weak_at": "Covers the event schema only; a UI client and an agent server still have to be written or chosen separately.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/@ag-ui/core"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agent Client Protocol (ACP, Zed Industries)",
+     "org": "Zed Industries",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the TypeScript SDK's npm licence; the specification repository was not opened)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Standard for an editor to start and talk to a coding agent as a subprocess, using JSON-RPC 2.0 over stdin and stdout. Editors such as Zed and JetBrains IDEs support it.",
+     "good_at": "Lets one coding agent work in several editors without custom plugins; it sits beside MCP, which connects agents to tools.",
+     "weak_at": "Remote transports were still in development in the material found. Not every local coding harness implements it yet.",
+     "people_say": "",
+     "links": {
+      "home": "https://zed.dev/acp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "agent-client-protocol (ACP Python SDK)",
+     "org": "Agent Client Protocol project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (PyPI licence field empty)",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Python implementation of the Agent Client Protocol with Pydantic models and asyncio, for writing an ACP agent or an ACP editor client in Python.",
+     "good_at": "Gives a Python agent a standards-based way to appear inside ACP editors.",
+     "weak_at": "Licence is not stated on the package page, so confirm before reuse.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/agent-client-protocol/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "@agentclientprotocol/sdk (ACP TypeScript SDK)",
+     "org": "Agent Client Protocol project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-10",
+     "status": "active",
+     "does": "TypeScript SDK for the Agent Client Protocol, for building either the editor side or the agent side.",
+     "good_at": "Permissive licence and a frequently updated package.",
+     "weak_at": "Editor-side integration is the common use; the agent side still needs a model backend chosen by the developer.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/@agentclientprotocol/sdk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agent Network Protocol (ANP) SDK, AgentConnect (anp)",
+     "org": "ANP open-source community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the PyPI metadata; the project's own summary says MIT, so check the repository)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "SDK for agent-to-agent communication with DID-based identity (DID WBA authentication), end-to-end encrypted messages and LLM-assisted negotiation of the protocol to use.",
+     "good_at": "Covers identity and encryption, which A2A and MCP leave to implementers; a Rust crate exists too.",
+     "weak_at": "Small adoption visible from the package listing. The licence statement conflicts between sources.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/anp/",
+      "paper": "https://arxiv.org/html/2508.00007v1"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open Agentic Schema Framework (OASF, AGNTCY)",
+     "org": "AGNTCY (Cisco Outshift)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the AGNTCY documentation summary)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Standard data models and schemas for describing agents and validating the records exchanged between them, with a companion SDK for validation, translation and decoding.",
+     "good_at": "Schema layer that can be used with A2A and MCP descriptions; runs as a Docker or Go tool locally.",
+     "weak_at": "Release date and maintenance pace were not confirmed. A hosted schema server is also offered.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.agntcy.org/oasf/open-agentic-schema-framework/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NLWeb (Natural Language Web)",
+     "org": "Microsoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (licence not confirmed from the repository)",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Open protocols and tools that let a website answer natural-language questions about its own content, using schema.org and RSS data, with each instance also acting as an MCP server.",
+     "good_at": "Turns existing structured site data into an agent-queryable endpoint, usable by humans and by agents.",
+     "weak_at": "Current implementations are tied closely to specific cloud model stacks, according to a critical commentary. Licence must be checked before use.",
+     "people_say": "",
+     "links": {
+      "home": "https://news.microsoft.com/source/features/company-news/introducing-nlweb-bringing-conversational-interfaces-directly-to-the-web/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Eclipse LMOS (LMOS Protocol and platform)",
+     "org": "Eclipse Foundation",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "Protocol and reference platform for publishing, discovering and routing to agents across organisations, built on the W3C Web of Things architecture and transport-agnostic (HTTP, MQTT, AMQP).",
+     "good_at": "Explicit routing layer and an agent registry; Kotlin framework for building agents.",
+     "weak_at": "Project is in incubation and is not a W3C standard. The platform leans on Kubernetes and the JVM.",
+     "people_say": "",
+     "links": {
+      "home": "https://eclipse.dev/lmos/docs/lmos_protocol/introduction/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open Agent Specification (Agent Spec, pyagentspec)",
+     "org": "Oracle",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 OR UPL-1.0 (per PyPI)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Declarative configuration language for agents and workflows, comparable in intent to ONNX for models, with a Python SDK for building and validating definitions.",
+     "good_at": "Lets one agent definition run on more than one framework through runtime adapters.",
+     "weak_at": "It describes agents rather than defining how agents talk over the network, so it complements A2A rather than replacing it.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/pyagentspec/",
+      "paper": "https://arxiv.org/html/2510.04173v2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "uAgents (Fetch.ai)",
+     "org": "Fetch.ai",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per PyPI)",
+     "released": "2022-12",
+     "status": "active",
+     "does": "Python framework for running agents locally that exchange messages through an open agent-chat protocol and can register with the Agentverse discovery service.",
+     "good_at": "Runs on a local machine, server or cloud; protocol messages are defined in code.",
+     "weak_at": "Discovery and hosting depend on Agentverse for many features. The protocol is specific to this framework.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/uagents/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agent Communication Protocol (ACP, IBM Research)",
+     "org": "IBM Research and BeeAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown",
+     "released": "2025-03",
+     "status": "superseded",
+     "does": "REST-based protocol for agents built with different frameworks to talk to one another, launched by IBM Research for the BeeAI platform.",
+     "good_at": "Early open attempt at agent interoperability; its migration guide points existing users to A2A.",
+     "weak_at": "Active development has wound down and the work moved into A2A under the Linux Foundation. Do not start new projects on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://research.ibm.com/projects/agent-communication-protocol"
+     },
+     "community_links": []
+    }
+   ]
+  },
   "Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)": {
    "name": "Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)",
    "does": "Packages reusable procedures as folders with a SKILL.md file (YAML frontmatter plus Markdown instructions) and optional scripts, references and assets, then loads them into a coding or chat agent on demand, or serves them to any client through an MCP server.",
@@ -217053,6 +218446,512 @@
      "people_say": "",
      "links": {
       "home": "https://opencode.ai/docs/skills"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)": {
+   "name": "General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)",
+   "does": "Personal and general-purpose agents that take a goal, plan steps, use tools and can run on a machine the user controls.",
+   "uses": [
+    "Personal assistant that acts through chat apps",
+    "Running multi-step tasks on a local machine",
+    "Writing and running code to finish a goal",
+    "Research and prototyping of agent loops"
+   ],
+   "maturity": "early",
+   "state_of_play": "Autonomous general agents are the most visible part of this area, but the ones that work reliably with small local models are few. Several of the best-known projects were built for hosted frontier models and still document hosted providers as the default. Projects such as OpenClaw and Hermes Agent are newly active, while earlier projects such as OpenManus, Open Interpreter and BabyAGI have slowed or been superseded. Sandboxing is mostly left to the user: Docker is the common approach, and code execution on the host is the default in several tools. Small local models tend to need prompt tuning and clearer tool schemas to stay on task.",
+   "gap": "Few of these tools are tested end to end with small local models through Ollama, llama.cpp or vLLM, and the pages read did not confirm that for most entries. Licences changed between versions for Open Interpreter, and the licence of Agent Zero could not be read. Hosted-provider defaults and paid tiers are common and must be checked before use. Sandboxing is not enforced by default in most tools.",
+   "watch": [
+    "https://docs.openclaw.ai/",
+    "https://hermes-agent.nousresearch.com/docs",
+    "https://agent-zero.ai/",
+    "https://docs.camel-ai.org"
+   ],
+   "source": "new-autonomous-agents",
+   "entries": [
+    {
+     "name": "OpenClaw",
+     "org": "OpenClaw project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source personal assistant that runs on your own machine through a local Gateway process and answers you in the chat apps you already use.",
+     "good_at": "Runs on your hardware with state kept locally; a published secondary source says it can use local GGUF models through Ollama.",
+     "weak_at": "Broad permissions for the Gateway mean a misconfigured or publicly exposed instance is a risk; a TechRadar article says execution-focused agents of this kind are not secure by default. Local-model setup is described only by secondary sources so far.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/openclaw/openclaw",
+      "home": "https://docs.openclaw.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hermes Agent",
+     "org": "Nous Research",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "Self-improving autonomous agent that creates skills after complex tasks, improves them during use and searches past sessions.",
+     "good_at": "Model-agnostic: the official site lists Nous Portal, OpenRouter, OpenAI and your own endpoint, and models are switched with a single command. Ships a single install script for Linux, macOS, WSL2 and Termux.",
+     "weak_at": "Whether a fully offline local model works without a hosted provider is not confirmed by the pages read. Third-party reviews describe its security profile as permission-hungry.",
+     "people_say": "",
+     "links": {
+      "home": "https://hermes-agent.nousresearch.com/docs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agent Zero",
+     "org": "Agent0 (agent0ai)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open agentic framework that runs in Docker, with the agent writing and running code, using tools and sub-agents.",
+     "good_at": "Docker-first install that runs on a workstation or a small server; local models through Ollama are reported in third-party guides.",
+     "weak_at": "The licence and README could not be read (GitHub is blocked), so the licence is unverified. Guides that describe Ollama also say an API key is still needed for some setups. Small local models need prompt tuning.",
+     "people_say": "",
+     "links": {
+      "home": "https://agent-zero.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Open Interpreter",
+     "org": "Open Interpreter project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "AGPL-3.0 for the Python codebase per third-party reviews; Apache-2.0 claimed for a later Rust rewrite (unconfirmed)",
+     "released": "2024-10",
+     "status": "stale",
+     "does": "Lets a language model run code on your machine to carry out tasks in a terminal-style loop, with local model providers such as Ollama, Llamafile, Jan and LM Studio.",
+     "good_at": "Long-standing, widely used way to drive a local model with code execution; supports several local providers.",
+     "weak_at": "The PyPI release read was 0.4.3 from October 2024, so the package looks stale. Code execution runs on the host unless you sandbox it yourself. The licence changed between versions and the current one must be checked in the repository before use.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/open-interpreter/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenManus",
+     "org": "FoundationAgents (OpenManus project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "MIT per a fork listing; unverified against the official LICENSE",
+     "released": "2025-03",
+     "status": "stale",
+     "does": "Python framework that replicates a general-purpose browser and tool agent, with a main agent, an MCP variant and an experimental multi-agent flow.",
+     "good_at": "Simple Python setup, with an MCP mode and a data-analysis agent.",
+     "weak_at": "The last PyPI release read is March 2025, so activity looks slow. Many search hits are unofficial forks. Local-model support is not confirmed from the pages read.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/openmanus/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OWL (CAMEL)",
+     "org": "CAMEL-AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (camel-ai package metadata)",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Multi-agent assistance framework for real-world task automation, built on the CAMEL-AI library, with a research paper behind it.",
+     "good_at": "Backed by a published paper and an actively released library; supports multi-agent workflows.",
+     "weak_at": "Running it with a local OpenAI-compatible server is not confirmed from the pages read. Its documentation is larger than what was checked here.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.camel-ai.org",
+      "paper": "https://arxiv.org/abs/2505.23885"
+     },
+     "community_links": []
+    },
+    {
+     "name": "smolagents",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple",
+      "nvidia"
+     ],
+     "licence": "unknown (PyPI metadata does not state it)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Minimal Python library in which agents write and run code to call tools or orchestrate other agents.",
+     "good_at": "Small codebase that is easy to read and works with many model back ends.",
+     "weak_at": "Licence not confirmed from the metadata read. A library, not a finished agent app, so a user interface must be built around it.",
+     "people_say": "",
+     "links": {
+      "home": "https://huggingface.co/docs/smolagents/index",
+      "hf": "https://huggingface.co/smolagents"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BabyAGI",
+     "org": "Yohei Nakajima (original project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (npm port metadata)",
+     "released": "2023-04",
+     "status": "superseded",
+     "does": "Early task-creation and prioritisation loop that became a template for many later agent projects.",
+     "good_at": "Historic reference for how a task-list agent loop works.",
+     "weak_at": "Superseded by newer frameworks; the npm port was last updated in April 2023 and uses hosted models by default.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/babyagi"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)": {
+   "name": "Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)",
+   "does": "Engines and libraries that save each completed step of an agent or workflow, so a run survives crashes, waits for people or timers, and resumes without repeating finished work.",
+   "uses": [
+    "Resume a long agent run after a crash without repeating finished model or tool calls",
+    "Pause an agent for a human approval and continue hours or days later",
+    "Retry failed tool calls with backoff and record each attempt",
+    "Run scheduled or queued agent jobs on a machine the user controls",
+    "Keep conversation state per thread with a local SQLite or Postgres store"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Durable execution has moved from data-pipeline tools into agent frameworks, and most mainstream engines now advertise AI agent use cases. Temporal and Dapr are the most established open options, while Restate, DBOS and Hatchet are newer and easier to start with on a single machine. LangGraph checkpointers cover the common case of a single agent graph that must pause for a person and resume. Simple queues such as Celery and RQ remain useful but do not record step history. Most entries here need a database or a broker running beside the agent, so the setup cost is larger than a plain script. Whether these tools work with local OpenAI-compatible model servers depends on the SDK that calls the model, and was not confirmed for each entry.",
+   "gap": "Licences differ a lot: Inngest server is under a source-available licence with delayed publication, and the Restate server licence was not confirmed here, so both need checking before commercial use. Several entries have no measured memory footprint, so none is given. Local model integration is not confirmed for most orchestrators. Temporal and Inngest official pages could not be opened, so their claims rest on PyPI, npm and search summaries.",
+   "watch": [
+    "https://docs.restate.dev/",
+    "https://docs.dbos.dev/",
+    "https://docs.hatchet.run/",
+    "https://dapr.io/",
+    "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "https://pypi.org/project/temporalio/",
+    "https://pypi.org/project/prefect/"
+   ],
+   "source": "new-durable-agents",
+   "entries": [
+    {
+     "name": "Temporal (Python SDK and self-hosted server)",
+     "org": "Temporal Technologies",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Python SDK per PyPI metadata; the core server is described as MIT by the vendor)",
+     "released": "2022-03",
+     "status": "active",
+     "does": "A durable workflow engine: workflow code is replayed from a saved event history, so a process crash or a long wait does not lose progress. The Python SDK provides workflows, activities and signals, and vendor docs list an OpenAI Agents SDK integration for agent loops.",
+     "good_at": "Long waits such as human approvals, retries with backoff and exactly-once style progress across crashes. Mature tooling and a large user base.",
+     "weak_at": "Needs a separate server and a database to run, and workflow code must be written to be deterministic on replay, which adds learning cost. Heavy for a single laptop with one small agent.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/temporalio/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Restate",
+     "org": "Restate",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown for the server (licence not confirmed); the TypeScript SDK is MIT per the npm registry record",
+     "released": "unknown",
+     "status": "active",
+     "does": "A durable runtime that records each completed step of a workflow or agent, such as a model call, a tool call or an API call, and resumes from the journal after a failure. It is aimed at AI agents and backend services.",
+     "good_at": "Long-running agents that wait for people, webhooks or timers without holding a process, and a built-in UI to inspect and restart executions.",
+     "weak_at": "Server licence must be checked before any commercial use. Smaller community and fewer third-party guides than Temporal.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.restate.dev/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DBOS Transact",
+     "org": "DBOS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI metadata)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "A lightweight Python and TypeScript library that makes ordinary functions durable by saving their state in Postgres. Workflows, steps, queues and a small UI are provided without a separate workflow server.",
+     "good_at": "Adding durability to an existing Python program with a few decorators, and reliable queues on top of Postgres that the app may already run.",
+     "weak_at": "Tied to Postgres as the state store. The agent-specific guidance is newer than the core library and is less battle-tested than a dedicated engine.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.dbos.dev/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hatchet",
+     "org": "Hatchet",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (per the project documentation)",
+     "released": "2024-01",
+     "status": "active",
+     "does": "A task and workflow platform for AI agents, durable workflows and background tasks, with SDKs for Python, TypeScript, Go and Ruby. It runs on PostgreSQL and can be self-hosted or used through a cloud service.",
+     "good_at": "A small infrastructure footprint, since PostgreSQL is the only hard dependency, and a clear retry and durable execution model with a dashboard.",
+     "weak_at": "Needs a running engine and workers, so it is more than a library. Its performance characteristics under heavy load depend on the Postgres setup and are not measured here.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.hatchet.run/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Inngest (self-hosted server and SDKs)",
+     "org": "Inngest",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Server and CLI under the Server Side Public License with delayed publication to Apache-2.0 after three years; SDKs under Apache-2.0 (per the project README as summarised by search)",
+     "released": "unknown",
+     "status": "active",
+     "does": "An event-driven durable execution platform: functions are triggered by events, retried on failure, and can sleep or wait for other events. Agents can be written as steps that survive restarts.",
+     "good_at": "Event-driven agent workflows, step-level retries and an open self-hosting path that can run without a cloud account.",
+     "weak_at": "The server licence is not plain Apache-2.0 until the delay passes, so legal review is needed before commercial use. Self-hosting support is limited to what the vendor documents.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/inngest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Trigger.dev (self-hosted)",
+     "org": "Trigger.dev",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the company site and third-party listings reviewed by search)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A platform for running long background tasks and AI agent jobs in TypeScript, with retries, queues and scheduled runs. The self-hosting docs describe a webapp part with Redis and Postgres and a separate worker part.",
+     "good_at": "TypeScript teams that want task runs, retries and a dashboard in one open-source package that can be deployed with Docker Compose or Kubernetes.",
+     "weak_at": "Needs Redis and Postgres plus a worker, which is a multi-service setup for a small agent. TypeScript-first, so Python agents need a bridge.",
+     "people_say": "",
+     "links": {
+      "home": "https://trigger.dev/docs/self-hosting/overview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dapr and Dapr Agents",
+     "org": "Dapr (CNCF graduated project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Dapr Agents PyPI classifier; the Dapr runtime is an open CNCF project)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A runtime that gives services and AI agents durable workflows, state, pub/sub and retries behind a sidecar API. Dapr Agents is a Python framework on top of it for agent workflows.",
+     "good_at": "Running agents next to existing microservices on Kubernetes, with retries, timers and human approval steps built in.",
+     "weak_at": "Needs sidecars and a cluster-style setup, which is heavy for one local machine. Agent-level features are newer than the workflow runtime.",
+     "people_say": "",
+     "links": {
+      "home": "https://dapr.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangGraph checkpointers (MemorySaver, SqliteSaver, PostgresSaver)",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI metadata for langgraph and the SQLite and Postgres checkpoint packages)",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Checkpointers save the state of a LangGraph graph after each step, keyed by a thread id, so a run can resume, be inspected or be replayed. Interrupts pause a graph for human input and resume later.",
+     "good_at": "Human-in-the-loop pauses and resume after a crash inside the same agent graph, with SQLite for local use and Postgres for shared deployments.",
+     "weak_at": "Only covers one graph's state, not general scheduling or retries across services. The in-memory saver loses state on restart, so production needs a database saver.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.langchain.com/oss/python/langgraph/persistence"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prefect",
+     "org": "Prefect Technologies",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI classifier)",
+     "released": "2019-03",
+     "status": "active",
+     "does": "A Python workflow orchestration system for scheduled and event-driven flows, with retries, caching and a server with a web UI. It is used for data and ML pipelines and can call agent code as tasks.",
+     "good_at": "Python-native flow definitions, retries and scheduling with a self-hostable server and an active release history.",
+     "weak_at": "Built for data pipelines more than for long-lived agent conversations. Human pauses are possible but are not its main design.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/prefect/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ControlFlow",
+     "org": "Prefect Technologies",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (no licence field in the PyPI metadata reviewed)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "A Python framework for agentic workflows built around tasks that agents complete, with explicit control over the flow of work. It was an early attempt at a task-first agent API.",
+     "good_at": "Describing an agent job as a set of tasks with explicit inputs and outputs.",
+     "weak_at": "Last release in the PyPI record is from early 2025 and there is no sign of recent work, so it should not be picked for new projects without a check. Licence not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/controlflow/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Celery",
+     "org": "Celery project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (project documentation)",
+     "released": "2009-04",
+     "status": "active",
+     "does": "A distributed task queue for Python. Workers pull jobs from a broker such as Redis or RabbitMQ, with retries, scheduled tasks and result backends.",
+     "good_at": "Simple background jobs for a web app or script, with a long track record and wide deployment.",
+     "weak_at": "Not a durable workflow engine: there is no replay of a process and no built-in pause for human input. Agent state must be stored by the app itself.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.celeryq.dev/en/stable/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RQ (Redis Queue)",
+     "org": "RQ project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause (PyPI metadata)",
+     "released": "2013-12",
+     "status": "active",
+     "does": "A small Python library that queues jobs in Redis or Valkey and runs them in worker processes, with retries and scheduled jobs.",
+     "good_at": "Very simple background jobs with little setup when Redis is already present.",
+     "weak_at": "Not durable in the workflow sense: no step history, no replay and no built-in human pause. Long agent runs need custom state handling.",
+     "people_say": "",
+     "links": {
+      "home": "https://python-rq.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache Airflow",
+     "org": "Apache Software Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI metadata)",
+     "released": "2017-05",
+     "status": "active",
+     "does": "A platform to write, schedule and monitor batch data pipelines as directed graphs of tasks. Its project site describes an AI provider package for LLM and agent tasks.",
+     "good_at": "Scheduled batch jobs, such as nightly indexing or evaluation runs of local agents, with a web UI and many integrations.",
+     "weak_at": "Built for batch scheduling rather than interactive agent loops. Its scheduler latency and per-task overhead make it a poor fit for fast step-by-step agents.",
+     "people_say": "",
+     "links": {
+      "home": "https://airflow.apache.org/"
      },
      "community_links": []
     }
@@ -222407,6 +224306,431 @@
       "repo": "https://github.com/SalesforceAIResearch/MCP-Universe",
       "home": "https://mcp-universe.github.io",
       "paper": "https://arxiv.org/abs/2508.14704"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)": {
+   "name": "Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)",
+   "does": "Frameworks that coordinate several LLM agents through a supervisor, a handoff chain, a shared group chat, a role-played document pipeline or a graph of nodes.",
+   "uses": [
+    "Split one job across specialist agents such as researcher, coder and reviewer",
+    "Route each user request to the right specialist",
+    "Run a fixed pipeline with defined hand-offs of documents",
+    "Let agents debate or review each other's output in a group chat",
+    "Build a deterministic workflow with a few LLM steps inside"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Coordination styles have settled into a few families: a supervisor that delegates, handoffs where one agent passes control to another, group chat with a speaker selector, role-played standard procedures, and small graphs of nodes. The biggest recent change is that Microsoft has put AutoGen into maintenance mode and named Microsoft Agent Framework as its successor, so the AutoGen entry is now superseded and AG2 is the community continuation. OpenAI's Agents SDK, Google ADK, AWS Strands and Agno each ship their own team modes, and most of them reach local servers through LiteLLM or an Ollama provider, though the Ollama route was confirmed in the docs for only some of them when checked. Several frameworks are thin wrappers over one or two LLM calls per step, so the choice of coordination style matters more for cost and latency than the framework itself. ChatDev, a software-company simulation related to MetaGPT, was not researched because its current licence could not be confirmed. Most packages in this area are permissive (MIT or Apache-2.0), but several do not state a licence in PyPI metadata.",
+   "gap": "Few entries have verified local-model results: confirmed for Google ADK (model docs list Ollama and LiteLLM) and Strands (provider list lists Ollama and llama.cpp), and reported only from search results for Langroid, MetaGPT and AWS Agent Squad. Licences not stated in PyPI metadata: CrewAI (MIT taken from a repository badge in search results), PocketFlow (check its LICENSE file). ChatDev 2.0 licence is unconfirmed. Several official doc sites (CrewAI, CAMEL, Agno, Swarms, BeeAI, the GitHub repositories) refused curl from this environment, so their features are described from search results and package metadata only. No benchmark numbers or coordination latencies are recorded here.",
+   "watch": [
+    "https://aka.ms/agent-framework",
+    "https://docs.langchain.com/oss/python/multi-agent",
+    "https://docs.ag2.ai/latest/",
+    "https://google.github.io/adk-docs/",
+    "https://strandsagents.com",
+    "https://openai.github.io/openai-agents-python/"
+   ],
+   "source": "new-multi-agent-orchestration",
+   "entries": [
+    {
+     "name": "LangGraph",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Graph runtime for stateful, multi-actor LLM applications where nodes are agents or functions and edges, including conditional ones, decide control flow; multi-agent patterns are built on top of it.",
+     "good_at": "Explicit state and routing that the developer owns; checkpointing and persistence for long-running agent threads; the same graph can host supervisor, swarm or hand-written topologies.",
+     "weak_at": "Lower-level than the prebuilt libraries, so more code to write; tied to the LangChain ecosystem; the docs now favour building the supervisor pattern directly with tools for most cases.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/langchain-ai/langgraph",
+      "home": "https://docs.langchain.com/oss/python/multi-agent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangGraph supervisor and swarm libraries",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Two prebuilt multi-agent libraries on LangGraph: langgraph-supervisor, where a central LLM delegates to worker agents through generated handoff tools, and langgraph-swarm, where agents hand control to each other and the last active agent is remembered between turns.",
+     "good_at": "Supervisor gives one place to see and steer delegation; swarm avoids a central router and resumes the right agent in a later turn when a checkpointer is set.",
+     "weak_at": "Without a checkpointer the swarm loses history and the active-agent context between turns; the supervisor library's last release was in late 2025 and the docs recommend tool-based supervisors for most uses.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/langchain-ai/langgraph-supervisor-py",
+      "home": "https://pypi.org/project/langgraph-supervisor/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrewAI",
+     "org": "CrewAI Inc.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Framework for role-based agent crews that collaborate on tasks, plus Flows, an event-driven layer for deterministic control around the crews.",
+     "good_at": "Easy role and task definitions for team-style agents; Crews and Flows can be combined so the deterministic parts stay in code.",
+     "weak_at": "Licence is not in PyPI metadata (MIT taken from the repository badge in a search result, not checked on the repository itself); the API has changed between versions, and the official docs site refused curl here.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/crewAIInc/crewAI",
+      "home": "https://pypi.org/project/crewai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AG2 (community continuation of AutoGen)",
+     "org": "AG2 project (ag2ai)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Programming framework for conversable agents; its group chat feature has a manager that picks the next speaker among several agents and shares one message thread.",
+     "good_at": "Group chat with speaker selection is the most direct multi-agent conversation pattern in this list; active release cadence in late 2026.",
+     "weak_at": "Governance and API lineage are a fork of the AutoGen code base, so migration guides and naming differ from Microsoft's successor; speaker selection costs extra model calls.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ag2ai/ag2",
+      "home": "https://docs.ag2.ai/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoGen (Microsoft)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "superseded",
+     "does": "Original Microsoft multi-agent conversation framework with group chat and agent-to-agent messaging; Microsoft has moved it to maintenance mode.",
+     "good_at": "Large body of examples and academic use; the group chat pattern it popularised is still the reference for conversation-style teams.",
+     "weak_at": "Receives only bug and security fixes; the official repository points new users to Microsoft Agent Framework; the last PyPI release of the legacy package is from mid 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/microsoft/autogen",
+      "home": "https://pypi.org/project/pyautogen/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Microsoft Agent Framework",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Microsoft's successor to AutoGen and Semantic Kernel for building agents and multi-agent workflows in Python and .NET.",
+     "good_at": "Official successor with a migration guide from AutoGen; ships as a core package with optional integrations.",
+     "weak_at": "Young compared with the older frameworks; local model setup was not checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/microsoft/agent-framework",
+      "home": "https://aka.ms/agent-framework"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenAI Agents SDK",
+     "org": "OpenAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Lightweight Python SDK whose main multi-agent primitive is the handoff: one agent transfers the conversation to another, and a loop runs until the task is complete.",
+     "good_at": "Very small set of concepts (agents, handoffs, guardrails, tools); handoff filters control what context the next agent receives.",
+     "weak_at": "Ollama support is not confirmed in the docs opened; the docs list third-party adapters such as LiteLLM and an any-LLM adapter, which are the route to local servers; handoffs are a chain, not a shared group chat.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/openai/openai-agents-python",
+      "home": "https://openai.github.io/openai-agents-python/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CAMEL",
+     "org": "CAMEL-AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Communicative agent framework built around role-playing between two or more agents with an inception prompt, used for society simulation and task-solving; the OWL project builds web and tool-using agents on it.",
+     "good_at": "Role-playing and society simulation are the original focus, so the coordination is explicit about roles and turns; wide research use.",
+     "weak_at": "Role-play dialogue needs careful prompting and can drift; the docs site refused curl here, so features were checked only through the package metadata.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/camel-ai/camel",
+      "home": "https://www.camel-ai.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MetaGPT",
+     "org": "DeepWisdom / geekan",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Multi-agent framework that simulates a software company: product manager, architect, engineer and reviewer roles follow standard operating procedures and pass structured documents to each other.",
+     "good_at": "Fixed document pipeline (requirements, design, code) makes the flow predictable; the paper describes the design rationale.",
+     "weak_at": "Last PyPI release is from March 2025; output quality depends heavily on the model; the paper is licensed CC BY 4.0, not the code licence.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/geekan/MetaGPT",
+      "home": "https://pypi.org/project/metagpt/",
+      "paper": "https://arxiv.org/html/2308.00352v7"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AWS Agent Squad",
+     "org": "AWS Labs, now maintained at 2fastlabs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Orchestrator that sends each user message to one specialist agent chosen by a classifier, keeping conversation history per user; the classifier can be an LLM or a custom class.",
+     "good_at": "Routing (one agent per turn) is simple and cheap to reason about; classifier is pluggable, so a local model can do intent classification.",
+     "weak_at": "Routing is not group chat or a shared plan; the AWS cookbook page for an Ollama classifier returned not found, so the local setup is only reported by a search result and not confirmed.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/2fastlabs/agent-squad",
+      "home": "https://2fastlabs.github.io/agent-squad/general/how-it-works"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Swarms",
+     "org": "Kye Gomez (kyegomez)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Python framework described on PyPI as multi-agent orchestration for building agents, workflows and swarms over any LLM.",
+     "good_at": "Wide scope and frequent releases; Apache-2.0 licence.",
+     "weak_at": "Only the PyPI summary and metadata were checked; the documentation site refused curl, so the exact coordination styles and local-model support are not verified here.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/kyegomez/swarms",
+      "home": "https://pypi.org/project/swarms/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google Agent Development Kit (ADK)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Agent framework in which agents form a tree: a parent agent holds sub-agents and transfers control to one of them by matching their descriptions; agents can also be wrapped as tools for another agent.",
+     "good_at": "Clear hierarchy and two patterns, transfer to a sub-agent or agent-as-tool; model-agnostic with an Ollama and LiteLLM route listed in its model docs.",
+     "weak_at": "Optimised for Gemini; routing depends on well-written sub-agent descriptions; the tree is hierarchical, not a peer group chat.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/google/adk-python",
+      "home": "https://google.github.io/adk-docs/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agno (teams)",
+     "org": "Agno",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Agent framework whose teams run in one of four modes: coordinate (leader delegates and merges), route (leader picks one specialist and returns its reply), broadcast, and tasks.",
+     "good_at": "Mode choice is explicit, and route mode skips the synthesis call to save model calls.",
+     "weak_at": "Local-model setup on Ollama was not confirmed; mode behaviour is taken from its changelog and docs search results.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/agno-agi/agno",
+      "home": "https://pypi.org/project/agno/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Strands Agents (Graph and Swarm)",
+     "org": "AWS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Model-driven agent SDK with multi-agent patterns: a Graph with defined edges and conditions, a Swarm where agents hand off through a shared context, and agents used as tools; patterns can be nested.",
+     "good_at": "Offers both fixed-order graphs and dynamic swarms in one SDK; the provider list in its docs includes Ollama and llama.cpp.",
+     "weak_at": "Graph and swarm APIs differ between the 1.0 announcement and community posts, so check the current docs; the sources used here were partly secondary.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/strands-agents/harness-sdk",
+      "home": "https://strandsagents.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Langroid",
+     "org": "Langroid project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Multi-agent programming framework built on ChatAgent and Task objects; a task can add sub-tasks, and a parent passes messages it cannot answer to its helpers.",
+     "good_at": "Hierarchical delegation with a simple fail-over rule; documented ollama/ model strings for local servers in its docs.",
+     "weak_at": "Delegation is a tree of tasks rather than a shared conversation; the public docs quick start is the main source here and the fuller API was not re-checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://langroid.github.io/langroid/quick-start/multi-agent-task-delegation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PocketFlow",
+     "org": "The Pocket",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on PyPI (check the repository LICENSE)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Minimal graph framework in about 100 lines: nodes return an action string and the flow uses it to pick the next node; a flow can be nested as a node, and batch and async execution are supported.",
+     "good_at": "Tiny and dependency-free, so the orchestration logic is fully visible; the same pattern is ported to Go, Rust and PHP.",
+     "weak_at": "No built-in agent team abstractions; the licence is not stated in PyPI metadata; the last PyPI release is from July 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/The-Pocket/PocketFlow",
+      "home": "https://pypi.org/project/pocketflow/"
      },
      "community_links": []
     }

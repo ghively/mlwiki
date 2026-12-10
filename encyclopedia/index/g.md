@@ -1,6 +1,6 @@
 # G
 
-519 entries. [All letters](../INDEX.md) · [families](../README.md)
+521 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [g2o](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#g2o) — SLAM (live mapping and localisation)
 - [g2o](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#g2o) — Kalman filters and state estimation
@@ -315,6 +315,7 @@
 - [Goodfire open SAEs for Llama 3](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#goodfire-open-saes-for-llama-3) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
 - [Goodness-of-Pronunciation scoring (Kaldi recipes)](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#goodness-of-pronunciation-scoring-kaldi-recipes) — Phoneme recognition, pronunciation assessment and phonetic analysis
 - [Google Agent Development Kit (ADK)](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#google-agent-development-kit-adk) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Google Agent Development Kit (ADK)](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#google-agent-development-kit-adk) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [Google AI Edge Gallery](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#google-ai-edge-gallery) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [Google AI Edge Gallery](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#google-ai-edge-gallery) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
 - [Google Coral Edge TPU (USB, M.2, PCIe) with pycoral and libedgetpu](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#google-coral-edge-tpu-usb-m2-pcie-with-pycoral-and-libedgetpu) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
@@ -442,6 +443,7 @@
 - [GraphGPS](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphgps) — Graph ML and graph foundation models
 - [GraphHopper](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#graphhopper) — Pathfinding and classic game AI
 - [GraphHopper](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#graphhopper) — Geocoding and routing (non-ML infrastructure)
+- [Graphiti](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#graphiti) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [Graphiti](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#graphiti) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Graphiti, Cognee, Letta, MemOS, LangMem, OpenViking](../agents-safety/memory-extraction-and-query-expansion.md#graphiti-cognee-letta-memos-langmem-openviking) — Memory extraction and query expansion
 - [Graphormer](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphormer) — Graph ML and graph foundation models

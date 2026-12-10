@@ -1,6 +1,6 @@
 # J
 
-84 entries. [All letters](../INDEX.md) · [families](../README.md)
+85 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [ja-address-ner-v1 and chinese-address-ner](../documents-text/address-parsing-and-toponym-normalisation.md#ja-address-ner-v1-and-chinese-address-ner) — Address parsing and toponym normalisation
 - [JA3](../security-ops/iot-device-fingerprinting.md#ja3) — IoT device fingerprinting
@@ -81,6 +81,7 @@
 - [jsprit](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#jsprit) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [jTrans](../security-ops/binary-code-similarity-and-function-matching.md#jtrans) — Binary code similarity and function matching
 - [Julius](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#julius) — Classic speech recognition (Kaldi-era)
+- [Jupyter kernel gateway](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#jupyter-kernel-gateway) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [jupyter-mcp-server](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#jupyter-mcp-server) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [Jura Trace](../security-ops/image-and-video-deepfake-detection.md#jura-trace) — Image and video deepfake detection
 - [jusText](../documents-text/html-to-markdown-conversion.md#justext) — HTML to Markdown conversion

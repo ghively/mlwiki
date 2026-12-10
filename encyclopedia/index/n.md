@@ -1,6 +1,6 @@
 # N
 
-344 entries. [All letters](../INDEX.md) · [families](../README.md)
+346 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [n8n](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#n8n) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
@@ -185,6 +185,7 @@
 - [NGC Catalog (NVIDIA GPU Cloud models and containers)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#ngc-catalog-nvidia-gpu-cloud-models-and-containers) — NVIDIA NGC (Riva, TAO)
 - [NiaPy](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#niapy) — Evolutionary and black-box optimisation
 - [NiceGUI](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#nicegui) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
+- [Nightona](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#nightona) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [nijigenerate / nijilive](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#nijigenerate--nijilive) — 2D puppet rigging (Live2D-style)
 - [NILM on a Raspberry Pi (goruck/nilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilm-on-a-raspberry-pi-gorucknilm) — Appliance disaggregation (NILM)
 - [NILMFormer](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilmformer) — Appliance disaggregation (NILM)
@@ -212,6 +213,7 @@
 - [NLTK](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#nltk) — Classic NLP pipelines
 - [NLTK (punkt sentence splitter, TextTiling)](../documents-text/semantic-chunking-for-search.md#nltk-punkt-sentence-splitter-texttiling) — Semantic chunking for search
 - [NLTK Punkt sentence tokenizer](../documents-text/sentence-boundary-detection-and-text-segmentation.md#nltk-punkt-sentence-tokenizer) — Sentence boundary detection and text segmentation
+- [NLWeb (Natural Language Web)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#nlweb-natural-language-web) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 - [Nmap OS and service detection (-O, -sV)](../security-ops/iot-device-fingerprinting.md#nmap-os-and-service-detection--o--sv) — IoT device fingerprinting
 - [NMFP (neural music fingerprinting)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#nmfp-neural-music-fingerprinting) — Audio fingerprinting
 - [nmrglue](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#nmrglue) — Spectroscopy and mass-spec machine learning

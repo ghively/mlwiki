@@ -1,6 +1,6 @@
 # I
 
-218 entries. [All letters](../INDEX.md) · [families](../README.md)
+221 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [i-vector and phonotactic LID (Kaldi recipes)](../speech-audio/spoken-language-identification.md#i-vector-and-phonotactic-lid-kaldi-recipes) — Spoken language identification
 - [IBM biomed.omics MAMMAL (458M)](../science-bio-medical/molecular-property-prediction.md#ibm-biomedomics-mammal-458m) — Molecular property prediction
@@ -119,6 +119,7 @@
 - [Inkling-2-Mini-Ora-GGUF](../vision/small-vision-language-models-image-chat.md#inkling-2-mini-ora-gguf) — Small vision-language models (image chat)
 - [InLegalBERT and InCaseLawBERT](../long-tail-domains/legal-text-models.md#inlegalbert-and-incaselawbert) — Legal text models
 - [Inline coreference Qwen fine-tunes (lattice-nlp)](../documents-text/coreference-resolution.md#inline-coreference-qwen-fine-tunes-lattice-nlp) — Coreference resolution
+- [Inngest (self-hosted server and SDKs)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#inngest-self-hosted-server-and-sdks) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Inochi2D](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#inochi2d) — 2D puppet rigging (Live2D-style)
 - [Inpaint-Anything / BrushNet / PowerPaint / MagicQuill](../generation-image-3d-animation/image-editing-and-inpainting.md#inpaint-anything--brushnet--powerpaint--magicquill) — Image editing and inpainting
 - [Insect Detect](../science-bio-medical/insect-and-marine-species-identification.md#insect-detect) — Insect and marine species identification
@@ -129,7 +130,9 @@
 - [InsightFace buffalo_l / antelopev2 (Immich face models)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#insightface-buffalo_l--antelopev2-immich-face-models) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
 - [InsightFace inswapper_128](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#insightface-inswapper_128) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
 - [Inspect AI](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#inspect-ai) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [Inspect AI](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#inspect-ai) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Inspect AI](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#inspect-ai) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
+- [Inspect sandbox plugins](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#inspect-sandbox-plugins) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [inspyred](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#inspyred) — Evolutionary and black-box optimisation
 - [InSPyReNet / transparent-background](../vision/background-removal-and-matting.md#inspyrenet--transparent-background) — Background removal and matting
 - [InstanceDiffusion](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#instancediffusion) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)

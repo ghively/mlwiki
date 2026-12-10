@@ -1,0 +1,307 @@
+{
+ "chunk": "new-durable-agents",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Engines and libraries that save each completed step of an agent or workflow, so a run survives crashes, waits for people or timers, and resumes without repeating finished work.",
+   "uses": [
+    "Resume a long agent run after a crash without repeating finished model or tool calls",
+    "Pause an agent for a human approval and continue hours or days later",
+    "Retry failed tool calls with backoff and record each attempt",
+    "Run scheduled or queued agent jobs on a machine the user controls",
+    "Keep conversation state per thread with a local SQLite or Postgres store"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Durable execution has moved from data-pipeline tools into agent frameworks, and most mainstream engines now advertise AI agent use cases. Temporal and Dapr are the most established open options, while Restate, DBOS and Hatchet are newer and easier to start with on a single machine. LangGraph checkpointers cover the common case of a single agent graph that must pause for a person and resume. Simple queues such as Celery and RQ remain useful but do not record step history. Most entries here need a database or a broker running beside the agent, so the setup cost is larger than a plain script. Whether these tools work with local OpenAI-compatible model servers depends on the SDK that calls the model, and was not confirmed for each entry in this pass.",
+   "gap": "Licences differ a lot: Inngest server is under a source-available licence with delayed publication, and the Restate server licence was not confirmed here, so both need checking before commercial use. Several entries have no measured memory footprint, so none is given. Local model integration is not confirmed for most orchestrators. Temporal and Inngest official pages could not be opened in this session, so their claims rest on PyPI, npm and search summaries.",
+   "watch": [
+    "https://docs.restate.dev/",
+    "https://docs.dbos.dev/",
+    "https://docs.hatchet.run/",
+    "https://dapr.io/",
+    "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "https://pypi.org/project/temporalio/",
+    "https://pypi.org/project/prefect/"
+   ],
+   "entries": [
+    {
+     "name": "Temporal (Python SDK and self-hosted server)",
+     "org": "Temporal Technologies",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Python SDK per PyPI metadata; the core server is described as MIT by the vendor)",
+     "released": "2022-03",
+     "status": "active",
+     "does": "A durable workflow engine: workflow code is replayed from a saved event history, so a process crash or a long wait does not lose progress. The Python SDK provides workflows, activities and signals, and vendor docs list an OpenAI Agents SDK integration for agent loops.",
+     "good_at": "Long waits such as human approvals, retries with backoff and exactly-once style progress across crashes. Mature tooling and a large user base.",
+     "weak_at": "Needs a separate server and a database to run, and workflow code must be written to be deterministic on replay, which adds learning cost. Heavy for a single laptop with one small agent.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/temporalio/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Restate",
+     "org": "Restate",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown for the server (licence not confirmed in this pass); the TypeScript SDK is MIT per the npm registry record",
+     "released": "unknown",
+     "status": "active",
+     "does": "A durable runtime that records each completed step of a workflow or agent, such as a model call, a tool call or an API call, and resumes from the journal after a failure. It is aimed at AI agents and backend services.",
+     "good_at": "Long-running agents that wait for people, webhooks or timers without holding a process, and a built-in UI to inspect and restart executions.",
+     "weak_at": "Server licence must be checked before any commercial use. Smaller community and fewer third-party guides than Temporal.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.restate.dev/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DBOS Transact",
+     "org": "DBOS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI metadata)",
+     "released": "2024-08",
+     "status": "active",
+     "does": "A lightweight Python and TypeScript library that makes ordinary functions durable by saving their state in Postgres. Workflows, steps, queues and a small UI are provided without a separate workflow server.",
+     "good_at": "Adding durability to an existing Python program with a few decorators, and reliable queues on top of Postgres that the app may already run.",
+     "weak_at": "Tied to Postgres as the state store. The agent-specific guidance is newer than the core library and is less battle-tested than a dedicated engine.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.dbos.dev/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Hatchet",
+     "org": "Hatchet",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (per the project documentation)",
+     "released": "2024-01",
+     "status": "active",
+     "does": "A task and workflow platform for AI agents, durable workflows and background tasks, with SDKs for Python, TypeScript, Go and Ruby. It runs on PostgreSQL and can be self-hosted or used through a cloud service.",
+     "good_at": "A small infrastructure footprint, since PostgreSQL is the only hard dependency, and a clear retry and durable execution model with a dashboard.",
+     "weak_at": "Needs a running engine and workers, so it is more than a library. Its performance characteristics under heavy load depend on the Postgres setup and are not measured here.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.hatchet.run/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Inngest (self-hosted server and SDKs)",
+     "org": "Inngest",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Server and CLI under the Server Side Public License with delayed publication to Apache-2.0 after three years; SDKs under Apache-2.0 (per the project README as summarised by search)",
+     "released": "unknown",
+     "status": "active",
+     "does": "An event-driven durable execution platform: functions are triggered by events, retried on failure, and can sleep or wait for other events. Agents can be written as steps that survive restarts.",
+     "good_at": "Event-driven agent workflows, step-level retries and an open self-hosting path that can run without a cloud account.",
+     "weak_at": "The server licence is not plain Apache-2.0 until the delay passes, so legal review is needed before commercial use. Self-hosting support is limited to what the vendor documents.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/inngest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Trigger.dev (self-hosted)",
+     "org": "Trigger.dev",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (per the company site and third-party listings reviewed by search)",
+     "released": "unknown",
+     "status": "active",
+     "does": "A platform for running long background tasks and AI agent jobs in TypeScript, with retries, queues and scheduled runs. The self-hosting docs describe a webapp part with Redis and Postgres and a separate worker part.",
+     "good_at": "TypeScript teams that want task runs, retries and a dashboard in one open-source package that can be deployed with Docker Compose or Kubernetes.",
+     "weak_at": "Needs Redis and Postgres plus a worker, which is a multi-service setup for a small agent. TypeScript-first, so Python agents need a bridge.",
+     "people_say": "",
+     "links": {
+      "home": "https://trigger.dev/docs/self-hosting/overview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dapr and Dapr Agents",
+     "org": "Dapr (CNCF graduated project)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Dapr Agents PyPI classifier; the Dapr runtime is an open CNCF project)",
+     "released": "2025-03",
+     "status": "active",
+     "does": "A runtime that gives services and AI agents durable workflows, state, pub/sub and retries behind a sidecar API. Dapr Agents is a Python framework on top of it for agent workflows.",
+     "good_at": "Running agents next to existing microservices on Kubernetes, with retries, timers and human approval steps built in.",
+     "weak_at": "Needs sidecars and a cluster-style setup, which is heavy for one local machine. Agent-level features are newer than the workflow runtime.",
+     "people_say": "",
+     "links": {
+      "home": "https://dapr.io/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangGraph checkpointers (MemorySaver, SqliteSaver, PostgresSaver)",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (PyPI metadata for langgraph and the SQLite and Postgres checkpoint packages)",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Checkpointers save the state of a LangGraph graph after each step, keyed by a thread id, so a run can resume, be inspected or be replayed. Interrupts pause a graph for human input and resume later.",
+     "good_at": "Human-in-the-loop pauses and resume after a crash inside the same agent graph, with SQLite for local use and Postgres for shared deployments.",
+     "weak_at": "Only covers one graph's state, not general scheduling or retries across services. The in-memory saver loses state on restart, so production needs a database saver.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.langchain.com/oss/python/langgraph/persistence"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Prefect",
+     "org": "Prefect Technologies",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI classifier)",
+     "released": "2019-03",
+     "status": "active",
+     "does": "A Python workflow orchestration system for scheduled and event-driven flows, with retries, caching and a server with a web UI. It is used for data and ML pipelines and can call agent code as tasks.",
+     "good_at": "Python-native flow definitions, retries and scheduling with a self-hostable server and an active release history.",
+     "weak_at": "Built for data pipelines more than for long-lived agent conversations. Human pauses are possible but are not its main design.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/prefect/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ControlFlow",
+     "org": "Prefect Technologies",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "unknown (no licence field in the PyPI metadata reviewed)",
+     "released": "2024-05",
+     "status": "stale",
+     "does": "A Python framework for agentic workflows built around tasks that agents complete, with explicit control over the flow of work. It was an early attempt at a task-first agent API.",
+     "good_at": "Describing an agent job as a set of tasks with explicit inputs and outputs.",
+     "weak_at": "Last release in the PyPI record is from early 2025 and there is no sign of recent work, so it should not be picked for new projects without a check. Licence not confirmed.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/controlflow/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Celery",
+     "org": "Celery project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause (project documentation)",
+     "released": "2009-04",
+     "status": "active",
+     "does": "A distributed task queue for Python. Workers pull jobs from a broker such as Redis or RabbitMQ, with retries, scheduled tasks and result backends.",
+     "good_at": "Simple background jobs for a web app or script, with a long track record and wide deployment.",
+     "weak_at": "Not a durable workflow engine: there is no replay of a process and no built-in pause for human input. Agent state must be stored by the app itself.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.celeryq.dev/en/stable/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "RQ (Redis Queue)",
+     "org": "RQ project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-2-Clause (PyPI metadata)",
+     "released": "2013-12",
+     "status": "active",
+     "does": "A small Python library that queues jobs in Redis or Valkey and runs them in worker processes, with retries and scheduled jobs.",
+     "good_at": "Very simple background jobs with little setup when Redis is already present.",
+     "weak_at": "Not durable in the workflow sense: no step history, no replay and no built-in human pause. Long agent runs need custom state handling.",
+     "people_say": "",
+     "links": {
+      "home": "https://python-rq.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache Airflow",
+     "org": "Apache Software Foundation",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (PyPI metadata)",
+     "released": "2017-05",
+     "status": "active",
+     "does": "A platform to write, schedule and monitor batch data pipelines as directed graphs of tasks. Its project site describes an AI provider package for LLM and agent tasks.",
+     "good_at": "Scheduled batch jobs, such as nightly indexing or evaluation runs of local agents, with a web UI and many integrations.",
+     "weak_at": "Built for batch scheduling rather than interactive agent loops. Its scheduler latency and per-task overhead make it a poor fit for fast step-by-step agents.",
+     "people_say": "",
+     "links": {
+      "home": "https://airflow.apache.org/"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

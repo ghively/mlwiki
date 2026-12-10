@@ -1,6 +1,6 @@
 # W
 
-214 entries. [All letters](../INDEX.md) · [families](../README.md)
+215 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [W1-4B-dLLM-Base](../mid-size-single-job-llms/diffusion-language-models.md#w1-4b-dllm-base) — Diffusion language models
 - [W2V2-AASIST (SSL anti-spoofing)](../speech-audio/audio-deepfake-and-ai-music-detection.md#w2v2-aasist-ssl-anti-spoofing) — Audio deepfake and AI-music detection
@@ -80,6 +80,7 @@
 - [Weaviate hybrid search](../retrieval-embeddings/hybrid-search-fusion.md#weaviate-hybrid-search) — Hybrid search fusion
 - [Web Speech API (SpeechRecognition) with on-device mode](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#web-speech-api-speechrecognition-with-on-device-mode) — OS built-in and SDK speech recognition
 - [Web-SSL DINO](../vision/image-feature-backbones.md#web-ssl-dino) — Image feature backbones
+- [WebArena](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#webarena) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [WebGazer.js](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#webgazerjs) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
 - [WebGazer.js](../long-tail-domains/gaze-tracking.md#webgazerjs) — Gaze tracking
 - [WebLLM (MLC)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#webllm-mlc) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)

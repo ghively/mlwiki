@@ -2,7 +2,7 @@
 
 Every kind of small AI model and classic machine-learning method you can run on your own machine: the core tier fits in **16 GB of memory**, and the **32 GB class** tier fits a 32 GB unified-memory computer (about 28 GB usable for models, e.g. Apple Silicon). What exists in each category, what each one does, and what people who use them say. No cloud models, no benchmark scores.
 
-**22 families · 675 categories · 10150 entries** · [What's new](NEW.md) · [A–Z index of every entry](INDEX.md)
+**22 families · 682 categories · 10244 entries** · [What's new](NEW.md) · [A–Z index of every entry](INDEX.md)
 
 | Family | Categories | Entries |
 |---|---|---|
@@ -17,7 +17,7 @@ Every kind of small AI model and classic machine-learning method you can run on 
 | [Geospatial & earth observation](geospatial-earth-observation/README.md) | 22 | 337 |
 | [How people use them (app-level categories)](how-people-use-them-app-level-categories/README.md) | 13 | 217 |
 | [Long-tail domains](long-tail-domains/README.md) | 35 | 499 |
-| [Agent frameworks, MCP & local AI apps](agent-frameworks-mcp-local-ai-apps/README.md) | 18 | 273 |
+| [Agent frameworks, MCP & local AI apps](agent-frameworks-mcp-local-ai-apps/README.md) | 25 | 367 |
 | [Speech & audio](speech-audio/README.md) | 55 | 708 |
 | [Time series, tabular & classic ML](time-series-tabular-classic-ml/README.md) | 47 | 825 |
 | [Runtimes, tooling & serving](runtimes-tooling-serving/README.md) | 26 | 318 |

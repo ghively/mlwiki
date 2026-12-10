@@ -1,6 +1,6 @@
 # M
 
-873 entries. [All letters](../INDEX.md) · [families](../README.md)
+882 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [M-Prometheus (3B, 7B, 14B)](../long-tail-domains/automated-essay-and-short-answer-grading.md#m-prometheus-3b-7b-14b) — Automated essay and short-answer grading
 - [m2cgen](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#m2cgen) — Gradient-boosted trees for tables
@@ -344,10 +344,15 @@
 - [MeloTTS](../speech-audio/text-to-speech.md#melotts) — Text-to-speech
 - [MeloTTS](../tiny-tinyml-on-device/tiny-text-to-speech.md#melotts) — Tiny text-to-speech
 - [mem-agent (4B)](../agents-safety/memory-extraction-and-query-expansion.md#mem-agent-4b) — Memory extraction and query expansion
+- [mem0](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#mem0) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [mem0 (open-source memory layer)](../agents-safety/memory-extraction-and-query-expansion.md#mem0-open-source-memory-layer) — Memory extraction and query expansion
+- [Memary](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memary) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [MEMFOF](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#memfof) — Motion and background-subtraction detection
 - [MEMFOF](../vision/optical-flow-and-point-tracking.md#memfof) — Optical flow and point tracking
+- [Memobase](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memobase) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
+- [Memoripy](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memoripy) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [Memory server (knowledge graph, reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#memory-server-knowledge-graph-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [MemOS](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#memos) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [MemOS (PyPI package MemoryOS)](../agents-safety/memory-extraction-and-query-expansion.md#memos-pypi-package-memoryos) — Memory extraction and query expansion
 - [MemryX Model Explorer and developer hub](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#memryx-model-explorer-and-developer-hub) — Vendor model zoos and edge-device catalogs
 - [MemT-1.0 (Nano, Flash, Pro; and Strata GGUF)](../agents-safety/memory-extraction-and-query-expansion.md#memt-10-nano-flash-pro-and-strata-gguf) — Memory extraction and query expansion
@@ -386,6 +391,7 @@
 - [MetaCLIP 2](../vision/image-feature-backbones.md#metaclip-2) — Image feature backbones
 - [MetaCLIP 2 (worldwide)](../vision/zero-shot-image-classification-and-image-search-clip.md#metaclip-2-worldwide) — Zero-shot image classification and image search (CLIP)
 - [Metaflow](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#metaflow) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [MetaGPT](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#metagpt) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [Metamon](../robotics-games-simulation/game-playing-and-npc-agents.md#metamon) — Game-playing and NPC agents
 - [Metarank](../time-series-tabular-classic-ml/recommender-systems.md#metarank) — Recommender systems
 - [Metarank](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#metarank) — Learning-to-rank and personalised reranking
@@ -409,7 +415,9 @@
 - [micrograd](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#micrograd) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [micropython-fusion](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#micropython-fusion) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
 - [microsandbox](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#microsandbox) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [microsandbox](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#microsandbox) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [Microsoft Agent Framework](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#microsoft-agent-framework) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Microsoft Agent Framework](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#microsoft-agent-framework) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [Microsoft Agent Governance Toolkit](../agents-safety/agent-defence-frameworks.md#microsoft-agent-governance-toolkit) — Agent defence frameworks
 - [Microsoft AI for Good flood model (ai4g-flood)](../geospatial-earth-observation/land-cover-flood-and-change-detection-from-satellite-imagery.md#microsoft-ai-for-good-flood-model-ai4g-flood) — Land cover, flood and change detection from satellite imagery
 - [Microsoft AI for Good SAR flood model](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#microsoft-ai-for-good-sar-flood-model) — SAR imagery analysis and ship detection
@@ -519,6 +527,7 @@
 - [Mirage](../vision/small-vision-language-models-image-chat.md#mirage) — Small vision-language models (image chat)
 - [Mirage](../vision/open-vocabulary-detection.md#mirage) — Open-vocabulary detection
 - [Miril-DroneVLM-2B-2](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#miril-dronevlm-2b-2) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
+- [MIRIX](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#mirix) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [Misaki](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#misaki) — Grapheme-to-phoneme and phonemizers
 - [MIST](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#mist) — Spectroscopy and mass-spec machine learning
 - [Mistral Multimodal Embed 1B (Clipstral)](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#mistral-multimodal-embed-1b-clipstral) — Multimodal embeddings (text + image + audio)

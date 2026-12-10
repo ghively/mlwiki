@@ -1,0 +1,433 @@
+{
+ "chunk": "new-multi-agent-orchestration",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Frameworks that coordinate several LLM agents through a supervisor, a handoff chain, a shared group chat, a role-played document pipeline or a graph of nodes.",
+   "uses": [
+    "Split one job across specialist agents such as researcher, coder and reviewer",
+    "Route each user request to the right specialist",
+    "Run a fixed pipeline with defined hand-offs of documents",
+    "Let agents debate or review each other's output in a group chat",
+    "Build a deterministic workflow with a few LLM steps inside"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Coordination styles have settled into a few families: a supervisor that delegates, handoffs where one agent passes control to another, group chat with a speaker selector, role-played standard procedures, and small graphs of nodes. The biggest recent change is that Microsoft has put AutoGen into maintenance mode and named Microsoft Agent Framework as its successor, so the AutoGen entry is now superseded and AG2 is the community continuation. OpenAI's Agents SDK, Google ADK, AWS Strands and Agno each ship their own team modes, and most of them reach local servers through LiteLLM or an Ollama provider, though the Ollama route was confirmed in the docs for only some of them in this pass. Several frameworks are thin wrappers over one or two LLM calls per step, so the choice of coordination style matters more for cost and latency than the framework itself. ChatDev, a software-company simulation related to MetaGPT, was not researched because its current licence could not be confirmed. Most packages in this area are permissive (MIT or Apache-2.0), but several do not state a licence in PyPI metadata.",
+   "gap": "Few entries have verified local-model results: confirmed for Google ADK (model docs list Ollama and LiteLLM) and Strands (provider list lists Ollama and llama.cpp), and reported only from search results for Langroid, MetaGPT and AWS Agent Squad. Licences not stated in PyPI metadata: CrewAI (MIT taken from a repository badge in search results), PocketFlow (check its LICENSE file). ChatDev 2.0 licence is unconfirmed. Several official doc sites (CrewAI, CAMEL, Agno, Swarms, BeeAI, the GitHub repositories) refused curl from this environment, so their features are described from search results and package metadata only. No benchmark numbers or coordination latencies are recorded here.",
+   "watch": [
+    "https://aka.ms/agent-framework",
+    "https://docs.langchain.com/oss/python/multi-agent",
+    "https://docs.ag2.ai/latest/",
+    "https://google.github.io/adk-docs/",
+    "https://strandsagents.com",
+    "https://openai.github.io/openai-agents-python/"
+   ],
+   "entries": [
+    {
+     "name": "LangGraph",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Graph runtime for stateful, multi-actor LLM applications where nodes are agents or functions and edges, including conditional ones, decide control flow; multi-agent patterns are built on top of it.",
+     "good_at": "Explicit state and routing that the developer owns; checkpointing and persistence for long-running agent threads; the same graph can host supervisor, swarm or hand-written topologies.",
+     "weak_at": "Lower-level than the prebuilt libraries, so more code to write; tied to the LangChain ecosystem; the docs now favour building the supervisor pattern directly with tools for most cases.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/langchain-ai/langgraph",
+      "home": "https://docs.langchain.com/oss/python/multi-agent"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LangGraph supervisor and swarm libraries",
+     "org": "LangChain",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-02",
+     "status": "maintained",
+     "does": "Two prebuilt multi-agent libraries on LangGraph: langgraph-supervisor, where a central LLM delegates to worker agents through generated handoff tools, and langgraph-swarm, where agents hand control to each other and the last active agent is remembered between turns.",
+     "good_at": "Supervisor gives one place to see and steer delegation; swarm avoids a central router and resumes the right agent in a later turn when a checkpointer is set.",
+     "weak_at": "Without a checkpointer the swarm loses history and the active-agent context between turns; the supervisor library's last release was in late 2025 and the docs recommend tool-based supervisors for most uses.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/langchain-ai/langgraph-supervisor-py",
+      "home": "https://pypi.org/project/langgraph-supervisor/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CrewAI",
+     "org": "CrewAI Inc.",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-11",
+     "status": "active",
+     "does": "Framework for role-based agent crews that collaborate on tasks, plus Flows, an event-driven layer for deterministic control around the crews.",
+     "good_at": "Easy role and task definitions for team-style agents; Crews and Flows can be combined so the deterministic parts stay in code.",
+     "weak_at": "Licence is not in PyPI metadata (MIT taken from the repository badge in a search result, not checked on the repository itself); the API has changed between versions, and the official docs site refused curl here.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/crewAIInc/crewAI",
+      "home": "https://pypi.org/project/crewai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AG2 (community continuation of AutoGen)",
+     "org": "AG2 project (ag2ai)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Programming framework for conversable agents; its group chat feature has a manager that picks the next speaker among several agents and shares one message thread.",
+     "good_at": "Group chat with speaker selection is the most direct multi-agent conversation pattern in this list; active release cadence in late 2026.",
+     "weak_at": "Governance and API lineage are a fork of the AutoGen code base, so migration guides and naming differ from Microsoft's successor; speaker selection costs extra model calls.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ag2ai/ag2",
+      "home": "https://docs.ag2.ai/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoGen (Microsoft)",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-08",
+     "status": "superseded",
+     "does": "Original Microsoft multi-agent conversation framework with group chat and agent-to-agent messaging; Microsoft has moved it to maintenance mode.",
+     "good_at": "Large body of examples and academic use; the group chat pattern it popularised is still the reference for conversation-style teams.",
+     "weak_at": "Receives only bug and security fixes; the official repository points new users to Microsoft Agent Framework; the last PyPI release of the legacy package is from mid 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/microsoft/autogen",
+      "home": "https://pypi.org/project/pyautogen/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Microsoft Agent Framework",
+     "org": "Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-10",
+     "status": "active",
+     "does": "Microsoft's successor to AutoGen and Semantic Kernel for building agents and multi-agent workflows in Python and .NET.",
+     "good_at": "Official successor with a migration guide from AutoGen; ships as a core package with optional integrations.",
+     "weak_at": "Young compared with the older frameworks; secondary sources report a 1.0 release in spring 2026, which I did not confirm on the official page; local model setup was not checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/microsoft/agent-framework",
+      "home": "https://aka.ms/agent-framework"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenAI Agents SDK",
+     "org": "OpenAI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Lightweight Python SDK whose main multi-agent primitive is the handoff: one agent transfers the conversation to another, and a loop runs until the task is complete.",
+     "good_at": "Very small set of concepts (agents, handoffs, guardrails, tools); handoff filters control what context the next agent receives.",
+     "weak_at": "Ollama support is not confirmed in the docs I opened; the docs list third-party adapters such as LiteLLM and an any-LLM adapter, which are the route to local servers; handoffs are a chain, not a shared group chat.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/openai/openai-agents-python",
+      "home": "https://openai.github.io/openai-agents-python/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "CAMEL",
+     "org": "CAMEL-AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-12",
+     "status": "active",
+     "does": "Communicative agent framework built around role-playing between two or more agents with an inception prompt, used for society simulation and task-solving; the OWL project builds web and tool-using agents on it.",
+     "good_at": "Role-playing and society simulation are the original focus, so the coordination is explicit about roles and turns; wide research use.",
+     "weak_at": "Role-play dialogue needs careful prompting and can drift; the docs site refused curl here, so features were checked only through the package metadata.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/camel-ai/camel",
+      "home": "https://www.camel-ai.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MetaGPT",
+     "org": "DeepWisdom / geekan",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "stale",
+     "does": "Multi-agent framework that simulates a software company: product manager, architect, engineer and reviewer roles follow standard operating procedures and pass structured documents to each other.",
+     "good_at": "Fixed document pipeline (requirements, design, code) makes the flow predictable; the paper describes the design rationale.",
+     "weak_at": "Last PyPI release is from March 2025; output quality depends heavily on the model; the paper is licensed CC BY 4.0, not the code licence.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/geekan/MetaGPT",
+      "home": "https://pypi.org/project/metagpt/",
+      "paper": "https://arxiv.org/html/2308.00352v7"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AWS Agent Squad",
+     "org": "AWS Labs, now maintained at 2fastlabs",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Orchestrator that sends each user message to one specialist agent chosen by a classifier, keeping conversation history per user; the classifier can be an LLM or a custom class.",
+     "good_at": "Routing (one agent per turn) is simple and cheap to reason about; classifier is pluggable, so a local model can do intent classification.",
+     "weak_at": "Routing is not group chat or a shared plan; the AWS cookbook page for an Ollama classifier returned not found, so the local setup is only reported by a search result and not confirmed.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/2fastlabs/agent-squad",
+      "home": "https://2fastlabs.github.io/agent-squad/general/how-it-works"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Swarms",
+     "org": "Kye Gomez (kyegomez)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-06",
+     "status": "active",
+     "does": "Python framework described on PyPI as multi-agent orchestration for building agents, workflows and swarms over any LLM.",
+     "good_at": "Wide scope and frequent releases; Apache-2.0 licence.",
+     "weak_at": "Only the PyPI summary and metadata were checked; the documentation site refused curl, so the exact coordination styles and local-model support are not verified here.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/kyegomez/swarms",
+      "home": "https://pypi.org/project/swarms/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Google Agent Development Kit (ADK)",
+     "org": "Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-03",
+     "status": "active",
+     "does": "Agent framework in which agents form a tree: a parent agent holds sub-agents and transfers control to one of them by matching their descriptions; agents can also be wrapped as tools for another agent.",
+     "good_at": "Clear hierarchy and two patterns, transfer to a sub-agent or agent-as-tool; model-agnostic with an Ollama and LiteLLM route listed in its model docs.",
+     "weak_at": "Optimised for Gemini; routing depends on well-written sub-agent descriptions; the tree is hierarchical, not a peer group chat.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/google/adk-python",
+      "home": "https://google.github.io/adk-docs/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Agno (teams)",
+     "org": "Agno",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Agent framework whose teams run in one of four modes: coordinate (leader delegates and merges), route (leader picks one specialist and returns its reply), broadcast, and tasks.",
+     "good_at": "Mode choice is explicit, and route mode skips the synthesis call to save model calls.",
+     "weak_at": "Local-model setup on Ollama was not confirmed in this pass; mode behaviour is taken from its changelog and docs search results.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/agno-agi/agno",
+      "home": "https://pypi.org/project/agno/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Strands Agents (Graph and Swarm)",
+     "org": "AWS",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "active",
+     "does": "Model-driven agent SDK with multi-agent patterns: a Graph with defined edges and conditions, a Swarm where agents hand off through a shared context, and agents used as tools; patterns can be nested.",
+     "good_at": "Offers both fixed-order graphs and dynamic swarms in one SDK; the provider list in its docs includes Ollama and llama.cpp.",
+     "weak_at": "Graph and swarm APIs differ between the 1.0 announcement and community posts, so check the current docs; the sources used here were partly secondary.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/strands-agents/harness-sdk",
+      "home": "https://strandsagents.com"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Langroid",
+     "org": "Langroid project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2023-07",
+     "status": "active",
+     "does": "Multi-agent programming framework built on ChatAgent and Task objects; a task can add sub-tasks, and a parent passes messages it cannot answer to its helpers.",
+     "good_at": "Hierarchical delegation with a simple fail-over rule; documented ollama/ model strings for local servers in its docs.",
+     "weak_at": "Delegation is a tree of tasks rather than a shared conversation; the public docs quick start is the main source here and the fuller API was not re-checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://langroid.github.io/langroid/quick-start/multi-agent-task-delegation"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PocketFlow",
+     "org": "The Pocket",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "not stated on PyPI (check the repository LICENSE)",
+     "released": "2025-01",
+     "status": "maintained",
+     "does": "Minimal graph framework in about 100 lines: nodes return an action string and the flow uses it to pick the next node; a flow can be nested as a node, and batch and async execution are supported.",
+     "good_at": "Tiny and dependency-free, so the orchestration logic is fully visible; the same pattern is ported to Go, Rust and PHP.",
+     "weak_at": "No built-in agent team abstractions; the licence is not stated in PyPI metadata; the last PyPI release is from July 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/The-Pocket/PocketFlow",
+      "home": "https://pypi.org/project/pocketflow/"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

@@ -1,10 +1,11 @@
 # U
 
-152 entries. [All letters](../INDEX.md) · [families](../README.md)
+153 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [U-Net](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#u-net) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [U2-Net](../vision/saliency-prediction-and-smart-cropping.md#u2-net) — Saliency prediction and smart cropping
 - [U2-Net and U2-Netp](../vision/background-removal-and-matting.md#u2-net-and-u2-netp) — Background removal and matting
+- [uAgents (Fetch.ai)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#uagents-fetchai) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 - [Ubiquity Robotics fiducials](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#ubiquity-robotics-fiducials) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
 - [Ubisoft Generative Base Material (texture stage)](../generation-image-3d-animation/seamless-texture-tiling.md#ubisoft-generative-base-material-texture-stage) — Seamless texture tiling
 - [UCE (Universal Cell Embeddings)](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#uce-universal-cell-embeddings) — Single-cell and transcriptomics foundation models

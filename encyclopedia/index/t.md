@@ -1,6 +1,6 @@
 # T
 
-524 entries. [All letters](../INDEX.md) · [families](../README.md)
+528 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [t-SNE (method)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#t-sne-method) — Clustering and dimensionality reduction
 - [t0 (alpha, beta, gamma)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#t0-alpha-beta-gamma) — Time-series foundation models (zero-shot forecasting)
@@ -89,6 +89,7 @@
 - [Task arithmetic](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#task-arithmetic) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [tasksource NLI models (ModernBERT-large-nli, UltraBERT-150M-nli, deberta-v3 tasksource-nli)](../documents-text/zero-shot-and-few-shot-text-classification.md#tasksource-nli-models-modernbert-large-nli-ultrabert-150m-nli-deberta-v3-tasksource-nli) — Zero-shot and few-shot text classification
 - [Tau Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#tau-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
+- [tau2-bench](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#tau2-bench) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [TBATS (python)](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#tbats-python) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [tblite](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#tblite) — Machine-learned interatomic potentials and MD engines
 - [TCAndon-Router](../agents-safety/model-routers.md#tcandon-router) — Model routers
@@ -105,6 +106,7 @@
 - [Template novelty and rate on Drain output](../security-ops/log-anomaly-detection.md#template-novelty-and-rate-on-drain-output) — Log anomaly detection
 - [tempo-cnn](../speech-audio/beat-tempo-and-downbeat-tracking.md#tempo-cnn) — Beat, tempo and downbeat tracking
 - [TempoPFN](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#tempopfn) — Time-series foundation models (zero-shot forecasting)
+- [Temporal (Python SDK and self-hosted server)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#temporal-python-sdk-and-self-hosted-server) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Temporal Fusion Transformer (TFT)](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#temporal-fusion-transformer-tft) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [Temporal graph network (TGN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#temporal-graph-network-tgn) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
 - [TEN Framework](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#ten-framework) — Voice agent frameworks and pipeline orchestration
@@ -133,6 +135,7 @@
 - [TensorFlow.js models](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#tensorflowjs-models) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [TensorRT-LLM](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#tensorrt-llm) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [TEOChat](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#teochat) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
+- [Terminal-Bench](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#terminal-bench) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Ternary Bonsai (v1) 1.7B / 4B / 8B](../tiny-tinyml-on-device/1-bit-ternary-llms.md#ternary-bonsai-v1-17b--4b--8b) — 1-bit / ternary LLMs
 - [Ternary Bonsai 2 (2B / 4B / 9B / 27B)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#ternary-bonsai-2-2b--4b--9b--27b) — 1-bit / ternary LLMs
 - [Ternary Bonsai 2.5 27B](../tiny-tinyml-on-device/1-bit-ternary-llms.md#ternary-bonsai-25-27b) — 1-bit / ternary LLMs
@@ -443,6 +446,7 @@
 - [Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)](../security-ops/security-domain-and-offensive-security-llms.md#trendyol-cybersecurity-llm-qwen3-32b-q4_k_m) — Security-domain and offensive-security LLMs
 - [Tribuo](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#tribuo) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [TrID](../security-ops/file-type-identification.md#trid) — File type identification
+- [Trigger.dev (self-hosted)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#triggerdev-self-hosted) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [TriLM (Spectra suite)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#trilm-spectra-suite) — 1-bit / ternary LLMs
 - [TriMap](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#trimap) — Clustering and dimensionality reduction
 - [Trimesh](../generation-image-3d-animation/printable-watertight-3d-generation.md#trimesh) — Printable (watertight) 3D generation

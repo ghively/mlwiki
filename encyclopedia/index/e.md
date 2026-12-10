@@ -1,11 +1,12 @@
 # E
 
-308 entries. [All letters](../INDEX.md) · [families](../README.md)
+310 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
 - [E-RAFT](../vision/event-camera-neuromorphic-vision.md#e-raft) — Event-camera (neuromorphic) vision
 - [E2B (open-source sandbox infrastructure)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#e2b-open-source-sandbox-infrastructure) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [E2B infrastructure (self-hosted runtime)](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#e2b-infrastructure-self-hosted-runtime) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [E2VID](../vision/event-camera-neuromorphic-vision.md#e2vid) — Event-camera (neuromorphic) vision
 - [e3nn](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#e3nn) — Graph neural network libraries and toolkits
 - [EAGLE (EAGLE-1, 2 and 3 reference code)](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#eagle-eagle-1-2-and-3-reference-code) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
@@ -44,6 +45,7 @@
 - [EchoMimic V2 / V3](../generation-video-music-sound/talking-head-video.md#echomimic-v2--v3) — Talking-head video
 - [EchoMimicV3 (1.3B)](../generation-image-3d-animation/portrait-animation.md#echomimicv3-13b) — Portrait animation
 - [Echoprint](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#echoprint) — Audio fingerprinting
+- [Eclipse LMOS (LMOS Protocol and platform)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#eclipse-lmos-lmos-protocol-and-platform) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 - [ECMWF AIFS ENS v2](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-ens-v2) — ML weather prediction
 - [ECMWF AIFS Single v1.1](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-single-v11) — ML weather prediction
 - [ECMWF AIFS Single v2](../geospatial-earth-observation/ml-weather-prediction.md#ecmwf-aifs-single-v2) — ML weather prediction

@@ -1,6 +1,6 @@
 # F
 
-453 entries. [All letters](../INDEX.md) · [families](../README.md)
+454 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
 - [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
@@ -199,6 +199,7 @@
 - [FIORA](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#fiora) — Spectroscopy and mass-spec machine learning
 - [Fire-Detection-Siglip2 and vit-fire-detection](../vision/fire-and-smoke-detection.md#fire-detection-siglip2-and-vit-fire-detection) — Fire and smoke detection
 - [Firecracker](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firecracker) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Firecracker](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#firecracker) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [Firecracker](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#firecracker) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
 - [Firecrawl (self-hosted)](../documents-text/html-to-markdown-conversion.md#firecrawl-self-hosted) — HTML to Markdown conversion
 - [Firecrawl (self-hosted)](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#firecrawl-self-hosted) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)

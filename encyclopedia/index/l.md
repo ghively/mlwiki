@@ -1,6 +1,6 @@
 # L
 
-611 entries. [All letters](../INDEX.md) · [families](../README.md)
+619 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [L1BSR](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#l1bsr) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [L2CS-Gaze360 LiteRT (litert-community)](../long-tail-domains/gaze-tracking.md#l2cs-gaze360-litert-litert-community) — Gaze tracking
@@ -60,12 +60,18 @@
 - [LangExtract](../documents-text/claim-extraction.md#langextract) — Claim extraction
 - [LangExtract](../documents-text/schema-driven-structured-information-extraction.md#langextract) — Schema-driven structured information extraction
 - [Langflow](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#langflow) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
+- [Langfuse](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#langfuse) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Langfuse](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#langfuse) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 - [Langfuse MCP tracing](../agent-frameworks-mcp-local-ai-apps/mcp-testing-debugging-evaluation-and-observability-tools-mcp-inspector.md#langfuse-mcp-tracing) — MCP testing, debugging, evaluation and observability tools (MCP Inspector, MCPJam, mcp-evals)
 - [LangGraph](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#langgraph) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [LangGraph](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#langgraph) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
+- [LangGraph checkpointers (MemorySaver, SqliteSaver, PostgresSaver)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#langgraph-checkpointers-memorysaver-sqlitesaver-postgressaver) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
+- [LangGraph supervisor and swarm libraries](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#langgraph-supervisor-and-swarm-libraries) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [langid.py](../documents-text/code-switching-and-token-level-language-identification.md#langidpy) — Code-switching and token-level language identification
 - [langid.py and py3langid](../documents-text/language-identification.md#langidpy-and-py3langid) — Language identification
 - [LangMem](../agents-safety/memory-extraction-and-query-expansion.md#langmem) — Memory extraction and query expansion
+- [LangMem](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#langmem) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
+- [Langroid](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#langroid) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [Language-specific BERTs (CamemBERT, BERTimbau, BETO, Japanese BERT, ModernBERT-ja)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#language-specific-berts-camembert-bertimbau-beto-japanese-bert-modernbert-ja) — Multiple-choice and fill-mask (BERT-era tasks)
 - [Language-specific coref checkpoints (Thai han-coref, Ukrainian coref-ua, literary coref)](../documents-text/coreference-resolution.md#language-specific-coref-checkpoints-thai-han-coref-ukrainian-coref-ua-literary-coref) — Coreference resolution
 - [Language-specific punctuation and capitalisation models](../documents-text/punctuation-restoration.md#language-specific-punctuation-and-capitalisation-models) — Punctuation restoration
@@ -160,6 +166,7 @@
 - [LeRobot](../robotics-games-simulation/robot-vision-language-action-policies.md#lerobot) — Robot vision-language-action policies
 - [Letta](../agents-safety/memory-extraction-and-query-expansion.md#letta) — Memory extraction and query expansion
 - [Letta](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#letta) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Letta (formerly MemGPT)](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#letta-formerly-memgpt) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [LettuceDetect (ModernBERT base and large)](../agents-safety/judges-and-reward-models.md#lettucedetect-modernbert-base-and-large) — Judges and reward models
 - [LettuceDetect (ModernBERT, EuroBERT, mmBERT v2)](../agents-safety/hallucination-and-grounding-checks.md#lettucedetect-modernbert-eurobert-mmbert-v2) — Hallucination and grounding checks
 - [Levanti diacritics-to-transliteration and Yoruba diacritics models](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#levanti-diacritics-to-transliteration-and-yoruba-diacritics-models) — Transliteration, romanisation and diacritic restoration
@@ -468,6 +475,7 @@
 - [LLM Guard](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llm-guard) — Tiny jailbreak / guard classifiers
 - [LLM Guard (ProtectAI)](../agents-safety/prompt-injection-detection.md#llm-guard-protectai) — Prompt-injection detection
 - [LLM Guard Anonymize scanner](../documents-text/pii-detection-and-scrubbing.md#llm-guard-anonymize-scanner) — PII detection and scrubbing
+- [LLM Sandbox](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#llm-sandbox) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [LLM text encoders for new image models (Qwen3-4B / Qwen3-VL, SmolLM3-3B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#llm-text-encoders-for-new-image-models-qwen3-4b--qwen3-vl-smollm3-3b) — Prompt enhancers and text-encoder LLMs for image and video generators
 - [LLM Vision](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#llm-vision) — Home Assistant add-ons and HACS
 - [LLM Vision (Home Assistant)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#llm-vision-home-assistant) — NVR / camera AI descriptions

@@ -1,9 +1,10 @@
 # B
 
-304 entries. [All letters](../INDEX.md) · [families](../README.md)
+306 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [B-SOiD](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#b-soid) — Lab animal pose and behaviour tracking
 - [Baal (Bayesian active learning)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#baal-bayesian-active-learning) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [BabyAGI](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#babyagi) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
 - [BabyLM baselines (GPT-BERT 10M / 100M)](../tiny-tinyml-on-device/pico-story-models-10m.md#babylm-baselines-gpt-bert-10m--100m) — Pico story models (<10M)
 - [Backchannel Cue 32M](../speech-audio/backchannel-and-tone-detection.md#backchannel-cue-32m) — Backchannel and tone detection
 - [Background Matting V2](../vision/background-removal-and-matting.md#background-matting-v2) — Background removal and matting
@@ -281,6 +282,7 @@
 - [BRouter](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#brouter) — Geocoding and routing (non-ML infrastructure)
 - [browser-use](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#browser-use) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [browser-use](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#browser-use) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
+- [BrowserGym](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#browsergym) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Brush](../generation-image-3d-animation/image-to-gaussian-splat.md#brush) — Image-to-Gaussian splat
 - [Brush](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#brush) — Gaussian-splat and NeRF training from posed photos
 - [BS-RoFormer (band-split RoPE transformer)](../speech-audio/music-stem-separation.md#bs-roformer-band-split-rope-transformer) — Music stem separation

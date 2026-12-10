@@ -1,6 +1,6 @@
 # D
 
-543 entries. [All letters](../INDEX.md) · [families](../README.md)
+546 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [D-FINE (N, S, M, L, X) and D-FINE-seg](../vision/object-detection.md#d-fine-n-s-m-l-x-and-d-fine-seg) — Object detection
 - [D-FINE (nano / small)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#d-fine-nano--small) — Tiny object detection (CPU/NPU)
@@ -27,6 +27,7 @@
 - [Dagster](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#dagster) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [DALEX](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#dalex) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [DamoFD face detection and BSHM matting](../ecosystems-hubs-catalogs/modelscope.md#damofd-face-detection-and-bshm-matting) — ModelScope
+- [Dapr and Dapr Agents](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#dapr-and-dapr-agents) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Dara](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#dara) — Spectroscopy and mass-spec machine learning
 - [DARE (Drop And REscale)](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#dare-drop-and-rescale) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Darkest-muse-v1](../mid-size-single-job-llms/creative-writing-and-roleplay.md#darkest-muse-v1) — Creative writing and roleplay
@@ -61,7 +62,9 @@
 - [DaVinci-Prover-8B-midtrain](../mid-size-single-job-llms/theorem-proving-lean-4.md#davinci-prover-8b-midtrain) — Theorem proving (Lean 4)
 - [Daydream Scope](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#daydream-scope) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
 - [Dayhoff (170M)](../science-bio-medical/protein-language-models.md#dayhoff-170m) — Protein language models
+- [Daytona](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#daytona) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [DBNet / DBNet++](../vision/scene-text-detection-and-recognition.md#dbnet--dbnet) — Scene text detection and recognition
+- [DBOS Transact](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#dbos-transact) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [DBoW2 / DBoW3 / FBoW](../vision/visual-place-recognition-and-loop-closure.md#dbow2--dbow3--fbow) — Visual place recognition and loop closure
 - [DBpedia Spotlight](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#dbpedia-spotlight) — Entity linking and knowledge-graph triple extraction
 - [DBS-TIGER and DBS-BSRNN (Dynamic Band Splitting, DnR v2)](../speech-audio/cinematic-dialogue-music-effects-separation.md#dbs-tiger-and-dbs-bsrnn-dynamic-band-splitting-dnr-v2) — Cinematic dialogue / music / effects separation

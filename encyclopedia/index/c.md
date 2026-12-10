@@ -1,6 +1,6 @@
 # C
 
-647 entries. [All letters](../INDEX.md) · [families](../README.md)
+653 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [C# SDK (ModelContextProtocol NuGet)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#c-sdk-modelcontextprotocol-nuget) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
@@ -40,6 +40,7 @@
 - [CAM++ speaker embedding](../ecosystems-hubs-catalogs/modelscope.md#cam-speaker-embedding) — ModelScope
 - [CamCloneMaster](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#camclonemaster) — Video editing, inpainting and camera re-direction
 - [CAMEL](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#camel) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [CAMEL](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#camel) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [CaMeL (CApabilities for MachinE Learning)](../agents-safety/agent-defence-frameworks.md#camel-capabilities-for-machine-learning) — Agent defence frameworks
 - [CAMeL Tools](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#camel-tools) — Morphological analysers and language-specific tokenisers
 - [Camelot](../documents-text/layout-and-table-structure-detection.md#camelot) — Layout and table structure detection
@@ -132,6 +133,7 @@
 - [Cedar](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#cedar) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [Cedar](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#cedar) — Rule engines and expert systems
 - [cedar-for-agents](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#cedar-for-agents) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
+- [Celery](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#celery) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Cell2Fire](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#cell2fire) — Air quality, wildfire and ocean-wave forecasting
 - [Cell2Sentence (C2S-Scale)](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#cell2sentence-c2s-scale) — Single-cell and transcriptomics foundation models
 - [Cellpose](../science-bio-medical/medical-imaging-zero-shot.md#cellpose) — Medical imaging zero-shot
@@ -380,6 +382,7 @@
 - [CodeV-SVA (8B, 14B)](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#codev-sva-8b-14b) — Hardware description (Verilog/RTL) coders
 - [Codex CLI (open-source mode)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#codex-cli-open-source-mode) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [Codex CLI Linux sandbox (codex-linux-sandbox)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#codex-cli-linux-sandbox-codex-linux-sandbox) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
+- [Codex CLI sandbox](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#codex-cli-sandbox) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [Codex execpolicy](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#codex-execpolicy) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [Codex execpolicy (prefix-rule policy engine)](../agents-safety/shell-command-risk-classification.md#codex-execpolicy-prefix-rule-policy-engine) — Shell-command risk classification
 - [CoEdIT (large / xl / xxl)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#coedit-large--xl--xxl) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
@@ -390,6 +393,7 @@
 - [CogAgent-9B (20241220)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#cogagent-9b-20241220) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [CogAgent-9B (20241220)](../vision/screen-and-gui-parsing.md#cogagent-9b-20241220) — Screen and GUI parsing
 - [CogDL](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#cogdl) — Graph neural network libraries and toolkits
+- [Cognee](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#cognee) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [Cognee](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#cognee) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [CogVideoX-2B](../generation-video-music-sound/text-and-image-to-video-generation.md#cogvideox-2b) — Text and image to video generation
 - [CogVideoX-2B / 5B](../generation-video-music-sound/text-to-video.md#cogvideox-2b--5b) — Text-to-video
@@ -506,6 +510,7 @@
 - [Continue (autocomplete)](../mid-size-single-job-llms/fill-in-the-middle-code-completion.md#continue-autocomplete) — Fill-in-the-middle code completion
 - [Continuous Remeshing for Inverse Rendering](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#continuous-remeshing-for-inverse-rendering) — Mesh repair, remeshing and retopology
 - [contrastors](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#contrastors) — Embedding fine-tuning and distillation toolkits
+- [ControlFlow](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#controlflow) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [ControlFoley](../generation-video-music-sound/video-to-audio-foley.md#controlfoley) — Video-to-audio (foley)
 - [ControlNet 1.0 / 1.1 (SD1.5)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#controlnet-10--11-sd15) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [ControlNet Union SDXL 1.0 (ProMax)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#controlnet-union-sdxl-10-promax) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
@@ -574,6 +579,7 @@
 - [CREST](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#crest) — Machine-learned interatomic potentials and MD engines
 - [CREStereo](../vision/stereo-matching-and-disparity.md#crestereo) — Stereo matching and disparity
 - [CrewAI](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#crewai) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [CrewAI](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#crewai) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [CRF++](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#crf) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [CRFsuite](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#crfsuite) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [CrispEmbed OMR GGUF set (SMT, TrOMR, Transcoda, Flova)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#crispembed-omr-gguf-set-smt-tromr-transcoda-flova) — Optical music recognition (sheet music to MusicXML)

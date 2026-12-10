@@ -1,6 +1,6 @@
 # S
 
-1018 entries. [All letters](../INDEX.md) · [families](../README.md)
+1025 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [S-LoRA](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#s-lora) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [s-nlp roberta_toxicity_classifier and textdetox classifiers](../documents-text/toxicity-and-profanity-detection.md#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) — Toxicity and profanity detection
@@ -207,6 +207,7 @@
 - [SecBERT and SecRoBERTa](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#secbert-and-secroberta) — Threat-intel extraction: security NER and ATT&CK mapping
 - [SecGPT (1.5B, 7B, 14B)](../security-ops/security-domain-and-offensive-security-llms.md#secgpt-15b-7b-14b) — Security-domain and offensive-security LLMs
 - [SECOND (second.pytorch)](../vision/3d-lidar-object-detection.md#second-secondpytorch) — 3D lidar object detection
+- [Second Me](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#second-me) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [secretlint](../security-ops/secret-detection-in-code-and-logs.md#secretlint) — Secret detection in code and logs
 - [secrets-patterns-db](../security-ops/secret-detection-in-code-and-logs.md#secrets-patterns-db) — Secret detection in code and logs
 - [SecureBERT (v1) and SecureBERT+](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#securebert-v1-and-securebert) — Threat-intel extraction: security NER and ATT&CK mapping
@@ -491,6 +492,7 @@
 - [SLEAP](../vision/keypoint-and-pose-estimation.md#sleap) — Keypoint and pose estimation
 - [SLEAP](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#sleap) — Lab animal pose and behaviour tracking
 - [sleap-nn](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#sleap-nn) — Lab animal pose and behaviour tracking
+- [Sleep-time compute](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#sleep-time-compute) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [SleepECG](../science-bio-medical/biosignals-sleep-ecg-ppg.md#sleepecg) — Biosignals: sleep, ECG, PPG
 - [SleepFM](../science-bio-medical/biosignals-sleep-ecg-ppg.md#sleepfm) — Biosignals: sleep, ECG, PPG
 - [SlimPLM query rewriting](../documents-text/query-rewriting.md#slimplm-query-rewriting) — Query rewriting
@@ -531,6 +533,8 @@
 - [Smithery (registry, CLI and hosting)](../agent-frameworks-mcp-local-ai-apps/mcp-registries-packaging-and-distribution-official-mcp-registry-mcp-bu.md#smithery-registry-cli-and-hosting) — MCP registries, packaging and distribution (official MCP Registry, MCP Bundles .mcpb, Docker MCP Catalog)
 - [smolagents](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#smolagents) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
 - [smolagents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#smolagents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [smolagents](../agent-frameworks-mcp-local-ai-apps/general-purpose-and-personal-autonomous-agents-that-run-on-local-model.md#smolagents) — General-purpose and personal autonomous agents that run on local models (OpenClaw, Hermes Agent, Agent Zero, Open Interpreter, OpenManus)
+- [smolagents executors](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#smolagents-executors) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [SmolDocling-256M-preview](../documents-text/document-ocr-and-parsing-small-vlms.md#smoldocling-256m-preview) — Document OCR and parsing (small VLMs)
 - [SmolLM 135M / 360M (v1)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#smollm-135m--360m-v1) — Tiny language models (100-600M)
 - [smollm2 (135M, 360M, 1.7B)](../ecosystems-hubs-catalogs/ollama-library.md#smollm2-135m-360m-17b) — Ollama library
@@ -867,6 +871,7 @@
 - [Stract](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#stract) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Strand-Rust-Coder-14B-v1](../mid-size-single-job-llms/engine-verified-language-coders.md#strand-rust-coder-14b-v1) — Engine-verified language coders
 - [Strands Agents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#strands-agents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+- [Strands Agents (Graph and Swarm)](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#strands-agents-graph-and-swarm) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [strands-decider](../ecosystems-hubs-catalogs/ollama-library.md#strands-decider) — Ollama library
 - [StreamDiffusion](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#streamdiffusion) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
 - [StreamDiffusion](../generation-video-music-sound/real-time-streaming-video-generation.md#streamdiffusion) — Real-time / streaming video generation
@@ -965,11 +970,13 @@
 - [SVGcode](../generation-image-3d-animation/image-to-vector-svg.md#svgcode) — Image to vector (SVG)
 - [SVGFaith-Decomposer](../generation-image-3d-animation/image-to-vector-svg.md#svgfaith-decomposer) — Image to vector (SVG)
 - [SVOX Pico](../speech-audio/classic-speech-synthesis.md#svox-pico) — Classic speech synthesis
+- [Swarms](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#swarms) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [SwarmUI](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#swarmui) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [SWE-agent](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [SWE-agent and SWE-smith](../mid-size-single-job-llms/small-coding-agents.md#swe-agent-and-swe-smith) — Small coding agents
 - [SWE-agent-LM-32B (Q4, approx)](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#swe-agent-lm-32b-q4-approx) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [SWE-agent-LM-7B](../mid-size-single-job-llms/small-coding-agents.md#swe-agent-lm-7b) — Small coding agents
+- [SWE-bench harness](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#swe-bench-harness) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [SWE-Dev-7B](../mid-size-single-job-llms/small-coding-agents.md#swe-dev-7b) — Small coding agents
 - [swedish-ocr-correction (viklofg)](../documents-text/ocr-quality-estimation-and-post-correction.md#swedish-ocr-correction-viklofg) — OCR quality estimation and post-correction
 - [sweep-next-edit 0.5B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-05b) — Next-edit prediction

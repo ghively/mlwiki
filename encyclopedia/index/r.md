@@ -1,6 +1,6 @@
 # R
 
-431 entries. [All letters](../INDEX.md) · [families](../README.md)
+435 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
@@ -181,6 +181,7 @@
 - [ResNet-18 and classic CNNs (timm / torchvision)](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#resnet-18-and-classic-cnns-timm--torchvision) — Tiny image backbones and zero-shot
 - [ResNet-50 / ResNet-18 (timm a1 recipe)](../vision/image-classification.md#resnet-50--resnet-18-timm-a1-recipe) — Image classification
 - [REST (retrieval-based speculative decoding)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#rest-retrieval-based-speculative-decoding) — Model-free speculative decoding (n-gram drafting)
+- [Restate](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#restate) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Restormer](../long-tail-domains/image-denoise-and-low-light-enhancement.md#restormer) — Image denoise and low-light enhancement
 - [Restormer](../vision/photo-and-footage-restoration-and-colourisation.md#restormer) — Photo and footage restoration and colourisation
 - [Resynthesizer (GIMP) / image quilting](../generation-image-3d-animation/seamless-texture-tiling.md#resynthesizer-gimp--image-quilting) — Seamless texture tiling
@@ -191,6 +192,7 @@
 - [RetinaFace (retina-face package)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#retinaface-retina-face-package) — Face detection on microcontrollers
 - [Retinexformer](../long-tail-domains/image-denoise-and-low-light-enhancement.md#retinexformer) — Image denoise and low-light enhancement
 - [RetopoFlow (Blender add-on)](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#retopoflow-blender-add-on) — Mesh repair, remeshing and retopology
+- [Retrieval over chat history (RAG for memory)](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#retrieval-over-chat-history-rag-for-memory) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [retriv](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#retriv) — Classic keyword search ranking (BM25)
 - [RetroDFM-R-8B](../mid-size-single-job-llms/chemistry-llms.md#retrodfm-r-8b) — Chemistry LLMs
 - [Rev Reverb diarization (v1 / v2)](../speech-audio/speaker-diarization-who-spoke-when.md#rev-reverb-diarization-v1--v2) — Speaker diarization (who spoke when)
@@ -339,6 +341,7 @@
 - [Rocq (formerly Coq)](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#rocq-formerly-coq) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [rogue-security prompt-injection-jailbreak-sentinel-v2](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#rogue-security-prompt-injection-jailbreak-sentinel-v2) — Tiny jailbreak / guard classifiers
 - [rokot-omr-2b](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#rokot-omr-2b) — Optical music recognition (sheet music to MusicXML)
+- [Rolling summary buffer and recursive summarisation](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#rolling-summary-buffer-and-recursive-summarisation) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
 - [RoMa (Robust Dense Feature Matching)](../vision/visual-relocalisation-and-relative-camera-pose.md#roma-robust-dense-feature-matching) — Visual relocalisation and relative camera pose
 - [RoMa / RoMa v2 / Tiny-RoMa](../vision/feature-matching.md#roma--roma-v2--tiny-roma) — Feature matching
 - [RoMa and RoMa v2 (dense feature matchers)](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#roma-and-roma-v2-dense-feature-matchers) — Classic feature detection and image processing (OpenCV)
@@ -357,6 +360,7 @@
 - [rouge-score](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#rouge-score) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
 - [RouteLLM](../agents-safety/model-routers.md#routellm) — Model routers
 - [rPPG pulse-signal methods (pyVHR)](../security-ops/face-liveness-anti-spoofing.md#rppg-pulse-signal-methods-pyvhr) — Face liveness / anti-spoofing
+- [RQ (Redis Queue)](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#rq-redis-queue) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [RQ-VAE-Recommender (TIGER-style generative retrieval)](../time-series-tabular-classic-ml/recommender-systems.md#rq-vae-recommender-tiger-style-generative-retrieval) — Recommender systems
 - [RS Blender Quick build (SmolLM2-360M)](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#rs-blender-quick-build-smollm2-360m) — Blender / bpy and 3D scripting coders
 - [rs-embed](../geospatial-earth-observation/earth-observation-foundation-models.md#rs-embed) — Earth-observation foundation models

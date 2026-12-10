@@ -177,7 +177,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 
 ### spaCy HashEmbed / MultiHashEmbed (Bloom embeddings)
 
-**library** · by Explosion · needs about 50 MB of memory (estimate) · runs on cpu · licence: MIT · released unknown · active
+**library** · by Explosion · needs about 50 MB of memory (estimate) · runs on cpu · licence: MIT · released 2015-02 · active
 
 - **What it does:** spaCy's small pipelines hash several lexical attributes (norm, prefix, suffix, shape) into compact embedding tables so a tagger or NER model stays only a few MB.
 - **Good at:** The production-proven hash-embedding recipe behind spaCy's CPU pipelines.
@@ -187,7 +187,7 @@ No hash-embedding model with retrieval quality comparable to even a 22M MiniLM, 
 
 ### txtai
 
-**library** · by NeuML · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released unknown · active
+**library** · by NeuML · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2020-08 · active
 
 - **What it does:** The embeddings-database and RAG framework that NeuML's hash and ColBERT models are built for; version 9 added late-interaction models.
 - **Good at:** One library for indexing, search and reranking with tiny models.

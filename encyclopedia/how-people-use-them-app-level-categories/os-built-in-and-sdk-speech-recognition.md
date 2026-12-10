@@ -125,7 +125,7 @@ No OS-level offline speech recogniser ships on desktop Linux; Windows built-in d
 
 ### Picovoice Leopard
 
-**library** · by Picovoice · memory need unknown · runs on cpu, phone, browser · licence: repo listed as Apache-2.0 but every user needs a Picovoice AccessKey checked online and usage limits apply after a trial; effectively proprietary freemium · released unknown · active
+**library** · by Picovoice · memory need unknown · runs on cpu, phone, browser · licence: repo listed as Apache-2.0 but every user needs a Picovoice AccessKey checked online and usage limits apply after a trial; effectively proprietary freemium · released 2022-01 · active
 
 - **What it does:** On-device speech-to-text SDK for Linux, macOS, Windows, Android, iOS, browsers and Raspberry Pi in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.
 - **Good at:** Small commercial-grade SDK with broad platform coverage.

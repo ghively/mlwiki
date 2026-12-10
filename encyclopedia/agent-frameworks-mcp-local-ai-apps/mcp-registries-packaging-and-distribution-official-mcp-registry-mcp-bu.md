@@ -149,7 +149,7 @@ No single registry is authoritative in practice: the official registry is in pre
 
 ### Smithery (registry, CLI and hosting)
 
-**tool-app** · by Smithery · memory need unknown · runs on cpu · licence: not stated in npm metadata for @smithery/cli; hosted service terms apply · released unknown · active
+**tool-app** · by Smithery · memory need unknown · runs on cpu · licence: not stated in npm metadata for @smithery/cli; hosted service terms apply · released 2024-12 · active
 
 - **What it does:** Hosted MCP server directory with a CLI to search servers, add them to a client, and publish a server URL. Hosting and deployment are offered as services.
 - **Good at:** Single command to add a server to Claude or Cursor; large searchable index.

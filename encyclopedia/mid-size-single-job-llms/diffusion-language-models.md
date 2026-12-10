@@ -26,7 +26,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 | [Fast-dLLM v2 (1.5B and 7B)](#fast-dllm-v2-15b-and-7b) | neural-model | 1.5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [FLUNG 8B](#flung-8b) | neural-model | 18 GB | 32 GB class | nvidia | CC BY-NC 4.0 (non-commercial research use) | active |
 | [LFM2.5-Encoder-350M-Diffusion](#lfm25-encoder-350m-diffusion) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, phone | LFM Open Licence 1.0 (custom) | active |
-| [LLaDA-8B Core ML port (mlboydaisuke)](#llada-8b-core-ml-port-mlboydaisuke) | neural-model | ? | ? | apple, phone | Apache-2.0 | active |
+| [LLaDA-8B Core ML port (mlboydaisuke)](#llada-8b-core-ml-port-mlboydaisuke) | neural-model | 6.3 GB | ≤16 GB | apple, phone | Apache-2.0 | active |
 | [LLaDA-8B-Instruct](#llada-8b-instruct) | neural-model | 5.5 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [LLaDA-MoE-7B-A1B-Instruct](#llada-moe-7b-a1b-instruct) | neural-model | 4.5 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | maintained |
 | [LLaDA2.1-mini (and 2.0-mini)](#llada21-mini-and-20-mini) | neural-model | 10 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
@@ -144,7 +144,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 
 ### LLaDA-8B Core ML port (mlboydaisuke)
 
-**neural-model** · by mlboydaisuke (community) · 8B params · memory need unknown · runs on apple, phone · licence: Apache-2.0 · released 2026-06 · active
+**neural-model** · by mlboydaisuke (community) · 8B params · needs about 6.3 GB of memory (estimate) · runs on apple, phone · licence: Apache-2.0 · released 2026-06 · active
 
 - **What it does:** Core ML conversion of LLaDA-8B for Apple devices, one of the few diffusion LMs outside CUDA/PyTorch stacks.
 - **Good at:** Running a diffusion LM on-device on Apple silicon.

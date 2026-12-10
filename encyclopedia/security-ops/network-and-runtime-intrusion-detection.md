@@ -57,7 +57,7 @@ Rule sets need constant tuning, and most ML detectors are trained on old dataset
 
 ### Falco
 
-**tool-app** · by Falco project (CNCF graduated, created by Sysdig) · needs about 1 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released unknown · active
+**tool-app** · by Falco project (CNCF graduated, created by Sysdig) · needs about 1 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2016 · active
 
 - **What it does:** Kernel-level agent that checks Linux syscalls against rules and adds container and Kubernetes context.
 - **Good at:** Runtime alerts for containers and hosts.
@@ -114,7 +114,7 @@ Rule sets need constant tuning, and most ML detectors are trained on old dataset
 
 ### Suricata
 
-**tool-app** · by OISF · needs about 2 GB of memory (estimate) · runs on cpu · licence: GPL-2.0 · released unknown · active
+**tool-app** · by OISF · needs about 2 GB of memory (estimate) · runs on cpu · licence: GPL-2.0 · released 2010-07 · active
 
 - **What it does:** Network intrusion detection and prevention engine using signature rules and protocol logging.
 - **Good at:** Inspecting traffic with large community rule sets.

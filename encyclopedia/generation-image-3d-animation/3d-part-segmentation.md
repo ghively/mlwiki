@@ -20,7 +20,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 |---|---|---|---|---|---|---|
 | [ComfyUI-PartField and ComfyUI-SegviGen](#comfyui-partfield-and-comfyui-segvigen) | tool-app | ? | ? | nvidia | follows upstream (PartField: NVIDIA licence); SegviGen wrapper licence not stated | maintained |
 | [Find3D](#find3d) | neural-model | ? | ? | nvidia | MIT | maintained |
-| [GeoSAM2](#geosam2) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
+| [GeoSAM2](#geosam2) | neural-model | 0.7 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [P3-SAM (Hunyuan3D-Part)](#p3-sam-hunyuan3d-part) | neural-model | 11.4 GB | ≤16 GB | nvidia | custom Tencent licence in the HF repo (GitHub lists NOASSERTION); check territory limits | maintained |
 | [PartField](#partfield) | neural-model | 1.5 GB | ≤16 GB | nvidia | NVIDIA licence (GitHub lists NOASSERTION); some HF mirrors label it MIT | maintained |
 | [PartLLM](#partllm) | neural-model | 11.8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
@@ -56,7 +56,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 ### GeoSAM2
 
-**neural-model** · by VAST AI Research · unknown params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-04 · active
+**neural-model** · by VAST AI Research · unknown params · needs about 0.7 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-04 · active
 
 - **What it does:** Adapts SAM2 to 3D part segmentation by prompting on rendered geometry views and fusing the results back onto the mesh (CVPR 2026).
 - **Good at:** Permissively licensed part segmentation that builds on a strong 2D prior.

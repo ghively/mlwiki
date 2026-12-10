@@ -176,7 +176,7 @@ No open neural model reliably beats tuned classical metaheuristics for productio
 
 ### Timefold Solver for Python (beta)
 
-**library** · by Timefold · needs about 1 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released unknown · stale
+**library** · by Timefold · needs about 1 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2024-06 · stale
 
 - **What it does:** A Python binding to the Timefold solver, descended from OptaPy. Development of the beta was halted according to a project announcement.
 - **Good at:** Was a way to use constraint-style planning from Python.

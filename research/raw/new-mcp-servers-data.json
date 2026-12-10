@@ -42,7 +42,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Lets an AI client drive a real browser through Playwright, using the page's accessibility tree as structured text instead of screenshots.",
      "good_at": "Form filling, navigation, extracting text from pages, repeatable test-style browser steps; works without a vision model.",
@@ -140,7 +140,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-07",
      "status": "maintained",
      "does": "MCP server for local SQLite files that splits write, schema, transaction and destructive actions into separate tools so a client can ask for approval per action.",
      "good_at": "Careful local SQLite work with backup and CSV export; approval gating for writes.",
@@ -163,8 +163,8 @@
       "nvidia",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2024-12",
      "status": "maintained",
      "does": "Official MCP server that stores and semantically searches text in a Qdrant vector database, used as a memory layer for an agent.",
      "good_at": "Storing notes and retrieving them by meaning; creates the collection if missing and generates embeddings with FastEmbed.",
@@ -188,7 +188,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "maintained",
      "does": "Official MCP server for the Chroma embedding database with a persistent local client that stores data in a directory on disk.",
      "good_at": "Local document collections with metadata; add and query with semantic search from an MCP client.",
@@ -211,7 +211,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "maintained",
      "does": "Reads and writes Markdown notes in an Obsidian vault directly on disk, so Obsidian itself does not need to be open.",
      "good_at": "Vault search, note creation and editing with a path-safety focus; works headless.",
@@ -431,7 +431,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-11",
      "status": "active",
      "does": "MCP server for Anki flashcards that talks to the desktop app through the AnkiConnect add-on, covering decks, notes and some GUI actions.",
      "good_at": "Creating and reviewing flashcards from an agent while Anki stays on the same machine.",

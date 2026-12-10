@@ -328,7 +328,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (per a secondary comparison; verify)",
-     "released": "unknown",
+     "released": "2014-09",
      "status": "active",
      "does": "Open-source identity and OAuth 2.0 / OpenID Connect server. Issues the access tokens an MCP server checks as an OAuth 2.1 resource server.",
      "good_at": "Mature, widely deployed; fits the MCP authorization model where the server only validates tokens issued elsewhere.",
@@ -439,7 +439,7 @@
       "cpu"
      ],
      "licence": "unverified: check the LICENSE file",
-     "released": "unknown",
+     "released": "2018-11",
      "status": "active",
      "does": "Lightweight virtual machine monitor that starts microVMs with their own guest kernel, used to run untrusted code or a single MCP server behind a hard boundary.",
      "good_at": "Strongest isolation of the options here, since the guest has its own kernel; fast start for short-lived sandboxes.",
@@ -460,7 +460,7 @@
       "cpu"
      ],
      "licence": "unverified: check the LICENSE file",
-     "released": "unknown",
+     "released": "2018-05",
      "status": "active",
      "does": "User-space kernel that intercepts a container's system calls, so a server cannot reach the host kernel directly. Used to run MCP servers with --network none in tests.",
      "good_at": "Runs on ordinary Linux and Kubernetes without VM hardware; lower overhead than a full VM.",

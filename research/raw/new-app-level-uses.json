@@ -908,7 +908,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-12",
      "status": "maintained",
      "does": "Small Python wrapper around Apple Vision and Live Text that returns text, confidence and bounding box per string.",
      "good_at": "One pip install gives Python access to the best free OCR on a Mac.",

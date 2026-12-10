@@ -49,7 +49,7 @@ No fully open NPU kernel stack and no official Linux Ryzen AI SDK; custom fine-t
 
 ### AMD Quark (quantizer) and Ryzen AI model compression
 
-**library** · by AMD · memory need unknown · runs on nvidia, amd, cpu · licence: MIT · released unknown · active
+**library** · by AMD · memory need unknown · runs on nvidia, amd, cpu · licence: MIT · released 2024-06 · active
 
 - **What it does:** AMD's PyTorch and ONNX quantization toolkit that produces INT8, BF16, int4 AWQ and MXFP4 models; used to prepare Ryzen AI NPU models and the many MXFP4 checkpoints under amd/ on Hugging Face.
 - **Good at:** Official route to 8-bit CNNs and 4-bit LLMs for Ryzen AI.

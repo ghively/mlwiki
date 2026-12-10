@@ -148,7 +148,7 @@ No open, self-hostable equivalent of the Studio's data-to-MCU pipeline with hard
 
 ### MobileNetV2 SSD FPN block
 
-**neural-model** · by Edge Impulse (Google architecture) · memory need unknown · runs on cpu, nvidia · licence: usable through Edge Impulse terms; architecture Apache-2.0 · released unknown · maintained
+**neural-model** · by Edge Impulse (Google architecture) · memory need unknown · runs on cpu, nvidia · licence: usable through Edge Impulse terms; architecture Apache-2.0 · released 2018-01 · maintained
 
 - **What it does:** Classic single-shot box detector with a fixed 320x320 input, offered for Linux-class and GPU targets only.
 - **Good at:** Plain bounding boxes for objects that are large in the frame.

@@ -113,7 +113,7 @@
       "npu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-03",
      "status": "active",
      "does": "The generative-AI loop for ONNX models: logits processing, search and sampling, and key-value cache management, on top of ONNX Runtime.",
      "good_at": "Runs LLMs exported to ONNX on whichever execution provider is installed, through a small API.",
@@ -140,7 +140,7 @@
       "npu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "active",
      "does": "Optimisation toolchain that fine-tunes, converts and quantises models into formats for CPU, GPU and NPU targets.",
      "good_at": "One command-line workflow that chains export, quantisation and hardware-specific passes.",
@@ -212,7 +212,7 @@
       "cpu"
      ],
      "licence": "unknown (PyPI metadata does not state one; check the repository)",
-     "released": "unknown",
+     "released": "2024-09",
      "status": "active",
      "does": "Host-side Python toolkit that converts and quantises ONNX and other model files into RKNN files for Rockchip NPUs.",
      "good_at": "Converts many common vision and transformer graphs for the NPU, with an offline conversion step so the board does not need the full toolkit.",
@@ -234,7 +234,7 @@
       "npu"
      ],
      "licence": "unknown (PyPI metadata does not state one)",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "Lightweight Python runtime that loads converted RKNN models on the board and runs them on the NPU.",
      "good_at": "Small install on the board, with no conversion tools needed at run time.",
@@ -430,7 +430,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2020-09",
      "status": "active",
      "does": "Host-side Python API for OAK cameras that builds pipelines, streams camera and depth data, and runs neural networks on the camera's VPU.",
      "good_at": "Gives one pipeline API across OAK-D and related devices, with on-device inference.",

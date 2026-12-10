@@ -121,7 +121,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-06",
      "status": "stale",
      "does": "A Python binding to the Timefold solver, descended from OptaPy. Development of the beta was halted according to a project announcement.",
      "good_at": "Was a way to use constraint-style planning from Python.",
@@ -1037,7 +1037,7 @@
       "browser"
      ],
      "licence": "source-available with its own licence; the repo page does not state terms, see symbolica.io",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "A high-performance computer algebra library for Python and Rust for large expressions, exact polynomial arithmetic, pattern matching and optimised numerical code generation.",
      "good_at": "Very large symbolic expressions in physics-style computations.",
@@ -1223,7 +1223,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-12",
      "status": "stale",
      "does": "Evolution Through Large Models: quality-diversity search (MAP-Elites variants) with LLM mutation and crossover for code and text, with local Hugging Face Transformers support.",
      "good_at": "Reference implementation of LLM-mutation quality-diversity ideas.",

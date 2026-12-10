@@ -32,7 +32,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 | [SongGeneration v2 (LeVo, medium / large)](#songgeneration-v2-levo-medium--large) | neural-model | 15.5 GB | ≤16 GB | nvidia, apple | Not stated on the community mirrors (HF shows 'unknown'); check the official Tencent repo before use | maintained |
 | [YuE2 community fine-tunes (OpenBeats-1, Ruach Studio merges, genre LoRAs)](#yue2-community-fine-tunes-openbeats-1-ruach-studio-merges-genre-loras) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | CC-BY-NC-4.0 (inherited from YuE2) | active |
 | [YuE2-3B](#yue2-3b) | neural-model | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | CC-BY-NC-4.0 (non-commercial) | active |
-| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | ? | ? | nvidia | Apache-2.0 | superseded |
+| [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | 9.9 GB | ≤16 GB | nvidia | Apache-2.0 | superseded |
 | [JAM-0.5](#jam-05) | neural-model | 8 GB | ≤16 GB | nvidia | Non-commercial, academic and entertainment use only (Jamify licence) | stale |
 | [YuE (v1, 7B)](#yue-v1-7b) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 per the GitHub repo; v1 code and licence are preserved on the YuE-v1 branch | superseded |
 
@@ -222,7 +222,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### ACE-Step v1 (3.5B)
 
-**neural-model** · by ACE-Step team (ACE Studio) · 3.5B params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-04 · superseded
+**neural-model** · by ACE-Step team (ACE Studio) · 3.5B params · needs about 9.9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-04 · superseded
 
 - **What it does:** First ACE-Step release: diffusion transformer with a music autoencoder, text-to-music with lyrics.
 - **Good at:** Still has Chinese-rap and other community LoRAs.

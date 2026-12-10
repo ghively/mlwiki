@@ -111,7 +111,7 @@ No small local model has been shown to be the right mutation engine; frameworks 
 
 ### OpenELM
 
-**library** · by CarperAI · n/a (uses any LLM) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · stale
+**library** · by CarperAI · n/a (uses any LLM) params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2022-12 · stale
 
 - **What it does:** Evolution Through Large Models: quality-diversity search (MAP-Elites variants) with LLM mutation and crossover for code and text, with local Hugging Face Transformers support.
 - **Good at:** Reference implementation of LLM-mutation quality-diversity ideas.

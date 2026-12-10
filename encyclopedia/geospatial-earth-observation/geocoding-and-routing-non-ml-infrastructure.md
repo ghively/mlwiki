@@ -99,7 +99,7 @@ Nothing missing in the open infrastructure itself. The only ML-shaped gap is a s
 
 ### deepparse
 
-**neural-model** · by GRAAL Research (Laval University) · FastText and BPEmb Seq2Seq models, plus Model2Vec variants of 8M and 32M params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · active
+**neural-model** · by GRAAL Research (Laval University) · FastText and BPEmb Seq2Seq models, plus Model2Vec variants of 8M and 32M params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2020-10 · active
 
 - **What it does:** Neural address parser for many countries (trained on 20 countries, zero-shot on more) with a CLI, a FastAPI service and retraining tools; a lighter and retrainable alternative to libpostal.
 - **Good at:** Retrainable on your own address data; small Model2Vec options; supports recent Python and PyTorch.
@@ -138,7 +138,7 @@ Nothing missing in the open infrastructure itself. The only ML-shaped gap is a s
 
 ### Mordecai 3
 
-**neural-model** · by Andrew Halterman · small spaCy plus transformer pipeline params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · active
+**neural-model** · by Andrew Halterman · small spaCy plus transformer pipeline params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2023-03 · active
 
 - **What it does:** Full-text geoparsing: finds place names in text and resolves them to GeoNames entries, with event geolocation.
 - **Good at:** Free, local alternative to commercial geoparsers; handles ambiguous toponyms by context.

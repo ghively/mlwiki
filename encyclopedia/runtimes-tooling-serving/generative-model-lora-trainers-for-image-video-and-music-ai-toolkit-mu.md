@@ -68,6 +68,8 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **Good at:** Character and style LoRAs for FLUX on a consumer card.
 - **Weak at:** Nvidia only; 24 GB is near the floor.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/ostris/ai-toolkit) · [Home](https://replicate.com/ostris/flux-dev-lora-trainer/readme)
+- **Popularity:** 12,762 GitHub stars · licence on record: MIT
 
 ### DiffSynth-Studio
 
@@ -125,6 +127,8 @@ Honest per-model VRAM tables are rare; most trainers say 'enough VRAM' or give f
 - **Good at:** Video LoRA training on a 24 GB GPU.
 - **Weak at:** Slow; needs lots of system RAM.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/kohya-ss/musubi-tuner/releases) · [Home](https://civitai.com/articles/17740)
+- **Popularity:** 2,154 GitHub stars
 
 ### OneTrainer
 

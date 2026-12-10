@@ -1253,7 +1253,7 @@
       "browser"
      ],
      "licence": "repo listed as Apache-2.0 but every user needs a Picovoice AccessKey checked online and usage limits apply after a trial; effectively proprietary freemium",
-     "released": "unknown",
+     "released": "2022-01",
      "status": "active",
      "does": "On-device speech-to-text SDK for Linux, macOS, Windows, Android, iOS, browsers and Raspberry Pi in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.",
      "good_at": "Small commercial-grade SDK with broad platform coverage.",

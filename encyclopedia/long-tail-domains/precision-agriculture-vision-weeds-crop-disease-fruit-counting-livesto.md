@@ -37,7 +37,7 @@ Few open models trained on real field photos: most disease models are PlantVilla
 
 ### AgML
 
-**library** · by Project AgML (University of California Davis and partners) · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · active
+**library** · by Project AgML (University of California Davis and partners) · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2021-10 · active
 
 - **What it does:** Python framework giving uniform access to public agricultural datasets (many on the Hugging Face Hub under Project-AgML), benchmarks and pretrained models, plus synthetic data tools. Works with PyTorch and TensorFlow.
 - **Good at:** One loader for many farm datasets, including the large iNatAg collection.
@@ -201,7 +201,7 @@ Few open models trained on real field photos: most disease models are PlantVilla
 
 ### mobilenet_v2_1.0_224-plant-disease-identification
 
-**neural-model** · by community (linkanjarad) · about 2.2M params · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, browser · licence: other (check the card) · released unknown · stale
+**neural-model** · by community (linkanjarad) · about 2.2M params · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, browser · licence: other (check the card) · released 2023-04 · stale
 
 - **What it does:** MobileNetV2 fine-tuned on the Kaggle PlantVillage version (38 classes); an ONNX build exists for browsers.
 - **Good at:** One of the lightest and most downloaded leaf-disease classifiers.

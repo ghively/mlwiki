@@ -77,7 +77,7 @@ No model reliably says 'unknown' on formats it has not seen or resists adversari
 
 ### ExifTool
 
-**tool-app** · by exiftool project · needs about 50 MB of memory (estimate) · runs on cpu · licence: GPL-3.0 per GitHub · released unknown · active
+**tool-app** · by exiftool project · needs about 50 MB of memory (estimate) · runs on cpu · licence: GPL-3.0 per GitHub · released 2003-11 · active
 
 - **What it does:** Reads and writes metadata and identifies the format of a very wide range of media and document files.
 - **Good at:** The deepest metadata reader; identifies by content and extension.
@@ -168,7 +168,7 @@ No model reliably says 'unknown' on formats it has not seen or resists adversari
 
 ### TrID
 
-**tool-app** · by mark0.net · n/a (definitions database) params · needs about 50 MB of memory (estimate) · runs on cpu · licence: Freeware for personal, non-commercial use only; closed source · released unknown · active
+**tool-app** · by mark0.net · n/a (definitions database) params · needs about 50 MB of memory (estimate) · runs on cpu · licence: Freeware for personal, non-commercial use only; closed source · released 2003-06 · active
 
 - **What it does:** Identifies files by matching against a database of user-trained binary definitions (22,881 types per its site in January 2026), with a Python 3 version and a Windows installer; definitions update separately.
 - **Good at:** Very wide coverage of obscure formats, with a probability list rather than a single guess.

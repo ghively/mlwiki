@@ -96,7 +96,7 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 
 ### LM Studio
 
-**tool-app** · by Element Labs, Inc. · memory need unknown · runs on cpu, nvidia, amd, apple · licence: proprietary freeware (LM Studio Terms of Use); the lms CLI is reported as MIT in secondary sources · released unknown · active
+**tool-app** · by Element Labs, Inc. · memory need unknown · runs on cpu, nvidia, amd, apple · licence: proprietary freeware (LM Studio Terms of Use); the lms CLI is reported as MIT in secondary sources · released 2023-05 · active
 
 - **What it does:** A desktop app for downloading and chatting with local models, with a headless daemon (llmster) and an OpenAI-compatible server on port 1234 by default.
 - **Good at:** Non-expert desktop use, a GUI for model discovery, and a headless server option on Linux.
@@ -152,7 +152,7 @@ OpenAI compatibility varies: several servers implement only part of the API, and
 
 ### Ollama
 
-**tool-app** · by Ollama (ollama.com) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by Ollama (ollama.com) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023-07 · active
 
 - **What it does:** A local runtime and model registry with a one-command CLI, a background REST API and an OpenAI-compatible /v1 endpoint. It hides most llama.cpp-style setup behind pulled model tags.
 - **Good at:** Simple installation and model management, a large model library, native desktop and CLI use, and a documented REST API for applications.

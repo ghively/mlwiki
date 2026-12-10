@@ -32,7 +32,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 | [Kimera-VIO](#kimera-vio) | library | 2 GB | ≤16 GB | cpu | BSD-2-Clause | maintained |
 | [KISS-ICP](#kiss-icp) | library | 1 GB | ≤16 GB | cpu | MIT | active |
 | [LIO-SAM](#lio-sam) | library | 2 GB | ≤16 GB | cpu | BSD-3-Clause | maintained |
-| [MASt3R-SLAM](#mast3r-slam) | neural-model | ? | ? | nvidia | CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) | maintained |
+| [MASt3R-SLAM](#mast3r-slam) | neural-model | 3.3 GB | ≤16 GB | nvidia | CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) | maintained |
 | [NVIDIA cuVSLAM and Isaac ROS Visual SLAM](#nvidia-cuvslam-and-isaac-ros-visual-slam) | library | 2 GB | ≤16 GB | nvidia | NVIDIA Community License for cuVSLAM (use on NVIDIA platforms); Apache-2.0 for the Isaac ROS wrapper package | active |
 | [OKVIS2](#okvis2) | classical-method | 2 GB | ≤16 GB | cpu | BSD-3-Clause | maintained |
 | [Open3D](#open3d) | library | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
@@ -235,7 +235,7 @@ No permissively licensed learned dense SLAM runs in real time inside 16 GB; most
 
 ### MASt3R-SLAM
 
-**neural-model** · by Imperial College London Dyson Robotics Lab · uses MASt3R (689M) params · memory need unknown · runs on nvidia · licence: CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) · released 2025-02 · maintained
+**neural-model** · by Imperial College London Dyson Robotics Lab · uses MASt3R (689M) params · needs about 3.3 GB of memory (estimate) · runs on nvidia · licence: CC BY-NC-SA 4.0 (non-commercial; MASt3R checkpoints have their own notice) · released 2025-02 · maintained
 
 - **What it does:** Real-time dense monocular SLAM that uses MASt3R two-view priors for matching and pointmaps, producing consistent dense reconstructions from plain video without known intrinsics.
 - **Good at:** Dense maps from a webcam-style video stream, handles unknown cameras.

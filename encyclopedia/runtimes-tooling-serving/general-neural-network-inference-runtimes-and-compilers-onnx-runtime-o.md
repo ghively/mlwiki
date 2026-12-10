@@ -207,7 +207,7 @@ Operator coverage still lags for newly released architectures, so exports often 
 
 ### torch.compile and AOTInductor
 
-**library** · by PyTorch (Meta) · memory need unknown · runs on nvidia, amd, cpu, apple · licence: BSD-3-Clause · released unknown · active
+**library** · by PyTorch (Meta) · memory need unknown · runs on nvidia, amd, cpu, apple · licence: BSD-3-Clause · released 2023-03 · active
 
 - **What it does:** PyTorch's graph compiler (Dynamo and Inductor) that generates fused kernels, plus AOTInductor, which packages a compiled model for deployment without Python.
 - **Good at:** Speeds up PyTorch models in place and can export a compiled artifact for a C++ server.

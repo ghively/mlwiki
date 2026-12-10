@@ -272,7 +272,7 @@
      "org": "Meta Superintelligence Labs",
      "kind": "neural-model",
      "params": "checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3)",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia"
      ],
@@ -915,7 +915,9 @@
      "good_at": "Needs no extra model beyond any landmark detector; trivial to run in real time on cheap hardware.",
      "weak_at": "Thresholds depend on the person, camera angle and landmark model; glasses and head tilt cause false alarms; can be improved with MediaPipe blendshape eyeBlink scores.",
      "people_say": "Developers asking for blink triggers on MediaPipe web demos are pointed at landmark-based eye ratios, and liveness (blink-to-prove-human) use cases are common but spoofable.",
-     "links": {},
+     "links": {
+      "paper": "http://vision.fe.uni-lj.si/cvww2016/proceedings/papers/05.pdf"
+     },
      "community_links": [
       "https://github.com/google-ai-edge/mediapipe/issues/2313"
      ]

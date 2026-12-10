@@ -682,7 +682,7 @@
      "org": "ACE-Step team (ACE Studio)",
      "kind": "neural-model",
      "params": "3.5B",
-     "footprint_gb": null,
+     "footprint_gb": 9.9,
      "runs_on": [
       "nvidia"
      ],

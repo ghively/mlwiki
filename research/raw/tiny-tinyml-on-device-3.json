@@ -143,7 +143,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-03",
      "status": "maintained",
      "does": "Python package for reading wearable IMU files and running ready-made algorithms for gait, sit-to-stand, sleep and activity.",
      "good_at": "Clinically oriented, interpretable algorithms with file readers for Axivity and GeneActiv.",
@@ -193,7 +193,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-04",
      "status": "maintained",
      "does": "A PyTorch and fastai library of time-series deep-learning models (InceptionTime, ROCKET variants, transformers, PatchTST) for classification, regression and forecasting.",
      "good_at": "Fast experiments with many architectures on sensor windows using one API.",

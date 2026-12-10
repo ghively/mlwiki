@@ -1908,7 +1908,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2022-11",
      "status": "maintained",
      "does": "ONNX Runtime wrappers that run Paddle layout and table models (PP-Structure, SLANet and others) without the Paddle framework.",
      "good_at": "Light CPU deployment of layout and table detection.",
@@ -2081,7 +2081,7 @@
       "cpu"
      ],
      "licence": "permissive (Apache-2.0 or BSD-3-Clause; wraps Chrome's PDFium)",
-     "released": "unknown",
+     "released": "2021-12",
      "status": "active",
      "does": "Python bindings to PDFium for fast, accurate page rendering and text extraction; the usual way to rasterise PDF pages for OCR models.",
      "good_at": "Reliable rendering for the first step of any VLM pipeline.",
@@ -2107,7 +2107,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-02",
      "status": "active",
      "does": "OpenCV-based table identification and extraction for images and PDFs that pairs with Tesseract, PaddleOCR or docTR for cell text.",
      "good_at": "No model weights to download, works on scans with ruled tables.",
@@ -2133,7 +2133,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-06",
      "status": "maintained",
      "does": "Lightweight deep table extraction wrapper around Table Transformer that works from PDF text positions and avoids heavy OCR.",
      "good_at": "Fast table extraction from digital PDFs with neural structure.",
@@ -3077,7 +3077,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-07",
      "status": "stale",
      "does": "ONNX Runtime port of the pix2tex model so equation OCR runs without PyTorch.",
      "good_at": "Light install and CPU use.",

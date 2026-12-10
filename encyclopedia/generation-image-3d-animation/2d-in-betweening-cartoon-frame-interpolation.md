@@ -26,7 +26,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 | [REAL Video Enhancer](#real-video-enhancer) | tool-app | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | AGPL-3.0 | active |
 | [RIFE (Practical-RIFE)](#rife-practical-rife) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, amd, apple | MIT (models stated to be under the same licence) | maintained |
 | [rife-ncnn-vulkan](#rife-ncnn-vulkan) | library | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
-| [VFIMamba](#vfimamba) | neural-model | ? | ? | nvidia | Apache-2.0 (components RIFE, EMA-VFI, MambaIR, SGM-VFI keep their own) | maintained |
+| [VFIMamba](#vfimamba) | neural-model | 0.3 GB | ≤16 GB | nvidia | Apache-2.0 (components RIFE, EMA-VFI, MambaIR, SGM-VFI keep their own) | maintained |
 | [Video2X](#video2x) | tool-app | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | AGPL-3.0 | active |
 | [AMT (All-Pairs Multi-Field Transforms)](#amt-all-pairs-multi-field-transforms) | neural-model | ? | ? | nvidia, cpu | CC BY-NC 4.0 (non-commercial) | stale |
 | [AnimeInbet](#animeinbet) | neural-model | ? | ? | nvidia | Non-commercial code; MixamoLine240 dataset CC BY-NC-SA 4.0 | stale |
@@ -140,7 +140,7 @@ No open in-betweening model under 16 GB that matches ToonComposer (about 57 GB o
 
 ### VFIMamba
 
-**neural-model** · by MCG-NJU (NeurIPS 2024) · VFIMamba-S and VFIMamba params · memory need unknown · runs on nvidia · licence: Apache-2.0 (components RIFE, EMA-VFI, MambaIR, SGM-VFI keep their own) · released 2024-07 · maintained
+**neural-model** · by MCG-NJU (NeurIPS 2024) · VFIMamba-S and VFIMamba params · needs about 0.3 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 (components RIFE, EMA-VFI, MambaIR, SGM-VFI keep their own) · released 2024-07 · maintained
 
 - **What it does:** Frame interpolation built on a state-space (Mamba) backbone, 2x or arbitrary Nx, with an efficient S variant.
 - **Good at:** Efficient on high-resolution input (README says scale 0.5 for 2K and 0.25 for 4K).

@@ -72,7 +72,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-07",
      "status": "active",
      "does": "A local runtime and model registry with a one-command CLI, a background REST API and an OpenAI-compatible /v1 endpoint. It hides most llama.cpp-style setup behind pulled model tags.",
      "good_at": "Simple installation and model management, a large model library, native desktop and CLI use, and a documented REST API for applications.",
@@ -477,7 +477,7 @@
       "apple"
      ],
      "licence": "proprietary freeware (LM Studio Terms of Use); the lms CLI is reported as MIT in secondary sources",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "active",
      "does": "A desktop app for downloading and chatting with local models, with a headless daemon (llmster) and an OpenAI-compatible server on port 1234 by default.",
      "good_at": "Non-expert desktop use, a GUI for model discovery, and a headless server option on Linux.",

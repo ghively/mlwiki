@@ -151,7 +151,7 @@ No maintained, permissively licensed, modern Kaldi-style recipes for most langua
 
 ### KenLM
 
-**library** · by Kenneth Heafield · needs about 1 GB of memory (estimate) · runs on cpu · licence: LGPL-2.1 (GitHub does not auto-detect; check the repo) · released unknown · maintained
+**library** · by Kenneth Heafield · needs about 1 GB of memory (estimate) · runs on cpu · licence: LGPL-2.1 (GitHub does not auto-detect; check the repo) · released 2011 · maintained
 
 - **What it does:** Fast, memory-efficient n-gram language model library that many ASR decoders (including CTC beam-search decoders) use to bias output towards likely word sequences.
 - **Good at:** Compact binary n-gram models that load quickly and query fast; the standard way to add a domain language model to an acoustic model.

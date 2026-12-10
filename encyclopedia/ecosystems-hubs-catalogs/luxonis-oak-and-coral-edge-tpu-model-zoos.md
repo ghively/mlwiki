@@ -34,7 +34,7 @@ Coral's software has not kept pace with newer Python releases; PyCoral is distri
 
 ### DepthAI Python library
 
-**library** · by Luxonis · memory need unknown · runs on cpu · licence: MIT · released unknown · active
+**library** · by Luxonis · memory need unknown · runs on cpu · licence: MIT · released 2020-09 · active
 
 - **What it does:** Host-side Python API for OAK cameras that builds pipelines, streams camera and depth data, and runs neural networks on the camera's VPU.
 - **Good at:** Gives one pipeline API across OAK-D and related devices, with on-device inference.

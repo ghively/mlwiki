@@ -21,7 +21,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 | [AtomicDance](#atomicdance) | neural-model | ? | ? | nvidia | MIT | active |
 | [DiffGesture](#diffgesture) | neural-model | 0.2 GB | ≤16 GB | nvidia | GPL-3.0 | maintained |
 | [DiffuseStyleGesture](#diffusestylegesture) | neural-model | ? | ? | nvidia | MIT | maintained |
-| [EMAGE (PantoMatrix / character-policy)](#emage-pantomatrix--character-policy) | neural-model | ? | ? | nvidia, cpu | Apache-2.0 (HF weights); repo licence not stated | active |
+| [EMAGE (PantoMatrix / character-policy)](#emage-pantomatrix--character-policy) | neural-model | 0.7 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (HF weights); repo licence not stated | active |
 | [GestureLSM](#gesturelsm) | neural-model | ? | ? | nvidia | MIT / Apache-2.0 per repo | active |
 | [LODGE](#lodge) | neural-model | ? | ? | nvidia | not stated | maintained |
 | [RoboGesture](#robogesture) | neural-model | ? | ? | nvidia | MIT | active |
@@ -72,7 +72,7 @@ No open model packaged as a drop-in BVH/FBX gesture or dance generator for game 
 
 ### EMAGE (PantoMatrix / character-policy)
 
-**neural-model** · by Haiyang Liu et al. · small transformer / VQ models params · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 (HF weights); repo licence not stated · released 2023-12 · active
+**neural-model** · by Haiyang Liu et al. · small transformer / VQ models params · needs about 0.7 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 (HF weights); repo licence not stated · released 2023-12 · active
 
 - **What it does:** A masked audio-gesture transformer that generates holistic co-speech motion (face, hands, body, global translation) at 30 fps from audio, trained on the BEAT2 (BEAT-SMPLX-FLAME) data.
 - **Good at:** Whole-body plus facial output from audio alone, with a real-time-stream variant listed in the repo and a Hugging Face demo.

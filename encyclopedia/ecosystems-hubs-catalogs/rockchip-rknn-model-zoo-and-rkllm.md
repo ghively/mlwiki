@@ -65,7 +65,7 @@ Conversion and runtime are separate packages on separate machines, and support d
 
 ### RKNN-Toolkit-Lite2 (on-board Python runtime)
 
-**library** · by Rockchip (airockchip) · memory need unknown · runs on npu · licence: unknown (PyPI metadata does not state one) · released unknown · active
+**library** · by Rockchip (airockchip) · memory need unknown · runs on npu · licence: unknown (PyPI metadata does not state one) · released 2024-11 · active
 
 - **What it does:** Lightweight Python runtime that loads converted RKNN models on the board and runs them on the NPU.
 - **Good at:** Small install on the board, with no conversion tools needed at run time.
@@ -76,7 +76,7 @@ Conversion and runtime are separate packages on separate machines, and support d
 
 ### RKNN-Toolkit2 (conversion toolkit)
 
-**tool-app** · by Rockchip (airockchip) · memory need unknown · runs on cpu · licence: unknown (PyPI metadata does not state one; check the repository) · released unknown · active
+**tool-app** · by Rockchip (airockchip) · memory need unknown · runs on cpu · licence: unknown (PyPI metadata does not state one; check the repository) · released 2024-09 · active
 
 - **What it does:** Host-side Python toolkit that converts and quantises ONNX and other model files into RKNN files for Rockchip NPUs.
 - **Good at:** Converts many common vision and transformer graphs for the NPU, with an offline conversion step so the board does not need the full toolkit.

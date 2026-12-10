@@ -355,7 +355,7 @@
       "apple"
      ],
      "licence": "BSD-3-Clause",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "active",
      "does": "PyTorch's graph compiler (Dynamo and Inductor) that generates fused kernels, plus AOTInductor, which packages a compiled model for deployment without Python.",
      "good_at": "Speeds up PyTorch models in place and can export a compiled artifact for a C++ server.",

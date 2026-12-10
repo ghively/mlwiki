@@ -150,7 +150,7 @@ Little for time-series under distribution shift, and nothing pretrained on Huggi
 
 ### Fortuna (AWS)
 
-**library** · by Amazon Web Services Labs · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · superseded
+**library** · by Amazon Web Services Labs · needs about 2 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2022-11 · superseded
 
 - **What it does:** A JAX-based uncertainty library with Bayesian and conformal methods for deep networks.
 - **Good at:** Joined calibration, conformal and Bayesian approaches under one roof for JAX users.

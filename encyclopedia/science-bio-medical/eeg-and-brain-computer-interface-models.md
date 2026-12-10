@@ -82,6 +82,7 @@ No EEG foundation model has yet shown reliable, independently reproduced gains a
 - **Good at:** Tiny, explainable, runs on a microcontroller-class device.
 - **Weak at:** Mostly binary tasks; sensitive to artifacts and subject differences.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://mne.tools/1.4/generated/mne.decoding.CSP.html)
 
 ### EEGNet
 

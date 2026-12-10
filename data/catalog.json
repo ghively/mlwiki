@@ -9699,6 +9699,9 @@
      "community_links": [
       "https://discuss.huggingface.co/t/i-trained-a-prompt-injection-classifier-using-a-14m-parameter-discriminator/177768"
      ],
+     "links": {
+      "hf": "https://huggingface.co/DeshwalX/electra-small-prompt-injection-v1"
+     },
      "buildout": {
       "rules": 2,
       "links": [],
@@ -16400,8 +16403,8 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2024-01",
      "status": "active",
      "does": "SGLang serves many adapters with a GPU pool of adapter slots (default 8 per batch), a CPU-memory pool, LRU or FIFO eviction, pinning, and runtime /load_lora_adapter and /unload_lora_adapter admin endpoints. Adapter chosen with base-model:adapter-name in the model field.",
      "good_at": "Fine control over how many adapters sit on the GPU versus CPU, plus pinned adapters.",
@@ -16458,7 +16461,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2023-01",
      "status": "active",
      "does": "In PEFT you load several LoRA adapters on one base model with load_adapter, switch with set_adapter, remove with delete_adapter, and run a mixed batch where each sample uses a different adapter through adapter_names. hotswap_adapter replaces a loaded adapter's weights in place and avoids recompiling under torch.compile.",
      "good_at": "The simplest Python route to many adapters on one small model, also for diffusers.",
@@ -19184,7 +19187,7 @@
      "org": "Meta FAIR",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 3.1,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -19236,7 +19239,7 @@
      "org": "wzzheng (academic)",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 6.0,
      "runs_on": [
       "nvidia"
      ],
@@ -20142,7 +20145,7 @@
      "org": "Imperial College London Dyson Robotics Lab",
      "kind": "neural-model",
      "params": "uses MASt3R (689M)",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],
@@ -23411,7 +23414,7 @@
       "cpu"
      ],
      "licence": "LGPL-2.1 (GitHub does not auto-detect; check the repo)",
-     "released": "unknown",
+     "released": "2011",
      "status": "maintained",
      "does": "Fast, memory-efficient n-gram language model library that many ASR decoders (including CTC beam-search decoders) use to bias output towards likely word sequences.",
      "good_at": "Compact binary n-gram models that load quickly and query fast; the standard way to add a domain language model to an acoustic model.",
@@ -34674,7 +34677,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2022-11",
      "status": "maintained",
      "does": "ONNX Runtime wrappers that run Paddle layout and table models (PP-Structure, SLANet and others) without the Paddle framework.",
      "good_at": "Light CPU deployment of layout and table detection.",
@@ -34987,7 +34990,7 @@
       "cpu"
      ],
      "licence": "permissive (Apache-2.0 or BSD-3-Clause; wraps Chrome's PDFium)",
-     "released": "unknown",
+     "released": "2021-12",
      "status": "active",
      "does": "Python bindings to PDFium for fast, accurate page rendering and text extraction; the usual way to rasterise PDF pages for OCR models.",
      "good_at": "Reliable rendering for the first step of any VLM pipeline.",
@@ -35032,7 +35035,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-02",
      "status": "active",
      "does": "OpenCV-based table identification and extraction for images and PDFs that pairs with Tesseract, PaddleOCR or docTR for cell text.",
      "good_at": "No model weights to download, works on scans with ruled tables.",
@@ -35076,7 +35079,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-06",
      "status": "maintained",
      "does": "Lightweight deep table extraction wrapper around Table Transformer that works from PDF text positions and avoids heavy OCR.",
      "good_at": "Fast table extraction from digital PDFs with neural structure.",
@@ -36635,7 +36638,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-07",
      "status": "stale",
      "does": "ONNX Runtime port of the pix2tex model so equation OCR runs without PyTorch.",
      "good_at": "Light install and CPU use.",
@@ -39885,7 +39888,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "A lightweight Python SDK for PII detection and redaction with a regex-only base install that runs fully offline, plus optional NER and OCR extras.",
      "good_at": "Tiny install and fast on pattern-type data.",
@@ -39965,7 +39968,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "stale",
      "does": "An LLM-input scanner suite whose Anonymize scanner replaces PII with placeholders and can restore it after the response; the GitHub repo is archived.",
      "good_at": "Ready-made prompt/response guard pattern including de-anonymising replies.",
@@ -45040,7 +45043,7 @@
       "browser"
      ],
      "licence": "MIT or Apache-2.0 (code); bundled binaries LGPL-2.1 from LanguageTool 5.2",
-     "released": "unknown",
+     "released": "2020-12",
      "status": "stale",
      "does": "A Rust library with Python bindings that reimplements LanguageTool's rule-based grammar checking quickly for English and German, with experimental Spanish; also segmentation, POS tagging and lemmatisation.",
      "good_at": "Much faster, lower-memory LanguageTool-style rule checks embeddable in a Rust or Python app.",
@@ -62519,7 +62522,9 @@
      "good_at": "Fuzzy substring matching with error limits inside a regex.",
      "weak_at": "Slower than RapidFuzz for scoring many candidates.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://pypi.org/project/regex/"
+     },
      "community_links": [],
      "voices_checked": "2026-12-02",
      "buildout": {
@@ -62936,7 +62941,9 @@
      "good_at": "Already in the pipeline if you use spaCy; parser boundaries handle some unpunctuated text.",
      "weak_at": "Parser-based splitting is slow compared with dedicated splitters and inherits parser errors.",
      "people_say": "Common default in spaCy-based stacks; people swap in pySBD or SaT when spaCy splits wrongly.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -75508,7 +75515,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "active",
      "does": "Lets you build compute kernels and load prebuilt ones from the Hub at run time instead of compiling them locally.",
      "good_at": "Avoids long source builds of attention and quantization kernels when trying a new model.",
@@ -76976,7 +76983,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "A species classifier for motion-triggered wildlife camera-trap images, with Keras and PyTorch variations (v4.0.0 to v4.0.2).",
      "good_at": "Triage of camera-trap photos by species on a modest machine.",
@@ -85386,7 +85393,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-06",
      "status": "active",
      "does": "AMD's PyTorch and ONNX quantization toolkit that produces INT8, BF16, int4 AWQ and MXFP4 models; used to prepare Ryzen AI NPU models and the many MXFP4 checkpoints under amd/ on Hugging Face.",
      "good_at": "Official route to 8-bit CNNs and 4-bit LLMs for Ryzen AI.",
@@ -86602,7 +86609,7 @@
       "cpu"
      ],
      "licence": "unknown (PyPI metadata does not state one; check the repository)",
-     "released": "unknown",
+     "released": "2024-09",
      "status": "active",
      "does": "Host-side Python toolkit that converts and quantises ONNX and other model files into RKNN files for Rockchip NPUs.",
      "good_at": "Converts many common vision and transformer graphs for the NPU, with an offline conversion step so the board does not need the full toolkit.",
@@ -86628,7 +86635,7 @@
       "npu"
      ],
      "licence": "unknown (PyPI metadata does not state one)",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "Lightweight Python runtime that loads converted RKNN models on the board and runs them on the NPU.",
      "good_at": "Small install on the board, with no conversion tools needed at run time.",
@@ -86802,7 +86809,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2020-09",
      "status": "active",
      "does": "Host-side Python API for OAK cameras that builds pipelines, streams camera and depth data, and runs neural networks on the camera's VPU.",
      "good_at": "Gives one pipeline API across OAK-D and related devices, with on-device inference.",
@@ -87123,7 +87130,7 @@
       "npu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-03",
      "status": "active",
      "does": "The generative-AI loop for ONNX models: logits processing, search and sampling, and key-value cache management, on top of ONNX Runtime.",
      "good_at": "Runs LLMs exported to ONNX on whichever execution provider is installed, through a small API.",
@@ -87150,7 +87157,7 @@
       "npu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "active",
      "does": "Optimisation toolchain that fine-tunes, converts and quantises models into formats for CPU, GPU and NPU targets.",
      "good_at": "One command-line workflow that chains export, quantisation and hardware-specific passes.",
@@ -87351,7 +87358,7 @@
       "nvidia"
      ],
      "licence": "usable through Edge Impulse terms; architecture Apache-2.0",
-     "released": "unknown",
+     "released": "2018-01",
      "status": "maintained",
      "does": "Classic single-shot box detector with a fixed 320x320 input, offered for Linux-class and GPU targets only.",
      "good_at": "Plain bounding boxes for objects that are large in the frame.",
@@ -91660,7 +91667,7 @@
       "browser"
      ],
      "licence": "Free government catalogue; each dataset lists its own terms.",
-     "released": "unknown",
+     "released": "2009-05",
      "status": "active",
      "does": "Catalogue of more than half a million U.S. government datasets from federal and other agencies, linking to the publishing agency's files.",
      "good_at": "Official public-sector tabular and geospatial data for forecasting, tabular ML and evaluation sets.",
@@ -92501,7 +92508,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2005",
      "status": "maintained",
      "does": "A pure-Python parser for Windows PE files that exposes headers, sections, imports and resources.",
      "good_at": "Simple to script and easy to read; a common first step in Python triage.",
@@ -92553,7 +92560,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 or BSD (per the PyPI metadata)",
-     "released": "unknown",
+     "released": "2013",
      "status": "maintained",
      "does": "A locality-sensitive fuzzy hash that produces a fixed-length digest so similar files can be compared by distance.",
      "good_at": "Groups near-duplicate samples and variants of one family.",
@@ -92579,7 +92586,7 @@
       "cpu"
      ],
      "licence": "BSD (per the PyPI metadata)",
-     "released": "unknown",
+     "released": "2012-10",
      "status": "maintained",
      "does": "A set of Python tools that parse Microsoft Office files and extract macros, embedded objects and suspicious indicators.",
      "good_at": "Thorough macro and OLE object triage for legacy and modern Office documents.",
@@ -92694,7 +92701,7 @@
       "browser"
      ],
      "licence": "BSD-3-Clause",
-     "released": "unknown",
+     "released": "2024-04",
      "status": "active",
      "does": "Rust rewrite of YARA, the pattern-matching rule language for malware research, with C, Go, Python and WebAssembly bindings.",
      "good_at": "Fast rule matching and embedding in other tools.",
@@ -92738,7 +92745,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-07",
      "status": "active",
      "does": "Reports capabilities of PE, ELF, .NET and shellcode files (for example network use or persistence) by matching rules.",
      "good_at": "Explaining what a binary can do for analysts.",
@@ -93123,7 +93130,7 @@
       "cpu"
      ],
      "licence": "GPL-2.0",
-     "released": "unknown",
+     "released": "2010-07",
      "status": "active",
      "does": "Network intrusion detection and prevention engine using signature rules and protocol logging.",
      "good_at": "Inspecting traffic with large community rule sets.",
@@ -93159,7 +93166,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2016",
      "status": "active",
      "does": "Kernel-level agent that checks Linux syscalls against rules and adds container and Kubernetes context.",
      "good_at": "Runtime alerts for containers and hosts.",
@@ -98421,7 +98428,7 @@
       "browser"
      ],
      "licence": "MIT OR Apache-2.0",
-     "released": "unknown",
+     "released": "2022-03",
      "status": "active",
      "does": "The reference Rust SDK for creating, signing, embedding and validating C2PA manifests, plus CAWG identity assertions and a C API for other languages.",
      "good_at": "Broad container support across image, video, audio and PDF; one core that all the other bindings reuse; signing and validating fully offline.",
@@ -98469,7 +98476,7 @@
       "cpu"
      ],
      "licence": "MIT OR Apache-2.0",
-     "released": "unknown",
+     "released": "2022-06",
      "status": "active",
      "does": "Command-line tool to print a summary or full low-level report of the manifests in a file, and to add a manifest to a supported file.",
      "good_at": "Quick inspection and scripted signing in a shell pipeline; prebuilt binaries for macOS, Windows and Linux, plus Homebrew.",
@@ -98512,7 +98519,7 @@
       "cpu"
      ],
      "licence": "MIT OR Apache-2.0",
-     "released": "unknown",
+     "released": "2023-09",
      "status": "active",
      "does": "Python bindings over c2pa-rs (pip name c2pa-python) for reading, validating, signing and attaching manifests, assertions and ingredients.",
      "good_at": "Dropping provenance checks or signing into an existing Python media or generation pipeline; pulls a prebuilt native library by default.",
@@ -98906,7 +98913,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2021-01",
      "status": "maintained",
      "does": "Python library and CLI for blind watermarking with DWT-DCT, DWT-DCT-SVD and an optional RivaGAN neural encoder.",
      "good_at": "Fast on CPU, no GPU or model download for the classic modes; survives JPEG, noise and brightness changes.",
@@ -99680,7 +99687,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2021-07",
      "status": "active",
      "does": "Offline Python library for general CAPTCHA recognition: text OCR, object detection for click targets, and slider-gap matching, with a FastAPI server and custom-model support.",
      "good_at": "Plain-text and simple-distortion CAPTCHAs; tiny, CPU-only, runs on Windows, Linux and macOS; large user base (about 15k stars).",
@@ -99924,7 +99931,7 @@
       "nvidia"
      ],
      "licence": "GPL-3.0",
-     "released": "unknown",
+     "released": "2022-03",
      "status": "active",
      "does": "A Playwright-based open-source project that tackles hCaptcha with a mix of local ONNX models for several challenge types and an agentic multimodal-LLM workflow for others.",
      "good_at": "Shows the whole pipeline of a modern 'AI vs AI' solver in one repo.",
@@ -100069,7 +100076,7 @@
       "browser"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-01",
      "status": "active",
      "does": "A self-hosted CAPTCHA alternative that makes the visitor's browser do proof-of-work (GPU-resistant) with optional instrumentation checks aimed at bots and autonomous AI agents.",
      "good_at": "No image puzzles to solve; deploys with Docker or on edge workers; says bunny.net and AdGuard use it.",
@@ -107763,7 +107770,7 @@
       "cpu"
      ],
      "licence": "Freeware for personal, non-commercial use only; closed source",
-     "released": "unknown",
+     "released": "2003-06",
      "status": "active",
      "does": "Identifies files by matching against a database of user-trained binary definitions (22,881 types per its site in January 2026), with a Python 3 version and a Windows installer; definitions update separately.",
      "good_at": "Very wide coverage of obscure formats, with a probability list rather than a single guess.",
@@ -108013,7 +108020,7 @@
       "cpu"
      ],
      "licence": "GPL-3.0 per GitHub",
-     "released": "unknown",
+     "released": "2003-11",
      "status": "active",
      "does": "Reads and writes metadata and identifies the format of a very wide range of media and document files.",
      "good_at": "The deepest metadata reader; identifies by content and extension.",
@@ -108321,7 +108328,7 @@
       "apple"
      ],
      "licence": "GPL-2.0 (UnRAR loaded separately)",
-     "released": "unknown",
+     "released": "2002-05",
      "status": "active",
      "does": "The open-source antivirus engine: signature matching with a database updated through freshclam, with clamd as a daemon for mail and file-server scanning; runs on Linux, macOS and Windows and in Docker.",
      "good_at": "Free, ubiquitous in mail gateways, trivial to integrate, still actively developed.",
@@ -128447,7 +128454,7 @@
      "org": "mlboydaisuke (community)",
      "kind": "neural-model",
      "params": "8B",
-     "footprint_gb": null,
+     "footprint_gb": 6.3,
      "runs_on": [
       "apple",
       "phone"
@@ -143461,7 +143468,7 @@
      "org": "Apple",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -145691,7 +145698,7 @@
      "org": "Isabella Liu et al. (SIGGRAPH TOG 2025)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 2.8,
      "runs_on": [
       "nvidia"
      ],
@@ -147343,7 +147350,7 @@
      "org": "MCG-NJU (NeurIPS 2024)",
      "kind": "neural-model",
      "params": "VFIMamba-S and VFIMamba",
-     "footprint_gb": null,
+     "footprint_gb": 0.3,
      "runs_on": [
       "nvidia"
      ],
@@ -148049,7 +148056,7 @@
       "apple"
      ],
      "licence": "GPL-3.0",
-     "released": "unknown",
+     "released": "2004-03",
      "status": "active",
      "does": "Free font editor that creates and converts OpenType, TrueType and UFO fonts; the usual last step after tracing or generating glyphs.",
      "good_at": "Mature, scriptable, supports many formats; active development with thousands of commits.",
@@ -148098,7 +148105,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2002-09",
      "status": "active",
      "does": "Python library to read, edit and write font files; used to build and subset the fonts that generators produce.",
      "good_at": "Foundation of Python font tooling; also used by clovaai font models to read fonts.",
@@ -148783,7 +148790,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0 (the 9B variant is under a different licence)",
-     "released": "unknown",
+     "released": "2026-01",
      "status": "active",
      "does": "Rectified-flow transformer for text-to-image and multi-reference editing in one model; runs in about 13 GB on RTX 3090/4070-class cards, with fp8 and GGUF builds.",
      "good_at": "Commercial-friendly licence; reference images can be supplied for editing so a face can be carried across images.",
@@ -150981,7 +150988,7 @@
      "org": "VAST AI Research",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.7,
      "runs_on": [
       "nvidia"
      ],
@@ -152234,7 +152241,7 @@
      "org": "Haiyang Liu et al.",
      "kind": "neural-model",
      "params": "small transformer / VQ models",
-     "footprint_gb": null,
+     "footprint_gb": 0.7,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -152772,7 +152779,7 @@
      "org": "Xuangeng Chu (Univ. of Tokyo)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 0.9,
      "runs_on": [
       "nvidia"
      ],
@@ -153284,7 +153291,7 @@
      "org": "luckyhzt (academic)",
      "kind": "neural-model",
      "params": "video diffusion",
-     "footprint_gb": null,
+     "footprint_gb": 3.8,
      "runs_on": [
       "nvidia"
      ],
@@ -165990,7 +165997,7 @@
      "org": "Apple ML Research",
      "kind": "neural-model",
      "params": "single-image Gaussian splat predictor",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia",
       "apple"
@@ -167204,7 +167211,7 @@
      "org": "ACE-Step team (ACE Studio)",
      "kind": "neural-model",
      "params": "3.5B",
-     "footprint_gb": null,
+     "footprint_gb": 9.9,
      "runs_on": [
       "nvidia"
      ],
@@ -174829,7 +174836,7 @@
      "org": "ECMWF",
      "kind": "neural-model",
      "params": "2.55 GB checkpoint (CRPS-trained ensemble model)",
-     "footprint_gb": null,
+     "footprint_gb": 3.1,
      "runs_on": [
       "nvidia"
      ],
@@ -174900,7 +174907,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "active",
      "does": "The open toolkit behind AIFS: build datasets, graphs, train and run data-driven weather models; anemoi-inference runs published checkpoints from a YAML file.",
      "good_at": "The supported route to run AIFS; modular; growing set of national models.",
@@ -175195,7 +175202,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0 (individual checkpoints have their own terms)",
-     "released": "unknown",
+     "released": "2024-05",
      "status": "active",
      "does": "Framework with a zoo of prognostic, diagnostic and data-assimilation models behind one API for running AI weather and climate models.",
      "good_at": "One interface across many models; includes data fetchers.",
@@ -175627,7 +175634,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (model weights have their own, sometimes non-commercial, terms)",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "superseded",
      "does": "Command-line runner that feeds ECMWF data to several AI weather models and handles the output; a 10-day forecast takes minutes on a GPU or hours on a CPU.",
      "good_at": "Historical one-command runs of the first generation of AI models.",
@@ -176605,7 +176612,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2021-11",
      "status": "active",
      "does": "PyTorch library of geospatial datasets, samplers, transforms and a hub of pretrained weights (DOFA, CROMA, SatlasPretrain, SSL4EO, Copernicus-FM, FTW and more).",
      "good_at": "The standard way to load EO weights and datasets; huge ecosystem; very active.",
@@ -176647,7 +176654,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-05",
      "status": "active",
      "does": "Fine-tuning toolkit for geospatial foundation models built on PyTorch Lightning and TorchGeo, with YAML configs for Prithvi, TerraMind and others plus ready decoders.",
      "good_at": "Config-driven fine-tuning of Prithvi and TerraMind; updated daily.",
@@ -176694,7 +176701,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2026-04",
      "status": "active",
      "does": "A wrapper that gets embeddings from many remote sensing foundation models for any place and time in one call.",
      "good_at": "Comparing several embedding models without learning each API.",
@@ -176876,7 +176883,7 @@
       "cpu"
      ],
      "licence": "MIT (FastSAM integration is AGPL)",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "active",
      "does": "Python package that runs Segment Anything on GeoTIFFs and map tiles with point, box or text prompts and exports GeoPackage, Shapefile or GeoJSON; QGIS plugin and REST API included.",
      "good_at": "Turns a SAM into georeferenced vector output; text prompts through Grounding DINO for SAM 1 and 2; large user base.",
@@ -176912,7 +176919,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "active",
      "does": "Toolkit that downloads imagery over STAC, prepares chips, trains and runs segmentation, detection and classification models (building footprints, land cover, solar panels, water), runs tiled inference, exports ONNX and offers a QGIS plugin and a foundation-model catalogue with LoRA fine-tuning.",
      "good_at": "End-to-end workflow in one package; building-footprint extraction recipes; QGIS plugin for non-coders.",
@@ -177222,7 +177229,7 @@
       "cpu"
      ],
      "licence": "CDLA Permissive 2.0 (data)",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "Dataset, not a model: building polygons detected from Bing aerial imagery across 225 regions, with confidence scores and heights for a subset, partitioned by country and quadkey as line-delimited GeoJSON.",
      "good_at": "Free permissive licence; worldwide coverage updated in 2026; saves running any model.",
@@ -177290,7 +177297,7 @@
       "cpu"
      ],
      "licence": "ODbL (because it contains OpenStreetMap data; other sources must be compatible)",
-     "released": "unknown",
+     "released": "2023-07",
      "status": "active",
      "does": "Dataset, not a model: a conflated global buildings layer that prefers OpenStreetMap and fills gaps with Esri Community Maps, national datasets and the Microsoft and Google ML footprints; published as monthly cloud releases.",
      "good_at": "One query-able source that already merges the ML datasets; monthly releases.",
@@ -178031,7 +178038,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-07",
      "status": "maintained",
      "does": "Delineates individual tree crowns as polygons in aerial RGB and multispectral orthomosaics, aimed at dense tropical forest, with a model garden of pretrained models.",
      "good_at": "Crown outlines rather than boxes; tropical canopy; trained models you can start from.",
@@ -178122,7 +178129,7 @@
       "cpu"
      ],
      "licence": "MIT code; pretrained weights CC-BY-NC-SA-4.0 (academic, non-commercial only)",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "maintained",
      "does": "Point and density based detector that counts African mammals (elephants, buffalo, kob, topi, warthog, waterbuck, plus a desert camel/donkey/sheep/goat model) in large aerial survey images.",
      "good_at": "Dense herds where boxes overlap; counting rather than boxing; small model.",
@@ -178214,7 +178221,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (code and weights)",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "maintained",
      "does": "Predicts canopy height from plain RGB satellite or aerial imagery using a self-supervised ViT backbone and a decoder trained on aerial lidar.",
      "good_at": "Canopy height without lidar; the compressed checkpoint was tested on CPU.",
@@ -178260,7 +178267,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-04",
      "status": "stale",
      "does": "Estimates 10 m global canopy height from Sentinel-2 using GEDI lidar as training signal; the code behind a widely used global map.",
      "good_at": "Global 10 m coverage; open code.",
@@ -178412,7 +178419,7 @@
       "nvidia"
      ],
      "licence": "GPL-3.0",
-     "released": "unknown",
+     "released": "2021-08",
      "status": "superseded",
      "does": "The original global bird detector for DeepForest-pytorch; replaced by the Hub-hosted deepforest-bird model.",
      "good_at": "Historical reference.",
@@ -178750,7 +178757,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2019-02",
      "status": "active",
      "does": "National-scale solar generation forecasting (starting with the UK); the open-data project rebuilds the pipeline on public NWP such as Met Office UK and GFS plus PVlive generation data.",
      "good_at": "Research-grade open pipeline from the group behind the UK national forecast.",
@@ -179581,7 +179588,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2014-04",
      "status": "maintained",
      "does": "The reference toolkit for NILM research: dataset converters (REDD, UK-DALE, REFIT, DEDDIAG), classical reference disaggregators, evaluation metrics and utilities; model collections live in nilmtk-contrib.",
      "good_at": "Standard data format and metrics; the shared language of NILM papers; Python 3.11 and CI now in place.",
@@ -179664,7 +179671,7 @@
       "cpu"
      ],
      "licence": "not clearly stated (a LICENSE file exists; GitHub does not classify it)",
-     "released": "unknown",
+     "released": "2025-06",
      "status": "maintained",
      "does": "A transformer for NILM that adapts to non-stationary smart-meter data, with ten re-implemented baselines and scripts to reproduce the paper on UK-DALE and other sets.",
      "good_at": "Handles drifting consumption patterns; reproducible experiment scripts.",
@@ -179793,7 +179800,7 @@
       "nvidia"
      ],
      "licence": "no licence stated",
-     "released": "unknown",
+     "released": "2016-12",
      "status": "stale",
      "does": "The sequence-to-point idea: predict one appliance's power at the middle of a window of whole-house power; the template for most later deep NILM.",
      "good_at": "Simple, widely re-implemented baseline; basis of the Raspberry Pi TFLite prototype.",
@@ -179847,7 +179854,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2015-07",
      "status": "superseded",
      "does": "The original deep-learning NILM code from the UK-DALE author, Theano and Lasagne based.",
      "good_at": "Historical reference.",
@@ -179884,7 +179891,7 @@
       "cpu"
      ],
      "licence": "NILMTK Apache-2.0; SparseNILM MPL-2.0",
-     "released": "unknown",
+     "released": "1992",
      "status": "maintained",
      "does": "Signal-processing and statistical approaches: detect step changes in power, cluster them into appliance signatures, or fit combinations of appliance states with HMMs (SparseNILM is a super-state HMM with a sparse Viterbi).",
      "good_at": "No training data volume needed; runs on tiny hardware; interpretable.",
@@ -180669,7 +180676,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2020-10",
      "status": "active",
      "does": "Neural address parser for many countries (trained on 20 countries, zero-shot on more) with a CLI, a FastAPI service and retraining tools; a lighter and retrainable alternative to libpostal.",
      "good_at": "Retrainable on your own address data; small Model2Vec options; supports recent Python and PyTorch.",
@@ -180932,7 +180939,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "active",
      "does": "Full-text geoparsing: finds place names in text and resolves them to GeoNames entries, with event geolocation.",
      "good_at": "Free, local alternative to commercial geoparsers; handles ambiguous toponyms by context.",
@@ -182123,7 +182130,9 @@
      "good_at": "Fast, explainable surface-water maps with no training data; a sensible first baseline for flood work.",
      "weak_at": "Struggles with shadows, built-up areas, turbid or vegetated water and anything under cloud.",
      "people_say": "Widely recommended as the first thing to try before any deep model.",
-     "links": {},
+     "links": {
+      "home": "https://scikit-image.org/docs/stable/api/skimage.filters.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -185967,7 +185976,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "158M",
-     "footprint_gb": null,
+     "footprint_gb": 0.8,
      "runs_on": [
       "nvidia"
      ],
@@ -190847,7 +190856,7 @@
       "browser"
      ],
      "licence": "repo listed as Apache-2.0 but every user needs a Picovoice AccessKey checked online and usage limits apply after a trial; effectively proprietary freemium",
-     "released": "unknown",
+     "released": "2022-01",
      "status": "active",
      "does": "On-device speech-to-text SDK for Linux, macOS, Windows, Android, iOS, browsers and Raspberry Pi in English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.",
      "good_at": "Small commercial-grade SDK with broad platform coverage.",
@@ -195895,7 +195904,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-12",
      "status": "maintained",
      "does": "Small Python wrapper around Apple Vision and Live Text that returns text, confidence and bounding box per string.",
      "good_at": "One pip install gives Python access to the best free OCR on a Mac.",
@@ -214547,7 +214556,7 @@
       "cpu"
      ],
      "licence": "unknown (not stated on the docs page)",
-     "released": "unknown",
+     "released": "2024-02",
      "status": "maintained",
      "does": "Rust fork of vobsubocr that turns DVD VobSub (.idx/.sub) into SRT with Tesseract. It preprocesses the images and splits each line into its own image, which it says helps non-English languages. The crate also exposes a PGS function.",
      "good_at": "VobSub with non-English text; a modern replacement for VobSub2SRT.",
@@ -215620,7 +215629,7 @@
       "phone"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "active",
      "does": "TypeScript FSRS scheduler (versions 3 to 7, default FSRS-7) plus a Rust-backed optimizer package for Node, browsers and Cloudflare Workers.",
      "good_at": "Web and mobile flashcard apps; the most widely used scheduler among apps in awesome-fsrs.",
@@ -215660,7 +215669,7 @@
       "nvidia"
      ],
      "licence": "BSD-3-Clause",
-     "released": "unknown",
+     "released": "2023-07",
      "status": "maintained",
      "does": "Python package that fits FSRS parameters from a review-log CSV (card id, time, rating and optional state and duration).",
      "good_at": "The reference parameter-fitting tool shared by different FSRS implementations.",
@@ -216478,7 +216487,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-03",
      "status": "maintained",
      "does": "DETR with a ResNet-50 backbone and 400 queries, trained on SKU110K in two stages for dense product detection.",
      "good_at": "A permissively licensed transformer baseline for dense shelves.",
@@ -216511,7 +216520,7 @@
       "cpu"
      ],
      "licence": "unknown (not stated on the card)",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "stale",
      "does": "YOLOv8 detector with two classes, empty shelves and products, aimed at inventory monitoring and restocking alerts.",
      "good_at": "Tiny, simple empty-shelf detection starting point.",
@@ -216769,7 +216778,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2021-10",
      "status": "active",
      "does": "Python framework giving uniform access to public agricultural datasets (many on the Hugging Face Hub under Project-AgML), benchmarks and pretrained models, plus synthetic data tools. Works with PyTorch and TensorFlow.",
      "good_at": "One loader for many farm datasets, including the large iNatAg collection.",
@@ -216858,7 +216867,7 @@
       "browser"
      ],
      "licence": "other (check the card)",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "stale",
      "does": "MobileNetV2 fine-tuned on the Kaggle PlantVillage version (38 classes); an ONNX build exists for browsers.",
      "good_at": "One of the lightest and most downloaded leaf-disease classifiers.",
@@ -220173,7 +220182,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1958",
      "status": "maintained",
      "does": "A feedforward neural network of fully connected layers of neurons with nonlinear activation functions, trained with backpropagation and gradient descent variants. It has an input layer, one or more hidden layers and an output layer, and can handle data that is not linearly separable.",
      "good_at": "Flexible for learning arbitrary input-output mappings, with output layers adaptable to regression, binary or multi-class classification. It is applicable across many domains and is the basis of deep learning.",
@@ -220209,7 +220218,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1980",
      "status": "maintained",
      "does": "A feedforward neural network architecture that learns its own filters (kernels) by sliding them over input data to produce feature maps, usually followed by pooling and fully connected layers. It is applied to images, video, audio, text and time series.",
      "good_at": "Shared filter weights over small receptive fields need far fewer parameters than fully connected layers, which allows deeper networks and needs little hand-engineered preprocessing. It is the long-standing standard for computer vision and image processing tasks such as classification, segmentation and medical imaging.",
@@ -220283,7 +220292,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1997",
      "status": "maintained",
      "does": "LSTM is a recurrent neural network architecture whose units have a memory cell and forget, input and output gates that control what information is kept, written and output over time. It is trained with backpropagation through time and designed to ease the vanishing gradient problem in sequence learning.",
      "good_at": "It handles long-range dependencies in sequences and is relatively insensitive to gap length compared with plain RNNs and hidden Markov models. It has been applied to speech recognition, machine translation, time series and energy forecasting, and reinforcement learning tasks like robot control and video games.",
@@ -220320,7 +220329,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2014",
      "status": "maintained",
      "does": "A gating mechanism for recurrent neural networks, introduced in 2014 by Kyunghyun Cho et al., that uses update and reset gates to decide which features of the hidden state to keep or overwrite. It resembles an LSTM but has no separate context vector or output gate.",
      "good_at": "Uses fewer parameters than an LSTM while performing similarly on polyphonic music modeling, speech signal modeling and natural language processing. It also comes in simplified variants such as the minimal gated unit and the light GRU.",
@@ -220357,7 +220366,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2017-06",
      "status": "maintained",
      "does": "A family of neural network architectures built on multi-head attention, where input such as text, images or audio is turned into tokens and embedding vectors, and each token is contextualized against the others in the context window. It was introduced in 2017 and underlies large language models such as GPTs.",
      "good_at": "Computation can be parallelized across sequence positions during training, which is easier than with recurrent networks like LSTMs. It applies to many domains, including language, vision, audio, reinforcement learning and multimodal work, and supports pretraining followed by fine-tuning.",
@@ -220420,7 +220429,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2013-12",
      "status": "maintained",
      "does": "A neural network architecture introduced by Kingma and Welling in 2013 in which an encoder maps each input to a distribution in a probabilistic latent space and a decoder maps latent points back to the input space. Encoder and decoder are trained together with the reparameterization trick, optimizing a reconstruction term plus a KL divergence term.",
      "good_at": "Works as a generative model with amortized inference, so the same encoder parameters are reused across data points and latent codes are inferred quickly. Originally unsupervised, it has also been shown effective for semi-supervised and supervised learning, and variants such as β-VAE and conditional VAE adapt it to disentangled or label-conditioned representations.",
@@ -220456,7 +220465,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2014-06",
      "status": "maintained",
      "does": "A generative adversarial network trains two neural networks against each other in a zero-sum game: a generator that produces candidate samples from random latent input, and a discriminator that judges whether samples are real or generated. It learns to produce new data with the same statistics as its training set, such as realistic-looking photographs.",
      "good_at": "Generates a complete sample in a single pass and places no restriction on the type of function the networks use. It learns without labels, since the generator is trained only to fool the discriminator, and it has also proved useful for semi-supervised, supervised and reinforcement learning.",
@@ -220489,7 +220498,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-12",
      "status": "maintained",
      "does": "ResNet is a deep learning architecture in which stacked layers learn residual functions relative to their inputs, using skip connections that add the input to the block output. It was developed in 2015 for image recognition and won that year's ImageNet challenge.",
      "good_at": "Residual connections stabilize training and convergence of networks with hundreds of layers and ease the degradation problem seen when stacking many plain layers. The motif is widely reused, including in transformers, and comes in basic, bottleneck and pre-activation block variants.",
@@ -220522,7 +220531,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-05",
      "status": "maintained",
      "does": "A convolutional neural network for image segmentation with a contracting path and a symmetric expansive path that forms a U shape. Skip connections concatenate high-resolution features from the contracting path into the upsampling layers, and the design is also used in diffusion models for denoising.",
      "good_at": "Works with relatively few training images and produces precise, pixel-level segmentation, with fast inference on a GPU. It is widely used in biomedical imaging such as CT and MRI organ segmentation, and handles mixed input resolutions and large images via mirrored borders and overlapping tiles.",
@@ -220551,7 +220560,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-03",
      "status": "maintained",
      "does": "A class of generative models that learn to reverse a gradual noising process: a forward process adds Gaussian noise to data, and a neural network (the backbone, typically a U-net or transformer) learns to denoise step by step. New samples are generated by starting from random noise and iteratively denoising it.",
      "good_at": "Generating new data that follows the training distribution, mainly for images: denoising, inpainting, super-resolution, image and video generation. They can be combined with text encoders and cross-attention for text-conditioned generation, as in Stable Diffusion and DALL-E, and have also been applied to text, sound and reinforcement learning.",
@@ -221316,7 +221325,7 @@
       "cpu"
      ],
      "licence": "CC-BY-4.0",
-     "released": "unknown",
+     "released": "2025-12",
      "status": "active",
      "does": "SAEs and transcoders for Gemma 3 base and instruction-tuned models at several sizes, with skip and cross-layer transcoders.",
      "good_at": "Analysis of Gemma 3 internals with a SAELens-compatible format.",
@@ -249190,7 +249199,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "active",
      "does": "Config-driven command-line tool that compares prompts, models and outputs with assertions and LLM-based graders, and runs red-team style scans; also cross-listed under safety testing.",
      "good_at": "Config files that fit continuous integration; side-by-side comparisons; works with local model endpoints that speak the OpenAI API format.",
@@ -250342,7 +250351,7 @@
       "nvidia"
      ],
      "licence": "unknown (notebook; check the notebook's terms)",
-     "released": "unknown",
+     "released": "2024-01",
      "status": "maintained",
      "does": "Notebook wrapper that runs mergekit merges and mixture-of-experts merges from a Colab or local Python session with a few form fields.",
      "good_at": "Trying a merge without writing a recipe file by hand.",
@@ -250588,7 +250597,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-07",
      "status": "active",
      "does": "A local runtime and model registry with a one-command CLI, a background REST API and an OpenAI-compatible /v1 endpoint. It hides most llama.cpp-style setup behind pulled model tags.",
      "good_at": "Simple installation and model management, a large model library, native desktop and CLI use, and a documented REST API for applications.",
@@ -251008,7 +251017,7 @@
       "apple"
      ],
      "licence": "proprietary freeware (LM Studio Terms of Use); the lms CLI is reported as MIT in secondary sources",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "active",
      "does": "A desktop app for downloading and chatting with local models, with a headless daemon (llmster) and an OpenAI-compatible server on port 1234 by default.",
      "good_at": "Non-expert desktop use, a GUI for model discovery, and a headless server option on Linux.",
@@ -252171,7 +252180,7 @@
       "apple"
      ],
      "licence": "BSD-3-Clause",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "active",
      "does": "PyTorch's graph compiler (Dynamo and Inductor) that generates fused kernels, plus AOTInductor, which packages a compiled model for deployment without Python.",
      "good_at": "Speeds up PyTorch models in place and can export a compiled artifact for a C++ server.",
@@ -257472,8 +257481,16 @@
      "good_at": "Character and style LoRAs for FLUX on a consumer card.",
      "weak_at": "Nvidia only; 24 GB is near the floor.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "repo": "https://github.com/ostris/ai-toolkit",
+      "home": "https://replicate.com/ostris/flux-dev-lora-trainer/readme"
+     },
      "community_links": [],
+     "popularity": {
+      "licence": "MIT",
+      "stars": 12762,
+      "updated": "2026-12-01"
+     },
      "buildout": {
       "rules": 2,
       "links": [],
@@ -257497,8 +257514,15 @@
      "good_at": "Video LoRA training on a 24 GB GPU.",
      "weak_at": "Slow; needs lots of system RAM.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "repo": "https://github.com/kohya-ss/musubi-tuner/releases",
+      "home": "https://civitai.com/articles/17740"
+     },
      "community_links": [],
+     "popularity": {
+      "stars": 2154,
+      "updated": "2026-10-31"
+     },
      "buildout": {
       "rules": 2,
       "links": [],
@@ -263424,7 +263448,9 @@
      "good_at": "Tiny, explainable, runs on a microcontroller-class device.",
      "weak_at": "Mostly binary tasks; sensitive to artifacts and subject differences.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://mne.tools/1.4/generated/mne.decoding.CSP.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -264199,7 +264225,9 @@
      "good_at": "Runs on anything; no training; explainable.",
      "weak_at": "No body parts; fails with several touching animals or changing light.",
      "people_say": "",
-     "links": {},
+     "links": {
+      "home": "https://docs.opencv.org/3.3.1/d1/dc5/tutorial_background_subtraction.html"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -315175,7 +315203,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-06",
      "status": "stale",
      "does": "A Python binding to the Timefold solver, descended from OptaPy. Development of the beta was halted according to a project announcement.",
      "good_at": "Was a way to use constraint-style planning from Python.",
@@ -316630,7 +316658,7 @@
       "browser"
      ],
      "licence": "source-available with its own licence; the repo page does not state terms, see symbolica.io",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "A high-performance computer algebra library for Python and Rust for large expressions, exact polynomial arithmetic, pattern matching and optimised numerical code generation.",
      "good_at": "Very large symbolic expressions in physics-style computations.",
@@ -316959,7 +316987,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-12",
      "status": "stale",
      "does": "Evolution Through Large Models: quality-diversity search (MAP-Elites variants) with LLM mutation and crossover for code and text, with local Hugging Face Transformers support.",
      "good_at": "Reference implementation of LLM-mutation quality-diversity ideas.",
@@ -318799,7 +318827,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2022-11",
      "status": "superseded",
      "does": "A JAX-based uncertainty library with Bayesian and conformal methods for deep networks.",
      "good_at": "Joined calibration, conformal and Bayesian approaches under one roof for JAX users.",
@@ -319360,7 +319388,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2008",
      "status": "stale",
      "does": "Fits a sparse linear model over rules extracted from a tree ensemble, giving a short list of readable if-then rules.",
      "good_at": "Readable rule sets with decent accuracy; also available inside imodels.",
@@ -332043,7 +332071,7 @@
       "amd"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2000-04",
      "status": "active",
      "does": "The reference Java full-text search library; most search servers build on it and its BM25 scoring is the common baseline.",
      "good_at": "Mature analysers, language support, filters, faceting and a huge ecosystem.",
@@ -344501,7 +344529,9 @@
      "good_at": "Near-zero CPU, deterministic, battle-tested for calls.",
      "weak_at": "Less effective than neural suppressors on non-stationary noise.",
      "people_say": "Considered the baseline all neural suppressors are compared against; not sourced from a specific thread.",
-     "links": {},
+     "links": {
+      "home": "https://webrtc.org/"
+     },
      "community_links": [],
      "buildout": {
       "rules": 2,
@@ -352742,7 +352772,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-08",
      "status": "active",
      "does": "The embeddings-database and RAG framework that NeuML's hash and ColBERT models are built for; version 9 added late-interaction models.",
      "good_at": "One library for indexing, search and reranking with tiny models.",
@@ -352848,7 +352878,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2015-02",
      "status": "active",
      "does": "spaCy's small pipelines hash several lexical attributes (norm, prefix, suffix, shape) into compact embedding tables so a tagger or NER model stays only a few MB.",
      "good_at": "The production-proven hash-embedding recipe behind spaCy's CPU pipelines.",
@@ -358474,7 +358504,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-03",
      "status": "maintained",
      "does": "Python package for reading wearable IMU files and running ready-made algorithms for gait, sit-to-stand, sleep and activity.",
      "good_at": "Clinically oriented, interpretable algorithms with file readers for Axivity and GeneActiv.",
@@ -358552,7 +358582,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-04",
      "status": "maintained",
      "does": "A PyTorch and fastai library of time-series deep-learning models (InceptionTime, ROCKET variants, transformers, PatchTST) for classification, regression and forecasting.",
      "good_at": "Fast experiments with many architectures on sensor windows using one API.",
@@ -370956,7 +370986,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0 for the core; enterprise code is under a separate licence; model licences vary (some AGPL-3.0)",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "active",
      "does": "A self-hosted server and Python package that runs computer-vision models and multi-step workflows behind an HTTP API.",
      "good_at": "Turning a trained model into a local endpoint with a workflow layer for detection, tracking and filtering.",
@@ -370984,7 +371014,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-01",
      "status": "active",
      "does": "A model-agnostic Python toolkit for loading detections, drawing annotations, filtering, counting in zones and evaluating results.",
      "good_at": "Glueing detector output to tracking, zone counting and annotation without tying to one model family.",
@@ -381993,7 +382023,7 @@
      "org": "Meta Superintelligence Labs",
      "kind": "neural-model",
      "params": "checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3)",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia"
      ],
@@ -382957,7 +382987,9 @@
      "good_at": "Needs no extra model beyond any landmark detector; trivial to run in real time on cheap hardware.",
      "weak_at": "Thresholds depend on the person, camera angle and landmark model; glasses and head tilt cause false alarms; can be improved with MediaPipe blendshape eyeBlink scores.",
      "people_say": "Developers asking for blink triggers on MediaPipe web demos are pointed at landmark-based eye ratios, and liveness (blink-to-prove-human) use cases are common but spoofable.",
-     "links": {},
+     "links": {
+      "paper": "http://vision.fe.uni-lj.si/cvww2016/proceedings/papers/05.pdf"
+     },
      "community_links": [
       "https://github.com/google-ai-edge/mediapipe/issues/2313"
      ],
@@ -406278,7 +406310,7 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "2024-12",
      "status": "active",
      "does": "A compact library where the agent writes and runs short Python code as its action instead of emitting JSON tool calls. Its docs show local models through Transformers and through Ollama.",
@@ -406337,7 +406369,7 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
+     "licence": "MIT",
      "released": "2023-11",
      "status": "active",
      "does": "A role-based multi-agent framework in which agents with roles and goals run as a crew over a list of tasks, in sequence or under a manager agent. Its LLM connection docs list Ollama and a section on OpenAI-compatible local servers.",
@@ -406614,7 +406646,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-09",
      "status": "active",
      "does": "A TypeScript framework for agents, workflows and tools. Local-model support was not checked.",
      "good_at": "TypeScript-first agent and workflow code for Node applications.",
@@ -408747,7 +408779,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-09",
      "status": "active",
      "does": "Open-source coding agent for VS Code, JetBrains and the terminal, with inline autocomplete and a provider list that includes Ollama and LM Studio.",
      "good_at": "Works with local Ollama and LM Studio providers across its VS Code, JetBrains and CLI clients; includes inline autocomplete and custom modes.",
@@ -409520,7 +409552,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "active",
      "does": "A pipeline that extracts a knowledge graph from text, detects communities and writes summaries for them, then answers global and local questions over that structure. Its documentation covers both indexing and query modes.",
      "good_at": "Questions that need a summary across a whole corpus, such as themes across many documents.",
@@ -409657,7 +409689,7 @@
       "apple"
      ],
      "licence": "permissive open source (Zep's page links the LICENSE file; SPDX identifier not checked)",
-     "released": "unknown",
+     "released": "2024-08",
      "status": "active",
      "does": "A temporal graph library that stores facts with validity windows, so that a fact can be superseded and queried as of a past time. It is the open-source core behind Zep's managed memory service and needs a graph database backend such as FalkorDB, Kuzu or Neptune.",
      "good_at": "Keeping agent memory current when facts change, with point-in-time queries.",
@@ -409922,7 +409954,7 @@
       "apple"
      ],
      "licence": "Modified Apache-2.0 (Dify licence: running the web frontend as a multi-tenant service needs a commercial licence)",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "maintained",
      "does": "Self-hosted app platform for LLM apps, agents and RAG pipelines, with a visual workflow editor, a model-provider layer and an API for each app. The Community Edition is deployed with Docker Compose.",
      "good_at": "A full stack in one deployment: workflows, knowledge base, API and a team admin UI.",
@@ -410178,7 +410210,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "The official TypeScript and JavaScript SDK for MCP clients and servers on Node and other runtimes.",
      "good_at": "Same protocol surface as the Python SDK; the usual choice for Node-based servers.",
@@ -410228,8 +410260,8 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2025-03",
      "status": "active",
      "does": "The official Rust SDK for MCP clients and servers, with async transports.",
      "good_at": "Good fit for low-overhead local servers that need predictable memory use.",
@@ -410252,7 +410284,7 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "unknown",
      "status": "active",
      "does": "The official .NET SDK for MCP servers and clients, distributed as a NuGet package.",
@@ -410352,8 +410384,8 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT and Apache-2.0 (licensing transition, see LICENSE)",
+     "released": "2024-11",
      "status": "active",
      "does": "Browser UI and command-line tool that connects to an MCP server, lists its tools, prompts and resources, and calls them by hand.",
      "good_at": "Quick manual testing of a server before it is used by a model.",
@@ -410436,7 +410468,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Local proxy that lets clients which only support local stdio servers connect to remote MCP servers, including ones that require OAuth.",
      "good_at": "Covers the OAuth flow for remote servers in clients that lack it.",
@@ -410521,7 +410553,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-06",
      "status": "active",
      "does": "Open source registry and proxy that federates MCP servers, A2A agents and REST or gRPC APIs under one gateway with governance, discovery and observability.",
      "good_at": "Broadest scope of the gateways here; one place for several kinds of tool endpoints.",
@@ -410627,7 +410659,7 @@
       "apple"
      ],
      "licence": "Open WebUI License (custom licence; read the licence text)",
-     "released": "unknown",
+     "released": "2024-05",
      "status": "active",
      "does": "Self-hosted web chat front end for local and API models; since v0.6.31 it can connect directly to Streamable HTTP MCP servers, and stdio servers go through mcpo.",
      "good_at": "Multi-user accounts, model management and a broad set of front-end features in one web app.",
@@ -410937,7 +410969,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "maintained",
      "does": "Cross-platform desktop AI assistant that acts as an MCP client, connecting several servers at once and running local models through Ollama.",
      "good_at": "Multiple MCP servers and several providers in one desktop app.",
@@ -411453,7 +411485,7 @@
       "cpu"
      ],
      "licence": "not confirmed (not checked)",
-     "released": "unknown",
+     "released": "2025-09",
      "status": "active",
      "does": "Local-first MCP server that embeds personal document segments with MiniLM and stores vectors in SQLite using sqlite-vec for similarity search.",
      "good_at": "Fully local retrieval over personal documents with no cloud service.",
@@ -411672,7 +411704,7 @@
       "cpu"
      ],
      "licence": "not stated in npm metadata for @smithery/cli; hosted service terms apply",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "active",
      "does": "Hosted MCP server directory with a CLI to search servers, add them to a client, and publish a server URL. Hosting and deployment are offered as services.",
      "good_at": "Single command to add a server to Claude or Cursor; large searchable index.",
@@ -412123,7 +412155,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (per a secondary comparison; verify)",
-     "released": "unknown",
+     "released": "2014-09",
      "status": "active",
      "does": "Open-source identity and OAuth 2.0 / OpenID Connect server. Issues the access tokens an MCP server checks as an OAuth 2.1 resource server.",
      "good_at": "Mature, widely deployed; fits the MCP authorization model where the server only validates tokens issued elsewhere.",
@@ -412234,7 +412266,7 @@
       "cpu"
      ],
      "licence": "unverified: check the LICENSE file",
-     "released": "unknown",
+     "released": "2018-11",
      "status": "active",
      "does": "Lightweight virtual machine monitor that starts microVMs with their own guest kernel, used to run untrusted code or a single MCP server behind a hard boundary.",
      "good_at": "Strongest isolation of the options here, since the guest has its own kernel; fast start for short-lived sandboxes.",
@@ -412255,7 +412287,7 @@
       "cpu"
      ],
      "licence": "unverified: check the LICENSE file",
-     "released": "unknown",
+     "released": "2018-05",
      "status": "active",
      "does": "User-space kernel that intercepts a container's system calls, so a server cannot reach the host kernel directly. Used to run MCP servers with --network none in tests.",
      "good_at": "Runs on ordinary Linux and Kubernetes without VM hardware; lower overhead than a full VM.",
@@ -412435,7 +412467,7 @@
       "cpu"
      ],
      "licence": "unknown (docs.rs points to the repository LICENSE; not read)",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Official Rust SDK for MCP servers and clients, Tier 1; indexed on docs.rs as version 3.13.0.",
      "good_at": "Official Rust path with generated documentation on docs.rs and a macros crate for tool definitions.",
@@ -412797,7 +412829,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Lets an AI client drive a real browser through Playwright, using the page's accessibility tree as structured text instead of screenshots.",
      "good_at": "Form filling, navigation, extracting text from pages, repeatable test-style browser steps; works without a vision model.",
@@ -412895,7 +412927,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-07",
      "status": "maintained",
      "does": "MCP server for local SQLite files that splits write, schema, transaction and destructive actions into separate tools so a client can ask for approval per action.",
      "good_at": "Careful local SQLite work with backup and CSV export; approval gating for writes.",
@@ -412918,8 +412950,8 @@
       "nvidia",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2024-12",
      "status": "maintained",
      "does": "Official MCP server that stores and semantically searches text in a Qdrant vector database, used as a memory layer for an agent.",
      "good_at": "Storing notes and retrieving them by meaning; creates the collection if missing and generates embeddings with FastEmbed.",
@@ -412943,7 +412975,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "maintained",
      "does": "Official MCP server for the Chroma embedding database with a persistent local client that stores data in a directory on disk.",
      "good_at": "Local document collections with metadata; add and query with semantic search from an MCP client.",
@@ -412966,7 +412998,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "maintained",
      "does": "Reads and writes Markdown notes in an Obsidian vault directly on disk, so Obsidian itself does not need to be open.",
      "good_at": "Vault search, note creation and editing with a path-safety focus; works headless.",
@@ -413186,7 +413218,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-11",
      "status": "active",
      "does": "MCP server for Anki flashcards that talks to the desktop app through the AnkiConnect add-on, covering decks, notes and some GUI actions.",
      "good_at": "Creating and reviewing flashcards from an agent while Anki stays on the same machine.",
@@ -413993,7 +414025,7 @@
       "apple"
      ],
      "licence": "UNLICENSED",
-     "released": "unknown",
+     "released": "2025-05",
      "status": "stale",
      "does": "Command-line tool that lists and tests an MCP server's connection, tools, resources and prompts.",
      "good_at": "Quick connection and inventory checks from the command line.",
@@ -414016,7 +414048,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-11",
      "status": "active",
      "does": "Official framework for checking MCP client and server implementations against the specification, run from npx with a server URL and optional scenario filter.",
      "good_at": "It comes from the protocol project itself, so its scenarios follow the specification directly. It can target a local HTTP server for a full check, or a single scenario such as initialization.",
@@ -414061,8 +414093,8 @@
       "cpu",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT",
+     "released": "2026-02",
      "status": "maintained",
      "does": "Rust command-line tester for MCP servers with a conformance module that checks core, tools, resources, prompts and tasks against the 2025-11-25 specification, with a strict mode that fails on warnings.",
      "good_at": "Single binary for servers written in any language, and a strict mode for CI gating.",
@@ -414084,7 +414116,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "Python test client that connects straight to a FastMCP server object in the same process through an in-memory transport, so tests run the real protocol without a subprocess or open port.",
      "good_at": "Fast, deterministic unit tests of tools, resources and prompts with normal pytest fixtures; the docs recommend in-memory tests as the default and network tests only occasionally.",
@@ -414130,7 +414162,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "stale",
      "does": "Python test framework with an in-process mock client and assertion helpers such as checking that a tool exists.",
      "good_at": "Small surface for in-process tests of tool presence and basic calls.",
@@ -414176,7 +414208,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "stale",
      "does": "Record and replay of MCP server interactions for deterministic CI tests, storing fixtures as JSON keyed by a SHA-256 hash of each request.",
      "good_at": "Describes field scrubbing for sensitive values before fixtures are saved, which matters when fixtures are committed to a repository.",
@@ -414752,7 +414784,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-10",
      "status": "maintained",
      "does": "A TypeScript and Python SDK that mixes fixed Playwright code with natural-language actions, extraction and observation calls that a model resolves at run time.",
      "good_at": "Lets a developer keep deterministic steps in code and use a model only where a page changes, which limits model calls.",
@@ -414826,7 +414858,7 @@
       "apple"
      ],
      "licence": "unknown",
-     "released": "unknown",
+     "released": "2024-09",
      "status": "active",
      "does": "An open-source crawler that renders pages in a headless browser and outputs clean Markdown or structured JSON for language-model pipelines.",
      "good_at": "Turns many web pages into LLM-ready text in one run; cross-listed here because it is also a browser-driven research input.",
@@ -414887,7 +414919,7 @@
       "nvidia",
       "apple"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "unknown",
      "status": "active",
      "does": "A browser automation library for Chromium, Firefox and WebKit that most browser agents use as their control layer.",
@@ -414938,7 +414970,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-03",
      "status": "stale",
      "does": "A Python framework that turns natural-language instructions into Selenium or Playwright code, using a world model and an action engine.",
      "good_at": "Early example of generating browser code from text; useful to study the design.",
@@ -415242,7 +415274,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-04",
      "status": "maintained",
      "does": "A Node.js Model Context Protocol server that exposes a SearXNG instance to an agent as a search tool with pagination and suggestions.",
      "good_at": "Widely used general MCP wrapper; setup is a single environment variable pointing at the SearXNG URL.",

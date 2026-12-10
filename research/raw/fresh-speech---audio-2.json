@@ -140,7 +140,7 @@
      "org": "Zhipu AI (zai-org)",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 10.7,
      "runs_on": [
       "nvidia"
      ],

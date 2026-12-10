@@ -209,7 +209,7 @@
       "cpu"
      ],
      "licence": "not stated in npm metadata for @smithery/cli; hosted service terms apply",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "active",
      "does": "Hosted MCP server directory with a CLI to search servers, add them to a client, and publish a server URL. Hosting and deployment are offered as services.",
      "good_at": "Single command to add a server to Claude or Cursor; large searchable index.",

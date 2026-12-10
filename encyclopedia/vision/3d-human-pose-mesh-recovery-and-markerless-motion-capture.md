@@ -29,7 +29,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 | [OpenCap (opencap-core)](#opencap-opencap-core) | library | ? | ? | nvidia, cpu | Apache-2.0 | active |
 | [Pose2Sim](#pose2sim) | library | 2 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
 | [RTMPose / RTMW via rtmlib](#rtmpose--rtmw-via-rtmlib) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
-| [SAM 3D Body](#sam-3d-body) | neural-model | ? | ? | nvidia | SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 | active |
+| [SAM 3D Body](#sam-3d-body) | neural-model | 3.4 GB | ≤16 GB | nvidia | SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 | active |
 | [Sports2D](#sports2d) | library | 1 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
 | [TokenHMR](#tokenhmr) | neural-model | ? | ? | nvidia | Max Planck software licence for non-commercial scientific research | maintained |
 | [OpenPose](#openpose) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | academic non-commercial (commercial licence from CMU) | superseded |
@@ -173,7 +173,7 @@ No fully permissive (Apache/MIT weights, commercial-safe body model) monocular v
 
 ### SAM 3D Body
 
-**neural-model** · by Meta Superintelligence Labs · checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3) params · memory need unknown · runs on nvidia · licence: SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 · released 2025-11 · active
+**neural-model** · by Meta Superintelligence Labs · checkpoints 1.7 GB (ViT-H) and 2.1 GB (DINOv3) params · needs about 3.4 GB of memory (estimate) · runs on nvidia · licence: SAM License (gated on Hugging Face; use restrictions); Momentum Human Rig is Apache-2.0 · released 2025-11 · active
 
 - **What it does:** Promptable single-image full-body mesh recovery (body, feet and hands) on the Momentum Human Rig; accepts 2D keypoints and masks as prompts and a separate hand decoder.
 - **Good at:** Robust per-frame body and hand reconstruction in difficult in-the-wild images; the encoder is reused by NVIDIA GEM-X.

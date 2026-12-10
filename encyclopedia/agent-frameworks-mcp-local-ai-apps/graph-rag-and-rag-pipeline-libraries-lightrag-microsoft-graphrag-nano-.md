@@ -58,7 +58,7 @@ Indexing large corpora with a local model is slow, and several projects were wri
 
 ### Graphiti
 
-**library** · by Zep · memory need unknown · runs on cpu, nvidia, apple · licence: permissive open source (Zep's page links the LICENSE file; SPDX identifier not checked) · released unknown · active
+**library** · by Zep · memory need unknown · runs on cpu, nvidia, apple · licence: permissive open source (Zep's page links the LICENSE file; SPDX identifier not checked) · released 2024-08 · active
 
 - **What it does:** A temporal graph library that stores facts with validity windows, so that a fact can be superseded and queried as of a past time. It is the open-source core behind Zep's managed memory service and needs a graph database backend such as FalkorDB, Kuzu or Neptune.
 - **Good at:** Keeping agent memory current when facts change, with point-in-time queries.
@@ -101,7 +101,7 @@ Indexing large corpora with a local model is slow, and several projects were wri
 
 ### Microsoft GraphRAG
 
-**library** · by Microsoft Research · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · active
+**library** · by Microsoft Research · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2024-07 · active
 
 - **What it does:** A pipeline that extracts a knowledge graph from text, detects communities and writes summaries for them, then answers global and local questions over that structure. Its documentation covers both indexing and query modes.
 - **Good at:** Questions that need a summary across a whole corpus, such as themes across many documents.

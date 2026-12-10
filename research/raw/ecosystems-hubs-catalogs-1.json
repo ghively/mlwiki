@@ -225,7 +225,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "active",
      "does": "Lets you build compute kernels and load prebuilt ones from the Hub at run time instead of compiling them locally.",
      "good_at": "Avoids long source builds of attention and quantization kernels when trying a new model.",
@@ -1180,7 +1180,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "A species classifier for motion-triggered wildlife camera-trap images, with Keras and PyTorch variations (v4.0.0 to v4.0.2).",
      "good_at": "Triage of camera-trap photos by species on a modest machine.",

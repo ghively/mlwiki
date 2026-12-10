@@ -91,7 +91,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### gmft
 
-**library** · by community (conjuncts) · n/a (wraps Table Transformer) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · maintained
+**library** · by community (conjuncts) · n/a (wraps Table Transformer) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2024-06 · maintained
 
 - **What it does:** Lightweight deep table extraction wrapper around Table Transformer that works from PDF text positions and avoids heavy OCR.
 - **Good at:** Fast table extraction from digital PDFs with neural structure.
@@ -119,7 +119,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### img2table
 
-**library** · by community (xavctn) · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · active
+**library** · by community (xavctn) · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: MIT · released 2023-02 · active
 
 - **What it does:** OpenCV-based table identification and extraction for images and PDFs that pairs with Tesseract, PaddleOCR or docTR for cell text.
 - **Good at:** No model weights to download, works on scans with ruled tables.
@@ -239,7 +239,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### pypdfium2
 
-**library** · by community (pypdfium2-team) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: permissive (Apache-2.0 or BSD-3-Clause; wraps Chrome's PDFium) · released unknown · active
+**library** · by community (pypdfium2-team) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: permissive (Apache-2.0 or BSD-3-Clause; wraps Chrome's PDFium) · released 2021-12 · active
 
 - **What it does:** Python bindings to PDFium for fast, accurate page rendering and text extraction; the usual way to rasterise PDF pages for OCR models.
 - **Good at:** Reliable rendering for the first step of any VLM pipeline.
@@ -253,7 +253,7 @@ Open layout and table models that handle tables spanning pages, borderless or ne
 
 ### RapidLayout and RapidTable
 
-**library** · by RapidAI (community) · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released unknown · maintained
+**library** · by RapidAI (community) · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2022-11 · maintained
 
 - **What it does:** ONNX Runtime wrappers that run Paddle layout and table models (PP-Structure, SLANet and others) without the Paddle framework.
 - **Good at:** Light CPU deployment of layout and table detection.

@@ -143,7 +143,7 @@ No single maintained server covers local model management, image generation, vec
 
 ### PocketMCP
 
-**tool-app** · by ksankar · memory need unknown · runs on cpu · licence: not confirmed (not checked) · released unknown · active
+**tool-app** · by ksankar · memory need unknown · runs on cpu · licence: not confirmed (not checked) · released 2025-09 · active
 
 - **What it does:** Local-first MCP server that embeds personal document segments with MiniLM and stores vectors in SQLite using sqlite-vec for similarity search.
 - **Good at:** Fully local retrieval over personal documents with no cloud service.

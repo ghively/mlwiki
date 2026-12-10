@@ -113,6 +113,7 @@ No by-design defence (CaMeL, FIDES, Progent) is packaged and supported for produ
 - **Good at:** Very low latency, handles both prompt and response sides.
 - **Weak at:** A reviewer found misses in some non-English text and on attacks placed mid-way in long text, false alarms on quoted or documented injection strings, and scores that shift when a response is appended.
 - **What people say:** A Hugging Face forum reviewer called the English prompt-side result a sound baseline but said the task definition and evaluation need fixing before scaling up.
+- **Links:** [Hugging Face](https://huggingface.co/DeshwalX/electra-small-prompt-injection-v1)
 - **Discussion:** [1](https://discuss.huggingface.co/t/i-trained-a-prompt-injection-classifier-using-a-14m-parameter-discriminator/177768)
 
 ### Galvanize-3

@@ -65,7 +65,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "The official TypeScript and JavaScript SDK for MCP clients and servers on Node and other runtimes.",
      "good_at": "Same protocol surface as the Python SDK; the usual choice for Node-based servers.",
@@ -115,8 +115,8 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2025-03",
      "status": "active",
      "does": "The official Rust SDK for MCP clients and servers, with async transports.",
      "good_at": "Good fit for low-overhead local servers that need predictable memory use.",
@@ -139,7 +139,7 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "unknown",
      "status": "active",
      "does": "The official .NET SDK for MCP servers and clients, distributed as a NuGet package.",
@@ -239,8 +239,8 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT and Apache-2.0 (licensing transition, see LICENSE)",
+     "released": "2024-11",
      "status": "active",
      "does": "Browser UI and command-line tool that connects to an MCP server, lists its tools, prompts and resources, and calls them by hand.",
      "good_at": "Quick manual testing of a server before it is used by a model.",
@@ -323,7 +323,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Local proxy that lets clients which only support local stdio servers connect to remote MCP servers, including ones that require OAuth.",
      "good_at": "Covers the OAuth flow for remote servers in clients that lack it.",
@@ -408,7 +408,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-06",
      "status": "active",
      "does": "Open source registry and proxy that federates MCP servers, A2A agents and REST or gRPC APIs under one gateway with governance, discovery and observability.",
      "good_at": "Broadest scope of the gateways here; one place for several kinds of tool endpoints.",
@@ -509,7 +509,7 @@
       "apple"
      ],
      "licence": "Open WebUI License (custom licence; read the licence text)",
-     "released": "unknown",
+     "released": "2024-05",
      "status": "active",
      "does": "Self-hosted web chat front end for local and API models; since v0.6.31 it can connect directly to Streamable HTTP MCP servers, and stdio servers go through mcpo.",
      "good_at": "Multi-user accounts, model management and a broad set of front-end features in one web app.",
@@ -810,7 +810,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "maintained",
      "does": "Cross-platform desktop AI assistant that acts as an MCP client, connecting several servers at once and running local models through Ollama.",
      "good_at": "Multiple MCP servers and several providers in one desktop app.",

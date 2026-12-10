@@ -45,7 +45,7 @@ Few of these tools set resource limits for local models, so the model server mus
 
 ### Dify
 
-**tool-app** · by LangGenius · memory need unknown · runs on cpu, apple · licence: Modified Apache-2.0 (Dify licence: running the web frontend as a multi-tenant service needs a commercial licence) · released unknown · maintained
+**tool-app** · by LangGenius · memory need unknown · runs on cpu, apple · licence: Modified Apache-2.0 (Dify licence: running the web frontend as a multi-tenant service needs a commercial licence) · released 2023-05 · maintained
 
 - **What it does:** Self-hosted app platform for LLM apps, agents and RAG pipelines, with a visual workflow editor, a model-provider layer and an API for each app. The Community Edition is deployed with Docker Compose.
 - **Good at:** A full stack in one deployment: workflows, knowledge base, API and a team admin UI.

@@ -88,7 +88,7 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "2024-12",
      "status": "active",
      "does": "A compact library where the agent writes and runs short Python code as its action instead of emitting JSON tool calls. Its docs show local models through Transformers and through Ollama.",
@@ -142,7 +142,7 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
+     "licence": "MIT",
      "released": "2023-11",
      "status": "active",
      "does": "A role-based multi-agent framework in which agents with roles and goals run as a crew over a list of tasks, in sequence or under a manager agent. Its LLM connection docs list Ollama and a section on OpenAI-compatible local servers.",
@@ -419,7 +419,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-09",
      "status": "active",
      "does": "A TypeScript framework for agents, workflows and tools. Local-model support was not checked in this pass.",
      "good_at": "TypeScript-first agent and workflow code for Node applications.",

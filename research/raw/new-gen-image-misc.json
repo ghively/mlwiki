@@ -782,7 +782,7 @@
      "org": "community authors (Junjun2333 / PlantPotatoOnMoon)",
      "kind": "neural-model",
      "params": "8B (Qwen3-VL-8B with a capability encoder and FiLM head)",
-     "footprint_gb": null,
+     "footprint_gb": 21.1,
      "runs_on": [
       "nvidia"
      ],

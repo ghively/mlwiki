@@ -53,7 +53,7 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 
 ### mcp-searxng
 
-**tool-app** · by ihor-sokoliuk · memory need unknown · runs on cpu · licence: MIT · released unknown · maintained
+**tool-app** · by ihor-sokoliuk · memory need unknown · runs on cpu · licence: MIT · released 2025-04 · maintained
 
 - **What it does:** A Node.js Model Context Protocol server that exposes a SearXNG instance to an agent as a search tool with pagination and suggestions.
 - **Good at:** Widely used general MCP wrapper; setup is a single environment variable pointing at the SearXNG URL.

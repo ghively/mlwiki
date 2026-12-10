@@ -78,7 +78,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 
 ### DataFog
 
-**library** · by DataFog · n/a (regex default; optional spaCy/GLiNER/OCR) params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · active
+**library** · by DataFog · n/a (regex default; optional spaCy/GLiNER/OCR) params · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released 2023-06 · active
 
 - **What it does:** A lightweight Python SDK for PII detection and redaction with a regex-only base install that runs fully offline, plus optional NER and OCR extras.
 - **Good at:** Tiny install and fast on pattern-type data.
@@ -380,7 +380,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 
 ### LLM Guard Anonymize scanner
 
-**library** · by Protect AI · n/a (Presidio-style detection plus model-based NER) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released unknown · stale
+**library** · by Protect AI · n/a (Presidio-style detection plus model-based NER) params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2023-08 · stale
 
 - **What it does:** An LLM-input scanner suite whose Anonymize scanner replaces PII with placeholders and can restore it after the response; the GitHub repo is archived.
 - **Good at:** Ready-made prompt/response guard pattern including de-anonymising replies.

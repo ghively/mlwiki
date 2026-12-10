@@ -1515,7 +1515,7 @@
      "org": "Apple",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -2879,7 +2879,7 @@
      "org": "Isabella Liu et al. (SIGGRAPH TOG 2025)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 2.8,
      "runs_on": [
       "nvidia"
      ],

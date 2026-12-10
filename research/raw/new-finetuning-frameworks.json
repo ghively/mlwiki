@@ -587,7 +587,7 @@
       "nvidia"
      ],
      "licence": "unknown (notebook; check the notebook's terms)",
-     "released": "unknown",
+     "released": "2024-01",
      "status": "maintained",
      "does": "Notebook wrapper that runs mergekit merges and mixture-of-experts merges from a Colab or local Python session with a few form fields.",
      "good_at": "Trying a merge without writing a recipe file by hand.",

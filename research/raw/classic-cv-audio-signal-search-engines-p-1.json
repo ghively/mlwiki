@@ -1377,7 +1377,7 @@
      "org": "Meta FAIR",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 3.1,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -1421,7 +1421,7 @@
      "org": "wzzheng (academic)",
      "kind": "neural-model",
      "params": "n/a",
-     "footprint_gb": null,
+     "footprint_gb": 6.0,
      "runs_on": [
       "nvidia"
      ],
@@ -1983,7 +1983,7 @@
      "org": "Imperial College London Dyson Robotics Lab",
      "kind": "neural-model",
      "params": "uses MASt3R (689M)",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],

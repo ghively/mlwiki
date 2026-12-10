@@ -253,7 +253,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "158M",
-     "footprint_gb": null,
+     "footprint_gb": 0.8,
      "runs_on": [
       "nvidia"
      ],

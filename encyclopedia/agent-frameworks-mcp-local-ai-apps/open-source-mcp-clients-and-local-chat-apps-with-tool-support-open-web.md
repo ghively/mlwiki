@@ -144,7 +144,7 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 
 ### Open WebUI
 
-**tool-app** · by Open WebUI project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Open WebUI License (custom licence; read the licence text) · released unknown · active
+**tool-app** · by Open WebUI project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Open WebUI License (custom licence; read the licence text) · released 2024-05 · active
 
 - **What it does:** Self-hosted web chat front end for local and API models; since v0.6.31 it can connect directly to Streamable HTTP MCP servers, and stdio servers go through mcpo.
 - **Good at:** Multi-user accounts, model management and a broad set of front-end features in one web app.
@@ -165,7 +165,7 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 
 ### Witsy
 
-**tool-app** · by nbonamy · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · maintained
+**tool-app** · by nbonamy · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-11 · maintained
 
 - **What it does:** Cross-platform desktop AI assistant that acts as an MCP client, connecting several servers at once and running local models through Ollama.
 - **Good at:** Multiple MCP servers and several providers in one desktop app.

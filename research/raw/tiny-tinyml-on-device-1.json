@@ -2786,7 +2786,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-08",
      "status": "active",
      "does": "The embeddings-database and RAG framework that NeuML's hash and ColBERT models are built for; version 9 added late-interaction models.",
      "good_at": "One library for indexing, search and reranking with tiny models.",
@@ -2857,7 +2857,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2015-02",
      "status": "active",
      "does": "spaCy's small pipelines hash several lexical attributes (norm, prefix, suffix, shape) into compact embedding tables so a tagger or NER model stays only a few MB.",
      "good_at": "The production-proven hash-embedding recipe behind spaCy's CPU pipelines.",

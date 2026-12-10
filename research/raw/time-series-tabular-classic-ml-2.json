@@ -1803,7 +1803,7 @@
       "amd"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2000-04",
      "status": "active",
      "does": "The reference Java full-text search library; most search servers build on it and its BM25 scoring is the common baseline.",
      "good_at": "Mature analysers, language support, filters, faceting and a huge ecosystem.",

@@ -22,7 +22,7 @@ Few frameworks publish tool-call reliability figures for small local models, and
 | [Agno](#agno) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [BeeAI Framework](#beeai-framework) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [CAMEL](#camel) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
-| [CrewAI](#crewai) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [CrewAI](#crewai) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Google Agent Development Kit (ADK)](#google-agent-development-kit-adk) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Haystack](#haystack) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [LangGraph](#langgraph) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
@@ -33,7 +33,7 @@ Few frameworks publish tool-call reliability figures for small local models, and
 | [OpenAI Agents SDK](#openai-agents-sdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [PydanticAI](#pydanticai) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Semantic Kernel](#semantic-kernel) | library | ? | ? | cpu, nvidia, amd, apple | MIT | maintained |
-| [smolagents](#smolagents) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [smolagents](#smolagents) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Strands Agents](#strands-agents) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [AutoGen (Microsoft)](#autogen-microsoft) | library | ? | ? | cpu, nvidia, amd, apple | MIT | superseded |
 
@@ -84,7 +84,7 @@ Few frameworks publish tool-call reliability figures for small local models, and
 
 ### CrewAI
 
-**library** · by CrewAI · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released 2023-11 · active
+**library** · by CrewAI · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023-11 · active
 
 - **What it does:** A role-based multi-agent framework in which agents with roles and goals run as a crew over a list of tasks, in sequence or under a manager agent. Its LLM connection docs list Ollama and a section on OpenAI-compatible local servers.
 - **Good at:** Quick setup for role-based teams, with many example crews in its documentation.
@@ -148,7 +148,7 @@ Few frameworks publish tool-call reliability figures for small local models, and
 
 ### Mastra
 
-**library** · by Mastra · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
+**library** · by Mastra · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-09 · active
 
 - **What it does:** A TypeScript framework for agents, workflows and tools. Local-model support was not checked.
 - **Good at:** TypeScript-first agent and workflow code for Node applications.
@@ -201,7 +201,7 @@ Few frameworks publish tool-call reliability figures for small local models, and
 
 ### smolagents
 
-**library** · by Hugging Face · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released 2024-12 · active
+**library** · by Hugging Face · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-12 · active
 
 - **What it does:** A compact library where the agent writes and runs short Python code as its action instead of emitting JSON tool calls. Its docs show local models through Transformers and through Ollama.
 - **Good at:** Small, readable code base with direct documented support for local Transformers models and Ollama.

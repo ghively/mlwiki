@@ -42,7 +42,7 @@ There is still no single search that covers all of these with reliable licence, 
 
 ### Data.gov
 
-**tool-app** · by U.S. General Services Administration (TTS) · memory need unknown · runs on browser · licence: Free government catalogue; each dataset lists its own terms. · released unknown · active
+**tool-app** · by U.S. General Services Administration (TTS) · memory need unknown · runs on browser · licence: Free government catalogue; each dataset lists its own terms. · released 2009-05 · active
 
 - **What it does:** Catalogue of more than half a million U.S. government datasets from federal and other agencies, linking to the publishing agency's files.
 - **Good at:** Official public-sector tabular and geospatial data for forecasting, tabular ML and evaluation sets.

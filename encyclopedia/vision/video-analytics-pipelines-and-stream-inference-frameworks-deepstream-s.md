@@ -96,7 +96,7 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 
 ### Roboflow Inference
 
-**tool-app** · by Roboflow · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 for the core; enterprise code is under a separate licence; model licences vary (some AGPL-3.0) · released unknown · active
+**tool-app** · by Roboflow · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 for the core; enterprise code is under a separate licence; model licences vary (some AGPL-3.0) · released 2023-08 · active
 
 - **What it does:** A self-hosted server and Python package that runs computer-vision models and multi-step workflows behind an HTTP API.
 - **Good at:** Turning a trained model into a local endpoint with a workflow layer for detection, tracking and filtering.
@@ -117,7 +117,7 @@ Vendor SDKs tie performance to one hardware family, and the best-performing path
 
 ### supervision
 
-**library** · by Roboflow · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · active
+**library** · by Roboflow · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2023-01 · active
 
 - **What it does:** A model-agnostic Python toolkit for loading detections, drawing annotations, filtering, counting in zones and evaluating results.
 - **Good at:** Glueing detector output to tracking, zone counting and annotation without tying to one model family.

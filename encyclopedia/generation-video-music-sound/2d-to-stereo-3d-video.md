@@ -18,7 +18,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Apple SHARP](#apple-sharp) | neural-model | ? | ? | nvidia, apple | Apple AMLR research licence (non-commercial) | active |
+| [Apple SHARP](#apple-sharp) | neural-model | 3.4 GB | ≤16 GB | nvidia, apple | Apple AMLR research licence (non-commercial) | active |
 | [Depth Anything 3](#depth-anything-3) | neural-model | 2 GB | ≤16 GB | nvidia, apple | Apache-2.0 (Small, Base); other sizes see card | active |
 | [Depth Anything V2](#depth-anything-v2) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu, browser, phone | Apache-2.0 (Small); CC-BY-NC-4.0 (Base, Large, Giant) | maintained |
 | [Depth-image-based rendering (DIBR) with disparity warp and hole filling](#depth-image-based-rendering-dibr-with-disparity-warp-and-hole-filling) | classical-method | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | n/a (technique; OpenCV is Apache-2.0) | maintained |
@@ -34,7 +34,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 
 ### Apple SHARP
 
-**neural-model** · by Apple ML Research · single-image Gaussian splat predictor params · memory need unknown · runs on nvidia, apple · licence: Apple AMLR research licence (non-commercial) · released 2025-12 · active
+**neural-model** · by Apple ML Research · single-image Gaussian splat predictor params · needs about 3.4 GB of memory (estimate) · runs on nvidia, apple · licence: Apple AMLR research licence (non-commercial) · released 2025-12 · active
 
 - **What it does:** Predicts a 3D Gaussian splat from one photograph in a single pass so small head-movement stereo views can be rendered; ComfyUI nodes add a stereo viewer.
 - **Good at:** Fast monocular 3D view synthesis with a stereo preview in ComfyUI, FP16 default.

@@ -242,7 +242,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 
 ### nlprule
 
-**library** · by Benjamin Minixhofer · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: MIT or Apache-2.0 (code); bundled binaries LGPL-2.1 from LanguageTool 5.2 · released unknown · stale
+**library** · by Benjamin Minixhofer · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: MIT or Apache-2.0 (code); bundled binaries LGPL-2.1 from LanguageTool 5.2 · released 2020-12 · stale
 
 - **What it does:** A Rust library with Python bindings that reimplements LanguageTool's rule-based grammar checking quickly for English and German, with experimental Spanish; also segmentation, POS tagging and lemmatisation.
 - **Good at:** Much faster, lower-memory LanguageTool-style rule checks embeddable in a Rust or Python app.

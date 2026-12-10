@@ -118,7 +118,7 @@ No open CAS matches commercial systems on hard symbolic integration and PDEs; Sy
 
 ### Symbolica
 
-**library** · by Symbolica · needs about 0.2 GB of memory (estimate) · runs on cpu, browser · licence: source-available with its own licence; the repo page does not state terms, see symbolica.io · released unknown · active
+**library** · by Symbolica · needs about 0.2 GB of memory (estimate) · runs on cpu, browser · licence: source-available with its own licence; the repo page does not state terms, see symbolica.io · released 2023-06 · active
 
 - **What it does:** A high-performance computer algebra library for Python and Rust for large expressions, exact polynomial arithmetic, pattern matching and optimised numerical code generation.
 - **Good at:** Very large symbolic expressions in physics-style computations.

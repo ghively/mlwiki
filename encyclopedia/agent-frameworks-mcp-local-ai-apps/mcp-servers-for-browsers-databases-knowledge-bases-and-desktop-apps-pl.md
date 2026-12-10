@@ -35,7 +35,7 @@ Typical memory use of the server processes was not measured or published in the 
 | [obsidian-mcp-server (bbdaniels)](#obsidian-mcp-server-bbdaniels) | tool-app | ? | ? | cpu, apple | MIT | active |
 | [Playwright MCP](#playwright-mcp) | tool-app | ? | ? | cpu, apple | Apache-2.0 | active |
 | [Postgres MCP Pro (crystaldba postgres-mcp)](#postgres-mcp-pro-crystaldba-postgres-mcp) | tool-app | ? | ? | cpu, apple | MIT | maintained |
-| [Qdrant MCP server (mcp-server-qdrant)](#qdrant-mcp-server-mcp-server-qdrant) | tool-app | ? | ? | cpu, nvidia, apple | unknown | maintained |
+| [Qdrant MCP server (mcp-server-qdrant)](#qdrant-mcp-server-mcp-server-qdrant) | tool-app | ? | ? | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Windows-MCP (CursorTouch)](#windows-mcp-cursortouch) | tool-app | ? | ? | cpu | MIT | active |
 | [zotero-mcp (kujenga)](#zotero-mcp-kujenga) | tool-app | ? | ? | cpu, apple | MIT | active |
 | [zotero-mcp-local](#zotero-mcp-local) | tool-app | ? | ? | cpu, apple | MIT | maintained |
@@ -44,7 +44,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### Anki MCP Server (ankimcp)
 
-**tool-app** · by ankimcp (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by ankimcp (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-11 · active
 
 - **What it does:** MCP server for Anki flashcards that talks to the desktop app through the AnkiConnect add-on, covering decks, notes and some GUI actions.
 - **Good at:** Creating and reviewing flashcards from an agent while Anki stays on the same machine.
@@ -55,7 +55,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### chroma-mcp
 
-**tool-app** · by Chroma · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released unknown · maintained
+**tool-app** · by Chroma · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-02 · maintained
 
 - **What it does:** Official MCP server for the Chroma embedding database with a persistent local client that stores data in a directory on disk.
 - **Good at:** Local document collections with metadata; add and query with semantic search from an MCP client.
@@ -167,7 +167,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### mcp-sqlite-tools
 
-**tool-app** · by spences10 (community) · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · maintained
+**tool-app** · by spences10 (community) · memory need unknown · runs on cpu, apple · licence: MIT · released 2025-07 · maintained
 
 - **What it does:** MCP server for local SQLite files that splits write, schema, transaction and destructive actions into separate tools so a client can ask for approval per action.
 - **Good at:** Careful local SQLite work with backup and CSV export; approval gating for writes.
@@ -177,7 +177,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### obsidian-mcp (StevenStavrakis)
 
-**tool-app** · by StevenStavrakis (community) · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · maintained
+**tool-app** · by StevenStavrakis (community) · memory need unknown · runs on cpu, apple · licence: MIT · released 2024-12 · maintained
 
 - **What it does:** Reads and writes Markdown notes in an Obsidian vault directly on disk, so Obsidian itself does not need to be open.
 - **Good at:** Vault search, note creation and editing with a path-safety focus; works headless.
@@ -197,7 +197,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### Playwright MCP
 
-**tool-app** · by Microsoft · memory need unknown · runs on cpu, apple · licence: Apache-2.0 · released unknown · active
+**tool-app** · by Microsoft · memory need unknown · runs on cpu, apple · licence: Apache-2.0 · released 2025-03 · active
 
 - **What it does:** Lets an AI client drive a real browser through Playwright, using the page's accessibility tree as structured text instead of screenshots.
 - **Good at:** Form filling, navigation, extracting text from pages, repeatable test-style browser steps; works without a vision model.
@@ -218,7 +218,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### Qdrant MCP server (mcp-server-qdrant)
 
-**tool-app** · by Qdrant · memory need unknown · runs on cpu, nvidia, apple · licence: unknown · released unknown · maintained
+**tool-app** · by Qdrant · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2024-12 · maintained
 
 - **What it does:** Official MCP server that stores and semantically searches text in a Qdrant vector database, used as a memory layer for an agent.
 - **Good at:** Storing notes and retrieving them by meaning; creates the collection if missing and generates embeddings with FastEmbed.

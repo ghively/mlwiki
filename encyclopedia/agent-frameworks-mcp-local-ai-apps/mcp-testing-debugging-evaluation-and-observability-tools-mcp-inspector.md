@@ -24,7 +24,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 | [MCP Inspector](#mcp-inspector) | tool-app | 0.5 GB | ≤16 GB | cpu, apple | unconfirmed (npm field reads 'SEE LICENSE IN LICENSE'; check the repository LICENSE file) | active |
 | [mcp-protocol-conformance](#mcp-protocol-conformance) | tool-app | 0.2 GB | ≤16 GB | cpu, apple | MIT | maintained |
 | [mcp-rec](#mcp-rec) | library | 0.1 GB | ≤16 GB | cpu, apple | MIT | active |
-| [mcp-tester (Rust crate)](#mcp-tester-rust-crate) | tool-app | 0.1 GB | ≤16 GB | cpu, apple | unknown | maintained |
+| [mcp-tester (Rust crate)](#mcp-tester-rust-crate) | tool-app | 0.1 GB | ≤16 GB | cpu, apple | MIT | maintained |
 | [MCP-Universe](#mcp-universe) | library | 0.5 GB | ≤16 GB | cpu, apple | unknown (repository licence not checked) | maintained |
 | [MCPJam Inspector](#mcpjam-inspector) | tool-app | 0.5 GB | ≤16 GB | cpu, apple | Apache-2.0 | active |
 | [mcptools (f/mcptools)](#mcptools-fmcptools) | tool-app | 0.1 GB | ≤16 GB | cpu, apple | MIT | maintained |
@@ -39,7 +39,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### @modelcontextprotocol/conformance
 
-**tool-app** · by Model Context Protocol project · needs about 0.2 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released unknown · active
+**tool-app** · by Model Context Protocol project · needs about 0.2 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released 2025-11 · active
 
 - **What it does:** Official framework for checking MCP client and server implementations against the specification, run from npx with a server URL and optional scenario filter.
 - **Good at:** It comes from the protocol project itself, so its scenarios follow the specification directly. It can target a local HTTP server for a full check, or a single scenario such as initialization.
@@ -49,7 +49,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### FastMCP in-memory Client (testing)
 
-**library** · by Prefect (PrefectHQ) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: Apache-2.0 · released unknown · active
+**library** · by Prefect (PrefectHQ) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: Apache-2.0 · released 2024-11 · active
 
 - **What it does:** Python test client that connects straight to a FastMCP server object in the same process through an in-memory transport, so tests run the real protocol without a subprocess or open port.
 - **Good at:** Fast, deterministic unit tests of tools, resources and prompts with normal pytest fixtures; the docs recommend in-memory tests as the default and network tests only occasionally.
@@ -100,7 +100,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### mcp-tester (Rust crate)
 
-**tool-app** · by unknown · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: unknown · released unknown · maintained
+**tool-app** · by unknown · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released 2026-02 · maintained
 
 - **What it does:** Rust command-line tester for MCP servers with a conformance module that checks core, tools, resources, prompts and tasks against the 2025-11-25 specification, with a strict mode that fails on warnings.
 - **Good at:** Single binary for servers written in any language, and a strict mode for CI gating.
@@ -161,7 +161,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### @buildwithlayer/mcp-evals
 
-**tool-app** · by Layer (buildwithlayer) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: UNLICENSED · released unknown · stale
+**tool-app** · by Layer (buildwithlayer) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: UNLICENSED · released 2025-05 · stale
 
 - **What it does:** Command-line tool that lists and tests an MCP server's connection, tools, resources and prompts.
 - **Good at:** Quick connection and inventory checks from the command line.
@@ -181,7 +181,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### mcp-replay
 
-**library** · by unknown (npm package) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released unknown · stale
+**library** · by unknown (npm package) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released 2026-02 · stale
 
 - **What it does:** Record and replay of MCP server interactions for deterministic CI tests, storing fixtures as JSON keyed by a SHA-256 hash of each request.
 - **Good at:** Describes field scrubbing for sensitive values before fixtures are saved, which matters when fixtures are committed to a repository.
@@ -191,7 +191,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### mcp-test-framework
 
-**library** · by aryanjp1 (independent) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released unknown · stale
+**library** · by aryanjp1 (independent) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released 2026-02 · stale
 
 - **What it does:** Python test framework with an in-process mock client and assertion helpers such as checking that a tool exists.
 - **Good at:** Small surface for in-process tests of tool presence and basic calls.

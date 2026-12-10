@@ -2635,7 +2635,7 @@
       "cpu"
      ],
      "licence": "Freeware for personal, non-commercial use only; closed source",
-     "released": "unknown",
+     "released": "2003-06",
      "status": "active",
      "does": "Identifies files by matching against a database of user-trained binary definitions (22,881 types per its site in January 2026), with a Python 3 version and a Windows installer; definitions update separately.",
      "good_at": "Very wide coverage of obscure formats, with a probability list rather than a single guess.",
@@ -2771,7 +2771,7 @@
       "cpu"
      ],
      "licence": "GPL-3.0 per GitHub",
-     "released": "unknown",
+     "released": "2003-11",
      "status": "active",
      "does": "Reads and writes metadata and identifies the format of a very wide range of media and document files.",
      "good_at": "The deepest metadata reader; identifies by content and extension.",
@@ -2961,7 +2961,7 @@
       "apple"
      ],
      "licence": "GPL-2.0 (UnRAR loaded separately)",
-     "released": "unknown",
+     "released": "2002-05",
      "status": "active",
      "does": "The open-source antivirus engine: signature matching with a database updated through freshclam, with clamd as a daemon for mail and file-server scanning; runs on Linux, macOS and Windows and in Docker.",
      "good_at": "Free, ubiquitous in mail gateways, trivial to integrate, still actively developed.",

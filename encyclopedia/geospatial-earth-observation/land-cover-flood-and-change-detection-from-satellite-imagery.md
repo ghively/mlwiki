@@ -96,6 +96,7 @@ No open, globally trained land-cover model with released weights comparable to D
 - **Good at:** Fast, explainable surface-water maps with no training data; a sensible first baseline for flood work.
 - **Weak at:** Struggles with shadows, built-up areas, turbid or vegetated water and anything under cloud.
 - **Research note (no link, unverified):** Widely recommended as the first thing to try before any deep model.
+- **Links:** [Home](https://scikit-image.org/docs/stable/api/skimage.filters.html)
 
 ### open-cd
 

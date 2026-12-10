@@ -199,7 +199,9 @@
      "good_at": "Already in the pipeline if you use spaCy; parser boundaries handle some unpunctuated text.",
      "weak_at": "Parser-based splitting is slow compared with dedicated splitters and inherits parser errors.",
      "people_say": "Common default in spaCy-based stacks; people swap in pySBD or SaT when spaCy splits wrongly.",
-     "links": {},
+     "links": {
+      "home": "https://spacy.io"
+     },
      "community_links": []
     },
     {

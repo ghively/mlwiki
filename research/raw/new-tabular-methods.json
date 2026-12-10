@@ -837,7 +837,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2022-11",
      "status": "superseded",
      "does": "A JAX-based uncertainty library with Bayesian and conformal methods for deep networks.",
      "good_at": "Joined calibration, conformal and Bayesian approaches under one roof for JAX users.",
@@ -1165,7 +1165,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2008",
      "status": "stale",
      "does": "Fits a sparse linear model over rules extracted from a tree ensemble, giving a short list of readable if-then rules.",
      "good_at": "Readable rule sets with decent accuracy; also available inside imodels.",

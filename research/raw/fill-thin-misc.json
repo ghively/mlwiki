@@ -701,7 +701,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2005",
      "status": "maintained",
      "does": "A pure-Python parser for Windows PE files that exposes headers, sections, imports and resources.",
      "good_at": "Simple to script and easy to read; a common first step in Python triage.",
@@ -748,7 +748,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 or BSD (per the PyPI metadata)",
-     "released": "unknown",
+     "released": "2013",
      "status": "maintained",
      "does": "A locality-sensitive fuzzy hash that produces a fixed-length digest so similar files can be compared by distance.",
      "good_at": "Groups near-duplicate samples and variants of one family.",
@@ -770,7 +770,7 @@
       "cpu"
      ],
      "licence": "BSD (per the PyPI metadata)",
-     "released": "unknown",
+     "released": "2012-10",
      "status": "maintained",
      "does": "A set of Python tools that parse Microsoft Office files and extract macros, embedded objects and suspicious indicators.",
      "good_at": "Thorough macro and OLE object triage for legacy and modern Office documents.",

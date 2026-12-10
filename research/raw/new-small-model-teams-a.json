@@ -267,8 +267,8 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2024-01",
      "status": "active",
      "does": "SGLang serves many adapters with a GPU pool of adapter slots (default 8 per batch), a CPU-memory pool, LRU or FIFO eviction, pinning, and runtime /load_lora_adapter and /unload_lora_adapter admin endpoints. Adapter chosen with base-model:adapter-name in the model field.",
      "good_at": "Fine control over how many adapters sit on the GPU versus CPU, plus pinned adapters.",
@@ -320,7 +320,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2023-01",
      "status": "active",
      "does": "In PEFT you load several LoRA adapters on one base model with load_adapter, switch with set_adapter, remove with delete_adapter, and run a mixed batch where each sample uses a different adapter through adapter_names. hotswap_adapter replaces a loaded adapter's weights in place and avoids recompiling under torch.compile.",
      "good_at": "The simplest Python route to many adapters on one small model, also for diffusers.",

@@ -22,13 +22,13 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 | [FastMCP](#fastmcp) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [IBM ContextForge MCP Gateway](#ibm-contextforge-mcp-gateway) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [LiteLLM MCP gateway](#litellm-mcp-gateway) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
-| [MCP C# SDK (ModelContextProtocol)](#mcp-c-sdk-modelcontextprotocol) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [MCP C# SDK (ModelContextProtocol)](#mcp-c-sdk-modelcontextprotocol) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [MCP Go SDK (go-sdk)](#mcp-go-sdk-go-sdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
-| [MCP Inspector](#mcp-inspector) | tool-app | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [MCP Inspector](#mcp-inspector) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT and Apache-2.0 (licensing transition, see LICENSE) | active |
 | [MCP Java SDK](#mcp-java-sdk) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
 | [MCP Kotlin SDK](#mcp-kotlin-sdk) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
 | [MCP Python SDK (mcp)](#mcp-python-sdk-mcp) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
-| [MCP Rust SDK (rmcp)](#mcp-rust-sdk-rmcp) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [MCP Rust SDK (rmcp)](#mcp-rust-sdk-rmcp) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [MCP TypeScript SDK (@modelcontextprotocol/sdk)](#mcp-typescript-sdk-modelcontextprotocolsdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [mcp-proxy (sparfenyuk)](#mcp-proxy-sparfenyuk) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [mcp-remote](#mcp-remote) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
@@ -60,7 +60,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### IBM ContextForge MCP Gateway
 
-**tool-app** · by IBM (open source, no official IBM support per its README) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
+**tool-app** · by IBM (open source, no official IBM support per its README) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-06 · active
 
 - **What it does:** Open source registry and proxy that federates MCP servers, A2A agents and REST or gRPC APIs under one gateway with governance, discovery and observability.
 - **Good at:** Broadest scope of the gateways here; one place for several kinds of tool endpoints.
@@ -80,7 +80,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### MCP C# SDK (ModelContextProtocol)
 
-**library** · by Model Context Protocol project with Microsoft · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released unknown · active
+**library** · by Model Context Protocol project with Microsoft · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
 
 - **What it does:** The official .NET SDK for MCP servers and clients, distributed as a NuGet package.
 - **Good at:** Attribute-based tool declarations for .NET developers.
@@ -100,7 +100,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### MCP Inspector
 
-**tool-app** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released unknown · active
+**tool-app** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT and Apache-2.0 (licensing transition, see LICENSE) · released 2024-11 · active
 
 - **What it does:** Browser UI and command-line tool that connects to an MCP server, lists its tools, prompts and resources, and calls them by hand.
 - **Good at:** Quick manual testing of a server before it is used by a model.
@@ -142,7 +142,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### MCP Rust SDK (rmcp)
 
-**library** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released unknown · active
+**library** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-03 · active
 
 - **What it does:** The official Rust SDK for MCP clients and servers, with async transports.
 - **Good at:** Good fit for low-overhead local servers that need predictable memory use.
@@ -152,7 +152,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### MCP TypeScript SDK (@modelcontextprotocol/sdk)
 
-**library** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**library** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2024-11 · active
 
 - **What it does:** The official TypeScript and JavaScript SDK for MCP clients and servers on Node and other runtimes.
 - **Good at:** Same protocol surface as the Python SDK; the usual choice for Node-based servers.
@@ -174,7 +174,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### mcp-remote
 
-**tool-app** · by community (punkpeye) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by community (punkpeye) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-03 · active
 
 - **What it does:** Local proxy that lets clients which only support local stdio servers connect to remote MCP servers, including ones that require OAuth.
 - **Good at:** Covers the OAuth flow for remote servers in clients that lack it.

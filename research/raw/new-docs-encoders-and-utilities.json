@@ -1729,7 +1729,9 @@
      "good_at": "Fuzzy substring matching with error limits inside a regex.",
      "weak_at": "Slower than RapidFuzz for scoring many candidates.",
      "people_say": "No specific thread read.",
-     "links": {},
+     "links": {
+      "home": "https://pypi.org/project/regex/"
+     },
      "community_links": [],
      "voices_checked": "2026-12-02"
     },

@@ -198,6 +198,7 @@ No single permissively licensed, maintained library covers fuzzy matching, keywo
 - **Good at:** Fuzzy substring matching with error limits inside a regex.
 - **Weak at:** Slower than RapidFuzz for scoring many candidates.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://pypi.org/project/regex/)
 
 ### TheFuzz
 

@@ -1983,7 +1983,9 @@
      "good_at": "Near-zero CPU, deterministic, battle-tested for calls.",
      "weak_at": "Less effective than neural suppressors on non-stationary noise.",
      "people_say": "Considered the baseline all neural suppressors are compared against; not sourced from a specific thread.",
-     "links": {},
+     "links": {
+      "home": "https://webrtc.org/"
+     },
      "community_links": []
     },
     {

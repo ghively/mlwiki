@@ -543,7 +543,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "A lightweight Python SDK for PII detection and redaction with a regex-only base install that runs fully offline, plus optional NER and OCR extras.",
      "good_at": "Tiny install and fast on pattern-type data.",
@@ -588,7 +588,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "stale",
      "does": "An LLM-input scanner suite whose Anonymize scanner replaces PII with placeholders and can restore it after the response; the GitHub repo is archived.",
      "good_at": "Ready-made prompt/response guard pattern including de-anonymising replies.",
@@ -3674,7 +3674,7 @@
       "browser"
      ],
      "licence": "MIT or Apache-2.0 (code); bundled binaries LGPL-2.1 from LanguageTool 5.2",
-     "released": "unknown",
+     "released": "2020-12",
      "status": "stale",
      "does": "A Rust library with Python bindings that reimplements LanguageTool's rule-based grammar checking quickly for English and German, with experimental Spanish; also segmentation, POS tagging and lemmatisation.",
      "good_at": "Much faster, lower-memory LanguageTool-style rule checks embeddable in a Rust or Python app.",

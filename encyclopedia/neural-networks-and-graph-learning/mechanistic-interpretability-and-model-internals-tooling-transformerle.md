@@ -70,7 +70,7 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 
 ### Gemma Scope 2 (Gemma 3 SAEs and transcoders)
 
-**neural-model** · by Google DeepMind · memory need unknown · runs on nvidia, cpu · licence: CC-BY-4.0 · released unknown · active
+**neural-model** · by Google DeepMind · memory need unknown · runs on nvidia, cpu · licence: CC-BY-4.0 · released 2025-12 · active
 
 - **What it does:** SAEs and transcoders for Gemma 3 base and instruction-tuned models at several sizes, with skip and cross-layer transcoders.
 - **Good at:** Analysis of Gemma 3 internals with a SAELens-compatible format.

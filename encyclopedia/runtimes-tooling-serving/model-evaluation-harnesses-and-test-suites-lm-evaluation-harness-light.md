@@ -129,7 +129,7 @@ Results from different harnesses only compare when prompts, few-shot settings an
 
 ### promptfoo
 
-**tool-app** · by promptfoo · memory need unknown · runs on cpu · licence: MIT · released unknown · active
+**tool-app** · by promptfoo · memory need unknown · runs on cpu · licence: MIT · released 2023-05 · active
 
 - **What it does:** Config-driven command-line tool that compares prompts, models and outputs with assertions and LLM-based graders, and runs red-team style scans; also cross-listed under safety testing.
 - **Good at:** Config files that fit continuous integration; side-by-side comparisons; works with local model endpoints that speak the OpenAI API format.

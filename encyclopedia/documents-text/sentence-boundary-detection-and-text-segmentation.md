@@ -89,6 +89,7 @@ No small open model handles sentence splitting inside code, tables or heavily ma
 - **Good at:** Already in the pipeline if you use spaCy; parser boundaries handle some unpunctuated text.
 - **Weak at:** Parser-based splitting is slow compared with dedicated splitters and inherits parser errors.
 - **Research note (no link, unverified):** Common default in spaCy-based stacks; people swap in pySBD or SaT when spaCy splits wrongly.
+- **Links:** [Home](https://spacy.io)
 
 ### pySBD
 

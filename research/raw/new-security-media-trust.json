@@ -27,7 +27,7 @@
             "browser"
           ],
           "licence": "MIT OR Apache-2.0",
-          "released": "unknown",
+          "released": "2022-03",
           "status": "active",
           "does": "The reference Rust SDK for creating, signing, embedding and validating C2PA manifests, plus CAWG identity assertions and a C API for other languages.",
           "good_at": "Broad container support across image, video, audio and PDF; one core that all the other bindings reuse; signing and validating fully offline.",
@@ -52,7 +52,7 @@
             "cpu"
           ],
           "licence": "MIT OR Apache-2.0",
-          "released": "unknown",
+          "released": "2022-06",
           "status": "active",
           "does": "Command-line tool to print a summary or full low-level report of the manifests in a file, and to add a manifest to a supported file.",
           "good_at": "Quick inspection and scripted signing in a shell pipeline; prebuilt binaries for macOS, Windows and Linux, plus Homebrew.",
@@ -75,7 +75,7 @@
             "cpu"
           ],
           "licence": "MIT OR Apache-2.0",
-          "released": "unknown",
+          "released": "2023-09",
           "status": "active",
           "does": "Python bindings over c2pa-rs (pip name c2pa-python) for reading, validating, signing and attaching manifests, assertions and ingredients.",
           "good_at": "Dropping provenance checks or signing into an existing Python media or generation pipeline; pulls a prebuilt native library by default.",
@@ -322,7 +322,7 @@
             "cpu"
           ],
           "licence": "MIT",
-          "released": "unknown",
+          "released": "2021-01",
           "status": "maintained",
           "does": "Python library and CLI for blind watermarking with DWT-DCT, DWT-DCT-SVD and an optional RivaGAN neural encoder.",
           "good_at": "Fast on CPU, no GPU or model download for the classic modes; survives JPEG, noise and brightness changes.",
@@ -818,7 +818,7 @@
             "nvidia"
           ],
           "licence": "MIT",
-          "released": "unknown",
+          "released": "2021-07",
           "status": "active",
           "does": "Offline Python library for general CAPTCHA recognition: text OCR, object detection for click targets, and slider-gap matching, with a FastAPI server and custom-model support.",
           "good_at": "Plain-text and simple-distortion CAPTCHAs; tiny, CPU-only, runs on Windows, Linux and macOS; large user base (about 15k stars).",
@@ -969,7 +969,7 @@
             "nvidia"
           ],
           "licence": "GPL-3.0",
-          "released": "unknown",
+          "released": "2022-03",
           "status": "active",
           "does": "A Playwright-based open-source project that tackles hCaptcha with a mix of local ONNX models for several challenge types and an agentic multimodal-LLM workflow for others.",
           "good_at": "Shows the whole pipeline of a modern 'AI vs AI' solver in one repo.",
@@ -1064,7 +1064,7 @@
             "browser"
           ],
           "licence": "Apache-2.0",
-          "released": "unknown",
+          "released": "2025-01",
           "status": "active",
           "does": "A self-hosted CAPTCHA alternative that makes the visitor's browser do proof-of-work (GPU-resistant) with optional instrumentation checks aimed at bots and autonomous AI agents.",
           "good_at": "No image puzzles to solve; deploys with Docker or on edge workers; says bunny.net and AdGuard use it.",

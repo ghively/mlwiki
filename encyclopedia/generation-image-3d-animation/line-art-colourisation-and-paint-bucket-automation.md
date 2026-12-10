@@ -24,7 +24,7 @@ No permissively licensed paint-bucket model equivalent to BasicPBC; reference-di
 | [ColorizeDiffusion](#colorizediffusion) | neural-model | ? | ? | nvidia | CC-BY-NC-SA 4.0 (non-commercial) | maintained |
 | [Krita Colorize Mask and trapped-ball fill](#krita-colorize-mask-and-trapped-ball-fill) | classical-method | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | GPL-3.0 (Krita); trapped-ball fill implemented in several repos | active |
 | [manga-colorization-v2](#manga-colorization-v2) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | not stated | maintained |
-| [LVCD](#lvcd) | neural-model | ? | ? | nvidia | not stated | stale |
+| [LVCD](#lvcd) | neural-model | 3.8 GB | ≤16 GB | nvidia | not stated | stale |
 | [style2paints](#style2paints) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | superseded |
 
 ## Entries
@@ -106,7 +106,7 @@ No permissively licensed paint-bucket model equivalent to BasicPBC; reference-di
 
 ### LVCD
 
-**neural-model** · by luckyhzt (academic) · video diffusion params · memory need unknown · runs on nvidia · licence: not stated · released 2024-09 · stale
+**neural-model** · by luckyhzt (academic) · video diffusion params · needs about 3.8 GB of memory (estimate) · runs on nvidia · licence: not stated · released 2024-09 · stale
 
 - **What it does:** Reference-based line-art video colourisation with a video diffusion model that keeps colours temporally consistent.
 - **Good at:** Consistent colours across frames from one coloured reference.

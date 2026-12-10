@@ -58,7 +58,7 @@ No open model trained specifically on bitmap subtitle fonts; everything leans on
 
 ### subtile-ocr
 
-**library** · by community · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: unknown (not stated on the docs page) · released unknown · maintained
+**library** · by community · needs about 0.3 GB of memory (estimate) · runs on cpu · licence: unknown (not stated on the docs page) · released 2024-02 · maintained
 
 - **What it does:** Rust fork of vobsubocr that turns DVD VobSub (.idx/.sub) into SRT with Tesseract. It preprocesses the images and splits each line into its own image, which it says helps non-English languages. The crate also exposes a PGS function.
 - **Good at:** VobSub with non-English text; a modern replacement for VobSub2SRT.

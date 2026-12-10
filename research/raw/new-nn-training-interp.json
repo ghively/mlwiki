@@ -666,7 +666,7 @@
       "cpu"
      ],
      "licence": "CC-BY-4.0",
-     "released": "unknown",
+     "released": "2025-12",
      "status": "active",
      "does": "SAEs and transcoders for Gemma 3 base and instruction-tuned models at several sizes, with skip and cross-layer transcoders.",
      "good_at": "Analysis of Gemma 3 internals with a SAELens-compatible format.",

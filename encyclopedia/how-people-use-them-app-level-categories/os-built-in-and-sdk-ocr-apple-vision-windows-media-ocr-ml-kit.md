@@ -84,7 +84,7 @@ No cross-platform view comparing these engines on real documents; most compariso
 
 ### ocrmac
 
-**library** · by community (straussmaximilian) · memory need unknown · runs on apple · licence: MIT · released unknown · maintained
+**library** · by community (straussmaximilian) · memory need unknown · runs on apple · licence: MIT · released 2022-12 · maintained
 
 - **What it does:** Small Python wrapper around Apple Vision and Live Text that returns text, confidence and bounding box per string.
 - **Good at:** One pip install gives Python access to the best free OCR on a Mac.

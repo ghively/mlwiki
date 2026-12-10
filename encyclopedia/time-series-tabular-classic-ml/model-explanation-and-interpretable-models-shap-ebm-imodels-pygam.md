@@ -172,7 +172,7 @@ No standard way to agree on whose explanation to trust; few options for explaini
 
 ### RuleFit
 
-**classical-method** · by community (Christoph Molnar) · needs about 1 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · stale
+**classical-method** · by community (Christoph Molnar) · needs about 1 GB of memory (estimate) · runs on cpu · licence: MIT · released 2008 · stale
 
 - **What it does:** Fits a sparse linear model over rules extracted from a tree ensemble, giving a short list of readable if-then rules.
 - **Good at:** Readable rule sets with decent accuracy; also available inside imodels.

@@ -74,7 +74,7 @@ No one tool covers the whole chain: scanning, pinning, sandboxing and authorizat
 
 ### Firecracker
 
-**tool-app** · by AWS and the Firecracker project · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: unverified: check the LICENSE file · released unknown · active
+**tool-app** · by AWS and the Firecracker project · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: unverified: check the LICENSE file · released 2018-11 · active
 
 - **What it does:** Lightweight virtual machine monitor that starts microVMs with their own guest kernel, used to run untrusted code or a single MCP server behind a hard boundary.
 - **Good at:** Strongest isolation of the options here, since the guest has its own kernel; fast start for short-lived sandboxes.
@@ -84,7 +84,7 @@ No one tool covers the whole chain: scanning, pinning, sandboxing and authorizat
 
 ### gVisor
 
-**tool-app** · by Google · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: unverified: check the LICENSE file · released unknown · active
+**tool-app** · by Google · needs about 0.2 GB of memory (estimate) · runs on cpu · licence: unverified: check the LICENSE file · released 2018-05 · active
 
 - **What it does:** User-space kernel that intercepts a container's system calls, so a server cannot reach the host kernel directly. Used to run MCP servers with --network none in tests.
 - **Good at:** Runs on ordinary Linux and Kubernetes without VM hardware; lower overhead than a full VM.
@@ -95,7 +95,7 @@ No one tool covers the whole chain: scanning, pinning, sandboxing and authorizat
 
 ### Keycloak
 
-**tool-app** · by Red Hat and the Keycloak community (CNCF) · needs about 1 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 (per a secondary comparison; verify) · released unknown · active
+**tool-app** · by Red Hat and the Keycloak community (CNCF) · needs about 1 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 (per a secondary comparison; verify) · released 2014-09 · active
 
 - **What it does:** Open-source identity and OAuth 2.0 / OpenID Connect server. Issues the access tokens an MCP server checks as an OAuth 2.1 resource server.
 - **Good at:** Mature, widely deployed; fits the MCP authorization model where the server only validates tokens issued elsewhere.

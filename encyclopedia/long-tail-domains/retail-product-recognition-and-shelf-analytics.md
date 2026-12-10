@@ -30,7 +30,7 @@ No open, permissively licensed model identifies specific SKUs across a store cat
 
 ### detr-resnet-50-sku110k
 
-**neural-model** · by community (is36e) · 41.7M params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released unknown · maintained
+**neural-model** · by community (is36e) · 41.7M params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2024-03 · maintained
 
 - **What it does:** DETR with a ResNet-50 backbone and 400 queries, trained on SKU110K in two stages for dense product detection.
 - **Good at:** A permissively licensed transformer baseline for dense shelves.
@@ -92,7 +92,7 @@ No open, permissively licensed model identifies specific SKUs across a store cat
 
 ### product-detection-in-shelf-yolov8
 
-**neural-model** · by community (foduucom) · unknown (YOLOv8) params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: unknown (not stated on the card) · released unknown · stale
+**neural-model** · by community (foduucom) · unknown (YOLOv8) params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: unknown (not stated on the card) · released 2023-08 · stale
 
 - **What it does:** YOLOv8 detector with two classes, empty shelves and products, aimed at inventory monitoring and restocking alerts.
 - **Good at:** Tiny, simple empty-shelf detection starting point.

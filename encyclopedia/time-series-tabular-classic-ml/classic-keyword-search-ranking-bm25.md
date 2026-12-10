@@ -59,7 +59,7 @@ No open learned-sparse model with a permissive licence was found among the popul
 
 ### Apache Lucene
 
-**library** · by Apache Software Foundation · needs about 0.5 GB of memory (estimate) · runs on cpu, apple, nvidia, amd · licence: Apache-2.0 · released unknown · active
+**library** · by Apache Software Foundation · needs about 0.5 GB of memory (estimate) · runs on cpu, apple, nvidia, amd · licence: Apache-2.0 · released 2000-04 · active
 
 - **What it does:** The reference Java full-text search library; most search servers build on it and its BM25 scoring is the common baseline.
 - **Good at:** Mature analysers, language support, filters, faceting and a huge ecosystem.

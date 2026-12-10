@@ -3248,7 +3248,7 @@
      "org": "mlboydaisuke (community)",
      "kind": "neural-model",
      "params": "8B",
-     "footprint_gb": null,
+     "footprint_gb": 6.3,
      "runs_on": [
       "apple",
       "phone"

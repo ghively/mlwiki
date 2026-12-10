@@ -625,7 +625,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1958",
      "status": "maintained",
      "does": "A feedforward neural network of fully connected layers of neurons with nonlinear activation functions, trained with backpropagation and gradient descent variants. It has an input layer, one or more hidden layers and an output layer, and can handle data that is not linearly separable.",
      "good_at": "Flexible for learning arbitrary input-output mappings, with output layers adaptable to regression, binary or multi-class classification. It is applicable across many domains and is the basis of deep learning.",
@@ -651,7 +651,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1980",
      "status": "maintained",
      "does": "A feedforward neural network architecture that learns its own filters (kernels) by sliding them over input data to produce feature maps, usually followed by pooling and fully connected layers. It is applied to images, video, audio, text and time series.",
      "good_at": "Shared filter weights over small receptive fields need far fewer parameters than fully connected layers, which allows deeper networks and needs little hand-engineered preprocessing. It is the long-standing standard for computer vision and image processing tasks such as classification, segmentation and medical imaging.",
@@ -704,7 +704,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "1997",
      "status": "maintained",
      "does": "LSTM is a recurrent neural network architecture whose units have a memory cell and forget, input and output gates that control what information is kept, written and output over time. It is trained with backpropagation through time and designed to ease the vanishing gradient problem in sequence learning.",
      "good_at": "It handles long-range dependencies in sequences and is relatively insensitive to gap length compared with plain RNNs and hidden Markov models. It has been applied to speech recognition, machine translation, time series and energy forecasting, and reinforcement learning tasks like robot control and video games.",
@@ -731,7 +731,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2014",
      "status": "maintained",
      "does": "A gating mechanism for recurrent neural networks, introduced in 2014 by Kyunghyun Cho et al., that uses update and reset gates to decide which features of the hidden state to keep or overwrite. It resembles an LSTM but has no separate context vector or output gate.",
      "good_at": "Uses fewer parameters than an LSTM while performing similarly on polyphonic music modeling, speech signal modeling and natural language processing. It also comes in simplified variants such as the minimal gated unit and the light GRU.",
@@ -759,7 +759,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2017-06",
      "status": "maintained",
      "does": "A family of neural network architectures built on multi-head attention, where input such as text, images or audio is turned into tokens and embedding vectors, and each token is contextualized against the others in the context window. It was introduced in 2017 and underlies large language models such as GPTs.",
      "good_at": "Computation can be parallelized across sequence positions during training, which is easier than with recurrent networks like LSTMs. It applies to many domains, including language, vision, audio, reinforcement learning and multimodal work, and supports pretraining followed by fine-tuning.",
@@ -805,7 +805,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2013-12",
      "status": "maintained",
      "does": "A neural network architecture introduced by Kingma and Welling in 2013 in which an encoder maps each input to a distribution in a probabilistic latent space and a decoder maps latent points back to the input space. Encoder and decoder are trained together with the reparameterization trick, optimizing a reconstruction term plus a KL divergence term.",
      "good_at": "Works as a generative model with amortized inference, so the same encoder parameters are reused across data points and latent codes are inferred quickly. Originally unsupervised, it has also been shown effective for semi-supervised and supervised learning, and variants such as β-VAE and conditional VAE adapt it to disentangled or label-conditioned representations.",
@@ -832,7 +832,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2014-06",
      "status": "maintained",
      "does": "A generative adversarial network trains two neural networks against each other in a zero-sum game: a generator that produces candidate samples from random latent input, and a discriminator that judges whether samples are real or generated. It learns to produce new data with the same statistics as its training set, such as realistic-looking photographs.",
      "good_at": "Generates a complete sample in a single pass and places no restriction on the type of function the networks use. It learns without labels, since the generator is trained only to fool the discriminator, and it has also proved useful for semi-supervised, supervised and reinforcement learning.",
@@ -855,7 +855,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-12",
      "status": "maintained",
      "does": "ResNet is a deep learning architecture in which stacked layers learn residual functions relative to their inputs, using skip connections that add the input to the block output. It was developed in 2015 for image recognition and won that year's ImageNet challenge.",
      "good_at": "Residual connections stabilize training and convergence of networks with hundreds of layers and ease the degradation problem seen when stacking many plain layers. The motif is widely reused, including in transformers, and comes in basic, bottleneck and pre-activation block variants.",
@@ -878,7 +878,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-05",
      "status": "maintained",
      "does": "A convolutional neural network for image segmentation with a contracting path and a symmetric expansive path that forms a U shape. Skip connections concatenate high-resolution features from the contracting path into the upsampling layers, and the design is also used in diffusion models for denoising.",
      "good_at": "Works with relatively few training images and produces precise, pixel-level segmentation, with fast inference on a GPU. It is widely used in biomedical imaging such as CT and MRI organ segmentation, and handles mixed input resolutions and large images via mirrored borders and overlapping tiles.",
@@ -901,7 +901,7 @@
       "nvidia"
      ],
      "licence": "n/a",
-     "released": "",
+     "released": "2015-03",
      "status": "maintained",
      "does": "A class of generative models that learn to reverse a gradual noising process: a forward process adds Gaussian noise to data, and a neural network (the backbone, typically a U-net or transformer) learns to denoise step by step. New samples are generated by starting from random noise and iteratively denoising it.",
      "good_at": "Generating new data that follows the training distribution, mainly for images: denoising, inpainting, super-resolution, image and video generation. They can be combined with text encoders and cross-attention for text-conditioned generation, as in Stable Diffusion and DALL-E, and have also been applied to text, sound and reinforcement learning.",

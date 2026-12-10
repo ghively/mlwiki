@@ -90,7 +90,7 @@ Agent modes need more memory for context than most single-model setups can comfo
 
 ### Kilo Code
 
-**tool-app** · by Kilo (Kilo-Org) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by Kilo (Kilo-Org) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-09 · active
 
 - **What it does:** Open-source coding agent for VS Code, JetBrains and the terminal, with inline autocomplete and a provider list that includes Ollama and LM Studio.
 - **Good at:** Works with local Ollama and LM Studio providers across its VS Code, JetBrains and CLI clients; includes inline autocomplete and custom modes.

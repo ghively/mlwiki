@@ -474,7 +474,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "active",
      "does": "A pipeline that extracts a knowledge graph from text, detects communities and writes summaries for them, then answers global and local questions over that structure. Its documentation covers both indexing and query modes.",
      "good_at": "Questions that need a summary across a whole corpus, such as themes across many documents.",
@@ -606,7 +606,7 @@
       "apple"
      ],
      "licence": "permissive open source (Zep's page links the LICENSE file; SPDX identifier not checked)",
-     "released": "unknown",
+     "released": "2024-08",
      "status": "active",
      "does": "A temporal graph library that stores facts with validity windows, so that a fact can be superseded and queried as of a past time. It is the open-source core behind Zep's managed memory service and needs a graph database backend such as FalkorDB, Kuzu or Neptune.",
      "good_at": "Keeping agent memory current when facts change, with point-in-time queries.",

@@ -457,7 +457,7 @@
       "cpu"
      ],
      "licence": "LGPL-2.1 (GitHub does not auto-detect; check the repo)",
-     "released": "unknown",
+     "released": "2011",
      "status": "maintained",
      "does": "Fast, memory-efficient n-gram language model library that many ASR decoders (including CTC beam-search decoders) use to bias output towards likely word sequences.",
      "good_at": "Compact binary n-gram models that load quickly and query fast; the standard way to add a domain language model to an acoustic model.",

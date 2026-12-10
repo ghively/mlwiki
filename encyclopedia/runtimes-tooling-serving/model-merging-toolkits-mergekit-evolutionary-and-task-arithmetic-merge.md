@@ -77,7 +77,7 @@ There is no reliable way to predict from the recipe alone whether a merge will k
 
 ### LazyMergekit
 
-**tool-app** · by Maxime Labonne (community) · memory need unknown · runs on cpu, nvidia · licence: unknown (notebook; check the notebook's terms) · released unknown · maintained
+**tool-app** · by Maxime Labonne (community) · memory need unknown · runs on cpu, nvidia · licence: unknown (notebook; check the notebook's terms) · released 2024-01 · maintained
 
 - **What it does:** Notebook wrapper that runs mergekit merges and mixture-of-experts merges from a Colab or local Python session with a few form fields.
 - **Good at:** Trying a merge without writing a recipe file by hand.

@@ -18,7 +18,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [CorrDiff (CMIP6-ERA5 checkpoint)](#corrdiff-cmip6-era5-checkpoint) | neural-model | ? | ? | nvidia | NVIDIA Open Model License (card says usable commercially) | active |
+| [CorrDiff (CMIP6-ERA5 checkpoint)](#corrdiff-cmip6-era5-checkpoint) | neural-model | 0.8 GB | ≤16 GB | nvidia | NVIDIA Open Model License (card says usable commercially) | active |
 | [DGMR (Deep Generative Model of Radar), PyTorch port](#dgmr-deep-generative-model-of-radar-pytorch-port) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [DiffCast](#diffcast) | neural-model | ? | ? | nvidia | GPL-3.0 | maintained |
 | [Earth2Studio](#earth2studio) | library | ? | ? | nvidia | Apache-2.0 | active |
@@ -38,7 +38,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 
 ### CorrDiff (CMIP6-ERA5 checkpoint)
 
-**neural-model** · by NVIDIA · 158M params · memory need unknown · runs on nvidia · licence: NVIDIA Open Model License (card says usable commercially) · released 2026-01 · active
+**neural-model** · by NVIDIA · 158M params · needs about 0.8 GB of memory (estimate) · runs on nvidia · licence: NVIDIA Open Model License (card says usable commercially) · released 2026-01 · active
 
 - **What it does:** Corrector-diffusion U-Net that downscales coarse (2.8 degree) CMIP6 climate fields to an ERA5-like hourly 25 km global grid, 75 output variables, with ensembles.
 - **Good at:** Turns coarse climate-model output into finer, plausible fields with uncertainty; runs inside PhysicsNeMo/Earth2Studio.

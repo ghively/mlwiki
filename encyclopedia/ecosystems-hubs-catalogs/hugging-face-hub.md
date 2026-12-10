@@ -107,7 +107,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 
 ### Hub kernels (kernels library)
 
-**library** · by Hugging Face · memory need unknown · runs on nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
+**library** · by Hugging Face · memory need unknown · runs on nvidia, amd, apple · licence: Apache-2.0 · released 2025-02 · active
 
 - **What it does:** Lets you build compute kernels and load prebuilt ones from the Hub at run time instead of compiling them locally.
 - **Good at:** Avoids long source builds of attention and quantization kernels when trying a new model.

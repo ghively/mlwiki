@@ -86,7 +86,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### geoai (geoai-py)
 
-**library** · by Qiusheng Wu / opengeos · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released unknown · active
+**library** · by Qiusheng Wu / opengeos · needs about 4 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2023-08 · active
 
 - **What it does:** Toolkit that downloads imagery over STAC, prepares chips, trains and runs segmentation, detection and classification models (building footprints, land cover, solar panels, water), runs tiled inference, exports ONNX and offers a QGIS plugin and a foundation-model catalogue with LoRA fine-tuning.
 - **Good at:** End-to-end workflow in one package; building-footprint extraction recipes; QGIS plugin for non-coders.
@@ -146,7 +146,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### Microsoft GlobalML Building Footprints
 
-**tool-app** · by Microsoft · n/a (dataset produced by regional deep networks) params · memory need unknown · runs on cpu · licence: CDLA Permissive 2.0 (data) · released unknown · active
+**tool-app** · by Microsoft · n/a (dataset produced by regional deep networks) params · memory need unknown · runs on cpu · licence: CDLA Permissive 2.0 (data) · released 2023-06 · active
 
 - **What it does:** Dataset, not a model: building polygons detected from Bing aerial imagery across 225 regions, with confidence scores and heights for a subset, partitioned by country and quadkey as line-delimited GeoJSON.
 - **Good at:** Free permissive licence; worldwide coverage updated in 2026; saves running any model.
@@ -172,7 +172,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### Overture Maps buildings
 
-**tool-app** · by Overture Maps Foundation · n/a (dataset) params · memory need unknown · runs on cpu · licence: ODbL (because it contains OpenStreetMap data; other sources must be compatible) · released unknown · active
+**tool-app** · by Overture Maps Foundation · n/a (dataset) params · memory need unknown · runs on cpu · licence: ODbL (because it contains OpenStreetMap data; other sources must be compatible) · released 2023-07 · active
 
 - **What it does:** Dataset, not a model: a conflated global buildings layer that prefers OpenStreetMap and fills gaps with Esri Community Maps, national datasets and the Microsoft and Google ML footprints; published as monthly cloud releases.
 - **Good at:** One query-able source that already merges the ML datasets; monthly releases.
@@ -260,7 +260,7 @@ No open, commercially licensed, small model gives clean vector roof planes (pitc
 
 ### segment-geospatial (samgeo)
 
-**library** · by Qiusheng Wu / opengeos · n/a (wraps SAM, HQ-SAM, SAM 2, SAM 3, FastSAM) params · needs about 8 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT (FastSAM integration is AGPL) · released unknown · active
+**library** · by Qiusheng Wu / opengeos · n/a (wraps SAM, HQ-SAM, SAM 2, SAM 3, FastSAM) params · needs about 8 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT (FastSAM integration is AGPL) · released 2023-04 · active
 
 - **What it does:** Python package that runs Segment Anything on GeoTIFFs and map tiles with point, box or text prompts and exports GeoPackage, Shapefile or GeoJSON; QGIS plugin and REST API included.
 - **Good at:** Turns a SAM into georeferenced vector output; text prompts through Grounding DINO for SAM 1 and 2; large user base.

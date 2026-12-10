@@ -184,7 +184,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "active",
      "does": "Config-driven command-line tool that compares prompts, models and outputs with assertions and LLM-based graders, and runs red-team style scans; also cross-listed under safety testing.",
      "good_at": "Config files that fit continuous integration; side-by-side comparisons; works with local model endpoints that speak the OpenAI API format.",

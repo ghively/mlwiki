@@ -64,6 +64,7 @@ No openly licensed model with MediaPipe-like blendshapes (ARKit 52) that also ha
 - **Good at:** Needs no extra model beyond any landmark detector; trivial to run in real time on cheap hardware.
 - **Weak at:** Thresholds depend on the person, camera angle and landmark model; glasses and head tilt cause false alarms; can be improved with MediaPipe blendshape eyeBlink scores.
 - **What people say:** Developers asking for blink triggers on MediaPipe web demos are pointed at landmark-based eye ratios, and liveness (blink-to-prove-human) use cases are common but spoofable.
+- **Links:** [Paper](http://vision.fe.uni-lj.si/cvww2016/proceedings/papers/05.pdf)
 - **Discussion:** [1](https://github.com/google-ai-edge/mediapipe/issues/2313)
 
 ### face-alignment (FAN)

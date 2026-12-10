@@ -62,7 +62,7 @@ Foundry Local and the Windows AI APIs are hardware- and OS-bound, so the same ap
 
 ### Olive (olive-ai)
 
-**tool-app** · by Microsoft · memory need unknown · runs on cpu, nvidia, amd, npu · licence: MIT · released unknown · active
+**tool-app** · by Microsoft · memory need unknown · runs on cpu, nvidia, amd, npu · licence: MIT · released 2023-03 · active
 
 - **What it does:** Optimisation toolchain that fine-tunes, converts and quantises models into formats for CPU, GPU and NPU targets.
 - **Good at:** One command-line workflow that chains export, quantisation and hardware-specific passes.
@@ -73,7 +73,7 @@ Foundry Local and the Windows AI APIs are hardware- and OS-bound, so the same ap
 
 ### ONNX Runtime GenAI (onnxruntime-genai)
 
-**library** · by Microsoft · memory need unknown · runs on cpu, nvidia, amd, apple, npu · licence: MIT · released unknown · active
+**library** · by Microsoft · memory need unknown · runs on cpu, nvidia, amd, apple, npu · licence: MIT · released 2024-03 · active
 
 - **What it does:** The generative-AI loop for ONNX models: logits processing, search and sampling, and key-value cache management, on top of ONNX Runtime.
 - **Good at:** Runs LLMs exported to ONNX on whichever execution provider is installed, through a small API.

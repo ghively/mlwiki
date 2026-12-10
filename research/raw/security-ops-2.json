@@ -2972,7 +2972,7 @@
       "browser"
      ],
      "licence": "BSD-3-Clause",
-     "released": "unknown",
+     "released": "2024-04",
      "status": "active",
      "does": "Rust rewrite of YARA, the pattern-matching rule language for malware research, with C, Go, Python and WebAssembly bindings.",
      "good_at": "Fast rule matching and embedding in other tools.",
@@ -2999,7 +2999,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-07",
      "status": "active",
      "does": "Reports capabilities of PE, ELF, .NET and shellcode files (for example network use or persistence) by matching rules.",
      "good_at": "Explaining what a binary can do for analysts.",
@@ -3064,7 +3064,7 @@
       "cpu"
      ],
      "licence": "GPL-2.0",
-     "released": "unknown",
+     "released": "2010-07",
      "status": "active",
      "does": "Network intrusion detection and prevention engine using signature rules and protocol logging.",
      "good_at": "Inspecting traffic with large community rule sets.",
@@ -3085,7 +3085,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2016",
      "status": "active",
      "does": "Kernel-level agent that checks Linux syscalls against rules and adds container and Kubernetes context.",
      "good_at": "Runtime alerts for containers and hosts.",

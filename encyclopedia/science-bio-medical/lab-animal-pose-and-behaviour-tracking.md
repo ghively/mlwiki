@@ -139,6 +139,7 @@ DeepLabCut, SLEAP and Lightning Pose form the open core of pose estimation; all 
 - **Good at:** Runs on anything; no training; explainable.
 - **Weak at:** No body parts; fails with several touching animals or changing light.
 - **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://docs.opencv.org/3.3.1/d1/dc5/tutorial_background_subtraction.html)
 
 ### SimBA (Simple Behavioral Analysis)
 

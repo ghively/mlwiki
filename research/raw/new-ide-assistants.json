@@ -119,7 +119,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-09",
      "status": "active",
      "does": "Open-source coding agent for VS Code, JetBrains and the terminal, with inline autocomplete and a provider list that includes Ollama and LM Studio.",
      "good_at": "Works with local Ollama and LM Studio providers across its VS Code, JetBrains and CLI clients; includes inline autocomplete and custom modes.",

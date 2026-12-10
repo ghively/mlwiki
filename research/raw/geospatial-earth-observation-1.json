@@ -513,7 +513,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2021-11",
      "status": "active",
      "does": "PyTorch library of geospatial datasets, samplers, transforms and a hub of pretrained weights (DOFA, CROMA, SatlasPretrain, SSL4EO, Copernicus-FM, FTW and more).",
      "good_at": "The standard way to load EO weights and datasets; huge ecosystem; very active.",
@@ -535,7 +535,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-05",
      "status": "active",
      "does": "Fine-tuning toolkit for geospatial foundation models built on PyTorch Lightning and TorchGeo, with YAML configs for Prithvi, TerraMind and others plus ready decoders.",
      "good_at": "Config-driven fine-tuning of Prithvi and TerraMind; updated daily.",
@@ -560,7 +560,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2026-04",
      "status": "active",
      "does": "A wrapper that gets embeddings from many remote sensing foundation models for any place and time in one call.",
      "good_at": "Comparing several embedding models without learning each API.",
@@ -679,7 +679,7 @@
       "cpu"
      ],
      "licence": "MIT (FastSAM integration is AGPL)",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "active",
      "does": "Python package that runs Segment Anything on GeoTIFFs and map tiles with point, box or text prompts and exports GeoPackage, Shapefile or GeoJSON; QGIS plugin and REST API included.",
      "good_at": "Turns a SAM into georeferenced vector output; text prompts through Grounding DINO for SAM 1 and 2; large user base.",
@@ -704,7 +704,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "active",
      "does": "Toolkit that downloads imagery over STAC, prepares chips, trains and runs segmentation, detection and classification models (building footprints, land cover, solar panels, water), runs tiled inference, exports ONNX and offers a QGIS plugin and a foundation-model catalogue with LoRA fine-tuning.",
      "good_at": "End-to-end workflow in one package; building-footprint extraction recipes; QGIS plugin for non-coders.",
@@ -891,7 +891,7 @@
       "cpu"
      ],
      "licence": "CDLA Permissive 2.0 (data)",
-     "released": "unknown",
+     "released": "2023-06",
      "status": "active",
      "does": "Dataset, not a model: building polygons detected from Bing aerial imagery across 225 regions, with confidence scores and heights for a subset, partitioned by country and quadkey as line-delimited GeoJSON.",
      "good_at": "Free permissive licence; worldwide coverage updated in 2026; saves running any model.",
@@ -937,7 +937,7 @@
       "cpu"
      ],
      "licence": "ODbL (because it contains OpenStreetMap data; other sources must be compatible)",
-     "released": "unknown",
+     "released": "2023-07",
      "status": "active",
      "does": "Dataset, not a model: a conflated global buildings layer that prefers OpenStreetMap and fills gaps with Esri Community Maps, national datasets and the Microsoft and Google ML footprints; published as monthly cloud releases.",
      "good_at": "One query-able source that already merges the ML datasets; monthly releases.",
@@ -1421,7 +1421,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-07",
      "status": "maintained",
      "does": "Delineates individual tree crowns as polygons in aerial RGB and multispectral orthomosaics, aimed at dense tropical forest, with a model garden of pretrained models.",
      "good_at": "Crown outlines rather than boxes; tropical canopy; trained models you can start from.",
@@ -1468,7 +1468,7 @@
       "cpu"
      ],
      "licence": "MIT code; pretrained weights CC-BY-NC-SA-4.0 (academic, non-commercial only)",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "maintained",
      "does": "Point and density based detector that counts African mammals (elephants, buffalo, kob, topi, warthog, waterbuck, plus a desert camel/donkey/sheep/goat model) in large aerial survey images.",
      "good_at": "Dense herds where boxes overlap; counting rather than boxing; small model.",
@@ -1518,7 +1518,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (code and weights)",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "maintained",
      "does": "Predicts canopy height from plain RGB satellite or aerial imagery using a self-supervised ViT backbone and a decoder trained on aerial lidar.",
      "good_at": "Canopy height without lidar; the compressed checkpoint was tested on CPU.",
@@ -1547,7 +1547,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2022-04",
      "status": "stale",
      "does": "Estimates 10 m global canopy height from Sentinel-2 using GEDI lidar as training signal; the code behind a widely used global map.",
      "good_at": "Global 10 m coverage; open code.",
@@ -1639,7 +1639,7 @@
       "nvidia"
      ],
      "licence": "GPL-3.0",
-     "released": "unknown",
+     "released": "2021-08",
      "status": "superseded",
      "does": "The original global bird detector for DeepForest-pytorch; replaced by the Hub-hosted deepforest-bird model.",
      "good_at": "Historical reference.",
@@ -1835,7 +1835,7 @@
      "org": "ECMWF",
      "kind": "neural-model",
      "params": "2.55 GB checkpoint (CRPS-trained ensemble model)",
-     "footprint_gb": null,
+     "footprint_gb": 3.1,
      "runs_on": [
       "nvidia"
      ],
@@ -1886,7 +1886,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "active",
      "does": "The open toolkit behind AIFS: build datasets, graphs, train and run data-driven weather models; anemoi-inference runs published checkpoints from a YAML file.",
      "good_at": "The supported route to run AIFS; modular; growing set of national models.",
@@ -2077,7 +2077,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0 (individual checkpoints have their own terms)",
-     "released": "unknown",
+     "released": "2024-05",
      "status": "active",
      "does": "Framework with a zoo of prognostic, diagnostic and data-assimilation models behind one API for running AI weather and climate models.",
      "good_at": "One interface across many models; includes data fetchers.",
@@ -2353,7 +2353,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (model weights have their own, sometimes non-commercial, terms)",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "superseded",
      "does": "Command-line runner that feeds ECMWF data to several AI weather models and handles the output; a 10-day forecast takes minutes on a GPU or hours on a CPU.",
      "good_at": "Historical one-command runs of the first generation of AI models.",
@@ -2538,7 +2538,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2019-02",
      "status": "active",
      "does": "National-scale solar generation forecasting (starting with the UK); the open-data project rebuilds the pipeline on public NWP such as Met Office UK and GFS plus PVlive generation data.",
      "good_at": "Research-grade open pipeline from the group behind the UK national forecast.",
@@ -3057,7 +3057,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2014-04",
      "status": "maintained",
      "does": "The reference toolkit for NILM research: dataset converters (REDD, UK-DALE, REFIT, DEDDIAG), classical reference disaggregators, evaluation metrics and utilities; model collections live in nilmtk-contrib.",
      "good_at": "Standard data format and metrics; the shared language of NILM papers; Python 3.11 and CI now in place.",
@@ -3108,7 +3108,7 @@
       "cpu"
      ],
      "licence": "not clearly stated (a LICENSE file exists; GitHub does not classify it)",
-     "released": "unknown",
+     "released": "2025-06",
      "status": "maintained",
      "does": "A transformer for NILM that adapts to non-stationary smart-meter data, with ten re-implemented baselines and scripts to reproduce the paper on UK-DALE and other sets.",
      "good_at": "Handles drifting consumption patterns; reproducible experiment scripts.",
@@ -3181,7 +3181,7 @@
       "nvidia"
      ],
      "licence": "no licence stated",
-     "released": "unknown",
+     "released": "2016-12",
      "status": "stale",
      "does": "The sequence-to-point idea: predict one appliance's power at the middle of a window of whole-house power; the template for most later deep NILM.",
      "good_at": "Simple, widely re-implemented baseline; basis of the Raspberry Pi TFLite prototype.",
@@ -3227,7 +3227,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2015-07",
      "status": "superseded",
      "does": "The original deep-learning NILM code from the UK-DALE author, Theano and Lasagne based.",
      "good_at": "Historical reference.",
@@ -3248,7 +3248,7 @@
       "cpu"
      ],
      "licence": "NILMTK Apache-2.0; SparseNILM MPL-2.0",
-     "released": "unknown",
+     "released": "1992",
      "status": "maintained",
      "does": "Signal-processing and statistical approaches: detect step changes in power, cluster them into appliance signatures, or fit combinations of appliance states with HMMs (SparseNILM is a super-state HMM with a sparse Viterbi).",
      "good_at": "No training data volume needed; runs on tiny hardware; interpretable.",
@@ -3734,7 +3734,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2020-10",
      "status": "active",
      "does": "Neural address parser for many countries (trained on 20 countries, zero-shot on more) with a CLI, a FastAPI service and retraining tools; a lighter and retrainable alternative to libpostal.",
      "good_at": "Retrainable on your own address data; small Model2Vec options; supports recent Python and PyTorch.",
@@ -3893,7 +3893,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-03",
      "status": "active",
      "does": "Full-text geoparsing: finds place names in text and resolves them to GeoNames entries, with event geolocation.",
      "good_at": "Free, local alternative to commercial geoparsers; handles ambiguous toponyms by context.",

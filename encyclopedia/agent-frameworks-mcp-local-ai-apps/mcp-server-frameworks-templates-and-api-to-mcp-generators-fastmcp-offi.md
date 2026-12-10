@@ -164,7 +164,7 @@ No single framework yet covers every 2026-07-28 feature in every language; exten
 
 ### rmcp (Rust SDK)
 
-**library** · by Model Context Protocol · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: unknown (docs.rs points to the repository LICENSE; not read) · released unknown · active
+**library** · by Model Context Protocol · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: unknown (docs.rs points to the repository LICENSE; not read) · released 2025-03 · active
 
 - **What it does:** Official Rust SDK for MCP servers and clients, Tier 1; indexed on docs.rs as version 3.13.0.
 - **Good at:** Official Rust path with generated documentation on docs.rs and a macros crate for tool definitions.

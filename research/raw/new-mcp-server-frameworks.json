@@ -144,7 +144,7 @@
       "cpu"
      ],
      "licence": "unknown (docs.rs points to the repository LICENSE; not read)",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Official Rust SDK for MCP servers and clients, Tier 1; indexed on docs.rs as version 3.13.0.",
      "good_at": "Official Rust path with generated documentation on docs.rs and a macros crate for tool definitions.",

@@ -25,7 +25,7 @@ No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces wi
 | [Puppeteer](#puppeteer) | neural-model | 22.6 GB | 32 GB class | nvidia | Apache-2.0 | maintained |
 | [QtMeshEditor](#qtmesheditor) | tool-app | 2 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Rig-Tool (browser geodesic rigging)](#rig-tool-browser-geodesic-rigging) | classical-method | 0.2 GB | ≤16 GB | browser, cpu | MIT | maintained |
-| [RigAnything](#riganything) | neural-model | ? | ? | nvidia | NOASSERTION (not stated on HF card) | maintained |
+| [RigAnything](#riganything) | neural-model | 2.8 GB | ≤16 GB | nvidia | NOASSERTION (not stated on HF card) | maintained |
 | [riggen (UniRig ONNX models)](#riggen-unirig-onnx-models) | tool-app | 6 GB | ≤16 GB | cpu, nvidia | MIT (UniRig licence carried over) | active |
 | [SkinTokens (TokenRig)](#skintokens-tokenrig) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple, amd, browser | MIT (a Michelangelo sub-folder is GPL per the maintainers) | active |
 | [UniRig](#unirig) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
@@ -118,7 +118,7 @@ No open model rigs quadrupeds, creatures with unusual anatomy and hands/faces wi
 
 ### RigAnything
 
-**neural-model** · by Isabella Liu et al. (SIGGRAPH TOG 2025) · unknown params · memory need unknown · runs on nvidia · licence: NOASSERTION (not stated on HF card) · released 2025-10 · maintained
+**neural-model** · by Isabella Liu et al. (SIGGRAPH TOG 2025) · unknown params · needs about 2.8 GB of memory (estimate) · runs on nvidia · licence: NOASSERTION (not stated on HF card) · released 2025-10 · maintained
 
 - **What it does:** Template-free autoregressive rigging that predicts skeleton and skinning for diverse assets and exports a rigged GLB via Blender's bpy.
 - **Good at:** No fixed skeleton template; inference scripts included.

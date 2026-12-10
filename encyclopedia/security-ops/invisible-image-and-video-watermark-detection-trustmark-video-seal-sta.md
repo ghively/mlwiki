@@ -43,7 +43,7 @@ No open, widely trusted watermark detector that holds up against a determined ad
 
 ### invisible-watermark
 
-**classical-method** · by community (ShieldMnt) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released unknown · maintained
+**classical-method** · by community (ShieldMnt) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released 2021-01 · maintained
 
 - **What it does:** Python library and CLI for blind watermarking with DWT-DCT, DWT-DCT-SVD and an optional RivaGAN neural encoder.
 - **Good at:** Fast on CPU, no GPU or model download for the classic modes; survives JPEG, noise and brightness changes.

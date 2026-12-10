@@ -407,7 +407,10 @@
      "good_at": "Character and style LoRAs for FLUX on a consumer card.",
      "weak_at": "Nvidia only; 24 GB is near the floor.",
      "people_say": "no thread read",
-     "links": {},
+     "links": {
+      "repo": "https://github.com/ostris/ai-toolkit",
+      "home": "https://replicate.com/ostris/flux-dev-lora-trainer/readme"
+     },
      "community_links": []
     },
     {
@@ -426,7 +429,10 @@
      "good_at": "Video LoRA training on a 24 GB GPU.",
      "weak_at": "Slow; needs lots of system RAM.",
      "people_say": "no thread read",
-     "links": {},
+     "links": {
+      "repo": "https://github.com/kohya-ss/musubi-tuner/releases",
+      "home": "https://civitai.com/articles/17740"
+     },
      "community_links": []
     }
    ],

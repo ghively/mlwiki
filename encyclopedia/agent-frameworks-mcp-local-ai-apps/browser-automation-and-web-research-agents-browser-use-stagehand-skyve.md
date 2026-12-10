@@ -25,7 +25,7 @@ Small local models often struggle with long multi-step browser plans and with re
 | [Local Deep Research](#local-deep-research) | tool-app | ? | ? | cpu, nvidia, apple | MIT | maintained |
 | [Local Deep Researcher (ollama-deep-researcher)](#local-deep-researcher-ollama-deep-researcher) | tool-app | ? | ? | cpu, nvidia, apple | unknown | maintained |
 | [Nanobrowser](#nanobrowser) | tool-app | ? | ? | cpu | Apache-2.0 | maintained |
-| [Playwright](#playwright) | library | ? | ? | cpu, nvidia, apple | unknown | active |
+| [Playwright](#playwright) | library | ? | ? | cpu, nvidia, apple | Apache-2.0 | active |
 | [Scrapling](#scrapling) | library | ? | ? | cpu | BSD-3-Clause | active |
 | [Skyvern](#skyvern) | tool-app | ? | ? | cpu, nvidia | AGPL-3.0 | maintained |
 | [Stagehand](#stagehand) | library | ? | ? | cpu, nvidia, apple | MIT | maintained |
@@ -47,7 +47,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### Crawl4AI
 
-**library** · by unclecode · memory need unknown · runs on cpu, nvidia, apple · licence: unknown · released unknown · active
+**library** · by unclecode · memory need unknown · runs on cpu, nvidia, apple · licence: unknown · released 2024-09 · active
 
 - **What it does:** An open-source crawler that renders pages in a headless browser and outputs clean Markdown or structured JSON for language-model pipelines.
 - **Good at:** Turns many web pages into LLM-ready text in one run; cross-listed here because it is also a browser-driven research input.
@@ -112,7 +112,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### Playwright
 
-**library** · by Microsoft · memory need unknown · runs on cpu, nvidia, apple · licence: unknown · released unknown · active
+**library** · by Microsoft · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released unknown · active
 
 - **What it does:** A browser automation library for Chromium, Firefox and WebKit that most browser agents use as their control layer.
 - **Good at:** Reliable, scriptable control of real browsers across three engines; the substrate under many agent projects.
@@ -144,7 +144,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### Stagehand
 
-**library** · by Browserbase · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · maintained
+**library** · by Browserbase · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2024-10 · maintained
 
 - **What it does:** A TypeScript and Python SDK that mixes fixed Playwright code with natural-language actions, extraction and observation calls that a model resolves at run time.
 - **Good at:** Lets a developer keep deterministic steps in code and use a model only where a page changes, which limits model calls.
@@ -164,7 +164,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### LaVague
 
-**library** · by LaVague (Mithril Security) · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released unknown · stale
+**library** · by LaVague (Mithril Security) · memory need unknown · runs on cpu, nvidia · licence: Apache-2.0 · released 2024-03 · stale
 
 - **What it does:** A Python framework that turns natural-language instructions into Selenium or Playwright code, using a world model and an action engine.
 - **Good at:** Early example of generating browser code from text; useful to study the design.

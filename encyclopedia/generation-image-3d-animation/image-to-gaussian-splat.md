@@ -25,7 +25,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 | [gsplat](#gsplat) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [Idol (and Idol Turbo)](#idol-and-idol-turbo) | neural-model | 7.2 GB | ≤16 GB | nvidia, apple | Apache-2.0 (weights); needs gated Meta DINOv3 and FLUX.2-dev VAE access | active |
 | [Open-DiffusionGS](#open-diffusiongs) | neural-model | ? | ? | nvidia | MIT | active |
-| [SHARP (ml-sharp)](#sharp-ml-sharp) | neural-model | ? | ? | cpu, nvidia, apple | Apple ML Research Model licence (research only) | active |
+| [SHARP (ml-sharp)](#sharp-ml-sharp) | neural-model | 3.4 GB | ≤16 GB | cpu, nvidia, apple | Apple ML Research Model licence (research only) | active |
 | [StereoSplat](#stereosplat) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial); FoundationStereo carries NVIDIA terms | active |
 | [SuperSplat Editor](#supersplat-editor) | tool-app | 0.5 GB | ≤16 GB | browser, cpu | MIT | active |
 | [TripoSplat](#triposplat) | neural-model | 5.4 GB | ≤16 GB | nvidia, apple, amd | MIT | active |
@@ -124,7 +124,7 @@ No open single-image model gives dependable, commercially usable, scene-scale sp
 
 ### SHARP (ml-sharp)
 
-**neural-model** · by Apple · unknown params · memory need unknown · runs on cpu, nvidia, apple · licence: Apple ML Research Model licence (research only) · released 2025-12 · active
+**neural-model** · by Apple · unknown params · needs about 3.4 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apple ML Research Model licence (research only) · released 2025-12 · active
 
 - **What it does:** Regresses a metric-scale 3D Gaussian scene from a single photograph in a single feed-forward pass (under a second on a GPU) for real-time nearby-view rendering.
 - **Good at:** Scene-level splats from any photo; prediction runs on CPU, CUDA or Apple MPS (video rendering needs CUDA).

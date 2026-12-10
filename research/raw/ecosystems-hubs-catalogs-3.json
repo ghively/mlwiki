@@ -129,7 +129,7 @@
       "nvidia"
      ],
      "licence": "usable through Edge Impulse terms; architecture Apache-2.0",
-     "released": "unknown",
+     "released": "2018-01",
      "status": "maintained",
      "does": "Classic single-shot box detector with a fixed 320x320 input, offered for Linux-class and GPU targets only.",
      "good_at": "Plain bounding boxes for objects that are large in the frame.",

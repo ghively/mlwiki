@@ -157,7 +157,7 @@
       "apple"
      ],
      "licence": "UNLICENSED",
-     "released": "unknown",
+     "released": "2025-05",
      "status": "stale",
      "does": "Command-line tool that lists and tests an MCP server's connection, tools, resources and prompts.",
      "good_at": "Quick connection and inventory checks from the command line.",
@@ -180,7 +180,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-11",
      "status": "active",
      "does": "Official framework for checking MCP client and server implementations against the specification, run from npx with a server URL and optional scenario filter.",
      "good_at": "It comes from the protocol project itself, so its scenarios follow the specification directly. It can target a local HTTP server for a full check, or a single scenario such as initialization.",
@@ -225,8 +225,8 @@
       "cpu",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT",
+     "released": "2026-02",
      "status": "maintained",
      "does": "Rust command-line tester for MCP servers with a conformance module that checks core, tools, resources, prompts and tasks against the 2025-11-25 specification, with a strict mode that fails on warnings.",
      "good_at": "Single binary for servers written in any language, and a strict mode for CI gating.",
@@ -248,7 +248,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "Python test client that connects straight to a FastMCP server object in the same process through an in-memory transport, so tests run the real protocol without a subprocess or open port.",
      "good_at": "Fast, deterministic unit tests of tools, resources and prompts with normal pytest fixtures; the docs recommend in-memory tests as the default and network tests only occasionally.",
@@ -294,7 +294,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "stale",
      "does": "Python test framework with an in-process mock client and assertion helpers such as checking that a tool exists.",
      "good_at": "Small surface for in-process tests of tool presence and basic calls.",
@@ -340,7 +340,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "stale",
      "does": "Record and replay of MCP server interactions for deterministic CI tests, storing fixtures as JSON keyed by a SHA-256 hash of each request.",
      "good_at": "Describes field scrubbing for sensitive values before fixtures are saved, which matters when fixtures are committed to a repository.",

@@ -3132,7 +3132,7 @@
      "org": "Apple ML Research",
      "kind": "neural-model",
      "params": "single-image Gaussian splat predictor",
-     "footprint_gb": null,
+     "footprint_gb": 3.4,
      "runs_on": [
       "nvidia",
       "apple"

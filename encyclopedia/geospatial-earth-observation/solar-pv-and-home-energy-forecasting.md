@@ -186,7 +186,7 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 
 ### PVNet and open-data-pvnet
 
-**neural-model** · by Open Climate Fix and community · multimodal network over NWP, satellite and PV data (size not stated) params · memory need unknown · runs on nvidia · licence: MIT · released unknown · active
+**neural-model** · by Open Climate Fix and community · multimodal network over NWP, satellite and PV data (size not stated) params · memory need unknown · runs on nvidia · licence: MIT · released 2019-02 · active
 
 - **What it does:** National-scale solar generation forecasting (starting with the UK); the open-data project rebuilds the pipeline on public NWP such as Met Office UK and GFS plus PVlive generation data.
 - **Good at:** Research-grade open pipeline from the group behind the UK national forecast.

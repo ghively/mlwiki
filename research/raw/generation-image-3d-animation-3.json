@@ -1326,7 +1326,7 @@
      "org": "MCG-NJU (NeurIPS 2024)",
      "kind": "neural-model",
      "params": "VFIMamba-S and VFIMamba",
-     "footprint_gb": null,
+     "footprint_gb": 0.3,
      "runs_on": [
       "nvidia"
      ],
@@ -1753,7 +1753,7 @@
       "apple"
      ],
      "licence": "GPL-3.0",
-     "released": "unknown",
+     "released": "2004-03",
      "status": "active",
      "does": "Free font editor that creates and converts OpenType, TrueType and UFO fonts; the usual last step after tracing or generating glyphs.",
      "good_at": "Mature, scriptable, supports many formats; active development with thousands of commits.",
@@ -1780,7 +1780,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2002-09",
      "status": "active",
      "does": "Python library to read, edit and write font files; used to build and subset the fonts that generators produce.",
      "good_at": "Foundation of Python font tooling; also used by clovaai font models to read fonts.",
@@ -2238,7 +2238,7 @@
       "nvidia"
      ],
      "licence": "Apache-2.0 (the 9B variant is under a different licence)",
-     "released": "unknown",
+     "released": "2026-01",
      "status": "active",
      "does": "Rectified-flow transformer for text-to-image and multi-reference editing in one model; runs in about 13 GB on RTX 3090/4070-class cards, with fp8 and GGUF builds.",
      "good_at": "Commercial-friendly licence; reference images can be supplied for editing so a face can be carried across images.",

@@ -2683,7 +2683,7 @@
      ],
      "licence": "BSD-3-Clause (scikit-image and scikit-learn)",
      "released": "1996",
-     "status": "mature",
+     "status": "maintained",
      "does": "Hand-built texture descriptors (LBP, Haralick, Gabor) fed into a classic classifier; no GPU or training set of millions needed.",
      "good_at": "Works on a few hundred labelled images of textures, surfaces and materials, runs on a microcontroller.",
      "weak_at": "Fails on object-level semantics and clutter; features need tuning per domain.",

@@ -951,7 +951,7 @@
      "org": "MuLa Labs (HeartMuLa)",
      "kind": "neural-model",
      "params": "Whisper-based (size not stated on the card)",
-     "footprint_gb": null,
+     "footprint_gb": 3.7,
      "runs_on": [
       "nvidia",
       "apple",

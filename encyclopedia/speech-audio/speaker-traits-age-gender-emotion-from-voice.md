@@ -21,7 +21,7 @@ Open commercially-licensed age and gender models are scarce (the leading one is 
 | [Aniemore wav2vec2 XLSR-53 Russian emotion](#aniemore-wav2vec2-xlsr-53-russian-emotion) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [audEERING wav2vec2 age and gender (24-layer and 6-layer)](#audeering-wav2vec2-age-and-gender-24-layer-and-6-layer) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [audEERING wav2vec2 emotion (arousal, dominance, valence)](#audeering-wav2vec2-emotion-arousal-dominance-valence) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
-| [ChunkFormer gender-emotion-dialect-age classifier](#chunkformer-gender-emotion-dialect-age-classifier) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | early |
+| [ChunkFormer gender-emotion-dialect-age classifier](#chunkformer-gender-emotion-dialect-age-classifier) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [emotion2vec plus (large, base, seed)](#emotion2vec-plus-large-base-seed) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | FunASR model licence (custom, check terms) | maintained |
 | [LAION VoiceCLAP attribute heads and Empathic Insight Voice](#laion-voiceclap-attribute-heads-and-empathic-insight-voice) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 / Apache-2.0 (heads); a non-commercial small variant exists | active |
 | [Lajavaness wav2vec2 XLSR French emotion](#lajavaness-wav2vec2-xlsr-french-emotion) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
@@ -80,7 +80,7 @@ Open commercially-licensed age and gender models are scarce (the leading one is 
 
 ### ChunkFormer gender-emotion-dialect-age classifier
 
-**neural-model** · by khanhld (community) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-11 · early
+**neural-model** · by khanhld (community) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-11 · active
 
 - **What it does:** One ChunkFormer-based model predicting gender, emotion, dialect and age together, aimed at Vietnamese speech and long audio.
 - **Good at:** Multi-task head with long-form input via chunking.

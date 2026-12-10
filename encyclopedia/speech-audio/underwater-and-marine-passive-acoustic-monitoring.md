@@ -22,7 +22,7 @@ DolphinGemma (Google, about 400M parameters, designed for a Pixel phone) was ann
 | [AVES / AVEX animal vocalization encoders](#aves--avex-animal-vocalization-encoders) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT (code); check the checkpoint terms before commercial use | active |
 | [Koogu](#koogu) | library | 2 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | maintained |
 | [Multispecies whale model](#multispecies-whale-model) | neural-model | ? | ? | cpu, nvidia | The training code repo is Apache-2.0 | maintained |
-| [NatureLM-audio](#naturelm-audio) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base | active |
+| [NatureLM-audio](#naturelm-audio) | neural-model | 1.9 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base | active |
 | [OpenSoundscape](#opensoundscape) | library | 1 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [OrcaHello](#orcahello) | neural-model | ? | ? | cpu | MIT | active |
 | [PAMGuard](#pamguard) | tool-app | ? | ? | cpu | GPL-3.0 | active |
@@ -85,7 +85,7 @@ DolphinGemma (Google, about 400M parameters, designed for a Pixel phone) was ann
 
 ### NatureLM-audio
 
-**neural-model** · by Earth Species Project · about 665M trained weights on top of Llama-3.1-8B-Instruct and a BEATs encoder params · memory need unknown · runs on nvidia · licence: CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base · released 2025-03 · active
+**neural-model** · by Earth Species Project · about 665M trained weights on top of Llama-3.1-8B-Instruct and a BEATs encoder params · needs about 1.9 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-SA-4.0 (non-commercial); needs the separately licensed Llama 3.1 base · released 2025-03 · active
 
 - **What it does:** An audio-language model for bioacoustics that can name species, detect calls, caption sounds and guess life stage from a prompt plus a recording.
 - **Good at:** Asking free-form questions about an animal recording and getting a species-level answer for many taxa.

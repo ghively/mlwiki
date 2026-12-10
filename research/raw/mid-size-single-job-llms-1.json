@@ -3059,7 +3059,7 @@
      ],
      "licence": "MIT",
      "released": "2025-08",
-     "status": "research-only",
+     "status": "active",
      "does": "14B model trained with agentic RL to write and run Python while reasoning about maths; the HF repo is a reproduction release, not an official Microsoft upload.",
      "good_at": "Tool-using maths reasoning; shorter chains than plain thinking models.",
      "weak_at": "Needs a Python sandbox in the loop; unofficial weights; little tooling.",

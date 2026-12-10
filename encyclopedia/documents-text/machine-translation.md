@@ -46,7 +46,7 @@ No open small model matches frontier systems on long documents, rare languages a
 | [Tower-Plus (2B, 9B)](#tower-plus-2b-9b) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [TranslateGemma (4B, 12B)](#translategemma-4b-12b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu, browser | Gemma Terms of Use (gated: log in and accept) | active |
 | [TranslateGemma 27B-it (Q4_K_M / Q5_K_M)](#translategemma-27b-it-q4_k_m--q5_k_m) | neural-model | 18 GB | 32 GB class | nvidia, apple, amd, cpu | Gemma | active |
-| [Wren-Translate-270M-6L](#wren-translate-270m-6l) | neural-model | 0.2 GB | ≤16 GB | phone, cpu, apple | wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) | early |
+| [Wren-Translate-270M-6L](#wren-translate-270m-6l) | neural-model | 0.2 GB | ≤16 GB | phone, cpu, apple | wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) | active |
 | [HY-MT1.5 (1.8B, 7B)](#hy-mt15-18b-7b) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple, phone | not stated on the model card (check the repository licence file; Tencent models often carry territorial limits) | superseded |
 | [M2M100 (418M, 1.2B) and SMaLL-100](#m2m100-418m-12b-and-small-100) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, browser | MIT | superseded |
 | [mBART-50 many-to-many](#mbart-50-many-to-many) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, apple | not shown in Hub metadata (check repo) | superseded |
@@ -412,7 +412,7 @@ No open small model matches frontier systems on long documents, rare languages a
 
 ### Wren-Translate-270M-6L
 
-**neural-model** · by ELEJOAI · 270M (T5Gemma 2, 18-layer encoder, 6-layer decoder) params · needs about 0.2 GB of memory (estimate) · runs on phone, cpu, apple · licence: wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) · released 2026-12 · early
+**neural-model** · by ELEJOAI · 270M (T5Gemma 2, 18-layer encoder, 6-layer decoder) params · needs about 0.2 GB of memory (estimate) · runs on phone, cpu, apple · licence: wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) · released 2026-12 · active
 
 - **What it does:** On-device translation across 70 languages with a built-in hallucination and omission self-check that adds no weights; the mobile INT8 pack is about 187 MB.
 - **Good at:** Very small phone-ready translator with a self-check.

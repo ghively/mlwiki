@@ -24,7 +24,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 | [Earth2Studio](#earth2studio) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [Granite geospatial WxC downscaling](#granite-geospatial-wxc-downscaling) | neural-model | ? | ? | nvidia | CDLA-Permissive-2.0 | maintained |
 | [MetNet and MetNet-2 (PyTorch port)](#metnet-and-metnet-2-pytorch-port) | neural-model | ? | ? | nvidia | MIT | maintained |
-| [NowcastNet (OneScience port)](#nowcastnet-onescience-port) | neural-model | ? | ? | nvidia | Apache-2.0 | early |
+| [NowcastNet (OneScience port)](#nowcastnet-onescience-port) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
 | [OpenSTL](#openstl) | library | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [PhysicsNeMo](#physicsnemo) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [PreDiff](#prediff) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
@@ -112,7 +112,7 @@ No small, maintained, regionally portable neural radar nowcaster with ready weig
 
 ### NowcastNet (OneScience port)
 
-**neural-model** · by OneScience Group (from Tsinghua's NowcastNet) · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-08 · early
+**neural-model** · by OneScience Group (from Tsinghua's NowcastNet) · not stated params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-08 · active
 
 - **What it does:** Physics-conditioned radar nowcaster that combines an advection-style evolution network with a generative network; this Hub repo carries the model code and inference script for the MRMS radar dataset.
 - **Good at:** Reference code for a physics-plus-generative design; a recent, regional (US MRMS) re-implementation.

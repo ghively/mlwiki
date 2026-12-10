@@ -166,7 +166,7 @@
      "org": "Earth Species Project",
      "kind": "neural-model",
      "params": "about 665M trained weights on top of Llama-3.1-8B-Instruct and a BEATs encoder",
-     "footprint_gb": null,
+     "footprint_gb": 1.9,
      "runs_on": [
       "nvidia"
      ],

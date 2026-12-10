@@ -1628,7 +1628,7 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown",
+     "licence": "apache-2.0",
      "released": "2025-07",
      "status": "active",
      "does": "Multilingual text classifier for fraud with continuous learning; typical of Hub fraud models that classify messages rather than score behaviour.",

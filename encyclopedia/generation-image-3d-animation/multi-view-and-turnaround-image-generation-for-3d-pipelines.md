@@ -24,7 +24,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 | [Qwen-Image-Edit Multiple-Angles LoRA (2511 / 2509 / Qwen-Image 2.1)](#qwen-image-edit-multiple-angles-lora-2511--2509--qwen-image-21) | neural-model | 12 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [SyncDreamer](#syncdreamer) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [CharacterGen](#charactergen) | neural-model | ? | ? | nvidia | Apache-2.0 (HF card) | stale |
-| [Era3D](#era3d) | neural-model | ? | ? | nvidia | AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) | stale |
+| [Era3D](#era3d) | neural-model | 2.3 GB | ≤16 GB | nvidia | AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) | stale |
 | [MVDream](#mvdream) | neural-model | ? | ? | nvidia | MIT | superseded |
 | [Stable Video 3D (SV3D) and Stable Zero123](#stable-video-3d-sv3d-and-stable-zero123) | neural-model | ? | ? | nvidia | Stability AI custom terms ('other' on HF); check commercial use | superseded |
 | [Wonder3D / Wonder3D++](#wonder3d--wonder3d) | neural-model | ? | ? | nvidia | MIT (GitHub) but AGPL-3.0 on the HF cards | stale |
@@ -107,7 +107,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 
 ### Era3D
 
-**neural-model** · by Peng Li et al. (HKUST) · SD-based, 512 px six views params · memory need unknown · runs on nvidia · licence: AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) · released 2024-05 · stale
+**neural-model** · by Peng Li et al. (HKUST) · SD-based, 512 px six views params · needs about 2.3 GB of memory (estimate) · runs on nvidia · licence: AGPL-3.0 (GitHub) / Apache-2.0 (HF cards) · released 2024-05 · stale
 
 - **What it does:** Efficient high-resolution multi-view diffusion using orthographic cameras and row-wise attention, followed by mesh reconstruction.
 - **Good at:** Sharper views than 256 px predecessors without perspective distortion.

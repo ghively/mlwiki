@@ -37,7 +37,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 | [LongCat-Image-Edit](#longcat-image-edit) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Mage-Flow-Edit](#mage-flow-edit) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [MOSS-Image edit LoRAs (chinoll, HQ)](#moss-image-edit-loras-chinoll-hq) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | see repos (base Apache-2.0) | active |
-| [Open Vision Banana](#open-vision-banana) | neural-model | 10 GB | ≤16 GB | nvidia | FLUX Non-Commercial License | research-only |
+| [Open Vision Banana](#open-vision-banana) | neural-model | 10 GB | ≤16 GB | nvidia | FLUX Non-Commercial License | active |
 | [OpenCV inpaint (Telea / Navier-Stokes) and PatchMatch / Resynthesizer](#opencv-inpaint-telea--navier-stokes-and-patchmatch--resynthesizer) | classical-method | 0.1 GB | ≤16 GB | cpu, nvidia, amd, apple, browser, phone, mcu | Apache-2.0 (OpenCV); GPL-3.0 (Resynthesizer) | maintained |
 | [Qwen-Image 2.1 (edit modes)](#qwen-image-21-edit-modes) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Qwen Research License (non-commercial / research) | active |
 | [Qwen-Image-Edit multiple-angles / relight / texture-apply LoRAs](#qwen-image-edit-multiple-angles--relight--texture-apply-loras) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 / see repos | maintained |
@@ -293,7 +293,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 
 ### Open Vision Banana
 
-**neural-model** · by FunAILab · 9B (FLUX.2 klein base fine-tune) params · needs about 10 GB of memory (estimate) · runs on nvidia · licence: FLUX Non-Commercial License · released 2026-11 · research-only
+**neural-model** · by FunAILab · 9B (FLUX.2 klein base fine-tune) params · needs about 10 GB of memory (estimate) · runs on nvidia · licence: FLUX Non-Commercial License · released 2026-11 · active
 
 - **What it does:** Fine-tune of FLUX.2 klein base 9B that turns the image editor into a generalist visual perception model: semantic, instance and referring segmentation, depth and surface-normal estimation by generating the answer as an image.
 - **Good at:** One generative model for many perception tasks, open recipe.

@@ -515,7 +515,7 @@
      "org": "MuLa Labs",
      "kind": "neural-model",
      "params": "4.4B",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia",
       "apple"
@@ -560,7 +560,7 @@
      "org": "ASLP-lab (Northwestern Polytechnical University)",
      "kind": "neural-model",
      "params": "1.1B",
-     "footprint_gb": null,
+     "footprint_gb": 5.5,
      "runs_on": [
       "nvidia"
      ],

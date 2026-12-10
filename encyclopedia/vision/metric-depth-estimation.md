@@ -27,7 +27,7 @@ No small open model recovers trustworthy absolute scale on arbitrary scenes: ind
 | [MoGe-2](#moge-2) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu, apple, browser, phone | MIT | maintained |
 | [MoGe-3](#moge-3) | neural-model | 4 GB | ≤16 GB | nvidia, apple, browser | MIT | active |
 | [OpenCV StereoSGBM / StereoBM](#opencv-stereosgbm--stereobm) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Apache-2.0 | active |
-| [PaGeR (panoramic metric depth)](#pager-panoramic-metric-depth) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 | active |
+| [PaGeR (panoramic metric depth)](#pager-panoramic-metric-depth) | neural-model | 6.3 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
 | [Prompt Depth Anything](#prompt-depth-anything) | neural-model | 1.5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [UniDepth V2](#unidepth-v2) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 | maintained |
 | [UniK3D](#unik3d) | neural-model | 2 GB | ≤16 GB | nvidia | CC-BY-NC-SA 4.0 | maintained |
@@ -153,7 +153,7 @@ No small open model recovers trustworthy absolute scale on arbitrary scenes: ind
 
 ### PaGeR (panoramic metric depth)
 
-**neural-model** · by ETH Zurich (PRS-ETH) · unknown params · memory need unknown · runs on nvidia · licence: CC-BY-NC-4.0 · released 2026-05 · active
+**neural-model** · by ETH Zurich (PRS-ETH) · unknown params · needs about 6.3 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 · released 2026-05 · active
 
 - **What it does:** Metric depth (and normals) for equirectangular 360 panoramas, built from multi-view foundation models.
 - **Good at:** Handles the whole panorama at high resolution in one pass.

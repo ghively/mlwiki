@@ -46,7 +46,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 | [Protenix (and Protenix-Mini)](#protenix-and-protenix-mini) | neural-model | ? | ? | nvidia | Apache-2.0 for released weights; README says Protenix-v2 weights are proprietary and not released | active |
 | [ProTrek 650M (community encoder conversion)](#protrek-650m-community-encoder-conversion) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | unknown; check the repo | maintained |
 | [ProtT5-XL-U50 (ProtTrans)](#prott5-xl-u50-prottrans) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | MIT (the ProtTrans repository LICENSE file is MIT; the Hub card does not state it) | maintained |
-| [RFD4-Proteina](#rfd4-proteina) | neural-model | ? | ? | nvidia | BSD-3-Clause | active |
+| [RFD4-Proteina](#rfd4-proteina) | neural-model | 2.1 GB | ≤16 GB | nvidia | BSD-3-Clause | active |
 | [RFdiffusion and RFdiffusion2](#rfdiffusion-and-rfdiffusion2) | neural-model | ? | ? | nvidia | RFdiffusion: BSD-style licence file in repo (GitHub does not detect it); RFdiffusion2: BSD-3-Clause | maintained |
 | [SaProt 650M (structure-aware)](#saprot-650m-structure-aware) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [BioEmu](#bioemu) | neural-model | ? | ? | nvidia | MIT | stale |
@@ -387,7 +387,7 @@ Almost no independent community comparisons exist (most evidence is the makers' 
 
 ### RFD4-Proteina
 
-**neural-model** · by Baker Lab with NVIDIA · 436M params · memory need unknown · runs on nvidia · licence: BSD-3-Clause · released 2026-10 · active
+**neural-model** · by Baker Lab with NVIDIA · 436M params · needs about 2.1 GB of memory (estimate) · runs on nvidia · licence: BSD-3-Clause · released 2026-10 · active
 
 - **What it does:** Flow-matching model that designs protein sequence and all-atom structure together, conditioned on a binding target, enzyme motif, ligand or other context (including nucleic-acid and glycan targets).
 - **Good at:** Joint sequence and structure design with rich conditioning; permissive licence.

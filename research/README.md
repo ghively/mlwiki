@@ -18,7 +18,7 @@
   "chunk": "slug", "family": "Family name", "researched": "YYYY-MM-DD",
   "categories": [{
     "name": "Category", "does": "what this kind of model does", "uses": ["..."],
-    "maturity": "mature | growing | early | research",
+    "maturity": "mature | moving-fast | early | research-only | unsolved",
     "state_of_play": "a paragraph on where the category stands",
     "gap": "what still doesn't exist or doesn't work locally",
     "watch": ["places to follow new releases"],

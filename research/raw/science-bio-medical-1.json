@@ -632,7 +632,7 @@
      "org": "Baker Lab with NVIDIA",
      "kind": "neural-model",
      "params": "436M",
-     "footprint_gb": null,
+     "footprint_gb": 2.1,
      "runs_on": [
       "nvidia"
      ],

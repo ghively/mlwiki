@@ -37,7 +37,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 | [tasksource NLI models (ModernBERT-large-nli, UltraBERT-150M-nli, deberta-v3 tasksource-nli)](#tasksource-nli-models-modernbert-large-nli-ultrabert-150m-nli-deberta-v3-tasksource-nli) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [THX-02](#thx-02) | neural-model | 9 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [vLLM Semantic Router d3 decision models (d3-edge, d3-lite, d3-nano, d3-mini)](#vllm-semantic-router-d3-decision-models-d3-edge-d3-lite-d3-nano-d3-mini) | neural-model | 0.9 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
-| [zeroshot-choice-400m](#zeroshot-choice-400m) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (training data carries mixed CC licences; check) | early |
+| [zeroshot-choice-400m](#zeroshot-choice-400m) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (training data carries mixed CC licences; check) | active |
 | [bart-large-mnli](#bart-large-mnli) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | superseded |
 | [Early HF zero-shot checkpoints (joeddav xlm-roberta-large-xnli, typeform distilbert-mnli, valhalla distilbart-mnli)](#early-hf-zero-shot-checkpoints-joeddav-xlm-roberta-large-xnli-typeform-distilbert-mnli-valhalla-distilbart-mnli) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | MIT (xlm-roberta-large-xnli); others not declared on the card | superseded |
 | [fastText supervised classifier](#fasttext-supervised-classifier) | library | 0.1 GB | ≤16 GB | cpu, mcu, phone | MIT | stale |
@@ -284,7 +284,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 
 ### zeroshot-choice-400m
 
-**neural-model** · by kavoye · 396M params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (training data carries mixed CC licences; check) · released 2026-11 · early
+**neural-model** · by kavoye · 396M params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (training data carries mixed CC licences; check) · released 2026-11 · active
 
 - **What it does:** An Ettin/ModernBERT reranker-based encoder that picks among options you supply (labels, yes/no, actions, multiple choice), scoring all options in one pass independent of order.
 - **Good at:** One pass for many options; handles yes/no and action selection as well as labels.

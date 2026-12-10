@@ -1288,7 +1288,7 @@
      "org": "Guy Ohayon et al.",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -3302,7 +3302,7 @@
      "org": "Stability AI",
      "kind": "neural-model",
      "params": "1.0B (SF3D) / 2.0B (SPAR3D)",
-     "footprint_gb": null,
+     "footprint_gb": 4.8,
      "runs_on": [
       "nvidia",
       "apple"
@@ -3397,7 +3397,7 @@
      "org": "ashawkey / xxlong0",
      "kind": "neural-model",
      "params": "0.4B (LGM) / about 1B (Wonder3D)",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],

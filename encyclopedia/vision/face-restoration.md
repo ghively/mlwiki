@@ -23,7 +23,7 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 | [DiffBIR](#diffbir) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
 | [GFPGAN](#gfpgan) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 (with listed third-party components) | maintained |
 | [GPEN](#gpen) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | unclear (no LICENSE file; README says one 2048 px model was taken down for commercial reasons) | maintained |
-| [PMRF (Posterior-Mean Rectified Flow)](#pmrf-posterior-mean-rectified-flow) | neural-model | ? | ? | nvidia, cpu | MIT | maintained |
+| [PMRF (Posterior-Mean Rectified Flow)](#pmrf-posterior-mean-rectified-flow) | neural-model | 1.2 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [scikit-image Wiener / Richardson-Lucy deconvolution](#scikit-image-wiener--richardson-lucy-deconvolution) | classical-method | 50 MB | ≤16 GB | cpu | BSD-3-Clause | maintained |
 | [facexlib](#facexlib) | library | 0.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [RestoreFormer / RestoreFormer++](#restoreformer--restoreformer) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | stale |
@@ -98,7 +98,7 @@ No actively maintained, permissively licensed face restorer that beats CodeForme
 
 ### PMRF (Posterior-Mean Rectified Flow)
 
-**neural-model** · by Guy Ohayon et al. · unknown params · memory need unknown · runs on nvidia, cpu · licence: MIT · released 2024-09 · maintained
+**neural-model** · by Guy Ohayon et al. · unknown params · needs about 1.2 GB of memory (estimate) · runs on nvidia, cpu · licence: MIT · released 2024-09 · maintained
 
 - **What it does:** ICLR 2025 blind face restoration that predicts the posterior mean and then applies a rectified-flow step to reach realistic output with few steps.
 - **Good at:** Research-grade realism with an MIT licence; weights on the Hub.

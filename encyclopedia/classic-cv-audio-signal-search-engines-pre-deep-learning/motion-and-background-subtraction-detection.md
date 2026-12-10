@@ -20,10 +20,10 @@ No open, general neural background subtractor works across cameras without per-s
 |---|---|---|---|---|---|---|
 | [BGSLibrary](#bgslibrary) | library | 0.2 GB | ≤16 GB | cpu | MIT | maintained |
 | [CoTracker3](#cotracker3) | neural-model | ? | ? | nvidia, cpu | CC-BY-NC (mostly; some parts MIT/Apache-2.0) | active |
-| [Frame differencing and running-average background](#frame-differencing-and-running-average-background) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu, browser | Free (public methods) | mature |
+| [Frame differencing and running-average background](#frame-differencing-and-running-average-background) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu, browser | Free (public methods) | maintained |
 | [Frigate](#frigate) | tool-app | 4 GB | ≤16 GB | cpu, nvidia, amd, npu | MIT | active |
 | [Kerberos Agent (kerberos.io)](#kerberos-agent-kerberosio) | tool-app | 0.2 GB | ≤16 GB | cpu, phone | MIT | active |
-| [Lucas-Kanade and Farneback optical flow (OpenCV)](#lucas-kanade-and-farneback-optical-flow-opencv) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Apache-2.0 (OpenCV) | mature |
+| [Lucas-Kanade and Farneback optical flow (OpenCV)](#lucas-kanade-and-farneback-optical-flow-opencv) | classical-method | 0.1 GB | ≤16 GB | cpu, phone, mcu | Apache-2.0 (OpenCV) | maintained |
 | [MEMFOF](#memfof) | neural-model | 4 GB | ≤16 GB | nvidia | BSD-3-Clause | active |
 | [Moonfire NVR](#moonfire-nvr) | tool-app | 0.2 GB | ≤16 GB | cpu | GPL-3.0-or-later | maintained |
 | [Motion (the motion daemon)](#motion-the-motion-daemon) | tool-app | 0.1 GB | ≤16 GB | cpu, phone | GPL-3.0 | maintained |
@@ -69,7 +69,7 @@ No open, general neural background subtractor works across cameras without per-s
 
 ### Frame differencing and running-average background
 
-**classical-method** · by Textbook methods · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu, browser · licence: Free (public methods) · released unknown · mature
+**classical-method** · by Textbook methods · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu, browser · licence: Free (public methods) · released unknown · maintained
 
 - **What it does:** Compare the current frame to the previous one or to an exponentially averaged background, threshold the difference and group changed pixels into boxes; the basis of most DIY and NVR motion detectors.
 - **Good at:** Near-zero cost, works on microcontrollers and in browsers, easy to explain and tune.
@@ -107,7 +107,7 @@ No open, general neural background subtractor works across cameras without per-s
 
 ### Lucas-Kanade and Farneback optical flow (OpenCV)
 
-**classical-method** · by OpenCV (Lucas and Kanade; Farneback) · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, mcu · licence: Apache-2.0 (OpenCV) · released 1981 · mature
+**classical-method** · by OpenCV (Lucas and Kanade; Farneback) · needs about 0.1 GB of memory (estimate) · runs on cpu, phone, mcu · licence: Apache-2.0 (OpenCV) · released 1981 · maintained
 
 - **What it does:** Sparse (pyramidal Lucas-Kanade tracking of corners) and dense (Farneback polynomial expansion) estimates of how pixels move between two frames.
 - **Good at:** CPU-only motion vectors for tracking, stabilisation and speed estimation.

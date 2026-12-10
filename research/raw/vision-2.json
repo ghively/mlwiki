@@ -2622,7 +2622,7 @@
      "org": "ETH Zurich (PRS-ETH)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 6.3,
      "runs_on": [
       "nvidia"
      ],

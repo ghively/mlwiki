@@ -22,10 +22,10 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 | [ACE-Step 1.5 XL (Turbo / SFT / Base)](#ace-step-15-xl-turbo--sft--base) | neural-model | 8 GB | ≤16 GB | nvidia, amd, apple | MIT (HF tag) | active |
 | [acestep.cpp](#acestepcpp) | library | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [DiffRhythm (v1 / 1.2)](#diffrhythm-v1--12) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
-| [DiffRhythm 2](#diffrhythm-2) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [DiffRhythm 2](#diffrhythm-2) | neural-model | 5.5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [HeartMuLa-oss-3B (with HeartCodec)](#heartmula-oss-3b-with-heartcodec) | neural-model | 8 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [MiniMax-Music3](#minimax-music3) | neural-model | 10 GB | ≤16 GB | nvidia, apple | MiniMax licence (not an SPDX licence; reported to require written permission for commercial use above $20M revenue, read the LICENSE file) | active |
-| [MuLaCover](#mulacover) | neural-model | ? | ? | nvidia, apple | CC-BY-NC-4.0 (non-commercial) | active |
+| [MuLaCover](#mulacover) | neural-model | 10.5 GB | ≤16 GB | nvidia, apple | CC-BY-NC-4.0 (non-commercial) | active |
 | [Remiqora](#remiqora) | tool-app | 8 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Ruach Studio](#ruach-studio) | tool-app | 6 GB | ≤16 GB | nvidia, apple | AGPL-3.0 | active |
 | [SongBloom](#songbloom) | neural-model | ? | ? | nvidia | Apache-2.0 on the community mirror; the original may differ | maintained |
@@ -94,7 +94,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### DiffRhythm 2
 
-**neural-model** · by ASLP-lab (Northwestern Polytechnical University) · 1.1B params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-10 · maintained
+**neural-model** · by ASLP-lab (Northwestern Polytechnical University) · 1.1B params · needs about 5.5 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-10 · maintained
 
 - **What it does:** Semi-autoregressive block flow-matching song generator with strong lyric alignment and long-form structure.
 - **Good at:** Permissive licence; efficient full-length songs; ONNX conversion exists.
@@ -134,7 +134,7 @@ No open model yet matches the best closed song tools on vocal realism and genre 
 
 ### MuLaCover
 
-**neural-model** · by MuLa Labs · 4.4B params · memory need unknown · runs on nvidia, apple · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-09 · active
+**neural-model** · by MuLa Labs · 4.4B params · needs about 10.5 GB of memory (estimate) · runs on nvidia, apple · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-09 · active
 
 - **What it does:** Cover and remix generator: takes reference music plus lyrics and a structured style prompt, or melody/chord MIDI, and renders a new version.
 - **Good at:** Cover and remix of an existing track; also generates from MIDI.

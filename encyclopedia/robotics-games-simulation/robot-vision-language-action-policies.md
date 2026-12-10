@@ -30,7 +30,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 | [GR00T N1.7 (and N1.5 / N1.6)](#gr00t-n17-and-n15--n16) | neural-model | 8 GB | ≤16 GB | nvidia | N1.7: NVIDIA Open Model License; N1.5 is under the NVIDIA one-way non-commercial licence (trap); N1.6 card states no licence in its metadata | active |
 | [Hy-Embodied-0.5-VLA (UMI / RoboTwin)](#hy-embodied-05-vla-umi--robotwin) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [InternVLA-A1-3B](#internvla-a1-3b) | neural-model | 6 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0 (non-commercial) | active |
-| [LabVLA-5B-Base](#labvla-5b-base) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | early |
+| [LabVLA-5B-Base](#labvla-5b-base) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | active |
 | [LeRobot](#lerobot) | library | 2 GB | ≤16 GB | nvidia, apple, cpu, amd | Apache-2.0 | active |
 | [LightNav-0](#lightnav-0) | neural-model | 6 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [LightNav-0.5](#lightnav-05) | neural-model | 9.1 GB | ≤16 GB | nvidia | other | active |
@@ -38,7 +38,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 | [MiniCPM-RobotManip / MiniCPM-RobotTrack](#minicpm-robotmanip--minicpm-robottrack) | neural-model | 4 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [MolmoAct / MolmoAct2](#molmoact--molmoact2) | neural-model | 6 GB | ≤16 GB | nvidia | Apache-2.0 on MolmoAct-7B-D; the MolmoAct2 metadata states no licence, check the card | active |
 | [MoveIt 2 with OMPL and Pinocchio](#moveit-2-with-ompl-and-pinocchio) | classical-method | 1 GB | ≤16 GB | cpu | BSD-style (OMPL 3-clause BSD; Pinocchio BSD-2-Clause; MoveIt 2 is open source for commercial use) | active |
-| [openpie-0.6](#openpie-06) | neural-model | ? | ? | nvidia | Apache-2.0 | early |
+| [openpie-0.6](#openpie-06) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
 | [pi0 / pi0.5 (openpi)](#pi0--pi05-openpi) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 (openpi code and base weights); LeRobot ports (lerobot/pi0_base, pi05_base) are tagged 'gemma' on Hugging Face because they derive from PaliGemma | active |
 | [pi0-FAST and the FAST action tokenizer](#pi0-fast-and-the-fast-action-tokenizer) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [RDT-1B and RDT2](#rdt-1b-and-rdt2) | neural-model | 8 GB | ≤16 GB | nvidia | MIT (RDT-1B); Apache-2.0 (RDT2) | maintained |
@@ -208,7 +208,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 
 ### LabVLA-5B-Base
 
-**neural-model** · by ZJU NLP (zjunlp) · 4.7B params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2026-06 · early
+**neural-model** · by ZJU NLP (zjunlp) · 4.7B params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2026-06 · active
 
 - **What it does:** A VLA base model aimed at laboratory automation (pipetting, bench tasks), with a public demo Space.
 - **Good at:** A niche domain, wet-lab robotics, with an MIT licence.
@@ -302,7 +302,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 
 ### openpie-0.6
 
-**neural-model** · by exla-ai · unknown (pi0-style) params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-01 · early
+**neural-model** · by exla-ai · unknown (pi0-style) params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2026-01 · active
 
 - **What it does:** A community pi0-style policy with RL-from-experience (RECAP) training, shown on the ALOHA sim transfer-cube task.
 - **Good at:** An example of applying reinforcement learning on top of a VLA.

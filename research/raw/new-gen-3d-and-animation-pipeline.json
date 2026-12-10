@@ -532,7 +532,7 @@
      "org": "czvvd (community / academic)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.1,
      "runs_on": [
       "nvidia"
      ],
@@ -788,7 +788,7 @@
      "org": "Peng Li et al. (HKUST)",
      "kind": "neural-model",
      "params": "SD-based, 512 px six views",
-     "footprint_gb": null,
+     "footprint_gb": 2.3,
      "runs_on": [
       "nvidia"
      ],
@@ -1094,7 +1094,7 @@
      "org": "mlx-community",
      "kind": "neural-model",
      "params": "bf16 MLX conversion",
-     "footprint_gb": null,
+     "footprint_gb": 9.4,
      "runs_on": [
       "apple"
      ],

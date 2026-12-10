@@ -1,6 +1,6 @@
 # Small-model cascades and escalation (answer cheaply, escalate on low confidence)
 
-*Family: [Agents & safety](README.md) · 5 entries · maturity: research · researched 2026-12-05*
+*Family: [Agents & safety](README.md) · 5 entries · maturity: research-only · researched 2026-12-05*
 
 Run a small model first, check its answer with a confidence signal (token probabilities, stated confidence, self-check, a test or a verifier) and pass the query to a bigger local model only when the check fails. Unlike a router, which picks a model before answering, a cascade looks at the answer first.
 

@@ -1,6 +1,6 @@
 # Mid-size vision-language models
 
-*Family: [Mid-size single-job LLMs](README.md) · 2 entries · maturity: Mature at 30B, with several families. · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 2 entries · maturity: mature · researched 2026-12-02*
 
 General image-plus-text models in the 20-32B class that run locally.
 

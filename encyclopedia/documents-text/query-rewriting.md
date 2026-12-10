@@ -22,7 +22,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 | [IBM Granite 3.2 8B aLoRA RAG query-rewrite](#ibm-granite-32-8b-alora-rag-query-rewrite) | neural-model | 5.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | maintained |
 | [Mozilla query-intent-detection (MobileBERT)](#mozilla-query-intent-detection-mobilebert) | neural-model | 0.2 GB | ≤16 GB | cpu, phone, browser | Apache-2.0 | active |
 | [QMD query-expansion models (tobil)](#qmd-query-expansion-models-tobil) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT (GGUF repo); QMD tool MIT | active |
-| [qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)](#qmd-query-expansion-language-variants-japanese-russian-qwen35-2b-lfm25) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (Russian); varies | moving-fast |
+| [qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)](#qmd-query-expansion-language-variants-japanese-russian-qwen35-2b-lfm25) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (Russian); varies | active |
 | [Qwen2.5-7B query rewriters (caraman)](#qwen25-7b-query-rewriters-caraman) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [RM3 pseudo-relevance feedback (Anserini and Pyserini)](#rm3-pseudo-relevance-feedback-anserini-and-pyserini) | classical-method | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | active |
 | [SPLADE and Splade_PP (learned sparse expansion)](#splade-and-splade_pp-learned-sparse-expansion) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-SA-4.0 (Naver, non-commercial); Qdrant/Splade_PP_en_v1 Apache-2.0 | maintained |
@@ -86,7 +86,7 @@ No standard small query-rewriting model with a published evaluation and a permis
 
 ### qmd-query-expansion language variants (Japanese, Russian, Qwen3.5-2B, LFM2.5)
 
-**neural-model** · by community · 1.2B to 2B params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (Russian); varies · released 2026-04 · moving-fast
+**neural-model** · by community · 1.2B to 2B params · needs about 1.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 (Russian); varies · released 2026-04 · active
 
 - **What it does:** Community re-trainings of the QMD query-expansion recipe for other languages and bases (adsholoko ja, AGmind ru, Qwen3.5-2B GGUF, LFM2.5-1.2B).
 - **Good at:** Show the recipe is being cloned; small and local.

@@ -20,7 +20,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 |---|---|---|---|---|---|---|
 | [CatVTON (and CatVTON-MaskFree)](#catvton-and-catvton-maskfree) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [FASHN VTON v1.5](#fashn-vton-v15) | neural-model | 8 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
-| [FastFit](#fastfit) | neural-model | ? | ? | nvidia | FastFit Non-Commercial License (commercial use needs a request to LavieAI) | maintained |
+| [FastFit](#fastfit) | neural-model | 2 GB | ≤16 GB | nvidia | FastFit Non-Commercial License (commercial use needs a request to LavieAI) | maintained |
 | [FLUX.2 klein try-on LoRAs (fal 9B, xocialize 4B)](#flux2-klein-try-on-loras-fal-9b-xocialize-4b) | neural-model | ? | ? | nvidia | Apache-2.0 for both LoRAs; the 4B base is Apache-2.0, check the 9B base terms separately | active |
 | [Mobile-VTON](#mobile-vton) | neural-model | ? | ? | phone | CC-BY-NC-SA-4.0 (non-commercial) | active |
 | [CatVTON-FLUX](#catvton-flux) | neural-model | 10 GB | ≤16 GB | nvidia, apple | CC-BY-NC-2.0 on the fine-tune plus the FLUX.1-dev non-commercial licence | stale |
@@ -62,7 +62,7 @@ Few commercially usable options: most dedicated models are non-commercial, so Ap
 
 ### FastFit
 
-**neural-model** · by Zheng Chong et al., supported by LavieAI · SD1.5 inpainting based (exact total not stated) params · memory need unknown · runs on nvidia · licence: FastFit Non-Commercial License (commercial use needs a request to LavieAI) · released 2025-07 · maintained
+**neural-model** · by Zheng Chong et al., supported by LavieAI · SD1.5 inpainting based (exact total not stated) params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: FastFit Non-Commercial License (commercial use needs a request to LavieAI) · released 2025-07 · maintained
 
 - **What it does:** Multi-reference try-on: dress one person in several items (tops, bottoms, dresses, shoes, bags) at once, with a reference KV cache so garment features are computed once and reused across denoising steps. Comes with the 28K-sample DressCode-MR dataset and a ComfyUI workflow.
 - **Good at:** Several garments and accessories in one pass; the cache makes repeated outfits cheaper.

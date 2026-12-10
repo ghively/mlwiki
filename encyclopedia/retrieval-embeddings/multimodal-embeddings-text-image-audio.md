@@ -23,7 +23,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 | [EmbeddingGemma 2 (full multimodal)](#embeddinggemma-2-full-multimodal) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser, npu | Apache-2.0 | active |
 | [granite-embedding-748m-vision-r2](#granite-embedding-748m-vision-r2) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | active |
 | [jina-embeddings-v5-omni (nano / small)](#jina-embeddings-v5-omni-nano--small) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-4.0 (non-commercial; contact vendor for commercial use) | active |
-| [LAION-CLAP (htsat-fused, larger_clap)](#laion-clap-htsat-fused-larger_clap) | neural-model | ? | ? | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
+| [LAION-CLAP (htsat-fused, larger_clap)](#laion-clap-htsat-fused-larger_clap) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
 | [LCO-Embedding-Omni (3B / 7B, 2605 update)](#lco-embedding-omni-3b--7b-2605-update) | neural-model | 9.4 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
 | [Mistral Multimodal Embed 1B (Clipstral)](#mistral-multimodal-embed-1b-clipstral) | neural-model | 2.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [MobileCLIP / MobileCLIP2](#mobileclip--mobileclip2) | neural-model | ? | ? | phone, apple, cpu, nvidia, browser | Apple Machine Learning Research Model licence (check terms before commercial use) | maintained |
@@ -107,7 +107,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 
 ### LAION-CLAP (htsat-fused, larger_clap)
 
-**neural-model** · by LAION · ~150M-190M params · memory need unknown · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2023-02 · maintained
+**neural-model** · by LAION · ~150M-190M params · needs about 0.8 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2023-02 · maintained
 
 - **What it does:** The long-standing open audio-text contrastive model for music and general sounds, with music and speech specialised variants.
 - **Good at:** Text-to-audio search, zero-shot tagging, Transformers.js build.

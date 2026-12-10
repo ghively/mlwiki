@@ -26,7 +26,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 | [IBM Granite Guardian 3.2 3B-A800M](#ibm-granite-guardian-32-3b-a800m) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [IBM granite-guardian-hap-125m](#ibm-granite-guardian-hap-125m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [IBM granite-guardian-hap-38m](#ibm-granite-guardian-hap-38m) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
-| [Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)](#japanese-toxicity-classifiers-tsubu-ai-modernbert-ja-70m-and-130m-japan-opendata-ja-toxicity-guard) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) | early |
+| [Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)](#japanese-toxicity-classifiers-tsubu-ai-modernbert-ja-70m-and-130m-japan-opendata-ja-toxicity-guard) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) | active |
 | [KoalaAI Text-Moderation](#koalaai-text-moderation) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL | maintained |
 | [LDNOOBW and Surge profanity word lists](#ldnoobw-and-surge-profanity-word-lists) | classical-method | 10 MB | ≤16 GB | cpu, mcu, browser | CC-BY-4.0 (LDNOOBW) | maintained |
 | [Llama Guard 3 1B and ShieldGemma 2B](#llama-guard-3-1b-and-shieldgemma-2b) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, phone | Llama 3.2 licence (gated) and Gemma terms (gated) | maintained |
@@ -34,7 +34,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 | [Qwen3Guard (Gen 0.6B, 4B and Stream 0.6B)](#qwen3guard-gen-06b-4b-and-stream-06b) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, amd | Apache-2.0 | active |
 | [Roblox voice-safety-classifier (v1 to v3)](#roblox-voice-safety-classifier-v1-to-v3) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (v3) | active |
 | [s-nlp roberta_toxicity_classifier and textdetox classifiers](#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | OpenRAIL++ (use restrictions apply) | maintained |
-| [Tamarillo toxicity-safety-guard (tiny-en, small, base)](#tamarillo-toxicity-safety-guard-tiny-en-small-base) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [Tamarillo toxicity-safety-guard (tiny-en, small, base)](#tamarillo-toxicity-safety-guard-tiny-en-small-base) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [unitary multilingual-toxic-xlm-roberta and citizenlab multilingual DistilBERT](#unitary-multilingual-toxic-xlm-roberta-and-citizenlab-multilingual-distilbert) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 (unitary); CitizenLab undeclared on the Hub | maintained |
 | [better_profanity](#better_profanity) | library | 50 MB | ≤16 GB | cpu | MIT | stale |
 | [Hate-speech and offensive-language classifiers (facebook, cardiffnlp, HateXplain, ToxiGen)](#hate-speech-and-offensive-language-classifiers-facebook-cardiffnlp-hatexplain-toxigen) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | varies: Apache-2.0 for HateXplain, others undeclared | stale |
@@ -149,7 +149,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 
 ### Japanese toxicity classifiers (tsubu-ai ModernBERT-ja 70m and 130m, japan-opendata ja-toxicity-guard)
 
-**neural-model** · by community · 70M to 130M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) · released 2026-11 · early
+**neural-model** · by community · 70M to 130M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata) · released 2026-11 · active
 
 - **What it does:** Fresh Japanese-language toxicity encoders fine-tuned from ModernBERT-ja and Tohoku BERT.
 - **Good at:** Fills a gap for Japanese moderation on CPU.
@@ -247,7 +247,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 
 ### Tamarillo toxicity-safety-guard (tiny-en, small, base)
 
-**neural-model** · by Tamarillo (community) · ~140M (small, on mmBERT-small) params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · early
+**neural-model** · by Tamarillo (community) · ~140M (small, on mmBERT-small) params · needs about 0.6 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Toxicity and safety classifiers in three sizes; the small one is built on the multilingual mmBERT-small encoder.
 - **Good at:** Size ladder lets you pick CPU-friendly speed.

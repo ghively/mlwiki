@@ -20,7 +20,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 |---|---|---|---|---|---|---|
 | [Chat-Titles-230M](#chat-titles-230m) | neural-model | 0.3 GB | ≤16 GB | cpu, phone, nvidia, apple | Apache-2.0 declared on the fine-tune; base LFM2.5 licence is listed as other | active |
 | [Extractive and heuristic titling (first-line truncation, KeyBERT, YAKE, c-TF-IDF)](#extractive-and-heuristic-titling-first-line-truncation-keybert-yake-c-tf-idf) | classical-method | 50 MB | ≤16 GB | cpu, mcu, browser | varies by library | active |
-| [LFM2.5-230M OpenCode Title Generator](#lfm25-230m-opencode-title-generator) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | other (see card) | early |
+| [LFM2.5-230M OpenCode Title Generator](#lfm25-230m-opencode-title-generator) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | other (see card) | active |
 | [Mozilla smart-tab-topic](#mozilla-smart-tab-topic) | neural-model | 0.2 GB | ≤16 GB | browser, cpu, phone | MPL-2.0 | active |
 | [Open WebUI task model (chat titles and tags)](#open-webui-task-model-chat-titles-and-tags) | tool-app | 0.5 GB | ≤16 GB | cpu, nvidia, apple, amd | custom open licence (GitHub reports no single SPDX id) | active |
 | [openwebui-title-generator-270m](#openwebui-title-generator-270m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Gemma terms | maintained |
@@ -60,7 +60,7 @@ Few dedicated chat-title models and no shared evaluation; most are one-person fi
 
 ### LFM2.5-230M OpenCode Title Generator
 
-**neural-model** · by kth8 (community) · 230M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: other (see card) · released 2026-09 · early
+**neural-model** · by kth8 (community) · 230M params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: other (see card) · released 2026-09 · active
 
 - **What it does:** 230M Liquid LFM2.5 fine-tune for generating session titles in the OpenCode coding agent, with GGUF builds.
 - **Good at:** Tiny task-specific title writer.

@@ -18,7 +18,7 @@ No independently validated open model for breathing, fall detection or pose; no 
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [CSI-BERT2](#csi-bert2) | neural-model | ? | ? | cpu, nvidia | unknown (check card) | maintained |
+| [CSI-BERT2](#csi-bert2) | neural-model | 30 MB | ≤16 GB | cpu, nvidia | unknown (check card) | maintained |
 | [CSIKit](#csikit) | library | 0.2 GB | ≤16 GB | cpu | MIT | active |
 | [ESPectre](#espectre) | library | 0 MB | ≤16 GB | mcu | GPL-3.0 (commercial licence also offered) | active |
 | [Espressif esp-csi](#espressif-esp-csi) | library | 0 MB | ≤16 GB | mcu | Apache-2.0 | maintained |
@@ -34,7 +34,7 @@ No independently validated open model for breathing, fall detection or pose; no 
 
 ### CSI-BERT2
 
-**neural-model** · by RS2002 (academic) · unknown (BERT-style) params · memory need unknown · runs on cpu, nvidia · licence: unknown (check card) · released 2025-08 · maintained
+**neural-model** · by RS2002 (academic) · unknown (BERT-style) params · needs about 30 MB of memory (estimate) · runs on cpu, nvidia · licence: unknown (check card) · released 2025-08 · maintained
 
 - **What it does:** A BERT-style model for Wi-Fi CSI sequences hosted on Hugging Face with a linked arXiv paper; one of the few CSI checkpoints on the Hub.
 - **Good at:** Pretrained sequence representation experiments on CSI data.

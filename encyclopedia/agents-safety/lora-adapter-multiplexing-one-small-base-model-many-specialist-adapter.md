@@ -1,6 +1,6 @@
 # LoRA adapter multiplexing (one small base model, many specialist adapters)
 
-*Family: [Agents & safety](README.md) · 8 entries · maturity: growing · researched 2026-12-05*
+*Family: [Agents & safety](README.md) · 8 entries · maturity: moving-fast · researched 2026-12-05*
 
 Keep one small base model in memory and attach or switch small LoRA adapter files, one per task, so a single model acts as many specialists. Memory cost is the base plus a small adapter per task instead of a full model per task.
 

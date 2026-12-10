@@ -20,13 +20,13 @@ No open model that edits the original waveform in place; cover and repaint regen
 |---|---|---|---|---|---|---|
 | [ACE-Step 1.5](#ace-step-15) | neural-model | 4 GB | ≤16 GB | nvidia, amd, apple, cpu | MIT | active |
 | [ACE-Step 1.5 XL (4B DiT)](#ace-step-15-xl-4b-dit) | neural-model | 12 GB | ≤16 GB | nvidia, amd, apple | MIT | active |
-| [MuLaCover](#mulacover) | neural-model | ? | ? | nvidia | weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 | active |
+| [MuLaCover](#mulacover) | neural-model | 10.5 GB | ≤16 GB | nvidia | weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 | active |
 | [RVC (Retrieval-based Voice Conversion) and Applio](#rvc-retrieval-based-voice-conversion-and-applio) | tool-app | ? | ? | nvidia, amd, apple, cpu | MIT | active |
 | [Seed-VC](#seed-vc) | neural-model | ? | ? | nvidia, apple | GPL-3.0 | active |
 | [Ultimate Vocal Remover and Demucs](#ultimate-vocal-remover-and-demucs) | tool-app | ? | ? | nvidia, amd, apple, cpu | MIT | maintained |
 | [YuE2-3B](#yue2-3b) | neural-model | 11 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 weights with creator permission (companies need a licence); Apache-2.0 code | active |
 | [ACE-Step v1 (3.5B)](#ace-step-v1-35b) | neural-model | ? | ? | nvidia, apple | Apache-2.0 | superseded |
-| [MusicGen Melody](#musicgen-melody) | neural-model | ? | ? | nvidia, cpu | CC-BY-NC-4.0 | superseded |
+| [MusicGen Melody](#musicgen-melody) | neural-model | 7.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 | superseded |
 | [YuE (v1, with exllamav2)](#yue-v1-with-exllamav2) | neural-model | 8 GB | ≤16 GB | nvidia | see the YuE-v1 branch of the repo | superseded |
 
 ## Entries
@@ -60,7 +60,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 
 ### MuLaCover
 
-**neural-model** · by HeartMuLa · 4B params · memory need unknown · runs on nvidia · licence: weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 · released 2026-09 · active
+**neural-model** · by HeartMuLa · 4B params · needs about 10.5 GB of memory (estimate) · runs on nvidia · licence: weights CC-BY-NC-4.0 plus MODEL_LICENSE (commercial use needs written permission); code Apache-2.0 · released 2026-09 · active
 
 - **What it does:** Cover and remix generation from reference audio or from melody and chord MIDI, with new lyrics and a style description. Reference audio is transcribed (melody, harmony, optional drums) rather than copied frame by frame.
 - **Good at:** Changing genre, instrumentation, mood or lyrics while keeping the tune.
@@ -134,7 +134,7 @@ No open model that edits the original waveform in place; cover and repaint regen
 
 ### MusicGen Melody
 
-**neural-model** · by Meta AudioCraft · 1.5B params · memory need unknown · runs on nvidia, cpu · licence: CC-BY-NC-4.0 · released 2023-06 · superseded
+**neural-model** · by Meta AudioCraft · 1.5B params · needs about 7.5 GB of memory (estimate) · runs on nvidia, cpu · licence: CC-BY-NC-4.0 · released 2023-06 · superseded
 
 - **What it does:** Text-to-music model that also takes a reference melody (from audio) and re-renders it in a prompted style, the earliest widely used open way to remix a tune.
 - **Good at:** Small, easy to run, melody conditioning.

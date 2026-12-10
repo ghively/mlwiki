@@ -1,6 +1,6 @@
 # Synthetic training data generation for language models (distilabel, DataDreamer, Bonito)
 
-*Family: [Documents & text](README.md) · 6 entries · maturity: growing · researched 2026-12-05*
+*Family: [Documents & text](README.md) · 6 entries · maturity: moving-fast · researched 2026-12-05*
 
 Tools and small models that use an LLM, which can be a local one, to write instruction, Q&A, preference or classification examples, usually to fine-tune a smaller model.
 

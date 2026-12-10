@@ -18,7 +18,7 @@ Few open streaming models support more than about 35 languages with stable parti
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Audio8 ASR Infinite](#audio8-asr-infinite) | neural-model | 9 GB | ≤16 GB | nvidia | Apache-2.0 | early |
+| [Audio8 ASR Infinite](#audio8-asr-infinite) | neural-model | 9 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Confucius4-R2T2](#confucius4-r2t2) | neural-model | 5 GB | ≤16 GB | nvidia | NetEase Model Use License Agreement (custom; code Apache-2.0) | active |
 | [FunASR toolkit](#funasr-toolkit) | library | 0.5 GB | ≤16 GB | cpu, nvidia | MIT (code); models carry the FunASR model licence | active |
 | [Kyutai STT 1B (en/fr)](#kyutai-stt-1b-enfr) | neural-model | 3 GB | ≤16 GB | nvidia, apple, browser | CC-BY-4.0 | maintained |
@@ -35,7 +35,7 @@ Few open streaming models support more than about 35 languages with stable parti
 
 ### Audio8 ASR Infinite
 
-**neural-model** · by Edge0 · 4B params · needs about 9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-09 · early
+**neural-model** · by Edge0 · 4B params · needs about 9 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-09 · active
 
 - **What it does:** A native streaming Chinese and English recognizer with selectable latency (240-560 ms) and a rolling KV cache so memory stays constant on endless audio.
 - **Good at:** Designed for 24/7 captioning without drift; semantic VAD that tells thinking pauses from end of turn.

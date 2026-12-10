@@ -3089,7 +3089,7 @@
      "org": "GRAAL Research (Laval / Polytechnique Montreal)",
      "kind": "neural-model",
      "params": "seq2seq; FastText model 9.6M parameters on the Hub, Model2Vec 8M tiny",
-     "footprint_gb": null,
+     "footprint_gb": 0.05,
      "runs_on": [
       "cpu",
       "nvidia"

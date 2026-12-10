@@ -37,9 +37,9 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 | [TripoSR](#triposr) | neural-model | 6 GB | ≤16 GB | nvidia, cpu, apple | MIT | maintained |
 | [Hi3DGen / Stable3DGen (normal bridging)](#hi3dgen--stable3dgen-normal-bridging) | neural-model | ? | ? | nvidia | MIT | stale |
 | [InstantMesh](#instantmesh) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
-| [LGM and Wonder3D (earlier generation)](#lgm-and-wonder3d-earlier-generation) | neural-model | ? | ? | nvidia | MIT (LGM); MIT code but AGPL-3.0 on the Hub weights (Wonder3D) | superseded |
+| [LGM and Wonder3D (earlier generation)](#lgm-and-wonder3d-earlier-generation) | neural-model | 2 GB | ≤16 GB | nvidia | MIT (LGM); MIT code but AGPL-3.0 on the Hub weights (Wonder3D) | superseded |
 | [OpenLRM (mix-large-1.1)](#openlrm-mix-large-11) | neural-model | 3 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | stale |
-| [Stable Fast 3D (SF3D) and SPAR3D](#stable-fast-3d-sf3d-and-spar3d) | neural-model | ? | ? | nvidia, apple | Stability AI Community License (free under a revenue threshold); weights gated | stale |
+| [Stable Fast 3D (SF3D) and SPAR3D](#stable-fast-3d-sf3d-and-spar3d) | neural-model | 4.8 GB | ≤16 GB | nvidia, apple | Stability AI Community License (free under a revenue threshold); weights gated | stale |
 | [Unique3D (multi-view diffuser)](#unique3d-multi-view-diffuser) | neural-model | 8 GB | ≤16 GB | nvidia | MIT (diffusers port) | stale |
 | [Zero123++ (v1.2)](#zero123-v12) | neural-model | 6 GB | ≤16 GB | nvidia | Not stated on the Hub card (check repo) | stale |
 
@@ -285,7 +285,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 
 ### LGM and Wonder3D (earlier generation)
 
-**neural-model** · by ashawkey / xxlong0 · 0.4B (LGM) / about 1B (Wonder3D) params · memory need unknown · runs on nvidia · licence: MIT (LGM); MIT code but AGPL-3.0 on the Hub weights (Wonder3D) · released 2023-10 · superseded
+**neural-model** · by ashawkey / xxlong0 · 0.4B (LGM) / about 1B (Wonder3D) params · needs about 2 GB of memory (estimate) · runs on nvidia · licence: MIT (LGM); MIT code but AGPL-3.0 on the Hub weights (Wonder3D) · released 2023-10 · superseded
 
 - **What it does:** Earlier multi-view or Gaussian-splat single-image methods (Large Multi-View Gaussian Model, Wonder3D cross-domain diffusion).
 - **Good at:** Gaussian output (LGM) and normal+colour views (Wonder3D) for research.
@@ -307,7 +307,7 @@ No open model yet produces game-ready topology, clean UVs and reliable textures 
 
 ### Stable Fast 3D (SF3D) and SPAR3D
 
-**neural-model** · by Stability AI · 1.0B (SF3D) / 2.0B (SPAR3D) params · memory need unknown · runs on nvidia, apple · licence: Stability AI Community License (free under a revenue threshold); weights gated · released 2024-07 · stale
+**neural-model** · by Stability AI · 1.0B (SF3D) / 2.0B (SPAR3D) params · needs about 4.8 GB of memory (estimate) · runs on nvidia, apple · licence: Stability AI Community License (free under a revenue threshold); weights gated · released 2024-07 · stale
 
 - **What it does:** Fast feed-forward mesh generators: SF3D gives UV-unwrapped textured meshes with lighting separated out; SPAR3D adds a point-cloud stage for edit-before-mesh control.
 - **Good at:** UV-unwrapped, textured output in seconds; SF3D has over 1,600 Hub likes.

@@ -36,7 +36,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 | [Pipecat](#pipecat) | library | ? | ? | cpu, nvidia, apple | BSD-2-Clause | active |
 | [Qwen2.5-Omni (3B and 7B)](#qwen25-omni-3b-and-7b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | 7B Apache-2.0; 3B Qwen Research licence (non-commercial) | maintained |
 | [Sophon-Realtime-4B-Flash](#sophon-realtime-4b-flash) | neural-model | 16 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
-| [Step-Audio 2 mini](#step-audio-2-mini) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
+| [Step-Audio 2 mini](#step-audio-2-mini) | neural-model | 20 GB | 32 GB class | nvidia | Apache-2.0 | maintained |
 | [Step-Audio-2-mini (bf16)](#step-audio-2-mini-bf16) | neural-model | 17 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [Step-Audio-R1 (33B, 4-bit estimate)](#step-audio-r1-33b-4-bit-estimate) | neural-model | 21 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [Ultravox v0.5 (Llama-3.2-1B)](#ultravox-v05-llama-32-1b) | neural-model | 3 GB | ≤16 GB | nvidia, cpu, apple | MIT | maintained |
@@ -44,7 +44,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 | [Gemma 3n E2B / E4B](#gemma-3n-e2b--e4b) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, apple, phone | Gemma terms | superseded |
 | [GLM-4-Voice-9B](#glm-4-voice-9b) | neural-model | 8 GB | ≤16 GB | nvidia | GLM-4 licence (repo Apache-2.0) | stale |
 | [Hertz-dev](#hertz-dev) | neural-model | ? | ? | nvidia | Apache-2.0 | stale |
-| [Kimi-Audio-7B-Instruct](#kimi-audio-7b-instruct) | neural-model | ? | ? | nvidia | MIT | stale |
+| [Kimi-Audio-7B-Instruct](#kimi-audio-7b-instruct) | neural-model | 23.4 GB | 32 GB class | nvidia | MIT | stale |
 | [LLaMA-Omni (Llama-3.1-8B-Omni, bf16)](#llama-omni-llama-31-8b-omni-bf16) | neural-model | 18 GB | 32 GB class | nvidia | other (see repo) | stale |
 | [LLaMA-Omni / LLaMA-Omni2](#llama-omni--llama-omni2) | neural-model | 2 GB | ≤16 GB | nvidia | Apache-2.0 for the original code; check each LLaMA-Omni2 card | stale |
 | [Mini-Omni2](#mini-omni2) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT | stale |
@@ -296,7 +296,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 
 ### Step-Audio 2 mini
 
-**neural-model** · by StepFun · 8.3B params · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-08 · maintained
+**neural-model** · by StepFun · 8.3B params · needs about 20 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025-08 · maintained
 
 - **What it does:** An end-to-end audio model for speech understanding and spoken conversation with tool calling and a thinking variant. Footprint is unclear: bf16 is about 17 GB and no widely used quantized build was found.
 - **Good at:** Open Apache weights with audio understanding, speech conversation and tool use.
@@ -394,7 +394,7 @@ No small (under 16 GB) full-duplex model is both capable and ready to use as a l
 
 ### Kimi-Audio-7B-Instruct
 
-**neural-model** · by Moonshot AI · 9.8B params · memory need unknown · runs on nvidia · licence: MIT · released 2025-04 · stale
+**neural-model** · by Moonshot AI · 9.8B params · needs about 23.4 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-04 · stale
 
 - **What it does:** An audio foundation model for speech recognition, audio understanding and speech conversation built on a Qwen2.5-7B core. No widely used quantized build exists, so the practical footprint is unclear.
 - **Good at:** MIT licence and broad audio task coverage.

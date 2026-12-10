@@ -19,7 +19,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [CubePart](#cubepart) | neural-model | ? | ? | nvidia | OpenRAIL | active |
-| [HoloPart](#holopart) | neural-model | ? | ? | nvidia | MIT | maintained |
+| [HoloPart](#holopart) | neural-model | 3.9 GB | ≤16 GB | nvidia | MIT | maintained |
 | [Hunyuan3D-Part (P3-SAM and X-Part)](#hunyuan3d-part-p3-sam-and-x-part) | neural-model | ? | ? | nvidia | not stated on the HF card (repo licence listed as other) | maintained |
 | [MeshAxiom-Base](#meshaxiom-base) | neural-model | ? | ? | nvidia, amd | code Apache-2.0; no separate public licence for the weights; DINOv3 tensors under Meta's licence | active |
 | [MeshCoder](#meshcoder) | neural-model | ? | ? | nvidia | CC-BY-NC-SA-4.0 (HF card); repo lists MIT | maintained |
@@ -52,7 +52,7 @@ No open artist-quality mesh generator handles full-complexity assets (face count
 
 ### HoloPart
 
-**neural-model** · by VAST-AI Research · 1.6B params · memory need unknown · runs on nvidia · licence: MIT · released 2025-04 · maintained
+**neural-model** · by VAST-AI Research · 1.6B params · needs about 3.9 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2025-04 · maintained
 
 - **What it does:** Generative 3D part amodal segmentation: given a mesh and a face mask, it completes each segmented part into a full closed part including hidden interior surfaces.
 - **Good at:** Decomposing an existing shape into complete, editable parts.

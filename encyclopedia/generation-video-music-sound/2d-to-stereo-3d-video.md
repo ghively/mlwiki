@@ -25,7 +25,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 | [DepthCrafter](#depthcrafter) | neural-model | 12 GB | ≤16 GB | nvidia | Tencent custom licence ('other' on the Hub) | maintained |
 | [FFmpeg stereo3d / v360 filters](#ffmpeg-stereo3d--v360-filters) | classical-method | 0.5 GB | ≤16 GB | cpu | LGPL/GPL | maintained |
 | [iw3 (nunif)](#iw3-nunif) | tool-app | 4 GB | ≤16 GB | nvidia, apple, cpu, amd | MIT (PyAV wheels may make binaries GPL) | active |
-| [StereoCrafter](#stereocrafter) | neural-model | ? | ? | nvidia | Tencent ARC custom licence ('other' on the Hub) | maintained |
+| [StereoCrafter](#stereocrafter) | neural-model | 3.7 GB | ≤16 GB | nvidia | Tencent ARC custom licence ('other' on the Hub) | maintained |
 | [StereoPilot](#stereopilot) | neural-model | ? | ? | nvidia | MIT | active |
 | [StereoSpace](#stereospace) | neural-model | 8 GB | ≤16 GB | nvidia | CreativeML OpenRAIL-M | active |
 | [Video Depth Anything](#video-depth-anything) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (Small); CC-BY-NC-4.0 (Base, Large) | maintained |
@@ -115,7 +115,7 @@ No open feed-forward converter that runs in real time at 16 GB with clean disocc
 
 ### StereoCrafter
 
-**neural-model** · by Tencent ARC · SVD-based inpainting (about 1.5B) plus DepthCrafter params · memory need unknown · runs on nvidia · licence: Tencent ARC custom licence ('other' on the Hub) · released 2024-09 · maintained
+**neural-model** · by Tencent ARC · SVD-based inpainting (about 1.5B) plus DepthCrafter params · needs about 3.7 GB of memory (estimate) · runs on nvidia · licence: Tencent ARC custom licence ('other' on the Hub) · released 2024-09 · maintained
 
 - **What it does:** A two-step pipeline: DepthCrafter depth, forward-splat to the second eye, then a video-diffusion inpainting model fills disoccluded regions; a v2 (17B, 17 GB at fp8) exists but does not fit 16 GB.
 - **Good at:** Cleaner disocclusion inpainting than classical warping, designed for full-length movie conversion, community GUIs and ComfyUI nodes.

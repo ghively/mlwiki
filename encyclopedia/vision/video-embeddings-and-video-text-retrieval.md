@@ -18,7 +18,7 @@ Few small, permissively licensed PyTorch-native video encoders with long-clip su
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Cosmos-Embed1](#cosmos-embed1) | neural-model | ? | ? | nvidia | NVIDIA Open Model License (commercial use allowed; gated download acceptance) | active |
+| [Cosmos-Embed1](#cosmos-embed1) | neural-model | 2.9 GB | ≤16 GB | nvidia | NVIDIA Open Model License (commercial use allowed; gated download acceptance) | active |
 | [InternVideo2 CLIP / distilled S, B, L](#internvideo2-clip--distilled-s-b-l) | neural-model | 2 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Qwen3-VL-Embedding (2B)](#qwen3-vl-embedding-2b) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [VideoPrism](#videoprism) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 code and weights; other materials CC-BY 4.0 | active |
@@ -30,7 +30,7 @@ Few small, permissively licensed PyTorch-native video encoders with long-clip su
 
 ### Cosmos-Embed1
 
-**neural-model** · by NVIDIA · not stated on the card section read params · memory need unknown · runs on nvidia · licence: NVIDIA Open Model License (commercial use allowed; gated download acceptance) · released 2025-06 · active
+**neural-model** · by NVIDIA · not stated on the card section read params · needs about 2.9 GB of memory (estimate) · runs on nvidia · licence: NVIDIA Open Model License (commercial use allowed; gated download acceptance) · released 2025-06 · active
 
 - **What it does:** Joint video-text embedder for physical AI (driving, robotics), QFormer-based, in 224p, 336p and 448p versions with 256 or 768-dim embeddings; also an anomaly-detection fine-tune.
 - **Good at:** Text-to-video retrieval, inverse video search, semantic dedup and kNN classification on driving and robot footage.

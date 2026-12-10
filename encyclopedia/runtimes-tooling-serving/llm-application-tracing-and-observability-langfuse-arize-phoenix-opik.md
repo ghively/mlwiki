@@ -1,6 +1,6 @@
 # LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 
-*Family: [Runtimes, tooling & serving](README.md) · 7 entries · maturity: growing · researched 2026-12-05*
+*Family: [Runtimes, tooling & serving](README.md) · 7 entries · maturity: moving-fast · researched 2026-12-05*
 
 Records traces of LLM apps and agents (prompts, outputs, tool calls, latency, token use, cost, errors) on a server you run yourself, and adds dashboards, datasets and evaluation on top.
 

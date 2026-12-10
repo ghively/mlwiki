@@ -1183,7 +1183,7 @@
      "org": "RS2002 (academic)",
      "kind": "neural-model",
      "params": "unknown (BERT-style)",
-     "footprint_gb": null,
+     "footprint_gb": 0.03,
      "runs_on": [
       "cpu",
       "nvidia"

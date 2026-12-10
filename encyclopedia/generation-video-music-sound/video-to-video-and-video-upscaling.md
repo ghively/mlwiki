@@ -23,7 +23,7 @@ No open model yet restores very long footage without large system RAM or flicker
 | [FlashVSR v1.1](#flashvsr-v11) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Kandinsky 6.0 VSR 2.0 (distilled 2-step)](#kandinsky-60-vsr-20-distilled-2-step) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | active |
 | [Lanczos / bicubic resampling (FFmpeg scale, libplacebo)](#lanczos--bicubic-resampling-ffmpeg-scale-libplacebo) | classical-method | 1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | LGPL/GPL (FFmpeg); LGPL (libplacebo) | maintained |
-| [Lucy Edit Dev](#lucy-edit-dev) | neural-model | ? | ? | nvidia | Lucy Edit Dev non-commercial licence | maintained |
+| [Lucy Edit Dev](#lucy-edit-dev) | neural-model | 24 GB | 32 GB class | nvidia | Lucy Edit Dev non-commercial licence | maintained |
 | [Open-H3-Regenerate-2K](#open-h3-regenerate-2k) | neural-model | ? | ? | nvidia | Mixed: MiniMax H3 Community License for refiner, VAE and base; other parts under their own licences | active |
 | [Real-ESRGAN (video via ffmpeg / ncnn)](#real-esrgan-video-via-ffmpeg--ncnn) | neural-model | 2 GB | ≤16 GB | nvidia, amd, apple, cpu, phone | BSD-3-Clause | maintained |
 | [ReCamMaster](#recammaster) | neural-model | 12 GB | ≤16 GB | nvidia | MIT (code) / Apache-2.0 (Hub model) | maintained |
@@ -98,7 +98,7 @@ No open model yet restores very long footage without large system RAM or flicker
 
 ### Lucy Edit Dev
 
-**neural-model** · by Decart AI · 5B (Wan2.2 5B base) params · memory need unknown · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-09 · maintained
+**neural-model** · by Decart AI · 5B (Wan2.2 5B base) params · needs about 24 GB of memory (estimate) · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-09 · maintained
 
 - **What it does:** Instruction-guided video editor: give it a clip and a text prompt and it changes outfits, accessories, objects or style while keeping the original motion and composition; 81 frames at 480x832.
 - **Good at:** Clothing and accessory swaps; keeps motion and framing; small 5B backbone so it should fit 16 GB with offload.

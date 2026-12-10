@@ -1327,7 +1327,7 @@
      "org": "NeoQuasar (Tsinghua-linked researchers)",
      "kind": "neural-model",
      "params": "mini, small, base (see card)",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -3303,7 +3303,7 @@
      ],
      "licence": "not stated on card",
      "released": "2026-04",
-     "status": "early",
+     "status": "active",
      "does": "Base 4B diffusion language model from a new lab, with a 31B-A3B preview sibling (MIT) announced in 2026-07.",
      "good_at": "Another from-scratch dLLM at a small size.",
      "weak_at": "Base only; no licence on the 4B card; unverified.",

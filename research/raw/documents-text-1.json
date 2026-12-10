@@ -1570,7 +1570,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "Small from-scratch page-to-Markdown model for printed Spanish and English documents: detects 11 region classes and reads each by type (text, table, LaTeX formula), with optional JSON of boxes and confidence.",
      "good_at": "Fully CPU-runnable at 530 MB with no GPU; own tokenizer and weights.",
      "weak_at": "About 20-30 s per page on 6 threads, no handwriting, no Cyrillic/CJK/Arabic, drops paragraphs on newspapers and colour textbooks, sometimes reads logos as text. Preview, weights may change.",

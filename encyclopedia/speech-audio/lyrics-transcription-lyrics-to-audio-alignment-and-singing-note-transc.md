@@ -19,7 +19,7 @@ No widely packaged open model gives word-level timed lyrics from a full mix acro
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [Basic Pitch (as a sung-note transcriber)](#basic-pitch-as-a-sung-note-transcriber) | neural-model | 0.1 GB | ≤16 GB | cpu, browser, phone | Apache-2.0 | maintained |
-| [HeartTranscriptor-oss](#hearttranscriptor-oss) | neural-model | ? | ? | nvidia, apple, cpu | Apache-2.0 (card) | active |
+| [HeartTranscriptor-oss](#hearttranscriptor-oss) | neural-model | 3.7 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (card) | active |
 | [MakeDiffSinger (dataset pipelines)](#makediffsinger-dataset-pipelines) | tool-app | 1 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
 | [MMS CTC lyrics aligners (torchaudio forced_align and karaoke fine-tunes)](#mms-ctc-lyrics-aligners-torchaudio-forced_align-and-karaoke-fine-tunes) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-NC-SA-4.0 (NextFire Japanese karaoke fine-tune); 'other' (Echora multilingual) | active |
 | [NextFire MMS karaoke aligner (Japanese romaji)](#nextfire-mms-karaoke-aligner-japanese-romaji) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-SA-4.0 | maintained |
@@ -45,7 +45,7 @@ No widely packaged open model gives word-level timed lyrics from a full mix acro
 
 ### HeartTranscriptor-oss
 
-**neural-model** · by MuLa Labs (HeartMuLa) · Whisper-based (size not stated on the card) params · memory need unknown · runs on nvidia, apple, cpu · licence: Apache-2.0 (card) · released 2026-01 · active
+**neural-model** · by MuLa Labs (HeartMuLa) · Whisper-based (size not stated on the card) params · needs about 3.7 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 (card) · released 2026-01 · active
 
 - **What it does:** A Whisper-based model specifically tuned to transcribe lyrics from songs, released with the HeartMuLa song generator and codec; covers Chinese, English, Japanese, Korean and Spanish. A Core ML conversion exists.
 - **Good at:** Lyrics from full songs in five languages, with an openly licensed checkpoint.

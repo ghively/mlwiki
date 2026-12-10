@@ -182,7 +182,7 @@
      "org": "Zheng Chong et al., supported by LavieAI",
      "kind": "neural-model",
      "params": "SD1.5 inpainting based (exact total not stated)",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],

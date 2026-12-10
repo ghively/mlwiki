@@ -26,7 +26,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 | [FinBERT (ProsusAI)](#finbert-prosusai) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple, browser, phone | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [FinGPT](#fingpt) | library | 5 GB | ≤16 GB | nvidia, cpu, apple | MIT | maintained |
 | [Fino1-8B](#fino1-8b) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, apple, amd | Llama 3.1 community licence; gated, research use only | maintained |
-| [Kronos (mini / small / base)](#kronos-mini--small--base) | neural-model | ? | ? | cpu, nvidia, apple | MIT | active |
+| [Kronos (mini / small / base)](#kronos-mini--small--base) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [OpenBB](#openbb) | tool-app | 0.5 GB | ≤16 GB | cpu | see repo LICENSE (GitHub lists 'other') | active |
 | [OVHaiLLM Qwen-Open-Finance-R-8B and Llama-Open-Finance-8B](#ovhaillm-qwen-open-finance-r-8b-and-llama-open-finance-8b) | neural-model | 5.2 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (Qwen version, gated download); Llama 3.1 licence (Llama version) | maintained |
 | [QuantLib](#quantlib) | library | 0.1 GB | ≤16 GB | cpu | QuantLib licence (BSD-style; GitHub lists 'other') | active |
@@ -138,7 +138,7 @@ No Western open finance LLM under 16 GB with a clean permissive licence and rece
 
 ### Kronos (mini / small / base)
 
-**neural-model** · by NeoQuasar (Tsinghua-linked researchers) · mini, small, base (see card) params · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2025-08 · active
+**neural-model** · by NeoQuasar (Tsinghua-linked researchers) · mini, small, base (see card) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT · released 2025-08 · active
 
 - **What it does:** A foundation model for the 'language' of candlesticks: a tokenizer turns OHLCV bars into hierarchical tokens and a decoder-only transformer pre-trained on 12 billion K-line records from 45 exchanges forecasts them zero-shot.
 - **Good at:** Candlestick forecasting experiments and as a base to fine-tune on a market of your own.

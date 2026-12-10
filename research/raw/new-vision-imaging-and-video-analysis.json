@@ -847,7 +847,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "not stated on the card section I read",
-     "footprint_gb": null,
+     "footprint_gb": 2.9,
      "runs_on": [
       "nvidia"
      ],

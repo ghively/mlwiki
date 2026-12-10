@@ -19,7 +19,7 @@ AlphaEarth's weights are not open, so only its precomputed layers can be used; T
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [alphaearth (R package)](#alphaearth-r-package) | library | 1 GB | ≤16 GB | cpu | unspecified on GitHub | active |
-| [alphaearth-embeddings (FAISS search UI)](#alphaearth-embeddings-faiss-search-ui) | tool-app | 2 GB | ≤16 GB | cpu, apple | unspecified on GitHub | early |
+| [alphaearth-embeddings (FAISS search UI)](#alphaearth-embeddings-faiss-search-ui) | tool-app | 2 GB | ≤16 GB | cpu, apple | unspecified on GitHub | active |
 | [Clay v1.5 and Clay training-data embeddings](#clay-v15-and-clay-training-data-embeddings) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 (code and weights); released training-data embeddings ODC-BY | maintained |
 | [Google Satellite Embedding V1 (AlphaEarth Foundations)](#google-satellite-embedding-v1-alphaearth-foundations) | library | ? | ? | cpu | CC-BY 4.0 (dataset only; model is not open) | active |
 | [Major TOM Core-AlphaEarth-Embeddings](#major-tom-core-alphaearth-embeddings) | library | 1 GB | ≤16 GB | cpu | CC-BY-4.0 | maintained |
@@ -44,7 +44,7 @@ AlphaEarth's weights are not open, so only its precomputed layers can be used; T
 
 ### alphaearth-embeddings (FAISS search UI)
 
-**tool-app** · by yagays · needs about 2 GB of memory (estimate) · runs on cpu, apple · licence: unspecified on GitHub · released 2026 · early
+**tool-app** · by yagays · needs about 2 GB of memory (estimate) · runs on cpu, apple · licence: unspecified on GitHub · released 2026 · active
 
 - **What it does:** FAISS kNN similarity search and a small web UI over AlphaEarth embeddings.
 - **Good at:** Shows the 'find similar places' pattern on a laptop.

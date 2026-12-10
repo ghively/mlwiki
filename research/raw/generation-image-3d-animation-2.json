@@ -1878,7 +1878,7 @@
      "org": "VAST-AI Research",
      "kind": "neural-model",
      "params": "1.6B",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "nvidia"
      ],

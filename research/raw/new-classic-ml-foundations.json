@@ -3278,7 +3278,7 @@
      ],
      "licence": "n/a (data standard and algorithms; implementations in pm4py and Rust4PM)",
      "released": "2020",
-     "status": "moving-fast",
+     "status": "active",
      "does": "Extends process mining to events that touch several objects (an order, its items and a delivery) so one log can describe real multi-object processes.",
      "good_at": "Capturing real ERP data without flattening it into one case notion.",
      "weak_at": "Tooling and visualisation are still maturing.",

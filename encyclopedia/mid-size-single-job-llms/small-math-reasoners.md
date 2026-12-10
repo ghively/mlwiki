@@ -40,7 +40,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 | [Qwen3-4B-Thinking-2507](#qwen3-4b-thinking-2507) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Apache-2.0 | maintained |
 | [Qwen3.5-4B (thinking)](#qwen35-4b-thinking) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Apache-2.0 | active |
 | [Qwen3.5-9B (thinking)](#qwen35-9b-thinking) | neural-model | 7 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Apache-2.0 | active |
-| [rStar2-Agent 14B](#rstar2-agent-14b) | neural-model | 9.5 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | research-only |
+| [rStar2-Agent 14B](#rstar2-agent-14b) | neural-model | 9.5 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [Skywork-OR1-32B (Q4_K_M)](#skywork-or1-32b-q4_k_m) | neural-model | 21.5 GB | 32 GB class | nvidia, apple, amd, cpu | see model card | maintained |
 | [SymPy](#sympy) | library | ? | ? | cpu, browser | BSD-3-Clause | active |
 | [Z3 SMT solver](#z3-smt-solver) | classical-method | ? | ? | cpu | MIT | active |
@@ -342,7 +342,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 
 ### rStar2-Agent 14B
 
-**neural-model** · by Microsoft Research (weights by community reproducers) · 14.8B params · needs about 9.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-08 · research-only
+**neural-model** · by Microsoft Research (weights by community reproducers) · 14.8B params · needs about 9.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-08 · active
 
 - **What it does:** 14B model trained with agentic RL to write and run Python while reasoning about maths; the HF repo is a reproduction release, not an official Microsoft upload.
 - **Good at:** Tool-using maths reasoning; shorter chains than plain thinking models.

@@ -21,7 +21,7 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 | [docTR](#doctr) | library | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Falcon-OCR](#falcon-ocr) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Indra OCR](#indra-ocr) | neural-model | 0.2 GB | ≤16 GB | cpu | Code Apache-2.0; model under Datalab OpenRAIL-M style terms (free for research, personal use and qualifying small startups) | active |
-| [Kervyn-OCR-130M-Preview](#kervyn-ocr-130m-preview) | neural-model | 0.6 GB | ≤16 GB | cpu | Apache-2.0 | early |
+| [Kervyn-OCR-130M-Preview](#kervyn-ocr-130m-preview) | neural-model | 0.6 GB | ≤16 GB | cpu | Apache-2.0 | active |
 | [manga-ocr](#manga-ocr) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [OCRia-nano-1 with LiteParse](#ocria-nano-1-with-liteparse) | neural-model | 0.3 GB | ≤16 GB | cpu, browser | OCRia-nano-1 licence (free for research, personal use and orgs under a revenue and funding threshold; not for competing parsers); LiteParse runner is Apache-2.0 | active |
 | [OCRmyPDF](#ocrmypdf) | tool-app | 0.5 GB | ≤16 GB | cpu | MPL-2.0 | active |
@@ -79,7 +79,7 @@ Handwriting, tables and formulas on CPU are still poorly served by tiny models; 
 
 ### Kervyn-OCR-130M-Preview
 
-**neural-model** · by Kervyn-AI · 0.13B (132.5M) params · needs about 0.6 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2026-12 · early
+**neural-model** · by Kervyn-AI · 0.13B (132.5M) params · needs about 0.6 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2026-12 · active
 
 - **What it does:** Small from-scratch page-to-Markdown model for printed Spanish and English documents: detects 11 region classes and reads each by type (text, table, LaTeX formula), with optional JSON of boxes and confidence.
 - **Good at:** Fully CPU-runnable at 530 MB with no GPU; own tokenizer and weights.

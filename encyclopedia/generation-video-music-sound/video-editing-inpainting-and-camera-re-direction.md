@@ -21,8 +21,8 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 | [CamCloneMaster](#camclonemaster) | neural-model | ? | ? | nvidia | not stated on the model card | maintained |
 | [ChronoEdit 14B (fp8)](#chronoedit-14b-fp8) | neural-model | 22 GB | 32 GB class | nvidia, amd | see repo | active |
 | [CLEAR (mask-free video subtitle removal)](#clear-mask-free-video-subtitle-removal) | neural-model | ? | ? | nvidia | Apache-2.0 tag; card says research use and defers to the Wan2.1 community licence | active |
-| [Lucy Edit 1.1 Dev](#lucy-edit-11-dev) | neural-model | ? | ? | nvidia | Lucy Edit Dev non-commercial licence | active |
-| [MiniMax-Remover](#minimax-remover) | neural-model | ? | ? | nvidia | CC-BY-NC-4.0 (non-commercial) | maintained |
+| [Lucy Edit 1.1 Dev](#lucy-edit-11-dev) | neural-model | 24 GB | 32 GB class | nvidia | Lucy Edit Dev non-commercial licence | active |
+| [MiniMax-Remover](#minimax-remover) | neural-model | 2.7 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [OpenCV inpainting (Telea and Navier-Stokes)](#opencv-inpainting-telea-and-navier-stokes) | classical-method | 0.1 GB | ≤16 GB | cpu, mcu, browser | Apache-2.0 (OpenCV) | maintained |
 | [ProPainter](#propainter) | neural-model | 7 GB | ≤16 GB | nvidia | NTU S-Lab License 1.0 (non-commercial) | maintained |
 | [ReCamMaster](#recammaster) | neural-model | ? | ? | nvidia | MIT (code); Apache-2.0 on the HF checkpoint | maintained |
@@ -74,7 +74,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### Lucy Edit 1.1 Dev
 
-**neural-model** · by Decart · 5B (Wan2.2 5B architecture) params · memory need unknown · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-11 · active
+**neural-model** · by Decart · 5B (Wan2.2 5B architecture) params · needs about 24 GB of memory (estimate) · runs on nvidia · licence: Lucy Edit Dev non-commercial licence · released 2025-11 · active
 
 - **What it does:** Open instruction-guided video editor: type an edit such as changing clothing, replacing a character or swapping the scene and it keeps the original motion and composition. GGUF builds and a ComfyUI node exist.
 - **Good at:** Wardrobe, character and scenery changes from plain text, keeping motion.
@@ -86,7 +86,7 @@ No small open model for camera re-direction that matches the closed ones: ReCamM
 
 ### MiniMax-Remover
 
-**neural-model** · by academic (Zi et al.) · simplified video DiT (size not stated) params · memory need unknown · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-05 · maintained
+**neural-model** · by academic (Zi et al.) · simplified video DiT (size not stated) params · needs about 2.7 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-05 · maintained
 
 - **What it does:** Fast video object remover that needs only 6 steps and no classifier-free guidance after distillation; stresses not regenerating the removed object inside the mask.
 - **Good at:** Quick object removal with few sampling steps.

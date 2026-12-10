@@ -28,7 +28,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 | [Nitro-T 0.6B / 1.2B](#nitro-t-06b--12b) | neural-model | 3 GB | ≤16 GB | nvidia, amd | Apache-2.0 | maintained |
 | [NitroFusion2](#nitrofusion2) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Otaku TTI 1.1](#otaku-tti-11) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | CC BY-NC 4.0 | active |
-| [P-JiT 21K (Linum)](#p-jit-21k-linum) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | research-only |
+| [P-JiT 21K (Linum)](#p-jit-21k-linum) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [PRX (Photoroom Experimental)](#prx-photoroom-experimental) | neural-model | 4 GB | ≤16 GB | nvidia | Apache-2.0 with Gemma use restrictions | active |
 | [RD Flow 64](#rd-flow-64) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | RD Flow 64 Model License (non-commercial; outputs yours) | active |
 | [SANA 1.5 / SANA 1.6B](#sana-15--sana-16b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (see cards) | maintained |
@@ -169,7 +169,7 @@ No tiny (<1B) model competes on general prompts with 4-6B models; a reported ter
 
 ### P-JiT 21K (Linum)
 
-**neural-model** · by Linum AI · 2.2B (+Qwen3.5-4B encoder) params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-11 · research-only
+**neural-model** · by Linum AI · 2.2B (+Qwen3.5-4B encoder) params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Pixel-space (no VAE) text-to-image diffusion model trained from scratch for about US$21K of compute on 660M samples, released as a research artefact.
 - **Good at:** Shows how cheaply a decent 1 MP model can be trained, fully open weights and code.

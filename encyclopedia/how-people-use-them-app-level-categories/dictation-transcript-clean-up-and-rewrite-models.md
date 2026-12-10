@@ -18,18 +18,18 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [dictation-cleanup-qwen3.5-4b](#dictation-cleanup-qwen35-4b) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [dictation-cleanup-qwen3.5-4b](#dictation-cleanup-qwen35-4b) | neural-model | 3.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [fullstop-punctuation-multilang-large](#fullstop-punctuation-multilang-large) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
-| [Glimpse C1 2B](#glimpse-c1-2b) | neural-model | ? | ? | apple, nvidia, amd | Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 | active |
+| [Glimpse C1 2B](#glimpse-c1-2b) | neural-model | 4.5 GB | ≤16 GB | apple, nvidia, amd | Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 | active |
 | [Handy (with optional LLM post-processing)](#handy-with-optional-llm-post-processing) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT (name and logo not open) | active |
 | [herald-cleanup-1.7B](#herald-cleanup-17b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [NeMo text processing (inverse text normalization)](#nemo-text-processing-inverse-text-normalization) | classical-method | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [punctuators (punctuation_fullstop_truecase)](#punctuators-punctuation_fullstop_truecase) | neural-model | 1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
-| [qwen3-0.6b-dictation-polish](#qwen3-06b-dictation-polish) | neural-model | 1 GB | ≤16 GB | cpu, phone, apple, nvidia | Apache-2.0 | early |
+| [qwen3-0.6b-dictation-polish](#qwen3-06b-dictation-polish) | neural-model | 1 GB | ≤16 GB | cpu, phone, apple, nvidia | Apache-2.0 | active |
 | [S1-mini](#s1-mini) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 plus a clause that it must keep the name S1-mini by Superwhisper | active |
 | [Sumi](#sumi) | tool-app | ? | ? | apple, nvidia, cpu | GPL-3.0 | active |
 | [Umless-Lite-0.8B (and Umless app)](#umless-lite-08b-and-umless-app) | neural-model | 1 GB | ≤16 GB | cpu, apple, nvidia | Apache-2.0 (bundled Parakeet CC-BY-4.0, Whisper MIT, Qwen Apache-2.0) | active |
-| [utter-dictation-cleanup (Qwen3-1.7B)](#utter-dictation-cleanup-qwen3-17b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [utter-dictation-cleanup (Qwen3-1.7B)](#utter-dictation-cleanup-qwen3-17b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Whispering (Epicenter)](#whispering-epicenter) | tool-app | ? | ? | cpu, apple, nvidia, browser | AGPL-3.0 (parent repository epicenter) | active |
 | [transcription-cleanup-llama3.2-1b](#transcription-cleanup-llama32-1b) | neural-model | 1 GB | ≤16 GB | apple | unknown (not shown on the card) | stale |
 
@@ -37,7 +37,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 ### dictation-cleanup-qwen3.5-4b
 
-**neural-model** · by community (hasanchadaram) · 4B params · needs about 3.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · early
+**neural-model** · by community (hasanchadaram) · 4B params · needs about 3.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Qwen3.5-4B LoRA that edits dictated text: strips fillers, applies self-corrections and spoken punctuation, and formats lists and email bodies while keeping names, numbers and negation.
 - **Good at:** Q4_K_M file about 2.6 GiB; the card is unusually frank about its limits.
@@ -61,7 +61,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 ### Glimpse C1 2B
 
-**neural-model** · by Glimpse · 2B (LoRA on a ternary 2-bit Bonsai base) params · memory need unknown · runs on apple, nvidia, amd · licence: Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 · released 2026-10 · active
+**neural-model** · by Glimpse · 2B (LoRA on a ternary 2-bit Bonsai base) params · needs about 4.5 GB of memory (estimate) · runs on apple, nvidia, amd · licence: Custom Glimpse C1 licence (free in the Glimpse app and for personal use; redistribution, hosting and training on outputs need written permission); base is Apache-2.0 · released 2026-10 · active
 
 - **What it does:** Cleanup adapter that removes false starts, resolves corrections, adds punctuation, handles spoken commands such as bullet lists and follows writing modes from formal email to chat.
 - **Good at:** Very compact ternary base; runs in the Glimpse app on Mac (Metal) and Windows (Vulkan).
@@ -124,7 +124,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 ### qwen3-0.6b-dictation-polish
 
-**neural-model** · by community (liangyue36) · 0.6B params · needs about 1 GB of memory (estimate) · runs on cpu, phone, apple, nvidia · licence: Apache-2.0 · released 2026-11 · early
+**neural-model** · by community (liangyue36) · 0.6B params · needs about 1 GB of memory (estimate) · runs on cpu, phone, apple, nvidia · licence: Apache-2.0 · released 2026-11 · active
 
 - **What it does:** Tiny Qwen3-0.6B text normaliser for Chinese and English dictation output, shipped as GGUF.
 - **Good at:** Smallest of the Qwen-based cleanup models; Chinese plus English.
@@ -172,7 +172,7 @@ No independent, real-speech evaluation of any cleanup model; all cards use synth
 
 ### utter-dictation-cleanup (Qwen3-1.7B)
 
-**neural-model** · by community (hpal007) · 1.7B params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-10 · early
+**neural-model** · by community (hpal007) · 1.7B params · needs about 2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-10 · active
 
 - **What it does:** Qwen3-1.7B fine-tune for speech-to-text cleanup in English and Hindi, shipped as GGUF; also available as an MLX 6-bit build.
 - **Good at:** Includes Hindi; small enough for a laptop.

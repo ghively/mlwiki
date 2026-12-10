@@ -33,7 +33,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 | [Nemotron-Labs-Diffusion (3B, 8B, 14B)](#nemotron-labs-diffusion-3b-8b-14b) | neural-model | 2.5 GB | ≤16 GB | nvidia, cpu | NVIDIA Open Model License | active |
 | [SDAR (1.7B, 4B, 8B, 30B-A3B)](#sdar-17b-4b-8b-30b-a3b) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Stable-DiffCoder-8B-Instruct](#stable-diffcoder-8b-instruct) | neural-model | 5.5 GB | ≤16 GB | nvidia, cpu | MIT | active |
-| [W1-4B-dLLM-Base](#w1-4b-dllm-base) | neural-model | ? | ? | cpu, nvidia, amd, apple | not stated on card | early |
+| [W1-4B-dLLM-Base](#w1-4b-dllm-base) | neural-model | ? | ? | cpu, nvidia, amd, apple | not stated on card | active |
 | [WeDLM-8B-Instruct](#wedlm-8b-instruct) | neural-model | 5.5 GB | ≤16 GB | nvidia | Apache-2.0 (card); GitHub lists 'other' | maintained |
 | [CoDA-1.7B-Instruct](#coda-17b-instruct) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 (non-commercial) | stale |
 
@@ -233,7 +233,7 @@ Mainline llama.cpp and Ollama support is missing or partial, so most 16 GB users
 
 ### W1-4B-dLLM-Base
 
-**neural-model** · by WhaletechAI · 4B params · memory need unknown · runs on cpu, nvidia, amd, apple · licence: not stated on card · released 2026-04 · early
+**neural-model** · by WhaletechAI · 4B params · memory need unknown · runs on cpu, nvidia, amd, apple · licence: not stated on card · released 2026-04 · active
 
 - **What it does:** Base 4B diffusion language model from a new lab, with a 31B-A3B preview sibling (MIT) announced in 2026-07.
 - **Good at:** Another from-scratch dLLM at a small size.

@@ -23,7 +23,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 | [MIDI-3D](#midi-3d) | neural-model | 15 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [PartCrafter (multi-part / multi-object generation)](#partcrafter-multi-part--multi-object-generation) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [SAM 3D Objects](#sam-3d-objects) | neural-model | 16 GB | ≤16 GB | nvidia | SAM Licence (custom; gated on HF) | active |
-| [SAM 3D Objects for Apple silicon (MLX bf16)](#sam-3d-objects-for-apple-silicon-mlx-bf16) | neural-model | ? | ? | apple | SAM Licence | active |
+| [SAM 3D Objects for Apple silicon (MLX bf16)](#sam-3d-objects-for-apple-silicon-mlx-bf16) | neural-model | 9.4 GB | ≤16 GB | apple | SAM Licence | active |
 | [SAM 3D Objects GGUF (sam-3d-objects-ggml)](#sam-3d-objects-gguf-sam-3d-objects-ggml) | neural-model | ? | ? | cpu, nvidia, amd | inherits the SAM Licence for weights | active |
 | [sam3d.cpp](#sam3dcpp) | library | ? | ? | cpu, amd, nvidia | Apache-2.0 for the code; weights not relicensed (SAM Licence) | active |
 | [SceneGen](#scenegen) | neural-model | 16 GB | ≤16 GB | nvidia | MIT | maintained |
@@ -98,7 +98,7 @@ No scene-level model that is both well under 16 GB at full quality and fast; lay
 
 ### SAM 3D Objects for Apple silicon (MLX bf16)
 
-**neural-model** · by mlx-community · bf16 MLX conversion params · memory need unknown · runs on apple · licence: SAM Licence · released 2026-09 · active
+**neural-model** · by mlx-community · bf16 MLX conversion params · needs about 9.4 GB of memory (estimate) · runs on apple · licence: SAM Licence · released 2026-09 · active
 
 - **What it does:** An MLX bf16 conversion of SAM 3D Objects so it can run on Apple-silicon Macs with unified memory.
 - **Good at:** Gives Mac users a route without CUDA.

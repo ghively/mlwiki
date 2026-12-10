@@ -12,7 +12,7 @@
     "Layered aggregation of several local models",
     "Combining specialist fine-tunes by search or merging"
    ],
-   "maturity": "growing",
+   "maturity": "moving-fast",
    "state_of_play": "The best-supported local recipes are cheap ones: sample several times from one small model and vote (self-consistency), or rank samples with a small judge such as PairRM or a 0.6B to 1B Skywork reward model. Hugging Face's search-and-learn packages best-of-N and tree search with a process reward model. Mixture-of-Agents and debate have open reference code, but the official repos call hosted APIs; only a few small community projects run them on local models. A later paper (Self-MoA) reports that mixing different models often lowers average quality compared with aggregating samples from the single best one, which weakens the case for teams of unlike weak models. Weight merging (mergekit, already in the catalog) is the zero-runtime-cost alternative; Model Swarms adds search over merges.",
    "gap": "Almost none of the open code was tested with generators under 4B and a reward model of similar size on laptop-class hardware. The Hugging Face cookbook pairs a 1B generator with an 8B reward model on an A100. I found a paper claiming a 1B model can beat a much larger one with test-time scaling (arXiv 2502.06703) and a Hugging Face blog claim for a 3B vs 70B on math, but those are from the method authors, on math with verifiers, and I found no independent replication that a team of small models beats one larger model on general tasks. I found no practitioner threads on this either.",
    "watch": [
@@ -115,7 +115,7 @@
      ],
      "licence": "unknown",
      "released": "unknown",
-     "status": "unknown",
+     "status": null,
      "does": "Gradio chat app that runs a Mixture-of-Agents setup on local models through MLC. The example config uses small reference models (Qwen2 0.5B and 1.5B, Phi-3 mini) and an 8B aggregator; rounds and models are set in a .env file.",
      "good_at": "A ready local MoA demo that mixes small reference models with one aggregator.",
      "weak_at": "Tiny project (5 commits, 6 stars when read). Licence is only stated as 'the terms of the original MoA repository'. Supported hardware and latest commit date are not given on the page. Footprint is an estimate for the example config.",

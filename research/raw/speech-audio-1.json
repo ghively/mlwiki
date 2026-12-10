@@ -1426,7 +1426,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-09",
-     "status": "early",
+     "status": "active",
      "does": "A native streaming Chinese and English recognizer with selectable latency (240-560 ms) and a rolling KV cache so memory stays constant on endless audio.",
      "good_at": "Designed for 24/7 captioning without drift; semantic VAD that tells thinking pauses from end of turn.",
      "weak_at": "Needs an adapted vLLM build; 4B means about 9 GB; very new with only a few hundred downloads.",

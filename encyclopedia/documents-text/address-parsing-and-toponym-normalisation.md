@@ -19,7 +19,7 @@ No small open model parses addresses well across all scripts and countries; libp
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [address-ner-ru](#address-ner-ru) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
-| [Deepparse](#deepparse) | neural-model | ? | ? | cpu, nvidia | MIT | active |
+| [Deepparse](#deepparse) | neural-model | 50 MB | ≤16 GB | cpu, nvidia | MIT | active |
 | [GeoLM base toponym recognition](#geolm-base-toponym-recognition) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-2.0 (non-commercial) | maintained |
 | [ja-address-ner-v1 and chinese-address-ner](#ja-address-ner-v1-and-chinese-address-ner) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [libpostal](#libpostal) | library | 2 GB | ≤16 GB | cpu | MIT (training data under ODbL and CC-BY) | maintained |
@@ -49,7 +49,7 @@ No small open model parses addresses well across all scripts and countries; libp
 
 ### Deepparse
 
-**neural-model** · by GRAAL Research (Laval / Polytechnique Montreal) · seq2seq; FastText model 9.6M parameters on the Hub, Model2Vec 8M tiny params · memory need unknown · runs on cpu, nvidia · licence: MIT · released 2020 · active
+**neural-model** · by GRAAL Research (Laval / Polytechnique Montreal) · seq2seq; FastText model 9.6M parameters on the Hub, Model2Vec 8M tiny params · needs about 50 MB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2020 · active
 
 - **What it does:** Library that tags address components with a Seq2Seq neural network using FastText, BPEmb or Model2Vec subword embeddings; models were trained on 20 countries, tested zero-shot on 41 others, and can be retrained with new tags.
 - **Good at:** Handles previously unseen address formats; retrainable; MIT; small Model2Vec options.

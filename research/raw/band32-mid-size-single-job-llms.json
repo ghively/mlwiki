@@ -1248,7 +1248,7 @@
     "Image question answering",
     "GUI and chart understanding"
    ],
-   "maturity": "Mature at 30B, with several families.",
+   "maturity": "mature",
    "state_of_play": "Qwen3-VL 32B and 30B-A3B are the in-band vision-language models with official GGUF; Gemma 4 31B and Qwen3.5/3.6 also take image input.",
    "entries": [
     {

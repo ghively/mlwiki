@@ -20,7 +20,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 |---|---|---|---|---|---|---|
 | [bert-tiny-injection-detector](#bert-tiny-injection-detector) | neural-model | 50 MB | ≤16 GB | cpu, browser, mcu | Apache-2.0 | active |
 | [Deterministic tool-call gating (no classifier)](#deterministic-tool-call-gating-no-classifier) | classical-method | <1 MB | ≤16 GB | cpu, mcu, phone, browser | varies by implementation | active |
-| [electra-small-prompt-injection-v1](#electra-small-prompt-injection-v1) | neural-model | 0.1 GB | ≤16 GB | cpu, browser | not stated | early |
+| [electra-small-prompt-injection-v1](#electra-small-prompt-injection-v1) | neural-model | 0.1 GB | ≤16 GB | cpu, browser | not stated | active |
 | [Fortress-XS v1 (Mobius Guard)](#fortress-xs-v1-mobius-guard) | neural-model | 0.2 GB | ≤16 GB | cpu, browser | see model card | active |
 | [Galvanize 3](#galvanize-3) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | not stated on the page seen; base model is Apache-2.0 | active |
 | [hlyn prompt-injection-judge-deberta-70m](#hlyn-prompt-injection-judge-deberta-70m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 (non-commercial, gated) | maintained |
@@ -72,7 +72,7 @@ Almost every open detector is trained and judged on short, flat text; few handle
 
 ### electra-small-prompt-injection-v1
 
-**neural-model** · by DeshwalX · ~14M params · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: not stated · released 2026 · early
+**neural-model** · by DeshwalX · ~14M params · needs about 0.1 GB of memory (estimate) · runs on cpu, browser · licence: not stated · released 2026 · active
 
 - **What it does:** Multi-label ELECTRA-small guard flagging prompt adversarial, prompt harmful, response harmful and response refusal in one pass.
 - **Good at:** Four safety heads in a single tiny forward pass.

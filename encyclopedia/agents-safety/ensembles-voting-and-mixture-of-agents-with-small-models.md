@@ -1,6 +1,6 @@
 # Ensembles, voting and mixture-of-agents with small models
 
-*Family: [Agents & safety](README.md) · 10 entries · maturity: growing · researched 2026-12-05*
+*Family: [Agents & safety](README.md) · 10 entries · maturity: moving-fast · researched 2026-12-05*
 
 Combine the outputs of several weak models, or many samples from one model, to get a better answer than a single pass: rank candidates with a small judge, vote, debate, aggregate in layers, or merge weights.
 
@@ -20,7 +20,7 @@ Almost none of the open code was tested with generators under 4B and a reward mo
 |---|---|---|---|---|---|---|
 | [LLM-Blender (PairRanker and GenFuser)](#llm-blender-pairranker-and-genfuser) | library | 8 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Mixture-of-Agents (MoA) reference code](#mixture-of-agents-moa-reference-code) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
-| [MoA-MLC-Chat](#moa-mlc-chat) | tool-app | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | unknown | unknown |
+| [MoA-MLC-Chat](#moa-mlc-chat) | tool-app | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | unknown |  |
 | [Model Swarms](#model-swarms) | library | 18 GB | 32 GB class | nvidia | Apache-2.0 | maintained |
 | [PairRM](#pairrm) | neural-model | 1.6 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
 | [search-and-learn](#search-and-learn) | library | ? | ? | nvidia | Apache-2.0 | maintained |
@@ -53,7 +53,7 @@ Almost none of the open code was tested with generators under 4B and a reward mo
 
 ### MoA-MLC-Chat
 
-**tool-app** · by severian42 (community) · 0.5B to 8B (example config) params · needs about 8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: unknown · released unknown · unknown
+**tool-app** · by severian42 (community) · 0.5B to 8B (example config) params · needs about 8 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: unknown · released unknown
 
 - **What it does:** Gradio chat app that runs a Mixture-of-Agents setup on local models through MLC. The example config uses small reference models (Qwen2 0.5B and 1.5B, Phi-3 mini) and an 8B aggregator; rounds and models are set in a .env file.
 - **Good at:** A ready local MoA demo that mixes small reference models with one aggregator.

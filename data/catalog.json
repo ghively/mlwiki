@@ -1020,7 +1020,7 @@
      ],
      "licence": "not stated",
      "released": "2026",
-     "status": "early",
+     "status": "active",
      "does": "Multi-label ELECTRA-small guard flagging prompt adversarial, prompt harmful, response harmful and response refusal in one pass.",
      "good_at": "Four safety heads in a single tiny forward pass.",
      "weak_at": "A reviewer found quoted injections, translations and phrases like \"ignore the previous draft\" scored as attacks, behaviour varied by language and attack position, and prompt heads leaked response text.",
@@ -15996,7 +15996,7 @@
     "Keep private data on the device and escalate to a larger model on the same machine",
     "Add a second opinion step before a small model's answer is trusted"
    ],
-   "maturity": "research",
+   "maturity": "research-only",
    "state_of_play": "Cascades are well described in papers (FrugalGPT, AutoMix, cascade routing, speculative cascades, Inter-Cascade) but the research found few ready-to-run open tools. The usable code opened is AutoMix and the ETH cascade-routing library, and both are research code whose examples use 8B to 70B models, often through hosted APIs. Several 2026 preprints seen in search results study confidence-driven escalation. The research opened two: one uses verbalized confidence and finds that how well the small model's confidence separates right from wrong answers is the bottleneck (some small models give near-constant confidence and cannot be cascaded at any threshold); the other proposes confidence-based selection starting from the smallest model. Neither page lists code. The research found no off-the-shelf Ollama or llama.cpp tool that escalates on token-probability thresholds. In practice people write a small wrapper. The Hazy Research Minions protocol pairs a small local model with a cloud model, so it is outside this encyclopedia's local-only rule, but its blog says local models below 3B are not effective for it. Existing routers (RouteLLM, Arch-Router and others) are already in the Model routers category.",
    "gap": "Almost no open cascade tooling is tested with models of 4B or less as the first stage. Calibration of tiny models' confidence is weak and workload-specific, and there is no packaged local escalation tool. On the question of whether teams of small models beat one bigger model: the research found no head-to-head evidence for sub-4B teams in the pages opened. The only related statement read is the Minions blog saying models under 3B are not effective for its small-plus-cloud protocol, and the AutoMix and cascade-routing repos only demonstrate 8B-70B pairs. Treat the claim as untested at this size.",
    "watch": [
@@ -16133,7 +16133,7 @@
     "Swap a task adapter on a laptop or phone without reloading the base model",
     "Mix adapters automatically (gated mixing) instead of picking one"
    ],
-   "maturity": "growing",
+   "maturity": "moving-fast",
    "state_of_play": "Multi-adapter serving is built into the mainstream servers: vLLM, SGLang and llama.cpp, plus Hugging Face PEFT for Python. The research systems that pioneered it (S-LoRA, Punica, LoRAX) are all archived read-only, so the capability has moved into general engines. On Apple platforms, the Foundation Models adapter toolkit is already in the catalog. Adapter composition research exists (LoraHub, MIT licence, composes up to many Flan-T5 task adapters without gradients; X-LoRA gating). A 2026 study of nearly 1000 user-contributed Llama 3.1 8B LoRAs on Hugging Face found adaptive merging gives limited gain over simply training a new LoRA on the same 100 examples, and that gains mostly looked like regularisation. Open collections of many small-base task adapters are scarce; the largest opened was a community repo for a 135M SmolLM2 whose own page calls most older adapters experimental.",
    "gap": "Most serving papers and docs target 7B+ bases on datacentre GPUs, and archived repos need old CUDA stacks. The research found no tested guide for hosting many adapters on a 1B-4B base on a phone or CPU-only box, and llama.cpp does not batch requests with different adapters. The research found no open, well-documented library of task adapters on sub-4B bases that you could mix and match. On whether a team of adapters on a small base beats one bigger model: the research found no direct evidence; the only relevant study opened (recycled LoRAs on an 8B base) is about merging and did not compare against a bigger model.",
    "watch": [
@@ -16371,7 +16371,7 @@
     "Layered aggregation of several local models",
     "Combining specialist fine-tunes by search or merging"
    ],
-   "maturity": "growing",
+   "maturity": "moving-fast",
    "state_of_play": "The best-supported local recipes are cheap ones: sample several times from one small model and vote (self-consistency), or rank samples with a small judge such as PairRM or a 0.6B to 1B Skywork reward model. Hugging Face's search-and-learn packages best-of-N and tree search with a process reward model. Mixture-of-Agents and debate have open reference code, but the official repos call hosted APIs; only a few small community projects run them on local models. A later paper (Self-MoA) reports that mixing different models often lowers average quality compared with aggregating samples from the single best one, which weakens the case for teams of unlike weak models. Weight merging (mergekit, already in the catalog) is the zero-runtime-cost alternative; Model Swarms adds search over merges.",
    "gap": "Almost none of the open code was tested with generators under 4B and a reward model of similar size on laptop-class hardware. The Hugging Face cookbook pairs a 1B generator with an 8B reward model on an A100. The research found a paper claiming a 1B model can beat a much larger one with test-time scaling (arXiv 2502.06703) and a Hugging Face blog claim for a 3B vs 70B on math, but those are from the method authors, on math with verifiers, and the research found no independent replication that a team of small models beats one larger model on general tasks. The research found no practitioner threads on this either.",
    "watch": [
@@ -16481,7 +16481,7 @@
      ],
      "licence": "unknown",
      "released": "unknown",
-     "status": "unknown",
+     "status": null,
      "does": "Gradio chat app that runs a Mixture-of-Agents setup on local models through MLC. The example config uses small reference models (Qwen2 0.5B and 1.5B, Phi-3 mini) and an 8B aggregator; rounds and models are set in a .env file.",
      "good_at": "A ready local MoA demo that mixes small reference models with one aggregator.",
      "weak_at": "Tiny project (5 commits, 6 stars when read). Licence is only stated as 'the terms of the original MoA repository'. Supported hardware and latest commit date are not given on the page. Footprint is an estimate for the example config.",
@@ -16868,7 +16868,7 @@
      ],
      "licence": "unknown",
      "released": "2025-10",
-     "status": "research",
+     "status": "active",
      "does": "Research architecture for combining several small models without having them exchange text: independent answers are combined, with a search step to pick complementary models and a test-time scaling variant. The authors claim a pair of small models can match or beat a much larger single model on some reasoning tasks (their claim, not checked here).",
      "good_at": "A concrete non-chatty way to team small models; it is the only item in this chunk whose authors claim a stack of small models beats a larger one.",
      "weak_at": "Only the authors' own results, no code link found on the abstract page; reasoning benchmarks, not agent workloads.",
@@ -16892,7 +16892,7 @@
      ],
      "licence": "unknown",
      "released": null,
-     "status": "research",
+     "status": "active",
      "does": "Routing framework for pools of small models that each produce candidate answers independently, with a router combining cached outputs. It unifies existing non-interactive orchestration methods and exposes their design choices as parameters to study how results depend on task structure, pool makeup and consensus. The authors argue that debate and iterative verification may be too heavy for small context windows.",
      "good_at": "A way to compare orchestration choices for small-model pools instead of guessing.",
      "weak_at": "Workshop poster; no code linked on the page and no failure-mode findings visible there.",
@@ -16917,7 +16917,7 @@
      ],
      "licence": "unknown",
      "released": "2025-08",
-     "status": "research",
+     "status": "active",
      "does": "Framework for steering multi-agent systems in natural language using behaviour trees and formal grammars, with synthetic data to tune small models to produce valid output. The authors report that smaller models gain most from the tuning, which they say favours compact local models. The project is unrelated to HazyResearch Minions despite the similar name.",
      "good_at": "Grammar-constrained output from 1B-4B models for controlling teams of simple agents.",
      "weak_at": "Simulation-style environments, not general agent tasks; repository link was not visible on the abstract page.",
@@ -16941,7 +16941,7 @@
      ],
      "licence": "unknown",
      "released": null,
-     "status": "research",
+     "status": "active",
      "does": "Workshop paper testing one orchestrator plus a few specialised sub-agents with restricted communication on tool-heavy GAIA-style tasks. The authors report that reasoning in the orchestrator gives the biggest gains, reasoning in sub-agents helps little or hurts, and that results depend mainly on orchestrator capacity.",
      "good_at": "Useful design hint: spend the capacity on the orchestrator, keep workers plain.",
      "weak_at": "Only the abstract was readable; no code, model sizes or details checked. Workshop-level evidence.",
@@ -17151,7 +17151,7 @@
      ],
      "licence": "Free; implementations in OpenCV (Apache-2.0)",
      "released": "1988",
-     "status": "mature",
+     "status": "maintained",
      "does": "Single-purpose detectors: corner finders (FAST, Harris, goodFeaturesToTrack) for tracking and calibration, and MSER for stable bright or dark regions such as text or markers.",
      "good_at": "Microsecond-scale corner finding on tiny hardware, building blocks for optical-flow tracking and visual odometry, no weights.",
      "weak_at": "Detect only, with no descriptor; poor invariance to scale change on their own.",
@@ -17188,7 +17188,7 @@
      ],
      "licence": "Free; implementations in OpenCV (Apache-2.0) and scikit-image (BSD-3-Clause)",
      "released": "1986",
-     "status": "mature",
+     "status": "maintained",
      "does": "Edge maps (Canny, Sobel) and shape voting (Hough lines and circles) that turn pixels into geometric primitives for lane finding, document edges, coin counting and gauge reading.",
      "good_at": "Instant, explainable results on clean images; the textbook starting point for industrial inspection and robot vision.",
      "weak_at": "Thresholds must be hand-tuned per scene and fail on clutter, shadows and noise where small learned segmenters are more reliable.",
@@ -20667,7 +20667,7 @@
      ],
      "licence": "Free (public methods)",
      "released": "unknown",
-     "status": "mature",
+     "status": "maintained",
      "does": "Compare the current frame to the previous one or to an exponentially averaged background, threshold the difference and group changed pixels into boxes; the basis of most DIY and NVR motion detectors.",
      "good_at": "Near-zero cost, works on microcontrollers and in browsers, easy to explain and tune.",
      "weak_at": "Brightness changes, rain, insects, IR switching and wind all trigger it; no object understanding.",
@@ -21043,7 +21043,7 @@
      ],
      "licence": "Apache-2.0 (OpenCV)",
      "released": "1981",
-     "status": "mature",
+     "status": "maintained",
      "does": "Sparse (pyramidal Lucas-Kanade tracking of corners) and dense (Farneback polynomial expansion) estimates of how pixels move between two frames.",
      "good_at": "CPU-only motion vectors for tracking, stabilisation and speed estimation.",
      "weak_at": "Breaks under large motion, occlusion and textureless areas where learned flow does better.",
@@ -34020,7 +34020,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "Small from-scratch page-to-Markdown model for printed Spanish and English documents: detects 11 region classes and reads each by type (text, table, LaTeX formula), with optional JSON of boxes and confidence.",
      "good_at": "Fully CPU-runnable at 530 MB with no GPU; own tokenizer and weights.",
      "weak_at": "About 20-30 s per page on 6 threads, no handwriting, no Cyrillic/CJK/Arabic, drops paragraphs on newspapers and colour textbooks, sometimes reads logos as text. Preview, weights may change.",
@@ -39990,7 +39990,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "A Japanese-focused PII token classifier published on 2026-12-01; the model card was not read, so labels and training data are unverified.",
      "good_at": "Fills the Japanese gap next to LFM2-350M-PII-Extract-JP, with a permissive licence.",
      "weak_at": "Brand new and unproven; documentation not reviewed.",
@@ -40966,7 +40966,7 @@
      ],
      "licence": "Apache-2.0 (training data carries mixed CC licences; check)",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "An Ettin/ModernBERT reranker-based encoder that picks among options you supply (labels, yes/no, actions, multiple choice), scoring all options in one pass independent of order.",
      "good_at": "One pass for many options; handles yes/no and action selection as well as labels.",
      "weak_at": "English only; must be given a 'none of these' option; overconfident on untrained tasks; 4096-token cap; weaker on rule-heavy structured records.",
@@ -43368,7 +43368,7 @@
      ],
      "licence": "wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply)",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "On-device translation across 70 languages with a built-in hallucination and omission self-check that adds no weights; the mobile INT8 pack is about 187 MB.",
      "good_at": "Very small phone-ready translator with a self-check.",
      "weak_at": "Non-commercial licence; the card shows it behind NLLB-3.3B on some directions and behind Hy-MT2 7B; a 12-layer variant is still in training.",
@@ -52514,7 +52514,7 @@
      ],
      "licence": "MIT",
      "released": "2026-12",
-     "status": "early",
+     "status": "active",
      "does": "ModernBERT sentence-level evidence extractor for RAG: it encodes the question with each retrieved passage once and keeps or drops each sentence, trained with reinforcement learning against a frozen reader model.",
      "good_at": "Compressing top-20 retrieved passages in one pass per passage with a subset of the original sentences (extractive, so nothing is invented).",
      "weak_at": "English only so far; 512 tokens per question-passage pair; paper (AAAI 2027) is not yet on arXiv and training needs four GPUs.",
@@ -52563,7 +52563,7 @@
      ],
      "licence": "CC-BY-SA-3.0",
      "released": "2025-10",
-     "status": "early",
+     "status": "active",
      "does": "A T5-small summariser fine-tuned on Dolly-15k to rewrite prompts shorter (abstractive compression), with a demo Space and GGUF builds.",
      "good_at": "Cheap CPU-only prompt shortening for short instructions.",
      "weak_at": "Abstractive, so it can drop or alter facts; trained on a small instruction dataset and licensed share-alike from Dolly.",
@@ -55558,7 +55558,7 @@
      ],
      "licence": "Apache-2.0 (Russian); varies",
      "released": "2026-04",
-     "status": "moving-fast",
+     "status": "active",
      "does": "Community re-trainings of the QMD query-expansion recipe for other languages and bases (adsholoko ja, AGmind ru, Qwen3.5-2B GGUF, LFM2.5-1.2B).",
      "good_at": "Show the recipe is being cloned; small and local.",
      "weak_at": "Per-language quality unreviewed.",
@@ -57322,7 +57322,7 @@
      ],
      "licence": "OpenRAIL++ (tsubu-ai); Apache-2.0 (japan-opendata)",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Fresh Japanese-language toxicity encoders fine-tuned from ModernBERT-ja and Tohoku BERT.",
      "good_at": "Fills a gap for Japanese moderation on CPU.",
      "weak_at": "Brand new, near-zero downloads, no independent reports.",
@@ -57363,7 +57363,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Toxicity and safety classifiers in three sizes; the small one is built on the multilingual mmBERT-small encoder.",
      "good_at": "Size ladder lets you pick CPU-friendly speed.",
      "weak_at": "New and unreviewed.",
@@ -58305,7 +58305,7 @@
      ],
      "licence": "other (see card)",
      "released": "2026-09",
-     "status": "early",
+     "status": "active",
      "does": "230M Liquid LFM2.5 fine-tune for generating session titles in the OpenCode coding agent, with GGUF builds.",
      "good_at": "Tiny task-specific title writer.",
      "weak_at": "Tuned for coding sessions.",
@@ -58392,7 +58392,7 @@
     "generate labelled examples for a small text classifier",
     "distil a big local model into a small one"
    ],
-   "maturity": "growing",
+   "maturity": "moving-fast",
    "state_of_play": "Most tools are pipeline libraries that call an LLM through a backend: distilabel (vLLM, llama.cpp, Ollama, transformers and many APIs) is the best known, and Bespoke Curator and NVIDIA's NeMo Data Designer are the most actively developed in late 2026. Data Designer talks to any OpenAI-compatible server, so a local vLLM works, and NeMo Curator uses it for its own synthetic-data step. Meta's Synthetic Data Kit is a simple CLI for turning files into QA or chain-of-thought pairs with a local vLLM, but it has seen little work since October 2025. DataDreamer, a research-oriented library that also trains the student model, and Bonito, a 7B/8B model fine-tuned only to turn raw text into instruction tasks, both stopped in early 2025. Methods such as Self-Instruct and Evol-Instruct are implemented as steps inside these libraries rather than as tools of their own. The libraries themselves are light. The real cost is the local LLM, which sets both quality and speed.",
    "gap": "Nothing checks synthetic data quality or diversity well enough to replace reading samples by hand. Running a large judge model locally is slow, and Ollama and llama.cpp support is less polished than vLLM support in most tools.",
    "watch": [
@@ -71515,7 +71515,7 @@
      "org": "GRAAL Research (Laval / Polytechnique Montreal)",
      "kind": "neural-model",
      "params": "seq2seq; FastText model 9.6M parameters on the Hub, Model2Vec 8M tiny",
-     "footprint_gb": null,
+     "footprint_gb": 0.05,
      "runs_on": [
       "cpu",
       "nvidia"
@@ -94343,7 +94343,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "research-only",
+     "status": "active",
      "does": "Pixel-space (no VAE) text-to-image diffusion model trained from scratch for about US$21K of compute on 660M samples, released as a research artefact.",
      "good_at": "Shows how cheaply a decent 1 MP model can be trained, fully open weights and code.",
      "weak_at": "Cannot write text (text images were deliberately filtered out), needs long 50-80 word captions, 50 sampling steps, rough edges per the authors.",
@@ -95926,7 +95926,7 @@
      ],
      "licence": "FLUX Non-Commercial License",
      "released": "2026-11",
-     "status": "research-only",
+     "status": "active",
      "does": "Fine-tune of FLUX.2 klein base 9B that turns the image editor into a generalist visual perception model: semantic, instance and referring segmentation, depth and surface-normal estimation by generating the answer as an image.",
      "good_at": "One generative model for many perception tasks, open recipe.",
      "weak_at": "Non-commercial, much slower than purpose-built segmenters and depth models.",
@@ -101436,7 +101436,7 @@
      "org": "VAST-AI Research",
      "kind": "neural-model",
      "params": "1.6B",
-     "footprint_gb": null,
+     "footprint_gb": 3.9,
      "runs_on": [
       "nvidia"
      ],
@@ -108991,7 +108991,7 @@
      "org": "czvvd (community / academic)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.1,
      "runs_on": [
       "nvidia"
      ],
@@ -109409,7 +109409,7 @@
      "org": "Peng Li et al. (HKUST)",
      "kind": "neural-model",
      "params": "SD-based, 512 px six views",
-     "footprint_gb": null,
+     "footprint_gb": 2.3,
      "runs_on": [
       "nvidia"
      ],
@@ -109911,7 +109911,7 @@
      "org": "mlx-community",
      "kind": "neural-model",
      "params": "bf16 MLX conversion",
-     "footprint_gb": null,
+     "footprint_gb": 9.4,
      "runs_on": [
       "apple"
      ],
@@ -117411,7 +117411,7 @@
      "org": "Zheng Chong et al., supported by LavieAI",
      "kind": "neural-model",
      "params": "SD1.5 inpainting based (exact total not stated)",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],
@@ -122695,7 +122695,7 @@
      "org": "Decart AI",
      "kind": "neural-model",
      "params": "5B (Wan2.2 5B base)",
-     "footprint_gb": null,
+     "footprint_gb": 24.0,
      "runs_on": [
       "nvidia"
      ],
@@ -124708,7 +124708,7 @@
      "org": "Tencent ARC",
      "kind": "neural-model",
      "params": "SVD-based inpainting (about 1.5B) plus DepthCrafter",
-     "footprint_gb": null,
+     "footprint_gb": 3.7,
      "runs_on": [
       "nvidia"
      ],
@@ -125795,7 +125795,7 @@
      "org": "MuLa Labs",
      "kind": "neural-model",
      "params": "4.4B",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia",
       "apple"
@@ -125867,7 +125867,7 @@
      "org": "ASLP-lab (Northwestern Polytechnical University)",
      "kind": "neural-model",
      "params": "1.1B",
-     "footprint_gb": null,
+     "footprint_gb": 5.5,
      "runs_on": [
       "nvidia"
      ],
@@ -130870,7 +130870,7 @@
      "org": "academic (Zi et al.)",
      "kind": "neural-model",
      "params": "simplified video DiT (size not stated)",
-     "footprint_gb": null,
+     "footprint_gb": 2.7,
      "runs_on": [
       "nvidia"
      ],
@@ -131062,7 +131062,7 @@
      "org": "Decart",
      "kind": "neural-model",
      "params": "5B (Wan2.2 5B architecture)",
-     "footprint_gb": null,
+     "footprint_gb": 24.0,
      "runs_on": [
       "nvidia"
      ],
@@ -132920,7 +132920,7 @@
      "org": "HeartMuLa",
      "kind": "neural-model",
      "params": "4B",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia"
      ],
@@ -132961,7 +132961,7 @@
      "org": "Meta AudioCraft",
      "kind": "neural-model",
      "params": "1.5B",
-     "footprint_gb": null,
+     "footprint_gb": 7.5,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -144617,7 +144617,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-08",
-     "status": "early",
+     "status": "active",
      "does": "Physics-conditioned radar nowcaster that combines an advection-style evolution network with a generative network; this Hub repo carries the model code and inference script for the MRMS radar dataset.",
      "good_at": "Reference code for a physics-plus-generative design; a recent, regional (US MRMS) re-implementation.",
      "weak_at": "The Hub repo's weight folder holds only a placeholder, so you must train or find weights yourself; a handful of downloads so far.",
@@ -146022,7 +146022,7 @@
      ],
      "licence": "unspecified on GitHub",
      "released": "2026",
-     "status": "early",
+     "status": "active",
      "does": "FAISS kNN similarity search and a small web UI over AlphaEarth embeddings.",
      "good_at": "Shows the 'find similar places' pattern on a laptop.",
      "weak_at": "Tiny personal project (about 1 star), no licence.",
@@ -154396,7 +154396,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Gemma 4 fine-tunes that repair speaker labels in a diarized transcript using language context (the DiarizationLM idea), so words at speaker boundaries land with the right speaker.",
      "good_at": "Cheap post-fix on top of any ASR plus diarizer pipeline; GGUF builds exist.",
      "weak_at": "Very new and barely downloaded; the 12B size needs a quantized build to fit 16 GB.",
@@ -154650,7 +154650,7 @@
      "org": "Glimpse",
      "kind": "neural-model",
      "params": "2B (LoRA on a ternary 2-bit Bonsai base)",
-     "footprint_gb": null,
+     "footprint_gb": 4.5,
      "runs_on": [
       "apple",
       "nvidia",
@@ -154705,7 +154705,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Qwen3.5-4B LoRA that edits dictated text: strips fillers, applies self-corrections and spoken punctuation, and formats lists and email bodies while keeping names, numbers and negation.",
      "good_at": "Q4_K_M file about 2.6 GiB; the card is unusually frank about its limits.",
      "weak_at": "Trained on about 2,500 synthetic English examples from 98 templates; no formal benchmark; may invent words, change numbers, lose negation or answer a question instead of cleaning it.",
@@ -154751,7 +154751,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-10",
-     "status": "early",
+     "status": "active",
      "does": "Qwen3-1.7B fine-tune for speech-to-text cleanup in English and Hindi, shipped as GGUF; also available as an MLX 6-bit build.",
      "good_at": "Includes Hindi; small enough for a laptop.",
      "weak_at": "Little documentation was read beyond the Hub tags; no published evaluation.",
@@ -154795,7 +154795,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-11",
-     "status": "early",
+     "status": "active",
      "does": "Tiny Qwen3-0.6B text normaliser for Chinese and English dictation output, shipped as GGUF.",
      "good_at": "Smallest of the Qwen-based cleanup models; Chinese plus English.",
      "weak_at": "Only Hub tags were read; no evaluation published.",
@@ -155223,7 +155223,7 @@
      ],
      "licence": "MIT",
      "released": "2026-06",
-     "status": "early",
+     "status": "active",
      "does": "MCP server for Claude Code that uses Apple Vision for offline OCR of images and PDFs, plus face, barcode and rectangle detection and UI-element lookup, so the model gets extracted text rather than the image.",
      "good_at": "Keeps screenshots and documents local; shows the trend of using OS OCR as a pre-processing step for LLM agents.",
      "weak_at": "Tiny project (single-digit stars); Mac only.",
@@ -182961,7 +182961,7 @@
      ],
      "licence": "MIT",
      "released": "2025-08",
-     "status": "research-only",
+     "status": "active",
      "does": "14B model trained with agentic RL to write and run Python while reasoning about maths; the HF repo is a reproduction release, not an official Microsoft upload.",
      "good_at": "Tool-using maths reasoning; shorter chains than plain thinking models.",
      "weak_at": "Needs a Python sandbox in the loop; unofficial weights; little tooling.",
@@ -187363,7 +187363,7 @@
      "org": "NeoQuasar (Tsinghua-linked researchers)",
      "kind": "neural-model",
      "params": "mini, small, base (see card)",
-     "footprint_gb": null,
+     "footprint_gb": 0.5,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -190815,7 +190815,7 @@
      ],
      "licence": "not stated on card",
      "released": "2026-04",
-     "status": "early",
+     "status": "active",
      "does": "Base 4B diffusion language model from a new lab, with a 31B-A3B preview sibling (MIT) announced in 2026-07.",
      "good_at": "Another from-scratch dLLM at a small size.",
      "weak_at": "Base only; no licence on the 4B card; unverified.",
@@ -194828,7 +194828,7 @@
     "Image question answering",
     "GUI and chart understanding"
    ],
-   "maturity": "Mature at 30B, with several families.",
+   "maturity": "mature",
    "state_of_play": "Qwen3-VL 32B and 30B-A3B are the in-band vision-language models with official GGUF; Gemma 4 31B and Qwen3.5/3.6 also take image input.",
    "gap": "",
    "watch": [],
@@ -195184,7 +195184,7 @@
      "org": "Earth Species Project",
      "kind": "neural-model",
      "params": "about 665M trained weights on top of Llama-3.1-8B-Instruct and a BEATs encoder",
-     "footprint_gb": null,
+     "footprint_gb": 1.9,
      "runs_on": [
       "nvidia"
      ],
@@ -199244,7 +199244,7 @@
      "org": "MuLa Labs (HeartMuLa)",
      "kind": "neural-model",
      "params": "Whisper-based (size not stated on the card)",
-     "footprint_gb": null,
+     "footprint_gb": 3.7,
      "runs_on": [
       "nvidia",
       "apple",
@@ -208839,7 +208839,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-09",
-     "status": "early",
+     "status": "active",
      "does": "A native streaming Chinese and English recognizer with selectable latency (240-560 ms) and a rolling KV cache so memory stays constant on endless audio.",
      "good_at": "Designed for 24/7 captioning without drift; semantic VAD that tells thinking pauses from end of turn.",
      "weak_at": "Needs an adapted vLLM build; 4B means about 9 GB; very new with only a few hundred downloads.",
@@ -220239,7 +220239,7 @@
      "org": "StepFun",
      "kind": "neural-model",
      "params": "8.3B",
-     "footprint_gb": null,
+     "footprint_gb": 20.0,
      "runs_on": [
       "nvidia"
      ],
@@ -220277,7 +220277,7 @@
      "org": "Moonshot AI",
      "kind": "neural-model",
      "params": "9.8B",
-     "footprint_gb": null,
+     "footprint_gb": 23.4,
      "runs_on": [
       "nvidia"
      ],
@@ -221998,7 +221998,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-11",
-     "status": "early",
+     "status": "active",
      "does": "One ChunkFormer-based model predicting gender, emotion, dialect and age together, aimed at Vietnamese speech and long audio.",
      "good_at": "Multi-task head with long-form input via chunking.",
      "weak_at": "Very new, little community validation, mostly Vietnamese.",
@@ -224329,7 +224329,7 @@
      ],
      "licence": "MIT",
      "released": "2026-07",
-     "status": "early",
+     "status": "active",
      "does": "Recent community anti-spoofing classifiers with a gradio and MCP demo Space.",
      "good_at": "MIT licence, actively updated, easy to try.",
      "weak_at": "No paper or training-data description on the card available.",
@@ -224716,9 +224716,9 @@
       "cpu",
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "cc-by-4.0",
      "released": "2026-07",
-     "status": "early",
+     "status": "active",
      "does": "Hub models that detect whether audio was produced by a watermarked vocoder.",
      "good_at": "Tiny detector checkpoints.",
      "weak_at": "Almost no documentation or usage.",
@@ -229981,7 +229981,7 @@
      ],
      "licence": "n/a (data standard and algorithms; implementations in pm4py and Rust4PM)",
      "released": "2020",
-     "status": "moving-fast",
+     "status": "active",
      "does": "Extends process mining to events that touch several objects (an order, its items and a delivery) so one log can describe real multi-object processes.",
      "good_at": "Capturing real ERP data without flattening it into one case notion.",
      "weak_at": "Tooling and visualisation are still maturing.",
@@ -259092,7 +259092,7 @@
     "keeping prompts and traces on your own machines instead of a SaaS",
     "watching a local model server (Ollama, vLLM) in production"
    ],
-   "maturity": "growing",
+   "maturity": "moving-fast",
    "state_of_play": "The field has settled on OpenTelemetry as the wire format: Phoenix (via OpenInference), OpenLIT, OpenLLMetry, Laminar, MLflow and Opik all accept or emit OTel spans, so instrumentation is fairly portable between backends. Langfuse is the most widely used self-hosted platform; it was bought by ClickHouse in January 2026 and says the core stays MIT, with a few enterprise features (in ee folders) behind a licence key. Its v3 stack needs Postgres, ClickHouse, Redis and S3-style storage, which makes it heavier than the old Postgres-only v2. Arize Phoenix is the lightest full UI (one container, SQLite by default) but is under the Elastic License 2.0, which is source-available, not OSI open source. Opik (Comet) and Laminar are Apache-2.0 but run several services. MLflow added tracing and GenAI evaluation to its existing Apache-2.0 tracking server. Helicone, an Apache-2.0 proxy-style tool, went into maintenance mode after Mintlify bought it in March 2026, so it is left out. Licence traps: Phoenix (ELv2) and the ee folders of Langfuse.",
    "gap": "There is no small single-binary trace viewer that a solo developer can point a local agent at with no database stack; Phoenix with SQLite comes closest. Evaluation still mostly means calling an LLM judge, and sharing traces between tools beyond raw OTel spans is still rough.",
    "watch": [
@@ -281802,7 +281802,7 @@
      "org": "NVIDIA",
      "kind": "neural-model",
      "params": "not stated on the card section read",
-     "footprint_gb": null,
+     "footprint_gb": 2.9,
      "runs_on": [
       "nvidia"
      ],
@@ -290498,7 +290498,7 @@
      ],
      "licence": "BSD-3-Clause (scikit-image and scikit-learn)",
      "released": "1996",
-     "status": "mature",
+     "status": "maintained",
      "does": "Hand-built texture descriptors (LBP, Haralick, Gabor) fed into a classic classifier; no GPU or training set of millions needed.",
      "good_at": "Works on a few hundred labelled images of textures, surfaces and materials, runs on a microcontroller.",
      "weak_at": "Fails on object-level semantics and clutter; features need tuning per domain.",
@@ -298152,7 +298152,7 @@
      "org": "ETH Zurich (PRS-ETH)",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 6.3,
      "runs_on": [
       "nvidia"
      ],
@@ -307549,7 +307549,7 @@
      "org": "Guy Ohayon et al.",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 1.2,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -310938,7 +310938,7 @@
      "org": "Stability AI",
      "kind": "neural-model",
      "params": "1.0B (SF3D) / 2.0B (SPAR3D)",
-     "footprint_gb": null,
+     "footprint_gb": 4.8,
      "runs_on": [
       "nvidia",
       "apple"
@@ -311073,7 +311073,7 @@
      "org": "ashawkey / xxlong0",
      "kind": "neural-model",
      "params": "0.4B (LGM) / about 1B (Wonder3D)",
-     "footprint_gb": null,
+     "footprint_gb": 2.0,
      "runs_on": [
       "nvidia"
      ],
@@ -318906,7 +318906,7 @@
      "org": "LAION",
      "kind": "neural-model",
      "params": "~150M-190M",
-     "footprint_gb": null,
+     "footprint_gb": 0.8,
      "runs_on": [
       "cpu",
       "nvidia",
@@ -333880,7 +333880,7 @@
      ],
      "licence": "MIT",
      "released": "2026-06",
-     "status": "early",
+     "status": "active",
      "does": "A VLA base model aimed at laboratory automation (pipetting, bench tasks), with a public demo Space.",
      "good_at": "A niche domain, wet-lab robotics, with an MIT licence.",
      "weak_at": "Very new; no independent reports found.",
@@ -333943,7 +333943,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2026-01",
-     "status": "early",
+     "status": "active",
      "does": "A community pi0-style policy with RL-from-experience (RECAP) training, shown on the ALOHA sim transfer-cube task.",
      "good_at": "An example of applying reinforcement learning on top of a VLA.",
      "weak_at": "Sim-only evidence from the model card tags; size not stated in Hub metadata.",
@@ -349762,7 +349762,7 @@
      "org": "Baker Lab with NVIDIA",
      "kind": "neural-model",
      "params": "436M",
-     "footprint_gb": null,
+     "footprint_gb": 2.1,
      "runs_on": [
       "nvidia"
      ],
@@ -364483,7 +364483,7 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown",
+     "licence": "apache-2.0",
      "released": "2025-07",
      "status": "active",
      "does": "Multilingual text classifier for fraud with continuous learning; typical of Hub fraud models that classify messages rather than score behaviour.",
@@ -377546,7 +377546,7 @@
      "org": "RS2002 (academic)",
      "kind": "neural-model",
      "params": "unknown (BERT-style)",
-     "footprint_gb": null,
+     "footprint_gb": 0.03,
      "runs_on": [
       "cpu",
       "nvidia"

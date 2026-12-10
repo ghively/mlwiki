@@ -1770,7 +1770,7 @@
      "org": "Decart AI",
      "kind": "neural-model",
      "params": "5B (Wan2.2 5B base)",
-     "footprint_gb": null,
+     "footprint_gb": 24.0,
      "runs_on": [
       "nvidia"
      ],
@@ -3060,7 +3060,7 @@
      "org": "Tencent ARC",
      "kind": "neural-model",
      "params": "SVD-based inpainting (about 1.5B) plus DepthCrafter",
-     "footprint_gb": null,
+     "footprint_gb": 3.7,
      "runs_on": [
       "nvidia"
      ],

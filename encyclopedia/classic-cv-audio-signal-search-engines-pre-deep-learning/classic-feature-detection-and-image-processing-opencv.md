@@ -23,12 +23,12 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 | [ALIKED](#aliked) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | BSD-3-Clause | maintained |
 | [AprilTag and OpenCV ArUco fiducial markers](#apriltag-and-opencv-aruco-fiducial-markers) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu | BSD-2-Clause (AprilTag C library); ArUco in OpenCV under Apache-2.0 | maintained |
 | [BoofCV](#boofcv) | library | 0.2 GB | ≤16 GB | cpu, phone | Apache-2.0 | active |
-| [Canny, Sobel and Hough transforms](#canny-sobel-and-hough-transforms) | classical-method | 50 MB | ≤16 GB | cpu, nvidia, apple, phone, mcu | Free; implementations in OpenCV (Apache-2.0) and scikit-image (BSD-3-Clause) | mature |
+| [Canny, Sobel and Hough transforms](#canny-sobel-and-hough-transforms) | classical-method | 50 MB | ≤16 GB | cpu, nvidia, apple, phone, mcu | Free; implementations in OpenCV (Apache-2.0) and scikit-image (BSD-3-Clause) | maintained |
 | [DeDoDe (detect, do not describe)](#dedode-detect-do-not-describe) | neural-model | 2 GB | ≤16 GB | nvidia | MIT (DINOv2-based descriptor-G under Apache-2.0) | maintained |
 | [DISK (learned keypoints)](#disk-learned-keypoints) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [dlib](#dlib) | library | 0.2 GB | ≤16 GB | cpu, nvidia | BSL-1.0 (Boost) | maintained |
 | [EfficientLoFTR](#efficientloftr) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | see repo LICENSE (not confirmed) | active |
-| [FAST, Harris, Shi-Tomasi corners and MSER regions](#fast-harris-shi-tomasi-corners-and-mser-regions) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu | Free; implementations in OpenCV (Apache-2.0) | mature |
+| [FAST, Harris, Shi-Tomasi corners and MSER regions](#fast-harris-shi-tomasi-corners-and-mser-regions) | classical-method | 50 MB | ≤16 GB | cpu, phone, mcu | Free; implementations in OpenCV (Apache-2.0) | maintained |
 | [Halide](#halide) | library | 0.1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser, npu | MIT | active |
 | [imagehash (perceptual hashes)](#imagehash-perceptual-hashes) | library | 50 MB | ≤16 GB | cpu | BSD-2-Clause | active |
 | [ImageMagick](#imagemagick) | tool-app | 0.1 GB | ≤16 GB | cpu, apple, phone | ImageMagick License (permissive, Apache-style) | active |
@@ -116,7 +116,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 
 ### Canny, Sobel and Hough transforms
 
-**classical-method** · by Various (Canny; Hough; Duda and Hart) · needs about 50 MB of memory (estimate) · runs on cpu, nvidia, apple, phone, mcu · licence: Free; implementations in OpenCV (Apache-2.0) and scikit-image (BSD-3-Clause) · released 1986 · mature
+**classical-method** · by Various (Canny; Hough; Duda and Hart) · needs about 50 MB of memory (estimate) · runs on cpu, nvidia, apple, phone, mcu · licence: Free; implementations in OpenCV (Apache-2.0) and scikit-image (BSD-3-Clause) · released 1986 · maintained
 
 - **What it does:** Edge maps (Canny, Sobel) and shape voting (Hough lines and circles) that turn pixels into geometric primitives for lane finding, document edges, coin counting and gauge reading.
 - **Good at:** Instant, explainable results on clean images; the textbook starting point for industrial inspection and robot vision.
@@ -178,7 +178,7 @@ No open, permissively licensed learned keypoint extractor matches SuperPoint qua
 
 ### FAST, Harris, Shi-Tomasi corners and MSER regions
 
-**classical-method** · by Various (Harris and Stephens; Shi and Tomasi; Rosten; Matas et al.) · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu · licence: Free; implementations in OpenCV (Apache-2.0) · released 1988 · mature
+**classical-method** · by Various (Harris and Stephens; Shi and Tomasi; Rosten; Matas et al.) · needs about 50 MB of memory (estimate) · runs on cpu, phone, mcu · licence: Free; implementations in OpenCV (Apache-2.0) · released 1988 · maintained
 
 - **What it does:** Single-purpose detectors: corner finders (FAST, Harris, goodFeaturesToTrack) for tracking and calibration, and MSER for stable bright or dark regions such as text or markers.
 - **Good at:** Microsecond-scale corner finding on tiny hardware, building blocks for optical-flow tracking and visual odometry, no weights.

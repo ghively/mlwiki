@@ -1460,7 +1460,7 @@
      "org": "LAION",
      "kind": "neural-model",
      "params": "~150M-190M",
-     "footprint_gb": null,
+     "footprint_gb": 0.8,
      "runs_on": [
       "cpu",
       "nvidia",

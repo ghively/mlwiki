@@ -24,7 +24,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 | [P3-SAM (Hunyuan3D-Part)](#p3-sam-hunyuan3d-part) | neural-model | ? | ? | nvidia | custom Tencent licence in the HF repo (GitHub lists NOASSERTION); check territory limits | maintained |
 | [PartField](#partfield) | neural-model | ? | ? | nvidia | NVIDIA licence (GitHub lists NOASSERTION); some HF mirrors label it MIT | maintained |
 | [PartLLM](#partllm) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
-| [PartSAM](#partsam) | neural-model | ? | ? | nvidia | MIT for original code; PartField-derived files remain under the NVIDIA licence | active |
+| [PartSAM](#partsam) | neural-model | 1.1 GB | ≤16 GB | nvidia | MIT for original code; PartField-derived files remain under the NVIDIA licence | active |
 | [Point-SAM](#point-sam) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [SAMPart3D](#sampart3d) | neural-model | ? | ? | nvidia | MIT | maintained |
 | [SAM3D (Segment Anything in 3D Scenes)](#sam3d-segment-anything-in-3d-scenes) | neural-model | ? | ? | nvidia | MIT | superseded |
@@ -109,7 +109,7 @@ Few segmenters document VRAM or run quantised; no mature mesh-native segmenter w
 
 ### PartSAM
 
-**neural-model** · by czvvd (community / academic) · unknown params · memory need unknown · runs on nvidia · licence: MIT for original code; PartField-derived files remain under the NVIDIA licence · released 2025-09 · active
+**neural-model** · by czvvd (community / academic) · unknown params · needs about 1.1 GB of memory (estimate) · runs on nvidia · licence: MIT for original code; PartField-derived files remain under the NVIDIA licence · released 2025-09 · active
 
 - **What it does:** A promptable part-segmentation model trained on native 3D data (ICLR 2026), built on the PartField encoder, that segments parts from clicks or boxes on a point cloud.
 - **Good at:** Interactive SAM-style prompting directly in 3D without multi-view rendering.

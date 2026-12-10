@@ -21,7 +21,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 | [ai4privacy / OpenPII models](#ai4privacy--openpii-models) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, browser | MIT (ai4privacy models); CC-BY-NC-4.0 for Isotonic DeBERTa/DistilBERT fine-tunes | maintained |
 | [bardsai EU PII anonymisation v3](#bardsai-eu-pii-anonymisation-v3) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [DataFog](#datafog) | library | 0.1 GB | ≤16 GB | cpu | MIT | active |
-| [fuseji-ja-pii-310m](#fuseji-ja-pii-310m) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | early |
+| [fuseji-ja-pii-310m](#fuseji-ja-pii-310m) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [gliner-stream-pii-v1.0](#gliner-stream-pii-v10) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [GLiNER2-Guardrails-PII-Multi](#gliner2-guardrails-pii-multi) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [GLiNER2-PII (privacy-filter-PII-multi)](#gliner2-pii-privacy-filter-pii-multi) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
@@ -92,7 +92,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 
 ### fuseji-ja-pii-310m
 
-**neural-model** · by s-zaizen · ~310M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-12 · early
+**neural-model** · by s-zaizen · ~310M params · needs about 0.7 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-12 · active
 
 - **What it does:** A Japanese-focused PII token classifier published on 2026-12-01; the model card was not read, so labels and training data are unverified.
 - **Good at:** Fills the Japanese gap next to LFM2-350M-PII-Extract-JP, with a permissive licence.

@@ -23,7 +23,7 @@ There is no open detector that reliably catches state-of-the-art voice clones in
 | [DF Arena detectors (1B, 500M, 100M)](#df-arena-detectors-1b-500m-100m) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | non-commercial licence | active |
 | [Gustking wav2vec2-large-xlsr deepfake classifier](#gustking-wav2vec2-large-xlsr-deepfake-classifier) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [Nes2Net anti-spoofing family](#nes2net-anti-spoofing-family) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, mcu | MIT / Apache-2.0 / CC-BY-NC-4.0 depending on checkpoint | active |
-| [Pella audio deepfake detector (v2, v3)](#pella-audio-deepfake-detector-v2-v3) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | early |
+| [Pella audio deepfake detector (v2, v3)](#pella-audio-deepfake-detector-v2-v3) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [SONICS SpecTTTra](#sonics-spectttra) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT (weights) | maintained |
 | [Spectra-AASIST and AASIST3](#spectra-aasist-and-aasist3) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (Spectra); CC-BY-NC-4.0 (AASIST3) | maintained |
 | [W2V2-AASIST (SSL anti-spoofing)](#w2v2-aasist-ssl-anti-spoofing) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
@@ -99,7 +99,7 @@ There is no open detector that reliably catches state-of-the-art voice clones in
 
 ### Pella audio deepfake detector (v2, v3)
 
-**neural-model** · by Sadanie (community) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2026-07 · early
+**neural-model** · by Sadanie (community) · needs about 1 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2026-07 · active
 
 - **What it does:** Recent community anti-spoofing classifiers with a gradio and MCP demo Space.
 - **Good at:** MIT licence, actively updated, easy to try.

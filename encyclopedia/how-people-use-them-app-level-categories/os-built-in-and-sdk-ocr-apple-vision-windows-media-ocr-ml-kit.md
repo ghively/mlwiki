@@ -20,7 +20,7 @@ No cross-platform view comparing these engines on real documents; most compariso
 |---|---|---|---|---|---|---|
 | [Apple Vision text recognition (VNRecognizeTextRequest / RecognizeTextRequest)](#apple-vision-text-recognition-vnrecognizetextrequest--recognizetextrequest) | library | ? | ? | apple, phone, npu | Proprietary, ships with iOS, iPadOS, macOS and visionOS (free to use in apps) | active |
 | [iOS-OCR-Server](#ios-ocr-server) | tool-app | ? | ? | apple, phone | unknown | maintained |
-| [macos-vision-mcp](#macos-vision-mcp) | tool-app | ? | ? | apple | MIT | early |
+| [macos-vision-mcp](#macos-vision-mcp) | tool-app | ? | ? | apple | MIT | active |
 | [ML Kit Text Recognition v2](#ml-kit-text-recognition-v2) | library | 0.1 GB | ≤16 GB | phone, cpu | Proprietary free SDK (ML Kit terms) | active |
 | [ocrmac](#ocrmac) | library | ? | ? | apple | MIT | maintained |
 | [PowerToys Text Extractor](#powertoys-text-extractor) | tool-app | ? | ? | cpu | MIT (PowerToys) | active |
@@ -60,7 +60,7 @@ No cross-platform view comparing these engines on real documents; most compariso
 
 ### macos-vision-mcp
 
-**tool-app** · by community (woladi) · memory need unknown · runs on apple · licence: MIT · released 2026-06 · early
+**tool-app** · by community (woladi) · memory need unknown · runs on apple · licence: MIT · released 2026-06 · active
 
 - **What it does:** MCP server for Claude Code that uses Apple Vision for offline OCR of images and PDFs, plus face, barcode and rectangle detection and UI-element lookup, so the model gets extracted text rather than the image.
 - **Good at:** Keeps screenshots and documents local; shows the trend of using OS OCR as a pre-processing step for LLM agents.

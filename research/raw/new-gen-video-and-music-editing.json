@@ -172,7 +172,7 @@
      "org": "academic (Zi et al.)",
      "kind": "neural-model",
      "params": "simplified video DiT (size not stated)",
-     "footprint_gb": null,
+     "footprint_gb": 2.7,
      "runs_on": [
       "nvidia"
      ],
@@ -292,7 +292,7 @@
      "org": "Decart",
      "kind": "neural-model",
      "params": "5B (Wan2.2 5B architecture)",
-     "footprint_gb": null,
+     "footprint_gb": 24.0,
      "runs_on": [
       "nvidia"
      ],
@@ -1199,7 +1199,7 @@
      "org": "HeartMuLa",
      "kind": "neural-model",
      "params": "4B",
-     "footprint_gb": null,
+     "footprint_gb": 10.5,
      "runs_on": [
       "nvidia"
      ],
@@ -1225,7 +1225,7 @@
      "org": "Meta AudioCraft",
      "kind": "neural-model",
      "params": "1.5B",
-     "footprint_gb": null,
+     "footprint_gb": 7.5,
      "runs_on": [
       "nvidia",
       "cpu"

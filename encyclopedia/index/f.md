@@ -1,7 +1,8 @@
 # F
 
-454 entries. [All letters](../INDEX.md) · [families](../README.md)
+460 entries. [All letters](../INDEX.md) · [families](../README.md)
 
+- [F1-VLA](../robotics-games-simulation/robot-vision-language-action-policies.md#f1-vla) — Robot vision-language-action policies
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
 - [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
 - [F5-TTS](../tiny-tinyml-on-device/tiny-text-to-speech.md#f5-tts) — Tiny text-to-speech
@@ -32,6 +33,7 @@
 - [fake-bpy-module](../mid-size-single-job-llms/blender-bpy-and-3d-scripting-coders.md#fake-bpy-module) — Blender / bpy and 3D scripting coders
 - [Falco](../security-ops/network-and-runtime-intrusion-detection.md#falco) — Network and runtime intrusion detection
 - [Falcon (remote-sensing vision-language model)](../geospatial-earth-observation/earth-observation-foundation-models.md#falcon-remote-sensing-vision-language-model) — Earth-observation foundation models
+- [Falcon Perception](../vision/promptable-segmentation-cut-out-by-click-or-text.md#falcon-perception) — Promptable segmentation (cut out by click or text)
 - [Falcon-E 1B / 3B and Falcon3 1.58-bit](../tiny-tinyml-on-device/1-bit-ternary-llms.md#falcon-e-1b--3b-and-falcon3-158-bit) — 1-bit / ternary LLMs
 - [Falcon-H1 (0.5B to 7B instruct)](../mid-size-single-job-llms/long-context-specialists.md#falcon-h1-05b-to-7b-instruct) — Long-context specialists
 - [Falcon-H1 (up to 7B)](../long-tail-domains/book-and-long-document-summarisation.md#falcon-h1-up-to-7b) — Book and long-document summarisation
@@ -40,6 +42,8 @@
 - [Falcon-H1-Tiny-Multilingual-100M-Instruct](../mid-size-single-job-llms/multilingual-small-chat.md#falcon-h1-tiny-multilingual-100m-instruct) — Multilingual small chat
 - [Falcon-H1-Tiny-Tool-Calling 90M](../agents-safety/tool-function-calling-small-llms.md#falcon-h1-tiny-tool-calling-90m) — Tool / function calling small LLMs
 - [Falcon-H1-Tiny-Tool-Calling-90M](../tiny-tinyml-on-device/tiny-tool-callers.md#falcon-h1-tiny-tool-calling-90m) — Tiny tool callers
+- [Falcon-H1R-7B](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#falcon-h1r-7b) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [Falcon-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#falcon-ocr) — Document OCR and parsing (small VLMs)
 - [Falcon-OCR](../documents-text/cpu-only-ocr.md#falcon-ocr) — CPU-only OCR
 - [Falcon-OCR](../how-people-use-them-app-level-categories/classic-ocr-engines.md#falcon-ocr) — Classic OCR engines
 - [Falconsai text_summarization (T5-small)](../documents-text/summarization.md#falconsai-text_summarization-t5-small) — Summarization
@@ -84,14 +88,14 @@
 - [fastchess and cutechess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#fastchess-and-cutechess) — Game-tree search engines (chess, Go)
 - [fastcoref (FCoref)](../documents-text/coreference-resolution.md#fastcoref-fcoref) — Coreference resolution
 - [FastEmbed](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#fastembed) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
-- [FastEmbed](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#fastembed) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
 - [FastEmbed](../retrieval-embeddings/text-embeddings.md#fastembed) — Text embeddings
 - [FastEmbed](../retrieval-embeddings/sparse-retrieval-encoders.md#fastembed) — Sparse retrieval encoders
+- [FastEmbed](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#fastembed) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
 - [Faster cascades via speculative decoding](../agents-safety/small-model-cascades-and-escalation-answer-cheaply-escalate-on-low-con.md#faster-cascades-via-speculative-decoding) — Small-model cascades and escalation (answer cheaply, escalate on low confidence)
 - [Faster-WeatherNext](../geospatial-earth-observation/ml-weather-prediction.md#faster-weathernext) — ML weather prediction
 - [faster-whisper](../long-tail-domains/subtitle-generation.md#faster-whisper) — Subtitle generation
-- [faster-whisper](../speech-audio/speech-to-text-offline-transcription.md#faster-whisper) — Speech-to-text (offline transcription)
 - [faster-whisper](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#faster-whisper) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [faster-whisper](../speech-audio/speech-to-text-offline-transcription.md#faster-whisper) — Speech-to-text (offline transcription)
 - [faster-whisper](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#faster-whisper) — Tiny speech recognition (CPU/phone)
 - [FasterLivePortrait](../generation-image-3d-animation/portrait-animation.md#fasterliveportrait) — Portrait animation
 - [FastFit](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fastfit) — Virtual try-on (CatVTON, IDM-VTON class)
@@ -209,6 +213,7 @@
 - [FireRedChat](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#fireredchat) — Voice agent frameworks and pipeline orchestration
 - [FireRedChat turn detector](../speech-audio/end-of-turn-turn-taking-detection.md#fireredchat-turn-detector) — End-of-turn (turn-taking) detection
 - [FireRedVAD](../speech-audio/voice-activity-detection.md#fireredvad) — Voice activity detection
+- [Fish Audio S2 Pro](../long-tail-domains/ebook-to-audiobook.md#fish-audio-s2-pro) — Ebook to audiobook
 - [Fish Audio S2 Pro](../speech-audio/voice-cloning-and-expressive-speech.md#fish-audio-s2-pro) — Voice cloning and expressive speech
 - [FitDiT](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#fitdit) — Virtual try-on (CatVTON, IDM-VTON class)
 - [fixelart](../generation-image-3d-animation/pixel-art-clean-up-and-downscaling.md#fixelart) — Pixel-art clean-up and downscaling
@@ -282,9 +287,9 @@
 - [FLUX.1 ControlNet Union Pro 2.0 (and InstantX Union)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-controlnet-union-pro-20-and-instantx-union) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [FLUX.1 Fill dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-fill-dev) — Image editing and inpainting
 - [FLUX.1 IP-Adapters (InstantX, XLabs)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#flux1-ip-adapters-instantx-xlabs) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
+- [FLUX.1 Kontext dev](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux1-kontext-dev) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [FLUX.1 Kontext dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-kontext-dev) — Image editing and inpainting
 - [FLUX.1 Kontext dev](../generation-image-3d-animation/identity-preserving-portraits.md#flux1-kontext-dev) — Identity-preserving portraits
-- [FLUX.1 Kontext dev](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux1-kontext-dev) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [FLUX.1 Kontext dev (bf16)](../vision/photo-and-footage-restoration-and-colourisation.md#flux1-kontext-dev-bf16) — Photo and footage restoration and colourisation
 - [FLUX.1 Kontext relighting LoRAs](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#flux1-kontext-relighting-loras) — Image relighting (IC-Light and relighting models)
 - [FLUX.1 Krea \[dev\]](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev) — Text-to-image (general)
@@ -297,11 +302,12 @@
 - [FLUX.1-Krea-dev (bf16)](../generation-image-3d-animation/text-to-image-general.md#flux1-krea-dev-bf16) — Text-to-image (general)
 - [FLUX.2 \[dev\] (Q4_K_M GGUF)](../generation-image-3d-animation/text-to-image-general.md#flux2-dev-q4_k_m-gguf) — Text-to-image (general)
 - [FLUX.2 klein 4B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-4b) — Text-to-image (general)
-- [FLUX.2 klein 4B](../generation-image-3d-animation/identity-preserving-portraits.md#flux2-klein-4b) — Identity-preserving portraits
 - [FLUX.2 klein 4B](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux2-klein-4b) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [FLUX.2 klein 4B](../generation-image-3d-animation/identity-preserving-portraits.md#flux2-klein-4b) — Identity-preserving portraits
 - [FLUX.2 klein 4B / 9B (edit)](../generation-image-3d-animation/image-editing-and-inpainting.md#flux2-klein-4b--9b-edit) — Image editing and inpainting
 - [FLUX.2 klein 4B 2x2 Sprite Sheet LoRA](../generation-image-3d-animation/sprite-animation.md#flux2-klein-4b-2x2-sprite-sheet-lora) — Sprite animation
 - [FLUX.2 klein 9B](../generation-image-3d-animation/text-to-image-general.md#flux2-klein-9b) — Text-to-image (general)
+- [FLUX.2 klein 9B Consistency LoRA](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux2-klein-9b-consistency-lora) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [FLUX.2 klein try-on LoRAs (fal 9B, xocialize 4B)](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#flux2-klein-try-on-loras-fal-9b-xocialize-4b) — Virtual try-on (CatVTON, IDM-VTON class)
 - [FLUX.2 small decoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-small-decoder) — Fast preview decoders
 - [FLUX.2 Tiny AutoEncoder](../generation-image-3d-animation/fast-preview-decoders.md#flux2-tiny-autoencoder) — Fast preview decoders
@@ -389,8 +395,8 @@
 - [Frigate GenAI review](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#frigate-genai-review) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [Frigate license plate recognition (YOLOv9 plate detector + PaddleOCR)](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#frigate-license-plate-recognition-yolov9-plate-detector--paddleocr) — NVR / camera AI descriptions
 - [Frigate LPR](../vision/licence-plate-recognition.md#frigate-lpr) — Licence plate recognition
-- [Frigate NVR](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#frigate-nvr) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [Frigate NVR](../vision/object-detection.md#frigate-nvr) — Object detection
+- [Frigate NVR](../vision/video-analytics-pipelines-and-stream-inference-frameworks-deepstream-s.md#frigate-nvr) — Video analytics pipelines and stream inference frameworks (DeepStream, Savant, GStreamer, Roboflow Inference)
 - [Frigate NVR](../vision/video-understanding-action-recognition.md#frigate-nvr) — Video understanding (action recognition)
 - [Frigate object classification](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#frigate-object-classification) — Few-shot camera-state sensors (Local vision)
 - [Frigate object detector (Hailo backend)](../ecosystems-hubs-catalogs/hailo-model-zoo-and-raspberry-pi-ai-hat.md#frigate-object-detector-hailo-backend) — Hailo Model Zoo and Raspberry Pi AI HAT

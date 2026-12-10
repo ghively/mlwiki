@@ -460,7 +460,7 @@
      ],
      "licence": "Apache-2.0 (gated: accept terms on Hugging Face)",
      "released": "2026-03",
-     "status": "active",
+     "status": "superseded",
      "does": "A 14-language transcriber with weights under Apache-2.0 that you can download once you accept the access terms; Arabic-specific and WebGPU builds exist.",
      "good_at": "General multilingual transcription; popular (millions of downloads) and supported in dictation apps.",
      "weak_at": "Gated download; custom code on the card; smaller language list than Whisper.",

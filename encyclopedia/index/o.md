@@ -1,6 +1,6 @@
 # O
 
-494 entries. [All letters](../INDEX.md) · [families](../README.md)
+497 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Oasis 500M (Open-Oasis)](../robotics-games-simulation/world-models-and-interactive-video.md#oasis-500m-open-oasis) — World models and interactive video
 - [OBBDetection](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#obbdetection) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
@@ -101,8 +101,8 @@
 - [OmniCoder-9B](../mid-size-single-job-llms/small-coding-agents.md#omnicoder-9b) — Small coding agents
 - [OmniEVIE-4B](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#omnievie-4b) — Multimodal embeddings (text + image + audio)
 - [OmniGen2](../generation-image-3d-animation/text-to-image-general.md#omnigen2) — Text-to-image (general)
-- [OmniGen2](../generation-image-3d-animation/identity-preserving-portraits.md#omnigen2) — Identity-preserving portraits
 - [OmniGen2](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#omnigen2) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [OmniGen2](../generation-image-3d-animation/identity-preserving-portraits.md#omnigen2) — Identity-preserving portraits
 - [OmniGenome](../science-bio-medical/dna-rna-and-genomic-language-models.md#omnigenome) — DNA, RNA and genomic language models
 - [OmniGlue](../vision/feature-matching.md#omniglue) — Feature matching
 - [Omnilingual ASR (300M-1B CTC and LLM variants)](../speech-audio/speech-to-text-offline-transcription.md#omnilingual-asr-300m-1b-ctc-and-llm-variants) — Speech-to-text (offline transcription)
@@ -116,6 +116,7 @@
 - [OmniSQL (7B, 14B)](../documents-text/table-question-answering-legacy.md#omnisql-7b-14b) — Table question answering (legacy)
 - [OmniSQL-32B (Q4_K_M)](../documents-text/text-to-sql.md#omnisql-32b-q4_k_m) — Text-to-SQL
 - [OmniSVG 1.1 (4B)](../generation-image-3d-animation/image-to-vector-svg.md#omnisvg-11-4b) — Image to vector (SVG)
+- [OmniVoice](../long-tail-domains/ebook-to-audiobook.md#omnivoice) — Ebook to audiobook
 - [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice) — Voice cloning and expressive speech
 - [OmniXAI](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#omnixai) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [Omnizart](../long-tail-domains/chord-recognition.md#omnizart) — Chord recognition
@@ -171,8 +172,8 @@
 - [Open Quartz Solar Forecast](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#open-quartz-solar-forecast) — Solar PV and home-energy forecasting
 - [Open Reaction Database schema (ord-schema)](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#open-reaction-database-schema-ord-schema) — Retrosynthesis and reaction prediction
 - [Open Vision Banana](../generation-image-3d-animation/image-editing-and-inpainting.md#open-vision-banana) — Image editing and inpainting
-- [Open WebUI](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#open-webui) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Open WebUI](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#open-webui) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [Open WebUI](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#open-webui) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Open WebUI task model](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#open-webui-task-model) — Background task models for chat apps
 - [Open WebUI task model (chat titles and tags)](../documents-text/tiny-title-generation.md#open-webui-task-model-chat-titles-and-tags) — Tiny title generation
 - [open-appsec](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#open-appsec) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)
@@ -202,6 +203,7 @@
 - [OpenAI CLIP ViT-B/32](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#openai-clip-vit-b32) — Tiny image backbones and zero-shot
 - [OpenAI Codex CLI](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#openai-codex-cli) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [OpenAI Gym, Baselines and Stable-Baselines (v2)](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#openai-gym-baselines-and-stable-baselines-v2) — Reinforcement learning (agents that learn by trial and error)
+- [OpenAI Privacy Filter](../documents-text/named-entity-and-relation-extraction.md#openai-privacy-filter) — Named-entity and relation extraction
 - [OpenAI Privacy Filter](../documents-text/pii-detection-and-scrubbing.md#openai-privacy-filter) — PII detection and scrubbing
 - [OpenAI privacy-filter](../ecosystems-hubs-catalogs/hugging-face-hub.md#openai-privacy-filter) — Hugging Face Hub
 - [OpenALPR](../vision/licence-plate-recognition.md#openalpr) — Licence plate recognition
@@ -485,6 +487,7 @@
 - [Overture Maps buildings](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#overture-maps-buildings) — Aerial building and feature segmentation
 - [OVHaiLLM Qwen-Open-Finance-R-8B and Llama-Open-Finance-8B](../mid-size-single-job-llms/finance-llms.md#ovhaillm-qwen-open-finance-r-8b-and-llama-open-finance-8b) — Finance LLMs
 - [Ovis-Image-7B](../generation-image-3d-animation/text-to-image-general.md#ovis-image-7b) — Text-to-image (general)
+- [Ovis-Omni-Embedding-3B](../retrieval-embeddings/multimodal-embeddings-text-image-audio.md#ovis-omni-embedding-3b) — Multimodal embeddings (text + image + audio)
 - [Ovis2.5 (2B and 9B)](../vision/small-vision-language-models-image-chat.md#ovis25-2b-and-9b) — Small vision-language models (image chat)
 - [OvisOCR3](../documents-text/document-ocr-and-parsing-small-vlms.md#ovisocr3) — Document OCR and parsing (small VLMs)
 - [OVOS m2v intents (ovos-m2v-pipeline)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#ovos-m2v-intents-ovos-m2v-pipeline) — Intent classification (voice assistants)

@@ -37,7 +37,7 @@ No open, clinically validated and permissively licensed cough, heart-murmur or l
 - **Weak at:** Cards are sparse, downloads are in the tens, and training data and splits are often unclear.
 - **Research note (no link, unverified):** Treat as student-grade experiments.
 - **Links:** [Hugging Face](https://huggingface.co/Vladimirlv/ast-finetuned-audioset-10-10-0.4593-heart-sounds)
-- **Family** (as declared on Hugging Face): fine-tuned from [Audio Spectrogram Transformer (AudioSet)](../speech-audio/rich-transcription-emotion-events-dialects.md#audio-spectrogram-transformer-audioset)
+- **Family** (as declared on Hugging Face): fine-tuned from [Audio Spectrogram Transformer (AST)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#audio-spectrogram-transformer-ast)
 - **Popularity:** 2 Hugging Face likes · 26 recent downloads · licence on record: bsd-3-clause
 
 ### General audio taggers as cough detectors (YAMNet, PANNs)

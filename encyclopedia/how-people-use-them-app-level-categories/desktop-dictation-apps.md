@@ -1,6 +1,6 @@
 # Desktop dictation apps
 
-*Family: [How people use them (app-level categories)](README.md) · 36 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [How people use them (app-level categories)](README.md) · 40 entries · maturity: moving-fast · researched 2026-12-10*
 
 Lets you hold a hotkey, speak, and have a local speech-to-text model paste the text into whatever app has focus.
 
@@ -21,11 +21,14 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 | [Amical](#amical) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [Buzz](#buzz) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [Canary-Qwen 2.5B](#canary-qwen-25b) | neural-model | 5.5 GB | ≤16 GB | nvidia | check card (CC-BY-4.0 reported for sibling NVIDIA ASR models; not re-verified) | maintained |
-| [Cohere Transcribe 03-2026](#cohere-transcribe-03-2026) | neural-model | 4.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (gated, automatic approval) | active |
+| [Cohere Transcribe 2](#cohere-transcribe-2) | neural-model | 5.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
+| [Cohere Transcribe 2 Nano](#cohere-transcribe-2-nano) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Epicenter Whispering](#epicenter-whispering) | tool-app | 1 GB | ≤16 GB | cpu, apple, browser | AGPL-3.0-or-later (Epicenter repo) | active |
 | [FluidVoice](#fluidvoice) | tool-app | 1 GB | ≤16 GB | apple | GPL-3.0 for the Mac app since 2026-02 (earlier releases Apache-2.0); Fluid Speech Pro weights CC-BY-4.0 | active |
 | [FUTO Voice Input](#futo-voice-input) | tool-app | 0.5 GB | ≤16 GB | phone | FUTO Source First License 1.0 (source-available, not OSI open source) | active |
 | [GigaAM v3 / v4](#gigaam-v3--v4) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia | MIT | active |
+| [GLM-ASR-Nano-2512](#glm-asr-nano-2512) | neural-model | 5.4 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
+| [Granite 4.0 1B Speech](#granite-40-1b-speech) | neural-model | 5.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Handy](#handy) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [Hex (anomalyco)](#hex-anomalyco) | tool-app | 1 GB | ≤16 GB | cpu, apple | MIT | active |
 | [hyprwhspr](#hyprwhspr) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, amd | MIT | active |
@@ -53,6 +56,7 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 | [Voxtype](#voxtype) | tool-app | 1 GB | ≤16 GB | cpu, nvidia, amd, npu | MIT | active |
 | [Whisper large-v3-turbo (as dictation engine)](#whisper-large-v3-turbo-as-dictation-engine) | neural-model | 1.6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [WhisperLive](#whisperlive) | tool-app | 2 GB | ≤16 GB | cpu, nvidia, amd | MIT | maintained |
+| [Cohere Transcribe 03-2026](#cohere-transcribe-03-2026) | neural-model | 4.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (gated, automatic approval) | superseded |
 | [WhisperWriter](#whisperwriter) | tool-app | 1 GB | ≤16 GB | cpu, nvidia | GPL-3.0 | stale |
 
 ## Entries
@@ -96,18 +100,25 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44945684)
 - **Popularity:** 470 Hugging Face likes · 27,932 recent downloads · licence on record: cc-by-4.0
 
-### Cohere Transcribe 03-2026
+### Cohere Transcribe 2
 
-**neural-model** · by Cohere Labs · 2.07B params · needs about 4.5 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 (gated, automatic approval) · released 2026-03 · active
+**neural-model** · by Cohere / Cohere Labs · 2B params · needs about 5.2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-12 · active
 
-- **What it does:** Open speech recognition model for 14 languages that needs custom Transformers code and is offered as an engine in Hex, FluidVoice and Muesli.
-- **Good at:** Strong multilingual accuracy by community account and an open licence.
-- **Weak at:** Gated repo; 2B so slower than Parakeet on CPU.
-- **What people say:** Testers call it competitive on a private accented-speech dataset, and a community ONNX conversion lets it run on CPU instead of GPU.
-- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=47593226) · [2](https://news.ycombinator.com/item?id=47591143)
-- **Popularity:** 1,261 Hugging Face likes · 78,347 recent downloads · licence on record: apache-2.0
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48897176) · [2](https://news.ycombinator.com/item?id=47789836)
+- **What it does:** Open-weight speech recognition model for 14 languages with word-level timestamps, spoken language detection and both verbatim and clean transcript output. The maker describes it as the successor to Cohere Transcribe 03-2026.
+- **Good at:** Multilingual transcription with timestamps and language detection at a size that fits a laptop GPU.
+- **Weak at:** Not a dictation app by itself; it needs a front end that records audio and types the text. Speed on CPU-only machines is not established here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
+
+### Cohere Transcribe 2 Nano
+
+**neural-model** · by Cohere / Cohere Labs · 450M params · needs about 1.1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-12 · active
+
+- **What it does:** Small open-weight speech recognition model for 14 languages with the same feature set as the larger Cohere Transcribe 2, meant as a lighter engine for local dictation.
+- **Good at:** Low memory use while keeping word timestamps and language detection.
+- **Weak at:** Smaller model, so it is expected to trail the 2B sibling on hard audio; no independent measurements are cited here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
 
 ### Epicenter Whispering
 
@@ -158,6 +169,29 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **Research note (no link, unverified):** ONNX conversions of GigaAM Multilingual v2 already appear on the Hub for sherpa-style runtimes. Listing and model card only.
 - **Links:** [Hugging Face](https://huggingface.co/ai-sage/GigaAM-v4)
 - **Popularity:** 129 Hugging Face likes · 9,270 recent downloads · licence on record: mit
+
+### GLM-ASR-Nano-2512
+
+**neural-model** · by Z.ai (Zhipu) · 1.5B params · needs about 5.4 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT · released 2025-12 · active
+
+- **What it does:** Open speech recognition model that the maker describes as handling Mandarin, English and Cantonese, including quiet or low-volume speech.
+- **Good at:** Chinese and Cantonese dialect speech and very quiet audio, according to the model card.
+- **Weak at:** Covers only English and Chinese in its card; the card's own benchmark claims are not repeated here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
+- **Popularity:** 389 Hugging Face likes · 22,898 recent downloads · licence on record: mit
+
+### Granite 4.0 1B Speech
+
+**neural-model** · by IBM · 2B params · needs about 5.6 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-02 · active
+
+- **What it does:** Compact multilingual speech-language model for speech recognition and speech translation in English, French, German, Spanish, Portuguese and Japanese. It is built by aligning the Granite 4.0 1B base model to speech.
+- **Good at:** Multilingual transcription and speech translation in one small model, with keyword-biased recognition mentioned in the card.
+- **Weak at:** Covers fewer languages than the Cohere models; the card does not give a runtime for dictation apps.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-4.0-1b-speech)
+- **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-4.0-1b-base](https://huggingface.co/ibm-granite/granite-4.0-1b-base)
+- **Popularity:** 251 Hugging Face likes · 123,630 recent downloads · licence on record: apache-2.0
 
 ### Handy
 
@@ -513,6 +547,19 @@ Truly streaming dictation (words appearing as you speak) is still mostly chunked
 - **Discussion:** [1](https://github.com/topics/dictation?o=desc&s=stars)
 - **Popularity:** 4,370 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44895311) · [2](https://news.ycombinator.com/item?id=41147496) · [3](https://github.com/collabora/WhisperLive/pull/480)
+
+### Cohere Transcribe 03-2026
+
+**neural-model** · by Cohere Labs · 2.07B params · needs about 4.5 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 (gated, automatic approval) · released 2026-03 · superseded
+
+- **What it does:** Open speech recognition model for 14 languages that needs custom Transformers code and is offered as an engine in Hex, FluidVoice and Muesli.
+- **Good at:** Strong multilingual accuracy by community account and an open licence.
+- **Weak at:** Gated repo; 2B so slower than Parakeet on CPU.
+- **What people say:** Testers call it competitive on a private accented-speech dataset, and a community ONNX conversion lets it run on CPU instead of GPU.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=47593226) · [2](https://news.ycombinator.com/item?id=47591143)
+- **Popularity:** 1,261 Hugging Face likes · 78,347 recent downloads · licence on record: apache-2.0
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48897176) · [2](https://news.ycombinator.com/item?id=47789836)
 
 ### WhisperWriter
 

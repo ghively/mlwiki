@@ -2171,7 +2171,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-06",
-     "status": "maintained",
+     "status": "superseded",
      "does": "Video-centric 8B VLM from a short-video company, tuned for video comprehension.",
      "good_at": "Short-video content understanding.",
      "weak_at": "Preview release; custom code.",

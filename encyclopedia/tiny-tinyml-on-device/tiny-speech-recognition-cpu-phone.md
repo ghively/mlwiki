@@ -1,6 +1,6 @@
 # Tiny speech recognition (CPU/phone)
 
-*Family: [Tiny, TinyML & on-device](README.md) · 27 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 28 entries · maturity: moving-fast · researched 2026-12-10*
 
 Turns speech into text with models small enough to run on an ordinary CPU, a Raspberry Pi, a browser tab or a phone, without a GPU or the cloud.
 
@@ -20,6 +20,7 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 |---|---|---|---|---|---|---|
 | [Canary-1B-Flash](#canary-1b-flash) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 | maintained |
 | [Canary-Qwen-2.5B](#canary-qwen-25b) | neural-model | 5 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-4.0 | maintained |
+| [Cohere Transcribe 2 Nano](#cohere-transcribe-2-nano) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Distil-Whisper (distil-small.en)](#distil-whisper-distil-smallen) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [Distil-Whisper large-v3.5](#distil-whisper-large-v35) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [faster-whisper](#faster-whisper) | library | 0.3 GB | ≤16 GB | cpu, nvidia | MIT | active |
@@ -73,6 +74,16 @@ A small, streaming, multilingual recogniser under 100M parameters with good punc
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44945684)
 - **Popularity:** 470 Hugging Face likes · 27,932 recent downloads · licence on record: cc-by-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Canary-Qwen is a Speech-Augmented Language Model (SALM) model with FastConformer Encoder and Transformer Decoder.” [source](https://huggingface.co/nvidia/canary-qwen-2.5b)
+
+### Cohere Transcribe 2 Nano
+
+**neural-model** · by Cohere Labs · 450M params · needs about 1.1 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2026-12 · active
+
+- **What it does:** A small open-weight speech recognition model for 14 languages that adds word-level timestamps, spoken-language detection, verbatim or clean transcripts, and forced alignment. It is the smaller sibling of Cohere Transcribe 2.
+- **Good at:** Keeps the feature set of the larger Transcribe 2 release in a model of roughly 450M parameters, loaded through the standard transformers speech-to-text class on a CPU or an NVIDIA GPU.
+- **Weak at:** Covers only the 14 languages listed on its model card. The model is very recent, so long-term use and community tooling are still forming.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano)
 
 ### Distil-Whisper (distil-small.en)
 

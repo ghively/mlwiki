@@ -1,6 +1,6 @@
 # Protein structure and complex prediction
 
-*Family: [Science, bio & medical](README.md) · 14 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
 
 Predicts the 3D shape of proteins, and in newer models of whole complexes with DNA, RNA, ligands and ions, from sequence.
 
@@ -20,6 +20,7 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 |---|---|---|---|---|---|---|
 | [AlphaFold 2](#alphafold-2) | neural-model | ? | ? | nvidia | Apache-2.0 code; weights CC-BY-4.0 | maintained |
 | [AlphaFold 3](#alphafold-3) | neural-model | ? | ? | nvidia | code CC-BY-NC-SA; weights on request, non-commercial only (gated) | maintained |
+| [BioEmu-2](#bioemu-2) | neural-model | 1.2 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Boltz-2](#boltz-2) | neural-model | 8 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Chai-1](#chai-1) | neural-model | 1.4 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [ColabFold](#colabfold) | tool-app | 8 GB | ≤16 GB | nvidia | MIT | maintained |
@@ -58,6 +59,16 @@ Ligand pose confidence is still weak in every open co-folding model, and none of
 - **Links:** [Repo](https://github.com/google-deepmind/alphafold3)
 - **Popularity:** 8,830 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/google-deepmind/alphafold3/issues/59) · [2](https://github.com/google-deepmind/alphafold3/issues/341) · [3](https://news.ycombinator.com/item?id=49107081)
+
+### BioEmu-2
+
+**neural-model** · by Microsoft Research · about 500M params · needs about 1.2 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: MIT · released 2026-10 · active
+
+- **What it does:** Generates ensembles of plausible all-atom 3D structures for biomolecules from their sequence or composition, covering multi-chain complexes, ligands and nucleic acids. It is the second version of the BioEmu line, which is already listed in this catalog.
+- **Good at:** Sampling several conformations instead of a single structure, and optional distance-based guidance.
+- **Weak at:** Not intended for binding affinity or free-energy values, or for de novo small-molecule design. The checkpoint is labelled preview.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/microsoft/bioemu2) · [Repo](https://github.com/microsoft/bioemu2) · [Home](https://huggingface.co/microsoft/bioemu2)
 
 ### Boltz-2
 

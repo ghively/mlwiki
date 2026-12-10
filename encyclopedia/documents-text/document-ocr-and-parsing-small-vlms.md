@@ -1,6 +1,6 @@
 # Document OCR and parsing (small VLMs)
 
-*Family: [Documents & text](README.md) · 48 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 50 entries · maturity: moving-fast · researched 2026-12-02*
 
 Turns a page image or PDF into structured text (Markdown, HTML tables, LaTeX math, sometimes JSON with boxes and reading order) using one compact vision-language model instead of a chain of separate OCR tools.
 
@@ -21,7 +21,9 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 | [Chandra OCR 2](#chandra-ocr-2) | neural-model | 5 GB | ≤16 GB | nvidia, apple | OpenRAIL-M style (modified); free for research, personal use and organisations under a revenue and funding threshold, not for competing with Datalab's API | active |
 | [DeepSeek-OCR-2](#deepseek-ocr-2) | neural-model | 4 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | maintained |
 | [Docling](#docling) | library | 3 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
+| [Dolphin-v2](#dolphin-v2) | neural-model | 9 GB | ≤16 GB | nvidia | Qwen Research License Agreement (LICENSE file in the repository; research and non-commercial terms). No licence field on the model card. | active |
 | [dots.mocr](#dotsmocr) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
+| [Falcon-OCR](#falcon-ocr) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [FireRed-OCR](#firered-ocr) | neural-model | 2.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Gemma 3 27B-it QAT (Q4_0 / Q5_K_M)](#gemma-3-27b-it-qat-q4_0--q5_k_m) | neural-model | 19 GB | 32 GB class | nvidia, apple, amd, cpu | Gemma | active |
 | [GLM-OCR](#glm-ocr) | neural-model | 1.5 GB | ≤16 GB | nvidia, amd, apple, cpu, browser | MIT | active |
@@ -107,6 +109,16 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **How it works, from the project's page** (picked by a model, not rewritten): “Docling simplifies document processing by parsing diverse formats — including advanced PDF understanding — and providing seamless integrations with the generative AI ecosystem.” [source](https://github.com/docling-project/docling)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50711685) · [2](https://news.ycombinator.com/item?id=50232417) · [3](https://github.com/docling-project/docling/issues/3910)
 
+### Dolphin-v2
+
+**neural-model** · by ByteDance · 3.8B params · needs about 9 GB of memory (estimate) · runs on nvidia · licence: Qwen Research License Agreement (LICENSE file in the repository; research and non-commercial terms). No licence field on the model card. · released 2025-12 · active
+
+- **What it does:** A universal document parsing vision-language model built on a Qwen2.5-VL architecture. It classifies a page as digital-born or photographed, lays out its elements, and parses text, tables, formulas and code blocks into structured output.
+- **Good at:** Mixed digital and photographed pages in one model, with a two-stage layout-then-parse design; the model card lists 21 element categories, including code blocks and formulas.
+- **Weak at:** Licence terms are unclear for commercial use. The model card does not report independent evaluation, and no local test was run for this entry.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ByteDance/Dolphin-v2)
+
 ### dots.mocr
 
 **neural-model** · by dots studio (rednote-hilab) · 3.0B params · needs about 4 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: MIT · released 2026-03 · active
@@ -118,6 +130,17 @@ No open model yet reliably handles footnotes, margin notes and marks like underl
 - **Links:** [Hugging Face](https://huggingface.co/dots-studio/dots.mocr) · [Repo](https://github.com/rednote-hilab/dots.mocr) · [Paper](https://arxiv.org/abs/2603.13032v1)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49365625) · [2](https://news.ycombinator.com/item?id=45640594)
 - **Popularity:** 427 GitHub stars · 204 Hugging Face likes · 58,491 recent downloads · licence on record: mit
+
+### Falcon-OCR
+
+**neural-model** · by Technology Innovation Institute (TII) · 270M params · needs about 1.3 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2026-02 · maintained
+
+- **What it does:** A 270M-parameter early-fusion vision-language model for document OCR. Given a page image it outputs plain text, LaTeX for formulas or HTML for tables, and switches task by prompt.
+- **Good at:** Very small footprint for a document VLM. The model card says version 1.5 (updated 2026-09) targets complex tables, handwriting and degraded or historical scans.
+- **Weak at:** Multi-page and layout-heavy pages are not described on the model card. Figures come from the model card only; no local test was run for this entry.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-OCR) · [Paper](https://arxiv.org/pdf/2603.27365)
+- **Popularity:** 180 Hugging Face likes · 5,250 recent downloads · licence on record: apache-2.0
 
 ### FireRed-OCR
 

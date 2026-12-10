@@ -1,14 +1,14 @@
 # How people use them (app-level categories)
 
-13 categories · 217 entries · [all families](../README.md)
+13 categories · 224 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
-| [Desktop dictation apps](desktop-dictation-apps.md) | 36 | moving-fast | Lets you hold a hotkey, speak, and have a local speech-to-text model paste the text into whatever app has focus. |
+| [Desktop dictation apps](desktop-dictation-apps.md) | 40 | moving-fast | Lets you hold a hotkey, speak, and have a local speech-to-text model paste the text into whatever app has focus. |
+| [Document-management AI (paperless pipelines)](document-management-ai-paperless-pipelines.md) | 22 | moving-fast | Adds OCR, titles, tags, correspondents, custom fields and search or chat to a scanned-document archive such as paperless-ngx using local vision-language models and small LLMs. |
 | [OS built-in and SDK speech recognition](os-built-in-and-sdk-speech-recognition.md) | 17 | moving-fast | Speech-to-text that ships with the operating system or an app SDK so developers get on-device transcription without bundling a model. |
 | [Background task models for chat apps](background-task-models-for-chat-apps.md) | 13 | mature | A small fast model that silently writes chat titles, tags, follow-up suggestions, autocomplete and search queries so the main chat model is not interrupted. |
 | [Bookmark and note auto-tagging](bookmark-and-note-auto-tagging.md) | 19 | moving-fast | Reads a saved link, note or file and proposes tags, summaries or categories automatically using a small LLM, an embedding model or a keyword algorithm. |
-| [Document-management AI (paperless pipelines)](document-management-ai-paperless-pipelines.md) | 19 | moving-fast | Adds OCR, titles, tags, correspondents, custom fields and search or chat to a scanned-document archive such as paperless-ngx using local vision-language models and small LLMs. |
 | [Classic OCR engines](classic-ocr-engines.md) | 18 | mature | Turns images and scans of printed (and sometimes handwritten) text into machine-readable text, using LSTM or CNN recognisers rather than large vision-language models. |
 | [NVR / camera AI descriptions](nvr-camera-ai-descriptions.md) | 14 | moving-fast | Uses a local vision-language model (and an embedding model) to describe what a security camera saw, write review summaries and make footage searchable by text. |
 | [Model-free speculative decoding (n-gram drafting)](model-free-speculative-decoding-n-gram-drafting.md) | 14 | moving-fast | Speeds up an LLM by guessing the next few tokens from text already seen (the prompt, earlier output, a cache or suffix tree) and letting the main model verify them in one pass, with no separate draft model. |

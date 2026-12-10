@@ -1,6 +1,6 @@
 # Single-cell and transcriptomics foundation models
 
-*Family: [Science, bio & medical](README.md) · 13 entries · maturity: early · researched 2026-12-02*
+*Family: [Science, bio & medical](README.md) · 16 entries · maturity: early · researched 2026-12-10*
 
 Pretrained models on millions of single-cell expression profiles that embed cells, annotate types, integrate batches or predict perturbation responses.
 
@@ -20,6 +20,7 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 |---|---|---|---|---|---|---|
 | [C2S-Scale Gemma-2 27B (Q4_K_M)](#c2s-scale-gemma-2-27b-q4_k_m) | neural-model | 18 GB | 32 GB class | nvidia, apple, amd, cpu | CC-BY-4.0 (check card) | active |
 | [Cell2Sentence (C2S-Scale)](#cell2sentence-c2s-scale) | neural-model | 6 GB | ≤16 GB | nvidia | CC-BY-4.0 | active |
+| [CellGemma (e4b)](#cellgemma-e4b) | neural-model | 18.6 GB | 32 GB class | nvidia, apple, cpu | Apache-2.0 | active |
 | [CellTypist](#celltypist) | library | 1 GB | ≤16 GB | cpu | MIT | maintained |
 | [Geneformer](#geneformer) | neural-model | 3 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Scanpy](#scanpy) | library | 2 GB | ≤16 GB | cpu | BSD-3-Clause | active |
@@ -27,7 +28,9 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 | [scGPT](#scgpt) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [SCimilarity](#scimilarity) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | see repo (not SPDX-detected) | maintained |
 | [scVI / scvi-tools](#scvi--scvi-tools) | library | 4 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | active |
+| [Stack-Large](#stack-large) | neural-model | 1 GB | ≤16 GB | nvidia, apple, cpu | Arc Research Institute Stack Model Non-Commercial License | active |
 | [State](#state) | neural-model | ? | ? | nvidia | non-commercial (code CC-BY-NC-SA, model licence non-commercial) | active |
+| [Tahoe-x1](#tahoe-x1) | neural-model | 7.2 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [TranscriptFormer](#transcriptformer) | neural-model | 16 GB | ≤16 GB | nvidia | MIT | active |
 | [UCE (Universal Cell Embeddings)](#uce-universal-cell-embeddings) | neural-model | 8 GB | ≤16 GB | nvidia | MIT | maintained |
 | [GEARS](#gears) | neural-model | 4 GB | ≤16 GB | cpu, nvidia | MIT | stale |
@@ -60,6 +63,16 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 - **Discussion:** [1](https://github.com/vandijklab/cell2sentence/issues/14) · [2](https://github.com/vandijklab/cell2sentence/issues/4) · [3](https://github.com/vandijklab/cell2sentence/issues/5) · [4](https://github.com/vandijklab/cell2sentence/pull/28)
 - **Popularity:** 904 GitHub stars · 7 Hugging Face likes · 4,332 recent downloads · licence on record: cc-by-4.0
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Performance on out-of-distribution data (e.g., completely novel cell types or technologies) is not guaranteed and requires validation.” [source](https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-2B)
+
+### CellGemma (e4b)
+
+**neural-model** · by Google DeepMind · about 7.7B total (Gemma 4 E4B based) params · needs about 18.6 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 · released 2026-09 · active
+
+- **What it does:** Predicts how a cell's gene expression responds to a perturbation, starting from a baseline single-cell expression profile. It is built on the Gemma 4 E4B architecture and extends the tokenizer with human gene symbols.
+- **Good at:** Perturbation response prediction on top of a baseline expression profile, with per-context decoders shipped in the same repository.
+- **Weak at:** Not a conversational model. Predictions cover only the contexts the decoders were trained on, and the model card describes it as research use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/google/cellgemma-e4b) · [Home](https://gemma.ai/models/cellgemma/model-card/)
 
 ### CellTypist
 
@@ -157,6 +170,16 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 - **Popularity:** 1,739 GitHub stars · licence on record: BSD-3-Clause
 - **Discussions that name it:** [1](https://github.com/scverse/scvi-tools/pull/708) · [2](https://github.com/scverse/scvi-tools/pull/930) · [3](https://github.com/scverse/scvi-tools/pull/1457) · [4](https://github.com/scverse/scvi-tools/pull/2421) · [5](https://github.com/scverse/scvi-tools/pull/374)
 
+### Stack-Large
+
+**neural-model** · by Arc Institute · 217M params · needs about 1 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Arc Research Institute Stack Model Non-Commercial License · released 2025-12 · active
+
+- **What it does:** An encoder-decoder foundation model for single-cell biology that uses a tabular attention design over cell-by-gene chunks. It supports in-context prompting with example cells to generate profiles for new contexts.
+- **Good at:** In-context prediction of cell profiles in contexts not seen in training, and embedding cells.
+- **Weak at:** Non-commercial licence only. The pretrained checkpoint is large to download and needs the arc-stack package.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/arcinstitute/Stack-Large) · [Paper](https://www.biorxiv.org/content/10.64898/2026.01.09.698608v1) · [Home](https://arcinstitute.org/news/foundation-model-stack)
+
 ### State
 
 **neural-model** · by Arc Institute · not stated params · memory need unknown · runs on nvidia · licence: non-commercial (code CC-BY-NC-SA, model licence non-commercial) · released 2025 · active
@@ -168,6 +191,16 @@ Zero-shot reliability of foundation models over classic baselines is not settled
 - **Links:** [Repo](https://github.com/ArcInstitute/state)
 - **Popularity:** 754 GitHub stars
 - **Discussions that name it:** [1](https://github.com/ArcInstitute/state/issues/138)
+
+### Tahoe-x1
+
+**neural-model** · by Tahoe Therapeutics (Tahoe Bio) · 70M, 1B and 3B checkpoints params · needs about 7.2 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 · released 2025-08 · active
+
+- **What it does:** A family of single-cell transcriptomics foundation models trained on perturbation data, for generating cell embeddings and related predictions. Checkpoints come in three sizes.
+- **Good at:** Embedding single cells and reasoning about perturbation effects, with the Tahoe-100M perturbation compendium as training data.
+- **Weak at:** Needs the single-cell Python stack and a GPU for the larger sizes. Documentation is aimed at researchers.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/tahoebio/Tahoe-x1) · [Paper](https://www.biorxiv.org/content/10.1101/2025.10.23.683759v1) · [Home](https://www.tahoebio.ai/news/tahoe-x1-blog)
 
 ### TranscriptFormer
 

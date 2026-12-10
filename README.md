@@ -5,7 +5,7 @@
 **The Small Specialist Model Encyclopedia.** This is where I look up, keep up with and store what I know about small models and classic machine-learning methods that run on ordinary hardware. An agent on GitHub Actions researches and adds new ones, and I or my own agents can ask it for the right one for a job.
 
 <!-- counts -->
-**22 families · 682 categories · 10,244 entries** · 6,405 entries (62%) link to a community discussion
+**22 families · 682 categories · 10,348 entries** · 6,405 entries (61%) link to a community discussion
 <!-- /counts -->
 
 > **The release gate caught a bad batch.** A language model wrote guides for 6,998 entries. A second kind of model, [Jev](docs/fact-checking.md), judged 97,053 of the statements and confirmed 79%. A spot check of 20 entries by reviewer agents then found 11 seriously wrong against a limit of 1, so the gate **held the written guides back** and only the links to discussions were published. The judge had flagged 6 of those 11 and missed 5. [How it works, a runnable demo and what it missed](docs/fact-checking.md).

@@ -1,6 +1,6 @@
 # D
 
-546 entries. [All letters](../INDEX.md) · [families](../README.md)
+548 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [D-FINE (N, S, M, L, X) and D-FINE-seg](../vision/object-detection.md#d-fine-n-s-m-l-x-and-d-fine-seg) — Object detection
 - [D-FINE (nano / small)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#d-fine-nano--small) — Tiny object detection (CPU/NPU)
@@ -116,8 +116,8 @@
 - [DeepAR (GluonTS)](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#deepar-gluonts) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [DeepBump](../generation-image-3d-animation/pbr-texture-and-material-generation.md#deepbump) — PBR texture and material generation
 - [DeepCell and Mesmer](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#deepcell-and-mesmer) — Microscopy cell segmentation and restoration
-- [Deepchecks](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#deepchecks) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [Deepchecks](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#deepchecks) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [Deepchecks](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#deepchecks) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [DeepChem](../science-bio-medical/cheminformatics-toolkits.md#deepchem) — Cheminformatics toolkits
 - [DeepChem](../science-bio-medical/molecular-property-prediction.md#deepchem) — Molecular property prediction
 - [DeepCoder-1.5B-Preview](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#deepcoder-15b-preview) — Competitive-programming reasoners (14B and under, RL-trained)
@@ -167,6 +167,7 @@
 - [deepseek-ocr](../ecosystems-hubs-catalogs/ollama-library.md#deepseek-ocr) — Ollama library
 - [DeepSeek-OCR](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#deepseek-ocr) — Document-management AI (paperless pipelines)
 - [DeepSeek-OCR-2](../documents-text/document-ocr-and-parsing-small-vlms.md#deepseek-ocr-2) — Document OCR and parsing (small VLMs)
+- [DeepSeek-OCR-2](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#deepseek-ocr-2) — Document-management AI (paperless pipelines)
 - [DeepSeek-Prover-V1.5-RL (7B)](../mid-size-single-job-llms/theorem-proving-lean-4.md#deepseek-prover-v15-rl-7b) — Theorem proving (Lean 4)
 - [DeepSeek-Prover-V2 7B](../mid-size-single-job-llms/theorem-proving-lean-4.md#deepseek-prover-v2-7b) — Theorem proving (Lean 4)
 - [DeepSeek-Prover-V2-7B](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#deepseek-prover-v2-7b) — Formal verification of code (Dafny, Verus, Lean program proofs)
@@ -448,6 +449,7 @@
 - [Dolma toolkit](../documents-text/text-corpus-deduplication-and-quality-filtering-pipelines-datatrove-te.md#dolma-toolkit) — Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)
 - [Dolphin (base and small, CN-Dialect)](../speech-audio/low-resource-and-dialect-speech-recognition.md#dolphin-base-and-small-cn-dialect) — Low-resource and dialect speech recognition
 - [Dolphin (DataoceanAI)](../speech-audio/speech-to-text-offline-transcription.md#dolphin-dataoceanai) — Speech-to-text (offline transcription)
+- [Dolphin-v2](../documents-text/document-ocr-and-parsing-small-vlms.md#dolphin-v2) — Document OCR and parsing (small VLMs)
 - [Donut (DocVQA fine-tune)](../documents-text/document-question-answering-legacy.md#donut-docvqa-fine-tune) — Document question answering (legacy)
 - [Donut fine-tuned on RVL-CDIP](../documents-text/document-and-page-type-classification.md#donut-fine-tuned-on-rvl-cdip) — Document and page-type classification
 - [DOODS2](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#doods2) — Home Assistant add-ons and HACS
@@ -491,10 +493,10 @@
 - [Dream Textures (Seamless option)](../generation-image-3d-animation/seamless-texture-tiling.md#dream-textures-seamless-option) — Seamless texture tiling
 - [Dream-v0-Instruct-7B (and Dream-Coder)](../mid-size-single-job-llms/diffusion-language-models.md#dream-v0-instruct-7b-and-dream-coder) — Diffusion language models
 - [Dream-VLA-7B](../robotics-games-simulation/robot-vision-language-action-policies.md#dream-vla-7b) — Robot vision-language-action policies
-- [DreamerV3](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#dreamerv3) — Reinforcement learning (agents that learn by trial and error)
 - [DreamerV3](../robotics-games-simulation/game-playing-and-npc-agents.md#dreamerv3) — Game-playing and NPC agents
-- [DreamO](../generation-image-3d-animation/identity-preserving-portraits.md#dreamo) — Identity-preserving portraits
+- [DreamerV3](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#dreamerv3) — Reinforcement learning (agents that learn by trial and error)
 - [DreamO](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#dreamo) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [DreamO](../generation-image-3d-animation/identity-preserving-portraits.md#dreamo) — Identity-preserving portraits
 - [DreamO (on FLUX.1-dev bf16)](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#dreamo-on-flux1-dev-bf16) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [DreaMS](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#dreams) — Spectroscopy and mass-spec machine learning
 - [Drebin (reimplementation)](../security-ops/android-app-malware-analysis.md#drebin-reimplementation) — Android app malware analysis

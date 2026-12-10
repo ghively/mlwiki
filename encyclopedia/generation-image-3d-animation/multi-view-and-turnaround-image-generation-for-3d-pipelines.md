@@ -41,7 +41,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 - **Weak at:** Small download counts; consistency of fine costume detail varies.
 - **Research note (no link, unverified):** Used mostly as workflow pieces; the 2511 sheet LoRA has a few hundred downloads and the Kontext one around two hundred.
 - **Links:** [Hugging Face](https://huggingface.co/tarn59/character_turnaround_sheet_qwen_edit_2511)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 10 Hugging Face likes · 827 recent downloads · licence on record: apache-2.0
 
 ### Hunyuan3D-2mv (multi-view shape conditioning)
@@ -79,7 +79,7 @@ No small open model that gives truly geometry-consistent turnarounds at 1K resol
 - **Weak at:** The 20B base needs a quantised build to fit 12-16 GB; views are not geometrically exact and drift in fine details.
 - **Research note (no link, unverified):** The most downloaded multi-angle adapters on HF (fal about 90,000, dx8152 about 64,000 downloads), with a flurry of re-trained copies.
 - **Links:** [Hugging Face](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 1,608 Hugging Face likes · 94,895 recent downloads · licence on record: apache-2.0
 
 ### SyncDreamer

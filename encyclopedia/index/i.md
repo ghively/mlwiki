@@ -1,6 +1,6 @@
 # I
 
-221 entries. [All letters](../INDEX.md) · [families](../README.md)
+225 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [i-vector and phonotactic LID (Kaldi recipes)](../speech-audio/spoken-language-identification.md#i-vector-and-phonotactic-lid-kaldi-recipes) — Spoken language identification
 - [IBM biomed.omics MAMMAL (458M)](../science-bio-medical/molecular-property-prediction.md#ibm-biomedomics-mammal-458m) — Molecular property prediction
@@ -34,8 +34,8 @@
 - [II-Researcher](../agent-frameworks-mcp-local-ai-apps/browser-automation-and-web-research-agents-browser-use-stagehand-skyve.md#ii-researcher) — Browser-automation and web-research agents (browser-use, Stagehand, Skyvern, Crawl4AI, local deep-research)
 - [ik_llama.cpp (IQK and trellis quants)](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#ik_llamacpp-iqk-and-trellis-quants) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [iki](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#iki) — 2D puppet rigging (Live2D-style)
-- [ilastik](../vision/semantic-and-panoptic-segmentation.md#ilastik) — Semantic and panoptic segmentation
 - [ilastik](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#ilastik) — Microscopy cell segmentation and restoration
+- [ilastik](../vision/semantic-and-panoptic-segmentation.md#ilastik) — Semantic and panoptic segmentation
 - [Illustrious XL](../ecosystems-hubs-catalogs/civitai.md#illustrious-xl) — Civitai
 - [Image classification backbones on AI Hub (MobileNet v2 to v4, EfficientNet, ResNet, ConvNeXt, Swin, ViT, RepViT)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#image-classification-backbones-on-ai-hub-mobilenet-v2-to-v4-efficientnet-resnet-convnext-swin-vit-repvit) — Qualcomm AI Hub
 - [Image Classifier RFHOG](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#image-classifier-rfhog) — Few-shot camera-state sensors (Local vision)
@@ -70,6 +70,7 @@
 - [ImmuneBuilder (ABodyBuilder2, NanoBodyBuilder2, TCRBuilder2)](../science-bio-medical/protein-structure-and-complex-prediction.md#immunebuilder-abodybuilder2-nanobodybuilder2-tcrbuilder2) — Protein structure and complex prediction
 - [imodels](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#imodels) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
 - [imodels](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#imodels) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
+- [Imperum-CybersecurityLLM-v1.0](../security-ops/security-domain-and-offensive-security-llms.md#imperum-cybersecurityllm-v10) — Security-domain and offensive-security LLMs
 - [impfuzzy](../security-ops/fuzzy-and-similarity-hashing.md#impfuzzy) — Fuzzy and similarity hashing
 - [impira layoutlm-document-qa](../documents-text/document-question-answering-legacy.md#impira-layoutlm-document-qa) — Document question answering (legacy)
 - [Impish_Bloodmoon_12B](../mid-size-single-job-llms/creative-writing-and-roleplay.md#impish_bloodmoon_12b) — Creative writing and roleplay
@@ -100,8 +101,8 @@
 - [InfiniteTalk (video-to-video dubbing)](../generation-video-music-sound/talking-head-video.md#infinitetalk-video-to-video-dubbing) — Talking-head video
 - [InfiniteTalk (Wan 2.1 14B base)](../generation-video-music-sound/speech-to-video-full-body-avatars.md#infinitetalk-wan-21-14b-base) — Speech-to-video full-body avatars
 - [InfiniteYou (FLUX)](../generation-image-3d-animation/identity-preserving-portraits.md#infiniteyou-flux) — Identity-preserving portraits
-- [Infinity](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#infinity) — Classic keyword search ranking (BM25)
 - [Infinity](../runtimes-tooling-serving/embedding-and-reranker-serving-runtimes-tei-fastembed-llama-cpp-rerank.md#infinity) — Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)
+- [Infinity](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#infinity) — Classic keyword search ranking (BM25)
 - [Infinity (embedding server)](../retrieval-embeddings/text-embeddings.md#infinity-embedding-server) — Text embeddings
 - [Infinity-Parser2-Flash](../documents-text/document-ocr-and-parsing-small-vlms.md#infinity-parser2-flash) — Document OCR and parsing (small VLMs)
 - [Infomap](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#infomap) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
@@ -130,8 +131,8 @@
 - [InsightFace buffalo_l / antelopev2 (Immich face models)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#insightface-buffalo_l--antelopev2-immich-face-models) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
 - [InsightFace inswapper_128](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#insightface-inswapper_128) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
 - [Inspect AI](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#inspect-ai) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
-- [Inspect AI](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#inspect-ai) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Inspect AI](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#inspect-ai) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
+- [Inspect AI](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#inspect-ai) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Inspect sandbox plugins](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#inspect-sandbox-plugins) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [inspyred](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#inspyred) — Evolutionary and black-box optimisation
 - [InSPyReNet / transparent-background](../vision/background-removal-and-matting.md#inspyrenet--transparent-background) — Background removal and matting
@@ -141,8 +142,8 @@
 - [Instant Meshes](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#instant-meshes) — Part-aware and artist-style meshes
 - [Instant Meshes](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#instant-meshes) — Mesh repair, remeshing and retopology
 - [Instant-NGP](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#instant-ngp) — Gaussian-splat and NeRF training from posed photos
-- [InstantID](../generation-image-3d-animation/identity-preserving-portraits.md#instantid) — Identity-preserving portraits
 - [InstantID](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#instantid) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [InstantID](../generation-image-3d-animation/identity-preserving-portraits.md#instantid) — Identity-preserving portraits
 - [InstantMesh](../vision/image-to-3d-single-object.md#instantmesh) — Image-to-3D (single object)
 - [InstantStyle](../generation-image-3d-animation/neural-style-transfer.md#instantstyle) — Neural style transfer
 - [InstantX Qwen-Image ControlNet Inpainting](../generation-image-3d-animation/image-editing-and-inpainting.md#instantx-qwen-image-controlnet-inpainting) — Image editing and inpainting
@@ -196,6 +197,9 @@
 - [invoice2data](../documents-text/receipt-and-invoice-extraction-to-json.md#invoice2data) — Receipt and invoice extraction to JSON
 - [InvokeAI](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#invokeai) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
 - [InvokeAI / SD.Next / Fooocus](../generation-image-3d-animation/text-to-image-general.md#invokeai--sdnext--fooocus) — Text-to-image (general)
+- [Inworld Voice Isolator](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#inworld-voice-isolator) — Speech enhancement, isolation and echo cancellation
+- [Inworld Voice Isolator](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#inworld-voice-isolator) — Tiny audio event tagging and denoise
+- [Inworld Voice Isolator (v1 and realtime)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#inworld-voice-isolator-v1-and-realtime) — Speech enhancement, isolation and echo cancellation
 - [ioc-finder and iocextract](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#ioc-finder-and-iocextract) — Threat-intel extraction: security NER and ATT&CK mapping
 - [iOS-OCR-Server](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#ios-ocr-server) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [IoT Inspector](../security-ops/iot-device-fingerprinting.md#iot-inspector) — IoT device fingerprinting

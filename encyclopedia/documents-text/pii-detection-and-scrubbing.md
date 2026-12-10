@@ -304,7 +304,7 @@ No open model is trusted as a complete anonymiser; recall on real (non-synthetic
 - **Weak at:** Uneven across languages, with Japanese, Korean and Chinese the stated bottlenecks; training data is largely synthetic; not a clinical PHI model; GGUF needs the separate privacy-filter.cpp runtime because llama.cpp, Ollama and LM Studio cannot load the architecture.
 - **What people say:** Adoption shows in download counts (the nemotron and multilingual variants are among the most downloaded PII repos on the Hub). The cards themselves warn about CJK weakness and synthetic training data.
 - **Links:** [Hugging Face](https://huggingface.co/OpenMed/privacy-filter-multilingual-v2)
-- **Family** (as declared on Hugging Face): fine-tuned from [OpenAI Privacy Filter](../documents-text/pii-detection-and-scrubbing.md#openai-privacy-filter)
+- **Family** (as declared on Hugging Face): fine-tuned from [OpenAI Privacy Filter](../documents-text/named-entity-and-relation-extraction.md#openai-privacy-filter)
 - **Discussion:** [1](https://huggingface.co/LocalAI-io/privacy-filter-GGUF)
 - **Popularity:** 21 Hugging Face likes · 119,887 recent downloads · licence on record: apache-2.0
 

@@ -1,6 +1,6 @@
 # Visual grounding and pointing (referring expressions to boxes or points)
 
-*Family: [Vision](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-10*
 
 Takes an image plus a phrase such as 'the red mug left of the laptop' and returns the box or the pixel point(s) where it is.
 
@@ -22,6 +22,7 @@ UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is
 | [Grounding DINO (tiny / base)](#grounding-dino-tiny--base) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [MM Grounding DINO](#mm-grounding-dino) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, amd | Apache-2.0 | maintained |
 | [Molmo-7B-D](#molmo-7b-d) | neural-model | 6 GB | ≤16 GB | nvidia, apple, amd | Apache-2.0 | maintained |
+| [Molmo3 (4B and 8B)](#molmo3-4b-and-8b) | neural-model | 20.9 GB | 32 GB class | nvidia, apple | Apache-2.0 | active |
 | [MolmoPoint (8B image, GUI-8B, Vid-4B)](#molmopoint-8b-image-gui-8b-vid-4b) | neural-model | 6 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [Moondream (moondream2)](#moondream-moondream2) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple, amd | Apache-2.0 | active |
 | [PaliGemma 2 (3B)](#paligemma-2-3b) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Gemma terms (gated; accept licence on HF) | maintained |
@@ -91,6 +92,16 @@ UI/GUI grounding models are covered under screen parsing. No tiny (<1B) model is
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44522441) · [2](https://news.ycombinator.com/item?id=46130230) · [3](https://github.com/allenai/molmo/issues/25) · [4](https://github.com/allenai/molmo/issues/24) · [5](https://github.com/allenai/molmo/issues/10)
 - **Popularity:** 949 GitHub stars · 570 Hugging Face likes · 14,710 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=41657706)
+
+### Molmo3 (4B and 8B)
+
+**neural-model** · by Allen Institute for AI (Ai2) · 4.9B and 8.7B params · needs about 20.9 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** Fully open vision-language model family from Ai2 focused on spatial and 3D understanding and grounding. One model covers 2D and 3D grounding, spatial reasoning and pointing, and keeps the image, video and multi-image abilities of the earlier Molmo2 line.
+- **Good at:** Pointing and grounding to boxes and points, spatial questions and video or multi-image input, according to the maker's model card.
+- **Weak at:** The 8B weights are about 17 GB in bf16, so that size needs a 24 GB GPU or a 32 GB unified-memory machine unless it is quantised. The maker ships a separate vLLM package for serving.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/allenai/Molmo3-8B) · [Paper](https://allenai.org/papers/molmo3) · [Home](https://allenai.org/blog/molmo3)
 
 ### MolmoPoint (8B image, GUI-8B, Vid-4B)
 

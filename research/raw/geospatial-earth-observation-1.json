@@ -2901,7 +2901,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-10",
-     "status": "active",
+     "status": "superseded",
      "does": "Zero-shot time-series foundation model that takes extra covariates (for example forecast irradiance or temperature) as well as history.",
      "good_at": "Covariate support suits PV and load forecasts with a weather forecast as input; Apache-2.0; hugely downloaded.",
      "weak_at": "Heavier than Chronos-Bolt; not trained on your specific panels so it still needs a calibration check.",

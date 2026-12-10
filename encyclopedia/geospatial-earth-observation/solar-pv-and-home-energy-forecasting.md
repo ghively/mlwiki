@@ -18,7 +18,6 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Chronos-2](#chronos-2) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Chronos-Bolt](#chronos-bolt) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [EMHASS](#emhass) | tool-app | 1 GB | ≤16 GB | cpu | MIT | active |
 | [HA Energy Forecast (LightGBM)](#ha-energy-forecast-lightgbm) | tool-app | 0.5 GB | ≤16 GB | cpu | MIT | active |
@@ -37,22 +36,11 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 | [TimesFM 2.5 (and 3.0)](#timesfm-25-and-30) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | 2.5: Apache-2.0; 3.0 weights: non-commercial, non-production only | active |
 | [TiRex](#tirex) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | NX-AI Community License (custom) | active |
 | [Toto (Datadog)](#toto-datadog) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
+| [Chronos-2](#chronos-2) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | superseded |
 | [SkyGPT](#skygpt) | neural-model | ? | ? | nvidia | MIT | stale |
 | [SolNet](#solnet) | neural-model | ? | ? | cpu, nvidia | MIT | stale |
 
 ## Entries
-
-### Chronos-2
-
-**neural-model** · by Amazon · 120M params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-10 · active
-
-- **What it does:** Zero-shot time-series foundation model that takes extra covariates (for example forecast irradiance or temperature) as well as history.
-- **Good at:** Covariate support suits PV and load forecasts with a weather forecast as input; Apache-2.0; hugely downloaded.
-- **Weak at:** Heavier than Chronos-Bolt; not trained on your specific panels so it still needs a calibration check.
-- **What people say:** Commentators describe Chronos-2 as a T5-based model whose setup closely resembles that of LLMs. They note that zero-shot transfer depends on the training data, which they recommend checking.
-- **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-2)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=46375288) · [2](https://news.ycombinator.com/item?id=46363153)
-- **Popularity:** 508 Hugging Face likes · 10,964,371 recent downloads · licence on record: apache-2.0
 
 ### Chronos-Bolt
 
@@ -280,6 +268,18 @@ There is no open, trained-everywhere PV forecast model you can use without histo
 - **Research note (no link, unverified):** About 44k downloads on the Hub.
 - **Links:** [Hugging Face](https://huggingface.co/Datadog/Toto-Open-Base-1.0)
 - **Popularity:** 142 Hugging Face likes · 43,013 recent downloads · licence on record: apache-2.0
+
+### Chronos-2
+
+**neural-model** · by Amazon · 120M params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-10 · superseded
+
+- **What it does:** Zero-shot time-series foundation model that takes extra covariates (for example forecast irradiance or temperature) as well as history.
+- **Good at:** Covariate support suits PV and load forecasts with a weather forecast as input; Apache-2.0; hugely downloaded.
+- **Weak at:** Heavier than Chronos-Bolt; not trained on your specific panels so it still needs a calibration check.
+- **What people say:** Commentators describe Chronos-2 as a T5-based model whose setup closely resembles that of LLMs. They note that zero-shot transfer depends on the training data, which they recommend checking.
+- **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46375288) · [2](https://news.ycombinator.com/item?id=46363153)
+- **Popularity:** 508 Hugging Face likes · 10,964,371 recent downloads · licence on record: apache-2.0
 
 ### SkyGPT
 

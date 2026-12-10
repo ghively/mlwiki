@@ -216,7 +216,7 @@ No trained memory-writer model under about 8B is widely adopted and independentl
 - **Weak at:** Too large for the 16 GB limit; custom runtime; textual memory systems still lead on long histories according to the card.
 - **Research note (no link, unverified):** High like counts (200+ for Nano) but only a few thousand downloads.
 - **Links:** [Hugging Face](https://huggingface.co/MemTensor/MemT-1.0-Nano)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
 - **Popularity:** 206 Hugging Face likes · 7,436 recent downloads · licence on record: apache-2.0
 
 ### NuExtract (tiny 0.5B, NuExtract3 4.5B)

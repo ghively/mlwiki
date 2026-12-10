@@ -1,6 +1,6 @@
 # KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 
-*Family: [Runtimes, tooling & serving](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Runtimes, tooling & serving](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-10*
 
 Shrink or evict the attention key-value cache, or skip attention work, so long contexts fit in limited memory.
 
@@ -20,6 +20,7 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 |---|---|---|---|---|---|---|
 | [ExLlama cache quantisation](#exllama-cache-quantisation) | library | 6 GB | ≤16 GB | nvidia | MIT | active |
 | [KIVI](#kivi) | library | 16 GB | ≤16 GB | nvidia | MIT | maintained |
+| [kvcached](#kvcached) | library | ? | ? | nvidia | unknown | maintained |
 | [kvpress](#kvpress) | library | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [llama.cpp KV-cache quantisation (cache-type-k / cache-type-v)](#llamacpp-kv-cache-quantisation-cache-type-k--cache-type-v) | library | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [LMCache](#lmcache) | library | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
@@ -56,6 +57,16 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 - **Popularity:** 443 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “KIVI is a new plug-and-play 2bit KV cache quantization algorithm without any fine-tuning.” [source](https://github.com/jy-yuan/KIVI)
 - **Discussions that name it:** [1](https://github.com/jy-yuan/KIVI/issues/28) · [2](https://github.com/jy-yuan/KIVI/issues/15)
+
+### kvcached
+
+**library** · by ovg-project (community research group) · memory need unknown · runs on nvidia · licence: unknown · released 2025-07 · maintained
+
+- **What it does:** A KV cache manager that allocates cache memory on demand through GPU virtual memory, so several LLM servers can share one GPU. It is a library that plugs into serving engines rather than a model.
+- **Good at:** Growing and shrinking KV cache allocation per model on a shared GPU without reserving the full cache up front.
+- **Weak at:** Footprint depends on the models served, so no single memory figure applies. Production adoption was not verified.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/ovg-project/kvcached) · [Home](https://pypi.org/project/kvcached/)
 
 ### kvpress
 

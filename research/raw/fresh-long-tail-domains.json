@@ -1,0 +1,106 @@
+{
+ "chunk": "fresh-long-tail-domains",
+ "family": "Long-tail domains",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Subtitle generation",
+   "entries": [
+    {
+     "name": "Nemotron 3.5 ASR Streaming 0.6B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "OpenMDW-1.1",
+     "released": "2026-05",
+     "status": "active",
+     "does": "Cache-aware streaming speech recognition model that transcribes audio in many languages with automatic language identification, so it can produce a subtitle track from a video or live feed.",
+     "good_at": "Streaming transcription with low latency across a wide set of languages, using a small footprint.",
+     "weak_at": "The model card reports word error rates per language and frame size; accuracy varies by language and by audio quality, so check against your own material.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Ebook to audiobook",
+   "entries": [
+    {
+     "name": "VoxCPM2",
+     "org": "OpenBMB",
+     "kind": "neural-model",
+     "params": "2.3B",
+     "footprint_gb": 5.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Text-to-speech model with voice cloning that produces spoken audio from text, usable as the voice engine for turning long text into an audiobook.",
+     "good_at": "Open licence that allows commercial use, and a footprint small enough for a single consumer GPU.",
+     "weak_at": "Narration of very long books needs chunking and a driver script; the model itself does not handle chapters or EPUB parsing.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/openbmb/VoxCPM2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OmniVoice",
+     "org": "k2-fsa",
+     "kind": "neural-model",
+     "params": "0.6B",
+     "footprint_gb": 1.5,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Code Apache-2.0; model weights CC-BY-NC (non-commercial), per the model card",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Small multilingual text-to-speech model with voice cloning, covering a very large set of languages, that generates speech from text.",
+     "good_at": "Very small footprint and broad language coverage; the model card lists support for many languages.",
+     "weak_at": "The weights are non-commercial, so commercial audiobook production is not covered by the licence.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/k2-fsa/OmniVoice"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fish Audio S2 Pro",
+     "org": "Fish Audio",
+     "kind": "neural-model",
+     "params": "4.6B",
+     "footprint_gb": 11.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Fish Audio Research License (non-commercial use only, per the model card)",
+     "released": "2026-03",
+     "status": "active",
+     "does": "Text-to-speech model with inline control of prosody and emotion, multi-speaker generation and streaming output, trained on many languages.",
+     "good_at": "Expressive, multi-speaker narration with fine control of delivery, supported by a streaming inference engine.",
+     "weak_at": "Requires a CUDA GPU for practical use, and the research licence restricts commercial use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/fishaudio/s2-pro"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
 
-*Family: [Agents & safety](README.md) · 11 entries · maturity: early · researched 2026-12-02*
+*Family: [Agents & safety](README.md) · 13 entries · maturity: early · researched 2026-12-10*
 
 Classifiers that flag chat messages asking for or giving personal information, moving a child off-platform, or showing patterns of grooming, so a human moderator can review them.
 
@@ -20,8 +20,10 @@ There are no open, multilingual grooming classifiers with released training data
 |---|---|---|---|---|---|---|
 | [GLiNER PII models (urchade multi_pii-v1, knowledgator gliner-pii, nvidia/gliner-PII, fastino privacy filter)](#gliner-pii-models-urchade-multi_pii-v1-knowledgator-gliner-pii-nvidiagliner-pii-fastino-privacy-filter) | neural-model | 0.6 GB | ≤16 GB | nvidia, amd, apple, cpu, browser | Apache-2.0 for urchade, knowledgator and fastino; NVIDIA model listed as 'other' (check) | active |
 | [hansen-grooming-distilbert and PAN12-style detectors](#hansen-grooming-distilbert-and-pan12-style-detectors) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
+| [LFM2.5-Encoder-350M-PII-Detector](#lfm25-encoder-350m-pii-detector) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, apple | LFM 1.0 (Liquid AI custom licence, open weights) | active |
 | [Meta PDQ perceptual hashing (ThreatExchange)](#meta-pdq-perceptual-hashing-threatexchange) | classical-method | 50 MB | ≤16 GB | cpu, phone | Not a single SPDX (GitHub reports NOASSERTION); check repo | maintained |
 | [Microsoft Presidio](#microsoft-presidio) | library | 0.5 GB | ≤16 GB | cpu | MIT | active |
+| [PII-Tracer](#pii-tracer) | neural-model | 1.4 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [Roblox PII Classifier v2](#roblox-pii-classifier-v2) | neural-model | 1.5 GB | ≤16 GB | nvidia, amd, apple, cpu | Apache-2.0 | active |
 | [Roblox Sentinel](#roblox-sentinel) | library | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Roblox voice-safety-classifier v3](#roblox-voice-safety-classifier-v3) | neural-model | 1.2 GB | ≤16 GB | nvidia, amd, apple, cpu | Apache-2.0 | active |
@@ -57,6 +59,18 @@ There are no open, multilingual grooming classifiers with released training data
 - **Family** (as declared on Hugging Face): fine-tuned from [DistilBERT and DistilRoBERTa](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#distilbert-and-distilroberta)
 - **Popularity:** 1 Hugging Face likes · 23 recent downloads · licence on record: apache-2.0
 
+### LFM2.5-Encoder-350M-PII-Detector
+
+**neural-model** · by Liquid AI · 350M params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: LFM 1.0 (Liquid AI custom licence, open weights) · released 2026-06 · active
+
+- **What it does:** A token-classification fine-tune of LFM2.5-Encoder-350M that finds personal information across 40 PII types and 16 languages, for spotting and removing such data in text.
+- **Good at:** Covering many PII types and several languages in one small encoder that runs on a CPU.
+- **Weak at:** Labels are fixed by its training set, so unusual identifiers may be missed, and its custom licence has terms to read before commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector) · [Home](https://docs.liquid.ai/lfm/getting-started/welcome)
+- **Family** (as declared on Hugging Face): fine-tuned from [LFM2.5-Encoder (230M, 350M)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#lfm25-encoder-230m-350m)
+- **Popularity:** 48 Hugging Face likes · 4,050 recent downloads · licence on record: other
+
 ### Meta PDQ perceptual hashing (ThreatExchange)
 
 **classical-method** · by Meta · needs about 50 MB of memory (estimate) · runs on cpu, phone · licence: Not a single SPDX (GitHub reports NOASSERTION); check repo · released 2019 · maintained
@@ -82,6 +96,17 @@ There are no open, multilingual grooming classifiers with released training data
 - **Discussion:** [1](https://news.ycombinator.com/item?id=46231391) · [2](https://news.ycombinator.com/item?id=20818201) · [3](https://news.ycombinator.com/item?id=46692601) · [4](https://news.ycombinator.com/item?id=26599662)
 - **Popularity:** 12,168 GitHub stars · licence on record: MIT
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46623176)
+
+### PII-Tracer
+
+**neural-model** · by Perplexity AI · 0.6B params · needs about 1.4 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: MIT · released 2026-07 · active
+
+- **What it does:** A bidirectional Qwen3-based encoder that marks personal-information spans in conversational text across nine categories, such as person names, emails, phone numbers, addresses and secrets, and masks them. It also has a conversation-level sensitivity output.
+- **Good at:** Masking personal data in chat transcripts with token-level spans, and a single model that does both span detection and a document-level sensitivity score.
+- **Weak at:** Only the nine listed categories are covered, and it is a detector that can miss or over-flag spans, so it does not guarantee that no personal data remains.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/perplexity-ai/PII-Tracer) · [Paper](https://arxiv.org/abs/2609.22200)
+- **Popularity:** 98 Hugging Face likes · 8,236 recent downloads · licence on record: mit
 
 ### Roblox PII Classifier v2
 

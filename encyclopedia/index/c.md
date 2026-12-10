@@ -1,6 +1,6 @@
 # C
 
-653 entries. [All letters](../INDEX.md) · [families](../README.md)
+661 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [C# SDK (ModelContextProtocol NuGet)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#c-sdk-modelcontextprotocol-nuget) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
@@ -73,8 +73,8 @@
 - [CaptchaKraken v1.2](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchakraken-v12) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
 - [CaptchaKraken v2 (Sunlight 0.8B, Twilight 2B, Midnight 4B)](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchakraken-v2-sunlight-08b-twilight-2b-midnight-4b) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
 - [CaptchaMind-7B](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#captchamind-7b) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
-- [Captum](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#captum) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [Captum](../neural-networks-and-graph-learning/mechanistic-interpretability-and-model-internals-tooling-transformerle.md#captum) — Mechanistic interpretability and model-internals tooling (TransformerLens, nnsight, SAELens, Gemma Scope, Netron)
+- [Captum](../time-series-tabular-classic-ml/model-explanation-and-interpretable-models-shap-ebm-imodels-pygam.md#captum) — Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)
 - [CapyMOA](../time-series-tabular-classic-ml/contextual-bandits-and-online-learning-vowpal-wabbit-river.md#capymoa) — Contextual bandits and online learning (Vowpal Wabbit, River)
 - [car-ai (Pi 5 plus llama3.2:3b)](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#car-ai-pi-5-plus-llama323b) — Car damage and vehicle diagnostics
 - [car-damage-photo-integrity](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#car-damage-photo-integrity) — Car damage and vehicle diagnostics
@@ -87,8 +87,8 @@
 - [Caring Caribou](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#caring-caribou) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
 - [CARTE](../time-series-tabular-classic-ml/tabular-foundation-models.md#carte) — Tabular foundation models
 - [Cartographer](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#cartographer) — SLAM (live mapping and localisation)
-- [CasADi](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#casadi) — Constraint, SAT and optimisation solvers
 - [CasADi](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#casadi) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
+- [CasADi](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#casadi) — Constraint, SAT and optimisation solvers
 - [Casanovo](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#casanovo) — Spectroscopy and mass-spec machine learning
 - [Casbin](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#casbin) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [Casbin](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#casbin) — Rule engines and expert systems
@@ -136,6 +136,7 @@
 - [Celery](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#celery) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Cell2Fire](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#cell2fire) — Air quality, wildfire and ocean-wave forecasting
 - [Cell2Sentence (C2S-Scale)](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#cell2sentence-c2s-scale) — Single-cell and transcriptomics foundation models
+- [CellGemma (e4b)](../science-bio-medical/single-cell-and-transcriptomics-foundation-models.md#cellgemma-e4b) — Single-cell and transcriptomics foundation models
 - [Cellpose](../science-bio-medical/medical-imaging-zero-shot.md#cellpose) — Medical imaging zero-shot
 - [Cellpose 3 (cyto3 and restoration models)](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#cellpose-3-cyto3-and-restoration-models) — Microscopy cell segmentation and restoration
 - [Cellpose-SAM (Cellpose 4)](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#cellpose-sam-cellpose-4) — Microscopy cell segmentation and restoration
@@ -216,6 +217,7 @@
 - [Chess_diagram_to_FEN](../robotics-games-simulation/board-photo-to-position-fen.md#chess_diagram_to_fen) — Board photo to position (FEN)
 - [ChessCam](../robotics-games-simulation/board-photo-to-position-fen.md#chesscam) — Board photo to position (FEN)
 - [chesscog](../robotics-games-simulation/board-photo-to-position-fen.md#chesscog) — Board photo to position (FEN)
+- [ChessFly (FlyWire connectome chess player)](../robotics-games-simulation/game-playing-and-npc-agents.md#chessfly-flywire-connectome-chess-player) — Game-playing and NPC agents
 - [chessformer (232M GPT-2)](../robotics-games-simulation/game-playing-and-npc-agents.md#chessformer-232m-gpt-2) — Game-playing and NPC agents
 - [ChessGPT (Waterhorse)](../robotics-games-simulation/game-playing-and-npc-agents.md#chessgpt-waterhorse) — Game-playing and NPC agents
 - [ChessQueries (ChessQ V6 Nano / Lite / ViT-L)](../robotics-games-simulation/board-photo-to-position-fen.md#chessqueries-chessq-v6-nano--lite--vit-l) — Board photo to position (FEN)
@@ -333,9 +335,10 @@
 - [clip-retrieval](../vision/zero-shot-image-classification-and-image-search-clip.md#clip-retrieval) — Zero-shot image classification and image search (CLIP)
 - [CLIP4STR](../vision/scene-text-detection-and-recognition.md#clip4str) — Scene text detection and recognition
 - [CLIPS](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#clips) — Rule engines and expert systems
-- [CLIPSeg](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#clipseg) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [CLIPSeg](../vision/promptable-segmentation-cut-out-by-click-or-text.md#clipseg) — Promptable segmentation (cut out by click or text)
+- [CLIPSeg](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#clipseg) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [CLIPSeg](../vision/semantic-and-panoptic-segmentation.md#clipseg) — Semantic and panoptic segmentation
+- [CLM-v0.1-8B (Contrastive Language Model)](../retrieval-embeddings/rerankers.md#clm-v01-8b-contrastive-language-model) — Rerankers
 - [Cloth-Segmentation U2Net (LiteRT build)](../vision/human-parsing-and-human-centric-dense-prediction.md#cloth-segmentation-u2net-litert-build) — Human parsing and human-centric dense prediction
 - [CloudCompare](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#cloudcompare) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [CloudCompare](../geospatial-earth-observation/aerial-lidar-and-forest-point-cloud-segmentation-segmentanytree-forest.md#cloudcompare) — Aerial LiDAR and forest point-cloud segmentation (SegmentAnyTree, ForestFormer3D, lasR)
@@ -401,6 +404,10 @@
 - [CogView4-6B](../generation-image-3d-animation/text-to-image-general.md#cogview4-6b) — Text-to-image (general)
 - [Cohere Transcribe 03-2026](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#cohere-transcribe-03-2026) — Desktop dictation apps
 - [Cohere Transcribe 03-2026](../speech-audio/speech-to-text-offline-transcription.md#cohere-transcribe-03-2026) — Speech-to-text (offline transcription)
+- [Cohere Transcribe 2](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#cohere-transcribe-2) — Desktop dictation apps
+- [Cohere Transcribe 2 (2B)](../speech-audio/speech-to-text-offline-transcription.md#cohere-transcribe-2-2b) — Speech-to-text (offline transcription)
+- [Cohere Transcribe 2 Nano](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#cohere-transcribe-2-nano) — Desktop dictation apps
+- [Cohere Transcribe 2 Nano](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#cohere-transcribe-2-nano) — Tiny speech recognition (CPU/phone)
 - [COIN-OR CBC and Ipopt](../time-series-tabular-classic-ml/constraint-sat-and-optimisation-solvers.md#coin-or-cbc-and-ipopt) — Constraint, SAT and optimisation solvers
 - [cointegrated rubert-tiny-toxicity](../documents-text/toxicity-and-profanity-detection.md#cointegrated-rubert-tiny-toxicity) — Toxicity and profanity detection
 - [ColabFold](../science-bio-medical/protein-structure-and-complex-prediction.md#colabfold) — Protein structure and complex prediction
@@ -412,6 +419,7 @@
 - [ColBERTv2](../retrieval-embeddings/late-interaction-retrieval-colbert.md#colbertv2) — Late-interaction retrieval (ColBERT)
 - [ColFlor](../retrieval-embeddings/visual-document-retrieval.md#colflor) — Visual document retrieval
 - [ColGREP / NextPlaid](../retrieval-embeddings/code-embeddings-and-code-search.md#colgrep--nextplaid) — Code embeddings and code search
+- [COLIPRI](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#colipri) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [COLMAP](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#colmap) — Photogrammetry (photos to 3D)
 - [COLMAP](../vision/multi-view-3d-reconstruction.md#colmap) — Multi-view 3D reconstruction
 - [COLMAP and GLOMAP (pose front-ends)](../vision/gaussian-splat-and-nerf-training-from-posed-photos.md#colmap-and-glomap-pose-front-ends) — Gaussian-splat and NeRF training from posed photos

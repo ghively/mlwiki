@@ -1,0 +1,176 @@
+{
+ "chunk": "fresh-mid-size-single-job-llms",
+ "family": "Mid-size single-job LLMs",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Mid-size vision-language models",
+   "entries": [
+    {
+     "name": "Qwen3.8-27B",
+     "org": "Qwen (Alibaba)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A 27B dense model from Qwen that accepts text and image input and produces text, with reasoning and chat modes. Local use is usually through a quantized GGUF build.",
+     "good_at": "Image understanding and document reading at a size that fits a 24 GB GPU or a 32 GB unified-memory machine at Q4.",
+     "weak_at": "Full-precision weights are far above the local tier, so a quantized build is needed. Long contexts add memory on top of the weights.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.8-27B"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Abliterated / uncensored builds",
+   "entries": [
+    {
+     "name": "Huihui-Qwen3.8-27B-abliterated (GGUF)",
+     "org": "huihui-ai (community)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 20.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "Qwen3.8-27B with refusal behaviour reduced by abliteration, distributed as GGUF files at several quantization levels.",
+     "good_at": "Local chat on requests the base model declines, at the same footprint as the base model at Q4_K.",
+     "weak_at": "Abliteration can change behaviour beyond refusals, so output quality is not guaranteed to match the base model.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.8-27B Uncensored HauhauCS Aggressive (MTP GGUF)",
+     "org": "HauhauCS (community)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 21.5,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "An uncensored Qwen3.8-27B build in GGUF form, with a multi-token prediction variant among its files and several quantization levels.",
+     "good_at": "Local use with fewer refusals at a size that fits a 24 GB GPU at Q4.",
+     "weak_at": "Behaviour changes are made by the maker and are not documented in detail on the page. Check the file list before choosing a quantization.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Small math reasoners",
+   "entries": [
+    {
+     "name": "QED-Nano",
+     "org": "lm-provers (community)",
+     "kind": "neural-model",
+     "params": "4B",
+     "footprint_gb": 9.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A 4B model post-trained to write natural-language mathematical proofs. It is built on Qwen3-4B-Thinking-2507 and its page describes an agent scaffold for longer inference.",
+     "good_at": "Writing olympiad-style proofs in English at a small size.",
+     "weak_at": "Aimed at proof writing rather than short numeric answers. The page says the scaffold matters for its best results.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/lm-provers/QED-Nano"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LFM2-350M-Math",
+     "org": "Liquid AI",
+     "kind": "neural-model",
+     "params": "0.35B",
+     "footprint_gb": 0.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple",
+      "phone"
+     ],
+     "licence": "LFM 1.0 licence (lfm1.0)",
+     "released": "2025-08",
+     "status": "active",
+     "does": "A 350M-parameter reasoning model from Liquid AI, fine-tuned for math problems on top of LFM2-350M.",
+     "good_at": "Short math problems on phones and other small devices.",
+     "weak_at": "Limited capacity at 350M parameters, so harder multi-step problems may fail.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/LiquidAI/LFM2-350M-Math"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Legal LLMs",
+   "entries": [
+    {
+     "name": "Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)",
+     "org": "AlicanKiraz0 (community)",
+     "kind": "neural-model",
+     "params": "27B",
+     "footprint_gb": 19.9,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "cc-by-nc-4.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A Turkish legal-domain model built on Qwen3.6-27B and distributed as a Q4_K_M GGUF file.",
+     "good_at": "Turkish legal text at a size that fits a 24 GB GPU or a 32 GB unified-memory machine.",
+     "weak_at": "The licence is non-commercial. This review did not check its legal output against Turkish sources.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

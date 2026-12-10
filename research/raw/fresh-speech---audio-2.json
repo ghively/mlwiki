@@ -1,0 +1,218 @@
+{
+ "chunk": "fresh-speech---audio-2",
+ "family": "Speech & audio",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Audio question (\"decision\") models",
+   "entries": [
+    {
+     "name": "Qwen-Audio-3.1-Jev-Tiny",
+     "org": "FunAudioLLM and the Qwen Audio project",
+     "kind": "neural-model",
+     "params": "0.8B language backbone plus audio encoder",
+     "footprint_gb": 1.1,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "CC BY-NC-SA 4.0 (non-commercial)",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Compact audio decision model. Given a recording and a question it returns probabilities: it picks a category from candidates, scores a proposition about the audio, or rates an ordered attribute such as audio quality. It does not generate text.",
+     "good_at": "Choosing from a candidate list of sound or speech categories and supporting streaming decisions, according to the model card.",
+     "weak_at": "No free-text answers. The non-commercial licence rules out commercial use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+      "paper": "https://arxiv.org/abs/2610.21614",
+      "home": "https://qwenaudio.github.io/qwen-audio-jev/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MiMo-Audio-7B-Instruct",
+     "org": "Xiaomi (MiMo team)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 9.6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "Audio language model with an instruction-tuned variant. It takes speech, sound and music as input and answers text instructions about them. The maker describes its pretraining as covering more than one hundred million hours of audio.",
+     "good_at": "Following written instructions across a range of audio tasks, according to the maker's model card and demo page.",
+     "weak_at": "At 7B it is large for a laptop. The footprint is the bf16 weight estimate; no quantized build was checked.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct",
+      "home": "https://xiaomimimo.github.io/MiMo-Audio-Demo"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Music Flamingo (2601 release)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "n/a (8.3 GB of bf16 weights)",
+     "footprint_gb": 9.9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA OneWay Noncommercial License",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Large audio-language model for music understanding. It answers questions about songs and instrumentals and writes captions that cover harmony, structure, timbre and lyrics.",
+     "good_at": "Long-form songs and reasoning over music, according to the model card.",
+     "weak_at": "Non-commercial research licence only. It is focused on music, so speech questions fall outside its scope.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/music-flamingo-2601-hf",
+      "paper": "https://arxiv.org/abs/2511.10289",
+      "home": "https://research.nvidia.com/labs/adlr/MF/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Speaker diarization (who spoke when)",
+   "entries": [
+    {
+     "name": "MOSS-Transcribe-Diarize",
+     "org": "OpenMOSS Team (MOSI.AI)",
+     "kind": "neural-model",
+     "params": "0.9B",
+     "footprint_gb": 1.1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-05",
+     "status": "active",
+     "does": "End-to-end model that transcribes long multi-speaker recordings in a single pass. It adds speaker labels, timestamps and acoustic event tags, accepts recordings up to 90 minutes long and supports custom hotword prompts.",
+     "good_at": "Long-form transcripts with speaker turns in one pass, across more than 50 languages according to the model card.",
+     "weak_at": "Speaker labels are anonymous (S01 style), so the model does not name speakers. The card documents CUDA-based serving.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize",
+      "paper": "https://arxiv.org/abs/2601.01554"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Voice cloning and expressive speech",
+   "entries": [
+    {
+     "name": "TADA-1B",
+     "org": "Hume AI",
+     "kind": "neural-model",
+     "params": "1B (built on Llama 3.2 1B)",
+     "footprint_gb": 2.6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Llama 3.2 Community License",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Speech-language model that aligns text tokens one to one with acoustic tokens in a single stream, used here for text-to-speech generation. The Hub collection also holds a codec and a multilingual 3B variant.",
+     "good_at": "Keeping text and speech synchronised in one stream, according to the maker's paper summary.",
+     "weak_at": "Carries Llama usage terms rather than a plain open-source licence. No quantized build was checked.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/HumeAI/tada-1b",
+      "paper": "https://arxiv.org/abs/2602.23068"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-TTS",
+     "org": "Zhipu AI (zai-org)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Zero-shot text-to-speech that clones a voice from a short prompt recording. A language model produces speech tokens and a flow-matching model renders the waveform. It supports streaming inference and phoneme input for pronunciation control.",
+     "good_at": "Emotional control through reinforcement-learning rewards and pronunciation control with phoneme input, according to the model card.",
+     "weak_at": "The model card read here does not state the weight size, so memory needs are unknown.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-TTS",
+      "paper": "https://arxiv.org/abs/2512.14291",
+      "home": "https://audio.z.ai/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Speech enhancement, isolation and echo cancellation",
+   "entries": [
+    {
+     "name": "Inworld Voice Isolator (v1 and realtime)",
+     "org": "Inworld AI",
+     "kind": "neural-model",
+     "params": "64M offline model; 58M realtime model",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Voice isolation model for 48 kHz speech recordings and live audio. The offline model works on whole recordings; the realtime model is causal with 20 ms of look-ahead for streams. Both separate the voice from background noise.",
+     "good_at": "Keeping the speaker's voice intact while removing noise, and giving a residual signal that can be used for vocal and music separation, according to the model card.",
+     "weak_at": "Built for speech. The card does not claim general sound separation.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/inworld/voice-isolator"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Low-resource and dialect speech recognition",
+   "entries": [
+    {
+     "name": "GLM-ASR-Nano-2512",
+     "org": "Zhipu AI (zai-org)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 2.7,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Compact speech recognition model for real-world audio. The model card puts its focus on Mandarin, English and Cantonese, and on very quiet speech.",
+     "good_at": "Cantonese and other Chinese dialects, and low-volume speech, according to the model card.",
+     "weak_at": "The card covers Mandarin, English and Cantonese. Other languages are not documented there, so check each one before use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

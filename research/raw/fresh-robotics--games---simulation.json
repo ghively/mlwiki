@@ -1,0 +1,218 @@
+{
+ "chunk": "fresh-robotics--games---simulation",
+ "family": "Robotics, games & simulation",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)",
+   "entries": [
+    {
+     "name": "microduck policy set (pollen-robotics/microduck-policies)",
+     "org": "Pollen Robotics",
+     "kind": "neural-model",
+     "params": "n/a (small ONNX policy files)",
+     "footprint_gb": 0.02,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-08",
+     "status": "active",
+     "does": "A set of ONNX control policies for the microduck small legged robot, covering walking, standing, a ground pick, kicks and roller motions. A manifest in the repository records each policy's control rate, observation length and training provenance.",
+     "good_at": "Running pre-trained walking and standing gaits on the matching hardware with no training step.",
+     "weak_at": "Tied to the microduck robot and its servo setup; not a general locomotion framework.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/pollen-robotics/microduck-policies"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)",
+   "entries": [
+    {
+     "name": "HY-Embodied-0.5 (2B MoT)",
+     "org": "Tencent Robotics X and HY Vision team",
+     "kind": "neural-model",
+     "params": "2B (mixture-of-transformers; about 3.8B stored weights)",
+     "footprint_gb": 9.1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "other (Tencent licence in the repository LICENSE file)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "An image-text vision-language model for embodied perception and planning, built on a mixture-of-transformers design with latent tokens for each modality. The card describes a 2B edge variant and a larger 32B variant, and several robot VLA checkpoints are fine-tuned from it.",
+     "good_at": "Spatial and temporal perception of scenes and multi-step embodied reasoning as a planning front end.",
+     "weak_at": "Licence is a custom one, not a standard open licence; the card reports the model needs its own inference code.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HY-Embodied-0.5",
+      "paper": "https://arxiv.org/abs/2604.07430"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VLAC (vision-language-action critic, 2B)",
+     "org": "Shanghai AI Laboratory (InternRobotics)",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 5.3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "cc-by-nc-sa-4.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A pairwise critic built on a vision-language backbone that estimates task progress and judges task completion from images and a task description. It is meant to give dense reward signals for real-world robot reinforcement learning and to filter low-quality demonstrations. The card also announces an 8B variant.",
+     "good_at": "Scoring trajectories and progress frames for reward shaping or data curation.",
+     "weak_at": "Not a policy by itself in the 2B release; non-commercial licence.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/InternRobotics/VLAC",
+      "paper": "https://arxiv.org/abs/2509.15937"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Robot vision-language-action policies",
+   "entries": [
+    {
+     "name": "Xiaomi-Robotics-0 (LIBERO checkpoint)",
+     "org": "Xiaomi Robotics",
+     "kind": "neural-model",
+     "params": "4.7B",
+     "footprint_gb": 11.3,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "A vision-language-action model with asynchronous execution aimed at real-time control, pre-trained on cross-embodiment robot trajectories and vision-language data. This repository holds the variant prepared for the LIBERO simulation suite.",
+     "good_at": "Language-conditioned manipulation with multi-view image input and a transformers-based loading path.",
+     "weak_at": "Needs a CUDA GPU with flash attention in the documented setup; robot-specific adaptation is still required for other arms.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
+      "paper": "https://huggingface.co/papers/2602.12684"
+     },
+     "community_links": []
+    },
+    {
+     "name": "F1-VLA",
+     "org": "Shanghai AI Laboratory (InternRobotics)",
+     "kind": "neural-model",
+     "params": "about 4B",
+     "footprint_gb": 11.6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "cc-by-nc-sa-4.0",
+     "released": "2025-09",
+     "status": "maintained",
+     "does": "A vision-language-action model with three expert transformers for understanding, visual generation and action. It predicts future visual frames and uses them to plan the action sequence, which the authors call predictive inverse dynamics.",
+     "good_at": "Manipulation tasks where predicted visual foresight is used to guide control.",
+     "weak_at": "Non-commercial licence; the card shows real-robot demonstrations on several platforms without a standard benchmark table.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/InternRobotics/F1-VLA",
+      "paper": "https://arxiv.org/abs/2509.06951"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)",
+   "entries": [
+    {
+     "name": "RoboPlan",
+     "org": "Open Planning (open-planning project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A robot motion planning library built on Pinocchio, distributed as a Python package and as a ROS package. Its ROS index entry marks it as an experimental repository with breaking changes expected before version 1.0.",
+     "good_at": "Kinematics-based motion planning on top of the Pinocchio model representation, installable from PyPI.",
+     "weak_at": "Young project with frequent version changes; little independent use is visible in the sources checked.",
+     "people_say": "",
+     "links": {
+      "home": "https://index.ros.org/p/roboplan/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "World models and interactive video",
+   "entries": [
+    {
+     "name": "Seoul World Model",
+     "org": "NAVER AI (naver-ai)",
+     "kind": "neural-model",
+     "params": "2B (fine-tuned from a Cosmos video base)",
+     "footprint_gb": 4.9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "cc-by-nc-4.0 (weights; NVIDIA open model licence files are included in the repository)",
+     "released": "2026-10",
+     "status": "active",
+     "does": "An autoregressive world model fine-tuned from a Cosmos video base that renders street-level video of Seoul from coordinates, camera actions and a text prompt. It conditions on nearby street-view images retrieved from a reference database.",
+     "good_at": "Camera-controlled rendering along real city routes, with the retrieval step supplying location-specific appearance.",
+     "weak_at": "Non-commercial licence; the generation pipeline needs the Cosmos-based code and a CUDA GPU with more memory than the weights alone.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/naver-ai/seoul-world-model",
+      "paper": "https://arxiv.org/abs/2603.15583",
+      "home": "https://seoul-world-model.github.io/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Game-playing and NPC agents",
+   "entries": [
+    {
+     "name": "ChessFly (FlyWire connectome chess player)",
+     "org": "mlabonne (Maxime Labonne)",
+     "kind": "neural-model",
+     "params": "n/a (about 0.1 GB of weights)",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "other (FlyWire non-commercial terms apply to derived material)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A chess move and value network whose wiring is the complete FlyWire connectome of an adult fruit fly. The connectome is kept fixed and only per-connection gains, neuron gains and thresholds are learned, and legal moves are chosen from the policy output.",
+     "good_at": "Small, fully specified research model for studying how a fixed biological wiring diagram can be trained for a board game.",
+     "weak_at": "A research artefact rather than a playing engine; the repository does not redistribute the connectome, which must be rebuilt from the FlyWire release.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/mlabonne/chessfly",
+      "home": "https://hf.co/spaces/mlabonne/chessfly"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

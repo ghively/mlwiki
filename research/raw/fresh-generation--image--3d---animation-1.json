@@ -1,0 +1,134 @@
+{
+ "chunk": "fresh-generation--image--3d---animation-1",
+ "family": "Generation: image, 3D & animation",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Text-to-image (general)",
+   "entries": [
+    {
+     "name": "GLM-Image",
+     "org": "Z.ai (zai-org)",
+     "kind": "neural-model",
+     "params": "6.9B",
+     "footprint_gb": 16.6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Text-to-image model that pairs an autoregressive stage with a diffusion decoder. It loads through the diffusers library and is published with a text-to-image pipeline.",
+     "good_at": "Text rendering inside images and prompts that need a lot of specific factual content, according to the maker's model card.",
+     "weak_at": "The maker says inference optimisations for this architecture are still limited, so runtime is high. The card suggests CPU offload on smaller GPUs, which runs slower.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-Image",
+      "home": "https://z.ai/blog/glm-image"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nemotron-Labs-Image-30B-A3B",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "30B-A3B (mixture of experts, about 3B active)",
+     "footprint_gb": 22.9,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA open model licence (license_name nvidia-license on the model card)",
+     "released": "2026-09",
+     "status": "active",
+     "does": "Text-to-image model from NVIDIA, documented in the model card as Nemotron-Labs-VisualCreation. The official weights are roughly 65 GB in bf16, so local use depends on a community GGUF quantization; the footprint figure is the IQ4_XS GGUF file size (19.07 GB) times 1.2.",
+     "good_at": "Agentic visual creation and generation with a language-model backbone, according to the model card.",
+     "weak_at": "Too large to run unquantized on consumer hardware. Local use relies on community GGUF builds, whose llama.cpp support was not tested here.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+      "home": "https://huggingface.co/mradermacher/Nemotron-Labs-Image-30B-A3B-GGUF"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Scene-level image-to-3D (multi-object)",
+   "entries": [
+    {
+     "name": "HY-WorldMirror 2.0 (HY-World 2.0 reconstruction stage)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "about 1.2B",
+     "footprint_gb": 6.1,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent HY-World 2.0 community licence (not valid in the EU, UK and South Korea)",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Feed-forward reconstruction model that takes multi-view images or a casual video and predicts depth, normals, camera parameters, point clouds and 3D Gaussian splat attributes in one pass. It is the reconstruction stage of the HY-World 2.0 world-model release, which also covers panorama and world generation stages.",
+     "good_at": "Turning a set of photos or a video into a 3D scene in one forward pass, with several output types together. The model card says it supports a range of input resolutions.",
+     "weak_at": "The licence excludes the EU, UK and South Korea. The maker recommends CUDA 12.8 and Python 3.11 or newer, so it is a CUDA-first install.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HY-World-2.0",
+      "paper": "https://arxiv.org/abs/2604.14268"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LingBot-Map",
+     "org": "Robbyant Team",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 5.6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Feed-forward geometric transformer for streaming 3D reconstruction. It builds a 3D model of a scene from a live or long video sequence, using a paged key-value cache so inference stays steady over long sequences.",
+     "good_at": "Streaming reconstruction of long video sequences in one pass, with an Apache-2.0 licence. The model card describes a streaming design with a trajectory memory.",
+     "weak_at": "It reconstructs the geometry of a space rather than generating new objects. The model card gives its speed only for a fixed low input resolution, so higher-resolution use will be slower.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/robbyant/lingbot-map",
+      "paper": "https://arxiv.org/abs/2604.14141"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Text-to-motion (3D character animation)",
+   "entries": [
+    {
+     "name": "HY-Motion 1.0 (full)",
+     "org": "Tencent Hunyuan",
+     "kind": "neural-model",
+     "params": "unknown",
+     "footprint_gb": 5.0,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Tencent HY-Motion licence (LICENSE.txt in the repository)",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Full text-to-motion model from Tencent Hunyuan that generates 3D character motion from a written description. The Lite variant is listed separately; this entry is the full checkpoint, published as a single latest.ckpt file of about 4.2 GB.",
+     "good_at": "Generating character motion clips from text prompts, the same task as the Lite release in this catalog, with the full checkpoint.",
+     "weak_at": "The repository does not state the parameter count or memory need, so the footprint is estimated from the checkpoint file size. The licence text should be checked before commercial use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/tencent/HY-Motion-1.0"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Text-to-image (general)
 
-*Family: [Generation: image, 3D & animation](README.md) · 53 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 55 entries · maturity: moving-fast · researched 2026-12-10*
 
 Turns a text prompt (and sometimes a layout or reference) into a picture; the open field is now mostly 4-12B diffusion transformers with an LLM text encoder.
 
@@ -32,6 +32,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 | [FLUX.2 \[dev\] (Q4_K_M GGUF)](#flux2-dev-q4_k_m-gguf) | neural-model | 22 GB | 32 GB class | nvidia, apple | FLUX \[dev\] non-commercial | active |
 | [FLUX.2 klein 4B](#flux2-klein-4b) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [FLUX.2 klein 9B](#flux2-klein-9b) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | FLUX Non-Commercial License | active |
+| [GLM-Image](#glm-image) | neural-model | 16.6 GB | 32 GB class | nvidia | MIT | active |
 | [HiDream-I1 (Full / Dev / Fast)](#hidream-i1-full--dev--fast) | neural-model | 12 GB | ≤16 GB | nvidia, amd | MIT | maintained |
 | [HiDream-I1-Full (Q8_0 GGUF)](#hidream-i1-full-q8_0-gguf) | neural-model | 20 GB | 32 GB class | nvidia, apple | MIT | active |
 | [HiDream-O1-Image](#hidream-o1-image) | neural-model | 10 GB | ≤16 GB | nvidia | MIT | active |
@@ -50,6 +51,7 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 | [Ming-Image-0.2-Design](#ming-image-02-design) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [MiniMax-H3-Image](#minimax-h3-image) | neural-model | 12 GB | ≤16 GB | nvidia | MiniMax-H3-Image Community License (not an OSI licence; read before commercial use) | active |
 | [MOSS-Image (Base / SFT)](#moss-image-base--sft) | neural-model | 4 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Nemotron-Labs-Image-30B-A3B](#nemotron-labs-image-30b-a3b) | neural-model | 22.9 GB | 32 GB class | nvidia | NVIDIA open model licence (license_name nvidia-license on the model card) | active |
 | [Nucleus-Image](#nucleus-image) | neural-model | 14 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [OmniGen2](#omnigen2) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Ovis-Image-7B](#ovis-image-7b) | neural-model | 8 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
@@ -250,6 +252,16 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **Family** (as declared on Hugging Face): others here built on it: [UltraTex (FLUX.2 klein 9B LoRAs)](../generation-image-3d-animation/scene-texturing-projection.md#ultratex-flux2-klein-9b-loras)
 - **Discussion:** [1](https://diffusiondoodles.substack.com/p/open-source-diffusion-model-summary) · [2](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/discussions/135)
 - **Popularity:** 1,917 Hugging Face likes · 77,503 recent downloads · licence on record: other
+
+### GLM-Image
+
+**neural-model** · by Z.ai (zai-org) · 6.9B params · needs about 16.6 GB of memory (estimate) · runs on nvidia · licence: MIT · released 2026-01 · active
+
+- **What it does:** Text-to-image model that pairs an autoregressive stage with a diffusion decoder. It loads through the diffusers library and is published with a text-to-image pipeline.
+- **Good at:** Text rendering inside images and prompts that need a lot of specific factual content, according to the maker's model card.
+- **Weak at:** The maker says inference optimisations for this architecture are still limited, so runtime is high. The card suggests CPU offload on smaller GPUs, which runs slower.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-Image) · [Home](https://z.ai/blog/glm-image)
 
 ### HiDream-I1 (Full / Dev / Fast)
 
@@ -472,6 +484,16 @@ No open ≤16 GB model reliably matches closed leaders on world knowledge and lo
 - **Discussion:** [1](https://lilting.ch/en/articles/moss-image-kana-lora-evo-x2-rocm)
 - **Popularity:** 3,157 GitHub stars · 986 Hugging Face likes · 13,561 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50728671) · [2](https://news.ycombinator.com/item?id=50636865) · [3](https://github.com/OpenMOSS/MOSS-Image/issues/16) · [4](https://github.com/OpenMOSS/MOSS-Image/issues/9)
+
+### Nemotron-Labs-Image-30B-A3B
+
+**neural-model** · by NVIDIA · 30B-A3B (mixture of experts, about 3B active) params · needs about 22.9 GB of memory (estimate) · runs on nvidia · licence: NVIDIA open model licence (license_name nvidia-license on the model card) · released 2026-09 · active
+
+- **What it does:** Text-to-image model from NVIDIA, documented in the model card as Nemotron-Labs-VisualCreation. The official weights are roughly 65 GB in bf16, so local use depends on a community GGUF quantization; the footprint figure is the IQ4_XS GGUF file size (19.07 GB) times 1.2.
+- **Good at:** Agentic visual creation and generation with a language-model backbone, according to the model card.
+- **Weak at:** Too large to run unquantized on consumer hardware. Local use relies on community GGUF builds, whose llama.cpp support was not tested here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) · [Home](https://huggingface.co/mradermacher/Nemotron-Labs-Image-30B-A3B-GGUF)
 
 ### Nucleus-Image
 

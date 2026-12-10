@@ -163,7 +163,7 @@ No independent, widely accepted head-to-head of ternary models against good 2-4 
 - **Weak at:** Quality claims come from the vendor; best formats need PrismML's llama.cpp fork or custom kernels; style quirks and occasional repetition loops reported on earlier versions.
 - **What people say:** The HN launch thread (545 points) is mixed: users say it is 'actually useful' compared with earlier Bonsai versions, with agentic calls solid and speeds like 22 tokens/s on a Mac mini M5 Pro; others say earlier versions looped and hallucinated, and some remain sceptical of the benchmark framing and the company's business model.
 - **Links:** [Hugging Face](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) · [Home](https://prismml.com/news/bonsai-2-5-27b)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3.8-27B](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen38-27b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50633922)
 - **Popularity:** 1,168 Hugging Face likes · 962,541 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50736824)

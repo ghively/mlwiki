@@ -1,6 +1,6 @@
 # A
 
-539 entries. [All letters](../INDEX.md) · [families](../README.md)
+543 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [A* Pathfinding Project](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#a-pathfinding-project) — Pathfinding and classic game AI
 - [A-MEM](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#a-mem) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
@@ -95,6 +95,7 @@
 - [agent-client-protocol (ACP Python SDK)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#agent-client-protocol-acp-python-sdk) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
 - [Agent-ModernColBERT](../retrieval-embeddings/late-interaction-retrieval-colbert.md#agent-moderncolbert) — Late-interaction retrieval (ColBERT)
 - [Agent2Agent (A2A) protocol](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#agent2agent-a2a-protocol) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
+- [AgentCPM-Explore](../agents-safety/tool-function-calling-small-llms.md#agentcpm-explore) — Tool / function calling small LLMs
 - [AgentCPM-GUI (8B)](../vision/screen-and-gui-parsing.md#agentcpm-gui-8b) — Screen and GUI parsing
 - [AgentDoG (Jev, Jev-FG: Qwen3.5 0.8B, 2B, 4B; Llama-3.1 8B)](../agents-safety/agent-defence-frameworks.md#agentdog-jev-jev-fg-qwen35-08b-2b-4b-llama-31-8b) — Agent defence frameworks
 - [AgentDoG-Step (4B and 9B on Qwen3.5; 8B Llama-3.1)](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#agentdog-step-4b-and-9b-on-qwen35-8b-llama-31) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
@@ -107,6 +108,7 @@
 - [agentic_security](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#agentic_security) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
 - [agentlans deberta-v3-base-readability-v2](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#agentlans-deberta-v3-base-readability-v2) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
 - [AgentOps](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#agentops) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
+- [Agents-A1-4B](../agents-safety/tool-function-calling-small-llms.md#agents-a1-4b) — Tool / function calling small LLMs
 - [agentskills-modelcontextprotocol](../agent-frameworks-mcp-local-ai-apps/agent-skills-and-skill-serving-mcp-servers-skill-md-packages-skill-loa.md#agentskills-modelcontextprotocol) — Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)
 - [AgentSkillSearch](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#agentskillsearch) — Tool and skill retrieval for agents
 - [AgentSpec](../agents-safety/agent-defence-frameworks.md#agentspec) — Agent defence frameworks
@@ -267,8 +269,8 @@
 - [Anime2.5DRig](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#anime25drig) — 2D puppet rigging (Live2D-style)
 - [Anime4K](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#anime4k) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
 - [Anime4K](../generation-video-music-sound/video-to-video-and-video-upscaling.md#anime4k) — Video-to-video and video upscaling
-- [Anime4K](../vision/image-upscaling-super-resolution.md#anime4k) — Image upscaling (super-resolution)
 - [Anime4K](../tiny-tinyml-on-device/tiny-super-resolution.md#anime4k) — Tiny super-resolution
+- [Anime4K](../vision/image-upscaling-super-resolution.md#anime4k) — Image upscaling (super-resolution)
 - [AnimeGANv2 (PyTorch port)](../generation-image-3d-animation/neural-style-transfer.md#animeganv2-pytorch-port) — Neural style transfer
 - [AnimeInbet](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#animeinbet) — 2D in-betweening (cartoon frame interpolation)
 - [AnimeInterp](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#animeinterp) — 2D in-betweening (cartoon frame interpolation)
@@ -292,6 +294,8 @@
 - [ansible-rulebook](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#ansible-rulebook) — Rule engines and expert systems
 - [answerai-colbert-small-v1](../retrieval-embeddings/late-interaction-retrieval-colbert.md#answerai-colbert-small-v1) — Late-interaction retrieval (ColBERT)
 - [answerai-colbert-small-v1 and mxbai-edge-colbert-v0 (17M / 32M)](../tiny-tinyml-on-device/tiny-rerankers.md#answerai-colbert-small-v1-and-mxbai-edge-colbert-v0-17m--32m) — Tiny rerankers
+- [Antares-1B](../security-ops/source-code-vulnerability-detection.md#antares-1b) — Source-code vulnerability detection
+- [Antares-350M](../security-ops/source-code-vulnerability-detection.md#antares-350m) — Source-code vulnerability detection
 - [Anthropic sandbox-runtime (srt)](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#anthropic-sandbox-runtime-srt) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
 - [Anthropic sandbox-runtime, bubblewrap and firejail](../agents-safety/agent-defence-frameworks.md#anthropic-sandbox-runtime-bubblewrap-and-firejail) — Agent defence frameworks
 - [anti-slop](../security-ops/chat-spam-detection.md#anti-slop) — Chat spam detection
@@ -313,9 +317,9 @@
 - [AnyStyle](../documents-text/scholarly-pdf-and-reference-parsing.md#anystyle) — Scholarly PDF and reference parsing
 - [AnyText](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#anytext) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
 - [AnyText2](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#anytext2) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
+- [AnythingLLM](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#anythingllm) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [AnythingLLM](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#anythingllm) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [AnythingLLM](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#anythingllm) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
-- [AnythingLLM](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#anythingllm) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [AP-BWE](../speech-audio/audio-super-resolution-bandwidth-extension.md#ap-bwe) — Audio super-resolution (bandwidth extension)
 - [Apache Airflow](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#apache-airflow) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Apache Jena](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#apache-jena) — Rule engines and expert systems
@@ -395,9 +399,9 @@
 - [Aria (multimodal mixture-of-experts)](../mid-size-single-job-llms/mid-size-vision-language-models.md#aria-multimodal-mixture-of-experts) — Mid-size vision-language models
 - [Aria-AMT](../speech-audio/audio-to-midi-transcription.md#aria-amt) — Audio-to-MIDI transcription
 - [ARIMA / SARIMAX](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#arima--sarimax) — Classic statistical forecasting (ARIMA, ETS, Theta)
-- [Arize Phoenix](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#arize-phoenix) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Arize Phoenix](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#arize-phoenix) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
 - [Arize Phoenix](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#arize-phoenix) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
+- [Arize Phoenix](../agent-frameworks-mcp-local-ai-apps/agent-evaluation-harnesses-and-trajectory-tooling-tau-bench-inspect-ag.md#arize-phoenix) — Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)
 - [Arkime](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#arkime) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [Arm Accuracy Super Resolution (ASR)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#arm-accuracy-super-resolution-asr) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
 - [Arm Ethos-U Vela compiler](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#arm-ethos-u-vela-compiler) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
@@ -446,9 +450,9 @@
 - [Audio Spectrogram Transformer (AST, AudioSet)](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#audio-spectrogram-transformer-ast-audioset) — Tiny audio event tagging and denoise
 - [Audio Spectrogram Transformer (AudioSet)](../speech-audio/rich-transcription-emotion-events-dialects.md#audio-spectrogram-transformer-audioset) — Rich transcription (emotion, events, dialects)
 - [audio.cpp](../generation-video-music-sound/live-music-jamming.md#audiocpp) — Live music jamming
+- [audio.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#audiocpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [audio.cpp](../speech-audio/speech-to-text-offline-transcription.md#audiocpp) — Speech-to-text (offline transcription)
 - [audio.cpp](../speech-audio/small-audio-llms-and-speech-to-speech.md#audiocpp) — Small audio LLMs and speech-to-speech
-- [audio.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#audiocpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [audio.cpp (LatentSync, SoulX-FlashHead, TalkingHead, DITTO ports)](../generation-video-music-sound/lip-sync.md#audiocpp-latentsync-soulx-flashhead-talkinghead-ditto-ports) — Lip-sync
 - [audio.cpp (LatentSync, SoulX-FlashHead, TalkingHead, DITTO ports)](../generation-video-music-sound/talking-head-video.md#audiocpp-latentsync-soulx-flashhead-talkinghead-ditto-ports) — Talking-head video
 - [audio.cpp GGUF packages](../ecosystems-hubs-catalogs/hugging-face-hub.md#audiocpp-gguf-packages) — Hugging Face Hub
@@ -465,8 +469,8 @@
 - [audiomatch](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#audiomatch) — Audio fingerprinting
 - [audiomentations](../runtimes-tooling-serving/training-data-augmentation-for-audio-text-and-time-series-audiomentati.md#audiomentations) — Training-data augmentation for audio, text and time series (audiomentations, nlpaug, tsaug)
 - [AudioMuse-AI](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#audiomuse-ai) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
-- [AudioMuse-AI](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#audiomuse-ai) — Music tagging, key, mood and genre analysis
 - [AudioMuse-AI](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#audiomuse-ai) — Music and audio embeddings / similarity
+- [AudioMuse-AI](../speech-audio/music-tagging-key-mood-and-genre-analysis.md#audiomuse-ai) — Music tagging, key, mood and genre analysis
 - [AudioSeal](../speech-audio/audio-watermarking.md#audioseal) — Audio watermarking
 - [AudioSR (versatile audio super resolution)](../speech-audio/audio-super-resolution-bandwidth-extension.md#audiosr-versatile-audio-super-resolution) — Audio super-resolution (bandwidth extension)
 - [audiowmark](../speech-audio/audio-watermarking.md#audiowmark) — Audio watermarking
@@ -475,8 +479,8 @@
 - [Audiveris](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#audiveris) — Optical music recognition (sheet music to MusicXML)
 - [AugLy](../runtimes-tooling-serving/training-data-augmentation-for-audio-text-and-time-series-audiomentati.md#augly) — Training-data augmentation for audio, text and time series (audiomentations, nlpaug, tsaug)
 - [AuraFace](../vision/face-recognition-and-clustering.md#auraface) — Face recognition and clustering
-- [AuraSR v2](../vision/image-upscaling-super-resolution.md#aurasr-v2) — Image upscaling (super-resolution)
 - [AuraSR v2](../tiny-tinyml-on-device/tiny-super-resolution.md#aurasr-v2) — Tiny super-resolution
+- [AuraSR v2](../vision/image-upscaling-super-resolution.md#aurasr-v2) — Image upscaling (super-resolution)
 - [Aurora](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#aurora) — Time-series foundation models (zero-shot forecasting)
 - [Aurora (small pretrained checkpoint)](../geospatial-earth-observation/ml-weather-prediction.md#aurora-small-pretrained-checkpoint) — ML weather prediction
 - [Aurora air-pollution and ocean-wave checkpoints](../geospatial-earth-observation/air-quality-wildfire-and-ocean-wave-forecasting.md#aurora-air-pollution-and-ocean-wave-checkpoints) — Air quality, wildfire and ocean-wave forecasting

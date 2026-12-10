@@ -21,7 +21,6 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 | [all-MiniLM-L6-v2](#all-minilm-l6-v2) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, apple, browser, phone | Apache-2.0 | maintained |
 | [audio.cpp GGUF packages](#audiocpp-gguf-packages) | library | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Per model ('other' on the repo card) | active |
 | [bge-small-en-v1.5](#bge-small-en-v15) | neural-model | 0.15 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
-| [Chronos-2](#chronos-2) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Florence-2-base](#florence-2-base) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | maintained |
 | [hf-mem](#hf-mem) | library | ? | ? | cpu | MIT | maintained |
 | [Hub kernels (kernels library)](#hub-kernels-kernels-library) | library | ? | ? | nvidia, amd, apple | Apache-2.0 | active |
@@ -40,6 +39,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 | [Transformers](#transformers) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Unsloth (Studio and GGUF publisher)](#unsloth-studio-and-gguf-publisher) | tool-app | ? | ? | cpu, nvidia, apple | Apache-2.0 (code); each published quant follows its base model's licence | active |
 | [WhisperKit CoreML models](#whisperkit-coreml-models) | neural-model | 0.1 GB | ≤16 GB | apple | MIT | active |
+| [Chronos-2](#chronos-2) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
 
 ## Entries
 
@@ -81,18 +81,6 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **Family** (as declared on Hugging Face): others here built on it: [MCP ToolRank 33M](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#mcp-toolrank-33m), [SetFit-ABSA](../documents-text/aspect-based-sentiment-analysis.md#setfit-absa), [SetFit ABSA (aspect-based sentiment)](../documents-text/sentiment-and-emotion-classification.md#setfit-absa-aspect-based-sentiment)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48813994) · [2](https://news.ycombinator.com/item?id=47306582) · [3](https://news.ycombinator.com/item?id=46748307) · [4](https://news.ycombinator.com/item?id=45160130) · [5](https://news.ycombinator.com/item?id=43965384) · [6](https://news.ycombinator.com/item?id=42613891)
 - **Popularity:** 575 Hugging Face likes · 41,698,530 recent downloads · licence on record: mit
-
-### Chronos-2
-
-**neural-model** · by Amazon (AutoGluon mirror) · 120M params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-10 · active
-
-- **What it does:** A pretrained time-series forecasting model that predicts new series without training, including with extra covariates.
-- **Good at:** Zero-shot forecasting on CPU; the autogluon mirror shows about 80 million downloads, most likely automated pipeline pulls.
-- **Weak at:** Forecasts only; no explanations; very long horizons need care.
-- **What people say:** Commenters describe Chronos-2 as the current state of the art in time-series foundation models, built on a T5-style architecture much like an LLM, except that tokens map to real-valued subintervals. They say the promise mirrors LLMs: pretrain on large, varied time-series data and transfer to different use cases, though they advise checking what data the model was trained on.
-- **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-2)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=46375288) · [2](https://news.ycombinator.com/item?id=46363153)
-- **Popularity:** 508 Hugging Face likes · 10,964,371 recent downloads · licence on record: apache-2.0
 
 ### Florence-2-base
 
@@ -275,7 +263,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **Weak at:** Quality claims come from the publisher's own whitepaper; some quant types still depend on a fork pending upstream review.
 - **What people say:** One Mac mini M5 Pro (24GB) user reports about 22-25 tokens/s with the Q2 GGUF and says 128k context fits in memory, calling it pretty impressive for a small model and potentially useful for batch agentic coding. They later reported roughly doubling decode speed with speculative decoding in the Splash app using the PQ2_0 quant, though the comparison was not controlled. Another commenter pointed to an uncensored community variant for people who dislike the model's refusals.
 - **Links:** [Hugging Face](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) · [Repo](https://github.com/PrismML-Eng/Bonsai-demo)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3.8-27B](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen38-27b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50635106) · [2](https://news.ycombinator.com/item?id=50736824) · [3](https://news.ycombinator.com/item?id=50635850)
 - **Popularity:** 3,704 GitHub stars · 1,168 Hugging Face likes · 962,541 recent downloads · licence on record: apache-2.0
 
@@ -317,6 +305,18 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 - **Links:** [Hugging Face](https://huggingface.co/argmaxinc/whisperkit-coreml)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47678515)
 - **Popularity:** 217 Hugging Face likes · 106,335,267 recent downloads · licence on record: mit
+
+### Chronos-2
+
+**neural-model** · by Amazon (AutoGluon mirror) · 120M params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-10 · superseded
+
+- **What it does:** A pretrained time-series forecasting model that predicts new series without training, including with extra covariates.
+- **Good at:** Zero-shot forecasting on CPU; the autogluon mirror shows about 80 million downloads, most likely automated pipeline pulls.
+- **Weak at:** Forecasts only; no explanations; very long horizons need care.
+- **What people say:** Commenters describe Chronos-2 as the current state of the art in time-series foundation models, built on a T5-style architecture much like an LLM, except that tokens map to real-valued subintervals. They say the promise mirrors LLMs: pretrain on large, varied time-series data and transfer to different use cases, though they advise checking what data the model was trained on.
+- **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-2)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46375288) · [2](https://news.ycombinator.com/item?id=46363153)
+- **Popularity:** 508 Hugging Face likes · 10,964,371 recent downloads · licence on record: apache-2.0
 
 ## Where to watch
 

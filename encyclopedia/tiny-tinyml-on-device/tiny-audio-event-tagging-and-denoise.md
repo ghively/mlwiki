@@ -1,6 +1,6 @@
 # Tiny audio event tagging and denoise
 
-*Family: [Tiny, TinyML & on-device](README.md) · 16 entries · maturity: mature · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 17 entries · maturity: mature · researched 2026-12-10*
 
 Labels what sounds are present in audio (speech, dog bark, siren, bird species) and removes background noise from speech, using models and filters small enough for a phone, Raspberry Pi or microcontroller.
 
@@ -25,6 +25,7 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 | [EfficientAT](#efficientat) | neural-model | 20 MB | ≤16 GB | cpu, nvidia, phone | MIT | maintained |
 | [ESP-SR AFE and NSNet (Espressif)](#esp-sr-afe-and-nsnet-espressif) | neural-model | ? | ? | mcu | see repository LICENSE | active |
 | [GTCRN](#gtcrn) | neural-model | 1 MB | ≤16 GB | cpu, phone, npu | MIT | active |
+| [Inworld Voice Isolator](#inworld-voice-isolator) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [LAION-CLAP (clap-htsat-fused)](#laion-clap-clap-htsat-fused) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [noisereduce](#noisereduce) | classical-method | 50 MB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [Perch 2.0](#perch-20) | neural-model | 0.1 GB | ≤16 GB | cpu, phone, nvidia | Apache-2.0 | maintained |
@@ -123,6 +124,16 @@ A tiny open model that separates and labels overlapping sounds with timing for s
 - **Discussion:** [1](https://github.com/Xiaobin-Rong/gtcrn/issues/37)
 - **Popularity:** 785 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “Grouped Temporal Convolutional Recurrent Network (GTCRN) is a speech enhancement model requiring ultralow computational resources, featuring only 48.2 K parameters and 33.0 MMACs per second.” [source](https://github.com/Xiaobin-Rong/gtcrn)
+
+### Inworld Voice Isolator
+
+**neural-model** · by Inworld AI · 64M offline, 58M realtime params · needs about 0.3 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** A full-band 48 kHz speech isolation model that removes background noise and other voices. It ships as an offline model for recordings and a causal streaming model with 20 ms of look-ahead for live audio, both installed from a Python package.
+- **Good at:** Cleaning recorded speech before publication or dataset curation, and cleaning live streams with the realtime checkpoint. The model card says it keeps the speaker's timbre.
+- **Weak at:** It is a speech isolation and denoising model, not a general sound-event tagger, so it does not label non-speech sounds.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator) · [Home](https://pypi.org/project/inworld-voice-isolation/)
 
 ### LAION-CLAP (clap-htsat-fused)
 

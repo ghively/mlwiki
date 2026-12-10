@@ -1,6 +1,6 @@
 # X
 
-55 entries. [All letters](../INDEX.md) · [families](../README.md)
+56 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [X-AnyLabeling](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#x-anylabeling) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [X-AnyLabeling](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#x-anylabeling) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
@@ -27,6 +27,7 @@
 - [XGrammar](../documents-text/schema-driven-structured-information-extraction.md#xgrammar) — Schema-driven structured information extraction
 - [Xiaomi-Lens-0 (4B)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#xiaomi-lens-0-4b) — Promptable segmentation (cut out by click or text)
 - [Xiaomi-OCR-0](../documents-text/document-ocr-and-parsing-small-vlms.md#xiaomi-ocr-0) — Document OCR and parsing (small VLMs)
+- [Xiaomi-Robotics-0 (LIBERO checkpoint)](../robotics-games-simulation/robot-vision-language-action-policies.md#xiaomi-robotics-0-libero-checkpoint) — Robot vision-language-action policies
 - [Xinference (Xorbits Inference)](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#xinference-xorbits-inference) — Self-hosted model servers with built-in galleries
 - [xinsir SDXL controlnets (openpose, canny, depth, tile)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#xinsir-sdxl-controlnets-openpose-canny-depth-tile) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [XiYanSQL-QwenCoder (3B, 7B, 14B)](../documents-text/text-to-sql.md#xiyansql-qwencoder-3b-7b-14b) — Text-to-SQL

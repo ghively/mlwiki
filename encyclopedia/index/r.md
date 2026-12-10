@@ -1,6 +1,6 @@
 # R
 
-435 entries. [All letters](../INDEX.md) · [families](../README.md)
+437 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
@@ -30,16 +30,16 @@
 - [RamanSPy](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#ramanspy) — Spectroscopy and mass-spec machine learning
 - [RamanSPy](../science-bio-medical/mineral-and-rock-identification.md#ramanspy) — Mineral and rock identification
 - [Random forest or gradient boosting on flow statistics](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#random-forest-or-gradient-boosting-on-flow-statistics) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
-- [rank_bm25](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#rank_bm25) — Classic keyword search ranking (BM25)
 - [rank_bm25](../retrieval-embeddings/hybrid-search-fusion.md#rank_bm25) — Hybrid search fusion
 - [rank_bm25](../retrieval-embeddings/sparse-retrieval-encoders.md#rank_bm25) — Sparse retrieval encoders
+- [rank_bm25](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#rank_bm25) — Classic keyword search ranking (BM25)
 - [RankyMcRankFace (RankLib fork)](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#rankymcrankface-ranklib-fork) — Learning-to-rank and personalised reranking
 - [ranx](../retrieval-embeddings/hybrid-search-fusion.md#ranx) — Hybrid search fusion
 - [Rapfi](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#rapfi) — Game-tree search engines (chess, Go)
 - [RapidFuzz](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#rapidfuzz) — Fuzzy string matching and text clean-up utilities
+- [RapidFuzz](../retrieval-embeddings/command-line-embeddings.md#rapidfuzz) — Command-line embeddings
 - [RapidFuzz](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#rapidfuzz) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [RapidFuzz](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#rapidfuzz) — Classic NLP pipelines
-- [RapidFuzz](../retrieval-embeddings/command-line-embeddings.md#rapidfuzz) — Command-line embeddings
 - [RapidLaTeXOCR](../documents-text/math-formula-ocr.md#rapidlatexocr) — Math formula OCR
 - [RapidLayout and RapidTable](../documents-text/layout-and-table-structure-detection.md#rapidlayout-and-rapidtable) — Layout and table structure detection
 - [RapidOCR](../documents-text/cpu-only-ocr.md#rapidocr) — CPU-only OCR
@@ -88,11 +88,11 @@
 - [Reader-LM (0.5B, 1.5B)](../documents-text/html-to-markdown-conversion.md#reader-lm-05b-15b) — HTML to Markdown conversion
 - [reader-lm (0.5B, 1.5B)](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#reader-lm-05b-15b) — Web main-content extraction and boilerplate removal
 - [ReaderLM-v2](../documents-text/html-to-markdown-conversion.md#readerlm-v2) — HTML to Markdown conversion
-- [ReaderLM-v2](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#readerlm-v2) — Web main-content extraction and boilerplate removal
 - [ReaderLM-v2](../documents-text/schema-driven-structured-information-extraction.md#readerlm-v2) — Schema-driven structured information extraction
+- [ReaderLM-v2](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#readerlm-v2) — Web main-content extraction and boilerplate removal
 - [REAL Video Enhancer](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#real-video-enhancer) — 2D in-betweening (cartoon frame interpolation)
-- [Real-CUGAN](../vision/image-upscaling-super-resolution.md#real-cugan) — Image upscaling (super-resolution)
 - [Real-CUGAN](../tiny-tinyml-on-device/tiny-super-resolution.md#real-cugan) — Tiny super-resolution
+- [Real-CUGAN](../vision/image-upscaling-super-resolution.md#real-cugan) — Image upscaling (super-resolution)
 - [Real-ESRGAN](../long-tail-domains/image-denoise-and-low-light-enhancement.md#real-esrgan) — Image denoise and low-light enhancement
 - [Real-ESRGAN](../vision/photo-and-footage-restoration-and-colourisation.md#real-esrgan) — Photo and footage restoration and colourisation
 - [Real-ESRGAN](../vision/image-upscaling-super-resolution.md#real-esrgan) — Image upscaling (super-resolution)
@@ -150,6 +150,7 @@
 - [REINVENT 3](../science-bio-medical/molecular-generation-and-de-novo-design.md#reinvent-3) — Molecular generation and de novo design
 - [REINVENT 4](../science-bio-medical/molecular-generation-and-de-novo-design.md#reinvent-4) — Molecular generation and de novo design
 - [Relational graph convolutional network (R-GCN)](../neural-networks-and-graph-learning/graph-neural-network-architectures-gcn-graphsage-gat-gin-message-passi.md#relational-graph-convolutional-network-r-gcn) — Graph neural network architectures (GCN, GraphSAGE, GAT, GIN, message passing)
+- [RelayVSR (streaming 2x and 4x video super-resolution)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#relayvsr-streaming-2x-and-4x-video-super-resolution) — Video-to-video and video upscaling
 - [reliability (Python)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#reliability-python) — Predictive maintenance and remaining-useful-life estimation
 - [ReLiK](../documents-text/named-entity-and-relation-extraction.md#relik) — Named-entity and relation extraction
 - [ReLiK](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#relik) — Entity linking and knowledge-graph triple extraction
@@ -188,8 +189,8 @@
 - [RetDec](../security-ops/neural-decompilation.md#retdec) — Neural decompilation
 - [RETFound (CFP, OCT and DINOv2/DINOv3 variants)](../science-bio-medical/ophthalmology-and-dermatology-image-models.md#retfound-cfp-oct-and-dinov2dinov3-variants) — Ophthalmology and dermatology image models
 - [RetinaFace (Pytorch_Retinaface)](../vision/visual-anonymisation-and-redaction.md#retinaface-pytorch_retinaface) — Visual anonymisation and redaction
-- [RetinaFace (retina-face package)](../vision/face-recognition-and-clustering.md#retinaface-retina-face-package) — Face recognition and clustering
 - [RetinaFace (retina-face package)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#retinaface-retina-face-package) — Face detection on microcontrollers
+- [RetinaFace (retina-face package)](../vision/face-recognition-and-clustering.md#retinaface-retina-face-package) — Face recognition and clustering
 - [Retinexformer](../long-tail-domains/image-denoise-and-low-light-enhancement.md#retinexformer) — Image denoise and low-light enhancement
 - [RetopoFlow (Blender add-on)](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#retopoflow-blender-add-on) — Mesh repair, remeshing and retopology
 - [Retrieval over chat history (RAG for memory)](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#retrieval-over-chat-history-rag-for-memory) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
@@ -323,6 +324,7 @@
 - [Roboflow Universe](../ecosystems-hubs-catalogs/frigate-and-roboflow-universe.md#roboflow-universe) — Frigate+ and Roboflow Universe
 - [RoboGesture](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#robogesture) — Audio-driven gesture and dance generation
 - [robomimic](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#robomimic) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
+- [RoboPlan](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#roboplan) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [robopoker](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#robopoker) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [RoboRefer (2B and 8B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#roborefer-2b-and-8b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [RoboSat (Mapbox)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#robosat-mapbox) — Road network and vector map extraction (SAM-Road, Sat2Graph)

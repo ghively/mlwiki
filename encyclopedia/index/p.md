@@ -1,6 +1,6 @@
 # P
 
-717 entries. [All letters](../INDEX.md) · [families](../README.md)
+718 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [P-JiT 21K (Linum)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#p-jit-21k-linum) — Tiny / trainable text-to-image
 - [p0f](../security-ops/iot-device-fingerprinting.md#p0f) — IoT device fingerprinting
@@ -184,8 +184,8 @@
 - [pgvector halfvec and bit types](../retrieval-embeddings/embedding-compression.md#pgvector-halfvec-and-bit-types) — Embedding compression
 - [pgvectorscale](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#pgvectorscale) — Vector indexes and local vector databases
 - [Pgx](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#pgx) — Game-tree search engines (chess, Go)
-- [Pgx](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pgx) — Reinforcement learning (agents that learn by trial and error)
 - [Pgx](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#pgx) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [Pgx](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pgx) — Reinforcement learning (agents that learn by trial and error)
 - [phantom-kv](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#phantom-kv) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Phantom-Wan 1.3B](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#phantom-wan-13b) — Subject and identity-preserving video generation
 - [Phantom-Wan 14B (GGUF builds)](../generation-video-music-sound/subject-and-identity-preserving-video-generation.md#phantom-wan-14b-gguf-builds) — Subject and identity-preserving video generation
@@ -258,6 +258,7 @@
 - [PIDNet](../vision/semantic-and-panoptic-segmentation.md#pidnet) — Semantic and panoptic segmentation
 - [PIGuard (formerly InjecGuard)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#piguard-formerly-injecguard) — Tiny jailbreak / guard classifiers
 - [PIGuard (InjecGuard)](../agents-safety/prompt-injection-detection.md#piguard-injecguard) — Prompt-injection detection
+- [PII-Tracer](../agents-safety/child-safety-grooming-and-personal-information-detection-roblox-pii-cl.md#pii-tracer) — Child-safety grooming and personal-information detection (Roblox PII classifier, grooming-risk classifiers)
 - [PII-Tracer](../documents-text/named-entity-and-relation-extraction.md#pii-tracer) — Named-entity and relation extraction
 - [PII-Tracer](../documents-text/pii-detection-and-scrubbing.md#pii-tracer) — PII detection and scrubbing
 - [Piiranha v1](../documents-text/pii-detection-and-scrubbing.md#piiranha-v1) — PII detection and scrubbing
@@ -281,10 +282,10 @@
 - [Piper](../long-tail-domains/ebook-to-audiobook.md#piper) — Ebook to audiobook
 - [Piper](../tiny-tinyml-on-device/tiny-text-to-speech.md#piper) — Tiny text-to-speech
 - [Piper (Home Assistant app)](../ecosystems-hubs-catalogs/home-assistant-add-ons-and-hacs.md#piper-home-assistant-app) — Home Assistant add-ons and HACS
-- [Piper (piper1-gpl)](../speech-audio/text-to-speech.md#piper-piper1-gpl) — Text-to-speech
 - [Piper (piper1-gpl)](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#piper-piper1-gpl) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
-- [PISA](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pisa) — Classic keyword search ranking (BM25)
+- [Piper (piper1-gpl)](../speech-audio/text-to-speech.md#piper-piper1-gpl) — Text-to-speech
 - [PISA](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#pisa) — Vector indexes and local vector databases
+- [PISA](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pisa) — Classic keyword search ranking (BM25)
 - [PISA and BMP (block-max pruning)](../retrieval-embeddings/sparse-retrieval-encoders.md#pisa-and-bmp-block-max-pruning) — Sparse retrieval encoders
 - [PISCO (mistral, 1.3B variants)](../documents-text/prompt-compression-and-context-pruning.md#pisco-mistral-13b-variants) — Prompt compression and context pruning
 - [Pix2Struct (DocVQA base and large)](../documents-text/document-question-answering-legacy.md#pix2struct-docvqa-base-and-large) — Document question answering (legacy)
@@ -343,8 +344,8 @@
 - [Pleias-RAG-350M](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#pleias-rag-350m) — Tiny language models (100-600M)
 - [Plex Media Server markers (intro, credits, ads)](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#plex-media-server-markers-intro-credits-ads) — Media segment markers (intros, credits, ads)
 - [PlexAutoSkip](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#plexautoskip) — Media segment markers (intros, credits, ads)
-- [PLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#plip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [PLIP](../science-bio-medical/pathology-and-histology-foundation-models.md#plip) — Pathology and histology foundation models
+- [PLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#plip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [PLIP and QuiltNet-B-32 (pathology CLIP models)](../science-bio-medical/medical-imaging-zero-shot.md#plip-and-quiltnet-b-32-pathology-clip-models) — Medical imaging zero-shot
 - [PLONK (Around the World in 80 Timesteps)](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#plonk-around-the-world-in-80-timesteps) — Photo geolocation (GeoCLIP, StreetCLIP)
 - [plpgsql_bm25](../retrieval-embeddings/hybrid-search-fusion.md#plpgsql_bm25) — Hybrid search fusion
@@ -445,8 +446,8 @@
 - [Predbat](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#predbat) — Solar PV and home-energy forecasting
 - [Predbat](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#predbat) — Home statistical sensors (Bayesian, filters)
 - [PreDiff](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#prediff) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
-- [Prefect](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#prefect) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Prefect](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#prefect) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [Prefect](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#prefect) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
 - [Presidio](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#presidio) — Classic NLP pipelines
 - [Presidio Image Redactor](../vision/visual-anonymisation-and-redaction.md#presidio-image-redactor) — Visual anonymisation and redaction
 - [Presidio recognisers](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#presidio-recognisers) — Rule-based entity extraction: dates, quantities and regex/FST
@@ -534,8 +535,8 @@
 - [pszemraj book-summary family (PEGASUS-X large, LongT5-XL)](../documents-text/summarization.md#pszemraj-book-summary-family-pegasus-x-large-longt5-xl) — Summarization
 - [ptgaze (pytorch_mpiigaze_demo)](../long-tail-domains/gaze-tracking.md#ptgaze-pytorch_mpiigaze_demo) — Gaze tracking
 - [Published TRM / HRM checkpoints](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#published-trm--hrm-checkpoints) — Tiny recursive puzzle solvers
-- [PufferLib](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pufferlib) — Reinforcement learning (agents that learn by trial and error)
 - [PufferLib](../robotics-games-simulation/game-playing-and-npc-agents.md#pufferlib) — Game-playing and NPC agents
+- [PufferLib](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#pufferlib) — Reinforcement learning (agents that learn by trial and error)
 - [PuLID (SDXL and FLUX)](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#pulid-sdxl-and-flux) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 - [PuLID (SDXL v1.1 and FLUX v0.9.1)](../generation-image-3d-animation/identity-preserving-portraits.md#pulid-sdxl-v11-and-flux-v091) — Identity-preserving portraits
 - [PULSE-7B](../science-bio-medical/biosignals-sleep-ecg-ppg.md#pulse-7b) — Biosignals: sleep, ECG, PPG
@@ -569,8 +570,8 @@
 - [pyannote.audio (speaker-diarization-3.1 and community-1)](../speech-audio/speaker-diarization-who-spoke-when.md#pyannoteaudio-speaker-diarization-31-and-community-1) — Speaker diarization (who spoke when)
 - [pyAudioAnalysis](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#pyaudioanalysis) — Speaker traits (age, gender, emotion from voice)
 - [pybaselines](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#pybaselines) — Spectroscopy and mass-spec machine learning
-- [pybioclip](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#pybioclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [pybioclip](../science-bio-medical/species-identification-photos-all-taxa.md#pybioclip) — Species identification (photos, all taxa)
+- [pybioclip](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#pybioclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [pyBKT](../long-tail-domains/tutoring-and-question-generation.md#pybkt) — Tutoring and question generation
 - [PyBullet (Bullet Physics)](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#pybullet-bullet-physics) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
 - [PyCaret](../time-series-tabular-classic-ml/automl.md#pycaret) — AutoML
@@ -658,8 +659,8 @@
 - [PySceneDetect](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#pyscenedetect) — Media segment markers (intros, credits, ads)
 - [PySceneDetect](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#pyscenedetect) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [pysentimiento models (robertuito, bertweet-base-sentiment-analysis)](../documents-text/sentiment-and-emotion-classification.md#pysentimiento-models-robertuito-bertweet-base-sentiment-analysis) — Sentiment and emotion classification
-- [Pyserini / Anserini](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pyserini--anserini) — Classic keyword search ranking (BM25)
 - [Pyserini / Anserini](../retrieval-embeddings/sparse-retrieval-encoders.md#pyserini--anserini) — Sparse retrieval encoders
+- [Pyserini / Anserini](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#pyserini--anserini) — Classic keyword search ranking (BM25)
 - [Pyserini / Lucene](../retrieval-embeddings/learned-sparse-and-lexical-retrieval.md#pyserini--lucene) — Learned sparse and lexical retrieval
 - [PySINDy](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#pysindy) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 - [pySLAM](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#pyslam) — SLAM (live mapping and localisation)

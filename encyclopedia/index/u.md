@@ -105,8 +105,8 @@
 - [Unitree RL Gym, unitree_rl_lab and unitree_rl_mjlab](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#unitree-rl-gym-unitree_rl_lab-and-unitree_rl_mjlab) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 - [unitree-g1-29dof-velocity-mjlab (shared ONNX policy)](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#unitree-g1-29dof-velocity-mjlab-shared-onnx-policy) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 - [Unity Inference Engine (formerly Sentis)](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#unity-inference-engine-formerly-sentis) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
-- [Unity ML-Agents](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#unity-ml-agents) — Reinforcement learning (agents that learn by trial and error)
 - [Unity ML-Agents](../robotics-games-simulation/game-playing-and-npc-agents.md#unity-ml-agents) — Game-playing and NPC agents
+- [Unity ML-Agents](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#unity-ml-agents) — Reinforcement learning (agents that learn by trial and error)
 - [Universal LPC Spritesheet Character Generator](../generation-image-3d-animation/local-prompt-to-game-asset-studios.md#universal-lpc-spritesheet-character-generator) — Local prompt-to-game-asset studios
 - [Universal Sentence Encoder](../ecosystems-hubs-catalogs/kaggle-models.md#universal-sentence-encoder) — Kaggle Models
 - [Universal Sentence Encoder / TF-IDF + LSA (classic baselines)](../retrieval-embeddings/text-embeddings.md#universal-sentence-encoder--tf-idf--lsa-classic-baselines) — Text embeddings
@@ -118,8 +118,8 @@
 - [Unlimited-OCR / Unlimited-OCR-2](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#unlimited-ocr--unlimited-ocr-2) — Document-management AI (paperless pipelines)
 - [Unlimited-OCR-2](../documents-text/document-ocr-and-parsing-small-vlms.md#unlimited-ocr-2) — Document OCR and parsing (small VLMs)
 - [Unlimited-SVG](../generation-image-3d-animation/image-to-vector-svg.md#unlimited-svg) — Image to vector (SVG)
-- [UNO](../generation-image-3d-animation/identity-preserving-portraits.md#uno) — Identity-preserving portraits
 - [UNO](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#uno) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [UNO](../generation-image-3d-animation/identity-preserving-portraits.md#uno) — Identity-preserving portraits
 - [Unsloth](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#unsloth) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [Unsloth](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#unsloth) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
 - [Unsloth (on-device-class LoRA training)](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#unsloth-on-device-class-lora-training) — Federated and on-device training (Flower, on-device fine-tuning)
@@ -128,9 +128,9 @@
 - [Unsloth Studio (Unsloth Desktop)](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#unsloth-studio-unsloth-desktop) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Unstructured (chunk_by_title)](../documents-text/semantic-chunking-for-search.md#unstructured-chunk_by_title) — Semantic chunking for search
 - [Unstructured (open source)](../documents-text/layout-and-table-structure-detection.md#unstructured-open-source) — Layout and table structure detection
+- [Upscayl](../tiny-tinyml-on-device/tiny-super-resolution.md#upscayl) — Tiny super-resolution
 - [Upscayl](../vision/photo-and-footage-restoration-and-colourisation.md#upscayl) — Photo and footage restoration and colourisation
 - [Upscayl](../vision/image-upscaling-super-resolution.md#upscayl) — Image upscaling (super-resolution)
-- [Upscayl](../tiny-tinyml-on-device/tiny-super-resolution.md#upscayl) — Tiny super-resolution
 - [Urik](../documents-text/swipe-keyboard-decoding.md#urik) — Swipe-keyboard decoding
 - [urlbert-tiny-v4 malicious-URL classifier](../security-ops/phishing-url-detection.md#urlbert-tiny-v4-malicious-url-classifier) — Phishing URL detection
 - [urlbert-tiny-v4 phishing classifier](../security-ops/phishing-url-detection.md#urlbert-tiny-v4-phishing-classifier) — Phishing URL detection
@@ -144,8 +144,8 @@
 - [USearch](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#usearch) — Vector indexes and local vector databases
 - [USER-bge-m3 and BERTA / rubert-mini-frida](../retrieval-embeddings/language-specific-retrieval-models.md#user-bge-m3-and-berta--rubert-mini-frida) — Language-specific retrieval models
 - [USER2 (small / base)](../retrieval-embeddings/language-specific-retrieval-models.md#user2-small--base) — Language-specific retrieval models
-- [USO](../generation-image-3d-animation/identity-preserving-portraits.md#uso) — Identity-preserving portraits
 - [USO](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#uso) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [USO](../generation-image-3d-animation/identity-preserving-portraits.md#uso) — Identity-preserving portraits
 - [USV_AutoDetection (XBAT template matching)](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#usv_autodetection-xbat-template-matching) — Laboratory ultrasonic vocalisation analysis
 - [USVSEG and USVSEG for Python](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#usvseg-and-usvseg-for-python) — Laboratory ultrasonic vocalisation analysis
 - [uTensor](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#utensor) — Microcontroller model compilers and quantisers

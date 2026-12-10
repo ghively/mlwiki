@@ -1,0 +1,178 @@
+{
+ "chunk": "fresh-how-people-use-them--app-level-categorie",
+ "family": "How people use them (app-level categories)",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Desktop dictation apps",
+   "entries": [
+    {
+     "name": "Cohere Transcribe 2",
+     "org": "Cohere / Cohere Labs",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Open-weight speech recognition model for 14 languages with word-level timestamps, spoken language detection and both verbatim and clean transcript output. The maker describes it as the successor to Cohere Transcribe 03-2026.",
+     "good_at": "Multilingual transcription with timestamps and language detection at a size that fits a laptop GPU.",
+     "weak_at": "Not a dictation app by itself; it needs a front end that records audio and types the text. Speed on CPU-only machines is not established here.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cohere Transcribe 2 Nano",
+     "org": "Cohere / Cohere Labs",
+     "kind": "neural-model",
+     "params": "450M",
+     "footprint_gb": 1.1,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "Small open-weight speech recognition model for 14 languages with the same feature set as the larger Cohere Transcribe 2, meant as a lighter engine for local dictation.",
+     "good_at": "Low memory use while keeping word timestamps and language detection.",
+     "weak_at": "Smaller model, so it is expected to trail the 2B sibling on hard audio; no independent measurements are cited here.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GLM-ASR-Nano-2512",
+     "org": "Z.ai (Zhipu)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 5.4,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "Open speech recognition model that the maker describes as handling Mandarin, English and Cantonese, including quiet or low-volume speech.",
+     "good_at": "Chinese and Cantonese dialect speech and very quiet audio, according to the model card.",
+     "weak_at": "Covers only English and Chinese in its card; the card's own benchmark claims are not repeated here.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Granite 4.0 1B Speech",
+     "org": "IBM",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 5.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "Compact multilingual speech-language model for speech recognition and speech translation in English, French, German, Spanish, Portuguese and Japanese. It is built by aligning the Granite 4.0 1B base model to speech.",
+     "good_at": "Multilingual transcription and speech translation in one small model, with keyword-biased recognition mentioned in the card.",
+     "weak_at": "Covers fewer languages than the Cohere models; the card does not give a runtime for dictation apps.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Document-management AI (paperless pipelines)",
+   "entries": [
+    {
+     "name": "DeepSeek-OCR-2",
+     "org": "DeepSeek",
+     "kind": "neural-model",
+     "params": "3B",
+     "footprint_gb": 8.1,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-01",
+     "status": "active",
+     "does": "Vision-language model for document OCR that converts page images into text, with a Markdown or layout-style output. It is the follow-up to DeepSeek-OCR in the same repository line.",
+     "good_at": "Document page parsing into text from a single open model card with a Transformers entry point.",
+     "weak_at": "Needs custom code from its repository and a GPU-class setup; it is a page model, not a whole archive pipeline.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qianfan-OCR",
+     "org": "Baidu",
+     "kind": "neural-model",
+     "params": "4.7B",
+     "footprint_gb": 11.4,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-03",
+     "status": "active",
+     "does": "End-to-end document intelligence model covering OCR and document parsing, released with a technical report on arXiv. The card describes it as a unified model rather than a detector plus recognizer pipeline.",
+     "good_at": "Parsing scanned and digital documents to structured text in one pass.",
+     "weak_at": "Larger than classic OCR engines, so it needs a GPU-class machine and is slower per page.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/baidu/Qianfan-OCR",
+      "paper": "https://arxiv.org/abs/2603.13398"
+     },
+     "community_links": []
+    },
+    {
+     "name": "NuMarkdown-8B-Thinking",
+     "org": "NuMind",
+     "kind": "neural-model",
+     "params": "8B",
+     "footprint_gb": 19.9,
+     "runs_on": [
+      "nvidia",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Vision-language model fine-tuned from Qwen 2.5-VL 7B to turn documents into clean Markdown, producing reasoning tokens about page layout before the Markdown output. Its card aims it at RAG ingestion.",
+     "good_at": "Documents with unusual layouts and complex tables, according to the card.",
+     "weak_at": "Reasoning output makes it slower than non-thinking OCR models; its metadata lists NuExtract3 as a new version of the line.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/numind/NuMarkdown-8B-Thinking"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

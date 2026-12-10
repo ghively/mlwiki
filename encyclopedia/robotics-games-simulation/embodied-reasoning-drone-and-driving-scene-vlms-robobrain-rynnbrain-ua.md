@@ -1,6 +1,6 @@
 # Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 
-*Family: [Robotics, games & simulation](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 15 entries · maturity: moving-fast · researched 2026-12-10*
 
 Vision-language models tuned to look at camera images or video from a robot, drone or car and answer in robot-useful terms: point to objects, judge space and affordances, plan steps or output trajectories.
 
@@ -21,6 +21,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 | [Cosmos-Reason2 (2B and 8B)](#cosmos-reason2-2b-and-8b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | NVIDIA Open Model License, gated on Hugging Face; code Apache-2.0 | active |
 | [Cosmos-Reason2-32B (Q4_K_M GGUF)](#cosmos-reason2-32b-q4_k_m-gguf) | neural-model | 21 GB | 32 GB class | nvidia, apple, amd, cpu | NVIDIA Open Model License (other) | active |
 | [Embodied-R1 and Embodied-R1.5](#embodied-r1-and-embodied-r15) | neural-model | 8 GB | ≤16 GB | nvidia | other (check model card; code Apache-2.0) | active |
+| [HY-Embodied-0.5 (2B MoT)](#hy-embodied-05-2b-mot) | neural-model | 9.1 GB | ≤16 GB | nvidia | other (Tencent licence in the repository LICENSE file) | active |
 | [MiMo-Embodied-7B](#mimo-embodied-7b) | neural-model | 6 GB | ≤16 GB | nvidia, apple, cpu | MIT | maintained |
 | [Miril-DroneVLM-2B-2](#miril-dronevlm-2b-2) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu, phone | Apache-2.0 | active |
 | [RoboBrain 2.5 (4B and 8B)](#robobrain-25-4b-and-8b) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
@@ -29,6 +30,7 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 | [RynnBrain 1.1 (2B and 9B)](#rynnbrain-11-2b-and-9b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [RynnBrain-30B-A3B (Q4)](#rynnbrain-30b-a3b-q4) | neural-model | 19 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
 | [UnifoLM-ER-1 (4B)](#unifolm-er-1-4b) | neural-model | 9 GB | ≤16 GB | nvidia | Apache-2.0 | active |
+| [VLAC (vision-language-action critic, 2B)](#vlac-vision-language-action-critic-2b) | neural-model | 5.3 GB | ≤16 GB | nvidia | cc-by-nc-sa-4.0 | maintained |
 | [RoboBrain 2.0 (3B and 7B)](#robobrain-20-3b-and-7b) | neural-model | 5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | superseded |
 | [VeBrain](#vebrain) | neural-model | 9 GB | ≤16 GB | nvidia | Apache-2.0 (weights); MIT (code) | stale |
 
@@ -71,6 +73,17 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **Discussion:** [1](https://github.com/pickxiguapi/Embodied-R1/issues/4) · [2](https://github.com/pickxiguapi/Embodied-R1/issues/7)
 - **Popularity:** 157 GitHub stars · 1 Hugging Face likes · 116 recent downloads · licence on record: other
 - **How it works, from the project's page** (picked by a model, not rewritten): “Embodied-R1 is a 3B vision-language model (VLM) for general robotic manipulation.” [source](https://huggingface.co/IffYuan/Embodied-R1-3B-v1)
+
+### HY-Embodied-0.5 (2B MoT)
+
+**neural-model** · by Tencent Robotics X and HY Vision team · 2B (mixture-of-transformers; about 3.8B stored weights) params · needs about 9.1 GB of memory (estimate) · runs on nvidia · licence: other (Tencent licence in the repository LICENSE file) · released 2026-04 · active
+
+- **What it does:** An image-text vision-language model for embodied perception and planning, built on a mixture-of-transformers design with latent tokens for each modality. The card describes a 2B edge variant and a larger 32B variant, and several robot VLA checkpoints are fine-tuned from it.
+- **Good at:** Spatial and temporal perception of scenes and multi-step embodied reasoning as a planning front end.
+- **Weak at:** Licence is a custom one, not a standard open licence; the card reports the model needs its own inference code.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/HY-Embodied-0.5) · [Paper](https://arxiv.org/abs/2604.07430)
+- **Family** (as declared on Hugging Face): others here built on it: [Hy-Embodied-0.5-VLA (UMI / RoboTwin)](../robotics-games-simulation/robot-vision-language-action-policies.md#hy-embodied-05-vla-umi--robotwin)
 
 ### MiMo-Embodied-7B
 
@@ -175,6 +188,16 @@ Drone and UAV vision-language models are very thin as open weights: only Miril-D
 - **Research note (no link, unverified):** It is recent.
 - **Links:** [Hugging Face](https://huggingface.co/unitreerobotics/UnifoLM-ER-1)
 - **Popularity:** 12 Hugging Face likes · 253 recent downloads · licence on record: apache-2.0
+
+### VLAC (vision-language-action critic, 2B)
+
+**neural-model** · by Shanghai AI Laboratory (InternRobotics) · 2B params · needs about 5.3 GB of memory (estimate) · runs on nvidia · licence: cc-by-nc-sa-4.0 · released 2025-09 · maintained
+
+- **What it does:** A pairwise critic built on a vision-language backbone that estimates task progress and judges task completion from images and a task description. It is meant to give dense reward signals for real-world robot reinforcement learning and to filter low-quality demonstrations. The card also announces an 8B variant.
+- **Good at:** Scoring trajectories and progress frames for reward shaping or data curation.
+- **Weak at:** Not a policy by itself in the 2B release; non-commercial licence.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/InternRobotics/VLAC) · [Paper](https://arxiv.org/abs/2509.15937)
 
 ### RoboBrain 2.0 (3B and 7B)
 

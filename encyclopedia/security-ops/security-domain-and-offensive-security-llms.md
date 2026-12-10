@@ -1,6 +1,6 @@
 # Security-domain and offensive-security LLMs
 
-*Family: [Security & ops](README.md) · 16 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Security & ops](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-10*
 
 Language models tuned or continued-pretrained on security text (threat reports, CVEs, advisories, exploit write-ups) to answer security questions, triage alerts and reason about vulnerabilities, with a separate offensive-security branch that removes refusals.
 
@@ -24,11 +24,14 @@ No independently validated small security LLM; nearly all quality claims come fr
 | [Foundation-Sec-8B (base)](#foundation-sec-8b-base) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [Foundation-Sec-8B-Instruct and 1.1-8B-Instruct](#foundation-sec-8b-instruct-and-11-8b-instruct) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | other: NOTICE states Llama 3.1 Community License plus Cisco changes under Apache-2.0 | active |
 | [Foundation-Sec-8B-Reasoning](#foundation-sec-8b-reasoning) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | other: NOTICE states Llama 3.1 Community License plus Cisco changes under Apache-2.0 | active |
+| [Imperum-CybersecurityLLM-v1.0](#imperum-cybersecurityllm-v10) | neural-model | 25.4 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Llama-Primus-Merged](#llama-primus-merged) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT tag on the Hub (built on Llama-3.1-8B-Instruct, so Llama terms apply); gated download form | maintained |
 | [Qwensploit and other abliterated cyber merges (community)](#qwensploit-and-other-abliterated-cyber-merges-community) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 per card, subject to upstream licence compatibility | active |
 | [Qwensploit-V2 27B CyberSecurity (Q4_K_M)](#qwensploit-v2-27b-cybersecurity-q4_k_m) | neural-model | 20 GB | 32 GB class | nvidia, apple, amd, cpu | other | active |
 | [RavenX-CyberAgent 35B-A3B (Q4_K_M)](#ravenx-cyberagent-35b-a3b-q4_k_m) | neural-model | 24 GB | 32 GB class | nvidia, apple, amd, cpu | apache-2.0 | active |
 | [SecGPT (1.5B, 7B, 14B)](#secgpt-15b-7b-14b) | neural-model | 10 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [security-slm-unsloth-1.5b](#security-slm-unsloth-15b) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Titus-CybersecurityLLM-v1.0](#titus-cybersecurityllm-v10) | neural-model | 25.4 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)](#trendyol-cybersecurity-llm-qwen3-32b-q4_k_m) | neural-model | 22 GB | 32 GB class | nvidia, apple, amd, cpu | apache-2.0 | maintained |
 | [WhiteRabbitNeo V3-7B (now DeepHat-V1-7B)](#whiterabbitneo-v3-7b-now-deephat-v1-7b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 plus a custom extension with usage restrictions (no military use, no harm to minors, and others) | active |
 | [Lily-Cybersecurity-7B-v0.2](#lily-cybersecurity-7b-v02) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | superseded |
@@ -119,6 +122,16 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **How it works, from the project's page** (picked by a model, not rewritten): “Llama-3.1-FoundationAI-SecurityLLM-8B-Reasoning (Foundation-Sec-8B-Reasoning) is an open-weight, 8-billion parameter instruction-tuned language model specialized for cybersecurity applications.” [source](https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Non-security use cases - The model is specifically optimized for cybersecurity and may not perform as well on general tasks as models trained for broader applications.” “The model may struggle to understand the complex interrelationships between systems, users, and data in order to provide accurate context.” [source](https://huggingface.co/fdtn-ai/Foundation-Sec-8B-Reasoning)
 
+### Imperum-CybersecurityLLM-v1.0
+
+**neural-model** · by IMPERUM B.V. · 35B total, about 3B active (MoE) params · needs about 25.4 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** A cybersecurity LLM fine-tuned from Qwen3.6-35B-A3B for application security, DFIR, SOC and detection-engineering work. It is distributed as a single GGUF file for llama.cpp.
+- **Good at:** Mixture-of-experts design keeps per-token compute at roughly a 3B model; the Q4_K_M file is about 20 GB, so it fits a 32 GB-class machine.
+- **Weak at:** Large download and memory use compared with the 1.5B to 4B security models; the Q8_0 file needs about 36 GB and is out of scope.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/IMPERUM/Imperum-CybersecurityLLM-v1.0-GGUF)
+
 ### Llama-Primus-Merged
 
 **neural-model** · by Trend Micro AI Lab · 8.0B params · needs about 6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: MIT tag on the Hub (built on Llama-3.1-8B-Instruct, so Llama terms apply); gated download form · released 2025-02 · maintained
@@ -177,6 +190,26 @@ No independently validated small security LLM; nearly all quality claims come fr
 - **Research note (no link, unverified):** Community quantizers publish many GGUFs of it, but little discussion in English.
 - **Links:** [Hugging Face](https://huggingface.co/clouditera/SecGPT-14B)
 - **Popularity:** 4 Hugging Face likes · 47 recent downloads · licence on record: apache-2.0
+
+### security-slm-unsloth-1.5b
+
+**neural-model** · by Nguuma · 1.5B params · needs about 1.3 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-03 · active
+
+- **What it does:** A 1.5B reasoning model fine-tuned from a DeepSeek-R1 distill of Qwen 1.5B for security questions such as penetration-testing and threat-analysis prompts. It ships as a GGUF file for llama.cpp and Ollama.
+- **Good at:** Small footprint for an offline security assistant on modest hardware; the card points to its chain-of-thought style of answers.
+- **Weak at:** A 1.5B model has limited depth. The card reports its own internal evaluation only, with no independent evaluation found.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Nguuma/security-slm-unsloth-1.5b)
+
+### Titus-CybersecurityLLM-v1.0
+
+**neural-model** · by Alican Kiraz · 35B total, about 3B active (MoE) params · needs about 25.4 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-05 · active
+
+- **What it does:** A Turkish-first cybersecurity assistant fine-tuned from Qwen3.6-35B-A3B for SOC alert triage, DFIR checklists, threat hunting and detection-logic drafting. The Q4_K_M GGUF file is for llama.cpp-compatible runtimes; an MLX 4-bit build is also published.
+- **Good at:** Turkish-language security assistance alongside English; the Q4_K_M file is about 20 GB and fits a 32 GB-class machine.
+- **Weak at:** Specialised for Turkish and SOC-style prompts; broader coverage of other languages and tasks is not described in the card.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Titus-CybersecurityLLM-v1.0-Q4_K_M-No-MTP-GGUF)
 
 ### Trendyol-Cybersecurity-LLM Qwen3-32B (Q4_K_M)
 

@@ -168,7 +168,7 @@ There is no open detector that reliably catches state-of-the-art voice clones in
 - **Weak at:** Small dataset, undeclared licence, and unproven on current generators.
 - **Research note (no link, unverified):** Barely discussed.
 - **Links:** [Hugging Face](https://huggingface.co/AI-Music-Detection/ai_music_detection_large_60s)
-- **Family** (as declared on Hugging Face): fine-tuned from [Audio Spectrogram Transformer (AudioSet)](../speech-audio/rich-transcription-emotion-events-dialects.md#audio-spectrogram-transformer-audioset)
+- **Family** (as declared on Hugging Face): fine-tuned from [Audio Spectrogram Transformer (AST)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#audio-spectrogram-transformer-ast)
 - **Popularity:** 9 Hugging Face likes · 3,891 recent downloads
 - **When to use it, from the project's page** (picked by a model, not rewritten): “This model is used to classify a given music piece is AI-generated or human-composed.” [source](https://huggingface.co/AI-Music-Detection/ai_music_detection_large_60s)
 

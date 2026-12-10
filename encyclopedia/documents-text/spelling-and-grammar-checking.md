@@ -49,7 +49,7 @@ There is no small open model purpose-trained for modern grammar correction that 
 - **Weak at:** Little documentation or evaluation; one-author projects; prone to the same over-editing as prompted LLMs.
 - **Research note (no link, unverified):** Usage is visible only through modest download counts.
 - **Links:** [Hugging Face](https://huggingface.co/thangalin/Qwen3.6-Grammar-Distill-GGUF)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
 - **Popularity:** 3 Hugging Face likes · 539 recent downloads · licence on record: apache-2.0
 
 ### flan-t5-large-grammar-synthesis (and base, small, XL)

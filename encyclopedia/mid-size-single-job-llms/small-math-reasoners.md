@@ -1,6 +1,6 @@
 # Small math reasoners
 
-*Family: [Mid-size single-job LLMs](README.md) · 35 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 37 entries · maturity: moving-fast · researched 2026-12-10*
 
 Small models trained to solve competition and school maths step by step, often with long chains of thought, and the tools that check or replace their arithmetic.
 
@@ -23,6 +23,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 | [DeepSeek-R1-0528-Qwen3-8B](#deepseek-r1-0528-qwen3-8b) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | maintained |
 | [Intern-S1-mini](#intern-s1-mini) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
 | [JustRL-DeepSeek-1.5B](#justrl-deepseek-15b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [LFM2-350M-Math](#lfm2-350m-math) | neural-model | 0.9 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | LFM 1.0 licence (lfm1.0) | active |
 | [Magistral Small 2509 (24B)](#magistral-small-2509-24b) | neural-model | 14.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Math-Verify](#math-verify) | library | ? | ? | cpu | Apache-2.0 | maintained |
 | [Ministral 3 14B and 8B Reasoning](#ministral-3-14b-and-8b-reasoning) | neural-model | 9.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
@@ -35,6 +36,7 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 | [OpenReasoning-Nemotron (1.5B, 7B, 14B)](#openreasoning-nemotron-15b-7b-14b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | CC-BY-4.0 | maintained |
 | [Phi-4-mini-reasoning](#phi-4-mini-reasoning) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | MIT | maintained |
 | [Phi-4-reasoning (14B)](#phi-4-reasoning-14b) | neural-model | 10 GB | ≤16 GB | nvidia, amd, apple, cpu | MIT | maintained |
+| [QED-Nano](#qed-nano) | neural-model | 9.6 GB | ≤16 GB | cpu, nvidia, amd, apple | apache-2.0 | active |
 | [Qwen2.5-Math-PRM-7B](#qwen25-math-prm-7b) | neural-model | 5.5 GB | ≤16 GB | nvidia, amd, apple, cpu | Qwen licence (other; read terms) | maintained |
 | [Qwen3-30B-A3B-Thinking-2507 (Q4_K_M)](#qwen3-30b-a3b-thinking-2507-q4_k_m) | neural-model | 20 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | maintained |
 | [Qwen3-4B-Thinking-2507](#qwen3-4b-thinking-2507) | neural-model | 3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Apache-2.0 | maintained |
@@ -117,6 +119,16 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Family** (as declared on Hugging Face): fine-tuned from [deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B)
 - **Discussion:** [1](https://github.com/thunlp/JustRL/issues/3) · [2](https://github.com/thunlp/JustRL/issues/4) · [3](https://github.com/thunlp/JustRL/issues/5)
 - **Popularity:** 316 GitHub stars · 12 Hugging Face likes · 1,668 recent downloads · licence on record: apache-2.0
+
+### LFM2-350M-Math
+
+**neural-model** · by Liquid AI · 0.35B params · needs about 0.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple, phone · licence: LFM 1.0 licence (lfm1.0) · released 2025-08 · active
+
+- **What it does:** A 350M-parameter reasoning model from Liquid AI, fine-tuned for math problems on top of LFM2-350M.
+- **Good at:** Short math problems on phones and other small devices.
+- **Weak at:** Limited capacity at 350M parameters, so harder multi-step problems may fail.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/LiquidAI/LFM2-350M-Math)
 
 ### Magistral Small 2509 (24B)
 
@@ -275,6 +287,16 @@ No new small maths-only model from 2026 that clearly beats general 4-9B thinking
 - **Family** (as declared on Hugging Face): fine-tuned from [microsoft/phi-4](https://huggingface.co/microsoft/phi-4); others here built on it: [Phi-4-reasoning-vision (15B)](../vision/small-vision-language-models-image-chat.md#phi-4-reasoning-vision-15b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44834571) · [2](https://news.ycombinator.com/item?id=44392540) · [3](https://news.ycombinator.com/item?id=43859587) · [4](https://news.ycombinator.com/item?id=44238042)
 - **Popularity:** 230 Hugging Face likes · 20,419 recent downloads · licence on record: mit
+
+### QED-Nano
+
+**neural-model** · by lm-provers (community) · 4B params · needs about 9.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: apache-2.0 · released 2026-02 · active
+
+- **What it does:** A 4B model post-trained to write natural-language mathematical proofs. It is built on Qwen3-4B-Thinking-2507 and its page describes an agent scaffold for longer inference.
+- **Good at:** Writing olympiad-style proofs in English at a small size.
+- **Weak at:** Aimed at proof writing rather than short numeric answers. The page says the scaffold matters for its best results.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/lm-provers/QED-Nano)
 
 ### Qwen2.5-Math-PRM-7B
 

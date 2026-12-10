@@ -107,7 +107,7 @@ No permissively licensed, general raster floor-plan to vector walls model; most 
 - **Weak at:** Auto-generated model card with no stated dataset or metrics.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/joshlyman/rtdetrv2-floorplancad-doors)
-- **Family** (as declared on Hugging Face): fine-tuned from [RT-DETR, RT-DETRv2 and RT-DETRv4](../vision/object-detection.md#rt-detr-rt-detrv2-and-rt-detrv4)
+- **Family** (as declared on Hugging Face): fine-tuned from [RT-DETRv2 (R18)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#rt-detrv2-r18)
 - **Popularity:** 173 recent downloads · licence on record: apache-2.0
 
 ## Where to watch

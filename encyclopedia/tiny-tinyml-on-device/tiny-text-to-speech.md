@@ -1,6 +1,6 @@
 # Tiny text-to-speech
 
-*Family: [Tiny, TinyML & on-device](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 34 entries · maturity: moving-fast · researched 2026-12-10*
 
 Reads text aloud with synthetic voices small enough to run in real time on a CPU, a phone, a browser tab or even a microcontroller.
 
@@ -47,6 +47,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 | [VelvetVoice](#velvetvoice) | neural-model | 0.25 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 (model); Apache 2.0 (code) | active |
 | [VibeVoice-Realtime 0.5B](#vibevoice-realtime-05b) | neural-model | 2.5 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
 | [VoxCPM 0.5B](#voxcpm-05b) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
+| [ZONOS3-Mini](#zonos3-mini) | neural-model | 5.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [Bark (small)](#bark-small) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT | stale |
 | [OuteTTS 0.3 500M](#outetts-03-500m) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia, apple | CC-BY-SA-4.0 (share-alike) | stale |
 | [Parler-TTS Mini v1](#parler-tts-mini-v1) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
@@ -295,7 +296,7 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **Weak at:** Non-commercial licence; masked-diffusion decoding is heavier than the tiny models.
 - **Research note (no link, unverified):** Brand new; the card is vendor-written.
 - **Links:** [Hugging Face](https://huggingface.co/software-mansion/Reverb-TTS) · [Repo](https://github.com/software-mansion-labs/Reverb-TTS)
-- **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../speech-audio/voice-cloning-and-expressive-speech.md#omnivoice)
+- **Family** (as declared on Hugging Face): fine-tuned from [OmniVoice](../long-tail-domains/ebook-to-audiobook.md#omnivoice)
 - **Popularity:** 112 GitHub stars · 130 Hugging Face likes · 14,547 recent downloads · licence on record: cc-by-nc-4.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Reverb is a text-to-speech model designed for high-quality voice-cloning.” [source](https://huggingface.co/software-mansion/Reverb-TTS)
 
@@ -407,6 +408,17 @@ A permissively licensed multilingual voice-cloning model under 100M parameters a
 - **Discussion:** [1](https://github.com/OpenBMB/VoxCPM/issues/213) · [2](https://github.com/OpenBMB/VoxCPM/issues/125) · [3](https://github.com/OpenBMB/VoxCPM/issues/256) · [4](https://github.com/OpenBMB/VoxCPM/issues/123) · [5](https://github.com/OpenBMB/VoxCPM/issues/15)
 - **Popularity:** 43,521 GitHub stars · 657 Hugging Face likes · 4,970 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Unlike mainstream approaches that convert speech to discrete tokens, VoxCPM uses an end-to-end diffusion autoregressive architecture that directly generates continuous speech representations from text.” [source](https://huggingface.co/openbmb/VoxCPM-0.5B)
+
+### ZONOS3-Mini
+
+**neural-model** · by Zyphra · 100M active params · needs about 5.6 GB of memory (estimate) · runs on cpu, nvidia, apple, browser · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** A compact multilingual text-to-speech model with voice cloning, described by its maker as having 100 million active parameters. It ships as GGUF files for llama.cpp-style runners and as WebGPU shards for an in-browser build.
+- **Good at:** Multilingual speech with voice cloning in a small active-parameter footprint. The maker documents CPU, CUDA, Metal, Vulkan and WebGPU paths, which makes it one of the few cloning-capable TTS models with a browser route.
+- **Weak at:** The voice-cloning path needs a separate speaker encoder file of about 4 GB, which sets the footprint figure above. The maker's real-time claim for phones and laptops is the maker's own and has not been measured here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Zyphra/ZONOS3-Mini) · [Paper](https://arxiv.org/abs/2611.16525)
+- **Popularity:** 477 Hugging Face likes · 286,488 recent downloads · licence on record: apache-2.0
 
 ### Bark (small)
 

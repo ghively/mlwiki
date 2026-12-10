@@ -1,6 +1,6 @@
 # ML weather prediction
 
-*Family: [Geospatial & earth observation](README.md) · 29 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Geospatial & earth observation](README.md) · 31 entries · maturity: moving-fast · researched 2026-12-10*
 
 Neural networks that forecast global or regional weather (or short-term rain) from today's atmospheric state, in seconds to minutes on one GPU instead of hours on a supercomputer.
 
@@ -24,6 +24,8 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 | [Aurora (small pretrained checkpoint)](#aurora-small-pretrained-checkpoint) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | MIT on the Hub; the GitHub repo points to a LICENSE.txt and asks commercial users to contact Microsoft | active |
 | [CorrDiff](#corrdiff) | neural-model | 3.3 GB | ≤16 GB | nvidia | OpenMDW-1.1 on the era5-hrrr checkpoint | active |
 | [Earth2Studio](#earth2studio) | library | ? | ? | nvidia | Apache-2.0 (individual checkpoints have their own terms) | active |
+| [earthkit-data](#earthkit-data) | library | ? | ? | cpu | unknown | active |
+| [earthkit-transforms](#earthkit-transforms) | library | ? | ? | cpu | unknown | active |
 | [ECMWF AIFS ENS v2](#ecmwf-aifs-ens-v2) | neural-model | ? | ? | nvidia | CC-BY-4.0 | active |
 | [ECMWF AIFS Single v2](#ecmwf-aifs-single-v2) | neural-model | 1.2 GB | ≤16 GB | nvidia | CC-BY-4.0 | active |
 | [Faster-WeatherNext](#faster-weathernext) | tool-app | 8 GB | ≤16 GB | nvidia | Apache-2.0 (downloads the CC BY 4.0 weights without redistributing them) | active |
@@ -123,6 +125,26 @@ The research could not confirm what GPU memory AIFS, FourCastNet 3, GenCast and 
 - **Discussion:** [1](https://github.com/google-deepmind/weathernext/issues/223)
 - **Popularity:** 1,273 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46772016) · [2](https://github.com/NVIDIA/earth2studio/pull/723) · [3](https://github.com/NVIDIA/earth2studio/pull/733) · [4](https://github.com/NVIDIA/earth2studio/pull/1257) · [5](https://github.com/NVIDIA/earth2studio/pull/730) · [6](https://github.com/NVIDIA/earth2studio/pull/912)
+
+### earthkit-data
+
+**library** · by ECMWF · memory need unknown · runs on cpu · licence: unknown · released 2026-06 · active
+
+- **What it does:** A Python library that gives one interface to read, convert and handle geospatial and meteorological data in many file formats. It is part of the earthkit family that ECMWF launched as version 1.0.
+- **Good at:** Uniform access to gridded weather and climate data in several formats, as its package summary describes.
+- **Weak at:** It is a data layer only and does not run any forecast model.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/ecmwf/earthkit-data/) · [Home](https://earthkit-data.readthedocs.io/)
+
+### earthkit-transforms
+
+**library** · by ECMWF · memory need unknown · runs on cpu · licence: unknown · released 2026-06 · active
+
+- **What it does:** A Python library of aggregation, analysis and transformation tools for meteorological and climate data on arbitrary dimensions. Version 1.0.0 is part of the earthkit 1.0 release.
+- **Good at:** Aggregations and climatology calculations on gridded data, with a stable interface promised across the 1.x series.
+- **Weak at:** It only transforms data and needs a separate data library to read and write files.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://earthkit-transforms.readthedocs.io/en/stable/release-notes/version_1.0_updates.html)
 
 ### ECMWF AIFS ENS v2
 

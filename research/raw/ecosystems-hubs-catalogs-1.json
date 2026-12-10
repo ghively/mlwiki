@@ -416,7 +416,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-10",
-     "status": "active",
+     "status": "superseded",
      "does": "A pretrained time-series forecasting model that predicts new series without training, including with extra covariates.",
      "good_at": "Zero-shot forecasting on CPU; the autogluon mirror shows about 80 million downloads, most likely automated pipeline pulls.",
      "weak_at": "Forecasts only; no explanations; very long horizons need care.",

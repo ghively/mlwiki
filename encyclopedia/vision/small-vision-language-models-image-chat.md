@@ -1,6 +1,6 @@
 # Small vision-language models (image chat)
 
-*Family: [Vision](README.md) · 66 entries · maturity: moving-fast · researched 2026-12-05*
+*Family: [Vision](README.md) · 70 entries · maturity: moving-fast · researched 2026-12-10*
 
 Take a photo or screenshot plus a question and answer in plain language, often also reading text, drawing boxes or pointing at things.
 
@@ -46,6 +46,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 | [Mistral Small 3.2 24B Instruct (Q6_K / Q8_0)](#mistral-small-32-24b-instruct-q6_k--q8_0) | neural-model | 20 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 (check card) | maintained |
 | [mlx-vlm](#mlx-vlm) | library | 0.5 GB | ≤16 GB | apple | MIT | active |
 | [Molmo2 (4B, 8B)](#molmo2-4b-8b) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | maintained |
+| [Molmo3 (4B and 8B)](#molmo3-4b-and-8b) | neural-model | 10.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Moondream 2](#moondream-2) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | maintained |
 | [Moondream 3.1 (9B-A2B)](#moondream-31-9b-a2b) | neural-model | 6 GB | ≤16 GB | nvidia, apple | Moondream Model License 1.0 (free for internal and commercial products, but you may not offer it as a hosted general-purpose service) | active |
 | [NVIDIA Nemotron Nano 12B v2 VL](#nvidia-nemotron-nano-12b-v2-vl) | neural-model | 8 GB | ≤16 GB | nvidia | NVIDIA open model licence | maintained |
@@ -63,10 +64,13 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 | [Qwen3.5-35B-A3B (Q4_K_M, MoE)](#qwen35-35b-a3b-q4_k_m-moe) | neural-model | 24 GB | 32 GB class | nvidia, apple, amd, cpu | see model card | maintained |
 | [Qwen3.6-27B (Q4_K_M)](#qwen36-27b-q4_k_m) | neural-model | 19 GB | 32 GB class | nvidia, apple, amd, cpu | see model card | active |
 | [Qwen3.6-35B-A3B (Q4_K_M, MoE)](#qwen36-35b-a3b-q4_k_m-moe) | neural-model | 24 GB | 32 GB class | nvidia, apple, amd, cpu | see model card | active |
+| [Qwen3.8-27B](#qwen38-27b) | neural-model | 19.9 GB | 32 GB class | nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3.8-27B (UD-Q4_K_M)](#qwen38-27b-ud-q4_k_m) | neural-model | 19.9 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [SenseNova-Loop-9B](#sensenova-loop-9b) | neural-model | 6.5 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [SmolVLM2 (256M, 500M, 2.2B) and SmolVLM](#smolvlm2-256m-500m-22b-and-smolvlm) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple, phone, browser | Apache-2.0 | maintained |
 | [Step3-VL-10B](#step3-vl-10b) | neural-model | 7 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [Transformers.js and WebGPU demos](#transformersjs-and-webgpu-demos) | library | 1 GB | ≤16 GB | browser | Apache-2.0 | active |
+| [VisionPsy2-850M](#visionpsy2-850m) | neural-model | 2.1 GB | ≤16 GB | nvidia, apple, phone | Apache-2.0 | active |
 | [DeepSeek-VL2-Tiny](#deepseek-vl2-tiny) | neural-model | 2.5 GB | ≤16 GB | nvidia, cpu | DeepSeek model licence (HF tag: other; allows commercial use with use restrictions) | superseded |
 | [Gemma 3 4B and 12B (QAT)](#gemma-3-4b-and-12b-qat) | neural-model | 2.6 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Gemma terms (gated on Hugging Face) | superseded |
 | [Gemma 3n E2B / E4B](#gemma-3n-e2b--e4b) | neural-model | 3.5 GB | ≤16 GB | nvidia, apple, phone, cpu | Gemma terms of use (gated) | superseded |
@@ -439,6 +443,16 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Popularity:** 201 Hugging Face likes · 60,748 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Molmo2 is a family of open vision-language models developed by the Allen Institute for AI (Ai2) that support image, video and multi-image understanding and grounding.” [source](https://huggingface.co/allenai/Molmo2-8B)
 
+### Molmo3 (4B and 8B)
+
+**neural-model** · by Allen Institute for AI (Ai2) · 4B and 8B params · needs about 10.4 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** Ai2's third Molmo generation: open vision-language models in 4B and 8B sizes for image and video questions, with pointing and grounded answers. The 8B build lists Qwen3-8B and SigLIP 2 as its base models.
+- **Good at:** Answers that point to or outline the objects they describe, and open weights with a permissive licence at two sizes.
+- **Weak at:** Not tested here. Broad general chat is outside the model's focus.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/allenai/Molmo3-8B)
+
 ### Moondream 2
 
 **neural-model** · by Moondream (vikhyat) · 1.9B params · needs about 2.5 GB of memory (estimate) · runs on cpu, nvidia, apple, phone · licence: Apache-2.0 · released 2024-03 · maintained
@@ -585,7 +599,7 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Weak at:** Dense images, counting, fine spatial reasoning and anything needing long reasoning; thinking mode can burn the token budget on one image.
 - **What people say:** Used as the on-device document reader in Show HN projects and as the baseline other 1B vision models are compared against. Practitioners say to turn thinking off for vision work on the Qwen hybrids.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-2B) · [Home](https://qwen.ai/blog?id=qwen3.5)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B / 9B)](../vision/video-question-answering-small-video-llms.md#rynnbrain-11-2b--9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-2B-Base](https://huggingface.co/Qwen/Qwen3.5-2B-Base); others here built on it: [RynnBrain 1.1 (2B and 9B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#rynnbrain-11-2b-and-9b), [GameScaling and GameDojo (THUSI-Lab)](../robotics-games-simulation/game-playing-and-npc-agents.md#gamescaling-and-gamedojo-thusi-lab), [FRIDA-Embeddings-V2-2B](../retrieval-embeddings/language-specific-retrieval-models.md#frida-embeddings-v2-2b), [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b), [MiniCPM-OCR Jev](../documents-text/document-ocr-and-parsing-small-vlms.md#minicpm-ocr-jev)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=47219208) · [2](https://prismix.dev/news/ec6b5490ed7e)
 - **Popularity:** 500 Hugging Face likes · 4,854,633 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49885809)
@@ -648,9 +662,31 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Good at:** Fast image chat on a 32 GB Mac or 24 GB GPU with partial offload.
 - **Weak at:** Tight on 24 GB once context and vision tower are added; all experts must be resident.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
 - **Popularity:** 1,853 Hugging Face likes · 2,029,988 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50757521) · [2](https://news.ycombinator.com/item?id=50589356)
+
+### Qwen3.8-27B
+
+**neural-model** · by Alibaba Qwen team · 27B params · needs about 19.9 GB of memory (estimate) · runs on nvidia, amd, apple · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** Dense 27B native vision-language model that takes images and video alongside text, with optional thinking mode. The maker calls it a deployment-friendly size in the Qwen3.8 family, built on the Qwen3.5 architecture.
+- **Good at:** Image and video understanding, including diagrams and documents, plus agentic coding and tool use, according to the model card.
+- **Weak at:** Full-precision weights are about 56 GB, so the local footprint depends on a 4-bit GGUF build; the figure given assumes the UD-Q4_K_M file with a 20 percent margin. Image input in GGUF runtimes needs the separate vision projector file.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B)
+- **Family** (as declared on Hugging Face): others here built on it: [Ternary Bonsai 2.5 27B (GGUF)](../ecosystems-hubs-catalogs/hugging-face-hub.md#ternary-bonsai-25-27b-gguf)
+
+### Qwen3.8-27B (UD-Q4_K_M)
+
+**neural-model** · by Qwen (Alibaba) · 27B params · needs about 19.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** A dense 27B vision-language model from the Qwen3.8 generation that answers questions about images and video. Thinking mode is on by default and can be switched off per request.
+- **Good at:** Image and document chat, diagram questions, and multi-step tasks that mix screenshots or photos with text. Runs from a single quantized GGUF file.
+- **Weak at:** Large for this list: the Q4 file is about 17 GB before context memory is added. Thinking mode makes replies longer.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B) · [Home](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)
+- **Family** (as declared on Hugging Face): others here built on it: [Ternary Bonsai 2.5 27B (GGUF)](../ecosystems-hubs-catalogs/hugging-face-hub.md#ternary-bonsai-25-27b-gguf)
 
 ### SenseNova-Loop-9B
 
@@ -702,6 +738,16 @@ No open vision model under about 1B is yet trusted for counting or dense scene t
 - **Discussion:** [1](https://news.ycombinator.com/item?id=45071268)
 - **Popularity:** 16,466 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=44681124) · [2](https://news.ycombinator.com/item?id=47574565) · [3](https://news.ycombinator.com/item?id=43694051) · [4](https://news.ycombinator.com/item?id=47071808)
+
+### VisionPsy2-850M
+
+**neural-model** · by Tether AI Research (QVAC) · 850M params · needs about 2.1 GB of memory (estimate) · runs on nvidia, apple, phone · licence: Apache-2.0 · released 2026-10 · active
+
+- **What it does:** Edge-sized vision-language model from Tether AI Research built on a Qwen3.5 0.8B language backbone with a Qwen3.5 vision encoder. The maker positions it for on-device use, and its card reports phone latency measured on one device.
+- **Good at:** Image chat and multimodal questions in a very small footprint, per the maker's card.
+- **Weak at:** The card's comparisons come from the maker's own evaluation, not an independent test. Runtime support beyond transformers is not described in detail.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/qvac/VisionPsy2-850M)
 
 ### DeepSeek-VL2-Tiny
 

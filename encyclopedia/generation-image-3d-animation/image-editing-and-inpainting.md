@@ -338,7 +338,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **Weak at:** Fixed prompt formats, tied to one base version.
 - **Research note (no link, unverified):** The multiple-angles LoRA has ~1.6k likes.
 - **Links:** [Hugging Face](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 1,608 Hugging Face likes · 94,895 recent downloads · licence on record: apache-2.0
 
 ### Qwen-Image-Edit-2509 (Q8_0 GGUF)
@@ -388,7 +388,7 @@ No open ≤16 GB editor reliably preserves identity, lighting and text at once; 
 - **Weak at:** Depends on the Lightning/LightX2V stack; true-CFG multi-reference edits behave differently.
 - **What people say:** About 930k downloads, the most-used 2511 add-on on the Hub; a thread notes 'artifacts at true CFG, fine on Lightning' for multi-reference edits.
 - **Links:** [Hugging Face](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Discussion:** [1](https://huggingface.co/Qwen/Qwen-Image-Edit-2511/discussions)
 - **Popularity:** 545 Hugging Face likes · 938,141 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Qwen-Image-Edit-2511-Lightning is a collection of optimized models tailored for image editing tasks, leveraging step distillation and quantization techniques to deliver high-efficiency inference performance.” [source](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning)

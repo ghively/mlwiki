@@ -45,7 +45,7 @@ The catalog has no embedding, speech, OCR (beyond olmOCR) or classification mode
 - **Weak at:** Needs the LM Studio runtime that supports the low-bit format.
 - **What people say:** Users running Bonsai 2 27B on 16GB Macs report it fits with around 100k context, but it is slow, roughly 4-8 tok/s. They call it almost usable for coding assistants and better suited to async workflows. Others say it runs in about 8.5GB on a MacBook Air M3, and one notes it seems to struggle on long-horizon benchmarks.
 - **Links:** [Hugging Face](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) · [Home](https://lmstudio.ai/models)
-- **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3.8-27B](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen38-27b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50622180) · [2](https://news.ycombinator.com/item?id=50622057) · [3](https://news.ycombinator.com/item?id=50620674)
 - **Popularity:** 1,168 Hugging Face likes · 962,541 recent downloads · licence on record: apache-2.0
 

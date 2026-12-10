@@ -1,0 +1,61 @@
+{
+ "chunk": "fresh-neural-networks-and-graph-learning",
+ "family": "Neural networks and graph learning",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Alternative architectures: continuous-time, spiking, state-space and liquid networks",
+   "entries": [
+    {
+     "name": "Mamba-3 (state-space language models, 187M to 1.5B)",
+     "org": "state-spaces (Mamba authors)",
+     "kind": "neural-model",
+     "params": "1.5B",
+     "footprint_gb": 3.6,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-07",
+     "status": "active",
+     "does": "A pretrained causal language model family whose blocks use the Mamba-3 state-space mixer with a gated MLP and no attention layers. Checkpoints in several sizes are published under the state-spaces organisation on Hugging Face, in SISO and MIMO variants.",
+     "good_at": "Linear-time sequence processing without a growing attention cache, so memory use stays flat as the context grows.",
+     "weak_at": "Needs the mamba_ssm package with CUDA kernels for practical speed. The model card says the repository is currently private and that access needs a Hugging Face login. The published context length is 2,048 tokens.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/state-spaces/mamba3-siso-1.5b",
+      "paper": "https://arxiv.org/abs/2603.15569"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Falcon-H1R-7B",
+     "org": "Technology Innovation Institute (TII)",
+     "kind": "neural-model",
+     "params": "7B",
+     "footprint_gb": 18.2,
+     "runs_on": [
+      "nvidia",
+      "amd",
+      "apple",
+      "cpu"
+     ],
+     "licence": "Falcon-LLM License (custom, see model card)",
+     "released": "2025-10",
+     "status": "active",
+     "does": "A reasoning-tuned variant of Falcon-H1-7B, a hybrid decoder that combines Transformer attention layers with Mamba2 state-space blocks. It was trained with cold-start supervised fine-tuning on long reasoning traces followed by GRPO reinforcement learning.",
+     "good_at": "Long chain-of-thought reasoning in a model whose hybrid design keeps some sequence-length costs lower than an all-attention model of the same size.",
+     "weak_at": "The licence is custom rather than a standard open-source licence, so read its terms before commercial use. Running it needs transformers, vLLM or SGLang, or a GGUF conversion for llama.cpp-style runtimes.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/tiiuae/Falcon-H1R-7B",
+      "paper": "https://arxiv.org/abs/2601.02346"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

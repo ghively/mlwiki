@@ -1,6 +1,6 @@
 # Low-resource and dialect speech recognition
 
-*Family: [Speech & audio](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-10*
 
 Transcribes speech in languages and dialects that mainstream ASR covers poorly, using massively multilingual models or per-language fine-tunes.
 
@@ -21,6 +21,7 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 | [Dolphin (base and small, CN-Dialect)](#dolphin-base-and-small-cn-dialect) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [GigaAM (v3 and Multilingual)](#gigaam-v3-and-multilingual) | neural-model | 1 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
 | [GigaAM Multilingual v2](#gigaam-multilingual-v2) | neural-model | 1.6 GB | ≤16 GB | nvidia, cpu | MIT | active |
+| [GLM-ASR-Nano-2512](#glm-asr-nano-2512) | neural-model | 2.7 GB | ≤16 GB | cpu, nvidia | MIT | active |
 | [Kotoba-Whisper v2.x (Japanese)](#kotoba-whisper-v2x-japanese) | neural-model | 2 GB | ≤16 GB | nvidia, cpu, apple, browser | Apache-2.0 | maintained |
 | [MMS-1B-all](#mms-1b-all) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 (non-commercial) | maintained |
 | [NB-Whisper (Norwegian)](#nb-whisper-norwegian) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
@@ -75,6 +76,17 @@ Dialects and the rarest languages remain weak even in the best open models; ther
 - **Popularity:** 49 Hugging Face likes · 28,055 recent downloads · licence on record: mit
 - **How it works, from the project's page** (picked by a model, not rewritten): “GigaAM Multilingual-v2 brings speech recognition to 21 languages.” [source](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “GigaAM Multilingual-v2 brings speech recognition to 21 languages.” [source](https://huggingface.co/ai-sage/GigaAM-Multilingual-v2)
+
+### GLM-ASR-Nano-2512
+
+**neural-model** · by Zhipu AI (zai-org) · 1.5B params · needs about 2.7 GB of memory (estimate) · runs on cpu, nvidia · licence: MIT · released 2025-12 · active
+
+- **What it does:** Compact speech recognition model for real-world audio. The model card puts its focus on Mandarin, English and Cantonese, and on very quiet speech.
+- **Good at:** Cantonese and other Chinese dialects, and low-volume speech, according to the model card.
+- **Weak at:** The card covers Mandarin, English and Cantonese. Other languages are not documented there, so check each one before use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/zai-org/GLM-ASR-Nano-2512)
+- **Popularity:** 389 Hugging Face likes · 22,898 recent downloads · licence on record: mit
 
 ### Kotoba-Whisper v2.x (Japanese)
 

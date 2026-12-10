@@ -1,6 +1,6 @@
 # Toxicity and profanity detection
 
-*Family: [Documents & text](README.md) · 22 entries · maturity: mature · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 23 entries · maturity: mature · researched 2026-12-02*
 
 Classifies text as toxic, hateful, obscene or threatening (neural classifiers) or matches profane words (word lists and fast matchers), to moderate comments, chats and LLM inputs and outputs.
 
@@ -22,6 +22,7 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 | [cointegrated rubert-tiny-toxicity](#cointegrated-rubert-tiny-toxicity) | neural-model | 50 MB | ≤16 GB | cpu, phone, browser | MIT | maintained |
 | [Detoxify (toxic-bert, unbiased-toxic-roberta, multilingual)](#detoxify-toxic-bert-unbiased-toxic-roberta-multilingual) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | maintained |
 | [GLiGuard-300M](#gliguard-300m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
+| [gpt-oss-safeguard-20b](#gpt-oss-safeguard-20b) | neural-model | 25.1 GB | 32 GB class | nvidia, apple | Apache-2.0 | active |
 | [Horizon-Labs multilingual-toxicity (small and base)](#horizon-labs-multilingual-toxicity-small-and-base) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [IBM Granite Guardian 3.2 3B-A800M](#ibm-granite-guardian-32-3b-a800m) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [IBM granite-guardian-hap-125m](#ibm-granite-guardian-hap-125m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
@@ -96,6 +97,18 @@ No permissively licensed, calibrated multilingual toxicity model with documented
 - **How it works, from the project's page** (picked by a model, not rewritten): “GLiGuard is a compact, encoder-based guardrail model for LLM safety moderation built on the GLiNER2 interface.” “Instead of generating moderation verdicts autoregressively, it treats safety as structured classification: you provide task names and candidate labels at inference time, and the model scores all requested moderation tasks in a single bidirectional encoder pass.” [source](https://huggingface.co/fastino/gliguard-LLMGuardrails-300M)
 - **When to use it, from the project's page** (picked by a model, not rewritten): “The released checkpoint, fastino/gliguard-LLMGuardrails-300M, is a 0.3B-parameter model designed for fast local inference.” [source](https://huggingface.co/fastino/gliguard-LLMGuardrails-300M)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “This model is a classifier, not a replacement for a full safety policy.” “The model may still miss subtle, contextual, multilingual, or highly novel attack patterns.” [source](https://huggingface.co/fastino/gliguard-LLMGuardrails-300M)
+
+### gpt-oss-safeguard-20b
+
+**neural-model** · by OpenAI · 21B total, 3.6B active params · needs about 25.1 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** Safety reasoning model built on gpt-oss that classifies text against a written policy supplied in the prompt. It returns its reasoning along with the decision.
+- **Good at:** Custom policies without retraining, so one model can cover different moderation rules. Reasoning effort can be set to low, medium or high.
+- **Weak at:** Generation-based, so it is slower than a small encoder classifier. It only works with the harmony response format, and its reasoning output is meant for developers and safety practitioners.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/openai/gpt-oss-safeguard-20b) · [Paper](https://arxiv.org/abs/2508.10925)
+- **Family** (as declared on Hugging Face): fine-tuned from [gpt-oss-20b as a local agent model](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#gpt-oss-20b-as-a-local-agent-model)
+- **Popularity:** 284 Hugging Face likes · 49,316 recent downloads · licence on record: apache-2.0
 
 ### Horizon-Labs multilingual-toxicity (small and base)
 

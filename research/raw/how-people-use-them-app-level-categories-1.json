@@ -831,7 +831,7 @@
      ],
      "licence": "Apache-2.0 (gated, automatic approval)",
      "released": "2026-03",
-     "status": "active",
+     "status": "superseded",
      "does": "Open speech recognition model for 14 languages that needs custom Transformers code and is offered as an engine in Hex, FluidVoice and Muesli.",
      "good_at": "Strong multilingual accuracy by community account and an open licence.",
      "weak_at": "Gated repo; 2B so slower than Parakeet on CPU.",

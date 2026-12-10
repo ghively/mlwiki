@@ -1,6 +1,6 @@
 # Time-series foundation models (zero-shot forecasting)
 
-*Family: [Time series, tabular & classic ML](README.md) · 32 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Time series, tabular & classic ML](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-10*
 
 Pretrained models that forecast a new time series directly from its history, with no training on your data, usually returning quantile (probabilistic) forecasts.
 
@@ -20,7 +20,6 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 |---|---|---|---|---|---|---|
 | [Aurora](#aurora) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [ChakraTS-OS-10M](#chakrats-os-10m) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | Custom YHat model licence (not an OSI licence) | active |
-| [Chronos-2](#chronos-2) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Chronos-2-small](#chronos-2-small) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Chronos-3 Base](#chronos-3-base) | neural-model | 1 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [Cisco Time Series Model 1.0](#cisco-time-series-model-10) | neural-model | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
@@ -30,6 +29,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 | [Granite TTM (TinyTimeMixer) r1/r2/r3](#granite-ttm-tinytimemixer-r1r2r3) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, apple, mcu | Apache-2.0 | active |
 | [Kumo-Forecast (DARR)](#kumo-forecast-darr) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [Moirai 2.0 (small)](#moirai-20-small) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 | maintained |
+| [MoiraiAgent (expert selection over candidate forecasts)](#moiraiagent-expert-selection-over-candidate-forecasts) | neural-model | 8.2 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 (non-commercial) | active |
 | [MOMENT](#moment) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [Sundial](#sundial) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [t0 (alpha, beta, gamma)](#t0-alpha-beta-gamma) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
@@ -43,6 +43,7 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 | [TiRex-2](#tirex-2) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Toto 2.0 (4M to 2.5B)](#toto-20-4m-to-25b) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Chronos (original T5 family)](#chronos-original-t5-family) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | superseded |
+| [Chronos-2](#chronos-2) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | superseded |
 | [Chronos-Bolt (tiny, mini, small, base)](#chronos-bolt-tiny-mini-small-base) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | superseded |
 | [Lag-Llama](#lag-llama) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | superseded |
 | [Moirai 1.x and Moirai-MoE](#moirai-1x-and-moirai-moe) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | CC-BY-NC-4.0 | superseded |
@@ -75,20 +76,6 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/yhatlabs/ChakraTS-OS-10M)
 - **Popularity:** 14 Hugging Face likes · 299 recent downloads · licence on record: other
-
-### Chronos-2
-
-**neural-model** · by Amazon (AutoGluon team) · 120M params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-10 · active
-
-- **What it does:** A T5-encoder style model with group attention that forecasts univariate, multivariate and covariate-informed series in one architecture, returning quantiles.
-- **Good at:** Handles past and known-future covariates and related series jointly; strong all-round zero-shot behaviour; easy install and wide integration (AutoGluon, Darts, SQL and JS wrappers).
-- **Weak at:** Heavier on CPU than the tiniest models; the original univariate Chronos-Bolt/T5 are not covariate-aware.
-- **What people say:** A comparison summary found TiRex roughly four times faster than Chronos-2 per forecast and the winner depending on metric: Chronos-2 on probabilistic quality, other models on point error in a live benchmark. HN builders have wrapped it for Postgres and JavaScript.
-- **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-2) · [Repo](https://github.com/amazon-science/chronos-forecasting) · [Paper](https://arxiv.org/abs/2510.15821)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=45981149) · [2](https://news.ycombinator.com/item?id=50460864) · [3](https://news.ycombinator.com/item?id=50150434)
-- **Popularity:** 6,392 GitHub stars · 508 Hugging Face likes · 10,964,371 recent downloads · licence on record: apache-2.0
-- **How it works, from the project's page** (picked by a model, not rewritten): “Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting.” “Inspired by the T5 encoder, Chronos-2 produces multi-step-ahead quantile forecasts and uses a group attention mechanism for efficient in-context learning across related series and covariates.” [source](https://huggingface.co/amazon/chronos-2)
-- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46375288) · [2](https://github.com/amazon-science/chronos-forecasting/pull/331) · [3](https://github.com/amazon-science/chronos-forecasting/issues/12)
 
 ### Chronos-2-small
 
@@ -194,6 +181,16 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **Links:** [Hugging Face](https://huggingface.co/Salesforce/moirai-2.0-R-small)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50150434)
 - **Popularity:** 53 Hugging Face likes · 171,377 recent downloads · licence on record: cc-by-nc-4.0
+
+### MoiraiAgent (expert selection over candidate forecasts)
+
+**neural-model** · by Salesforce · 3.4B params · needs about 8.2 GB of memory (estimate) · runs on nvidia · licence: CC-BY-NC-4.0 (non-commercial) · released 2025-12 · active
+
+- **What it does:** An expert-selection model that chooses the best forecast from a set of candidate forecasters for a given time series. The weights were published by Salesforce on Hugging Face as a research release with a pipeline tag for time-series forecasting.
+- **Good at:** Picking among several forecasters when different series follow different patterns, instead of relying on one forecaster for all of them.
+- **Weak at:** The model card says the release is for research purposes only and is not evaluated for all downstream uses. The non-commercial licence rules out commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Salesforce/moirai-agent) · [Home](https://www.salesforce.com/blog/moiraiagent/)
 
 ### MOMENT
 
@@ -364,6 +361,20 @@ Only Timer-S1 (8.3B total parameters, 0.75B active) was left out as too large to
 - **Discussion:** [1](https://news.ycombinator.com/item?id=44265833)
 - **Popularity:** 6,392 GitHub stars · 140 Hugging Face likes · 373,793 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Chronos is a family of pretrained time series forecasting models based on language model architectures.” [source](https://huggingface.co/amazon/chronos-t5-small)
+
+### Chronos-2
+
+**neural-model** · by Amazon (AutoGluon team) · 120M params · needs about 1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-10 · superseded
+
+- **What it does:** A T5-encoder style model with group attention that forecasts univariate, multivariate and covariate-informed series in one architecture, returning quantiles.
+- **Good at:** Handles past and known-future covariates and related series jointly; strong all-round zero-shot behaviour; easy install and wide integration (AutoGluon, Darts, SQL and JS wrappers).
+- **Weak at:** Heavier on CPU than the tiniest models; the original univariate Chronos-Bolt/T5 are not covariate-aware.
+- **What people say:** A comparison summary found TiRex roughly four times faster than Chronos-2 per forecast and the winner depending on metric: Chronos-2 on probabilistic quality, other models on point error in a live benchmark. HN builders have wrapped it for Postgres and JavaScript.
+- **Links:** [Hugging Face](https://huggingface.co/amazon/chronos-2) · [Repo](https://github.com/amazon-science/chronos-forecasting) · [Paper](https://arxiv.org/abs/2510.15821)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=45981149) · [2](https://news.ycombinator.com/item?id=50460864) · [3](https://news.ycombinator.com/item?id=50150434)
+- **Popularity:** 6,392 GitHub stars · 508 Hugging Face likes · 10,964,371 recent downloads · licence on record: apache-2.0
+- **How it works, from the project's page** (picked by a model, not rewritten): “Chronos-2 is a 120M-parameter, encoder-only time series foundation model for zero-shot forecasting.” “Inspired by the T5 encoder, Chronos-2 produces multi-step-ahead quantile forecasts and uses a group attention mechanism for efficient in-context learning across related series and covariates.” [source](https://huggingface.co/amazon/chronos-2)
+- **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46375288) · [2](https://github.com/amazon-science/chronos-forecasting/pull/331) · [3](https://github.com/amazon-science/chronos-forecasting/issues/12)
 
 ### Chronos-Bolt (tiny, mini, small, base)
 

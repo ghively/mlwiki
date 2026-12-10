@@ -1,12 +1,13 @@
 # Long-tail domains
 
-35 categories · 499 entries · [all families](../README.md)
+35 categories · 503 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
+| [Subtitle generation](subtitle-generation.md) | 18 | mature | Transcribes the speech in a video into timed subtitle files (SRT/VTT) with local speech-recognition models, plus the tools that plug that into a media server. |
+| [Ebook to audiobook](ebook-to-audiobook.md) | 21 | moving-fast | Splits an ebook into chapters, cleans the text and reads it aloud with a local text-to-speech model, producing chaptered audio files such as M4B. |
 | [3D-print failure detection](3d-print-failure-detection.md) | 15 | moving-fast | Watches a printer camera (or compares frames to the expected layer) and flags or pauses a print that has turned to spaghetti, come loose, or otherwise failed. |
 | [Text-to-CAD](text-to-cad.md) | 20 | early | Turns a text description (or images or a point cloud) into an editable parametric CAD model, usually as runnable CadQuery, build123d or OpenSCAD code. |
-| [Subtitle generation](subtitle-generation.md) | 17 | mature | Transcribes the speech in a video into timed subtitle files (SRT/VTT) with local speech-recognition models, plus the tools that plug that into a media server. |
 | [Subtitle translation and matching](subtitle-translation-and-matching.md) | 22 | moving-fast | Translates subtitle files with local MT or LLMs, and finds, verifies and retimes subtitles so they match the exact video. |
 | [Ingredient parsing](ingredient-parsing.md) | 14 | mature | Splits an ingredient line such as '2 tbsp finely chopped fresh parsley' into quantity, unit, food, preparation and notes. |
 | [Recipe generation](recipe-generation.md) | 7 | early | Writes a recipe (title, ingredients, steps) from ingredients, a dish name or a photo, or adapts one by scaling or substituting. |
@@ -19,7 +20,6 @@
 | [Optical music recognition (sheet music to MusicXML)](optical-music-recognition-sheet-music-to-musicxml.md) | 17 | moving-fast | Reads an image of a printed (or handwritten) score and outputs machine-readable notation such as MusicXML, MEI, ABC or Humdrum kern. |
 | [Chord recognition](chord-recognition.md) | 13 | mature | Estimates the chord progression (root, quality and sometimes bass note) of a recording over time. |
 | [Guitar tab conversion and transcription](guitar-tab-conversion-and-transcription.md) | 12 | early | Turns guitar audio or MIDI into tablature (string and fret per note), or reads tablature images and files into editable tab formats. |
-| [Ebook to audiobook](ebook-to-audiobook.md) | 18 | moving-fast | Splits an ebook into chapters, cleans the text and reads it aloud with a local text-to-speech model, producing chaptered audio files such as M4B. |
 | [Book and long-document summarisation](book-and-long-document-summarisation.md) | 16 | moving-fast | Condenses very long text (chapters, books, reports) into a shorter summary that keeps the main points, using chunking workflows, long-context models or extractive ranking. |
 | [Photo culling (bursts, blinks, best shot)](photo-culling-bursts-blinks-best-shot.md) | 16 | moving-fast | Scores and groups a shoot to reject blurry, mis-focused, closed-eye and duplicate frames and to suggest the best shot from each burst. |
 | [Photo quality metrics](photo-quality-metrics.md) | 21 | moving-fast | Scores how sharp, clean, well exposed or pleasing a photo is without needing a reference image, so a library can be sorted, culled or filtered automatically. |

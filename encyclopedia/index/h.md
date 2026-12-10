@@ -1,6 +1,6 @@
 # H
 
-291 entries. [All letters](../INDEX.md) · [families](../README.md)
+297 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
@@ -59,6 +59,7 @@
 - [Harper](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#harper) — Classic NLP pipelines
 - [harpomaxx dga-detector](../security-ops/dga-and-malicious-domain-detection.md#harpomaxx-dga-detector) — DGA and malicious-domain detection
 - [Harrier-OSS-v1 (270M / 0.6B)](../retrieval-embeddings/text-embeddings.md#harrier-oss-v1-270m--06b) — Text embeddings
+- [Harrier-OSS-v1 (27B)](../retrieval-embeddings/text-embeddings.md#harrier-oss-v1-27b) — Text embeddings
 - [Haru-4B](../speech-audio/small-audio-llms-and-speech-to-speech.md#haru-4b) — Small audio LLMs and speech-to-speech
 - [HASS-kalman-filter](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#hass-kalman-filter) — Home statistical sensors (Bayesian, filters)
 - [HassIL (Home Assistant Intent Language)](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#hassil-home-assistant-intent-language) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
@@ -235,6 +236,7 @@
 - [Huihui-Qwen3.5-27B-abliterated (Q4_K_M)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen35-27b-abliterated-q4_k_m) — Abliterated / uncensored builds
 - [Huihui-Qwen3.5-9B-abliterated (and 4B)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen35-9b-abliterated-and-4b) — Abliterated / uncensored builds
 - [Huihui-Qwen3.6-35B-A3B-abliterated (MTP GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen36-35b-a3b-abliterated-mtp-gguf) — Abliterated / uncensored builds
+- [Huihui-Qwen3.8-27B-abliterated (GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen38-27b-abliterated-gguf) — Abliterated / uncensored builds
 - [Human face detection and recognition (MSR+MNP two-stage and ESPDet-Pico face)](../ecosystems-hubs-catalogs/espressif-esp-sr-esp-dl-esp-who.md#human-face-detection-and-recognition-msrmnp-two-stage-and-espdet-pico-face) — Espressif ESP-SR / ESP-DL / ESP-WHO
 - [Human Fall Detection (YOLO11 fine-tune)](../tiny-tinyml-on-device/fall-detection.md#human-fall-detection-yolo11-fine-tune) — Fall detection
 - [Human Motion Diffusion Model (MDM)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#human-motion-diffusion-model-mdm) — Text-to-motion (3D character animation)
@@ -247,6 +249,7 @@
 - [Hunyuan PromptEnhancer (7B)](../generation-image-3d-animation/prompt-enhancers-and-text-encoder-llms-for-image-and-video-generators.md#hunyuan-promptenhancer-7b) — Prompt enhancers and text-encoder LLMs for image and video generators
 - [Hunyuan-0.5B-Instruct](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#hunyuan-05b-instruct) — Tiny language models (100-600M)
 - [Hunyuan-GameCraft-1.0](../robotics-games-simulation/world-models-and-interactive-video.md#hunyuan-gamecraft-10) — World models and interactive video
+- [Hunyuan-MT-7B](../documents-text/machine-translation.md#hunyuan-mt-7b) — Machine translation
 - [Hunyuan3D 2.1 (shape + texture)](../vision/image-to-3d-single-object.md#hunyuan3d-21-shape--texture) — Image-to-3D (single object)
 - [Hunyuan3D-2 mini (text via image)](../generation-image-3d-animation/text-to-3d.md#hunyuan3d-2-mini-text-via-image) — Text-to-3D
 - [Hunyuan3D-2.0 / 2mv (multi-view)](../vision/image-to-3d-single-object.md#hunyuan3d-20--2mv-multi-view) — Image-to-3D (single object)
@@ -267,8 +270,10 @@
 - [HunyuanVideo-Foley XXL](../generation-video-music-sound/video-to-audio-foley.md#hunyuanvideo-foley-xxl) — Video-to-audio (foley)
 - [HunyuanWorld-Mirror (WorldMirror)](../vision/multi-view-3d-reconstruction.md#hunyuanworld-mirror-worldmirror) — Multi-view 3D reconstruction
 - [HVI-CIDNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#hvi-cidnet) — Image denoise and low-light enhancement
+- [HY-Embodied-0.5 (2B MoT)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#hy-embodied-05-2b-mot) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [Hy-Embodied-0.5-VLA (UMI / RoboTwin)](../robotics-games-simulation/robot-vision-language-action-policies.md#hy-embodied-05-vla-umi--robotwin) — Robot vision-language-action policies
 - [Hy-Memory-30B-A3B](../agents-safety/memory-extraction-and-query-expansion.md#hy-memory-30b-a3b) — Memory extraction and query expansion
+- [HY-Motion 1.0 (full)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#hy-motion-10-full) — Text-to-motion (3D character animation)
 - [HY-Motion 1.0-Lite](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#hy-motion-10-lite) — Text-to-motion (3D character animation)
 - [HY-MT1.5 (1.8B and 7B)](../tiny-tinyml-on-device/on-device-translation.md#hy-mt15-18b-and-7b) — On-device translation
 - [HY-MT1.5 (1.8B, 7B)](../documents-text/machine-translation.md#hy-mt15-18b-7b) — Machine translation
@@ -281,6 +286,7 @@
 - [Hy-MT3 7B](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#hy-mt3-7b) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [Hy-MT3-1.8B](../long-tail-domains/subtitle-translation-and-matching.md#hy-mt3-18b) — Subtitle translation and matching
 - [Hy-MT3-7B](../long-tail-domains/subtitle-translation-and-matching.md#hy-mt3-7b) — Subtitle translation and matching
+- [HY-WorldMirror 2.0 (HY-World 2.0 reconstruction stage)](../generation-image-3d-animation/scene-level-image-to-3d-multi-object.md#hy-worldmirror-20-hy-world-20-reconstruction-stage) — Scene-level image-to-3D (multi-object)
 - [HybridNets](../robotics-games-simulation/lane-and-road-scene-perception-lane-detection-traffic-sign-recognition.md#hybridnets) — Lane and road-scene perception (lane detection, traffic sign recognition)
 - [HyenaDNA](../science-bio-medical/dna-rna-and-genomic-language-models.md#hyenadna) — DNA, RNA and genomic language models
 - [Hyper-SD](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#hyper-sd) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)

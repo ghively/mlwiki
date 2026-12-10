@@ -1,6 +1,6 @@
 # M
 
-882 entries. [All letters](../INDEX.md) · [families](../README.md)
+897 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [M-Prometheus (3B, 7B, 14B)](../long-tail-domains/automated-essay-and-short-answer-grading.md#m-prometheus-3b-7b-14b) — Automated essay and short-answer grading
 - [m2cgen](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#m2cgen) — Gradient-boosted trees for tables
@@ -36,6 +36,7 @@
 - [Magenta RealTime (v1)](../generation-video-music-sound/live-music-jamming.md#magenta-realtime-v1) — Live music jamming
 - [Magenta RealTime 2 (as an instrumental generator)](../generation-video-music-sound/instrumental-music-generation.md#magenta-realtime-2-as-an-instrumental-generator) — Instrumental music generation
 - [Magenta RealTime 2 (Small 230M / Base 2.4B)](../generation-video-music-sound/live-music-jamming.md#magenta-realtime-2-small-230m--base-24b) — Live music jamming
+- [Magenta RealTime 3](../generation-video-music-sound/live-music-jamming.md#magenta-realtime-3) — Live music jamming
 - [Magenta Studio (Max for Live plugins)](../generation-video-music-sound/drum-pattern-generation.md#magenta-studio-max-for-live-plugins) — Drum pattern generation
 - [Magenta.js (MusicRNN, ImprovRNN, Piano Genie, MusicVAE)](../generation-video-music-sound/live-music-jamming.md#magentajs-musicrnn-improvrnn-piano-genie-musicvae) — Live music jamming
 - [magic-html](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#magic-html) — Web main-content extraction and boilerplate removal
@@ -47,8 +48,8 @@
 - [Magistral Small 1.2 (2509, vision reasoning)](../mid-size-single-job-llms/mid-size-vision-language-models.md#magistral-small-12-2509-vision-reasoning) — Mid-size vision-language models
 - [Magistral Small 2509](../general-purpose-local-llms/general-purpose-32-gb-class-llms-20-36b-quantized-to-fit-24-28-gb.md#magistral-small-2509) — General-purpose 32 GB-class LLMs (20-36B, quantized to fit 24-28 GB)
 - [Magistral Small 2509 (24B)](../mid-size-single-job-llms/small-math-reasoners.md#magistral-small-2509-24b) — Small math reasoners
-- [Magma-8B](../vision/screen-and-gui-parsing.md#magma-8b) — Screen and GUI parsing
 - [Magma-8B](../robotics-games-simulation/robot-vision-language-action-policies.md#magma-8b) — Robot vision-language-action policies
+- [Magma-8B](../vision/screen-and-gui-parsing.md#magma-8b) — Screen and GUI parsing
 - [magnum-v4-12b](../mid-size-single-job-llms/creative-writing-and-roleplay.md#magnum-v4-12b) — Creative writing and roleplay
 - [magnum-v4-27b (Q4_K_M)](../mid-size-single-job-llms/creative-writing-and-roleplay.md#magnum-v4-27b-q4_k_m) — Creative writing and roleplay
 - [Magpie TTS Multilingual 357M](../speech-audio/text-to-speech.md#magpie-tts-multilingual-357m) — Text-to-speech
@@ -75,6 +76,7 @@
 - [Maltrail](../security-ops/network-intrusion-detection-signatures-and-ml.md#maltrail) — Network intrusion detection (signatures and ML)
 - [MalwareGPT (string-based family classification with LLMs and RAG)](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#malwaregpt-string-based-family-classification-with-llms-and-rag) — Dynamic malware analysis and sandbox report classification
 - [Mamba (state-space models)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#mamba-state-space-models) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
+- [Mamba-3 (state-space language models, 187M to 1.5B)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#mamba-3-state-space-language-models-187m-to-15b) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
 - [manga-colorization-v2](../generation-image-3d-animation/line-art-colourisation-and-paint-bucket-automation.md#manga-colorization-v2) — Line-art colourisation and paint-bucket automation
 - [manga-image-translator](../documents-text/image-text-translation-translate-text-inside-images-translategemma-hy-.md#manga-image-translator) — Image text translation (translate text inside images: TranslateGemma, Hy-MT3)
 - [manga-ocr](../documents-text/cpu-only-ocr.md#manga-ocr) — CPU-only OCR
@@ -299,8 +301,8 @@
 - [MediaPipe pose / holistic + rule or small classifier](../vision/video-understanding-action-recognition.md#mediapipe-pose--holistic--rule-or-small-classifier) — Video understanding (action recognition)
 - [MediaPipe Pose Landmarker (BlazePose GHUM 3D)](../long-tail-domains/exercise-pose-and-rep-counting.md#mediapipe-pose-landmarker-blazepose-ghum-3d) — Exercise pose and rep counting
 - [MediaPipe Pose Landmarker (BlazePose GHUM lite, full, heavy)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-pose-landmarker-blazepose-ghum-lite-full-heavy) — MediaPipe task bundles
-- [MediaPipe Pose Landmarker (BlazePose)](../vision/keypoint-and-pose-estimation.md#mediapipe-pose-landmarker-blazepose) — Keypoint and pose estimation
 - [MediaPipe Pose Landmarker (BlazePose)](../tiny-tinyml-on-device/fall-detection.md#mediapipe-pose-landmarker-blazepose) — Fall detection
+- [MediaPipe Pose Landmarker (BlazePose)](../vision/keypoint-and-pose-estimation.md#mediapipe-pose-landmarker-blazepose) — Keypoint and pose estimation
 - [MediaPipe Solutions and samples](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#mediapipe-solutions-and-samples) — Vendor model zoos and edge-device catalogs
 - [MediaPipe Text Classifier, Text Embedder and Language Detector](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-text-classifier-text-embedder-and-language-detector) — MediaPipe task bundles
 - [MediaPipe Text Proofreader and Text Summarizer (200M Gemma)](../ecosystems-hubs-catalogs/mediapipe-task-bundles.md#mediapipe-text-proofreader-and-text-summarizer-200m-gemma) — MediaPipe task bundles
@@ -312,9 +314,9 @@
 - [MedSAM (v1)](../science-bio-medical/medical-image-segmentation.md#medsam-v1) — Medical image segmentation
 - [MedSAM and MedSAM2](../science-bio-medical/medical-imaging-zero-shot.md#medsam-and-medsam2) — Medical imaging zero-shot
 - [MedSAM2](../science-bio-medical/medical-image-segmentation.md#medsam2) — Medical image segmentation
+- [MedSigLIP-448](../science-bio-medical/medical-imaging-zero-shot.md#medsiglip-448) — Medical imaging zero-shot
 - [MedSigLIP-448](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#medsiglip-448) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [MedSigLIP-448](../vision/zero-shot-image-classification-and-image-search-clip.md#medsiglip-448) — Zero-shot image classification and image search (CLIP)
-- [MedSigLIP-448](../science-bio-medical/medical-imaging-zero-shot.md#medsiglip-448) — Medical imaging zero-shot
 - [medspaCy](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#medspacy) — Clinical and biomedical text NLP, including de-identification
 - [Medusa](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#medusa) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
 - [Medusa and Lookahead decoding](../agents-safety/speculative-decoding-drafters.md#medusa-and-lookahead-decoding) — Speculative-decoding drafters
@@ -393,8 +395,8 @@
 - [Metaflow](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#metaflow) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [MetaGPT](../agent-frameworks-mcp-local-ai-apps/multi-agent-orchestration-frameworks-supervisor-swarm-handoffs-group-c.md#metagpt) — Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)
 - [Metamon](../robotics-games-simulation/game-playing-and-npc-agents.md#metamon) — Game-playing and NPC agents
-- [Metarank](../time-series-tabular-classic-ml/recommender-systems.md#metarank) — Recommender systems
 - [Metarank](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#metarank) — Learning-to-rank and personalised reranking
+- [Metarank](../time-series-tabular-classic-ml/recommender-systems.md#metarank) — Recommender systems
 - [MetNet and MetNet-2 (PyTorch port)](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#metnet-and-metnet-2-pytorch-port) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [MetPy](../geospatial-earth-observation/ml-weather-prediction.md#metpy) — ML weather prediction
 - [Metric3D v2](../vision/metric-depth-estimation.md#metric3d-v2) — Metric depth estimation
@@ -411,6 +413,7 @@
 - [micro-sam (Segment Anything for Microscopy)](../science-bio-medical/medical-imaging-zero-shot.md#micro-sam-segment-anything-for-microscopy) — Medical imaging zero-shot
 - [micro-tcn](../speech-audio/neural-amp-and-audio-effect-modelling.md#micro-tcn) — Neural amp and audio-effect modelling
 - [MicroDiT (micro_diffusion)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#microdit-micro_diffusion) — Tiny / trainable text-to-image
+- [microduck policy set (pollen-robotics/microduck-policies)](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#microduck-policy-set-pollen-roboticsmicroduck-policies) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 - [MicroFlow](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#microflow) — Microcontroller model compilers and quantisers
 - [micrograd](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#micrograd) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [micropython-fusion](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#micropython-fusion) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
@@ -451,6 +454,7 @@
 - [MIGC / MIGC++](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#migc--migc) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)
 - [MILCO-650M](../retrieval-embeddings/sparse-retrieval-encoders.md#milco-650m) — Sparse retrieval encoders
 - [millet](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#millet) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [Milvus Lite](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#milvus-lite) — Vector indexes and local vector databases
 - [Mimi](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#mimi) — Neural audio codecs and vocoders
 - [Mimic 1 (Flite-based)](../speech-audio/classic-speech-synthesis.md#mimic-1-flite-based) — Classic speech synthesis
 - [MimicGen](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#mimicgen) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
@@ -458,6 +462,7 @@
 - [MimicTalk](../generation-image-3d-animation/portrait-animation.md#mimictalk) — Portrait animation
 - [MiMo-7B-RL](../mid-size-single-job-llms/small-math-reasoners.md#mimo-7b-rl) — Small math reasoners
 - [MiMo-7B-RL (and RL-0530)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#mimo-7b-rl-and-rl-0530) — Competitive-programming reasoners (14B and under, RL-trained)
+- [MiMo-Audio-7B-Instruct](../speech-audio/audio-question-decision-models.md#mimo-audio-7b-instruct) — Audio question ("decision") models
 - [MiMo-Embodied-7B](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#mimo-embodied-7b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [Min-P, top-n-sigma and other truncation samplers](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#min-p-top-n-sigma-and-other-truncation-samplers) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [MindSpore](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#mindspore) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
@@ -469,6 +474,7 @@
 - [MinerU2.5-Pro](../documents-text/document-ocr-and-parsing-small-vlms.md#mineru25-pro) — Document OCR and parsing (small VLMs)
 - [MInference](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#minference) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 - [Ming 3.0 Audio Tiny](../speech-audio/small-audio-llms-and-speech-to-speech.md#ming-30-audio-tiny) — Small audio LLMs and speech-to-speech
+- [Ming-3.0-tts-0.5B](../speech-audio/voice-cloning-and-expressive-speech.md#ming-30-tts-05b) — Voice cloning and expressive speech
 - [Ming-Image-0.2-Design](../generation-image-3d-animation/text-to-image-general.md#ming-image-02-design) — Text-to-image (general)
 - [MinHash with locality-sensitive hashing (MinHash-LSH)](../documents-text/text-corpus-deduplication-and-quality-filtering-pipelines-datatrove-te.md#minhash-with-locality-sensitive-hashing-minhash-lsh) — Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)
 - [mini-bart-g2p](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#mini-bart-g2p) — Grapheme-to-phoneme and phonemizers
@@ -495,6 +501,7 @@
 - [MiniCPM-V 4.7 1B (as a captioner)](../vision/image-captioning.md#minicpm-v-47-1b-as-a-captioner) — Image captioning
 - [minilm-uncased-squad2](../documents-text/extractive-question-answering-legacy.md#minilm-uncased-squad2) — Extractive question answering (legacy)
 - [MINIMA](../vision/feature-matching.md#minima) — Feature matching
+- [Minimax H3 Latent Upscaler (2D and 3D conv variants)](../generation-video-music-sound/video-to-video-and-video-upscaling.md#minimax-h3-latent-upscaler-2d-and-3d-conv-variants) — Video-to-video and video upscaling
 - [MiniMax-H3](../generation-video-music-sound/joint-video-audio-generation.md#minimax-h3) — Joint video + audio generation
 - [MiniMax-H3 (pruned, quantised)](../generation-video-music-sound/text-to-video.md#minimax-h3-pruned-quantised) — Text-to-video
 - [MiniMax-H3 (pruned, quantised)](../generation-video-music-sound/image-to-video.md#minimax-h3-pruned-quantised) — Image-to-video
@@ -553,6 +560,7 @@
 - [Mixture of experts](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#mixture-of-experts) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [Mixture-of-Agents (MoA) reference code](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#mixture-of-agents-moa-reference-code) — Ensembles, voting and mixture-of-agents with small models
 - [MixVPR](../vision/visual-place-recognition-and-loop-closure.md#mixvpr) — Visual place recognition and loop closure
+- [Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)](../mid-size-single-job-llms/legal-llms.md#mizan-27b-turkish-legal-llm-q4_k_m-gguf) — Legal LLMs
 - [mjlab](../robotics-games-simulation/robot-locomotion-and-whole-body-control-policies-rl-trained-onnx-polic.md#mjlab) — Robot locomotion and whole-body control policies (RL-trained ONNX policies, GEAR-SONIC)
 - [Mjolnir and Draupnir](../security-ops/chat-spam-detection.md#mjolnir-and-draupnir) — Chat spam detection
 - [ML Kit GenAI Speech Recognition](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#ml-kit-genai-speech-recognition) — OS built-in and SDK speech recognition
@@ -699,6 +707,7 @@
 - [Moirai 1.x and Moirai-MoE](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moirai-1x-and-moirai-moe) — Time-series foundation models (zero-shot forecasting)
 - [Moirai 2.0 (small)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#moirai-20-small) — Solar PV and home-energy forecasting
 - [Moirai 2.0 (small)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moirai-20-small) — Time-series foundation models (zero-shot forecasting)
+- [MoiraiAgent (expert selection over candidate forecasts)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#moiraiagent-expert-selection-over-candidate-forecasts) — Time-series foundation models (zero-shot forecasting)
 - [Molecular Transformer](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#molecular-transformer) — Retrosynthesis and reaction prediction
 - [molfeat](../science-bio-medical/cheminformatics-toolkits.md#molfeat) — Cheminformatics toolkits
 - [MoLFormer-XL](../science-bio-medical/cheminformatics-toolkits.md#molformer-xl) — Cheminformatics toolkits
@@ -708,6 +717,8 @@
 - [Molmo-7B-D](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#molmo-7b-d) — Visual grounding and pointing (referring expressions to boxes or points)
 - [Molmo2 (4B / 8B)](../vision/video-question-answering-small-video-llms.md#molmo2-4b--8b) — Video question answering (small video LLMs)
 - [Molmo2 (4B, 8B)](../vision/small-vision-language-models-image-chat.md#molmo2-4b-8b) — Small vision-language models (image chat)
+- [Molmo3 (4B and 8B)](../vision/small-vision-language-models-image-chat.md#molmo3-4b-and-8b) — Small vision-language models (image chat)
+- [Molmo3 (4B and 8B)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#molmo3-4b-and-8b) — Visual grounding and pointing (referring expressions to boxes or points)
 - [MolmoAct / MolmoAct2](../robotics-games-simulation/robot-vision-language-action-policies.md#molmoact--molmoact2) — Robot vision-language-action policies
 - [MolmoPoint (8B image, GUI-8B, Vid-4B)](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#molmopoint-8b-image-gui-8b-vid-4b) — Visual grounding and pointing (referring expressions to boxes or points)
 - [MolScribe](../science-bio-medical/cheminformatics-toolkits.md#molscribe) — Cheminformatics toolkits
@@ -734,8 +745,8 @@
 - [Moondream (query / detect skills)](../vision/visual-yes-no-verification-and-decision-models-cropped-detection-check.md#moondream-query--detect-skills) — Visual yes/no verification and decision models (cropped-detection checks, false-alarm filtering, typed answers over image state)
 - [moondream (v2)](../ecosystems-hubs-catalogs/ollama-library.md#moondream-v2) — Ollama library
 - [Moondream 2](../how-people-use-them-app-level-categories/nvr-camera-ai-descriptions.md#moondream-2) — NVR / camera AI descriptions
-- [Moondream 2](../vision/small-vision-language-models-image-chat.md#moondream-2) — Small vision-language models (image chat)
 - [Moondream 2](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#moondream-2) — Tiny image backbones and zero-shot
+- [Moondream 2](../vision/small-vision-language-models-image-chat.md#moondream-2) — Small vision-language models (image chat)
 - [Moondream 3.1 (9B-A2B)](../vision/small-vision-language-models-image-chat.md#moondream-31-9b-a2b) — Small vision-language models (image chat)
 - [Moondream 3.1 and Moondream 2 (detect, point)](../vision/open-vocabulary-detection.md#moondream-31-and-moondream-2-detect-point) — Open-vocabulary detection
 - [Moondream query skill](../vision/visual-question-answering-classic.md#moondream-query-skill) — Visual question answering (classic)
@@ -769,6 +780,8 @@
 - [MOSS-Image PixelArt 16x16](../generation-image-3d-animation/pixel-art-and-sprites.md#moss-image-pixelart-16x16) — Pixel art and sprites
 - [MOSS-SoundEffect v2.0](../generation-video-music-sound/sound-effects-generation.md#moss-soundeffect-v20) — Sound effects generation
 - [MOSS-Transcribe-Diarize](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#moss-transcribe-diarize) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
+- [MOSS-Transcribe-Diarize](../speech-audio/speaker-diarization-who-spoke-when.md#moss-transcribe-diarize) — Speaker diarization (who spoke when)
+- [MOSS-TTS family](../speech-audio/voice-cloning-and-expressive-speech.md#moss-tts-family) — Voice cloning and expressive speech
 - [MOSS-VL-Realtime](../vision/video-question-answering-small-video-llms.md#moss-vl-realtime) — Video question answering (small video LLMs)
 - [MossFormer2 speech separation](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#mossformer2-speech-separation) — Target-speaker extraction and multi-speaker speech separation
 - [MOSTLY AI SDK](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#mostly-ai-sdk) — Synthetic tabular data generation (SDV, CTGAN)
@@ -850,6 +863,8 @@
 - [MuseTalk 1.5](../generation-image-3d-animation/portrait-animation.md#musetalk-15) — Portrait animation
 - [MuseTalk 1.5](../generation-video-music-sound/lip-sync.md#musetalk-15) — Lip-sync
 - [MuseTalk 1.5](../generation-video-music-sound/talking-head-video.md#musetalk-15) — Talking-head video
+- [Music Flamingo (2601 release)](../speech-audio/audio-question-decision-models.md#music-flamingo-2601-release) — Audio question ("decision") models
+- [Music Flamingo (2601)](../speech-audio/audio-question-decision-models.md#music-flamingo-2601) — Audio question ("decision") models
 - [Music mixing style transfer (MixingStyleTransfer)](../speech-audio/automatic-mixing-and-mastering.md#music-mixing-style-transfer-mixingstyletransfer) — Automatic mixing and mastering
 - [Music-Source-Separation-Training (ZFTurbo)](../speech-audio/cinematic-dialogue-music-effects-separation.md#music-source-separation-training-zfturbo) — Cinematic dialogue / music / effects separation
 - [Music-Source-Separation-Training (ZFTurbo)](../speech-audio/music-stem-separation.md#music-source-separation-training-zfturbo) — Music stem separation

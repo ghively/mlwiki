@@ -1,0 +1,193 @@
+{
+ "chunk": "fresh-speech---audio-1",
+ "family": "Speech & audio",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Text-to-speech",
+   "entries": [
+    {
+     "name": "NeuTTS Air",
+     "org": "Neuphonic",
+     "kind": "neural-model",
+     "params": "0.75B",
+     "footprint_gb": 1.8,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "A small on-device text-to-speech speech language model built on a 0.5B LLM backbone, with voice cloning from a short reference clip. The model card links Q4 and Q8 GGUF builds.",
+     "good_at": "Compact size and a GGUF build for CPU-style local runtimes, so it can run in small embedded voice assistants.",
+     "weak_at": "The model card does not describe quality or coverage beyond English, so check the card before using other languages.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/neuphonic/neutts-air"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Voice cloning and expressive speech",
+   "entries": [
+    {
+     "name": "GLM-TTS",
+     "org": "Zhipu AI (zai-org)",
+     "kind": "neural-model",
+     "params": "n/a",
+     "footprint_gb": 10.7,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2025-12",
+     "status": "active",
+     "does": "A zero-shot text-to-speech system with a two-stage design: a Llama-style language model produces speech tokens and a flow-matching model turns them into a waveform. It supports voice cloning from a few seconds of prompt audio, streaming inference and phoneme-level control.",
+     "good_at": "Emotion and prosody control through reinforcement-learning alignment, hybrid phoneme and text input for pronunciation, and bilingual Chinese and English text.",
+     "weak_at": "The model card focuses on Chinese and English mixed text, so other languages are not described.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/zai-org/GLM-TTS",
+      "paper": "https://arxiv.org/abs/2512.14291"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MOSS-TTS family",
+     "org": "OpenMOSS Team with MOSS AI",
+     "kind": "neural-model",
+     "params": "8.5B",
+     "footprint_gb": 20.4,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-02",
+     "status": "active",
+     "does": "An open speech and sound generation family covering long-form speech, multi-speaker dialogue, voice and character design, and environmental sound effects. The 8.5B checkpoint in this entry is stored as four safetensors shards.",
+     "good_at": "Long-form narration and multi-speaker dialogue, with a model card that lists a broad set of languages.",
+     "weak_at": "It is the largest entry in this group at about 17 GB of bf16 weights, so it needs a GPU-class machine to run comfortably.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS",
+      "paper": "https://arxiv.org/abs/2603.18090",
+      "home": "https://www.moss-ai.com/models/moss-tts"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ming-3.0-tts-0.5B",
+     "org": "inclusionAI (Ant Group)",
+     "kind": "neural-model",
+     "params": "0.5B",
+     "footprint_gb": 3.6,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "MIT",
+     "released": "2026-09",
+     "status": "active",
+     "does": "A dense 0.5B multilingual speech synthesis model built on a Qwen2.5-0.5B backbone. It supports zero-shot voice cloning from a short reference clip and voice design from a text description of the speaker.",
+     "good_at": "Small size with voice cloning and voice design in one checkpoint, and dialect coverage for Sichuanese and Cantonese.",
+     "weak_at": "The Hugging Face repository does not include a standalone inference setup. The model card says inference needs a separate code repository.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B",
+      "home": "https://nomorecoding.github.io/Ming-3.0-tts/"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Speech-to-text (offline transcription)",
+   "entries": [
+    {
+     "name": "Cohere Transcribe 2 (2B)",
+     "org": "Cohere and Cohere Labs",
+     "kind": "neural-model",
+     "params": "2B",
+     "footprint_gb": 5.2,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-12",
+     "status": "active",
+     "does": "An open-weight speech recognition model for 14 languages. It adds word-level timestamps, spoken-language detection and a choice between verbatim and clean transcripts, and it succeeds the 03-2026 release. A 450M sibling, Cohere Transcribe 2 Nano, is published alongside it.",
+     "good_at": "Word-level timestamps and language detection on top of offline transcription, in the 14 listed languages.",
+     "weak_at": "Only the 14 languages in the model card are covered, and the card does not describe behaviour on other languages.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Speech enhancement, isolation and echo cancellation",
+   "entries": [
+    {
+     "name": "Inworld Voice Isolator",
+     "org": "Inworld AI",
+     "kind": "neural-model",
+     "params": "64M and 58M",
+     "footprint_gb": 0.6,
+     "runs_on": [
+      "nvidia",
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-11",
+     "status": "active",
+     "does": "Two 48 kHz voice isolation models with one architecture: an offline model for recordings and a causal realtime model with 20 ms of look-ahead for live audio. Each separates the voice from background noise.",
+     "good_at": "Cleaning recorded speech before publication and running on live calls or streams through the realtime variant, with CUDA, Apple Metal and CPU devices listed in the repository.",
+     "weak_at": "It is not a speaker selector and not a restoration model, according to the model card. Restoration is described as planned for a later version.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/inworld/voice-isolator"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  },
+  {
+   "name": "Audio question (\"decision\") models",
+   "entries": [
+    {
+     "name": "Music Flamingo (2601)",
+     "org": "NVIDIA",
+     "kind": "neural-model",
+     "params": "8.3B",
+     "footprint_gb": 19.8,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "NVIDIA one-way non-commercial licence (research use only)",
+     "released": "2026-01",
+     "status": "active",
+     "does": "An audio-language model for music understanding that answers questions and writes theory-aware captions about songs and instrumental tracks, including long full-length recordings. It is loaded through the transformers library.",
+     "good_at": "Questions about harmony, structure, timbre, lyrics and cultural context in music, with reasoning-style answers.",
+     "weak_at": "The licence allows research use only, so commercial use is excluded. The model card lists English as the language.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/nvidia/music-flamingo-2601-hf",
+      "paper": "https://arxiv.org/abs/2511.10289"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

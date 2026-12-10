@@ -1,6 +1,6 @@
 # Ebook to audiobook
 
-*Family: [Long-tail domains](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Long-tail domains](README.md) · 21 entries · maturity: moving-fast · researched 2026-12-10*
 
 Splits an ebook into chapters, cleans the text and reads it aloud with a local text-to-speech model, producing chaptered audio files such as M4B.
 
@@ -25,15 +25,18 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 | [Castwright](#castwright) | tool-app | ? | ? | nvidia, cpu | no SPDX id detected (check repo) | active |
 | [ebook2audiobook (E2A)](#ebook2audiobook-e2a) | tool-app | 2 GB | ≤16 GB | cpu, nvidia, amd, apple, npu | Apache-2.0 | active |
 | [epub2tts-kokoro](#epub2tts-kokoro) | tool-app | 1.5 GB | ≤16 GB | cpu, nvidia, apple | GPL-3.0 | maintained |
+| [Fish Audio S2 Pro](#fish-audio-s2-pro) | neural-model | 11 GB | ≤16 GB | nvidia | Fish Audio Research License (non-commercial use only, per the model card) | active |
 | [folivox](#folivox) | tool-app | 7.6 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (CosyVoice 3 weights Apache-2.0; Fish Audio S2 Pro and Drama 3 under the Fish Audio Community Licence) | active |
 | [Kokoro-82M](#kokoro-82m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [Lue](#lue) | tool-app | 0.5 GB | ≤16 GB | cpu | GPL-3.0 | active |
+| [OmniVoice](#omnivoice) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Code Apache-2.0; model weights CC-BY-NC (non-commercial), per the model card | active |
 | [Pandrator](#pandrator) | tool-app | 4 GB | ≤16 GB | nvidia, cpu | MIT | active |
 | [Piper](#piper) | neural-model | 0.2 GB | ≤16 GB | cpu, phone, mcu | GPL-3.0 for piper1-gpl; the archived original rhasspy/piper was MIT | active |
 | [QuickPiperAudiobook](#quickpiperaudiobook) | tool-app | 0.5 GB | ≤16 GB | cpu | AGPL-3.0 | maintained |
 | [Qwen3-TTS](#qwen3-tts) | neural-model | ? | ? | nvidia | Apache-2.0 | active |
 | [VibeVoice 7B (bf16)](#vibevoice-7b-bf16) | neural-model | 20 GB | 32 GB class | nvidia | MIT | maintained |
 | [Voice Dream Reader](#voice-dream-reader) | tool-app | ? | ? | phone, apple | proprietary paid app (subscription on iOS per Hacker News commenters) | active |
+| [VoxCPM2](#voxcpm2) | neural-model | 5.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [Chatterbox TTS](#chatterbox-tts) | neural-model | ? | ? | nvidia, apple | MIT | superseded |
 | [Supertonic](#supertonic) | neural-model | 0.3 GB | ≤16 GB | cpu, browser, phone | MIT | stale |
 
@@ -131,6 +134,17 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **Popularity:** 47 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://github.com/aedocw/epub2tts-kokoro/pull/13)
 
+### Fish Audio S2 Pro
+
+**neural-model** · by Fish Audio · 4.6B params · needs about 11 GB of memory (estimate) · runs on nvidia · licence: Fish Audio Research License (non-commercial use only, per the model card) · released 2026-03 · active
+
+- **What it does:** Text-to-speech model with inline control of prosody and emotion, multi-speaker generation and streaming output, trained on many languages.
+- **Good at:** Expressive, multi-speaker narration with fine control of delivery, supported by a streaming inference engine.
+- **Weak at:** Requires a CUDA GPU for practical use, and the research licence restricts commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/fishaudio/s2-pro)
+- **Popularity:** 1,537 Hugging Face likes · 33,444 recent downloads · licence on record: other
+
 ### folivox
 
 **tool-app** · by vatavale · CosyVoice 3 default; Fish Audio Drama 3 optional (about 7.6 GB of models) params · needs about 7.6 GB of memory (estimate) · runs on nvidia, apple, cpu · licence: Apache-2.0 (CosyVoice 3 weights Apache-2.0; Fish Audio S2 Pro and Drama 3 under the Fish Audio Community Licence) · released 2026 · active
@@ -172,6 +186,18 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **Popularity:** 824 GitHub stars · licence on record: GPL-3.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Lue is a versatile terminal eBook and document reader that is designed to seamlessly blend reading and listening.” [source](https://github.com/paulilaaso/lue)
 - **Discussions that name it:** [1](https://github.com/paulilaaso/lue/issues/12) · [2](https://github.com/paulilaaso/lue/issues/5)
+
+### OmniVoice
+
+**neural-model** · by k2-fsa · 0.6B params · needs about 1.5 GB of memory (estimate) · runs on nvidia, cpu · licence: Code Apache-2.0; model weights CC-BY-NC (non-commercial), per the model card · released 2026-03 · active
+
+- **What it does:** Small multilingual text-to-speech model with voice cloning, covering a very large set of languages, that generates speech from text.
+- **Good at:** Very small footprint and broad language coverage; the model card lists support for many languages.
+- **Weak at:** The weights are non-commercial, so commercial audiobook production is not covered by the licence.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/k2-fsa/OmniVoice)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen3 0.6B and 1.7B](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#qwen3-06b-and-17b); others here built on it: [Reverb-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#reverb-tts)
+- **Popularity:** 1,766 Hugging Face likes · 4,336,317 recent downloads
 
 ### Pandrator
 
@@ -249,6 +275,17 @@ No open pipeline that gives audiobook-grade emotional narration with reliable ch
 - **Links:** [Home](https://www.voicedream.com/)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42708773)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42709035) · [2](https://news.ycombinator.com/item?id=42728235) · [3](https://news.ycombinator.com/item?id=42083349) · [4](https://news.ycombinator.com/item?id=9546500)
+
+### VoxCPM2
+
+**neural-model** · by OpenBMB · 2.3B params · needs about 5.5 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** Text-to-speech model with voice cloning that produces spoken audio from text, usable as the voice engine for turning long text into an audiobook.
+- **Good at:** Open licence that allows commercial use, and a footprint small enough for a single consumer GPU.
+- **Weak at:** Narration of very long books needs chunking and a driver script; the model itself does not handle chapters or EPUB parsing.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/openbmb/VoxCPM2)
+- **Popularity:** 1,339 Hugging Face likes · 1,078,220 recent downloads · licence on record: apache-2.0
 
 ### Chatterbox TTS
 

@@ -1,6 +1,6 @@
 # Text-to-speech
 
-*Family: [Speech & audio](README.md) · 27 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 28 entries · maturity: moving-fast · researched 2026-12-10*
 
 Turns written text into spoken audio on local hardware.
 
@@ -26,6 +26,7 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 | [Magpie TTS Multilingual 357M](#magpie-tts-multilingual-357m) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | NVIDIA Open Model License (commercial use allowed) | maintained |
 | [Matcha-TTS](#matcha-tts) | neural-model | 0.3 GB | ≤16 GB | cpu, phone, browser | MIT | maintained |
 | [MeloTTS](#melotts) | neural-model | 0.5 GB | ≤16 GB | cpu, apple | MIT | maintained |
+| [NeuTTS Air](#neutts-air) | neural-model | 1.8 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
 | [Phonon 31M English](#phonon-31m-english) | neural-model | 0.1 GB | ≤16 GB | cpu, browser, phone | Apache-2.0 | active |
 | [Phonon 40M multilingual](#phonon-40m-multilingual) | neural-model | 0.15 GB | ≤16 GB | cpu, browser, phone | CC-BY-NC-4.0 (non-commercial, gated) | active |
 | [Piper (piper1-gpl)](#piper-piper1-gpl) | library | 0.2 GB | ≤16 GB | cpu, phone | GPL-3.0 (voice licences vary) | active |
@@ -147,6 +148,17 @@ No small open TTS combines natural prosody, clean number and acronym reading, mu
 - **Research note (no link, unverified):** Used as a lightweight alternative to Piper; downloads remain over 100k a month.
 - **Links:** [Hugging Face](https://huggingface.co/myshell-ai/MeloTTS-English)
 - **Popularity:** 314 Hugging Face likes · 112,039 recent downloads · licence on record: mit
+
+### NeuTTS Air
+
+**neural-model** · by Neuphonic · 0.75B params · needs about 1.8 GB of memory (estimate) · runs on cpu, nvidia · licence: Apache-2.0 · released 2025-09 · active
+
+- **What it does:** A small on-device text-to-speech speech language model built on a 0.5B LLM backbone, with voice cloning from a short reference clip. The model card links Q4 and Q8 GGUF builds.
+- **Good at:** Compact size and a GGUF build for CPU-style local runtimes, so it can run in small embedded voice assistants.
+- **Weak at:** The model card does not describe quality or coverage beyond English, so check the card before using other languages.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/neuphonic/neutts-air)
+- **Popularity:** 914 Hugging Face likes · 3,111 recent downloads · licence on record: apache-2.0
 
 ### Phonon 31M English
 

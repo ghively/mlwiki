@@ -1,6 +1,6 @@
 # Tiny language models (100-600M)
 
-*Family: [Tiny, TinyML & on-device](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Tiny, TinyML & on-device](README.md) · 35 entries · maturity: moving-fast · researched 2026-12-10*
 
 Small decoder-only text generators (roughly 100M to 600M parameters, a few hundred MB or less quantized) meant to be fine-tuned for one narrow job or to run on phones, Raspberry Pis and browsers.
 
@@ -35,6 +35,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 | [Llama 3.2 1B Instruct](#llama-32-1b-instruct) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, amd, apple, phone | Llama 3.2 Community Licence (custom; gated) | maintained |
 | [MobileLLM-R1 360M / 950M](#mobilellm-r1-360m--950m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone | FAIR Noncommercial Research License (gated; manual approval) | maintained |
 | [nanochat d32](#nanochat-d32) | neural-model | 8.7 GB | ≤16 GB | nvidia, apple, cpu, browser | MIT | maintained |
+| [nanowhale-100m](#nanowhale-100m) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Pleias-RAG-350M](#pleias-rag-350m) | neural-model | 0.4 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Qwen3-0.6B](#qwen3-06b) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
 | [Qwen3-1.7B](#qwen3-17b) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
@@ -42,6 +43,7 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 | [RWKV-7 'Goose' G1 0.1B / 0.4B](#rwkv-7-goose-g1-01b--04b) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | active |
 | [SmolLM2 135M / 360M](#smollm2-135m--360m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | maintained |
 | [SmolLM2-1.7B-Instruct](#smollm2-17b-instruct) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | Apache-2.0 | maintained |
+| [Supra2-100M-Instruct](#supra2-100m-instruct) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [AMD-Llama-135m](#amd-llama-135m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, amd | Apache-2.0 | stale |
 | [GPT-2 small (124M)](#gpt-2-small-124m) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, phone, browser | MIT | stale |
 | [h2o-danube3-500m-chat](#h2o-danube3-500m-chat) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | stale |
@@ -276,6 +278,16 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **Links:** [Hugging Face](https://huggingface.co/karpathy/nanochat-d32)
 - **Popularity:** 98 Hugging Face likes · 1,423 recent downloads · licence on record: mit
 
+### nanowhale-100m
+
+**neural-model** · by Hugging Face (SmolLM team) · 110M total (mixture of experts) params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** A roughly 110M-parameter chat model that implements the DeepSeek-V4 architecture at miniature scale, with multi-head latent attention and a small mixture of experts. It was trained from scratch and then fine-tuned on a public chat dataset.
+- **Good at:** A compact example of a recent mixture-of-experts attention design that can be run and studied locally at very small size.
+- **Weak at:** The repository ships its own modelling files for the DeepSeek-V4-style layers, so loading it depends on that custom code. It is a research-scale chat model rather than a general assistant.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/HuggingFaceTB/nanowhale-100m)
+
 ### Pleias-RAG-350M
 
 **neural-model** · by PleIAs (Pleias) · 350M params · needs about 0.4 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-04 · maintained
@@ -369,6 +381,16 @@ No small model in this band is reliable at open-ended factual Q&A or multi-step 
 - **Discussion:** [1](https://news.ycombinator.com/item?id=42040965) · [2](https://news.ycombinator.com/item?id=42025143) · [3](https://news.ycombinator.com/item?id=42025114)
 - **Popularity:** 776 Hugging Face likes · 212,586 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42344779)
+
+### Supra2-100M-Instruct
+
+**neural-model** · by SupraLabs · 100M params · needs about 0.5 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-08 · active
+
+- **What it does:** A 100M-parameter instruction-tuned English chat model, pretrained from scratch on web text with a Qwen3-style architecture and a 32,768-token tokenizer. A GGUF export is published alongside the safetensors weights.
+- **Good at:** Very small download and memory use for simple English chat and short answers, with a GGUF file for llama.cpp-style runners.
+- **Weak at:** The context window is 2K tokens and the pretraining is English-focused, so long documents and other languages are outside what the model card describes.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/SupraLabs/Supra2-100M-Instruct)
 
 ### AMD-Llama-135m
 

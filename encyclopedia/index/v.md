@@ -1,6 +1,6 @@
 # V
 
-230 entries. [All letters](../INDEX.md) · [families](../README.md)
+234 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [V-Express](../generation-image-3d-animation/portrait-animation.md#v-express) — Portrait animation
 - [V-JEPA 2](../robotics-games-simulation/world-models-and-interactive-video.md#v-jepa-2) — World models and interactive video
@@ -94,9 +94,9 @@
 - [Video2X](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#video2x) — 2D in-betweening (cartoon frame interpolation)
 - [Video2X](../generation-video-music-sound/video-to-video-and-video-upscaling.md#video2x) — Video-to-video and video upscaling
 - [Video2X](../generation-video-music-sound/frame-interpolation.md#video2x) — Frame interpolation
+- [Video2X](../tiny-tinyml-on-device/tiny-super-resolution.md#video2x) — Tiny super-resolution
 - [Video2X](../vision/photo-and-footage-restoration-and-colourisation.md#video2x) — Photo and footage restoration and colourisation
 - [Video2X](../vision/image-upscaling-super-resolution.md#video2x) — Image upscaling (super-resolution)
-- [Video2X](../tiny-tinyml-on-device/tiny-super-resolution.md#video2x) — Tiny super-resolution
 - [VideoChat-Flash (2B / 7B)](../vision/video-question-answering-small-video-llms.md#videochat-flash-2b--7b) — Video question answering (small video LLMs)
 - [VideoChat3 (4B)](../vision/video-question-answering-small-video-llms.md#videochat3-4b) — Video question answering (small video LLMs)
 - [VideoLLaMA3 (2B / 7B)](../vision/video-question-answering-small-video-llms.md#videollama3-2b--7b) — Video question answering (small video LLMs)
@@ -129,6 +129,7 @@
 - [Vision-language models on AI Hub (Qwen3-VL 2B to 8B, Qwen2.5-VL-7B, SmolVLM2, Intern3.5-VL, LFM3-VL)](../ecosystems-hubs-catalogs/qualcomm-ai-hub.md#vision-language-models-on-ai-hub-qwen3-vl-2b-to-8b-qwen25-vl-7b-smolvlm2-intern35-vl-lfm3-vl) — Qualcomm AI Hub
 - [VisionFM](../science-bio-medical/ophthalmology-and-dermatology-image-models.md#visionfm) — Ophthalmology and dermatology image models
 - [VisionKit Live Text (ImageAnalyzer) and RecognizeDocumentsRequest](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#visionkit-live-text-imageanalyzer-and-recognizedocumentsrequest) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [VisionPsy2-850M](../vision/small-vision-language-models-image-chat.md#visionpsy2-850m) — Small vision-language models (image chat)
 - [VisionReasoner](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#visionreasoner) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [VisionState](../ecosystems-hubs-catalogs/few-shot-camera-state-sensors-local-vision.md#visionstate) — Few-shot camera-state sensors (Local vision)
 - [vismatch (image-matching-models)](../vision/feature-matching.md#vismatch-image-matching-models) — Feature matching
@@ -152,6 +153,7 @@
 - [VLA-0-Smol](../robotics-games-simulation/robot-vision-language-action-policies.md#vla-0-smol) — Robot vision-language-action policies
 - [VLA-Adapter](../robotics-games-simulation/robot-vision-language-action-policies.md#vla-adapter) — Robot vision-language-action policies
 - [VLA-JEPA](../robotics-games-simulation/robot-vision-language-action-policies.md#vla-jepa) — Robot vision-language-action policies
+- [VLAC (vision-language-action critic, 2B)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#vlac-vision-language-action-critic-2b) — Embodied reasoning, drone and driving scene VLMs (RoboBrain, RynnBrain, UAV VLMs)
 - [VLAI severity classifier (CIRCL)](../security-ops/cve-severity-and-exploit-prediction.md#vlai-severity-classifier-circl) — CVE severity and exploit prediction
 - [VLFeat](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#vlfeat) — Classic feature detection and image processing (OpenCV)
 - [vLLM](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#vllm) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
@@ -165,6 +167,7 @@
 - [vLLM Semantic Router fact-check classifier and HaluGate](../agents-safety/hallucination-and-grounding-checks.md#vllm-semantic-router-fact-check-classifier-and-halugate) — Hallucination and grounding checks
 - [vLLM Semantic Router mmBERT jailbreak detector](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#vllm-semantic-router-mmbert-jailbreak-detector) — Tiny jailbreak / guard classifiers
 - [vLLM Speculators](../runtimes-tooling-serving/speculative-decoding-drafter-training-toolkits-vllm-speculators-specfo.md#vllm-speculators) — Speculative-decoding drafter training toolkits (vLLM speculators, SpecForge, AngelSlim)
+- [vLLM-Omni](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#vllm-omni) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
 - [VLMEvalKit](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#vlmevalkit) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [VLX-Seek 1.5 (10B) and 1.6 (0.6B, 3B)](../vision/open-vocabulary-detection.md#vlx-seek-15-10b-and-16-06b-3b) — Open-vocabulary detection
 - [vn-diacritic-vit5-base](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#vn-diacritic-vit5-base) — Transliteration, romanisation and diacritic restoration
@@ -199,14 +202,15 @@
 - [Vowpal Wabbit hashing and MinHash / SimHash / LSH (datasketch)](../tiny-tinyml-on-device/hash-embeddings.md#vowpal-wabbit-hashing-and-minhash--simhash--lsh-datasketch) — Hash embeddings
 - [Vox-Profile emotion and trait models](../speech-audio/speaker-traits-age-gender-emotion-from-voice.md#vox-profile-emotion-and-trait-models) — Speaker traits (age, gender, emotion from voice)
 - [VoxCPM 0.5B](../tiny-tinyml-on-device/tiny-text-to-speech.md#voxcpm-05b) — Tiny text-to-speech
+- [VoxCPM2](../long-tail-domains/ebook-to-audiobook.md#voxcpm2) — Ebook to audiobook
 - [VoxCPM2](../speech-audio/voice-cloning-and-expressive-speech.md#voxcpm2) — Voice cloning and expressive speech
 - [Voxel-art style adapters (Fictiverse Voxel Art, Qwen-Image Voxel Style)](../generation-image-3d-animation/voxel-and-brick-models.md#voxel-art-style-adapters-fictiverse-voxel-art-qwen-image-voxel-style) — Voxel and brick models
 - [VoxelModel-v1](../generation-image-3d-animation/voxel-and-brick-models.md#voxelmodel-v1) — Voxel and brick models
 - [VoxelNeXt](../vision/3d-lidar-object-detection.md#voxelnext) — 3D lidar object detection
 - [Voxelorama (Pixelorama extension)](../generation-image-3d-animation/voxel-and-brick-models.md#voxelorama-pixelorama-extension) — Voxel and brick models
 - [Voxtral 4B TTS](../speech-audio/text-to-speech.md#voxtral-4b-tts) — Text-to-speech
-- [Voxtral Mini 3B](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#voxtral-mini-3b) — Speech translation, speech-to-text and speech-to-speech
 - [Voxtral Mini 3B](../speech-audio/speech-to-text-offline-transcription.md#voxtral-mini-3b) — Speech-to-text (offline transcription)
+- [Voxtral Mini 3B](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#voxtral-mini-3b) — Speech translation, speech-to-text and speech-to-speech
 - [Voxtral Mini 3B](../speech-audio/small-audio-llms-and-speech-to-speech.md#voxtral-mini-3b) — Small audio LLMs and speech-to-speech
 - [Voxtral Mini 3B (2507)](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#voxtral-mini-3b-2507) — Tiny speech recognition (CPU/phone)
 - [Voxtral Mini 4B Realtime](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#voxtral-mini-4b-realtime) — Desktop dictation apps

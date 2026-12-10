@@ -1,6 +1,6 @@
 # Robot vision-language-action policies
 
-*Family: [Robotics, games & simulation](README.md) · 38 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 40 entries · maturity: moving-fast · researched 2026-12-10*
 
 Takes camera images, robot state and a text instruction and outputs motor or gripper commands, usually as short chunks of future actions.
 
@@ -25,6 +25,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 | [Diffusion Policy and VQ-BeT (LeRobot ports)](#diffusion-policy-and-vq-bet-lerobot-ports) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 (LeRobot checkpoints); original Diffusion Policy repo is MIT-style | maintained |
 | [dobb-e (Home Pretrained Representations)](#dobb-e-home-pretrained-representations) | neural-model | 0.5 GB | ≤16 GB | nvidia, cpu | MIT | maintained |
 | [Dream-VLA-7B](#dream-vla-7b) | neural-model | 10 GB | ≤16 GB | nvidia | Apache-2.0 | active |
+| [F1-VLA](#f1-vla) | neural-model | 11.6 GB | ≤16 GB | nvidia | cc-by-nc-sa-4.0 | maintained |
 | [FLUX.3 Action](#flux3-action) | neural-model | 10 GB | ≤16 GB | nvidia | FLUX Kommunity licence (gated, check the commercial terms) | active |
 | [GigaBrain-0.7 and Giga-World-Policy](#gigabrain-07-and-giga-world-policy) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [GR00T N1.7 (and N1.5 / N1.6)](#gr00t-n17-and-n15--n16) | neural-model | 8 GB | ≤16 GB | nvidia | N1.7: NVIDIA Open Model License; N1.5 is under the NVIDIA one-way non-commercial licence (trap); N1.6 card states no licence in its metadata | active |
@@ -53,6 +54,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 | [VLA-JEPA](#vla-jepa) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [WALL-OSS](#wall-oss) | neural-model | 6 GB | ≤16 GB | nvidia | not stated in Hub metadata; check the repo | active |
 | [X-VLA](#x-vla) | neural-model | 3 GB | ≤16 GB | nvidia | Apache-2.0 | active |
+| [Xiaomi-Robotics-0 (LIBERO checkpoint)](#xiaomi-robotics-0-libero-checkpoint) | neural-model | 11.3 GB | ≤16 GB | nvidia | apache-2.0 | active |
 | [Magma-8B](#magma-8b) | neural-model | 6 GB | ≤16 GB | nvidia | MIT | stale |
 | [Octo](#octo) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | MIT | superseded |
 | [OpenVLA and OpenVLA-OFT](#openvla-and-openvla-oft) | neural-model | 5 GB | ≤16 GB | nvidia | MIT | superseded |
@@ -143,6 +145,16 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **Popularity:** 24 Hugging Face likes · 85 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “The model takes language instructions and camera images as input and generates robot actions.” [source](https://huggingface.co/Dream-org/Dream-VLA-7B)
 
+### F1-VLA
+
+**neural-model** · by Shanghai AI Laboratory (InternRobotics) · about 4B params · needs about 11.6 GB of memory (estimate) · runs on nvidia · licence: cc-by-nc-sa-4.0 · released 2025-09 · maintained
+
+- **What it does:** A vision-language-action model with three expert transformers for understanding, visual generation and action. It predicts future visual frames and uses them to plan the action sequence, which the authors call predictive inverse dynamics.
+- **Good at:** Manipulation tasks where predicted visual foresight is used to guide control.
+- **Weak at:** Non-commercial licence; the card shows real-robot demonstrations on several platforms without a standard benchmark table.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/InternRobotics/F1-VLA) · [Paper](https://arxiv.org/abs/2509.06951)
+
 ### FLUX.3 Action
 
 **neural-model** · by Black Forest Labs · 7.0B params · needs about 10 GB of memory (estimate) · runs on nvidia · licence: FLUX Kommunity licence (gated, check the commercial terms) · released 2026-09 · active
@@ -189,7 +201,7 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **Weak at:** Task-specific checkpoints rather than a general base policy.
 - **Research note (no link, unverified):** Hub page shows about 1.3K downloads and 15 likes on the UMI checkpoint.
 - **Links:** [Hugging Face](https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-UMI) · [Paper](https://arxiv.org/abs/2606.14409)
-- **Family** (as declared on Hugging Face): fine-tuned from [tencent/HY-Embodied-0.5](https://huggingface.co/tencent/HY-Embodied-0.5)
+- **Family** (as declared on Hugging Face): fine-tuned from [HY-Embodied-0.5 (2B MoT)](../robotics-games-simulation/embodied-reasoning-drone-and-driving-scene-vlms-robobrain-rynnbrain-ua.md#hy-embodied-05-2b-mot)
 - **Popularity:** 15 Hugging Face likes · 173 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “We introduce Hy-Embodied-0.5-VLA (Hy-VLA) — an end-to-end Vision-Language-Action system that spans the full robot learning stack: data collection, model design, pre-training, supervised fine-tuning, RL post-training, and real-world deployment.” [source](https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-UMI)
 
@@ -492,6 +504,16 @@ No small VLA has independent real-robot evidence of broad generalization; GR00T 
 - **Popularity:** 765 GitHub stars · 14 Hugging Face likes · 7,270 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “To facilitate and leverage the heterogeneity in rich robotic data sources, X-VLA introduces a Soft Prompt approach with minimally added parameters: we infuse prompt-learning concepts into cross-embodiment robot learning, introducing separate sets of learnable embeddings for each distinct embodiment.” [source](https://huggingface.co/2toINF/X-VLA-Pt)
 - **Discussions that name it:** [1](https://github.com/2toinf/X-VLA/issues/67) · [2](https://github.com/2toinf/X-VLA/issues/42) · [3](https://github.com/2toinf/X-VLA/issues/66) · [4](https://github.com/2toinf/X-VLA/issues/63)
+
+### Xiaomi-Robotics-0 (LIBERO checkpoint)
+
+**neural-model** · by Xiaomi Robotics · 4.7B params · needs about 11.3 GB of memory (estimate) · runs on nvidia · licence: apache-2.0 · released 2026-02 · active
+
+- **What it does:** A vision-language-action model with asynchronous execution aimed at real-time control, pre-trained on cross-embodiment robot trajectories and vision-language data. This repository holds the variant prepared for the LIBERO simulation suite.
+- **Good at:** Language-conditioned manipulation with multi-view image input and a transformers-based loading path.
+- **Weak at:** Needs a CUDA GPU with flash attention in the documented setup; robot-specific adaptation is still required for other arms.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-0-LIBERO) · [Paper](https://huggingface.co/papers/2602.12684)
 
 ### Magma-8B
 

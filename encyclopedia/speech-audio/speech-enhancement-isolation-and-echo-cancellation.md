@@ -1,6 +1,6 @@
 # Speech enhancement, isolation and echo cancellation
 
-*Family: [Speech & audio](README.md) · 19 entries · maturity: mature · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 21 entries · maturity: mature · researched 2026-12-10*
 
 Cleans up speech audio by removing background noise, reverberation and speaker-playback echo, or by pulling one voice or sound out of a mixture.
 
@@ -24,6 +24,8 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 | [Easy Effects, NoiseTorch and noise-suppression-for-voice (RNNoise wrappers)](#easy-effects-noisetorch-and-noise-suppression-for-voice-rnnoise-wrappers) | tool-app | 50 MB | ≤16 GB | cpu | GPL-3.0 (Easy Effects, noise-suppression-for-voice); NoiseTorch see repo | active |
 | [GTCRN](#gtcrn) | neural-model | 10 MB | ≤16 GB | cpu, phone, mcu, npu | MIT | maintained |
 | [Intel OpenVINO AI plugins for Audacity](#intel-openvino-ai-plugins-for-audacity) | tool-app | 2 GB | ≤16 GB | cpu, nvidia, npu | GPL-3.0 | active |
+| [Inworld Voice Isolator](#inworld-voice-isolator) | neural-model | 0.6 GB | ≤16 GB | nvidia, cpu, apple | Apache-2.0 | active |
+| [Inworld Voice Isolator (v1 and realtime)](#inworld-voice-isolator-v1-and-realtime) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [LocalVQE](#localvqe) | neural-model | 50 MB | ≤16 GB | cpu, phone | Apache-2.0 | active |
 | [MP-SENet](#mp-senet) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
 | [noisereduce (spectral gating)](#noisereduce-spectral-gating) | classical-method | 50 MB | ≤16 GB | cpu | MIT | maintained |
@@ -116,6 +118,26 @@ No open, permissively licensed full-band neural AEC with published quantized wei
 - **Discussion:** [1](https://news.ycombinator.com/item?id=49486081)
 - **Popularity:** 2,178 GitHub stars · licence on record: GPL-3.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42776580) · [2](https://github.com/intel/openvino-plugins-ai-audacity/issues/1) · [3](https://github.com/intel/openvino-plugins-ai-audacity/issues/8) · [4](https://github.com/intel/openvino-plugins-ai-audacity/issues/200) · [5](https://github.com/intel/openvino-plugins-ai-audacity/issues/236)
+
+### Inworld Voice Isolator
+
+**neural-model** · by Inworld AI · 64M and 58M params · needs about 0.6 GB of memory (estimate) · runs on nvidia, cpu, apple · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** Two 48 kHz voice isolation models with one architecture: an offline model for recordings and a causal realtime model with 20 ms of look-ahead for live audio. Each separates the voice from background noise.
+- **Good at:** Cleaning recorded speech before publication and running on live calls or streams through the realtime variant, with CUDA, Apple Metal and CPU devices listed in the repository.
+- **Weak at:** It is not a speaker selector and not a restoration model, according to the model card. Restoration is described as planned for a later version.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator)
+
+### Inworld Voice Isolator (v1 and realtime)
+
+**neural-model** · by Inworld AI · 64M offline model; 58M realtime model params · needs about 0.2 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-11 · active
+
+- **What it does:** Voice isolation model for 48 kHz speech recordings and live audio. The offline model works on whole recordings; the realtime model is causal with 20 ms of look-ahead for streams. Both separate the voice from background noise.
+- **Good at:** Keeping the speaker's voice intact while removing noise, and giving a residual signal that can be used for vocal and music separation, according to the model card.
+- **Weak at:** Built for speech. The card does not claim general sound separation.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/inworld/voice-isolator)
 
 ### LocalVQE
 

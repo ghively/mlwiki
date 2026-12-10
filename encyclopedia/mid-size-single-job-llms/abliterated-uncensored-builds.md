@@ -1,6 +1,6 @@
 # Abliterated / uncensored builds
 
-*Family: [Mid-size single-job LLMs](README.md) · 21 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 23 entries · maturity: moving-fast · researched 2026-12-10*
 
 Copies of popular open models whose refusal behaviour has been edited out of the weights (abliteration, Heretic) or trained away, so they answer prompts the original would decline. Listed so the catalog is complete about what exists, not as a recommendation: check licence, source and the law where you are before using one.
 
@@ -27,11 +27,13 @@ No trusted, independent audit service for uncensored builds exists: users must t
 | [Huihui-Qwen3.5-27B-abliterated (Q4_K_M)](#huihui-qwen35-27b-abliterated-q4_k_m) | neural-model | 18 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
 | [Huihui-Qwen3.5-9B-abliterated (and 4B)](#huihui-qwen35-9b-abliterated-and-4b) | neural-model | 5.7 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Huihui-Qwen3.6-35B-A3B-abliterated (MTP GGUF)](#huihui-qwen36-35b-a3b-abliterated-mtp-gguf) | neural-model | 24.5 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
+| [Huihui-Qwen3.8-27B-abliterated (GGUF)](#huihui-qwen38-27b-abliterated-gguf) | neural-model | 20.2 GB | 32 GB class | cpu, nvidia, amd, apple | apache-2.0 | active |
 | [Inkling-2-Mini Uncensored (AtomicChat)](#inkling-2-mini-uncensored-atomicchat) | neural-model | 15.1 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | active |
 | [LFM2.5-24B-A2B-Uncensored (AtomicChat)](#lfm25-24b-a2b-uncensored-atomicchat) | neural-model | 14.5 GB | ≤16 GB | cpu, nvidia, amd, apple | LFM Open Licence 1.0 (custom) | active |
 | [Other abliteration toolkits (abliterix, Orion-zhen/abliteration, FailSpy abliterator, ErisForge, phantom-kv)](#other-abliteration-toolkits-abliterix-orion-zhenabliteration-failspy-abliterator-erisforge-phantom-kv) | library | 8 GB | ≤16 GB | nvidia, apple, cpu | mixed: AGPL-3.0 (abliterix), GPL-3.0 (Orion-zhen), MIT (FailSpy, phantom-kv), unspecified (ErisForge) | active |
 | [Qwen3.5-9B / Gemma-4-E4B Uncensored 'Aggressive'](#qwen35-9b--gemma-4-e4b-uncensored-aggressive) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 (Qwen) / Gemma terms (Gemma card says 'gemma') | active |
 | [Qwen3.5-9B Defiant Fable (Heretic, NEO IMATRIX, MTP)](#qwen35-9b-defiant-fable-heretic-neo-imatrix-mtp) | neural-model | 5.7 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Qwen3.8-27B Uncensored HauhauCS Aggressive (MTP GGUF)](#qwen38-27b-uncensored-hauhaucs-aggressive-mtp-gguf) | neural-model | 21.5 GB | 32 GB class | cpu, nvidia, amd, apple | apache-2.0 | active |
 | [Qwen4-35B-A3B abliterated-Strata](#qwen4-35b-a3b-abliterated-strata) | neural-model | 12 GB | ≤16 GB | cpu, nvidia, amd, apple | apache-2.0 | active |
 | [Qwen4-35B-A3B-Heretic-GGUF](#qwen4-35b-a3b-heretic-gguf) | neural-model | 16 GB | ≤16 GB | cpu, nvidia, amd, apple | apache-2.0 | active |
 | [Qwen4-35B-A3B-UNCENSORED-GGUF](#qwen4-35b-a3b-uncensored-gguf) | neural-model | 16 GB | ≤16 GB | cpu, nvidia, amd, apple | other | active |
@@ -151,8 +153,18 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **Weak at:** Footprint estimated from the base model's Q4.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
 - **Popularity:** 157 Hugging Face likes · 2,189,876 recent downloads · licence on record: apache-2.0
+
+### Huihui-Qwen3.8-27B-abliterated (GGUF)
+
+**neural-model** · by huihui-ai (community) · 27B params · needs about 20.2 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: apache-2.0 · released 2026-08 · active
+
+- **What it does:** Qwen3.8-27B with refusal behaviour reduced by abliteration, distributed as GGUF files at several quantization levels.
+- **Good at:** Local chat on requests the base model declines, at the same footprint as the base model at Q4_K.
+- **Weak at:** Abliteration can change behaviour beyond refusals, so output quality is not guaranteed to match the base model.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF)
 
 ### Inkling-2-Mini Uncensored (AtomicChat)
 
@@ -215,6 +227,16 @@ No trusted, independent audit service for uncensored builds exists: users must t
 - **Family** (as declared on Hugging Face): quantized from [DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP)
 - **Discussion:** [1](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/discussions/27) · [2](https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF/discussions/25)
 - **Popularity:** 1,879 Hugging Face likes · 1,942,947 recent downloads · licence on record: apache-2.0
+
+### Qwen3.8-27B Uncensored HauhauCS Aggressive (MTP GGUF)
+
+**neural-model** · by HauhauCS (community) · 27B params · needs about 21.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: apache-2.0 · released 2026-08 · active
+
+- **What it does:** An uncensored Qwen3.8-27B build in GGUF form, with a multi-token prediction variant among its files and several quantization levels.
+- **Good at:** Local use with fewer refusals at a size that fits a 24 GB GPU at Q4.
+- **Weak at:** Behaviour changes are made by the maker and are not documented in detail on the page. Check the file list before choosing a quantization.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF)
 
 ### Qwen4-35B-A3B abliterated-Strata
 

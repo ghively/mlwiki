@@ -24,7 +24,6 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 | [Depth Anything 3 (any-view mode)](#depth-anything-3-any-view-mode) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu, phone | Apache-2.0 (Small, Base); CC-BY-NC-4.0 (Large, Giant, Nested) | active |
 | [DVLT (Deja View Looping Transformer)](#dvlt-deja-view-looping-transformer) | neural-model | 2 GB | ≤16 GB | nvidia | NVIDIA OneWay Noncommercial licence for weights; code mostly Apache-2.0 | active |
 | [hloc (Hierarchical-Localization) with LightGlue](#hloc-hierarchical-localization-with-lightglue) | library | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
-| [HunyuanWorld-Mirror (WorldMirror)](#hunyuanworld-mirror-worldmirror) | neural-model | 8 GB | ≤16 GB | nvidia | Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) | active |
 | [LingBot-Map](#lingbot-map) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 (v1) | active |
 | [LingBot-Map 2.0 (base streaming)](#lingbot-map-20-base-streaming) | neural-model | 8 GB | ≤16 GB | nvidia | CC-BY-NC-4.0 | active |
 | [LoGeR](#loger) | neural-model | 6 GB | ≤16 GB | nvidia | no licence stated | active |
@@ -47,6 +46,7 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 | [DUSt3R](#dust3r) | neural-model | 4 GB | ≤16 GB | nvidia, apple | CC-BY-NC-SA 4.0 | superseded |
 | [Fast3R](#fast3r) | neural-model | 6 GB | ≤16 GB | nvidia | FAIR non-commercial (repo archived) | stale |
 | [GLOMAP (global SfM)](#glomap-global-sfm) | classical-method | 2 GB | ≤16 GB | cpu, nvidia | BSD-3-Clause | superseded |
+| [HunyuanWorld-Mirror (WorldMirror)](#hunyuanworld-mirror-worldmirror) | neural-model | 8 GB | ≤16 GB | nvidia | Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) | superseded |
 | [ORB-SLAM3](#orb-slam3) | classical-method | 1 GB | ≤16 GB | cpu | GPL-3.0 | stale |
 
 ## Entries
@@ -121,19 +121,6 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **What people say:** No community discussion linked yet.
 - **Links:** [Repo](https://github.com/cvg/Hierarchical-Localization)
 - **Popularity:** 4,280 GitHub stars · licence on record: Apache-2.0
-
-### HunyuanWorld-Mirror (WorldMirror)
-
-**neural-model** · by Tencent Hunyuan · 1.26B params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) · released 2025-10 · active
-
-- **What it does:** Universal feed-forward reconstruction that accepts optional priors (poses, intrinsics, depth) and outputs depth, normals, cameras and 3D Gaussians.
-- **Good at:** Many output types in one model; ICML 2026; popular on the Hub.
-- **Weak at:** Geographic exclusions in the licence.
-- **What people say:** Users report poor Gaussian splat output from the latest code, while the video output from the same run looks normal. One got it running on Windows with a small server-name and onnxruntime change, and a commenter says it is slower than alternatives but better suited to level-design meshes than a quick pinhole export. One user says loading their own intrinsics and extrinsics made results worse than no priors.
-- **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanWorld-Mirror) · [Repo](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) · [Paper](https://arxiv.org/abs/2510.10726)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=46403413) · [2](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/40) · [3](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/15) · [4](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/39)
-- **Popularity:** 1,240 GitHub stars · 275 Hugging Face likes · 3,618 recent downloads · licence on record: other
-- **How it works, from the project's page** (picked by a model, not rewritten): “It integrates diverse geometric priors (camera poses, calibrated intrinsics, depth maps) and simultaneously generates various 3D representations (point clouds, multi-view depths, camera parameters, surface normals, 3D Gaussians) in a single forward pass.” [source](https://huggingface.co/tencent/HunyuanWorld-Mirror)
 
 ### LingBot-Map
 
@@ -399,6 +386,19 @@ Permissively licensed feed-forward models are scarce (MapAnything-Apache, Pi3, L
 - **Research note (no link, unverified):** The repo's own notice says it has fully migrated to COLMAP.
 - **Links:** [Repo](https://github.com/colmap/glomap) · [Paper](https://arxiv.org/abs/2407.20219)
 - **Popularity:** 2,343 GitHub stars · licence on record: BSD-3-Clause
+
+### HunyuanWorld-Mirror (WorldMirror)
+
+**neural-model** · by Tencent Hunyuan · 1.26B params · needs about 8 GB of memory (estimate) · runs on nvidia · licence: Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea) · released 2025-10 · superseded
+
+- **What it does:** Universal feed-forward reconstruction that accepts optional priors (poses, intrinsics, depth) and outputs depth, normals, cameras and 3D Gaussians.
+- **Good at:** Many output types in one model; ICML 2026; popular on the Hub.
+- **Weak at:** Geographic exclusions in the licence.
+- **What people say:** Users report poor Gaussian splat output from the latest code, while the video output from the same run looks normal. One got it running on Windows with a small server-name and onnxruntime change, and a commenter says it is slower than alternatives but better suited to level-design meshes than a quick pinhole export. One user says loading their own intrinsics and extrinsics made results worse than no priors.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/HunyuanWorld-Mirror) · [Repo](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror) · [Paper](https://arxiv.org/abs/2510.10726)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=46403413) · [2](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/40) · [3](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/15) · [4](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/issues/39)
+- **Popularity:** 1,240 GitHub stars · 275 Hugging Face likes · 3,618 recent downloads · licence on record: other
+- **How it works, from the project's page** (picked by a model, not rewritten): “It integrates diverse geometric priors (camera poses, calibrated intrinsics, depth maps) and simultaneously generates various 3D representations (point clouds, multi-view depths, camera parameters, surface normals, 3D Gaussians) in a single forward pass.” [source](https://huggingface.co/tencent/HunyuanWorld-Mirror)
 
 ### ORB-SLAM3
 

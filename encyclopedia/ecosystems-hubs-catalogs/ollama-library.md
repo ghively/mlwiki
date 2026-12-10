@@ -1,6 +1,6 @@
 # Ollama library
 
-*Family: [Ecosystems, hubs & catalogs](README.md) · 27 entries · maturity: mature · researched 2026-12-02*
+*Family: [Ecosystems, hubs & catalogs](README.md) · 29 entries · maturity: mature · researched 2026-12-02*
 
 A curated registry of ready-to-run packaged models for the Ollama runtime, pulled with one command and served over a local REST and OpenAI-compatible API.
 
@@ -28,6 +28,7 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 | [functiongemma](#functiongemma) | neural-model | 0.3 GB | ≤16 GB | cpu, nvidia, apple, phone, browser | Gemma terms | active |
 | [gemma4 (E2B, E4B)](#gemma4-e2b-e4b) | neural-model | 5.2 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | active |
 | [glm-ocr](#glm-ocr) | neural-model | 1.8 GB | ≤16 GB | cpu, nvidia, apple, browser | MIT | active |
+| [gpt-oss (20B)](#gpt-oss-20b) | neural-model | 14 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [granite-embedding 30M](#granite-embedding-30m) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Laya (decision model)](#laya-decision-model) | neural-model | 0.85 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [LFM3 family (1.7B, VL-2B, Audio-2B, Omni-2B)](#lfm3-family-17b-vl-2b-audio-2b-omni-2b) | neural-model | 1.7 GB | ≤16 GB | cpu, nvidia, apple, phone | LFM Open License v1 | active |
@@ -40,6 +41,7 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 | [Ollama hf.co direct pull](#ollama-hfco-direct-pull) | tool-app | ? | ? | cpu, nvidia, amd, apple | Per model | active |
 | [qwen3-embedding](#qwen3-embedding) | neural-model | 0.7 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [qwen3.5 small sizes (0.8B-9B)](#qwen35-small-sizes-08b-9b) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, apple, phone, browser | Apache-2.0 | active |
+| [Qwen3.6 (35B-A3B)](#qwen36-35b-a3b) | neural-model | 26.6 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [strands-decider](#strands-decider) | neural-model | 2 GB | ≤16 GB | apple | Apache-2.0 | active |
 | [translategemma](#translategemma) | neural-model | 3.3 GB | ≤16 GB | cpu, nvidia, apple | Gemma terms (gated on the Hub) | active |
 | [moondream (v2)](#moondream-v2) | neural-model | 1.7 GB | ≤16 GB | cpu, nvidia, apple, phone | Apache-2.0 | stale |
@@ -182,6 +184,18 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **How it works, from the project's page** (picked by a model, not rewritten): “GLM-OCR is a multimodal OCR model for complex document understanding, built on the GLM-V encoder–decoder architecture.” “The model integrates the CogViT visual encoder pre-trained on large-scale image–text data, a lightweight cross-modal connector with efficient token downsampling, and a GLM-0.5B language decoder.” [source](https://huggingface.co/zai-org/GLM-OCR)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “Note that the SDK is currently designed for document parsing tasks only.” [source](https://huggingface.co/zai-org/GLM-OCR)
 
+### gpt-oss (20B)
+
+**neural-model** · by OpenAI · 20B (mixture of experts, about 3.6B active) params · needs about 14 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-08 · active
+
+- **What it does:** Open-weight mixture-of-experts reasoning and general chat model from OpenAI, published as a 20B variant that can be pulled from the Ollama library. The Hugging Face repository lists the weights as MXFP4 quantized safetensors under Apache-2.0.
+- **Good at:** General chat, step-by-step reasoning and tool use at a small active parameter count per token.
+- **Weak at:** The full set of weights must fit in memory even though only a fraction is active per token.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/openai/gpt-oss-20b) · [Paper](https://arxiv.org/abs/2508.10925) · [Home](https://ollama.com/library/gpt-oss)
+- **Family** (as declared on Hugging Face): others here built on it: [gpt-oss-safeguard-20b](../agents-safety/safety-and-content-moderation-guards.md#gpt-oss-safeguard-20b)
+- **Popularity:** 5,270 Hugging Face likes · 5,330,788 recent downloads · licence on record: apache-2.0
+
 ### granite-embedding 30M
 
 **neural-model** · by IBM · 30M and 278M params · needs about 0.1 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2024-12 · maintained
@@ -315,7 +329,7 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **Weak at:** The default 'latest' tag is the 8B at 4.7 GB.
 - **What people say:** People mostly mention the small 0.6B model as a go-to local embedder for RAG and semantic search, often run via llama.cpp or MLX and stored in SQLite or Postgres with pgvector, sometimes paired with a Qwen reranker or hybrid lexical search. The 4B is also run locally, with one user noting it works on an older 8 GB GPU at a decent fraction of a bigger card's speed, and the long context window is cited as making chunking easier.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [Home](https://ollama.com/library/qwen3-embedding)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#skill-venus-embedding-06b)
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50058950) · [2](https://news.ycombinator.com/item?id=47619455) · [3](https://news.ycombinator.com/item?id=47585050) · [4](https://news.ycombinator.com/item?id=48841008) · [5](https://news.ycombinator.com/item?id=49740803) · [6](https://news.ycombinator.com/item?id=49739903)
 - **Popularity:** 1,304 Hugging Face likes · 5,503,110 recent downloads · licence on record: apache-2.0
 
@@ -332,6 +346,18 @@ The registry has no filter for 'fits 16 GB', packaging lags upstream for new arc
 - **Discussion:** [1](https://github.com/mlc-ai/web-llm/issues/778)
 - **Popularity:** 1,276 Hugging Face likes · 3,014,678 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=48557626)
+
+### Qwen3.6 (35B-A3B)
+
+**neural-model** · by Alibaba Qwen · 35B (mixture of experts, about 3B active) params · needs about 26.6 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-04 · active
+
+- **What it does:** Open-weight mixture-of-experts model from the Qwen family, offered in the Ollama library as a 35B tag. The Hugging Face repository is tagged image-text-to-text under Apache-2.0.
+- **Good at:** General chat, coding and long-context work with a small active parameter count per token.
+- **Weak at:** A Q4 quantization is around 22 GB of files, so it needs a machine with roughly 28 GB of memory or more for comfortable use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Home](https://ollama.com/library/qwen3.6)
+- **Family** (as declared on Hugging Face): others here built on it: [MemT-1.0 (Nano, Flash, Pro; and Strata GGUF)](../agents-safety/memory-extraction-and-query-expansion.md#memt-10-nano-flash-pro-and-strata-gguf), [Huihui-Qwen3.6-35B-A3B-abliterated (MTP GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#huihui-qwen36-35b-a3b-abliterated-mtp-gguf), [Fine-tuned small grammar LLMs (LFM2-700M, SmolLM2-135M, Qwen3.5-0.8B proofreaders, Qwen3.6 grammar distill)](../documents-text/spelling-and-grammar-checking.md#fine-tuned-small-grammar-llms-lfm2-700m-smollm2-135m-qwen35-08b-proofreaders-qwen36-grammar-distill), [Qwen3.6-35B-A3B (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Popularity:** 3,182 Hugging Face likes · 2,994,542 recent downloads · licence on record: apache-2.0
 
 ### strands-decider
 

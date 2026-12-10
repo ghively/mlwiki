@@ -1,6 +1,6 @@
 # Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 
-*Family: [Robotics, games & simulation](README.md) · 13 entries · maturity: mature · researched 2026-12-02*
+*Family: [Robotics, games & simulation](README.md) · 14 entries · maturity: mature · researched 2026-12-10*
 
 Classical solvers and libraries that compute collision-free robot motions, inverse kinematics, trajectories and optimal control, with no learned model.
 
@@ -29,6 +29,7 @@ Learned planners are research-only and rarely beat classical solvers in practice
 | [OMPL (Open Motion Planning Library)](#ompl-open-motion-planning-library) | library | 0.5 GB | ≤16 GB | cpu | BSD-3-Clause | active |
 | [Pinocchio](#pinocchio) | library | 0.5 GB | ≤16 GB | cpu | BSD-2-Clause | active |
 | [PyRoki and mink](#pyroki-and-mink) | library | 1 GB | ≤16 GB | cpu, nvidia | MIT (PyRoki), Apache-2.0 (mink) | active |
+| [RoboPlan](#roboplan) | library | ? | ? | cpu | MIT | active |
 | [Ruckig](#ruckig) | library | 0.1 GB | ≤16 GB | cpu, mcu | MIT (community version) | active |
 | [VAMP (Vector-Accelerated Motion Planning)](#vamp-vector-accelerated-motion-planning) | library | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | active |
 
@@ -174,6 +175,16 @@ Learned planners are research-only and rarely beat classical solvers in practice
 - **Popularity:** 1,828 GitHub stars · licence on record: MIT
 - **How it works, from the project's page** (picked by a model, not rewritten): “PyRoki is a modular, extensible, and cross-platform toolkit for kinematic optimization, all in Python.” [source](https://github.com/chungmin99/pyroki)
 - **Discussions that name it:** [1](https://github.com/chungmin99/pyroki/issues/12) · [2](https://github.com/chungmin99/pyroki/pull/66)
+
+### RoboPlan
+
+**library** · by Open Planning (open-planning project) · memory need unknown · runs on cpu · licence: MIT · released 2026-07 · active
+
+- **What it does:** A robot motion planning library built on Pinocchio, distributed as a Python package and as a ROS package. Its ROS index entry marks it as an experimental repository with breaking changes expected before version 1.0.
+- **Good at:** Kinematics-based motion planning on top of the Pinocchio model representation, installable from PyPI.
+- **Weak at:** Young project with frequent version changes; little independent use is visible in the sources checked.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://index.ros.org/p/roboplan/)
 
 ### Ruckig
 

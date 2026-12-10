@@ -3343,7 +3343,7 @@
      ],
      "licence": "Tencent HunyuanWorld-Mirror Community Licence (not valid in the EU, UK and South Korea)",
      "released": "2025-10",
-     "status": "active",
+     "status": "superseded",
      "does": "Universal feed-forward reconstruction that accepts optional priors (poses, intrinsics, depth) and outputs depth, normals, cameras and 3D Gaussians.",
      "good_at": "Many output types in one model; ICML 2026; popular on the Hub.",
      "weak_at": "Geographic exclusions in the licence.",

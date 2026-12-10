@@ -1,6 +1,6 @@
 # Subject-driven and multi-reference image generation (UNO, USO, DreamO)
 
-*Family: [Generation: image, 3D & animation](README.md) · 11 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Generation: image, 3D & animation](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-10*
 
 Models that take one or more reference images of a subject, character, product or style and generate new images that keep it consistent, usually without per-subject training.
 
@@ -21,6 +21,7 @@ No fully open, small (under 8 GB) multi-reference model with strong identity fid
 | [DreamO (on FLUX.1-dev bf16)](#dreamo-on-flux1-dev-bf16) | neural-model | 24 GB | 32 GB class | nvidia | Apache-2.0 (base model non-commercial) | active |
 | [FLUX.1 Kontext dev](#flux1-kontext-dev) | neural-model | 12 GB | ≤16 GB | nvidia, apple | FLUX.1-dev non-commercial licence, gated | maintained |
 | [FLUX.2 klein 4B](#flux2-klein-4b) | neural-model | 13 GB | ≤16 GB | nvidia, apple | Apache-2.0 (4B); the 9B model uses a FLUX non-commercial licence | active |
+| [FLUX.2 klein 9B Consistency LoRA](#flux2-klein-9b-consistency-lora) | neural-model | 12 GB | ≤16 GB | nvidia | Apache-2.0 for the LoRA; the FLUX.2 klein 9B base uses the FLUX Non-Commercial License | active |
 | [OminiControl](#ominicontrol) | neural-model | ? | ? | nvidia | Apache-2.0 | maintained |
 | [OmniGen2](#omnigen2) | neural-model | 8 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
 | [Qwen-Image-Edit 2509 / 2511](#qwen-image-edit-2509--2511) | neural-model | 14 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
@@ -72,6 +73,16 @@ No fully open, small (under 8 GB) multi-reference model with strong identity fid
 - **When to use it, from the project's page** (picked by a model, not rewritten): “Built for applications that require real-time image generation without sacrificing quality, and runs on consumer hardware, with as little as 13GB VRAM.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **When not to use it, from the project's page** (picked by a model, not rewritten): “While the model can output text, text rendered may be inaccurate or subject to distortion.” [source](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=46689032)
+
+### FLUX.2 klein 9B Consistency LoRA
+
+**neural-model** · by dx8152 · LoRA on the 9B FLUX.2 klein base (about 0.33 GB file) params · needs about 12 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 for the LoRA; the FLUX.2 klein 9B base uses the FLUX Non-Commercial License · released 2026-03 · active
+
+- **What it does:** A LoRA for FLUX.2 klein 9B that improves consistency of a subject's appearance across generations and edits, without extra trigger words.
+- **Good at:** Keeping a subject consistent in edit and generation workflows without prompt cue words.
+- **Weak at:** The maker's notes list earlier issues with colour cast and oversaturation that a later version addressed. Check the base model licence before commercial use.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/dx8152/Flux2-Klein-9B-Consistency)
 
 ### OminiControl
 

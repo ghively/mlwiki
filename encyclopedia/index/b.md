@@ -1,6 +1,6 @@
 # B
 
-306 entries. [All letters](../INDEX.md) · [families](../README.md)
+307 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [B-SOiD](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#b-soid) — Lab animal pose and behaviour tracking
 - [Baal (Bayesian active learning)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#baal-bayesian-active-learning) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
@@ -65,8 +65,8 @@
 - [Beat-Transformer](../speech-audio/beat-tempo-and-downbeat-tracking.md#beat-transformer) — Beat, tempo and downbeat tracking
 - [BeatNet](../speech-audio/beat-tempo-and-downbeat-tracking.md#beatnet) — Beat, tempo and downbeat tracking
 - [Beatrice 2](../speech-audio/voice-and-singing-conversion.md#beatrice-2) — Voice and singing conversion
-- [BEATs](../speech-audio/sound-event-tagging.md#beats) — Sound-event tagging
 - [BEATs](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#beats) — Music and audio embeddings / similarity
+- [BEATs](../speech-audio/sound-event-tagging.md#beats) — Sound-event tagging
 - [BEATs audio embeddings](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#beats-audio-embeddings) — Machine sound anomaly on microcontrollers
 - [Beatstoch](../generation-video-music-sound/drum-pattern-generation.md#beatstoch) — Drum pattern generation
 - [BeeAI Framework](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#beeai-framework) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
@@ -161,14 +161,15 @@
 - [BioCLIP 2 ONNX conversion with iNaturalist embeddings](../science-bio-medical/species-identification-photos-all-taxa.md#bioclip-2-onnx-conversion-with-inaturalist-embeddings) — Species identification (photos, all taxa)
 - [BioCLIP 2.5 Huge](../science-bio-medical/species-identification-photos-all-taxa.md#bioclip-25-huge) — Species identification (photos, all taxa)
 - [BioEmu](../science-bio-medical/protein-language-models.md#bioemu) — Protein language models
+- [BioEmu-2](../science-bio-medical/protein-structure-and-complex-prediction.md#bioemu-2) — Protein structure and complex prediction
 - [BioGPT](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#biogpt) — Clinical and biomedical text NLP, including de-identification
 - [BioLingual](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#biolingual) — Underwater and marine passive acoustic monitoring
 - [BioMassters winning solutions](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#biomassters-winning-solutions) — Canopy height and above-ground biomass estimation
 - [BiomedBERT (PubMedBERT) and Bio_ClinicalBERT](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#biomedbert-pubmedbert-and-bio_clinicalbert) — Multiple-choice and fill-mask (BERT-era tasks)
 - [BiomedBERT (PubMedBERT) base](../science-bio-medical/clinical-and-biomedical-text-nlp-including-de-identification.md#biomedbert-pubmedbert-base) — Clinical and biomedical text NLP, including de-identification
 - [BioMedBERT Hash Nano (embeddings, ColBERT)](../tiny-tinyml-on-device/hash-embeddings.md#biomedbert-hash-nano-embeddings-colbert) — Hash embeddings
-- [BiomedCLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#biomedclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [BiomedCLIP](../science-bio-medical/medical-imaging-zero-shot.md#biomedclip) — Medical imaging zero-shot
+- [BiomedCLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#biomedclip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [BiomedParse](../science-bio-medical/medical-image-segmentation.md#biomedparse) — Medical image segmentation
 - [BiomedParse](../science-bio-medical/medical-imaging-zero-shot.md#biomedparse) — Medical imaging zero-shot
 - [BioMistral-7B](../mid-size-single-job-llms/medical-llms.md#biomistral-7b) — Medical LLMs
@@ -223,10 +224,10 @@
 - [BM25 (bm25s, rank_bm25, Lucene-family)](../tiny-tinyml-on-device/tiny-rerankers.md#bm25-bm25s-rank_bm25-lucene-family) — Tiny rerankers
 - [bm25 (Rust crate)](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#bm25-rust-crate) — Classic keyword search ranking (BM25)
 - [BM25 or embedding sentence selection (classical pruning)](../documents-text/prompt-compression-and-context-pruning.md#bm25-or-embedding-sentence-selection-classical-pruning) — Prompt compression and context pruning
-- [BM25S](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#bm25s) — Classic keyword search ranking (BM25)
 - [bm25s](../retrieval-embeddings/hybrid-search-fusion.md#bm25s) — Hybrid search fusion
 - [bm25s](../retrieval-embeddings/learned-sparse-and-lexical-retrieval.md#bm25s) — Learned sparse and lexical retrieval
 - [bm25s](../retrieval-embeddings/sparse-retrieval-encoders.md#bm25s) — Sparse retrieval encoders
+- [BM25S](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#bm25s) — Classic keyword search ranking (BM25)
 - [BM3D](../long-tail-domains/image-denoise-and-low-light-enhancement.md#bm3d) — Image denoise and low-light enhancement
 - [BM42](../retrieval-embeddings/sparse-retrieval-encoders.md#bm42) — Sparse retrieval encoders
 - [Bogofilter](../security-ops/mail-spam-filtering-in-server.md#bogofilter) — Mail spam filtering (in-server)
@@ -266,8 +267,8 @@
 - [Braindecode](../science-bio-medical/eeg-and-brain-computer-interface-models.md#braindecode) — EEG and brain-computer-interface models
 - [Braindecode](../science-bio-medical/biosignals-sleep-ecg-ppg.md#braindecode) — Biosignals: sleep, ECG, PPG
 - [BrainFlow](../science-bio-medical/eeg-and-brain-computer-interface-models.md#brainflow) — EEG and brain-computer-interface models
-- [Brax](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#brax) — Reinforcement learning (agents that learn by trial and error)
 - [Brax](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#brax) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)
+- [Brax](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#brax) — Reinforcement learning (agents that learn by trial and error)
 - [Breeze TTS 2](../speech-audio/voice-cloning-and-expressive-speech.md#breeze-tts-2) — Voice cloning and expressive speech
 - [Brevitas](../tiny-tinyml-on-device/fpga-machine-learning-compilers-hls4ml-finn-brevitas.md#brevitas) — FPGA machine-learning compilers (hls4ml, FINN, Brevitas)
 - [Brevitas and QKeras (quantisation-aware training)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#brevitas-and-qkeras-quantisation-aware-training) — Microcontroller model compilers and quantisers
@@ -296,8 +297,8 @@
 - [BunkaTopics](../time-series-tabular-classic-ml/topic-modelling.md#bunkatopics) — Topic modelling
 - [BunkerWeb](../security-ops/bot-and-scraper-defence.md#bunkerweb) — Bot and scraper defence
 - [bupaR (bupaverse)](../time-series-tabular-classic-ml/process-mining-pm4py.md#bupar-bupaverse) — Process mining (pm4py)
-- [Burn](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#burn) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Burn](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#burn) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
+- [Burn](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#burn) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Burrows Delta and character n-gram classifiers](../documents-text/authorship-attribution-and-stylometry.md#burrows-delta-and-character-n-gram-classifiers) — Authorship attribution and stylometry
 - [business-rules (Venmo)](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#business-rules-venmo) — Rule engines and expert systems
 - [Buster](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#buster) — CAPTCHA and visual-challenge solving (threat model beside bot defence)

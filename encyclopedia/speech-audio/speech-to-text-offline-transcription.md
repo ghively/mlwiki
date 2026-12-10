@@ -1,6 +1,6 @@
 # Speech-to-text (offline transcription)
 
-*Family: [Speech & audio](README.md) · 45 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Speech & audio](README.md) · 46 entries · maturity: moving-fast · researched 2026-12-10*
 
 Turns recorded speech into text with punctuation and timestamps, running fully on local hardware.
 
@@ -22,7 +22,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 | [Canary 180M Flash](#canary-180m-flash) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia | CC-BY-4.0 | active |
 | [Canary 1B v2](#canary-1b-v2) | neural-model | 3 GB | ≤16 GB | nvidia, cpu | CC-BY-4.0 | maintained |
 | [Canary-Qwen 2.5B](#canary-qwen-25b) | neural-model | 6 GB | ≤16 GB | nvidia | CC-BY-4.0 | maintained |
-| [Cohere Transcribe 03-2026](#cohere-transcribe-03-2026) | neural-model | 5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (gated: accept terms on Hugging Face) | active |
+| [Cohere Transcribe 2 (2B)](#cohere-transcribe-2-2b) | neural-model | 5.2 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [CrisperWhisper 2.0](#crisperwhisper-20) | neural-model | 4 GB | ≤16 GB | nvidia, cpu | other (check card; the original CrisperWhisper was non-commercial) | active |
 | [distil-whisper large-v3.5](#distil-whisper-large-v35) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | MIT | maintained |
 | [Dolphin (DataoceanAI)](#dolphin-dataoceanai) | neural-model | 1 GB | ≤16 GB | cpu, nvidia, browser | Apache-2.0 (per the ONNX community card) | active |
@@ -61,6 +61,7 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 | [whisper.cpp](#whispercpp) | library | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser | MIT | active |
 | [WhisperX](#whisperx) | library | 4 GB | ≤16 GB | cpu, nvidia | BSD-2-Clause | maintained |
 | [Whistle](#whistle) | neural-model | 0.1 GB | ≤16 GB | cpu, phone, browser, apple | Apache-2.0 | active |
+| [Cohere Transcribe 03-2026](#cohere-transcribe-03-2026) | neural-model | 5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 (gated: accept terms on Hugging Face) | superseded |
 | [Kaldi](#kaldi) | classical-method | 0.5 GB | ≤16 GB | cpu | Apache-2.0 | stale |
 | [Lite-Whisper](#lite-whisper) | neural-model | 1.5 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | stale |
 
@@ -115,17 +116,15 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **Family** (as declared on Hugging Face): fine-tuned from [Qwen3-1.7B](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#qwen3-17b)
 - **Popularity:** 470 Hugging Face likes · 27,932 recent downloads · licence on record: cc-by-4.0
 
-### Cohere Transcribe 03-2026
+### Cohere Transcribe 2 (2B)
 
-**neural-model** · by Cohere Labs · 2.07B params · needs about 5 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 (gated: accept terms on Hugging Face) · released 2026-03 · active
+**neural-model** · by Cohere and Cohere Labs · 2B params · needs about 5.2 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-12 · active
 
-- **What it does:** A 14-language transcriber with weights under Apache-2.0 that you can download once you accept the access terms; Arabic-specific and WebGPU builds exist.
-- **Good at:** General multilingual transcription; popular (millions of downloads) and supported in dictation apps.
-- **Weak at:** Gated download; custom code on the card; smaller language list than Whisper.
-- **What people say:** Dictation-app makers list it alongside Parakeet and Whisper as a supported engine.
-- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)
-- **Discussion:** [1](https://news.ycombinator.com/item?id=49712720)
-- **Popularity:** 1,261 Hugging Face likes · 78,347 recent downloads · licence on record: apache-2.0
+- **What it does:** An open-weight speech recognition model for 14 languages. It adds word-level timestamps, spoken-language detection and a choice between verbatim and clean transcripts, and it succeeds the 03-2026 release. A 450M sibling, Cohere Transcribe 2 Nano, is published alongside it.
+- **Good at:** Word-level timestamps and language detection on top of offline transcription, in the 14 listed languages.
+- **Weak at:** Only the 14 languages in the model card are covered, and the card does not describe behaviour on other languages.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-2.0)
 
 ### CrisperWhisper 2.0
 
@@ -598,6 +597,18 @@ No open model both matches Whisper's 99-language breadth and avoids its silence 
 - **Links:** [Hugging Face](https://huggingface.co/Cactus-Compute/whistle) · [Repo](https://github.com/cactus-compute/cactus)
 - **Discussion:** [1](https://notes.nicolasdeville.com/ai/cactus-whistle) · [2](https://runtimewire.com/article/cactus-whistle-16-9mb-local-speech-model) · [3](https://andrew.ooo/answers/cactus-whistle-vs-whisper-base-vs-moonshine-tiny-on-device-speech-to-text-2026/)
 - **Popularity:** 15,050 GitHub stars · 551 Hugging Face likes · 80,200 recent downloads · licence on record: apache-2.0
+
+### Cohere Transcribe 03-2026
+
+**neural-model** · by Cohere Labs · 2.07B params · needs about 5 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 (gated: accept terms on Hugging Face) · released 2026-03 · superseded
+
+- **What it does:** A 14-language transcriber with weights under Apache-2.0 that you can download once you accept the access terms; Arabic-specific and WebGPU builds exist.
+- **Good at:** General multilingual transcription; popular (millions of downloads) and supported in dictation apps.
+- **Weak at:** Gated download; custom code on the card; smaller language list than Whisper.
+- **What people say:** Dictation-app makers list it alongside Parakeet and Whisper as a supported engine.
+- **Links:** [Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026)
+- **Discussion:** [1](https://news.ycombinator.com/item?id=49712720)
+- **Popularity:** 1,261 Hugging Face likes · 78,347 recent downloads · licence on record: apache-2.0
 
 ### Kaldi
 

@@ -1,0 +1,64 @@
+{
+ "chunk": "fresh-ecosystems--hubs---catalogs",
+ "family": "Ecosystems, hubs & catalogs",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "Ollama library",
+   "entries": [
+    {
+     "name": "gpt-oss (20B)",
+     "org": "OpenAI",
+     "kind": "neural-model",
+     "params": "20B (mixture of experts, about 3.6B active)",
+     "footprint_gb": 14,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-08",
+     "status": "active",
+     "does": "Open-weight mixture-of-experts reasoning and general chat model from OpenAI, published as a 20B variant that can be pulled from the Ollama library. The Hugging Face repository lists the weights as MXFP4 quantized safetensors under Apache-2.0.",
+     "good_at": "General chat, step-by-step reasoning and tool use at a small active parameter count per token.",
+     "weak_at": "The full set of weights must fit in memory even though only a fraction is active per token.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/openai/gpt-oss-20b",
+      "paper": "https://arxiv.org/abs/2508.10925",
+      "home": "https://ollama.com/library/gpt-oss"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qwen3.6 (35B-A3B)",
+     "org": "Alibaba Qwen",
+     "kind": "neural-model",
+     "params": "35B (mixture of experts, about 3B active)",
+     "footprint_gb": 26.6,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2026-04",
+     "status": "active",
+     "does": "Open-weight mixture-of-experts model from the Qwen family, offered in the Ollama library as a 35B tag. The Hugging Face repository is tagged image-text-to-text under Apache-2.0.",
+     "good_at": "General chat, coding and long-context work with a small active parameter count per token.",
+     "weak_at": "A Q4 quantization is around 22 GB of files, so it needs a machine with roughly 28 GB of memory or more for comfortable use.",
+     "people_say": "",
+     "links": {
+      "hf": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "home": "https://ollama.com/library/qwen3.6"
+     },
+     "community_links": []
+    }
+   ],
+   "watch": []
+  }
+ ]
+}

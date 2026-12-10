@@ -1,6 +1,6 @@
 # Object detection
 
-*Family: [Vision](README.md) · 25 entries · maturity: mature · researched 2026-12-02*
+*Family: [Vision](README.md) · 26 entries · maturity: mature · researched 2026-12-10*
 
 Find and box every instance of a fixed set of object classes (people, cars, your custom classes) in an image or video frame.
 
@@ -33,6 +33,7 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 | [SAHI (sliced inference) and Roboflow supervision](#sahi-sliced-inference-and-roboflow-supervision) | library | 0.2 GB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [torchvision detection models (Faster R-CNN, RetinaNet, SSDlite)](#torchvision-detection-models-faster-r-cnn-retinanet-ssdlite) | library | 0.2 GB | ≤16 GB | cpu, nvidia, apple | BSD-3-Clause | maintained |
 | [Ultralytics YOLO26, YOLO11, YOLOv8 (and YOLOv5)](#ultralytics-yolo26-yolo11-yolov8-and-yolov5) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser, npu | AGPL-3.0 (open source copyleft); commercial use needs an Ultralytics Enterprise License | active |
+| [WildDet3D](#wilddet3d) | neural-model | 2.9 GB | ≤16 GB | nvidia, cpu | SAM licence (custom, see model card) | active |
 | [YOLOv10 and YOLOv12 (academic forks)](#yolov10-and-yolov12-academic-forks) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple | AGPL-3.0 | maintained |
 | [YOLOv13](#yolov13) | neural-model | 0.2 GB | ≤16 GB | nvidia, cpu | AGPL-3.0 | maintained |
 | [YOLOX (nano, tiny, S, M, L, X)](#yolox-nano-tiny-s-m-l-x) | neural-model | 0.1 GB | ≤16 GB | cpu, nvidia, phone, npu | Apache-2.0 | maintained |
@@ -231,6 +232,16 @@ A permissively licensed nano-size (under 3M parameters) transformer or CNN detec
 - **Discussion:** [1](https://news.ycombinator.com/item?id=48639165) · [2](https://news.ycombinator.com/item?id=48639434)
 - **Popularity:** 63,976 GitHub stars · 284 Hugging Face likes · 29,060 recent downloads · licence on record: agpl-3.0
 - **Discussions that name it:** [1](https://github.com/ultralytics/ultralytics/issues/1429) · [2](https://github.com/ultralytics/ultralytics/issues/3432)
+
+### WildDet3D
+
+**neural-model** · by Allen Institute for AI (Ai2) · about 1.2B params · needs about 2.9 GB of memory (estimate) · runs on nvidia, cpu · licence: SAM licence (custom, see model card) · released 2026-04 · active
+
+- **What it does:** A promptable monocular 3D object detector. It takes one RGB image with camera intrinsics and a text, box or point prompt, and returns 3D boxes for the objects it finds.
+- **Good at:** Open-vocabulary 3D boxes from a single photo, with a depth backend included in the release.
+- **Weak at:** Needs camera intrinsics as input. The licence is custom, not a standard open-source one. The footprint is estimated from the stated parameter count.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/allenai/WildDet3D)
 
 ### YOLOv10 and YOLOv12 (academic forks)
 

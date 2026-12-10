@@ -1,6 +1,6 @@
 # Alternative architectures: continuous-time, spiking, state-space and liquid networks
 
-*Family: [Neural networks and graph learning](README.md) · 10 entries · maturity: early · researched 2026-12-03*
+*Family: [Neural networks and graph learning](README.md) · 12 entries · maturity: early · researched 2026-12-10*
 
 Neural network designs that depart from the usual stack of layers: ones built on differential equations, spikes, state-space recurrences or symmetry.
 
@@ -19,7 +19,9 @@ Tooling, pretrained weights and community experience are thinner than for mainst
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [Diffrax](#diffrax) | library | 2 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | active |
+| [Falcon-H1R-7B](#falcon-h1r-7b) | neural-model | 18.2 GB | 32 GB class | nvidia, amd, apple, cpu | Falcon-LLM License (custom, see model card) | active |
 | [Mamba (state-space models)](#mamba-state-space-models) | library | 4 GB | ≤16 GB | nvidia | Apache-2.0 | active |
+| [Mamba-3 (state-space language models, 187M to 1.5B)](#mamba-3-state-space-language-models-187m-to-15b) | neural-model | 3.6 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
 | [Norse](#norse) | library | 2 GB | ≤16 GB | cpu, nvidia | LGPL-3.0 | active |
 | [RWKV](#rwkv) | library | 8 GB | ≤16 GB | cpu, nvidia, amd | Apache-2.0 | active |
 | [torchdiffeq (neural ODEs)](#torchdiffeq-neural-odes) | library | 2 GB | ≤16 GB | cpu, nvidia | MIT | maintained |
@@ -42,6 +44,16 @@ Tooling, pretrained weights and community experience are thinner than for mainst
 - **Popularity:** 2,137 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=42669775) · [2](https://news.ycombinator.com/item?id=41525716)
 
+### Falcon-H1R-7B
+
+**neural-model** · by Technology Innovation Institute (TII) · 7B params · needs about 18.2 GB of memory (estimate) · runs on nvidia, amd, apple, cpu · licence: Falcon-LLM License (custom, see model card) · released 2025-10 · active
+
+- **What it does:** A reasoning-tuned variant of Falcon-H1-7B, a hybrid decoder that combines Transformer attention layers with Mamba2 state-space blocks. It was trained with cold-start supervised fine-tuning on long reasoning traces followed by GRPO reinforcement learning.
+- **Good at:** Long chain-of-thought reasoning in a model whose hybrid design keeps some sequence-length costs lower than an all-attention model of the same size.
+- **Weak at:** The licence is custom rather than a standard open-source licence, so read its terms before commercial use. Running it needs transformers, vLLM or SGLang, or a GGUF conversion for llama.cpp-style runtimes.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-H1R-7B) · [Paper](https://arxiv.org/abs/2601.02346)
+
 ### Mamba (state-space models)
 
 **library** · by state-spaces · needs about 4 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2023-12 · active
@@ -52,6 +64,16 @@ Tooling, pretrained weights and community experience are thinner than for mainst
 - **Links:** [Repo](https://github.com/state-spaces/mamba)
 - **Popularity:** 19,034 GitHub stars · licence on record: Apache-2.0
 - **Discussions that name it:** [1](https://github.com/state-spaces/mamba/issues/55) · [2](https://github.com/state-spaces/mamba/issues/169)
+
+### Mamba-3 (state-space language models, 187M to 1.5B)
+
+**neural-model** · by state-spaces (Mamba authors) · 1.5B params · needs about 3.6 GB of memory (estimate) · runs on nvidia, cpu · licence: Apache-2.0 · released 2026-07 · active
+
+- **What it does:** A pretrained causal language model family whose blocks use the Mamba-3 state-space mixer with a gated MLP and no attention layers. Checkpoints in several sizes are published under the state-spaces organisation on Hugging Face, in SISO and MIMO variants.
+- **Good at:** Linear-time sequence processing without a growing attention cache, so memory use stays flat as the context grows.
+- **Weak at:** Needs the mamba_ssm package with CUDA kernels for practical speed. The model card says the repository is currently private and that access needs a Hugging Face login. The published context length is 2,048 tokens.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/state-spaces/mamba3-siso-1.5b) · [Paper](https://arxiv.org/abs/2603.15569)
 
 ### Norse
 

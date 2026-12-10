@@ -1,6 +1,6 @@
 # Ecosystems, hubs & catalogs
 
-30 categories · 434 entries · [all families](../README.md)
+30 categories · 436 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | [ModelScope](modelscope.md) | 18 | mature | Alibaba's model hub and Python toolchain, with about 300 thousand models, deep coverage of Chinese speech, vision and diffusion models, and mirrors of many Hugging Face GGUF repos. |
 | [Kaggle Models](kaggle-models.md) | 16 | mature | Google-run model catalog inside Kaggle that inherited TensorFlow Hub, hosts Google research and Gemma releases, and downloads through the kagglehub Python package. |
 | [Civitai](civitai.md) | 13 | moving-fast | A community hub for image-generation checkpoints, LoRAs, embeddings, upscalers and detectors, with a public REST API and an on-site generator. |
-| [Ollama library](ollama-library.md) | 27 | mature | A curated registry of ready-to-run packaged models for the Ollama runtime, pulled with one command and served over a local REST and OpenAI-compatible API. |
+| [Ollama library](ollama-library.md) | 29 | mature | A curated registry of ready-to-run packaged models for the Ollama runtime, pulled with one command and served over a local REST and OpenAI-compatible API. |
 | [LM Studio catalog](lm-studio-catalog.md) | 15 | mature | The curated model browser inside the LM Studio desktop app, plus a public lmstudio.ai/models page of staff-picked GGUF and MLX builds with capability tags. |
 | [Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)](browser-runtimes-webllm-transformers-js-litert-lm.md) | 16 | moving-fast | Libraries that run models inside a web page (WebGPU or WebAssembly) or in an Android or iOS app with no server. |
 | [Vendor model zoos and edge-device catalogs](vendor-model-zoos-and-edge-device-catalogs.md) | 11 | moving-fast | Collections of pre-trained models that a chip or board vendor has converted, tested and documented for its own neural accelerator or microcontroller, so developers can start from a known-good file. |

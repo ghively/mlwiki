@@ -1,9 +1,10 @@
 # Time series, tabular & classic ML
 
-47 categories · 825 entries · [all families](../README.md)
+47 categories · 826 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
+| [Time-series foundation models (zero-shot forecasting)](time-series-foundation-models-zero-shot-forecasting.md) | 33 | moving-fast | Pretrained models that forecast a new time series directly from its history, with no training on your data, usually returning quantile (probabilistic) forecasts. |
 | [General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)](general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md) | 18 | mature | Ready-made implementations of the standard non-deep learning algorithms (linear models, SVMs, trees, k-NN, clustering, pipelines) that train on a laptop CPU in seconds to minutes. |
 | [Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)](gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md) | 17 | mature | Fits probabilistic surrogate models (Gaussian processes, random forests, tree-structured estimators) to expensive experiments and chooses the next setting to try, for tuning models or any costly black-box function. |
 | [Probabilistic programming and Bayesian modelling (PyMC, Stan, NumPyro)](probabilistic-programming-and-bayesian-modelling-pymc-stan-numpyro.md) | 18 | mature | Lets you write a statistical model as code (priors, likelihood, hierarchy) and then draws samples or approximates the posterior automatically, giving full uncertainty on every parameter. |
@@ -33,7 +34,6 @@
 | [Record linkage and entity resolution (Splink, dedupe, recordlinkage)](record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md) | 10 | mature | Finds records that refer to the same real-world person, company or product across messy tables, and merges duplicates without a shared ID. |
 | [Automated feature engineering (featuretools, tsfresh)](automated-feature-engineering-featuretools-tsfresh.md) | 10 | mature | Automatically builds many candidate input columns from raw tables or time series (aggregates, ratios, statistical summaries) and keeps the useful ones, so a model needs less hand-made feature work. |
 | [Classic statistical forecasting (ARIMA, ETS, Theta)](classic-statistical-forecasting-arima-ets-theta.md) | 25 | mature | Forecasts a time series from its own past using fitted statistical models (exponential smoothing, ARIMA, Theta, decomposition), one model per series, with prediction intervals. |
-| [Time-series foundation models (zero-shot forecasting)](time-series-foundation-models-zero-shot-forecasting.md) | 32 | moving-fast | Pretrained models that forecast a new time series directly from its history, with no training on your data, usually returning quantile (probabilistic) forecasts. |
 | [Time-series anomaly, imputation and classification](time-series-anomaly-imputation-and-classification.md) | 23 | mature | Finds unusual stretches in sensor and metric streams, fills in missing values, and labels whole series or windows (for example activity or fault type). |
 | [Financial candlestick models](financial-candlestick-models.md) | 14 | research-only | Neural and rule-based models that read price bars (open, high, low, close, volume) to forecast prices or label chart patterns. |
 | [Gradient-boosted trees for tables](gradient-boosted-trees-for-tables.md) | 23 | mature | Builds an ensemble of small decision trees, each correcting the last, to predict labels or numbers from rows of mixed numeric and categorical columns. |

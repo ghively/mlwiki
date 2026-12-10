@@ -1,6 +1,6 @@
 # Machine translation
 
-*Family: [Documents & text](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 34 entries · maturity: moving-fast · researched 2026-12-02*
 
 Translates text from one language to another on your own hardware, either with dedicated sequence-to-sequence models or with translation-tuned small LLMs.
 
@@ -47,6 +47,7 @@ No open small model matches frontier systems on long documents, rare languages a
 | [TranslateGemma (4B, 12B)](#translategemma-4b-12b) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu, browser | Gemma Terms of Use (gated: log in and accept) | active |
 | [TranslateGemma 27B-it (Q4_K_M / Q5_K_M)](#translategemma-27b-it-q4_k_m--q5_k_m) | neural-model | 18 GB | 32 GB class | nvidia, apple, amd, cpu | Gemma | active |
 | [Wren-Translate-270M-6L](#wren-translate-270m-6l) | neural-model | 0.2 GB | ≤16 GB | phone, cpu, apple | wren-non-commercial-gemma (non-commercial; commercial use needs written licence; Gemma terms apply) | active |
+| [Hunyuan-MT-7B](#hunyuan-mt-7b) | neural-model | 19.3 GB | 32 GB class | nvidia, cpu | Tencent Hunyuan Community License. Excludes the European Union, the United Kingdom and South Korea. | superseded |
 | [HY-MT1.5 (1.8B, 7B)](#hy-mt15-18b-7b) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple, phone | not stated on the model card (check the repository licence file; Tencent models often carry territorial limits) | superseded |
 | [M2M100 (418M, 1.2B) and SMaLL-100](#m2m100-418m-12b-and-small-100) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, browser | MIT | superseded |
 | [mBART-50 many-to-many](#mbart-50-many-to-many) | neural-model | 1.3 GB | ≤16 GB | cpu, nvidia, apple | not shown in Hub metadata (check repo) | superseded |
@@ -421,6 +422,16 @@ No open small model matches frontier systems on long documents, rare languages a
 - **Links:** [Hugging Face](https://huggingface.co/ELEJOAI/Wren-Translate-270M-6L)
 - **Family** (as declared on Hugging Face): fine-tuned from [google/t5gemma-2-270m-270m](https://huggingface.co/google/t5gemma-2-270m-270m)
 - **Popularity:** 1 Hugging Face likes · 27 recent downloads · licence on record: other
+
+### Hunyuan-MT-7B
+
+**neural-model** · by Tencent · 7B params · needs about 19.3 GB of memory (estimate) · runs on nvidia, cpu · licence: Tencent Hunyuan Community License. Excludes the European Union, the United Kingdom and South Korea. · released 2025-08 · superseded
+
+- **What it does:** A translation model from Tencent that covers mutual translation among 33 languages, including five ethnic minority languages of China. It is the first release of the Hunyuan-MT line.
+- **Good at:** Broad multilingual coverage in a single 7B model, as described on its model card.
+- **Weak at:** Licence excludes several regions. Newer releases in the same Tencent line (HY-MT1.5 and later) supersede it, so new projects should start from those.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/tencent/Hunyuan-MT-7B) · [Home](https://hunyuan.tencent.com)
 
 ### HY-MT1.5 (1.8B, 7B)
 

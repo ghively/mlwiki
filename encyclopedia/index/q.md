@@ -1,6 +1,6 @@
 # Q
 
-281 entries. [All letters](../INDEX.md) · [families](../README.md)
+288 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Q-Align / OneAlign](../long-tail-domains/photo-quality-metrics.md#q-align--onealign) — Photo quality metrics
 - [Q-Align / OneAlign](../vision/aesthetic-scoring-and-photo-culling.md#q-align--onealign) — Aesthetic scoring and photo culling
@@ -14,7 +14,9 @@
 - [Qdrant hybrid queries (prefetch, RRF, weighted RRF, DBSF)](../retrieval-embeddings/hybrid-search-fusion.md#qdrant-hybrid-queries-prefetch-rrf-weighted-rrf-dbsf) — Hybrid search fusion
 - [Qdrant MCP server (mcp-server-qdrant)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#qdrant-mcp-server-mcp-server-qdrant) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Qdrant quantization (scalar, product, binary, 1.5/2-bit, TurboQuant)](../retrieval-embeddings/embedding-compression.md#qdrant-quantization-scalar-product-binary-152-bit-turboquant) — Embedding compression
+- [QED-Nano](../mid-size-single-job-llms/small-math-reasoners.md#qed-nano) — Small math reasoners
 - [Qianfan-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#qianfan-ocr) — Document OCR and parsing (small VLMs)
+- [Qianfan-OCR](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#qianfan-ocr) — Document-management AI (paperless pipelines)
 - [QKMRZScanner](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#qkmrzscanner) — Barcode, QR code and machine-readable-zone reading
 - [Qlib](../time-series-tabular-classic-ml/financial-candlestick-models.md#qlib) — Financial candlestick models
 - [QMD (local hybrid search CLI and MCP server)](../agents-safety/memory-extraction-and-query-expansion.md#qmd-local-hybrid-search-cli-and-mcp-server) — Memory extraction and query expansion
@@ -55,7 +57,7 @@
 - [Qwen Code](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#qwen-code) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [Qwen Code and Mistral Vibe](../mid-size-single-job-llms/small-coding-agents.md#qwen-code-and-mistral-vibe) — Small coding agents
 - [qwen-32B-legal (Q4_K_M)](../mid-size-single-job-llms/legal-llms.md#qwen-32b-legal-q4_k_m) — Legal LLMs
-- [Qwen-Audio-3.1-Jev-Tiny](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#qwen-audio-31-jev-tiny) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [Qwen-Audio-3.1-Jev-Tiny](../speech-audio/audio-question-decision-models.md#qwen-audio-31-jev-tiny) — Audio question ("decision") models
 - [Qwen-Image](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#qwen-image) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
 - [Qwen-Image (original / 2512)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-original--2512) — Text-to-image (general)
 - [Qwen-Image (Q8_0 GGUF)](../generation-image-3d-animation/text-to-image-general.md#qwen-image-q8_0-gguf) — Text-to-image (general)
@@ -257,6 +259,7 @@
 - [Qwen3.5-9B / Gemma-4-E4B Uncensored 'Aggressive'](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen35-9b--gemma-4-e4b-uncensored-aggressive) — Abliterated / uncensored builds
 - [Qwen3.5-9B Defiant Fable (Heretic, NEO IMATRIX, MTP)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen35-9b-defiant-fable-heretic-neo-imatrix-mtp) — Abliterated / uncensored builds
 - [Qwen3.5-9B-OpenSCAD-Instruct](../long-tail-domains/text-to-cad.md#qwen35-9b-openscad-instruct) — Text-to-CAD
+- [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b) — Ollama library
 - [Qwen3.6-27B (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-27b-q4_k_m) — Tool / function calling small LLMs
 - [Qwen3.6-27B (Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-27b-q4_k_m) — Small coding agents
 - [Qwen3.6-27B (Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen36-27b-q4_k_m) — Small vision-language models (image chat)
@@ -265,6 +268,10 @@
 - [Qwen3.6-35B-A3B (Q4_K_M, MoE)](../vision/video-question-answering-small-video-llms.md#qwen36-35b-a3b-q4_k_m-moe) — Video question answering (small video LLMs)
 - [Qwen3.6-35B-A3B (UD-Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-35b-a3b-ud-q4_k_m) — Tool / function calling small LLMs
 - [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m) — Small coding agents
+- [Qwen3.8-27B](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen38-27b) — Mid-size vision-language models
+- [Qwen3.8-27B](../vision/small-vision-language-models-image-chat.md#qwen38-27b) — Small vision-language models (image chat)
+- [Qwen3.8-27B (UD-Q4_K_M)](../vision/small-vision-language-models-image-chat.md#qwen38-27b-ud-q4_k_m) — Small vision-language models (image chat)
+- [Qwen3.8-27B Uncensored HauhauCS Aggressive (MTP GGUF)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#qwen38-27b-uncensored-hauhaucs-aggressive-mtp-gguf) — Abliterated / uncensored builds
 - [Qwen3Guard (Gen 0.6B, 4B and Stream 0.6B)](../documents-text/toxicity-and-profanity-detection.md#qwen3guard-gen-06b-4b-and-stream-06b) — Toxicity and profanity detection
 - [Qwen3Guard-Gen (0.6B / 4B / 8B)](../agents-safety/safety-and-content-moderation-guards.md#qwen3guard-gen-06b--4b--8b) — Safety and content-moderation guards
 - [Qwen3Guard-Gen (0.6B / 4B / 8B)](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#qwen3guard-gen-06b--4b--8b) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)

@@ -1,6 +1,6 @@
 # Schema-driven structured information extraction
 
-*Family: [Documents & text](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Documents & text](README.md) · 20 entries · maturity: moving-fast · researched 2026-12-10*
 
 Takes text (or a page image) and a schema or template and returns the fields in structured form such as JSON, with the right types.
 
@@ -21,6 +21,7 @@ Small open extractors do not reliably report that a field is absent instead of i
 | [GLiNER (v1 family)](#gliner-v1-family) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | active |
 | [GLiNER multitask (Knowledgator)](#gliner-multitask-knowledgator) | neural-model | 1.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
 | [GLiNER2 (base, large)](#gliner2-base-large) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
+| [GLiNER2 Python package](#gliner2-python-package) | library | ? | ? | cpu, nvidia, apple | Apache-2.0 | active |
 | [GLiNER2.5 (base, multi)](#gliner25-base-multi) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Instructor](#instructor) | library | <1 MB | ≤16 GB | cpu, nvidia, apple | MIT | active |
 | [LangExtract](#langextract) | library | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
@@ -79,6 +80,16 @@ Small open extractors do not reliably report that a field is absent instead of i
 - **Popularity:** 2,516 GitHub stars · 107 Hugging Face likes · 168,006 recent downloads · licence on record: apache-2.0
 - **When to use it, from the project's page** (picked by a model, not rewritten): “GLiNER2 unifies Named Entity Recognition, Text Classification, Structured Data Extraction, and Relation Extraction into a single 205M parameter model.” [source](https://huggingface.co/fastino/gliner2-base-v1)
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50264803) · [2](https://news.ycombinator.com/item?id=49796048)
+
+### GLiNER2 Python package
+
+**library** · by Fastino · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2025-07 · active
+
+- **What it does:** Python package for schema-based information extraction and text classification with GLiNER2 models. One model call handles several extraction tasks described in a schema.
+- **Good at:** Runs the GLiNER2 model family from one interface, and the same schema style covers entities, classes and structures.
+- **Weak at:** Tied to the GLiNER2 model family; other extraction models need other tools. The package is also on a fast release cycle, so pin the version.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://pypi.org/project/gliner2/)
 
 ### GLiNER2.5 (base, multi)
 

@@ -46,7 +46,7 @@ No open-weights SDXL or FLUX-class IC-Light; IC-Light V2 is not downloadable, an
 - **Weak at:** Non-commercial licence; results vary across LoRAs.
 - **Research note (no link, unverified):** Several rival LoRAs appeared within weeks of the Kontext release with modest download counts, showing it is a craft area rather than a single winner.
 - **Links:** [Hugging Face](https://huggingface.co/kontext-community/relighting-kontext-dev-lora-v3)
-- **Family** (as declared on Hugging Face): adapter on [FLUX.1 Kontext dev](../generation-image-3d-animation/image-editing-and-inpainting.md#flux1-kontext-dev)
+- **Family** (as declared on Hugging Face): adapter on [FLUX.1 Kontext dev](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#flux1-kontext-dev)
 - **Popularity:** 74 Hugging Face likes · 231 recent downloads · licence on record: other
 
 ### LBM relighting (Latent Bridge Matching)

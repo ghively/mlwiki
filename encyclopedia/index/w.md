@@ -1,6 +1,6 @@
 # W
 
-215 entries. [All letters](../INDEX.md) · [families](../README.md)
+217 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [W1-4B-dLLM-Base](../mid-size-single-job-llms/diffusion-language-models.md#w1-4b-dllm-base) — Diffusion language models
 - [W2V2-AASIST (SSL anti-spoofing)](../speech-audio/audio-deepfake-and-ai-music-detection.md#w2v2-aasist-ssl-anti-spoofing) — Audio deepfake and AI-music detection
@@ -97,6 +97,7 @@
 - [Weka](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#weka) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [Weka Apriori and FP-Growth](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#weka-apriori-and-fp-growth) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
 - [WeKws (WeNet keyword spotting)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#wekws-wenet-keyword-spotting) — Keyword spotting on microcontrollers
+- [WeMM-Embedding (2B / 9B)](../retrieval-embeddings/visual-document-retrieval.md#wemm-embedding-2b--9b) — Visual document retrieval
 - [WeMM-Video (2B / 4B / 9B, GGUF)](../vision/video-question-answering-small-video-llms.md#wemm-video-2b--4b--9b-gguf) — Video question answering (small video LLMs)
 - [WeNet](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#wenet) — Classic speech recognition (Kaldi-era)
 - [WeSep](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#wesep) — Target-speaker extraction and multi-speaker speech separation
@@ -135,8 +136,8 @@
 - [whisper-transcribe-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#whisper-transcribe-mcp) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [whisper.cpp](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#whispercpp) — OS built-in and SDK speech recognition
 - [whisper.cpp](../long-tail-domains/subtitle-generation.md#whispercpp) — Subtitle generation
-- [whisper.cpp](../speech-audio/speech-to-text-offline-transcription.md#whispercpp) — Speech-to-text (offline transcription)
 - [whisper.cpp](../runtimes-tooling-serving/local-audio-model-runtimes-audio-cpp-gguf-bundles-acestep-cpp.md#whispercpp) — Local audio-model runtimes (audio.cpp GGUF bundles, acestep.cpp)
+- [whisper.cpp](../speech-audio/speech-to-text-offline-transcription.md#whispercpp) — Speech-to-text (offline transcription)
 - [whisper.cpp](../tiny-tinyml-on-device/tiny-speech-recognition-cpu-phone.md#whispercpp) — Tiny speech recognition (CPU/phone)
 - [whisper.cpp server](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#whispercpp-server) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [whisper.cpp Silero VAD build](../speech-audio/voice-activity-detection.md#whispercpp-silero-vad-build) — Voice activity detection
@@ -152,15 +153,15 @@
 - [WhisperWriter](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#whisperwriter) — Desktop dictation apps
 - [WhisperX](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#whisperx) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
 - [WhisperX](../long-tail-domains/subtitle-generation.md#whisperx) — Subtitle generation
-- [WhisperX](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#whisperx) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [WhisperX](../speech-audio/speech-to-text-offline-transcription.md#whisperx) — Speech-to-text (offline transcription)
+- [WhisperX](../speech-audio/local-speech-servers-and-openai-compatible-audio-apis-speaches-wyoming.md#whisperx) — Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)
 - [WhisperX](../speech-audio/joint-transcription-diarization.md#whisperx) — Joint transcription + diarization
 - [WhisperX alignment (wav2vec2 CTC)](../speech-audio/forced-alignment.md#whisperx-alignment-wav2vec2-ctc) — Forced alignment
 - [Whistle](../speech-audio/speech-to-text-offline-transcription.md#whistle) — Speech-to-text (offline transcription)
 - [WhiteRabbitNeo V3-7B (now DeepHat-V1-7B)](../security-ops/security-domain-and-offensive-security-llms.md#whiterabbitneo-v3-7b-now-deephat-v1-7b) — Security-domain and offensive-security LLMs
 - [WhiteRabbitNeo-33B v1.5 (Q4_K_M)](../security-ops/security-domain-and-offensive-security-llms.md#whiterabbitneo-33b-v15-q4_k_m) — Security-domain and offensive-security LLMs
-- [Whombat](../speech-audio/bioacoustics-birds-bats-wildlife.md#whombat) — Bioacoustics (birds, bats, wildlife)
 - [Whombat](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#whombat) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [Whombat](../speech-audio/bioacoustics-birds-bats-wildlife.md#whombat) — Bioacoustics (birds, bats, wildlife)
 - [Whoogle Search](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#whoogle-search) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Whoosh](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#whoosh) — Classic keyword search ranking (BM25)
 - [whospeaks (WhoSpeaksLive)](../speech-audio/joint-transcription-diarization.md#whospeaks-whospeakslive) — Joint transcription + diarization
@@ -168,6 +169,7 @@
 - [whylogs](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#whylogs) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [Wildbook (WBIA) platform](../vision/animal-individual-re-identification.md#wildbook-wbia-platform) — Animal individual re-identification
 - [WildCamera](../vision/single-image-camera-calibration.md#wildcamera) — Single-image camera calibration
+- [WildDet3D](../vision/object-detection.md#wilddet3d) — Object detection
 - [WildGuard (7B)](../agents-safety/safety-and-content-moderation-guards.md#wildguard-7b) — Safety and content-moderation guards
 - [WildGuard 7B](../long-tail-domains/kids-safe-text-filtering.md#wildguard-7b) — Kids-safe text filtering
 - [wildlife-datasets](../vision/animal-individual-re-identification.md#wildlife-datasets) — Animal individual re-identification

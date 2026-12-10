@@ -1,6 +1,6 @@
 # Document-management AI (paperless pipelines)
 
-*Family: [How people use them (app-level categories)](README.md) · 19 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [How people use them (app-level categories)](README.md) · 22 entries · maturity: moving-fast · researched 2026-12-10*
 
 Adds OCR, titles, tags, correspondents, custom fields and search or chat to a scanned-document archive such as paperless-ngx using local vision-language models and small LLMs.
 
@@ -20,6 +20,7 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 |---|---|---|---|---|---|---|
 | [Chandra OCR 2](#chandra-ocr-2) | neural-model | 11 GB | ≤16 GB | nvidia, cpu, apple | OpenRAIL (non-commercial limits possible; read the licence) | active |
 | [DeepSeek-OCR](#deepseek-ocr) | neural-model | 7 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
+| [DeepSeek-OCR-2](#deepseek-ocr-2) | neural-model | 8.1 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [Docling](#docling) | library | 2 GB | ≤16 GB | cpu, nvidia, apple | MIT (individual models carry their own licences) | active |
 | [Docspell](#docspell) | tool-app | 2 GB | ≤16 GB | cpu | AGPL-3.0-or-later | maintained |
 | [dots.ocr](#dotsocr) | neural-model | 6.5 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
@@ -28,12 +29,14 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 | [LightOnOCR-2 1B](#lightonocr-2-1b) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [MiniCPM-OCR 1.0 and MiniCPM-V](#minicpm-ocr-10-and-minicpm-v) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Nanonets-OCR2 3B](#nanonets-ocr2-3b) | neural-model | 2.5 GB | ≤16 GB | cpu, nvidia, amd, apple | not declared in the card tags seen; the Qwen2.5-VL-3B base is under a research licence, so check before commercial use | active |
+| [NuMarkdown-8B-Thinking](#numarkdown-8b-thinking) | neural-model | 19.9 GB | 32 GB class | nvidia, apple | MIT | active |
 | [olmOCR](#olmocr) | tool-app | 12 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [PaddleOCR-VL](#paddleocr-vl) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, npu | Apache-2.0 | active |
 | [paperless-ai](#paperless-ai) | tool-app | 4 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [paperless-gpt](#paperless-gpt) | tool-app | 4 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [paperless-ngx (with built-in AI features)](#paperless-ngx-with-built-in-ai-features) | tool-app | 2 GB | ≤16 GB | cpu | GPL-3.0 | active |
 | [Papra](#papra) | tool-app | 0.5 GB | ≤16 GB | cpu | AGPL-3.0 | active |
+| [Qianfan-OCR](#qianfan-ocr) | neural-model | 11.4 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [Qwen3.5 9B](#qwen35-9b) | neural-model | 6 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [Unlimited-OCR / Unlimited-OCR-2](#unlimited-ocr--unlimited-ocr-2) | neural-model | 7 GB | ≤16 GB | nvidia, cpu, apple | MIT | active |
 | [Granite-Docling 258M](#granite-docling-258m) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 | superseded |
@@ -64,6 +67,17 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **Discussion:** [1](https://news.ycombinator.com/item?id=50233587) · [2](https://news.ycombinator.com/item?id=49373639)
 - **Popularity:** 3,348 Hugging Face likes · 1,901,935 recent downloads · licence on record: mit
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=49376554)
+
+### DeepSeek-OCR-2
+
+**neural-model** · by DeepSeek · 3B params · needs about 8.1 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2026-01 · active
+
+- **What it does:** Vision-language model for document OCR that converts page images into text, with a Markdown or layout-style output. It is the follow-up to DeepSeek-OCR in the same repository line.
+- **Good at:** Document page parsing into text from a single open model card with a Transformers entry point.
+- **Weak at:** Needs custom code from its repository and a GPU-class setup; it is a page model, not a whole archive pipeline.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-OCR-2)
+- **Popularity:** 1,135 Hugging Face likes · 131,304 recent downloads · licence on record: apache-2.0
 
 ### Docling
 
@@ -169,6 +183,16 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **Discussion:** [1](https://github.com/icereed/paperless-gpt/issues/464)
 - **Popularity:** 518 Hugging Face likes · 580,120 recent downloads
 
+### NuMarkdown-8B-Thinking
+
+**neural-model** · by NuMind · 8B params · needs about 19.9 GB of memory (estimate) · runs on nvidia, apple · licence: MIT · released 2025-07 · active
+
+- **What it does:** Vision-language model fine-tuned from Qwen 2.5-VL 7B to turn documents into clean Markdown, producing reasoning tokens about page layout before the Markdown output. Its card aims it at RAG ingestion.
+- **Good at:** Documents with unusual layouts and complex tables, according to the card.
+- **Weak at:** Reasoning output makes it slower than non-thinking OCR models; its metadata lists NuExtract3 as a new version of the line.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/numind/NuMarkdown-8B-Thinking)
+
 ### olmOCR
 
 **tool-app** · by Allen Institute for AI · 7B VLM pipeline params · needs about 12 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2025 · active
@@ -248,6 +272,17 @@ There is no small open model that outputs paperless metadata (title, tags, corre
 - **Links:** [Repo](https://github.com/papra-hq/papra)
 - **Discussion:** [1](https://github.com/papra-hq/papra/pull/787)
 - **Popularity:** 5,792 GitHub stars · licence on record: AGPL-3.0
+
+### Qianfan-OCR
+
+**neural-model** · by Baidu · 4.7B params · needs about 11.4 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2026-03 · active
+
+- **What it does:** End-to-end document intelligence model covering OCR and document parsing, released with a technical report on arXiv. The card describes it as a unified model rather than a detector plus recognizer pipeline.
+- **Good at:** Parsing scanned and digital documents to structured text in one pass.
+- **Weak at:** Larger than classic OCR engines, so it needs a GPU-class machine and is slower per page.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/baidu/Qianfan-OCR) · [Paper](https://arxiv.org/abs/2603.13398)
+- **Popularity:** 881 Hugging Face likes · 15,737 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5 9B
 

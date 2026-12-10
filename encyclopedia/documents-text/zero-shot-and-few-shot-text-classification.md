@@ -90,7 +90,7 @@ No well-calibrated, multilingual, long-context zero-shot classifier exists at 16
 - **Weak at:** Zero-shot label similarity is noisier than NLI or label-conditioned models; frozen embeddings cap accuracy on subtle tasks.
 - **What people say:** A 2026 zero-shot benchmark paper found embedding models give the best balance of accuracy and speed, and a Polish few-shot study used this exact recipe as a baseline next to SetFit.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [Repo](https://github.com/huggingface/sentence-transformers) · [Paper](https://arxiv.org/pdf/2603.11991)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#skill-venus-embedding-06b)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base); others here built on it: [Octen-Embedding-0.6B / 4B / 8B](../retrieval-embeddings/text-embeddings.md#octen-embedding-06b--4b--8b), [Skill-Venus-Embedding-0.6B](../retrieval-embeddings/text-embeddings.md#skill-venus-embedding-06b)
 - **Discussion:** [1](https://arxiv.org/pdf/2404.17832)
 - **Popularity:** 19,334 GitHub stars · 1,304 Hugging Face likes · 5,503,110 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://github.com/huggingface/sentence-transformers/issues/75) · [2](https://github.com/huggingface/sentence-transformers/issues/695)

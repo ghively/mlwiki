@@ -1,6 +1,6 @@
 # Mid-size vision-language models
 
-*Family: [Mid-size single-job LLMs](README.md) · 12 entries · maturity: moving-fast · researched 2026-12-10*
+*Family: [Mid-size single-job LLMs](README.md) · 13 entries · maturity: moving-fast · researched 2026-12-10*
 
 Vision-language models with roughly 10 to 40 billion parameters that read images, screenshots or documents alongside text and answer questions, describe scenes or extract content.
 
@@ -27,6 +27,7 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 | [Mistral Small 3.2 24B Instruct (vision)](#mistral-small-32-24b-instruct-vision) | neural-model | 14 GB | ≤16 GB | nvidia, apple | Apache-2.0 | maintained |
 | [Qwen3-VL-30B-A3B-Instruct (Q4_K_M)](#qwen3-vl-30b-a3b-instruct-q4_k_m) | neural-model | 20.5 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
 | [Qwen3-VL-32B-Instruct (Q4_K_M)](#qwen3-vl-32b-instruct-q4_k_m) | neural-model | 21.5 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | active |
+| [Qwen3.8-27B](#qwen38-27b) | neural-model | 19.9 GB | 32 GB class | cpu, nvidia, amd, apple | apache-2.0 | active |
 | [Mistral Small 3.1 24B Instruct (vision)](#mistral-small-31-24b-instruct-vision) | neural-model | 14 GB | ≤16 GB | nvidia, apple, amd, cpu | Apache-2.0 | superseded |
 | [Pixtral 12B](#pixtral-12b) | neural-model | 8 GB | ≤16 GB | nvidia, apple | Apache-2.0 | superseded |
 | [Qwen2.5-VL-32B-Instruct](#qwen25-vl-32b-instruct) | neural-model | 21 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | superseded |
@@ -136,6 +137,17 @@ Local runtimes do not all support the vision encoder for every model; some GGUF 
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-GGUF)
 - **Family** (as declared on Hugging Face): quantized from [Qwen/Qwen3-VL-32B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 - **Popularity:** 23 Hugging Face likes · 65,107 recent downloads · licence on record: apache-2.0
+
+### Qwen3.8-27B
+
+**neural-model** · by Qwen (Alibaba) · 27B params · needs about 19.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: apache-2.0 · released 2026-08 · active
+
+- **What it does:** A 27B dense model from Qwen that accepts text and image input and produces text, with reasoning and chat modes. Local use is usually through a quantized GGUF build.
+- **Good at:** Image understanding and document reading at a size that fits a 24 GB GPU or a 32 GB unified-memory machine at Q4.
+- **Weak at:** Full-precision weights are far above the local tier, so a quantized build is needed. Long contexts add memory on top of the weights.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.8-27B)
+- **Family** (as declared on Hugging Face): others here built on it: [Ternary Bonsai 2.5 27B (GGUF)](../ecosystems-hubs-catalogs/hugging-face-hub.md#ternary-bonsai-25-27b-gguf)
 
 ### Mistral Small 3.1 24B Instruct (vision)
 

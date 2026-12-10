@@ -1,6 +1,6 @@
 # E
 
-310 entries. [All letters](../INDEX.md) · [families](../README.md)
+312 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
@@ -20,6 +20,8 @@
 - [Earth2Studio](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#earth2studio) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [EarthDial](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#earthdial) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [Earthformer](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#earthformer) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
+- [earthkit-data](../geospatial-earth-observation/ml-weather-prediction.md#earthkit-data) — ML weather prediction
+- [earthkit-transforms](../geospatial-earth-observation/ml-weather-prediction.md#earthkit-transforms) — ML weather prediction
 - [EarthMind (4B)](../geospatial-earth-observation/remote-sensing-vision-language-models-geochat-earthdial-skysensegpt.md#earthmind-4b) — Remote-sensing vision-language models (GeoChat, EarthDial, SkySenseGPT)
 - [EASE (Enhanced AI Scoring Engine)](../long-tail-domains/automated-essay-and-short-answer-grading.md#ease-enhanced-ai-scoring-engine) — Automated essay and short-answer grading
 - [EASSE](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#easse) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
@@ -59,8 +61,8 @@
 - [Edge Impulse (EON compiler and EON Tuner)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#edge-impulse-eon-compiler-and-eon-tuner) — Microcontroller model compilers and quantisers
 - [Edge Impulse (motion classification)](../tiny-tinyml-on-device/human-activity-recognition-imu.md#edge-impulse-motion-classification) — Human activity recognition (IMU)
 - [Edge Impulse anomaly detection blocks](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#edge-impulse-anomaly-detection-blocks) — Machine sound anomaly on microcontrollers
-- [Edge Impulse FOMO](../vision/object-detection.md#edge-impulse-fomo) — Object detection
 - [Edge Impulse FOMO](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#edge-impulse-fomo) — Person detection / visual wake word
+- [Edge Impulse FOMO](../vision/object-detection.md#edge-impulse-fomo) — Object detection
 - [Edge Impulse for Linux (EIM runner, SDKs, GStreamer plugin)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-for-linux-eim-runner-sdks-gstreamer-plugin) — Edge Impulse
 - [Edge Impulse inferencing SDK (C++)](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-inferencing-sdk-c) — Edge Impulse
 - [Edge Impulse Studio](../ecosystems-hubs-catalogs/edge-impulse.md#edge-impulse-studio) — Edge Impulse
@@ -69,8 +71,8 @@
 - [EdgeCoder-31M / Multilingual-61M](../retrieval-embeddings/text-embeddings.md#edgecoder-31m--multilingual-61m) — Text embeddings
 - [EdgeFace](../vision/face-recognition-and-clustering.md#edgeface) — Face recognition and clustering
 - [EdgeRazor (Qwen3-0.6B / 1.7B and MobileLLM-350M at 1.58-2.79 bit)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#edgerazor-qwen3-06b--17b-and-mobilellm-350m-at-158-279-bit) — 1-bit / ternary LLMs
-- [EdgeTAM](../vision/video-object-segmentation-and-promptable-tracking.md#edgetam) — Video object segmentation and promptable tracking
 - [EdgeTAM](../vision/promptable-segmentation-cut-out-by-click-or-text.md#edgetam) — Promptable segmentation (cut out by click or text)
+- [EdgeTAM](../vision/video-object-segmentation-and-promptable-tracking.md#edgetam) — Video object segmentation and promptable tracking
 - [EdgeTAM](../vision/person-re-identification-and-tracking.md#edgetam) — Person re-identification and tracking
 - [EdgeVox](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#edgevox) — Voice agent frameworks and pipeline orchestration
 - [EduKTM](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#eduktm) — Spaced repetition and knowledge tracing (FSRS, pyKT)
@@ -224,8 +226,8 @@
 - [ESP32-S3 BitNet LLM cluster](../tiny-tinyml-on-device/1-bit-ternary-llms.md#esp32-s3-bitnet-llm-cluster) — 1-bit / ternary LLMs
 - [Espaloma](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#espaloma) — Machine-learned interatomic potentials and MD engines
 - [ESPDet-Pico (ESP-Detection)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#espdet-pico-esp-detection) — Tiny object detection (CPU/NPU)
-- [eSpeak NG](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#espeak-ng) — Grapheme-to-phoneme and phonemizers
 - [eSpeak NG](../speech-audio/text-to-speech.md#espeak-ng) — Text-to-speech
+- [eSpeak NG](../speech-audio/grapheme-to-phoneme-and-phonemizers.md#espeak-ng) — Grapheme-to-phoneme and phonemizers
 - [eSpeak NG](../tiny-tinyml-on-device/tiny-text-to-speech.md#espeak-ng) — Tiny text-to-speech
 - [eSpeak NG (synthesiser)](../speech-audio/classic-speech-synthesis.md#espeak-ng-synthesiser) — Classic speech synthesis
 - [ESPectre](../tiny-tinyml-on-device/wi-fi-csi-and-radio-sensing-presence-breathing-falls-claims-weakly-val.md#espectre) — Wi-Fi CSI and radio sensing (presence, breathing, falls; claims weakly validated)
@@ -269,8 +271,8 @@
 - [EvalScope](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evalscope) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [Everything Presence One (ESPHome configs)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#everything-presence-one-esphome-configs) — Radar gesture and presence sensing
 - [Everything server (MCP protocol test server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#everything-server-mcp-protocol-test-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
-- [Evidently](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#evidently) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [Evidently](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evidently) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
+- [Evidently](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#evidently) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [EVIE-4.5B / OmniEVIE-4B](../retrieval-embeddings/visual-document-retrieval.md#evie-45b--omnievie-4b) — Visual document retrieval
 - [Evo (v1)](../science-bio-medical/dna-rna-and-genomic-language-models.md#evo-v1) — DNA, RNA and genomic language models
 - [Evo 2](../science-bio-medical/dna-rna-and-genomic-language-models.md#evo-2) — DNA, RNA and genomic language models

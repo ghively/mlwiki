@@ -1,6 +1,6 @@
 # K
 
-187 entries. [All letters](../INDEX.md) · [families](../README.md)
+192 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [k-means and Gaussian mixtures (methods)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#k-means-and-gaussian-mixtures-methods) — Clustering and dimensionality reduction
 - [K-means and GMM anomaly blocks](../ecosystems-hubs-catalogs/edge-impulse.md#k-means-and-gmm-anomaly-blocks) — Edge Impulse
@@ -18,6 +18,7 @@
 - [kaldi-gstreamer-server and PyKaldi](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#kaldi-gstreamer-server-and-pykaldi) — Classic speech recognition (Kaldi-era)
 - [Kalibr](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#kalibr) — SLAM (live mapping and localisation)
 - [Kalibr](../classic-cv-audio-signal-search-engines-pre-deep-learning/camera-calibration-and-fiducial-markers-opencv-calib-kalibr-apriltag-a.md#kalibr) — Camera calibration and fiducial markers (OpenCV calib, Kalibr, AprilTag, ArUco)
+- [KaLM-Embedding-V2.5 (multilingual mini instruct)](../retrieval-embeddings/text-embeddings.md#kalm-embedding-v25-multilingual-mini-instruct) — Text embeddings
 - [Kalman filter and recursive Bayesian estimation (method)](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#kalman-filter-and-recursive-bayesian-estimation-method) — Home statistical sensors (Bayesian, filters)
 - [Kalman filter plus Hungarian assignment (SORT family)](../vision/person-re-identification-and-tracking.md#kalman-filter-plus-hungarian-assignment-sort-family) — Person re-identification and tracking
 - [KalmanNet](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#kalmannet) — Kalman filters and state estimation
@@ -39,8 +40,8 @@
 - [Kassandra](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#kassandra) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
 - [Kata Containers, Lima and Apple Containerization](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#kata-containers-lima-and-apple-containerization) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)
 - [KataGo](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#katago) — Game-tree search engines (chess, Go)
-- [KataGo](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#katago) — Reinforcement learning (agents that learn by trial and error)
 - [KataGo](../robotics-games-simulation/game-playing-and-npc-agents.md#katago) — Game-playing and NPC agents
+- [KataGo](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#katago) — Reinforcement learning (agents that learn by trial and error)
 - [KataGo human SL net](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#katago-human-sl-net) — Human-like game engines
 - [KaTrain](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#katrain) — Game-tree search engines (chess, Go)
 - [Kats](../security-ops/metric-anomaly-detection.md#kats) — Metric anomaly detection
@@ -71,6 +72,7 @@
 - [KeyBERT](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#keybert) — Bookmark and note auto-tagging
 - [KeyBERT and keyphrase extractors](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#keybert-and-keyphrase-extractors) — Classic NLP pipelines
 - [Keycloak](../agent-frameworks-mcp-local-ai-apps/mcp-security-scanners-tool-poisoning-defences-authorization-servers-an.md#keycloak) — MCP security: scanners, tool-poisoning defences, authorization servers and sandboxed runtimes
+- [Keye-VL-1.5-8B](../vision/video-question-answering-small-video-llms.md#keye-vl-15-8b) — Video question answering (small video LLMs)
 - [Keye-VL-8B](../vision/video-question-answering-small-video-llms.md#keye-vl-8b) — Video question answering (small video LLMs)
 - [KeyPhraseTransformer](../documents-text/keyword-and-keyphrase-extraction.md#keyphrasetransformer) — Keyword and keyphrase extraction
 - [KeyphraseVectorizers and PatternRank](../documents-text/keyword-and-keyphrase-extraction.md#keyphrasevectorizers-and-patternrank) — Keyword and keyphrase extraction
@@ -158,8 +160,10 @@
 - [Kraken community models (Yiddish, Avestan, blla base)](../documents-text/historical-archival-and-non-latin-script-ocr-htr.md#kraken-community-models-yiddish-avestan-blla-base) — Historical, archival and non-Latin-script OCR/HTR
 - [Krea 2 (Turbo / Raw)](../generation-image-3d-animation/text-to-image-general.md#krea-2-turbo--raw) — Text-to-image (general)
 - [Krea 2 and Krea 2 Turbo](../ecosystems-hubs-catalogs/civitai.md#krea-2-and-krea-2-turbo) — Civitai
+- [Krea 2 Depth ControlNet-LoRA](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#krea-2-depth-controlnet-lora) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [Krea 2 Pixel Art LoRAs (32/64/128)](../generation-image-3d-animation/pixel-art-and-sprites.md#krea-2-pixel-art-loras-3264128) — Pixel art and sprites
 - [Krea 2 PixelArt 16x16 (Angais, single-icon and 2x2 sheet LoRAs)](../generation-image-3d-animation/pixel-art-and-sprites.md#krea-2-pixelart-16x16-angais-single-icon-and-2x2-sheet-loras) — Pixel art and sprites
+- [Krea 2 Turbo OpenPose ControlNet LoRA](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#krea-2-turbo-openpose-controlnet-lora) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [Kreuzberg (now xberg)](../documents-text/html-to-markdown-conversion.md#kreuzberg-now-xberg) — HTML to Markdown conversion
 - [Krita AI Diffusion](../generation-image-3d-animation/image-editing-and-inpainting.md#krita-ai-diffusion) — Image editing and inpainting
 - [Krita AI Diffusion](../generation-image-3d-animation/local-image-generation-front-ends-and-node-editors-comfyui-forge-invok.md#krita-ai-diffusion) — Local image-generation front ends and node editors (ComfyUI, Forge, InvokeAI, SwarmUI, SD.Next, Krita AI Diffusion)
@@ -183,6 +187,7 @@
 - [KURE-v3](../retrieval-embeddings/language-specific-retrieval-models.md#kure-v3) — Language-specific retrieval models
 - [KVAE-2D 3.0](../generation-image-3d-animation/fast-preview-decoders.md#kvae-2d-30) — Fast preview decoders
 - [KVAE-Audio](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#kvae-audio) — Neural audio codecs and vocoders
+- [kvcached](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#kvcached) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 - [kvpress](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#kvpress) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 - [kvpress (KV cache compression)](../documents-text/prompt-compression-and-context-pruning.md#kvpress-kv-cache-compression) — Prompt compression and context pruning
 - [KYD (Know Your Device) Zeek package](../security-ops/iot-device-fingerprinting.md#kyd-know-your-device-zeek-package) — IoT device fingerprinting

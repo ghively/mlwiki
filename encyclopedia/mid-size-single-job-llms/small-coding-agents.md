@@ -357,7 +357,7 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **Weak at:** All 35B weights must fit in memory even though few are active; tight on 24 GB GPUs without offload.
 - **What people say:** No community discussion linked yet.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.5-35B-A3B)
-- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-35B-A3B-Base](https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base); superseded by [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m); others here built on it: [Qwen3.5-35B-A3B (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen35-35b-a3b-q4_k_m)
+- **Family** (as declared on Hugging Face): fine-tuned from [Qwen/Qwen3.5-35B-A3B-Base](https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base); superseded by [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b); others here built on it: [Qwen3.5-35B-A3B (Q4_K_M)](../long-tail-domains/book-and-long-document-summarisation.md#qwen35-35b-a3b-q4_k_m)
 - **Popularity:** 1,553 Hugging Face likes · 856,544 recent downloads · licence on record: apache-2.0
 
 ### Qwen3.5-9B
@@ -382,7 +382,7 @@ No 16-GB-class dense model that is clearly as capable as the best 30B-A3B MoEs a
 - **Good at:** Agentic coding and reasoning at 24 GB, successor to Qwen3.5-27B.
 - **Weak at:** Same dense-speed tradeoff; context memory adds 1-3 GB.
 - **Links:** [Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B)
-- **Family** (as declared on Hugging Face): superseded by [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B); others here built on it: [1-bit Bonsai (1.7B / 4B / 8B / 27B)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#1-bit-bonsai-17b--4b--8b--27b), [Qwen3.6-27B (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-27b-q4_k_m)
+- **Family** (as declared on Hugging Face): superseded by [Qwen3.8-27B](../mid-size-single-job-llms/mid-size-vision-language-models.md#qwen38-27b); others here built on it: [1-bit Bonsai (1.7B / 4B / 8B / 27B)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#1-bit-bonsai-17b--4b--8b--27b), [Qwen3.6-27B (Q4_K_M)](../agents-safety/tool-function-calling-small-llms.md#qwen36-27b-q4_k_m)
 - **Popularity:** 2,343 Hugging Face likes · 2,050,140 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50337717) · [2](https://news.ycombinator.com/item?id=50134730)
 

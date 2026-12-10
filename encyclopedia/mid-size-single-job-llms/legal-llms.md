@@ -1,6 +1,6 @@
 # Legal LLMs
 
-*Family: [Mid-size single-job LLMs](README.md) · 15 entries · maturity: unsolved · researched 2026-12-02*
+*Family: [Mid-size single-job LLMs](README.md) · 16 entries · maturity: unsolved · researched 2026-12-10*
 
 Language models tuned for legal text to classify court documents, summarise and draft with legal vocabulary, or answer questions about statutes and cases.
 
@@ -26,6 +26,7 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 | [LegalEvolver-Qwen3-8B](#legalevolver-qwen3-8b) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, apple, amd | not stated on the card | active |
 | [LegalOne-8B (and LegalOne-R1-8B)](#legalone-8b-and-legalone-r1-8b) | neural-model | 5.5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT | active |
 | [LegalParam](#legalparam) | neural-model | 2.2 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 tag (gated download) | active |
+| [Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)](#mizan-27b-turkish-legal-llm-q4_k_m-gguf) | neural-model | 19.9 GB | 32 GB class | cpu, nvidia, amd, apple | cc-by-nc-4.0 | active |
 | [qwen-32B-legal (Q4_K_M)](#qwen-32b-legal-q4_k_m) | neural-model | 21.5 GB | 32 GB class | nvidia, apple, amd, cpu | Apache-2.0 | maintained |
 | [calme-2.3-legalkit-8b](#calme-23-legalkit-8b) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.1 licence | stale |
 | [Lawma 8B (also 360M and 135M)](#lawma-8b-also-360m-and-135m) | neural-model | 5 GB | ≤16 GB | cpu, nvidia, apple, amd | MIT | stale |
@@ -135,6 +136,16 @@ No major lab has released a small open legal LLM since SaulLM-7B (2024) and Lawm
 - **Links:** [Hugging Face](https://huggingface.co/bharatgenai/LegalParam)
 - **Family** (as declared on Hugging Face): fine-tuned from [bharatgenai/Param-1-2.9B-Instruct](https://huggingface.co/bharatgenai/Param-1-2.9B-Instruct)
 - **Popularity:** 11 Hugging Face likes · 64 recent downloads · licence on record: apache-2.0
+
+### Mizan-27B Turkish Legal LLM (Q4_K_M GGUF)
+
+**neural-model** · by AlicanKiraz0 (community) · 27B params · needs about 19.9 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: cc-by-nc-4.0 · released 2026-08 · active
+
+- **What it does:** A Turkish legal-domain model built on Qwen3.6-27B and distributed as a Q4_K_M GGUF file.
+- **Good at:** Turkish legal text at a size that fits a 24 GB GPU or a 32 GB unified-memory machine.
+- **Weak at:** The licence is non-commercial. This review did not check its legal output against Turkish sources.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/AlicanKiraz0/Mizan-27B-Turkish-Legal-LLM-Q4_K_M-GGUF)
 
 ### qwen-32B-legal (Q4_K_M)
 

@@ -1,6 +1,6 @@
 # Promptable segmentation (cut out by click or text)
 
-*Family: [Vision](README.md) · 20 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Vision](README.md) · 21 entries · maturity: moving-fast · researched 2026-12-10*
 
 Produce the exact pixel mask of an object you point at with a click or box, name in text, or describe with an example.
 
@@ -20,6 +20,7 @@ An officially supported SAM 3 export (ONNX/TensorRT/CoreML) and a SAM 3-class te
 |---|---|---|---|---|---|---|
 | [EdgeTAM](#edgetam) | neural-model | 0.5 GB | ≤16 GB | phone, apple, nvidia, cpu, browser | Apache-2.0 | maintained |
 | [EfficientSAM3 and SAM3-LiteText](#efficientsam3-and-sam3-litetext) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu, phone | Apache-2.0 (weights on Hugging Face); depends on SAM 3 terms for the teacher | active |
+| [Falcon Perception](#falcon-perception) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Grounded-SAM, Grounded-SAM-2 and lang-segment-anything](#grounded-sam-grounded-sam-2-and-lang-segment-anything) | library | 3 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [Mask2Former (Swin-T instance)](#mask2former-swin-t-instance) | neural-model | 0.3 GB | ≤16 GB | nvidia, cpu | Hugging Face card lists 'other' (original code is under its own repo licence; check before commercial use) | maintained |
 | [Sa2VA (1B, 4B, Qwen3-VL-4B, Qwen3-VL-4B-SAM3)](#sa2va-1b-4b-qwen3-vl-4b-qwen3-vl-4b-sam3) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | active |
@@ -66,6 +67,16 @@ An officially supported SAM 3 export (ONNX/TensorRT/CoreML) and a SAM 3-class te
 - **Discussion:** [1](https://github.com/SimonZeng7108/efficientsam3/issues/17) · [2](https://github.com/SimonZeng7108/efficientsam3/issues/14) · [3](https://github.com/SimonZeng7108/efficientsam3/issues/16) · [4](https://github.com/SimonZeng7108/efficientsam3/issues/45)
 - **Popularity:** 718 GitHub stars · 20 Hugging Face likes · 4,555 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “SAM3-LiteText is a lightweight variant of SAM3 that replaces the heavy SAM3 text encoder (353M parameters) with a compact MobileCLIP-based text encoder optimized through knowledge distillation.” “Motivated by these findings, we propose SAM3-LiteText, a lightweight text encoding framework that replaces the original SAM3 text encoder with a compact MobileCLIP student that is optimized by knowledge distillation.” [source](https://huggingface.co/vil-uob/sam3-litetext-s0)
+
+### Falcon Perception
+
+**neural-model** · by Technology Innovation Institute (TII) · 0.6B params · needs about 0.8 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-02 · active
+
+- **What it does:** An early-fusion vision-language model for open-vocabulary grounding and instance segmentation. Given an image and a text query, it returns a mask for each matching object.
+- **Good at:** Text-prompted masks for several instances in one image, in a very small model.
+- **Weak at:** Image only in this entry. The model card says the technical report is still to come, so details rest on the card and its code.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/tiiuae/Falcon-Perception)
 
 ### Grounded-SAM, Grounded-SAM-2 and lang-segment-anything
 

@@ -105,7 +105,7 @@ No actively maintained, permissively licensed tiny arbitrary-style model for pho
 - **Weak at:** Labelled alpha, works well only on some styles; the 20B base needs quantisation for 16 GB (no tested figure on the card).
 - **Research note (no link, unverified):** Fairly popular for a community LoRA (about 5.7k downloads).
 - **Links:** [Hugging Face](https://huggingface.co/zooeyy/Style-Transfer)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 24 Hugging Face likes · 5,794 recent downloads · licence on record: apache-2.0
 
 ### AdaIN (pytorch-AdaIN)

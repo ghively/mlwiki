@@ -617,7 +617,7 @@
      ],
      "licence": "Apache-2.0",
      "released": "2025-10",
-     "status": "active",
+     "status": "superseded",
      "does": "A T5-encoder style model with group attention that forecasts univariate, multivariate and covariate-informed series in one architecture, returning quantiles.",
      "good_at": "Handles past and known-future covariates and related series jointly; strong all-round zero-shot behaviour; easy install and wide integration (AutoGluon, Darts, SQL and JS wrappers).",
      "weak_at": "Heavier on CPU than the tiniest models; the original univariate Chronos-Bolt/T5 are not covariate-aware.",

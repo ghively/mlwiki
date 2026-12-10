@@ -1,6 +1,6 @@
 # Multimodal embeddings (text + image + audio)
 
-*Family: [Retrieval & embeddings](README.md) · 17 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Retrieval & embeddings](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-10*
 
 Maps text, images, audio and sometimes video into one shared vector space so a text query can retrieve a photo, clip or page, or the reverse.
 
@@ -31,6 +31,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 | [Nemotron-3.5-Embed-1B](#nemotron-35-embed-1b) | neural-model | 3.1 GB | ≤16 GB | nvidia, cpu | OpenMDW-1.1 (open model licence; commercial use allowed) | active |
 | [OmniEVIE-4B](#omnievie-4b) | neural-model | 9 GB | ≤16 GB | nvidia, apple | Apache-2.0 on the model card (the GitHub repo licence is flagged as non-standard) | active |
 | [OpenCLIP (library and checkpoint zoo)](#openclip-library-and-checkpoint-zoo) | library | ? | ? | cpu, nvidia, amd, apple, browser | MIT (OpenCLIP code; weights vary by checkpoint, many Apache-2.0 or MIT) | active |
+| [Ovis-Omni-Embedding-3B](#ovis-omni-embedding-3b) | neural-model | 13.3 GB | ≤16 GB | nvidia, apple | Apache-2.0 | active |
 | [pplx-embed-v2-late-0.6b](#pplx-embed-v2-late-06b) | neural-model | 1.2 GB | ≤16 GB | nvidia, apple, cpu | MIT | active |
 | [Qwen3-VL-Embedding (2B / 8B)](#qwen3-vl-embedding-2b--8b) | neural-model | 4.3 GB | ≤16 GB | nvidia, apple, cpu, amd | Apache-2.0 | active |
 | [SigLIP 2](#siglip-2) | neural-model | 0.8 GB | ≤16 GB | cpu, nvidia, amd, apple, browser | Apache-2.0 | maintained |
@@ -89,7 +90,7 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **Weak at:** Very new, few downloads yet, no audio.
 - **Research note (no link, unverified):** Hub card only.
 - **Links:** [Hugging Face](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
-- **Family** (as declared on Hugging Face): fine-tuned from [ibm-granite/granite-embedding-311m-multilingual-r2](https://huggingface.co/ibm-granite/granite-embedding-311m-multilingual-r2)
+- **Family** (as declared on Hugging Face): fine-tuned from [granite-embedding-311m-multilingual-r2](../retrieval-embeddings/text-embeddings.md#granite-embedding-311m-multilingual-r2)
 - **Popularity:** 74 Hugging Face likes · 453 recent downloads · licence on record: apache-2.0
 - **How it works, from the project's page** (picked by a model, not rewritten): “Model Summary: Granite-Embedding-748M-Vision-R2 is a 748M parameter multimodal embedding model from the Granite Embeddings collection for retrieving document pages directly from their images.” “One checkpoint produces two kinds of embedding from a single forward pass: a 768-dimensional single vector per query or page for fast first-stage search, and 128-dimensional multi-vectors (one per token) scored with late interaction (MaxSim) for high-accuracy search and reranking.” [source](https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2)
 
@@ -197,6 +198,16 @@ Few good small models cover audio *with* images and text, and non-speech sound-e
 - **Research note (no link, unverified):** Photo-search tools discussed on Hacker News are built on CLIP-class encoders like these.
 - **Links:** [Repo](https://github.com/mlfoundations/open_clip)
 - **Popularity:** 14,305 GitHub stars
+
+### Ovis-Omni-Embedding-3B
+
+**neural-model** · by ATH-MaaS · 3B params · needs about 13.3 GB of memory (estimate) · runs on nvidia, apple · licence: Apache-2.0 · released 2026-09 · active
+
+- **What it does:** A 3B universal embedding model initialized from Qwen2.5-Omni-3B that maps text, images, visual documents, video and audio into one vector space for any-to-any retrieval.
+- **Good at:** One encoder for several input types, including audio, as described on its model card.
+- **Weak at:** Recent release from a small maker, so long-run adoption is not yet established.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B)
 
 ### pplx-embed-v2-late-0.6b
 

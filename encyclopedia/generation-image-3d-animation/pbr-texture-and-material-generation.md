@@ -122,7 +122,7 @@ No open ≤16 GB model produces production-quality roughness and metalness; most
 - **Weak at:** Test checkpoint, no benchmarks, needs Marigold inference code.
 - **Research note (no link, unverified):** ~40 downloads.
 - **Links:** [Hugging Face](https://huggingface.co/lefze/Marigold-V2-roughness-test)
-- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit-2511](../generation-image-3d-animation/image-editing-and-inpainting.md#qwen-image-edit-2511)
+- **Family** (as declared on Hugging Face): adapter on [Qwen-Image-Edit 2509 / 2511](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#qwen-image-edit-2509--2511)
 - **Popularity:** 43 recent downloads · licence on record: apache-2.0
 
 ### Material Maker

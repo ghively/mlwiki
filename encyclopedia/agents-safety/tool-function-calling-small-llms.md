@@ -1,6 +1,6 @@
 # Tool / function calling small LLMs
 
-*Family: [Agents & safety](README.md) · 31 entries · maturity: moving-fast · researched 2026-12-02*
+*Family: [Agents & safety](README.md) · 33 entries · maturity: moving-fast · researched 2026-12-02*
 
 Small language models (and a few tiny non-LLM parsers) that read a user request plus tool definitions and output the right function call with correct arguments.
 
@@ -18,6 +18,8 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
+| [AgentCPM-Explore](#agentcpm-explore) | neural-model | 9.6 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
+| [Agents-A1-4B](#agents-a1-4b) | neural-model | 10.9 GB | ≤16 GB | cpu, nvidia, apple | Apache-2.0 | active |
 | [Arch-Function and Arch-Function-Chat (1.5B, 3B, 7B)](#arch-function-and-arch-function-chat-15b-3b-7b) | neural-model | 1.2 GB | ≤16 GB | cpu, nvidia, apple | Katanemo licence (listed as 'other'; check card) | maintained |
 | [Community tool-calling fine-tunes (distil-labs, Home-FunctionGemma, Qwen3 tool-calling)](#community-tool-calling-fine-tunes-distil-labs-home-functiongemma-qwen3-tool-calling) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, phone | mostly Apache-2.0 or Gemma terms | active |
 | [Falcon-H1-Tiny-Tool-Calling 90M](#falcon-h1-tiny-tool-calling-90m) | neural-model | 0.2 GB | ≤16 GB | cpu, nvidia, apple, phone | Falcon LLM License | active |
@@ -51,6 +53,26 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 | [Needle 2 and original Needle (26M to 45M)](#needle-2-and-original-needle-26m-to-45m) | neural-model | 30 MB | ≤16 GB | cpu, phone, mcu, browser, apple, nvidia | Apache-2.0 | superseded |
 
 ## Entries
+
+### AgentCPM-Explore
+
+**neural-model** · by OpenBMB · 4B params · needs about 9.6 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-01 · active
+
+- **What it does:** A 4B agent model, fine-tuned from Qwen3-4B-Thinking-2507, for long chains of tool and search calls over many rounds of environment interaction. The maker also published its training and sandbox tooling.
+- **Good at:** Deep research style tasks that need dozens of sequential tool calls, sized for on-device use.
+- **Weak at:** Built for search and browsing workflows; it is a reasoning model, so responses are long and slow on modest hardware.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/openbmb/AgentCPM-Explore)
+
+### Agents-A1-4B
+
+**neural-model** · by InternScience (Shanghai AI Lab) · 4B params · needs about 10.9 GB of memory (estimate) · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2026-07 · active
+
+- **What it does:** A 4B-parameter agent model from the Agents-A1 family, released after the 35B-A3B version, for multi-step agentic tasks run on a local machine. Its maker also publishes quantized variants of the family.
+- **Good at:** Long multi-step agent workflows at a size that fits a single consumer GPU or a Mac with unified memory.
+- **Weak at:** Smaller than the 35B-A3B sibling, so it is expected to be less capable on long or complex tasks; the model card gives no independent evaluation here.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/InternScience/Agents-A1-4B) · [Paper](https://arxiv.org/abs/2606.30616)
 
 ### Arch-Function and Arch-Function-Chat (1.5B, 3B, 7B)
 
@@ -351,7 +373,7 @@ There is no sub-1B open model that reliably refuses out-of-scope requests and ha
 - **Good at:** Fast decoding for its size; widely downloaded.
 - **Weak at:** Tight on 32 GB with long context.
 - **Links:** [Hugging Face](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
-- **Family** (as declared on Hugging Face): quantized from [Qwen3.6-35B-A3B (UD-Q4_K_M)](../mid-size-single-job-llms/small-coding-agents.md#qwen36-35b-a3b-ud-q4_k_m)
+- **Family** (as declared on Hugging Face): quantized from [Qwen3.6 (35B-A3B)](../ecosystems-hubs-catalogs/ollama-library.md#qwen36-35b-a3b)
 - **Popularity:** 1,853 Hugging Face likes · 2,029,988 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=50757521) · [2](https://news.ycombinator.com/item?id=50589356)
 

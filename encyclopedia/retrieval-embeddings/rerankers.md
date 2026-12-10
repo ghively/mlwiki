@@ -1,6 +1,6 @@
 # Rerankers
 
-*Family: [Retrieval & embeddings](README.md) · 25 entries · maturity: mature · researched 2026-12-02*
+*Family: [Retrieval & embeddings](README.md) · 26 entries · maturity: mature · researched 2026-12-10*
 
 Reads a query together with each candidate result and re-sorts the shortlist so the best match comes first.
 
@@ -19,6 +19,7 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [bge-reranker-v2-m3](#bge-reranker-v2-m3) | neural-model | 1.1 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | maintained |
+| [CLM-v0.1-8B (Contrastive Language Model)](#clm-v01-8b-contrastive-language-model) | neural-model | 19.7 GB | 32 GB class | nvidia | Apache-2.0 | active |
 | [ctxl-rerank-v2-instruct-multilingual](#ctxl-rerank-v2-instruct-multilingual) | neural-model | 2.7 GB | ≤16 GB | nvidia, cpu, apple | CC-BY-NC-SA-4.0 (non-commercial) | maintained |
 | [Decision-model reranking ('Jev' / bag of decisions)](#decision-model-reranking-jev--bag-of-decisions) | classical-method | ? | ? | cpu, nvidia, apple | varies | active |
 | [ettin-reranker (17M / 32M / 68M / 150M)](#ettin-reranker-17m--32m--68m--150m) | neural-model | 50 MB | ≤16 GB | cpu, nvidia, apple, browser | not stated on the card (trained on the open Ettin encoders, which are MIT) | active |
@@ -59,6 +60,16 @@ There is still no small, Apache-2.0, instruction-following listwise reranker tha
 - **Discussion:** [1](https://jacar.es/en/local-reranking-llama-cpp-pgvector/)
 - **Popularity:** 12,384 GitHub stars · 1,232 Hugging Face likes · 14,108,645 recent downloads · licence on record: apache-2.0
 - **Discussions that name it:** [1](https://news.ycombinator.com/item?id=47161787)
+
+### CLM-v0.1-8B (Contrastive Language Model)
+
+**neural-model** · by Contrastive-LM · 8B params · needs about 19.7 GB of memory (estimate) · runs on nvidia · licence: Apache-2.0 · released 2026-09 · active
+
+- **What it does:** A scorer that adds two small projection heads on a frozen Qwen3-8B encoder and ranks candidate actions or tool calls for a given state using contrastive similarity. It is served through a companion Python package together with a separate vLLM encoder server.
+- **Good at:** Ranking many candidate actions for one state, where action and state embeddings are encoded separately and can be reused.
+- **Weak at:** Built for agent action ranking rather than general document search, and it needs a second model server running alongside it.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Hugging Face](https://huggingface.co/Contrastive-LM/CLM-v0.1-8B) · [Home](https://contrastive-lm.notion.site)
 
 ### ctxl-rerank-v2-instruct-multilingual
 

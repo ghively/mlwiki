@@ -21,7 +21,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 | [Docker MCP Gateway](#docker-mcp-gateway) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [FastMCP](#fastmcp) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
 | [IBM ContextForge MCP Gateway](#ibm-contextforge-mcp-gateway) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
-| [LiteLLM MCP gateway](#litellm-mcp-gateway) | tool-app | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [LiteLLM MCP gateway](#litellm-mcp-gateway) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [MCP C# SDK (ModelContextProtocol)](#mcp-c-sdk-modelcontextprotocol) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
 | [MCP Go SDK (go-sdk)](#mcp-go-sdk-go-sdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [MCP Inspector](#mcp-inspector) | tool-app | ? | ? | cpu, nvidia, amd, apple | unknown | active |
@@ -70,7 +70,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### LiteLLM MCP gateway
 
-**tool-app** · by BerriAI (LiteLLM) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released unknown · active
+**tool-app** · by BerriAI (LiteLLM) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023-07 · active
 
 - **What it does:** Part of the LiteLLM proxy that exposes MCP tools through one endpoint, with access controlled per virtual key and per team.
 - **Good at:** Useful when the same proxy already routes model traffic.
@@ -130,7 +130,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### MCP Python SDK (mcp)
 
-**library** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**library** · by Model Context Protocol project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2024-11 · active
 
 - **What it does:** The official Python SDK for writing MCP clients and servers, with the protocol types and the stdio, SSE and streamable HTTP transports from the specification.
 - **Good at:** Closest to the reference protocol; the base that many other Python tools build on.
@@ -160,7 +160,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### mcp-proxy (sparfenyuk)
 
-**tool-app** · by community · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by community · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2024-12 · active
 
 - **What it does:** Bridge that runs a stdio MCP server behind a streamable HTTP or SSE endpoint, and lets stdio clients reach remote MCP servers.
 - **Good at:** Simple transport bridge that fits into existing client configs.
@@ -180,7 +180,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### mcpo (MCP-to-OpenAPI proxy)
 
-**tool-app** · by Open WebUI project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by Open WebUI project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-03 · active
 
 - **What it does:** Exposes MCP tools as REST endpoints with generated OpenAPI documentation, so tools that expect OpenAPI tool servers can call stdio MCP servers.
 - **Good at:** Lets stdio MCP servers plug into Open WebUI and other OpenAPI-based clients.
@@ -190,7 +190,7 @@ Gateways are mostly built for servers and teams rather than one laptop, and seve
 
 ### Snyk Agent Scan (formerly mcp-scan)
 
-**tool-app** · by Snyk (Invariant Labs origin) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
+**tool-app** · by Snyk (Invariant Labs origin) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2026-02 · active
 
 - **What it does:** Scanner for MCP configs, agent skills and tool descriptions that checks for prompt injection, tool poisoning, tool shadowing and risky data flows between tools.
 - **Good at:** Specifically targets tool-description attacks that do not appear in the server code.

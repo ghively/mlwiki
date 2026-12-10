@@ -156,7 +156,7 @@ No single registry is authoritative in practice: the official registry is in pre
 
 ### uv and uvx (Python launcher)
 
-**tool-app** · by Astral · memory need unknown · runs on cpu, apple · licence: not stated in PyPI metadata; check the project page · released unknown · active
+**tool-app** · by Astral · memory need unknown · runs on cpu, apple · licence: not stated in PyPI metadata; check the project page · released 2024-02 · active
 
 - **What it does:** Python package and project manager; uvx runs a PyPI package in an isolated environment, which is how client configs commonly launch Python MCP servers.
 - **Good at:** Isolated, fast environments per tool without manual venv setup; works with the PyPI package names that servers publish.

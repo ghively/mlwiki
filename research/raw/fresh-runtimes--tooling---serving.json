@@ -15,7 +15,7 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "2025-07",
      "status": "maintained",
      "does": "A KV cache manager that allocates cache memory on demand through GPU virtual memory, so several LLM servers can share one GPU. It is a library that plugs into serving engines rather than a model.",
@@ -43,7 +43,7 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "2025-12",
      "status": "active",
      "does": "A vLLM extension that serves omni-modality models taking and producing text, image, video, audio and speech, plus text-to-speech models. It exposes a vllm-omni serve command and an offline Python interface.",

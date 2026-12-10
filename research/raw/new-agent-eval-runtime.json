@@ -406,7 +406,7 @@
       "cpu"
      ],
      "licence": "AGPL-3.0 for the last open server release (one source names GPL, which conflicts); Python and TypeScript SDKs are Apache-2.0",
-     "released": "unknown",
+     "released": "2025-04",
      "status": "stale",
      "does": "Sandbox platform that creates development environments and agent sandboxes from container images and exposes them through a client SDK.",
      "good_at": "Mature SDK surface, and Inspect and Harbor both list Daytona as a sandbox provider.",

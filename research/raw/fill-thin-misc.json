@@ -322,7 +322,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (per the PyPI package metadata)",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "superseded",
      "does": "A command-line tool that started as a model gallery and serving wrapper, later reduced to a vLLM-based backend.",
      "good_at": "Gives a repeatable way to serve a few supported open models behind an API.",
@@ -751,7 +751,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2021-02",
      "status": "active",
      "does": "A command-line tool that extracts strings from binaries, including strings built or decoded at run time.",
      "good_at": "Recovers hidden strings that a plain string dump misses.",

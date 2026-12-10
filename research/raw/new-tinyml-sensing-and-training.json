@@ -1188,7 +1188,7 @@
       "cpu",
       "nvidia"
      ],
-     "licence": "unknown (check card)",
+     "licence": "apache-2.0",
      "released": "2025-08",
      "status": "maintained",
      "does": "A BERT-style model for Wi-Fi CSI sequences hosted on Hugging Face with a linked arXiv paper; one of the few CSI checkpoints on the Hub.",

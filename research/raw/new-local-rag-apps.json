@@ -231,7 +231,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-02",
      "status": "active",
      "does": "A RAG server with ingestion, hybrid search, authentication, observability and a deep research API, run either from a Python package or a Docker Compose stack with Postgres. It also ships a React dashboard.",
      "good_at": "Putting a full retrieval service with users, collections and an HTTP API around local or hosted models.",
@@ -255,7 +255,7 @@
       "apple"
      ],
      "licence": "Apache-2.0 (per a third-party review; not confirmed from the repository)",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "stale",
      "does": "The original browser-based second-brain app has been replaced in its repository by quivr-core, a Python package for adding RAG to an application.",
      "good_at": "A Python library for building document retrieval into an existing project.",
@@ -451,7 +451,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "maintained",
      "does": "A small, hackable reimplementation of the GraphRAG pipeline in roughly a thousand lines of Python, with swappable storage backends such as FAISS and Neo4j. It simplifies global search by using only the top central communities.",
      "good_at": "Reading and modifying the pipeline, and swapping storage or model components without a large framework.",
@@ -500,7 +500,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-10",
      "status": "maintained",
      "does": "A GraphRAG framework that uses PageRank-based graph exploration to retrieve context, and adapts its graph to the data and queries. It is published on PyPI with a source distribution for version 0.0.5.",
      "good_at": "Quick graph retrieval setup with a small API surface.",
@@ -524,7 +524,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-03",
      "status": "active",
      "does": "An open-source memory layer for AI agents that turns documents, code and conversations into a self-hosted knowledge graph with remember, recall, forget and improve operations. It has an MCP server and a Claude Code plugin in its integrations repository.",
      "good_at": "Agent memory that persists across sessions, with a single Postgres option for the whole memory layer in recent releases.",
@@ -572,7 +572,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-08",
      "status": "active",
      "does": "An all-in-one embeddings database and pipeline library that combines vector, sparse and graph indexes with relational storage, and runs workflows for semantic search and LLM orchestration.",
      "good_at": "Semantic search and simple retrieval pipelines in one Python package, with a local embedding model and no separate server.",

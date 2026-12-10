@@ -25,7 +25,7 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 | [Piper (piper1-gpl)](#piper-piper1-gpl) | library | 0.2 GB | ≤16 GB | cpu, phone | GPL-3.0 | maintained |
 | [Qwen3-Omni-30B-A3B-Instruct (Q4_K_M GGUF)](#qwen3-omni-30b-a3b-instruct-q4_k_m-gguf) | neural-model | 21 GB | 32 GB class | nvidia, apple, cpu | Apache-2.0 | active |
 | [sherpa-onnx](#sherpa-onnx) | library | 0.2 GB | ≤16 GB | cpu, phone, browser, npu, nvidia | Apache-2.0 | active |
-| [vLLM-Omni](#vllm-omni) | library | ? | ? | nvidia | unknown | active |
+| [vLLM-Omni](#vllm-omni) | library | ? | ? | nvidia | Apache-2.0 | active |
 | [whisper.cpp](#whispercpp) | library | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple, phone, browser, npu | MIT | active |
 | [TTS.cpp](#ttscpp) | library | 3 GB | ≤16 GB | cpu, apple | MIT (a binary with eSpeak NG enabled becomes GPL-3.0-or-later) | stale |
 
@@ -118,7 +118,7 @@ No single audio runtime has a stable format and a clear licence matrix across fa
 
 ### vLLM-Omni
 
-**library** · by vLLM project · memory need unknown · runs on nvidia · licence: unknown · released 2025-12 · active
+**library** · by vLLM project · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-12 · active
 
 - **What it does:** A vLLM extension that serves omni-modality models taking and producing text, image, video, audio and speech, plus text-to-speech models. It exposes a vllm-omni serve command and an offline Python interface.
 - **Good at:** Serving several modalities through one vLLM-based stack with one command.

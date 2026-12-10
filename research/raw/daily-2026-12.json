@@ -879,7 +879,7 @@
      "name": "Qwen4-35B-A3B-Dflash2",
      "org": "RadixArk",
      "params": "395M",
-     "licence": "Unknown (not stated on the model card)",
+     "licence": "apache-2.0",
      "released": "2026-12",
      "does": "A draft model that proposes several tokens in parallel, which the larger Qwen4-35B-A3B target model then verifies, speeding up generation in SGLang. It has five causal attention layers and ships as one BF16 safetensors file; the target model must be served alongside it.",
      "good_at": "Raising output speed for the Qwen4-35B-A3B target on SGLang, with strong acceptance on math and coding prompts and weaker acceptance on multi-turn chat.",

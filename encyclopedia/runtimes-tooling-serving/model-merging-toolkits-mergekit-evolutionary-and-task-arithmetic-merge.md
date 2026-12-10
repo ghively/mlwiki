@@ -98,7 +98,7 @@ There is no reliable way to predict from the recipe alone whether a merge will k
 
 ### mergekitty
 
-**library** · by allura-org (community) · memory need unknown · runs on cpu, nvidia, apple · licence: LGPL-3.0-or-later · released unknown · maintained
+**library** · by allura-org (community) · memory need unknown · runs on cpu, nvidia, apple · licence: LGPL-3.0-or-later · released 2025-02 · maintained
 
 - **What it does:** Community fork of mergekit created from the last LGPL-licensed commit before the Business Source License period, kept as an installable package.
 - **Good at:** Users who want the LGPL-licensed mergekit codebase with a separate release history.
@@ -158,7 +158,7 @@ There is no reliable way to predict from the recipe alone whether a merge will k
 
 ### mergoo
 
-**library** · by Leeroo AI · memory need unknown · runs on cpu, nvidia · licence: LGPL (version not confirmed on the PyPI page) · released unknown · stale
+**library** · by Leeroo AI · memory need unknown · runs on cpu, nvidia · licence: LGPL (version not confirmed on the PyPI page) · released 2024-04 · stale
 
 - **What it does:** Library that composes several fine-tuned experts into one mixture-of-experts model, with a routing layer trained or selected for the merged model.
 - **Good at:** Building a small mixture-of-experts model from existing fine-tuned checkpoints.

@@ -3031,7 +3031,7 @@
       "nvidia",
       "cpu"
      ],
-     "licence": "unknown (see HF card)",
+     "licence": "apache-2.0",
      "released": "2025-09",
      "status": "maintained",
      "does": "Booru-style tagger supported in ComfyUI-Booru-Tagger.",

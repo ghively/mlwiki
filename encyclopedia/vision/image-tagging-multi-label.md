@@ -19,7 +19,7 @@ No well-documented small open photo tagger (about 100M) that matches RAM++ on ge
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
 | [Camie Tagger v2](#camie-tagger-v2) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple | GPL-3.0 | maintained |
-| [CL tagger](#cl-tagger) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | unknown (see HF card) | maintained |
+| [CL tagger](#cl-tagger) | neural-model | 1 GB | ≤16 GB | nvidia, cpu | apache-2.0 | maintained |
 | [CLIP / SigLIP zero-shot tagging](#clip--siglip-zero-shot-tagging) | neural-model | 0.6 GB | ≤16 GB | cpu, nvidia, apple, browser | Apache-2.0 (SigLIP 2) or MIT (CLIP) | active |
 | [ComfyUI-Booru-Tagger](#comfyui-booru-tagger) | library | 0.5 GB | ≤16 GB | nvidia, cpu | check repo | active |
 | [JoyTag](#joytag) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia | Apache-2.0 | maintained |
@@ -46,7 +46,7 @@ No well-documented small open photo tagger (about 100M) that matches RAM++ on ge
 
 ### CL tagger
 
-**neural-model** · by cella110n · unknown params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: unknown (see HF card) · released 2025-09 · maintained
+**neural-model** · by cella110n · unknown params · needs about 1 GB of memory (estimate) · runs on nvidia, cpu · licence: apache-2.0 · released 2025-09 · maintained
 
 - **What it does:** Booru-style tagger supported in ComfyUI-Booru-Tagger.
 - **Good at:** Another option for hybrid tag stacks.

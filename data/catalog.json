@@ -7440,7 +7440,7 @@
      "name": "Qwen4-35B-A3B-Dflash2",
      "org": "RadixArk",
      "params": "395M",
-     "licence": "Unknown (not stated on the model card)",
+     "licence": "apache-2.0",
      "released": "2026-12",
      "does": "A draft model that proposes several tokens in parallel, which the larger Qwen4-35B-A3B target model then verifies, speeding up generation in SGLang. It has five causal attention layers and ships as one BF16 safetensors file; the target model must be served alongside it.",
      "good_at": "Raising output speed for the Qwen4-35B-A3B target on SGLang, with strong acceptance on math and coding prompts and weaker acceptance on multi-turn chat.",
@@ -75330,7 +75330,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-12",
      "status": "maintained",
      "does": "A command-line estimator that reads Safetensors, GGUF and ONNX metadata with HTTP range requests and tells you how much memory a Hub model needs, with an optional KV-cache estimate and a --gpu-memory fit check; no weights are downloaded.",
      "good_at": "Answering 'will this fit in 16 GB' before a multi-gigabyte download (uvx hf-mem --model-id <id>).",
@@ -81190,7 +81190,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0 (per the PyPI package metadata)",
-     "released": "unknown",
+     "released": "2023-05",
      "status": "superseded",
      "does": "A command-line tool that started as a model gallery and serving wrapper, later reduced to a vLLM-based backend.",
      "good_at": "Gives a repeatable way to serve a few supported open models behind an API.",
@@ -92354,7 +92354,7 @@
       "cpu"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2021-02",
      "status": "active",
      "does": "A command-line tool that extracts strings from binaries, including strings built or decoded at run time.",
      "good_at": "Recovers hidden strings that a plain string dump misses.",
@@ -139201,7 +139201,7 @@
      "org": "Ubisoft La Forge",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],
@@ -159123,7 +159123,7 @@
       "cpu"
      ],
      "licence": "GPL-3.0-only",
-     "released": "unknown",
+     "released": "2025-04",
      "status": "active",
      "does": "An add-on for ComfyUI that installs, updates and disables custom nodes and model files from inside the ComfyUI interface. It is distributed as a package and is the usual way people add node packs to a ComfyUI install.",
      "good_at": "Lets users install and update node packs without using a terminal, and shows which packs are missing for a loaded workflow.",
@@ -169200,7 +169200,7 @@
      "org": "Metacreation Lab (Simon Fraser University)",
      "kind": "neural-model",
      "params": "unknown (about 1.9 GB of files)",
-     "footprint_gb": null,
+     "footprint_gb": 2.2,
      "runs_on": [
       "nvidia",
       "cpu"
@@ -171634,7 +171634,7 @@
      "org": "Alibaba PAI",
      "kind": "neural-model",
      "params": "5B and 14B",
-     "footprint_gb": null,
+     "footprint_gb": 12.0,
      "runs_on": [
       "nvidia"
      ],
@@ -220087,7 +220087,7 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown (see the project repository)",
+     "licence": "BSD License",
      "released": "2024-07",
      "status": "active",
      "does": "A newer attention kernel that uses asynchrony and low-precision support aimed at Hopper-class NVIDIA GPUs.",
@@ -220692,7 +220692,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-09",
      "status": "active",
      "does": "A viewer that draws the graph, layers, tensors and attributes of saved neural network model files in many formats.",
      "good_at": "Inspecting exported ONNX, TensorFlow, PyTorch and other model files without writing code.",
@@ -246696,7 +246696,7 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "2025-07",
      "status": "maintained",
      "does": "A KV cache manager that allocates cache memory on demand through GPU virtual memory, so several LLM servers can share one GPU. It is a library that plugs into serving engines rather than a model.",
@@ -247187,7 +247187,7 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown",
+     "licence": "Apache-2.0",
      "released": "2025-12",
      "status": "active",
      "does": "A vLLM extension that serves omni-modality models taking and producing text, image, video, audio and speech, plus text-to-speech models. It exposes a vllm-omni serve command and an offline Python interface.",
@@ -248417,7 +248417,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2020-12",
      "status": "active",
      "does": "Library that traces LLM application calls and evaluates them with feedback functions such as groundedness and answer relevance, viewed in a local dashboard.",
      "good_at": "Local dashboard for traces and feedback; instrumentation for common app frameworks; feedback functions can use a local judge.",
@@ -248561,7 +248561,7 @@
       "nvidia"
      ],
      "licence": "BSD-3-Clause",
-     "released": "unknown",
+     "released": "2020-09",
      "status": "active",
      "does": "Model server that loads models from several frameworks (TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL) and serves them over HTTP and gRPC with batching and concurrent model instances.",
      "good_at": "Multi-model, multi-framework serving on one box; dynamic batching; strong on NVIDIA GPUs; mature in production settings.",
@@ -249360,7 +249360,7 @@
       "nvidia"
      ],
      "licence": "LGPL (version not confirmed on the PyPI page)",
-     "released": "unknown",
+     "released": "2024-04",
      "status": "stale",
      "does": "Library that composes several fine-tuned experts into one mixture-of-experts model, with a routing layer trained or selected for the merged model.",
      "good_at": "Building a small mixture-of-experts model from existing fine-tuned checkpoints.",
@@ -249384,7 +249384,7 @@
       "apple"
      ],
      "licence": "LGPL-3.0-or-later",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "maintained",
      "does": "Community fork of mergekit created from the last LGPL-licensed commit before the Business Source License period, kept as an installable package.",
      "good_at": "Users who want the LGPL-licensed mergekit codebase with a separate release history.",
@@ -285356,7 +285356,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "active",
      "does": "A small peer-to-peer protocol that lets speech recognition, synthesis, wake-word and other voice services run as separate processes and connect to a voice assistant. The Python package provides the building blocks that the Wyoming servers use.",
      "good_at": "Keeps voice services modular, so one speech engine can be swapped without changing the assistant.",
@@ -285378,7 +285378,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "maintained",
      "does": "A Wyoming-protocol server that provides speech-to-text using faster-whisper, so a voice assistant hub can send it audio and receive transcripts.",
      "good_at": "Simple local speech-to-text for home voice assistants, with CPU and NVIDIA options.",
@@ -285399,7 +285399,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "maintained",
      "does": "A Wyoming-protocol server that wraps the Piper text-to-speech engine, so a voice assistant can request spoken replies from a local voice model.",
      "good_at": "Light CPU-only speech synthesis suited to small home servers and single-board computers.",
@@ -285419,8 +285419,8 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2025-06",
      "status": "maintained",
      "does": "A proxy that turns an OpenAI-compatible speech API into Wyoming-protocol services, so a voice assistant can use any local or remote endpoint that speaks the OpenAI audio routes.",
      "good_at": "Connects Wyoming voice pipelines to existing OpenAI-style servers such as Speaches or LocalAI.",
@@ -285441,7 +285441,7 @@
       "nvidia",
       "cpu"
      ],
-     "licence": "unknown",
+     "licence": "apache-2.0",
      "released": "unknown",
      "status": "maintained",
      "does": "A Docker-packaged FastAPI server around the Kokoro-82M speech model, with an OpenAI-style speech route. It publishes separate CPU and NVIDIA images and is used as a voice back end by several chat and agent tools.",
@@ -285534,7 +285534,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "maintained",
      "does": "A server for nearly live transcription: clients stream microphone or browser audio, and the server returns partial and final text using Whisper-family models.",
      "good_at": "Streaming captions and short-latency transcripts from a browser or microphone client.",
@@ -285556,7 +285556,7 @@
       "cpu"
      ],
      "licence": "BSD-2-Clause",
-     "released": "unknown",
+     "released": "2024-02",
      "status": "maintained",
      "does": "A Whisper-based speech recognition pipeline that adds word-level timestamps through wav2vec2 alignment and speaker diarization. It is usually run as a Python tool or library rather than as a server, and community wrappers add an HTTP layer.",
      "good_at": "Accurate word timings and speaker labels for transcripts from local audio files.",
@@ -346780,7 +346780,7 @@
       "cpu",
       "nvidia"
      ],
-     "licence": "unknown (check card)",
+     "licence": "apache-2.0",
      "released": "2025-08",
      "status": "maintained",
      "does": "A BERT-style model for Wi-Fi CSI sequences hosted on Hugging Face with a linked arXiv paper; one of the few CSI checkpoints on the Hub.",
@@ -398601,7 +398601,7 @@
       "nvidia",
       "cpu"
      ],
-     "licence": "unknown (see HF card)",
+     "licence": "apache-2.0",
      "released": "2025-09",
      "status": "maintained",
      "does": "Booru-style tagger supported in ComfyUI-Booru-Tagger.",
@@ -404338,7 +404338,7 @@
       "cpu"
      ],
      "licence": "AGPL-3.0 for the last open server release (one source names GPL, which conflicts); Python and TypeScript SDKs are Apache-2.0",
-     "released": "unknown",
+     "released": "2025-04",
      "status": "stale",
      "does": "Sandbox platform that creates development environments and agent sandboxes from container images and exposes them through a client SDK.",
      "good_at": "Mature SDK surface, and Inspect and Harbor both list Daytona as a sandbox provider.",
@@ -406110,7 +406110,7 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown (PyPI licence field empty; repository not reachable from here)",
+     "licence": "Apache-2.0",
      "released": "2026-01",
      "status": "maintained",
      "does": "Reference Python library for the Agent Skills format, published on PyPI with the agentskills.io site as its homepage.",
@@ -406194,7 +406194,7 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown (PyPI licence field empty)",
+     "licence": "MIT",
      "released": "2026-01",
      "status": "stale",
      "does": "MCP server for modular skills, described on PyPI as turning any AI agent into a specialist; the search summary lists tools skill, list_skills and skill_resource.",
@@ -406685,7 +406685,7 @@
       "cpu"
      ],
      "licence": "Server and CLI under the Server Side Public License with delayed publication to Apache-2.0 after three years; SDKs under Apache-2.0 (per the project README as summarised by search)",
-     "released": "unknown",
+     "released": "2021-07",
      "status": "active",
      "does": "An event-driven durable execution platform: functions are triggered by events, retried on failure, and can sleep or wait for other events. Agents can be written as steps that survive restarts.",
      "good_at": "Event-driven agent workflows, step-level retries and an open self-hosting path that can run without a cloud account.",
@@ -407493,7 +407493,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-02",
      "status": "active",
      "does": "A RAG server with ingestion, hybrid search, authentication, observability and a deep research API, run either from a Python package or a Docker Compose stack with Postgres. It also ships a React dashboard.",
      "good_at": "Putting a full retrieval service with users, collections and an HTTP API around local or hosted models.",
@@ -407517,7 +407517,7 @@
       "apple"
      ],
      "licence": "Apache-2.0 (per a third-party review; not confirmed from the repository)",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "stale",
      "does": "The original browser-based second-brain app has been replaced in its repository by quivr-core, a Python package for adding RAG to an application.",
      "good_at": "A Python library for building document retrieval into an existing project.",
@@ -407713,7 +407713,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-07",
      "status": "maintained",
      "does": "A small, hackable reimplementation of the GraphRAG pipeline in roughly a thousand lines of Python, with swappable storage backends such as FAISS and Neo4j. It simplifies global search by using only the top central communities.",
      "good_at": "Reading and modifying the pipeline, and swapping storage or model components without a large framework.",
@@ -407762,7 +407762,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-10",
      "status": "maintained",
      "does": "A GraphRAG framework that uses PageRank-based graph exploration to retrieve context, and adapts its graph to the data and queries. It is published on PyPI with a source distribution for version 0.0.5.",
      "good_at": "Quick graph retrieval setup with a small API surface.",
@@ -407786,7 +407786,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-03",
      "status": "active",
      "does": "An open-source memory layer for AI agents that turns documents, code and conversations into a self-hosted knowledge graph with remember, recall, forget and improve operations. It has an MCP server and a Claude Code plugin in its integrations repository.",
      "good_at": "Agent memory that persists across sessions, with a single Postgres option for the whole memory layer in recent releases.",
@@ -407844,7 +407844,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2020-08",
      "status": "active",
      "does": "An all-in-one embeddings database and pipeline library that combines vector, sparse and graph indexes with relational storage, and runs workflows for semantic search and LLM orchestration.",
      "good_at": "Semantic search and simple retrieval pipelines in one Python package, with a local embedding model and no separate server.",
@@ -408270,7 +408270,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "The official Python SDK for writing MCP clients and servers, with the protocol types and the stdio, SSE and streamable HTTP transports from the specification.",
      "good_at": "Closest to the reference protocol; the base that many other Python tools build on.",
@@ -408489,7 +408489,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "active",
      "does": "Bridge that runs a stdio MCP server behind a streamable HTTP or SSE endpoint, and lets stdio clients reach remote MCP servers.",
      "good_at": "Simple transport bridge that fits into existing client configs.",
@@ -408514,7 +408514,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Exposes MCP tools as REST endpoints with generated OpenAPI documentation, so tools that expect OpenAPI tool servers can call stdio MCP servers.",
      "good_at": "Lets stdio MCP servers plug into Open WebUI and other OpenAPI-based clients.",
@@ -408638,8 +408638,8 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT",
+     "released": "2023-07",
      "status": "active",
      "does": "Part of the LiteLLM proxy that exposes MCP tools through one endpoint, with access controlled per virtual key and per team.",
      "good_at": "Useful when the same proxy already routes model traffic.",
@@ -408663,7 +408663,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "active",
      "does": "Scanner for MCP configs, agent skills and tool descriptions that checks for prompt injection, tool poisoning, tool shadowing and risky data flows between tools.",
      "good_at": "Specifically targets tool-description attacks that do not appear in the server code.",
@@ -408868,7 +408868,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-10",
      "status": "active",
      "does": "Terminal chat client for Ollama and other pydantic-ai-supported providers, with MCP tool and prompt support.",
      "good_at": "Keyboard-driven chat in a terminal with tools and prompts from MCP servers.",
@@ -409025,7 +409025,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "active",
      "does": "Python framework for defining and evaluating agents that use MCP servers, with a command-line workflow and agent-to-agent support.",
      "good_at": "Scriptable agents with MCP tools and built-in evaluation helpers.",
@@ -409049,7 +409049,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "active",
      "does": "Command-line MCP client with an interactive shell that defaults to a local Ollama model and can also use other providers.",
      "good_at": "Quick tool testing from a terminal without a chat front end.",
@@ -409698,7 +409698,7 @@
       "apple"
      ],
      "licence": "not stated in PyPI metadata; check the project page",
-     "released": "unknown",
+     "released": "2024-02",
      "status": "active",
      "does": "Python package and project manager; uvx runs a PyPI package in an isolated environment, which is how client configs commonly launch Python MCP servers.",
      "good_at": "Isolated, fast environments per tool without manual venv setup; works with the PyPI package names that servers publish.",
@@ -410865,7 +410865,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "Runs SQL against local DuckDB files or in-memory databases through MCP, and also against MotherDuck when configured.",
      "good_at": "Analytical queries over local Parquet and CSV-style data with DuckDB; list tables and columns for schema discovery.",
@@ -410887,7 +410887,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "maintained",
      "does": "Connects an AI client to a PostgreSQL server for query execution, EXPLAIN plans, health checks and index tuning suggestions.",
      "good_at": "Diagnosing slow queries, testing hypothetical indexes before creating them, safe execution of SQL.",
@@ -411004,7 +411004,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-01",
      "status": "active",
      "does": "Python MCP server that gives an agent read and write access to one configured Obsidian vault directory, set up mainly for Claude Code.",
      "good_at": "Quick setup with pip or pipx; access is limited to the configured vault directory.",
@@ -411027,7 +411027,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "active",
      "does": "Generic Markdown vault server (not Obsidian-specific) with full-text search over SQLite FTS5 and optional semantic search.",
      "good_at": "Searching large folders of Markdown notes; read-only by default, which suits a first trial.",
@@ -411050,7 +411050,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "active",
      "does": "MCP server for a Zotero reference library, giving an agent search and item lookup over the user's bibliography.",
      "good_at": "Finding references and metadata in a personal library from a chat or coding agent.",
@@ -411073,7 +411073,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "maintained",
      "does": "Zotero MCP server that reads the local zotero.sqlite database directly, with no account sync or internet connection needed.",
      "good_at": "Fully offline library search on one machine.",
@@ -411097,7 +411097,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-09",
      "status": "active",
      "does": "Connects an AI client to a running Blender session through an add-on, so the agent can create and modify scenes with Blender's Python API.",
      "good_at": "Scripted scene building, object creation and edits on a local Blender instance.",
@@ -411122,7 +411122,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Two-part setup: a FreeCAD add-on that runs a local RPC server, and an MCP server that lets an agent create documents and objects in FreeCAD.",
      "good_at": "Parametric part modelling driven by text instructions inside FreeCAD.",
@@ -411147,7 +411147,7 @@
       "apple"
      ],
      "licence": "AGPL-3.0-only",
-     "released": "unknown",
+     "released": "2026-06",
      "status": "active",
      "does": "MCP server for KiCad schematic and PCB work, including checks and manufacturing exports, installed from PyPI and run with uvx.",
      "good_at": "Schematic and PCB automation across several KiCad versions, with the project's own design-rule and export tooling.",
@@ -411172,7 +411172,7 @@
       "apple"
      ],
      "licence": "GPL-3.0-or-later",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "active",
      "does": "Set of MCP servers for KiCad split into schematic, PCB, symbol, footprint and project parts, with ERC, DRC and export functions.",
      "good_at": "Byte-preserving edits to KiCad files and manufacturing exports from an agent.",
@@ -411219,7 +411219,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "active",
      "does": "MCP server that lets an agent operate the Windows desktop: mouse and keyboard input and capturing window and UI state.",
      "good_at": "Driving native Windows applications that have no API.",
@@ -411241,7 +411241,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "active",
      "does": "MCP server for the macOS desktop: keyboard and mouse input, window management, accessibility-tree element extraction and AppleScript execution.",
      "good_at": "Native app automation where the accessibility tree exposes controls.",
@@ -411284,8 +411284,8 @@
       "cpu",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT",
+     "released": "2025-11",
      "status": "active",
      "does": "Community MCP server for Home Assistant that runs as a local process, an add-on or a custom integration, and exposes a broader set of home-control tools.",
      "good_at": "Broader Home Assistant automation tooling than the built-in server, with setup guidance for many clients.",
@@ -412093,7 +412093,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-05",
      "status": "active",
      "does": "pytest plugin that starts an MCP server as a subprocess over stdio or HTTP and gives tests a session-scoped client, a fresh per-test client and a snapshot helper.",
      "good_at": "Fixtures for subprocess and HTTP transport testing, which in-memory tests skip, and snapshot checks for tool output.",
@@ -412139,7 +412139,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-05",
      "status": "active",
      "does": "Records an MCP server's JSON-RPC traffic to a JSONL file and replays it offline for deterministic tests.",
      "good_at": "Offline replay with no server needed. Methods that were not recorded return a JSON-RPC -32601 error, so a test can tell that the recording does not cover them.",
@@ -412681,7 +412681,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "A Python library that lets a language model control a Chromium browser through its DevTools protocol, reading the page state and choosing actions in a loop.",
      "good_at": "Ties the browser to a model in a few lines of Python and works with local Chrome as well as cloud browsers.",
@@ -412733,7 +412733,7 @@
       "nvidia"
      ],
      "licence": "AGPL-3.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "maintained",
      "does": "A self-hostable workflow automation tool that uses a language model and computer vision to fill in and submit web forms across sites.",
      "good_at": "Packages browser workflows with a visual interface and a server, so non-developers can run them; supports Ollama through LiteLLM.",
@@ -412902,7 +412902,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-04",
      "status": "maintained",
      "does": "An autonomous research agent that plans sub-questions, searches the web, reads sources and writes a cited report; it has a Python package and a web interface.",
      "good_at": "Produces long cited reports from a single question; pluggable search and model settings.",
@@ -412926,7 +412926,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "maintained",
      "does": "A Python research assistant that runs iterative searches and summarises results, aimed at running on local models through Ollama and a local SearXNG.",
      "good_at": "Designed for a fully local stack and keeps sources with the report.",
@@ -413086,7 +413086,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2020-05",
      "status": "maintained",
      "does": "A self-hosted proxy that returns Google results without ads or tracking by fetching and rewriting Google's pages.",
      "good_at": "Simple to run as a container and gives Google-style results to a single user.",
@@ -413174,7 +413174,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-10",
      "status": "maintained",
      "does": "A Python Model Context Protocol server for agents that searches through SearXNG, with optional agent-to-agent server mode.",
      "good_at": "Python-native alternative to the Node wrapper for Python agent stacks.",
@@ -413937,7 +413937,7 @@
      "org": "Allen Institute for AI",
      "kind": "neural-model",
      "params": "7.3B",
-     "footprint_gb": null,
+     "footprint_gb": 17.5,
      "runs_on": [
       "cpu",
       "nvidia",

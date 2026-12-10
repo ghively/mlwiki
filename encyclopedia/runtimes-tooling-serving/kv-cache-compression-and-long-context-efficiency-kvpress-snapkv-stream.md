@@ -20,7 +20,7 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 |---|---|---|---|---|---|---|
 | [ExLlama cache quantisation](#exllama-cache-quantisation) | library | 6 GB | ≤16 GB | nvidia | MIT | active |
 | [KIVI](#kivi) | library | 16 GB | ≤16 GB | nvidia | MIT | maintained |
-| [kvcached](#kvcached) | library | ? | ? | nvidia | unknown | maintained |
+| [kvcached](#kvcached) | library | ? | ? | nvidia | Apache-2.0 | maintained |
 | [kvpress](#kvpress) | library | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
 | [llama.cpp KV-cache quantisation (cache-type-k / cache-type-v)](#llamacpp-kv-cache-quantisation-cache-type-k--cache-type-v) | library | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple | MIT | active |
 | [LMCache](#lmcache) | library | 8 GB | ≤16 GB | nvidia | Apache-2.0 | active |
@@ -60,7 +60,7 @@ No KV-compression method has settled as a trusted default beyond llama.cpp's q8_
 
 ### kvcached
 
-**library** · by ovg-project (community research group) · memory need unknown · runs on nvidia · licence: unknown · released 2025-07 · maintained
+**library** · by ovg-project (community research group) · memory need unknown · runs on nvidia · licence: Apache-2.0 · released 2025-07 · maintained
 
 - **What it does:** A KV cache manager that allocates cache memory on demand through GPU virtual memory, so several LLM servers can share one GPU. It is a library that plugs into serving engines rather than a model.
 - **Good at:** Growing and shrinking KV cache allocation per model on a shared GPU without reserving the full cache up front.

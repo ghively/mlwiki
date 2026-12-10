@@ -148,7 +148,7 @@ Results from different harnesses only compare when prompts, few-shot settings an
 
 ### TruLens
 
-**library** · by TruEra · memory need unknown · runs on cpu, nvidia · licence: MIT · released unknown · active
+**library** · by TruEra · memory need unknown · runs on cpu, nvidia · licence: MIT · released 2020-12 · active
 
 - **What it does:** Library that traces LLM application calls and evaluates them with feedback functions such as groundedness and answer relevance, viewed in a local dashboard.
 - **Good at:** Local dashboard for traces and feedback; instrumentation for common app frameworks; feedback functions can use a local judge.

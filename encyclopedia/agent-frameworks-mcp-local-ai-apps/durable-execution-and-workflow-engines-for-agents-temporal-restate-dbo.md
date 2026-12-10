@@ -86,7 +86,7 @@ Licences differ a lot: Inngest server is under a source-available licence with d
 
 ### Inngest (self-hosted server and SDKs)
 
-**tool-app** · by Inngest · memory need unknown · runs on cpu · licence: Server and CLI under the Server Side Public License with delayed publication to Apache-2.0 after three years; SDKs under Apache-2.0 (per the project README as summarised by search) · released unknown · active
+**tool-app** · by Inngest · memory need unknown · runs on cpu · licence: Server and CLI under the Server Side Public License with delayed publication to Apache-2.0 after three years; SDKs under Apache-2.0 (per the project README as summarised by search) · released 2021-07 · active
 
 - **What it does:** An event-driven durable execution platform: functions are triggered by events, retried on failure, and can sleep or wait for other events. Agents can be written as steps that survive restarts.
 - **Good at:** Event-driven agent workflows, step-level retries and an open self-hosting path that can run without a cloud account.

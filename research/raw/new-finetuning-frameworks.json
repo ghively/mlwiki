@@ -502,7 +502,7 @@
       "nvidia"
      ],
      "licence": "LGPL (version not confirmed on the PyPI page)",
-     "released": "unknown",
+     "released": "2024-04",
      "status": "stale",
      "does": "Library that composes several fine-tuned experts into one mixture-of-experts model, with a routing layer trained or selected for the merged model.",
      "good_at": "Building a small mixture-of-experts model from existing fine-tuned checkpoints.",
@@ -526,7 +526,7 @@
       "apple"
      ],
      "licence": "LGPL-3.0-or-later",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "maintained",
      "does": "Community fork of mergekit created from the last LGPL-licensed commit before the Business Source License period, kept as an installable package.",
      "good_at": "Users who want the LGPL-licensed mergekit codebase with a separate release history.",

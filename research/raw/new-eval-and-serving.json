@@ -272,7 +272,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2020-12",
      "status": "active",
      "does": "Library that traces LLM application calls and evaluates them with feedback functions such as groundedness and answer relevance, viewed in a local dashboard.",
      "good_at": "Local dashboard for traces and feedback; instrumentation for common app frameworks; feedback functions can use a local judge.",
@@ -411,7 +411,7 @@
       "nvidia"
      ],
      "licence": "BSD-3-Clause",
-     "released": "unknown",
+     "released": "2020-09",
      "status": "active",
      "does": "Model server that loads models from several frameworks (TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL) and serves them over HTTP and gRPC with batching and concurrent model instances.",
      "good_at": "Multi-model, multi-framework serving on one box; dynamic batching; strong on NVIDIA GPUs; mature in production settings.",

@@ -25,10 +25,10 @@ Licence traps: the Claude Code npm package is proprietary (licence points to its
 | [OpenCode](#opencode) | tool-app | 0.2 GB | ≤16 GB | cpu, apple | MIT | active |
 | [skill-mcp (Rust crate)](#skill-mcp-rust-crate) | library | 0.1 GB | ≤16 GB | cpu | unknown (not stated on the docs.rs page checked) | maintained |
 | [skills-mcp (leezhuuuuu)](#skills-mcp-leezhuuuuu) | tool-app | 0.1 GB | ≤16 GB | cpu | MIT | maintained |
-| [skills-ref (Agent Skills reference library)](#skills-ref-agent-skills-reference-library) | library | 0.1 GB | ≤16 GB | cpu | unknown (PyPI licence field empty; repository not reachable from here) | maintained |
+| [skills-ref (Agent Skills reference library)](#skills-ref-agent-skills-reference-library) | library | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | maintained |
 | [agentskills-modelcontextprotocol](#agentskills-modelcontextprotocol) | library | 0.1 GB | ≤16 GB | cpu | MIT | superseded |
 | [openskills](#openskills) | tool-app | 0.1 GB | ≤16 GB | cpu | Apache-2.0 | stale |
-| [skill-mcp-server](#skill-mcp-server) | tool-app | 0.1 GB | ≤16 GB | cpu | unknown (PyPI licence field empty) | stale |
+| [skill-mcp-server](#skill-mcp-server) | tool-app | 0.1 GB | ≤16 GB | cpu | MIT | stale |
 | [Skillz](#skillz) | tool-app | 0.1 GB | ≤16 GB | cpu | MIT | stale |
 
 ## Entries
@@ -105,7 +105,7 @@ Licence traps: the Claude Code npm package is proprietary (licence points to its
 
 ### skills-ref (Agent Skills reference library)
 
-**library** · by Anthropic (PyPI maintainer listed with an Anthropic address) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: unknown (PyPI licence field empty; repository not reachable from here) · released 2026-01 · maintained
+**library** · by Anthropic (PyPI maintainer listed with an Anthropic address) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: Apache-2.0 · released 2026-01 · maintained
 
 - **What it does:** Reference Python library for the Agent Skills format, published on PyPI with the agentskills.io site as its homepage.
 - **Good at:** Official-looking baseline for reading and checking SKILL.md folders against the published format.
@@ -135,7 +135,7 @@ Licence traps: the Claude Code npm package is proprietary (licence points to its
 
 ### skill-mcp-server
 
-**tool-app** · by ephemeraldew (individual maintainer) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: unknown (PyPI licence field empty) · released 2026-01 · stale
+**tool-app** · by ephemeraldew (individual maintainer) · needs about 0.1 GB of memory (estimate) · runs on cpu · licence: MIT · released 2026-01 · stale
 
 - **What it does:** MCP server for modular skills, described on PyPI as turning any AI agent into a specialist; the search summary lists tools skill, list_skills and skill_resource.
 - **Good at:** Very small tool surface (load a skill, list skills, read one resource), easy to reason about.

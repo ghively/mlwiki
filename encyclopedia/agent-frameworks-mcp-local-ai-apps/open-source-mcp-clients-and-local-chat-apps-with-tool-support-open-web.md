@@ -68,7 +68,7 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 
 ### fast-agent
 
-**library** · by fast-agent project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
+**library** · by fast-agent project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-02 · active
 
 - **What it does:** Python framework for defining and evaluating agents that use MCP servers, with a command-line workflow and agent-to-agent support.
 - **Good at:** Scriptable agents with MCP tools and built-in evaluation helpers.
@@ -119,7 +119,7 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 
 ### mcp-cli (chrishayuk)
 
-**tool-app** · by chrishayuk (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
+**tool-app** · by chrishayuk (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-12 · active
 
 - **What it does:** Command-line MCP client with an interactive shell that defaults to a local Ollama model and can also use other providers.
 - **Good at:** Quick tool testing from a terminal without a chat front end.
@@ -149,7 +149,7 @@ Small models (roughly 8B parameters and below) are often unreliable at multi-ste
 
 ### oterm
 
-**tool-app** · by ggozad (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by ggozad (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023-10 · active
 
 - **What it does:** Terminal chat client for Ollama and other pydantic-ai-supported providers, with MCP tool and prompt support.
 - **Good at:** Keyboard-driven chat in a terminal with tools and prompts from MCP servers.

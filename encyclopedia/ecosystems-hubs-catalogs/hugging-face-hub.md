@@ -96,7 +96,7 @@ No single 'fits in 16 GB' filter on the Hub; the hardware panel only estimates p
 
 ### hf-mem
 
-**library** · by community (Napuh) · memory need unknown · runs on cpu · licence: MIT · released unknown · maintained
+**library** · by community (Napuh) · memory need unknown · runs on cpu · licence: MIT · released 2025-12 · maintained
 
 - **What it does:** A command-line estimator that reads Safetensors, GGUF and ONNX metadata with HTTP range requests and tells you how much memory a Hub model needs, with an optional KV-cache estimate and a --gpu-memory fit check; no weights are downloaded.
 - **Good at:** Answering 'will this fit in 16 GB' before a multi-gigabyte download (uvx hf-mem --model-id &lt;id>).

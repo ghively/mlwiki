@@ -42,7 +42,7 @@ Setup is still a Python and CUDA or ROCm exercise on Windows and Linux, and cust
 
 ### ComfyUI-Manager
 
-**tool-app** · by ltdrdata · memory need unknown · runs on nvidia, amd, apple, cpu · licence: GPL-3.0-only · released unknown · active
+**tool-app** · by ltdrdata · memory need unknown · runs on nvidia, amd, apple, cpu · licence: GPL-3.0-only · released 2025-04 · active
 
 - **What it does:** An add-on for ComfyUI that installs, updates and disables custom nodes and model files from inside the ComfyUI interface. It is distributed as a package and is the usual way people add node packs to a ComfyUI install.
 - **Good at:** Lets users install and update node packs without using a terminal, and shows which packs are missing for a loaded workflow.

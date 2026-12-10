@@ -121,7 +121,7 @@
       "cpu"
      ],
      "licence": "Server and CLI under the Server Side Public License with delayed publication to Apache-2.0 after three years; SDKs under Apache-2.0 (per the project README as summarised by search)",
-     "released": "unknown",
+     "released": "2021-07",
      "status": "active",
      "does": "An event-driven durable execution platform: functions are triggered by events, retried on failure, and can sleep or wait for other events. Agents can be written as steps that survive restarts.",
      "good_at": "Event-driven agent workflows, step-level retries and an open self-hosting path that can run without a cloud account.",

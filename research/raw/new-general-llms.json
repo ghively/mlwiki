@@ -508,7 +508,7 @@
      "org": "Allen Institute for AI",
      "kind": "neural-model",
      "params": "7.3B",
-     "footprint_gb": null,
+     "footprint_gb": 17.5,
      "runs_on": [
       "cpu",
       "nvidia",

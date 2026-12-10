@@ -18,7 +18,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [Kokoro-FastAPI](#kokoro-fastapi) | tool-app | ? | ? | nvidia, cpu | unknown | maintained |
+| [Kokoro-FastAPI](#kokoro-fastapi) | tool-app | ? | ? | nvidia, cpu | apache-2.0 | maintained |
 | [LocalAI](#localai) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
 | [Orpheus-FastAPI](#orpheus-fastapi) | tool-app | 4 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
 | [sherpa-onnx](#sherpa-onnx) | library | ? | ? | cpu, npu, phone, browser | Apache-2.0 | active |
@@ -28,7 +28,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 | [WhisperX](#whisperx) | library | ? | ? | nvidia, cpu | BSD-2-Clause | maintained |
 | [Wyoming protocol](#wyoming-protocol) | library | ? | ? | cpu | MIT | active |
 | [wyoming-faster-whisper](#wyoming-faster-whisper) | tool-app | ? | ? | cpu, nvidia | MIT | maintained |
-| [wyoming-openai](#wyoming-openai) | tool-app | ? | ? | cpu | unknown | maintained |
+| [wyoming-openai](#wyoming-openai) | tool-app | ? | ? | cpu | Apache-2.0 | maintained |
 | [wyoming-piper](#wyoming-piper) | tool-app | ? | ? | cpu | MIT | maintained |
 | [chatterbox-tts-api](#chatterbox-tts-api) | tool-app | ? | ? | nvidia, apple | AGPL-3.0 | stale |
 | [Vosk server](#vosk-server) | tool-app | ? | ? | cpu, phone | unknown | stale |
@@ -37,7 +37,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 ### Kokoro-FastAPI
 
-**tool-app** · by remsky · 82M params · memory need unknown · runs on nvidia, cpu · licence: unknown · released unknown · maintained
+**tool-app** · by remsky · 82M params · memory need unknown · runs on nvidia, cpu · licence: apache-2.0 · released unknown · maintained
 
 - **What it does:** A Docker-packaged FastAPI server around the Kokoro-82M speech model, with an OpenAI-style speech route. It publishes separate CPU and NVIDIA images and is used as a voice back end by several chat and agent tools.
 - **Good at:** Small, quick-to-start text-to-speech service with a familiar API and streaming output.
@@ -102,7 +102,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 ### WhisperLive
 
-**tool-app** · by collabora · memory need unknown · runs on cpu, nvidia · licence: MIT · released unknown · maintained
+**tool-app** · by collabora · memory need unknown · runs on cpu, nvidia · licence: MIT · released 2023-08 · maintained
 
 - **What it does:** A server for nearly live transcription: clients stream microphone or browser audio, and the server returns partial and final text using Whisper-family models.
 - **Good at:** Streaming captions and short-latency transcripts from a browser or microphone client.
@@ -112,7 +112,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 ### WhisperX
 
-**library** · by m-bain · memory need unknown · runs on nvidia, cpu · licence: BSD-2-Clause · released unknown · maintained
+**library** · by m-bain · memory need unknown · runs on nvidia, cpu · licence: BSD-2-Clause · released 2024-02 · maintained
 
 - **What it does:** A Whisper-based speech recognition pipeline that adds word-level timestamps through wav2vec2 alignment and speaker diarization. It is usually run as a Python tool or library rather than as a server, and community wrappers add an HTTP layer.
 - **Good at:** Accurate word timings and speaker labels for transcripts from local audio files.
@@ -122,7 +122,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 ### Wyoming protocol
 
-**library** · by OHF-Voice (Open Home Foundation) · memory need unknown · runs on cpu · licence: MIT · released unknown · active
+**library** · by OHF-Voice (Open Home Foundation) · memory need unknown · runs on cpu · licence: MIT · released 2023-04 · active
 
 - **What it does:** A small peer-to-peer protocol that lets speech recognition, synthesis, wake-word and other voice services run as separate processes and connect to a voice assistant. The Python package provides the building blocks that the Wyoming servers use.
 - **Good at:** Keeps voice services modular, so one speech engine can be swapped without changing the assistant.
@@ -132,7 +132,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 ### wyoming-faster-whisper
 
-**tool-app** · by OHF-Voice (Open Home Foundation) · memory need unknown · runs on cpu, nvidia · licence: MIT · released unknown · maintained
+**tool-app** · by OHF-Voice (Open Home Foundation) · memory need unknown · runs on cpu, nvidia · licence: MIT · released 2023-04 · maintained
 
 - **What it does:** A Wyoming-protocol server that provides speech-to-text using faster-whisper, so a voice assistant hub can send it audio and receive transcripts.
 - **Good at:** Simple local speech-to-text for home voice assistants, with CPU and NVIDIA options.
@@ -142,7 +142,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 ### wyoming-openai
 
-**tool-app** · by roryeckel · memory need unknown · runs on cpu · licence: unknown · released unknown · maintained
+**tool-app** · by roryeckel · memory need unknown · runs on cpu · licence: Apache-2.0 · released 2025-06 · maintained
 
 - **What it does:** A proxy that turns an OpenAI-compatible speech API into Wyoming-protocol services, so a voice assistant can use any local or remote endpoint that speaks the OpenAI audio routes.
 - **Good at:** Connects Wyoming voice pipelines to existing OpenAI-style servers such as Speaches or LocalAI.
@@ -152,7 +152,7 @@ Streaming, voice activity detection and speaker handling differ between servers,
 
 ### wyoming-piper
 
-**tool-app** · by rhasspy · memory need unknown · runs on cpu · licence: MIT · released unknown · maintained
+**tool-app** · by rhasspy · memory need unknown · runs on cpu · licence: MIT · released 2023-04 · maintained
 
 - **What it does:** A Wyoming-protocol server that wraps the Piper text-to-speech engine, so a voice assistant can request spoken replies from a local voice model.
 - **Good at:** Light CPU-only speech synthesis suited to small home servers and single-board computers.

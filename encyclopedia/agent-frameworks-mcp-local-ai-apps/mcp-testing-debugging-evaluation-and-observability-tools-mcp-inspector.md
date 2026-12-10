@@ -89,7 +89,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### mcp-rec
 
-**library** · by yubinkim444 (independent) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released unknown · active
+**library** · by yubinkim444 (independent) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released 2026-05 · active
 
 - **What it does:** Records an MCP server's JSON-RPC traffic to a JSONL file and replays it offline for deterministic tests.
 - **Good at:** Offline replay with no server needed. Methods that were not recorded return a JSON-RPC -32601 error, so a test can tell that the recording does not cover them.
@@ -150,7 +150,7 @@ No single agreed test suite or scoring standard exists for MCP servers, so resul
 
 ### pytest-mcp-plugin
 
-**library** · by yagna-1 (independent) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released unknown · active
+**library** · by yagna-1 (independent) · needs about 0.1 GB of memory (estimate) · runs on cpu, apple · licence: MIT · released 2026-05 · active
 
 - **What it does:** pytest plugin that starts an MCP server as a subprocess over stdio or HTTP and gives tests a session-scoped client, a fresh per-test client and a snapshot helper.
 - **Good at:** Fixtures for subprocess and HTTP transport testing, which in-memory tests skip, and snapshot checks for tool output.

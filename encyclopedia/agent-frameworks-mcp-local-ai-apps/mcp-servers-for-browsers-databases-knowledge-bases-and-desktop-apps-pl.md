@@ -22,7 +22,7 @@ Typical memory use of the server processes was not measured or published in the 
 | [chroma-mcp](#chroma-mcp) | tool-app | ? | ? | cpu, nvidia, apple | Apache-2.0 | maintained |
 | [Chrome DevTools MCP](#chrome-devtools-mcp) | tool-app | ? | ? | cpu, apple | Apache-2.0 | active |
 | [FreeCAD MCP (neka-nat)](#freecad-mcp-neka-nat) | tool-app | ? | ? | cpu, nvidia, amd, apple | MIT | active |
-| [ha-mcp (homeassistant-ai)](#ha-mcp-homeassistant-ai) | tool-app | ? | ? | cpu, apple | unknown | active |
+| [ha-mcp (homeassistant-ai)](#ha-mcp-homeassistant-ai) | tool-app | ? | ? | cpu, apple | MIT | active |
 | [Home Assistant MCP Server (built-in integration)](#home-assistant-mcp-server-built-in-integration) | tool-app | ? | ? | cpu | Apache-2.0 (Home Assistant core; licence not checked on the docs page) | active |
 | [kicad-mcp-pro](#kicad-mcp-pro) | tool-app | ? | ? | cpu, nvidia, amd, apple | AGPL-3.0-only | active |
 | [macOS-MCP (jeomon)](#macos-mcp-jeomon) | tool-app | ? | ? | apple | MIT | active |
@@ -74,7 +74,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### FreeCAD MCP (neka-nat)
 
-**tool-app** · by neka-nat (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by neka-nat (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-03 · active
 
 - **What it does:** Two-part setup: a FreeCAD add-on that runs a local RPC server, and an MCP server that lets an agent create documents and objects in FreeCAD.
 - **Good at:** Parametric part modelling driven by text instructions inside FreeCAD.
@@ -84,7 +84,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### ha-mcp (homeassistant-ai)
 
-**tool-app** · by homeassistant-ai (community) · memory need unknown · runs on cpu, apple · licence: unknown · released unknown · active
+**tool-app** · by homeassistant-ai (community) · memory need unknown · runs on cpu, apple · licence: MIT · released 2025-11 · active
 
 - **What it does:** Community MCP server for Home Assistant that runs as a local process, an add-on or a custom integration, and exposes a broader set of home-control tools.
 - **Good at:** Broader Home Assistant automation tooling than the built-in server, with setup guidance for many clients.
@@ -104,7 +104,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### kicad-mcp-pro
 
-**tool-app** · by oaslananka (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: AGPL-3.0-only · released unknown · active
+**tool-app** · by oaslananka (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: AGPL-3.0-only · released 2026-06 · active
 
 - **What it does:** MCP server for KiCad schematic and PCB work, including checks and manufacturing exports, installed from PyPI and run with uvx.
 - **Good at:** Schematic and PCB automation across several KiCad versions, with the project's own design-rule and export tooling.
@@ -114,7 +114,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### macOS-MCP (jeomon)
 
-**tool-app** · by jeomon (community) · memory need unknown · runs on apple · licence: MIT · released unknown · active
+**tool-app** · by jeomon (community) · memory need unknown · runs on apple · licence: MIT · released 2026-03 · active
 
 - **What it does:** MCP server for the macOS desktop: keyboard and mouse input, window management, accessibility-tree element extraction and AppleScript execution.
 - **Good at:** Native app automation where the accessibility tree exposes controls.
@@ -124,7 +124,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### markdown-vault-mcp
 
-**tool-app** · by pvliesdonk (community) · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · active
+**tool-app** · by pvliesdonk (community) · memory need unknown · runs on cpu, apple · licence: MIT · released 2026-03 · active
 
 - **What it does:** Generic Markdown vault server (not Obsidian-specific) with full-text search over SQLite FTS5 and optional semantic search.
 - **Good at:** Searching large folders of Markdown notes; read-only by default, which suits a first trial.
@@ -134,7 +134,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### mcp-for-blender (formerly blender-mcp)
 
-**tool-app** · by Siddharth Ahuja (community, not affiliated with Blender Foundation) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released unknown · active
+**tool-app** · by Siddharth Ahuja (community, not affiliated with Blender Foundation) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2026-09 · active
 
 - **What it does:** Connects an AI client to a running Blender session through an add-on, so the agent can create and modify scenes with Blender's Python API.
 - **Good at:** Scripted scene building, object creation and edits on a local Blender instance.
@@ -144,7 +144,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### mcp-server-kicad
 
-**tool-app** · by ProductOfAmerica (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: GPL-3.0-or-later · released unknown · active
+**tool-app** · by ProductOfAmerica (community) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: GPL-3.0-or-later · released 2026-03 · active
 
 - **What it does:** Set of MCP servers for KiCad split into schematic, PCB, symbol, footprint and project parts, with ERC, DRC and export functions.
 - **Good at:** Byte-preserving edits to KiCad files and manufacturing exports from an agent.
@@ -154,7 +154,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### mcp-server-motherduck (local DuckDB mode)
 
-**tool-app** · by MotherDuck · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · active
+**tool-app** · by MotherDuck · memory need unknown · runs on cpu, apple · licence: MIT · released 2024-11 · active
 
 - **What it does:** Runs SQL against local DuckDB files or in-memory databases through MCP, and also against MotherDuck when configured.
 - **Good at:** Analytical queries over local Parquet and CSV-style data with DuckDB; list tables and columns for schema discovery.
@@ -184,7 +184,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### obsidian-mcp-server (bbdaniels)
 
-**tool-app** · by bbdaniels (community) · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · active
+**tool-app** · by bbdaniels (community) · memory need unknown · runs on cpu, apple · licence: MIT · released 2026-01 · active
 
 - **What it does:** Python MCP server that gives an agent read and write access to one configured Obsidian vault directory, set up mainly for Claude Code.
 - **Good at:** Quick setup with pip or pipx; access is limited to the configured vault directory.
@@ -204,7 +204,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### Postgres MCP Pro (crystaldba postgres-mcp)
 
-**tool-app** · by Crystal DBA · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · maintained
+**tool-app** · by Crystal DBA · memory need unknown · runs on cpu, apple · licence: MIT · released 2025-03 · maintained
 
 - **What it does:** Connects an AI client to a PostgreSQL server for query execution, EXPLAIN plans, health checks and index tuning suggestions.
 - **Good at:** Diagnosing slow queries, testing hypothetical indexes before creating them, safe execution of SQL.
@@ -224,7 +224,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### Windows-MCP (CursorTouch)
 
-**tool-app** · by CursorTouch (community) · memory need unknown · runs on cpu · licence: MIT · released unknown · active
+**tool-app** · by CursorTouch (community) · memory need unknown · runs on cpu · licence: MIT · released 2026-02 · active
 
 - **What it does:** MCP server that lets an agent operate the Windows desktop: mouse and keyboard input and capturing window and UI state.
 - **Good at:** Driving native Windows applications that have no API.
@@ -234,7 +234,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### zotero-mcp (kujenga)
 
-**tool-app** · by Aaron Taylor (community) · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · active
+**tool-app** · by Aaron Taylor (community) · memory need unknown · runs on cpu, apple · licence: MIT · released 2025-02 · active
 
 - **What it does:** MCP server for a Zotero reference library, giving an agent search and item lookup over the user's bibliography.
 - **Good at:** Finding references and metadata in a personal library from a chat or coding agent.
@@ -244,7 +244,7 @@ Typical memory use of the server processes was not measured or published in the 
 
 ### zotero-mcp-local
 
-**tool-app** · by community · memory need unknown · runs on cpu, apple · licence: MIT · released unknown · maintained
+**tool-app** · by community · memory need unknown · runs on cpu, apple · licence: MIT · released 2026-03 · maintained
 
 - **What it does:** Zotero MCP server that reads the local zotero.sqlite database directly, with no account sync or internet connection needed.
 - **Good at:** Fully offline library search on one machine.

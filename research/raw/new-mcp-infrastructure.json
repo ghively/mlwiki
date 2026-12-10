@@ -40,7 +40,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "The official Python SDK for writing MCP clients and servers, with the protocol types and the stdio, SSE and streamable HTTP transports from the specification.",
      "good_at": "Closest to the reference protocol; the base that many other Python tools build on.",
@@ -259,7 +259,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "active",
      "does": "Bridge that runs a stdio MCP server behind a streamable HTTP or SSE endpoint, and lets stdio clients reach remote MCP servers.",
      "good_at": "Simple transport bridge that fits into existing client configs.",
@@ -284,7 +284,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Exposes MCP tools as REST endpoints with generated OpenAPI documentation, so tools that expect OpenAPI tool servers can call stdio MCP servers.",
      "good_at": "Lets stdio MCP servers plug into Open WebUI and other OpenAPI-based clients.",
@@ -408,8 +408,8 @@
       "amd",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT",
+     "released": "2023-07",
      "status": "active",
      "does": "Part of the LiteLLM proxy that exposes MCP tools through one endpoint, with access controlled per virtual key and per team.",
      "good_at": "Useful when the same proxy already routes model traffic.",
@@ -433,7 +433,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "active",
      "does": "Scanner for MCP configs, agent skills and tool descriptions that checks for prompt injection, tool poisoning, tool shadowing and risky data flows between tools.",
      "good_at": "Specifically targets tool-description attacks that do not appear in the server code.",
@@ -633,7 +633,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-10",
      "status": "active",
      "does": "Terminal chat client for Ollama and other pydantic-ai-supported providers, with MCP tool and prompt support.",
      "good_at": "Keyboard-driven chat in a terminal with tools and prompts from MCP servers.",
@@ -781,7 +781,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "active",
      "does": "Python framework for defining and evaluating agents that use MCP servers, with a command-line workflow and agent-to-agent support.",
      "good_at": "Scriptable agents with MCP tools and built-in evaluation helpers.",
@@ -805,7 +805,7 @@
       "apple"
      ],
      "licence": "Apache-2.0",
-     "released": "unknown",
+     "released": "2024-12",
      "status": "active",
      "does": "Command-line MCP client with an interactive shell that defaults to a local Ollama model and can also use other providers.",
      "good_at": "Quick tool testing from a terminal without a chat front end.",

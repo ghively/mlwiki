@@ -2465,7 +2465,7 @@
      "org": "Metacreation Lab (Simon Fraser University)",
      "kind": "neural-model",
      "params": "unknown (about 1.9 GB of files)",
-     "footprint_gb": null,
+     "footprint_gb": 2.2,
      "runs_on": [
       "nvidia",
       "cpu"

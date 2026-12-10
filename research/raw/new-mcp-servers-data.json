@@ -88,7 +88,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-11",
      "status": "active",
      "does": "Runs SQL against local DuckDB files or in-memory databases through MCP, and also against MotherDuck when configured.",
      "good_at": "Analytical queries over local Parquet and CSV-style data with DuckDB; list tables and columns for schema discovery.",
@@ -110,7 +110,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "maintained",
      "does": "Connects an AI client to a PostgreSQL server for query execution, EXPLAIN plans, health checks and index tuning suggestions.",
      "good_at": "Diagnosing slow queries, testing hypothetical indexes before creating them, safe execution of SQL.",
@@ -227,7 +227,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-01",
      "status": "active",
      "does": "Python MCP server that gives an agent read and write access to one configured Obsidian vault directory, set up mainly for Claude Code.",
      "good_at": "Quick setup with pip or pipx; access is limited to the configured vault directory.",
@@ -250,7 +250,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "active",
      "does": "Generic Markdown vault server (not Obsidian-specific) with full-text search over SQLite FTS5 and optional semantic search.",
      "good_at": "Searching large folders of Markdown notes; read-only by default, which suits a first trial.",
@@ -273,7 +273,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-02",
      "status": "active",
      "does": "MCP server for a Zotero reference library, giving an agent search and item lookup over the user's bibliography.",
      "good_at": "Finding references and metadata in a personal library from a chat or coding agent.",
@@ -296,7 +296,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "maintained",
      "does": "Zotero MCP server that reads the local zotero.sqlite database directly, with no account sync or internet connection needed.",
      "good_at": "Fully offline library search on one machine.",
@@ -320,7 +320,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-09",
      "status": "active",
      "does": "Connects an AI client to a running Blender session through an add-on, so the agent can create and modify scenes with Blender's Python API.",
      "good_at": "Scripted scene building, object creation and edits on a local Blender instance.",
@@ -345,7 +345,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-03",
      "status": "active",
      "does": "Two-part setup: a FreeCAD add-on that runs a local RPC server, and an MCP server that lets an agent create documents and objects in FreeCAD.",
      "good_at": "Parametric part modelling driven by text instructions inside FreeCAD.",
@@ -370,7 +370,7 @@
       "apple"
      ],
      "licence": "AGPL-3.0-only",
-     "released": "unknown",
+     "released": "2026-06",
      "status": "active",
      "does": "MCP server for KiCad schematic and PCB work, including checks and manufacturing exports, installed from PyPI and run with uvx.",
      "good_at": "Schematic and PCB automation across several KiCad versions, with the project's own design-rule and export tooling.",
@@ -395,7 +395,7 @@
       "apple"
      ],
      "licence": "GPL-3.0-or-later",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "active",
      "does": "Set of MCP servers for KiCad split into schematic, PCB, symbol, footprint and project parts, with ERC, DRC and export functions.",
      "good_at": "Byte-preserving edits to KiCad files and manufacturing exports from an agent.",
@@ -442,7 +442,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-02",
      "status": "active",
      "does": "MCP server that lets an agent operate the Windows desktop: mouse and keyboard input and capturing window and UI state.",
      "good_at": "Driving native Windows applications that have no API.",
@@ -464,7 +464,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-03",
      "status": "active",
      "does": "MCP server for the macOS desktop: keyboard and mouse input, window management, accessibility-tree element extraction and AppleScript execution.",
      "good_at": "Native app automation where the accessibility tree exposes controls.",
@@ -507,8 +507,8 @@
       "cpu",
       "apple"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "MIT",
+     "released": "2025-11",
      "status": "active",
      "does": "Community MCP server for Home Assistant that runs as a local process, an add-on or a custom integration, and exposes a broader set of home-control tools.",
      "good_at": "Broader Home Assistant automation tooling than the built-in server, with setup guidance for many clients.",

@@ -3400,7 +3400,7 @@
      "org": "Ubisoft La Forge",
      "kind": "neural-model",
      "params": "unknown",
-     "footprint_gb": null,
+     "footprint_gb": 3.3,
      "runs_on": [
       "nvidia"
      ],

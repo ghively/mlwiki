@@ -511,7 +511,7 @@
      "org": "Alibaba PAI",
      "kind": "neural-model",
      "params": "5B and 14B",
-     "footprint_gb": null,
+     "footprint_gb": 12.0,
      "runs_on": [
       "nvidia"
      ],

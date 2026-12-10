@@ -105,7 +105,7 @@ Little consolidated guidance exists for a single-machine setup; most documentati
 
 ### NVIDIA Triton Inference Server
 
-**tool-app** · by NVIDIA · memory need unknown · runs on cpu, nvidia · licence: BSD-3-Clause · released unknown · active
+**tool-app** · by NVIDIA · memory need unknown · runs on cpu, nvidia · licence: BSD-3-Clause · released 2020-09 · active
 
 - **What it does:** Model server that loads models from several frameworks (TensorRT, PyTorch, ONNX, OpenVINO, Python, RAPIDS FIL) and serves them over HTTP and gRPC with batching and concurrent model instances.
 - **Good at:** Multi-model, multi-framework serving on one box; dynamic batching; strong on NVIDIA GPUs; mature in production settings.

@@ -109,7 +109,7 @@ Document parsing of tables, scans and complex layouts is still uneven across app
 
 ### R2R (Reasoning With Retrieval)
 
-**library** · by SciPhi AI · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · active
+**library** · by SciPhi AI · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2024-02 · active
 
 - **What it does:** A RAG server with ingestion, hybrid search, authentication, observability and a deep research API, run either from a Python package or a Docker Compose stack with Postgres. It also ships a React dashboard.
 - **Good at:** Putting a full retrieval service with users, collections and an HTTP API around local or hosted models.
@@ -149,7 +149,7 @@ Document parsing of tables, scans and complex layouts is still uneven across app
 
 ### quivr
 
-**library** · by Quivr · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 (per a third-party review; not confirmed from the repository) · released unknown · stale
+**library** · by Quivr · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 (per a third-party review; not confirmed from the repository) · released 2024-07 · stale
 
 - **What it does:** The original browser-based second-brain app has been replaced in its repository by quivr-core, a Python package for adding RAG to an application.
 - **Good at:** A Python library for building document retrieval into an existing project.

@@ -22,7 +22,7 @@ Nothing combines precise bar-level text control, multitrack structure and a perm
 | [Aria (aria-medium)](#aria-aria-medium) | neural-model | 2 GB | ≤16 GB | nvidia, apple, cpu | Apache-2.0 | maintained |
 | [asigalov61 MIDI transformers (Allegro, Ultimate Accompaniment, Guided Accompaniment)](#asigalov61-midi-transformers-allegro-ultimate-accompaniment-guided-accompaniment) | neural-model | 1 GB | ≤16 GB | cpu, nvidia | Apache-2.0 (HF tags) | maintained |
 | [llama-midi (dx2102)](#llama-midi-dx2102) | neural-model | 3 GB | ≤16 GB | nvidia, apple, cpu | Not stated on the card (base model is Llama 3.2 1B) | maintained |
-| [MIDI-GPT](#midi-gpt) | neural-model | ? | ? | nvidia, cpu | CC-BY-NC-4.0 (non-commercial) | active |
+| [MIDI-GPT](#midi-gpt) | neural-model | 2.2 GB | ≤16 GB | nvidia, cpu | CC-BY-NC-4.0 (non-commercial) | active |
 | [MIDI-LLM](#midi-llm) | neural-model | 4 GB | ≤16 GB | nvidia, apple, cpu | Llama 3.2 Community Licence | active |
 | [MidiTok](#miditok) | library | 0.1 GB | ≤16 GB | cpu | MIT | active |
 | [Moonbeam MIDI foundation model](#moonbeam-midi-foundation-model) | neural-model | 2 GB | ≤16 GB | nvidia, cpu | Apache-2.0 | maintained |
@@ -86,7 +86,7 @@ Nothing combines precise bar-level text control, multitrack structure and a perm
 
 ### MIDI-GPT
 
-**neural-model** · by Metacreation Lab (Simon Fraser University) · unknown (about 1.9 GB of files) params · memory need unknown · runs on nvidia, cpu · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-06 · active
+**neural-model** · by Metacreation Lab (Simon Fraser University) · unknown (about 1.9 GB of files) params · needs about 2.2 GB of memory (estimate) · runs on nvidia, cpu · licence: CC-BY-NC-4.0 (non-commercial) · released 2026-06 · active
 
 - **What it does:** Multitrack MIDI infilling model that can control instrument, style, density and drum or note-level inpainting inside a bar or track.
 - **Good at:** Fine-grained track and bar control, including drums.

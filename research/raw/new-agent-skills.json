@@ -34,7 +34,7 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown (PyPI licence field empty; repository not reachable from here)",
+     "licence": "Apache-2.0",
      "released": "2026-01",
      "status": "maintained",
      "does": "Reference Python library for the Agent Skills format, published on PyPI with the agentskills.io site as its homepage.",
@@ -118,7 +118,7 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown (PyPI licence field empty)",
+     "licence": "MIT",
      "released": "2026-01",
      "status": "stale",
      "does": "MCP server for modular skills, described on PyPI as turning any AI agent into a specialist; the search summary lists tools skill, list_skills and skill_resource.",

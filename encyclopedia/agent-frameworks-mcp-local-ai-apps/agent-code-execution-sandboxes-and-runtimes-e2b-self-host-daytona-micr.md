@@ -136,7 +136,7 @@ Hosted-first projects make self-hosting hard to confirm: E2B self-hosting needs 
 
 ### Daytona
 
-**tool-app** · by Daytona · memory need unknown · runs on cpu · licence: AGPL-3.0 for the last open server release (one source names GPL, which conflicts); Python and TypeScript SDKs are Apache-2.0 · released unknown · stale
+**tool-app** · by Daytona · memory need unknown · runs on cpu · licence: AGPL-3.0 for the last open server release (one source names GPL, which conflicts); Python and TypeScript SDKs are Apache-2.0 · released 2025-04 · stale
 
 - **What it does:** Sandbox platform that creates development environments and agent sandboxes from container images and exposes them through a client SDK.
 - **Good at:** Mature SDK surface, and Inspect and Harbor both list Daytona as a sandbox provider.

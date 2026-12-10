@@ -43,7 +43,7 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 | [Llama 3.2 3B Instruct](#llama-32-3b-instruct) | neural-model | 2 GB | ≤16 GB | cpu, nvidia, amd, apple | Llama 3.2 Community License | stale |
 | [Ministral 8B Instruct 2410](#ministral-8b-instruct-2410) | neural-model | 4.9 GB | ≤16 GB | cpu, nvidia, amd, apple | Mistral Research License (MRL-0.1) | stale |
 | [Mistral Nemo Instruct 2407](#mistral-nemo-instruct-2407) | neural-model | 7.5 GB | ≤16 GB | cpu, nvidia, amd, apple | Apache-2.0 | stale |
-| [OLMo 2 7B Instruct (1124)](#olmo-2-7b-instruct-1124) | neural-model | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | superseded |
+| [OLMo 2 7B Instruct (1124)](#olmo-2-7b-instruct-1124) | neural-model | 17.5 GB | 32 GB class | cpu, nvidia, amd, apple | Apache-2.0 | superseded |
 
 ## Entries
 
@@ -326,7 +326,7 @@ Licence traps: Llama 3.x uses the Llama Community Licence, which adds an accepta
 
 ### OLMo 2 7B Instruct (1124)
 
-**neural-model** · by Allen Institute for AI · 7.3B params · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-12 · superseded
+**neural-model** · by Allen Institute for AI · 7.3B params · needs about 17.5 GB of memory (estimate) · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-12 · superseded
 
 - **What it does:** The earlier 7B OLMo 2 instruction model with open training data and code.
 - **Good at:** Permissive licence and transparent training documentation.

@@ -204,7 +204,7 @@
      "runs_on": [
       "nvidia"
      ],
-     "licence": "unknown (see the project repository)",
+     "licence": "BSD License",
      "released": "2024-07",
      "status": "active",
      "does": "A newer attention kernel that uses asynchrony and low-precision support aimed at Hopper-class NVIDIA GPUs.",
@@ -799,7 +799,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2024-09",
      "status": "active",
      "does": "A viewer that draws the graph, layers, tensors and attributes of saved neural network model files in many formats.",
      "good_at": "Inspecting exported ONNX, TensorFlow, PyTorch and other model files without writing code.",

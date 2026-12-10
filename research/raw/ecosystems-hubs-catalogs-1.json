@@ -201,7 +201,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2025-12",
      "status": "maintained",
      "does": "A command-line estimator that reads Safetensors, GGUF and ONNX metadata with HTTP range requests and tells you how much memory a Hub model needs, with an optional KV-cache estimate and a --gpu-memory fit check; no weights are downloaded.",
      "good_at": "Answering 'will this fit in 16 GB' before a multi-gigabyte download (uvx hf-mem --model-id <id>).",

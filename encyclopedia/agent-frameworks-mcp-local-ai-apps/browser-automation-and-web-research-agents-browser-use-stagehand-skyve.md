@@ -36,7 +36,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### browser-use
 
-**library** · by browser-use · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · active
+**library** · by browser-use · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2024-11 · active
 
 - **What it does:** A Python library that lets a language model control a Chromium browser through its DevTools protocol, reading the page state and choosing actions in a loop.
 - **Good at:** Ties the browser to a model in a few lines of Python and works with local Chrome as well as cloud browsers.
@@ -69,7 +69,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### GPT Researcher
 
-**tool-app** · by Assaf Elovic · memory need unknown · runs on cpu · licence: MIT · released unknown · maintained
+**tool-app** · by Assaf Elovic · memory need unknown · runs on cpu · licence: MIT · released 2024-04 · maintained
 
 - **What it does:** An autonomous research agent that plans sub-questions, searches the web, reads sources and writes a cited report; it has a Python package and a web interface.
 - **Good at:** Produces long cited reports from a single question; pluggable search and model settings.
@@ -79,7 +79,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### Local Deep Research
 
-**tool-app** · by LearningCircuit · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · maintained
+**tool-app** · by LearningCircuit · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2025-03 · maintained
 
 - **What it does:** A Python research assistant that runs iterative searches and summarises results, aimed at running on local models through Ollama and a local SearXNG.
 - **Good at:** Designed for a fully local stack and keeps sources with the report.
@@ -129,7 +129,7 @@ Small local models often struggle with long multi-step browser plans and with re
 
 ### Skyvern
 
-**tool-app** · by Skyvern-AI · memory need unknown · runs on cpu, nvidia · licence: AGPL-3.0 · released unknown · maintained
+**tool-app** · by Skyvern-AI · memory need unknown · runs on cpu, nvidia · licence: AGPL-3.0 · released 2025-02 · maintained
 
 - **What it does:** A self-hostable workflow automation tool that uses a language model and computer vision to fill in and submit web forms across sites.
 - **Good at:** Packages browser workflows with a visual interface and a server, so non-developers can run them; supports Ollama through LiteLLM.

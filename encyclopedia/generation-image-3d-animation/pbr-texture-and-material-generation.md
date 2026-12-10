@@ -18,7 +18,7 @@ No open ≤16 GB model produces production-quality roughness and metalness; most
 
 | Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
 |---|---|---|---|---|---|---|
-| [CHORD (Ubisoft Generative Base Material)](#chord-ubisoft-generative-base-material) | neural-model | ? | ? | nvidia | Ubisoft Machine Learning License (research-only, copyleft; gated) | active |
+| [CHORD (Ubisoft Generative Base Material)](#chord-ubisoft-generative-base-material) | neural-model | 3.3 GB | ≤16 GB | nvidia | Ubisoft Machine Learning License (research-only, copyleft; gated) | active |
 | [DeepBump](#deepbump) | neural-model | 0.5 GB | ≤16 GB | cpu, nvidia, amd, apple | GPL-3.0 (Blender add-on) | maintained |
 | [Laigter](#laigter) | classical-method | 0.3 GB | ≤16 GB | cpu, nvidia, amd, apple | GPL-3.0 | maintained |
 | [Lotus (depth and normal)](#lotus-depth-and-normal) | neural-model | 5 GB | ≤16 GB | nvidia | Apache-2.0 | maintained |
@@ -39,7 +39,7 @@ No open ≤16 GB model produces production-quality roughness and metalness; most
 
 ### CHORD (Ubisoft Generative Base Material)
 
-**neural-model** · by Ubisoft La Forge · unknown params · memory need unknown · runs on nvidia · licence: Ubisoft Machine Learning License (research-only, copyleft; gated) · released 2025-12 · active
+**neural-model** · by Ubisoft La Forge · unknown params · needs about 3.3 GB of memory (estimate) · runs on nvidia · licence: Ubisoft Machine Learning License (research-only, copyleft; gated) · released 2025-12 · active
 
 - **What it does:** Predicts base colour, normal, height, roughness and metalness from a generated texture image in a chain (colour, then normal/height, then roughness/metal); ComfyUI nodes exist; optimised for 1024 px.
 - **Good at:** Complete five-map output; trained on MatSynth.

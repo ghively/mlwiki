@@ -110,7 +110,7 @@ Pretrained SAEs exist only for a limited set of models, and each release covers 
 
 ### Netron
 
-**tool-app** · by Lutz Roeder (community) · memory need unknown · runs on cpu, browser, apple, nvidia · licence: MIT · released unknown · active
+**tool-app** · by Lutz Roeder (community) · memory need unknown · runs on cpu, browser, apple, nvidia · licence: MIT · released 2024-09 · active
 
 - **What it does:** A viewer that draws the graph, layers, tensors and attributes of saved neural network model files in many formats.
 - **Good at:** Inspecting exported ONNX, TensorFlow, PyTorch and other model files without writing code.

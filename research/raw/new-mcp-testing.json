@@ -266,7 +266,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-05",
      "status": "active",
      "does": "pytest plugin that starts an MCP server as a subprocess over stdio or HTTP and gives tests a session-scoped client, a fresh per-test client and a snapshot helper.",
      "good_at": "Fixtures for subprocess and HTTP transport testing, which in-memory tests skip, and snapshot checks for tool output.",
@@ -312,7 +312,7 @@
       "apple"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2026-05",
      "status": "active",
      "does": "Records an MCP server's JSON-RPC traffic to a JSONL file and replays it offline for deterministic tests.",
      "good_at": "Offline replay with no server needed. Methods that were not recorded return a JSON-RPC -32601 error, so a test can tell that the recording does not cover them.",

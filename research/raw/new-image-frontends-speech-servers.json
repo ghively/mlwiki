@@ -63,7 +63,7 @@
       "cpu"
      ],
      "licence": "GPL-3.0-only",
-     "released": "unknown",
+     "released": "2025-04",
      "status": "active",
      "does": "An add-on for ComfyUI that installs, updates and disables custom nodes and model files from inside the ComfyUI interface. It is distributed as a package and is the usual way people add node packs to a ComfyUI install.",
      "good_at": "Lets users install and update node packs without using a terminal, and shows which packs are missing for a loaded workflow.",
@@ -315,7 +315,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "active",
      "does": "A small peer-to-peer protocol that lets speech recognition, synthesis, wake-word and other voice services run as separate processes and connect to a voice assistant. The Python package provides the building blocks that the Wyoming servers use.",
      "good_at": "Keeps voice services modular, so one speech engine can be swapped without changing the assistant.",
@@ -337,7 +337,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "maintained",
      "does": "A Wyoming-protocol server that provides speech-to-text using faster-whisper, so a voice assistant hub can send it audio and receive transcripts.",
      "good_at": "Simple local speech-to-text for home voice assistants, with CPU and NVIDIA options.",
@@ -358,7 +358,7 @@
       "cpu"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-04",
      "status": "maintained",
      "does": "A Wyoming-protocol server that wraps the Piper text-to-speech engine, so a voice assistant can request spoken replies from a local voice model.",
      "good_at": "Light CPU-only speech synthesis suited to small home servers and single-board computers.",
@@ -378,8 +378,8 @@
      "runs_on": [
       "cpu"
      ],
-     "licence": "unknown",
-     "released": "unknown",
+     "licence": "Apache-2.0",
+     "released": "2025-06",
      "status": "maintained",
      "does": "A proxy that turns an OpenAI-compatible speech API into Wyoming-protocol services, so a voice assistant can use any local or remote endpoint that speaks the OpenAI audio routes.",
      "good_at": "Connects Wyoming voice pipelines to existing OpenAI-style servers such as Speaches or LocalAI.",
@@ -400,7 +400,7 @@
       "nvidia",
       "cpu"
      ],
-     "licence": "unknown",
+     "licence": "apache-2.0",
      "released": "unknown",
      "status": "maintained",
      "does": "A Docker-packaged FastAPI server around the Kokoro-82M speech model, with an OpenAI-style speech route. It publishes separate CPU and NVIDIA images and is used as a voice back end by several chat and agent tools.",
@@ -471,7 +471,7 @@
       "nvidia"
      ],
      "licence": "MIT",
-     "released": "unknown",
+     "released": "2023-08",
      "status": "maintained",
      "does": "A server for nearly live transcription: clients stream microphone or browser audio, and the server returns partial and final text using Whisper-family models.",
      "good_at": "Streaming captions and short-latency transcripts from a browser or microphone client.",
@@ -493,7 +493,7 @@
       "cpu"
      ],
      "licence": "BSD-2-Clause",
-     "released": "unknown",
+     "released": "2024-02",
      "status": "maintained",
      "does": "A Whisper-based speech recognition pipeline that adds word-level timestamps through wav2vec2 alignment and speaker diarization. It is usually run as a Python tool or library rather than as a server, and community wrappers add an HTTP layer.",
      "good_at": "Accurate word timings and speaker labels for transcripts from local audio files.",

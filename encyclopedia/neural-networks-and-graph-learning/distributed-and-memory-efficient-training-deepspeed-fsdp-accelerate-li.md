@@ -24,7 +24,7 @@ Many of the fastest kernels target specific GPU generations, so the same recipe 
 | [Colossal-AI](#colossal-ai) | library | ? | ? | nvidia | Apache-2.0 | maintained |
 | [DeepSpeed](#deepspeed) | library | ? | ? | nvidia, amd, cpu | Apache-2.0 | active |
 | [FlashAttention-2 (flash-attn package)](#flashattention-2-flash-attn-package) | library | ? | ? | nvidia | BSD (see LICENSE in repository) | active |
-| [FlashAttention-3](#flashattention-3) | library | ? | ? | nvidia | unknown (see the project repository) | active |
+| [FlashAttention-3](#flashattention-3) | library | ? | ? | nvidia | BSD License | active |
 | [Gradient checkpointing (activation recomputation)](#gradient-checkpointing-activation-recomputation) | classical-method | ? | ? | cpu, nvidia, amd, apple | n/a (published technique) | active |
 | [Hugging Face Accelerate](#hugging-face-accelerate) | library | ? | ? | nvidia, amd, apple, cpu | Apache-2.0 | active |
 | [Liger Kernel](#liger-kernel) | library | ? | ? | nvidia | BSD-2-Clause | active |
@@ -102,7 +102,7 @@ Many of the fastest kernels target specific GPU generations, so the same recipe 
 
 ### FlashAttention-3
 
-**library** · by Dao-AILab and collaborators · memory need unknown · runs on nvidia · licence: unknown (see the project repository) · released 2024-07 · active
+**library** · by Dao-AILab and collaborators · memory need unknown · runs on nvidia · licence: BSD License · released 2024-07 · active
 
 - **What it does:** A newer attention kernel that uses asynchrony and low-precision support aimed at Hopper-class NVIDIA GPUs.
 - **Good at:** Faster attention on Hopper-class GPUs as described in the paper.

@@ -159,7 +159,7 @@ Galleries rarely state footprint, context limit or tested hardware for each mode
 
 ### OpenLLM (BentoML)
 
-**tool-app** · by BentoML · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 (per the PyPI package metadata) · released unknown · superseded
+**tool-app** · by BentoML · memory need unknown · runs on nvidia, cpu · licence: Apache-2.0 (per the PyPI package metadata) · released 2023-05 · superseded
 
 - **What it does:** A command-line tool that started as a model gallery and serving wrapper, later reduced to a vLLM-based backend.
 - **Good at:** Gives a repeatable way to serve a few supported open models behind an API.

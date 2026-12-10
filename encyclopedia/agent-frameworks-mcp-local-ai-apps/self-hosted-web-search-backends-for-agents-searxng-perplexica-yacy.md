@@ -72,7 +72,7 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 
 ### searxng-mcp (PyPI)
 
-**tool-app** · by Knuckles-Team · memory need unknown · runs on cpu · licence: MIT · released unknown · maintained
+**tool-app** · by Knuckles-Team · memory need unknown · runs on cpu · licence: MIT · released 2025-10 · maintained
 
 - **What it does:** A Python Model Context Protocol server for agents that searches through SearXNG, with optional agent-to-agent server mode.
 - **Good at:** Python-native alternative to the Node wrapper for Python agent stacks.
@@ -102,7 +102,7 @@ Upstream engines rate-limit or block self-hosted instances, so SearXNG results c
 
 ### Whoogle Search
 
-**tool-app** · by benbusby · memory need unknown · runs on cpu · licence: MIT · released unknown · maintained
+**tool-app** · by benbusby · memory need unknown · runs on cpu · licence: MIT · released 2020-05 · maintained
 
 - **What it does:** A self-hosted proxy that returns Google results without ads or tracking by fetching and rewriting Google's pages.
 - **Good at:** Simple to run as a container and gives Google-style results to a single user.

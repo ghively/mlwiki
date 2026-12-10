@@ -35,7 +35,7 @@ Indexing large corpora with a local model is slow, and several projects were wri
 
 ### Cognee
 
-**library** · by topoteretes · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released unknown · active
+**library** · by topoteretes · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2024-03 · active
 
 - **What it does:** An open-source memory layer for AI agents that turns documents, code and conversations into a self-hosted knowledge graph with remember, recall, forget and improve operations. It has an MCP server and a Claude Code plugin in its integrations repository.
 - **Good at:** Agent memory that persists across sessions, with a single Postgres option for the whole memory layer in recent releases.
@@ -46,7 +46,7 @@ Indexing large corpora with a local model is slow, and several projects were wri
 
 ### fast-graphrag
 
-**library** · by Circlemind · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · maintained
+**library** · by Circlemind · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2024-10 · maintained
 
 - **What it does:** A GraphRAG framework that uses PageRank-based graph exploration to retrieve context, and adapts its graph to the data and queries. It is published on PyPI with a source distribution for version 0.0.5.
 - **Good at:** Quick graph retrieval setup with a small API surface.
@@ -117,7 +117,7 @@ Indexing large corpora with a local model is slow, and several projects were wri
 
 ### nano-graphrag
 
-**library** · by gusye1234 (community) · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released unknown · maintained
+**library** · by gusye1234 (community) · memory need unknown · runs on cpu, nvidia, apple · licence: MIT · released 2024-07 · maintained
 
 - **What it does:** A small, hackable reimplementation of the GraphRAG pipeline in roughly a thousand lines of Python, with swappable storage backends such as FAISS and Neo4j. It simplifies global search by using only the top central communities.
 - **Good at:** Reading and modifying the pipeline, and swapping storage or model components without a large framework.
@@ -147,7 +147,7 @@ Indexing large corpora with a local model is slow, and several projects were wri
 
 ### txtai
 
-**library** · by NeuML · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released unknown · active
+**library** · by NeuML · memory need unknown · runs on cpu, nvidia, apple · licence: Apache-2.0 · released 2020-08 · active
 
 - **What it does:** An all-in-one embeddings database and pipeline library that combines vector, sparse and graph indexes with relational storage, and runs workflows for semantic search and LLM orchestration.
 - **Good at:** Semantic search and simple retrieval pipelines in one Python package, with a local embedding model and no separate server.

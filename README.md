@@ -4,8 +4,6 @@
 
 **The Small Specialist Model Encyclopedia.** This is where I look up, keep up with and store what I know about small models and classic machine-learning methods that run on ordinary hardware. An agent on GitHub Actions researches and adds new ones, and I or my own agents can ask it for the right one for a job.
 
-**The research agent's daily schedule is paused.** It runs only when started by hand, so the catalog is not growing every day at the moment.
-
 <!-- counts -->
 **20 families · 641 categories · 9,676 entries** · 6,437 entries (66%) link to a community discussion
 <!-- /counts -->

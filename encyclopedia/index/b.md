@@ -1,6 +1,6 @@
 # B
 
-300 entries. [All letters](../INDEX.md) · [families](../README.md)
+303 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [B-SOiD](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#b-soid) — Lab animal pose and behaviour tracking
 - [Baal (Bayesian active learning)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#baal-bayesian-active-learning) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
@@ -68,12 +68,14 @@
 - [BEATs](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#beats) — Music and audio embeddings / similarity
 - [BEATs audio embeddings](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#beats-audio-embeddings) — Machine sound anomaly on microcontrollers
 - [Beatstoch](../generation-video-music-sound/drum-pattern-generation.md#beatstoch) — Drum pattern generation
+- [BeeAI Framework](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#beeai-framework) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [Beehave](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#beehave) — Pathfinding and classic game AI
 - [Behavior trees, utility AI and GOAP](../robotics-games-simulation/game-playing-and-npc-agents.md#behavior-trees-utility-ai-and-goap) — Game-playing and NPC agents
 - [BehaviorTree.CPP](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#behaviortreecpp) — Pathfinding and classic game AI
 - [BEN (v1, Background Erase Network)](../vision/background-removal-and-matting.md#ben-v1-background-erase-network) — Background removal and matting
 - [BEN2 (Background Erase Network 2)](../vision/background-removal-and-matting.md#ben2-background-erase-network-2) — Background removal and matting
 - [BEN3](../vision/background-removal-and-matting.md#ben3) — Background removal and matting
+- [BentoML](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#bentoml) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [Bergamot / Firefox Translations / TranslateLocally (Marian)](../documents-text/machine-translation.md#bergamot--firefox-translations--translatelocally-marian) — Machine translation
 - [Bergamot translator and Firefox Translations models](../tiny-tinyml-on-device/on-device-translation.md#bergamot-translator-and-firefox-translations-models) — On-device translation
 - [Berkeley Crossword Solver](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#berkeley-crossword-solver) — Puzzle solvers
@@ -291,6 +293,7 @@
 - [BunkaTopics](../time-series-tabular-classic-ml/topic-modelling.md#bunkatopics) — Topic modelling
 - [BunkerWeb](../security-ops/bot-and-scraper-defence.md#bunkerweb) — Bot and scraper defence
 - [bupaR (bupaverse)](../time-series-tabular-classic-ml/process-mining-pm4py.md#bupar-bupaverse) — Process mining (pm4py)
+- [Burn](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#burn) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Burn](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#burn) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
 - [Burrows Delta and character n-gram classifiers](../documents-text/authorship-attribution-and-stylometry.md#burrows-delta-and-character-n-gram-classifiers) — Authorship attribution and stylometry
 - [business-rules (Venmo)](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#business-rules-venmo) — Rule engines and expert systems

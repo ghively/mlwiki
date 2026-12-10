@@ -1,6 +1,6 @@
 # G
 
-488 entries. [All letters](../INDEX.md) · [families](../README.md)
+499 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [g2o](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#g2o) — SLAM (live mapping and localisation)
 - [g2o](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#g2o) — Kalman filters and state estimation
@@ -158,6 +158,7 @@
 - [GeostatsPy](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#geostatspy) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
 - [GeoTransformer](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#geotransformer) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [GeoWizard](../vision/surface-normals-and-intrinsic-image-decomposition.md#geowizard) — Surface normals and intrinsic image decomposition
+- [GEPA](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#gepa) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [GEPA](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#gepa) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
 - [GEPA](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#gepa) — Evolutionary and black-box optimisation
 - [Gepard 1.0](../speech-audio/voice-cloning-and-expressive-speech.md#gepard-10) — Voice cloning and expressive speech
@@ -200,12 +201,14 @@
 - [GIT base (COCO, TextCaps)](../vision/image-captioning.md#git-base-coco-textcaps) — Image captioning
 - [GIT base VQAv2 / TextVQA](../vision/visual-question-answering-classic.md#git-base-vqav2--textvqa) — Visual question answering (classic)
 - [Git LFS](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#git-lfs) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [Git server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#git-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [git-commit-3B](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-commit-3b) — Commit message and PR review models
 - [git-commit-message (reasoning version)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-commit-message-reasoning-version) — Commit message and PR review models
 - [git-commit-message-splitter (Qwen3 4B / 14B)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-commit-message-splitter-qwen3-4b--14b) — Commit message and PR review models
 - [git-diff-to-commit (Gemma 3 270M)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#git-diff-to-commit-gemma-3-270m) — Commit message and PR review models
 - [git-secrets](../security-ops/secret-detection-in-code-and-logs.md#git-secrets) — Secret detection in code and logs
 - [GitHub Linguist and hyperpolyglot](../security-ops/file-type-identification.md#github-linguist-and-hyperpolyglot) — File type identification
+- [GitHub MCP server (official)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#github-mcp-server-official) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Gitleaks](../security-ops/secret-detection-in-code-and-logs.md#gitleaks) — Secret detection in code and logs
 - [GLaMM](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#glamm) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [GLiClass (edge, base, large, multilingual, v4-edge)](../documents-text/zero-shot-and-few-shot-text-classification.md#gliclass-edge-base-large-multilingual-v4-edge) — Zero-shot and few-shot text classification
@@ -299,6 +302,7 @@
 - [Goedel-Prover-V2-8B](../mid-size-single-job-llms/formal-verification-of-code-dafny-verus-lean-program-proofs.md#goedel-prover-v2-8b) — Formal verification of code (Dafny, Verus, Lean program proofs)
 - [Goedel-Prover-V2-8B](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#goedel-prover-v2-8b) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [Goodness-of-Pronunciation scoring (Kaldi recipes)](../speech-audio/phoneme-recognition-pronunciation-assessment-and-phonetic-analysis.md#goodness-of-pronunciation-scoring-kaldi-recipes) — Phoneme recognition, pronunciation assessment and phonetic analysis
+- [Google Agent Development Kit (ADK)](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#google-agent-development-kit-adk) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [Google AI Edge Gallery](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#google-ai-edge-gallery) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [Google AI Edge Gallery](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#google-ai-edge-gallery) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
 - [Google Coral Edge TPU (USB, M.2, PCIe) with pycoral and libedgetpu](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#google-coral-edge-tpu-usb-m2-pcie-with-pycoral-and-libedgetpu) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
@@ -314,6 +318,7 @@
 - [Google Vizier (open-source)](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#google-vizier-open-source) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
 - [Google Vizier (OSS)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#google-vizier-oss) — Evolutionary and black-box optimisation
 - [Goose](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#goose) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
+- [Goose](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#goose) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [goose3](../documents-text/html-to-markdown-conversion.md#goose3) — HTML to Markdown conversion
 - [Goose3](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#goose3) — Web main-content extraction and boilerplate removal
 - [Gorilla and BFCL tooling](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#gorilla-and-bfcl-tooling) — Tool and skill retrieval for agents
@@ -342,6 +347,7 @@
 - [gpt-oss-safeguard-20b](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#gpt-oss-safeguard-20b) — Tiny jailbreak / guard classifiers
 - [GPT-SoVITS](../speech-audio/voice-cloning-and-expressive-speech.md#gpt-sovits) — Voice cloning and expressive speech
 - [GPT4All](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#gpt4all) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
+- [GPT4All (LocalDocs)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#gpt4all-localdocs) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [GPTQ and GPTQModel](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#gptq-and-gptqmodel) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [GPy](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#gpy) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
 - [GPyTorch](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#gpytorch) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
@@ -351,6 +357,8 @@
 - [Gradient boosting and anomaly detection on engineered features](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#gradient-boosting-and-anomaly-detection-on-engineered-features) — Predictive maintenance and remaining-useful-life estimation
 - [Gradient boosting and anomaly detection on OBD data](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#gradient-boosting-and-anomaly-detection-on-obd-data) — Car damage and vehicle diagnostics
 - [Gradient-boosting and random-forest regression on GEDI footprints](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#gradient-boosting-and-random-forest-regression-on-gedi-footprints) — Canopy height and above-ground biomass estimation
+- [Gradio](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#gradio) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
+- [Gradio](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#gradio) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [grafana/augurs](../security-ops/metric-anomaly-detection.md#grafanaaugurs) — Metric anomaly detection
 - [grafana/promql-anomaly-detection](../security-ops/metric-anomaly-detection.md#grafanapromql-anomaly-detection) — Metric anomaly detection
 - [GRAM / GRAM-R2 generative reward models](../agents-safety/judges-and-reward-models.md#gram--gram-r2-generative-reward-models) — Judges and reward models
@@ -416,6 +424,7 @@
 - [GraphHopper](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#graphhopper) — Pathfinding and classic game AI
 - [GraphHopper](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#graphhopper) — Geocoding and routing (non-ML infrastructure)
 - [GraphINVENT](../science-bio-medical/molecular-generation-and-de-novo-design.md#graphinvent) — Molecular generation and de novo design
+- [Graphiti](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#graphiti) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Graphiti, Cognee, Letta, MemOS, LangMem, OpenViking](../agents-safety/memory-extraction-and-query-expansion.md#graphiti-cognee-letta-memos-langmem-openviking) — Memory extraction and query expansion
 - [Graphormer](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphormer) — Graph ML and graph foundation models
 - [GraphPFN-1.3](../retrieval-embeddings/graph-ml-and-graph-foundation-models.md#graphpfn-13) — Graph ML and graph foundation models
@@ -480,7 +489,9 @@
 - [GUI-Owl 1.5 (2B, 4B, 8B, Instruct and Think)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#gui-owl-15-2b-4b-8b-instruct-and-think) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [GUI-Owl-1.5-32B-Instruct (Q4, approx)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#gui-owl-15-32b-instruct-q4-approx) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [Guidance](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#guidance) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [Guidance](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#guidance) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [GuidedLDA and lda (Gibbs LDA)](../time-series-tabular-classic-ml/topic-modelling.md#guidedlda-and-lda-gibbs-lda) — Topic modelling
+- [Guild AI](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#guild-ai) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Guitar tablature CRNN (trimplexx)](../long-tail-domains/guitar-tab-conversion-and-transcription.md#guitar-tablature-crnn-trimplexx) — Guitar tab conversion and transcription
 - [guitar-tab-omr (Tabbox)](../long-tail-domains/guitar-tab-conversion-and-transcription.md#guitar-tab-omr-tabbox) — Guitar tab conversion and transcription
 - [GuitarML Proteus, NeuralPi and SmartGuitarAmp](../speech-audio/neural-amp-and-audio-effect-modelling.md#guitarml-proteus-neuralpi-and-smartguitaramp) — Neural amp and audio-effect modelling

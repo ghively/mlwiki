@@ -1,6 +1,6 @@
 # F
 
-430 entries. [All letters](../INDEX.md) · [families](../README.md)
+439 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
 - [F5-TTS](../speech-audio/voice-cloning-and-expressive-speech.md#f5-tts) — Voice cloning and expressive speech
@@ -61,11 +61,13 @@
 - [Fast Neural Style (PyTorch example, ExecuTorch exports)](../generation-image-3d-animation/neural-style-transfer.md#fast-neural-style-pytorch-example-executorch-exports) — Neural style transfer
 - [Fast Stylometry](../documents-text/authorship-attribution-and-stylometry.md#fast-stylometry) — Authorship attribution and stylometry
 - [FAST, Harris, Shi-Tomasi corners and MSER regions](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-feature-detection-and-image-processing-opencv.md#fast-harris-shi-tomasi-corners-and-mser-regions) — Classic feature detection and image processing (OpenCV)
+- [fast-agent](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#fast-agent) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [fast-alpr](../vision/licence-plate-recognition.md#fast-alpr) — Licence plate recognition
 - [fast-alpr and fast-plate-ocr (adjacent: plate reading)](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#fast-alpr-and-fast-plate-ocr-adjacent-plate-reading) — Vehicle make, model, colour and vehicle re-identification
 - [Fast-DetectGPT](../documents-text/ai-text-slop-detection.md#fast-detectgpt) — AI-text ("slop") detection
 - [Fast-dLLM v2 (1.5B and 7B)](../mid-size-single-job-llms/diffusion-language-models.md#fast-dllm-v2-15b-and-7b) — Diffusion language models
 - [fast-forced-aligner (CUDA kernels)](../speech-audio/forced-alignment.md#fast-forced-aligner-cuda-kernels) — Forced alignment
+- [fast-graphrag](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#fast-graphrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [FAST-LIO / FAST-LIO2](../classic-cv-audio-signal-search-engines-pre-deep-learning/point-cloud-processing-and-registration-open3d-pcl-cloudcompare-pdal-k.md#fast-lio--fast-lio2) — Point-cloud processing and registration (Open3D, PCL, CloudCompare, PDAL, KISS-ICP)
 - [FAST-LIO / FAST-LIO2](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#fast-lio--fast-lio2) — Kalman filters and state estimation
 - [FAST-LIO and FAST-LIO2 (with Point-LIO)](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#fast-lio-and-fast-lio2-with-point-lio) — SLAM (live mapping and localisation)
@@ -76,6 +78,7 @@
 - [Fast3R](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#fast3r) — Photogrammetry (photos to 3D)
 - [Fast3R](../vision/multi-view-3d-reconstruction.md#fast3r) — Multi-view 3D reconstruction
 - [fastai](../vision/image-classification.md#fastai) — Image classification
+- [FastAPI](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#fastapi) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [fastchess and cutechess](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#fastchess-and-cutechess) — Game-tree search engines (chess, Go)
 - [fastcoref (FCoref)](../documents-text/coreference-resolution.md#fastcoref-fcoref) — Coreference resolution
 - [FastEmbed](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#fastembed) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
@@ -93,6 +96,7 @@
 - [FastFlow / CFlow / STFPM / Reverse Distillation (Anomalib models)](../vision/visual-anomaly-detection-for-industrial-inspection-anomalib-patchcore-.md#fastflow--cflow--stfpm--reverse-distillation-anomalib-models) — Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)
 - [FastFlowLM (NPU-native LLM runtime)](../ecosystems-hubs-catalogs/amd-ryzen-ai-vitis-ai.md#fastflowlm-npu-native-llm-runtime) — AMD Ryzen AI / Vitis AI
 - [FastFrames-S (and LingBot camera control)](../generation-video-music-sound/real-time-streaming-video-generation.md#fastframes-s-and-lingbot-camera-control) — Real-time / streaming video generation
+- [FastMCP](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#fastmcp) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 - [fastmrz](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#fastmrz) — Barcode, QR code and machine-readable-zone reading
 - [FastNoiseLite and FastNoise2](../robotics-games-simulation/level-and-content-generation.md#fastnoiselite-and-fastnoise2) — Level and content generation
 - [FASTopic](../time-series-tabular-classic-ml/topic-modelling.md#fastopic) — Topic modelling
@@ -133,6 +137,7 @@
 - [Ferret](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#ferret) — Visual grounding and pointing (referring expressions to boxes or points)
 - [Festival](../speech-audio/classic-speech-synthesis.md#festival) — Classic speech synthesis
 - [Festvox](../speech-audio/classic-speech-synthesis.md#festvox) — Classic speech synthesis
+- [Fetch server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#fetch-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [FeyNoBg and nobg library](../vision/background-removal-and-matting.md#feynobg-and-nobg-library) — Background removal and matting
 - [FFDNet-L and FFDNet-S (CommonForms)](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#ffdnet-l-and-ffdnet-s-commonforms) — Marks, signatures, stamps and checkbox detection
 - [ffmpeg / PySceneDetect frame sampling + local VLM or ASR](../vision/video-question-answering-small-video-llms.md#ffmpeg--pyscenedetect-frame-sampling--local-vlm-or-asr) — Video question answering (small video LLMs)
@@ -153,6 +158,7 @@
 - [Fields of the World baselines and ftw CLI](../geospatial-earth-observation/field-boundary-and-agricultural-parcel-delineation-delineate-anything-.md#fields-of-the-world-baselines-and-ftw-cli) — Field boundary and agricultural parcel delineation (Delineate Anything, Fields of the World)
 - [FiftyOne](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#fiftyone) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
 - [FiftyOne (with model zoo)](../vision/auto-labelling-and-teacher-student-distillation-pipelines-sam-3-ground.md#fiftyone-with-model-zoo) — Auto-labelling and teacher-student distillation pipelines (SAM 3, Grounding DINO, autodistill to a tiny closed-set model)
+- [Filesystem server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#filesystem-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [FILM (Frame Interpolation for Large Motion)](../generation-image-3d-animation/2d-in-betweening-cartoon-frame-interpolation.md#film-frame-interpolation-for-large-motion) — 2D in-betweening (cartoon frame interpolation)
 - [FILM (Frame Interpolation for Large Motion)](../generation-video-music-sound/frame-interpolation.md#film-frame-interpolation-for-large-motion) — Frame interpolation
 - [FilterPy](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#filterpy) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
@@ -346,6 +352,7 @@
 - [FramePack](../runtimes-tooling-serving/local-diffusion-and-video-generation-runtimes-and-offload-stable-diffu.md#framepack) — Local diffusion and video-generation runtimes and offload (stable-diffusion.cpp, mflux, Nunchaku, Wan2GP, ComfyUI offload)
 - [Fraud Detection Handbook](../security-ops/fraud-account-abuse-and-user-behaviour-ueba-scoring-tirreno-and-simila.md#fraud-detection-handbook) — Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)
 - [Free Law Project ModernBERT embeddings and caselaw tagger](../long-tail-domains/legal-text-models.md#free-law-project-modernbert-embeddings-and-caselaw-tagger) — Legal text models
+- [FreeCAD MCP (neka-nat)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#freecad-mcp-neka-nat) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [FreeMoCap](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#freemocap) — 3D human pose, mesh recovery and markerless motion capture
 - [Freepik/nsfw_image_detector](../vision/nsfw-image-detection.md#freepiknsfw_image_detector) — NSFW image detection
 - [FreeSplatter](../generation-image-3d-animation/image-to-gaussian-splat.md#freesplatter) — Image-to-Gaussian splat
@@ -420,7 +427,9 @@
 - [FungiTastic baselines (BVRA timm checkpoints)](../science-bio-medical/fungi-identification.md#fungitastic-baselines-bvra-timm-checkpoints) — Fungi identification
 - [FungiTastic DINOv3 ViT-S/16 (TFLite, Android)](../science-bio-medical/fungi-identification.md#fungitastic-dinov3-vit-s16-tflite-android) — Fungi identification
 - [Fuse.js, uFuzzy and nucleo](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#fusejs-ufuzzy-and-nucleo) — Fuzzy string matching and text clean-up utilities
+- [FuseChat](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#fusechat) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [fuseji-ja-pii-310m](../documents-text/pii-detection-and-scrubbing.md#fuseji-ja-pii-310m) — PII detection and scrubbing
+- [FuseLLM (knowledge fusion of LLMs)](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#fusellm-knowledge-fusion-of-llms) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Fusion (x-io Technologies)](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#fusion-x-io-technologies) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
 - [Fusion (xioTechnologies)](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#fusion-xiotechnologies) — Kalman filters and state estimation
 - [FUTO Keyboard](../documents-text/swipe-keyboard-decoding.md#futo-keyboard) — Swipe-keyboard decoding

@@ -1,6 +1,6 @@
 # C
 
-627 entries. [All letters](../INDEX.md) · [families](../README.md)
+638 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
 - [C-RADIOv3 (B, L, H)](../vision/image-classification.md#c-radiov3-b-l-h) — Image classification
@@ -39,6 +39,7 @@
 - [CalorieK](../long-tail-domains/meal-photo-calorie-estimation.md#caloriek) — Meal photo calorie estimation
 - [CAM++ speaker embedding](../ecosystems-hubs-catalogs/modelscope.md#cam-speaker-embedding) — ModelScope
 - [CamCloneMaster](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#camclonemaster) — Video editing, inpainting and camera re-direction
+- [CAMEL](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#camel) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [CaMeL (CApabilities for MachinE Learning)](../agents-safety/agent-defence-frameworks.md#camel-capabilities-for-machine-learning) — Agent defence frameworks
 - [CAMeL Tools](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#camel-tools) — Morphological analysers and language-specific tokenisers
 - [Camelot](../documents-text/layout-and-table-structure-detection.md#camelot) — Layout and table structure detection
@@ -152,6 +153,7 @@
 - [CGAR (curriculum-guided adaptive recursion)](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#cgar-curriculum-guided-adaptive-recursion) — Tiny recursive puzzle solvers
 - [Chai-1](../science-bio-medical/protein-structure-and-complex-prediction.md#chai-1) — Protein structure and complex prediction
 - [Chai-1](../science-bio-medical/protein-language-models.md#chai-1) — Protein language models
+- [Chainlit](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#chainlit) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [chaiNNer](../vision/photo-and-footage-restoration-and-colourisation.md#chainner) — Photo and footage restoration and colourisation
 - [chaiNNer](../vision/image-upscaling-super-resolution.md#chainner) — Image upscaling (super-resolution)
 - [Chainsaw](../security-ops/soc-alert-triage.md#chainsaw) — SOC alert triage
@@ -208,6 +210,7 @@
 - [Chemprop](../mid-size-single-job-llms/chemistry-llms.md#chemprop) — Chemistry LLMs
 - [Chemprop](../science-bio-medical/cheminformatics-toolkits.md#chemprop) — Cheminformatics toolkits
 - [Chemprop (v2)](../science-bio-medical/molecular-property-prediction.md#chemprop-v2) — Molecular property prediction
+- [Cherry Studio](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#cherry-studio) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [chess-llama (23M) and chessformer (231M)](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#chess-llama-23m-and-chessformer-231m) — Human-like game engines
 - [Chess_diagram_to_FEN](../robotics-games-simulation/board-photo-to-position-fen.md#chess_diagram_to_fen) — Board photo to position (FEN)
 - [ChessCam](../robotics-games-simulation/board-photo-to-position-fen.md#chesscam) — Board photo to position (FEN)
@@ -235,9 +238,11 @@
 - [ChordMini (ChordNet and app)](../long-tail-domains/chord-recognition.md#chordmini-chordnet-and-app) — Chord recognition
 - [ChordMini ONNX (musetric)](../long-tail-domains/chord-recognition.md#chordmini-onnx-musetric) — Chord recognition
 - [Chroma](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#chroma) — Vector indexes and local vector databases
+- [chroma-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#chroma-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Chroma1-HD](../generation-image-3d-animation/text-to-image-general.md#chroma1-hd) — Text-to-image (general)
 - [Chromaprint / fpcalc (AcoustID)](../retrieval-embeddings/music-and-audio-embeddings-similarity.md#chromaprint--fpcalc-acoustid) — Music and audio embeddings / similarity
 - [Chromaprint and AcoustID (fpcalc)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#chromaprint-and-acoustid-fpcalc) — Audio fingerprinting
+- [Chrome DevTools MCP](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#chrome-devtools-mcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [ChronoEdit 14B (fp8)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#chronoedit-14b-fp8) — Video editing, inpainting and camera re-direction
 - [Chronos (original T5 family)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#chronos-original-t5-family) — Time-series foundation models (zero-shot forecasting)
 - [Chronos and Chronos-Bolt](../security-ops/metric-anomaly-detection.md#chronos-and-chronos-bolt) — Metric anomaly detection
@@ -303,6 +308,7 @@
 - [ClearerVoice-Studio (MossFormer2_SE_48K)](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#clearervoice-studio-mossformer2_se_48k) — Tiny audio event tagging and denoise
 - [ClearerVoice-Studio (MossFormer2_SE_48K, FRCRN_SE_16K, MossFormerGAN)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#clearervoice-studio-mossformer2_se_48k-frcrn_se_16k-mossformergan) — Speech enhancement, isolation and echo cancellation
 - [ClearerVoice-Studio (toolkit)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#clearervoice-studio-toolkit) — Target-speaker extraction and multi-speaker speech separation
+- [ClearML](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#clearml) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [CleverKeys](../documents-text/swipe-keyboard-decoding.md#cleverkeys) — Swipe-keyboard decoding
 - [ClimaX](../geospatial-earth-observation/ml-weather-prediction.md#climax) — ML weather prediction
 - [ClimaX](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#climax) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
@@ -348,6 +354,7 @@
 - [Cobra (voice activity detection)](../ecosystems-hubs-catalogs/picovoice-proprietary-voice-stack.md#cobra-voice-activity-detection) — Picovoice (proprietary voice stack)
 - [COCO (Comparing Continuous Optimisers)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#coco-comparing-continuous-optimisers) — Evolutionary and black-box optimisation
 - [CoDA-1.7B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#coda-17b-instruct) — Diffusion language models
+- [code-index-mcp](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#code-index-mcp) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [CodeBERT / UniXcoder fine-tunes on Devign (community)](../security-ops/source-code-vulnerability-detection.md#codebert--unixcoder-fine-tunes-on-devign-community) — Source-code vulnerability detection
 - [codebert-base-finetuned-detect-insecure-code](../security-ops/source-code-vulnerability-detection.md#codebert-base-finetuned-detect-insecure-code) — Source-code vulnerability detection
 - [Codec 2](../generation-video-music-sound/neural-audio-codecs-and-vocoders.md#codec-2) — Neural audio codecs and vocoders
@@ -376,9 +383,11 @@
 - [CoEdIT (large, xl, xxl)](../documents-text/text-simplification-and-generation-from-tables.md#coedit-large-xl-xxl) — Text simplification and generation-from-tables
 - [CoEdIT (small, large, xl, xxl)](../documents-text/spelling-and-grammar-checking.md#coedit-small-large-xl-xxl) — Spelling and grammar checking
 - [CoEdIT-small (community port)](../documents-text/controllable-text-rewriting-and-detoxification-coedit-paradetox-style.md#coedit-small-community-port) — Controllable text rewriting and detoxification (CoEdIT, ParaDetox style)
+- [Cog](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#cog) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [CogAgent-9B (20241220)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#cogagent-9b-20241220) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [CogAgent-9B (20241220)](../vision/screen-and-gui-parsing.md#cogagent-9b-20241220) — Screen and GUI parsing
 - [CogDL](../neural-networks-and-graph-learning/graph-neural-network-libraries-and-toolkits.md#cogdl) — Graph neural network libraries and toolkits
+- [Cognee](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#cognee) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [CogVideoX-2B](../generation-video-music-sound/text-and-image-to-video-generation.md#cogvideox-2b) — Text and image to video generation
 - [CogVideoX-2B / 5B](../generation-video-music-sound/text-to-video.md#cogvideox-2b--5b) — Text-to-video
 - [CogVideoX-5B (and I2V)](../generation-video-music-sound/text-and-image-to-video-generation.md#cogvideox-5b-and-i2v) — Text and image to video generation
@@ -515,6 +524,7 @@
 - [Core ML and coremltools](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#core-ml-and-coremltools) — Apple Core ML models and Foundation Models adapters
 - [Core ML DETR semantic segmentation](../vision/semantic-and-panoptic-segmentation.md#core-ml-detr-semantic-segmentation) — Semantic and panoptic segmentation
 - [Core ML Stable Diffusion (apple/ml-stable-diffusion) and coreml-community SD models](../ecosystems-hubs-catalogs/apple-core-ml-models-and-foundation-models-adapters.md#core-ml-stable-diffusion-appleml-stable-diffusion-and-coreml-community-sd-models) — Apple Core ML models and Foundation Models adapters
+- [Core ML Tools](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#core-ml-tools) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Coreferee](../documents-text/coreference-resolution.md#coreferee) — Coreference resolution
 - [CorEx topic model](../time-series-tabular-classic-ml/topic-modelling.md#corex-topic-model) — Topic modelling
 - [Cornac](../time-series-tabular-classic-ml/recommender-systems.md#cornac) — Recommender systems
@@ -555,6 +565,7 @@
 - [CRESI (City-scale Road Extraction from Satellite Imagery)](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#cresi-city-scale-road-extraction-from-satellite-imagery) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [CREST](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#crest) — Machine-learned interatomic potentials and MD engines
 - [CREStereo](../vision/stereo-matching-and-disparity.md#crestereo) — Stereo matching and disparity
+- [CrewAI](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#crewai) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [CRF++](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#crf) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [CRFsuite](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#crfsuite) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [CrispEmbed OMR GGUF set (SMT, TrOMR, Transcoda, Flova)](../long-tail-domains/optical-music-recognition-sheet-music-to-musicxml.md#crispembed-omr-gguf-set-smt-tromr-transcoda-flova) — Optical music recognition (sheet music to MusicXML)

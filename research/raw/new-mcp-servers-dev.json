@@ -1,0 +1,538 @@
+{
+ "chunk": "new-mcp-servers-dev",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Model Context Protocol servers that give a local chat or coding agent controlled access to files, Git repositories, the shell, containers, clusters and code structure.",
+   "uses": [
+    "Let a coding agent read and edit files inside a folder the user allowlists",
+    "Let an agent read Git history, diffs and branches for a local repository",
+    "Let an agent look up code by symbol through a language server instead of reading whole files",
+    "Give a local model a small persistent knowledge graph to keep facts between sessions",
+    "Let an agent inspect or restart containers and pods on a local Docker, Podman or kind cluster",
+    "Run a fixed set of read-only commands or a sandboxed shell for build and test steps"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The official modelcontextprotocol/servers repository keeps a small set of reference servers (Filesystem, Git, Fetch, Memory, Sequential Thinking, Time and Everything); the project describes them as examples of MCP features rather than production tools, and several older integrations were moved to an archived repository. Around them, independent projects cover the same ground with more depth: Serena offers symbol-level retrieval and editing through language servers, and tree-sitter and index-based servers offer fast code navigation without a running language server. Container and cluster servers (Docker, Podman, Kubernetes) are common on developer machines, and most of them read the local socket or kubeconfig, so their reach is the same as the user's own. Almost every server here is a thin layer over a tool that already exists (git, kubectl, a shell, a language server), so the quality of results depends mostly on the underlying tool and on how many tools the server exposes to the model. Tool counts and feature lists change every release, so treat any listing that gives a number as a snapshot.",
+   "gap": "Nothing here is a sandbox. Shell, command and Desktop Commander style servers run arbitrary commands with the user's permissions, a Docker socket mount is effectively root on the host, and a kubeconfig gives the cluster rights of its owner; a read-only mode exists in some projects but is not the default. Fetch-style servers pull untrusted web text into the model context, which is a prompt-injection path. The official reference servers are labelled as examples, so they lack long-term support guarantees. The GitHub server needs a token or an OAuth login, which makes it non-local for the Git host even though the server runs locally. Language-server bridges depend on a separate language server per language and their maintenance status is hard to confirm. Licence note: the MCP project is moving new code to Apache-2.0 while older code stays MIT.",
+   "watch": [
+    "https://github.com/modelcontextprotocol/servers",
+    "https://modelcontextprotocol.io/examples",
+    "https://pypi.org/project/mcp-server-git/",
+    "https://oraios.github.io/serena/",
+    "https://github.com/github/github-mcp-server/releases"
+   ],
+   "entries": [
+    {
+     "name": "Serena (semantic code retrieval and editing toolkit)",
+     "org": "oraios",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Gives a coding agent IDE-style tools that work on symbols (functions, classes, methods) rather than whole files. It uses open-source language servers by default and can also use a JetBrains IDE backend.",
+     "good_at": "Symbol lookup, replacing or inserting a symbol body, references, and refactors such as move and rename; the agent reads only what it needs.",
+     "weak_at": "Quality depends on the language server installed for each language; the strongest refactors are described as JetBrains-only; GPL licence limits embedding in closed products.",
+     "people_say": "",
+     "links": {
+      "home": "https://oraios.github.io/serena/",
+      "repo": "https://github.com/oraios/Serena"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Filesystem server (reference MCP server)",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (repo transitioning new code to Apache-2.0)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Exposes read, write, list and search operations on folders the user lists when starting it. It is the reference example of a sandboxed file tool for MCP clients.",
+     "good_at": "Simple, predictable file access with a fixed allowlist of directories; easy to audit because it is small.",
+     "weak_at": "Only file operations, no semantic code understanding; it trusts whatever folders are listed, so a broad allowlist gives broad access.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io/examples",
+      "repo": "https://github.com/modelcontextprotocol/servers"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Git server (reference MCP server)",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Lets an MCP client read, search and change a local Git repository through tools for status, diff, log, branches and commits.",
+     "good_at": "Reviewing history and diffs, searching commits, staging and committing on a local repo without shell access.",
+     "weak_at": "Write operations such as commit or checkout are only as safe as the agent's permission settings; it does not replace a full Git client for hooks or LFS.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-server-git/",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/git"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Fetch server (reference MCP server)",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Fetches a web page and converts it to readable text or Markdown so a local model can read it.",
+     "good_at": "Converting a page into compact text for a small context window; simple to run with uvx.",
+     "weak_at": "Reads whatever the page contains, including injected instructions, so the output must be treated as untrusted; no login or JavaScript rendering.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-server-fetch/",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Time server (reference MCP server)",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Returns the current time in a named timezone and converts times between timezones.",
+     "good_at": "Small, deterministic helper for scheduling questions and timezone conversions that small models often get wrong.",
+     "weak_at": "Very narrow scope; it is a teaching example more than a production dependency.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-server-time/",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/time"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memory server (knowledge graph, reference MCP server)",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (per package licence file; repo moving to Apache-2.0 for new code)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "Stores entities, relations and observations in a local knowledge graph file that persists between sessions.",
+     "good_at": "Keeping a small set of facts about a project or user between chats without a vector database.",
+     "weak_at": "Retrieval is simple graph lookup, not semantic search; the file grows without curation and can hold sensitive facts in plain text.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io/examples",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sequential Thinking server (reference MCP server)",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (repo transitioning new code to Apache-2.0)",
+     "released": "2024-12",
+     "status": "maintained",
+     "does": "Provides a tool that lets the model write a numbered chain of thoughts, revise earlier steps and branch, without executing anything.",
+     "good_at": "Making a small model plan in explicit steps before acting; cheap to run.",
+     "weak_at": "Adds tokens and does not check its own reasoning; benefit varies a lot with the model used.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io/examples",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Everything server (MCP protocol test server)",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT (repo transitioning new code to Apache-2.0)",
+     "released": "2024-11",
+     "status": "maintained",
+     "does": "A test server that implements most MCP features (tools, resources, prompts, sampling) so client developers can check their software.",
+     "good_at": "Testing an MCP client; checking which protocol features a host supports.",
+     "weak_at": "Not a useful tool for everyday work; it exists to exercise clients.",
+     "people_say": "",
+     "links": {
+      "home": "https://modelcontextprotocol.io/examples",
+      "repo": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Desktop Commander",
+     "org": "wonderwhy-er (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Runs terminal commands, manages long-running processes and edits files on the local computer, with search and replace on top of a filesystem layer.",
+     "good_at": "Long-running builds and tests with output streaming; targeted text replacements in large files.",
+     "weak_at": "Full local command execution: a model mistake or injected instruction can run anything the user can run; needs a strict allowlist and confirmation settings.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/@wonderwhy-er/desktop-commander",
+      "repo": "https://github.com/wonderwhy-er/DesktopCommanderMCP"
+     },
+     "community_links": []
+    },
+    {
+     "name": "GitHub MCP server (official)",
+     "org": "GitHub",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "The official GitHub server, written in Go, that gives an MCP client tools for repositories, issues, pull requests and code search on GitHub. It runs locally or from a Docker image.",
+     "good_at": "Working with issues and pull requests from a local agent; well documented authentication.",
+     "weak_at": "Needs a GitHub token or an OAuth login, so it is not offline; it reaches a cloud service, and its write tools can change remote repositories.",
+     "people_say": "",
+     "links": {
+      "home": "https://pkg.go.dev/github.com/github/github-mcp-server",
+      "repo": "https://github.com/github/github-mcp-server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "kubernetes-mcp-server (Go, containers project)",
+     "org": "containers (manusa)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-02",
+     "status": "active",
+     "does": "A Kubernetes and OpenShift server that talks to the API server directly rather than wrapping kubectl or helm, shipped as a binary, npm package or Docker image.",
+     "good_at": "Works against a local kind or minikube cluster through kubeconfig; a read-only mode blocks create, update and delete operations.",
+     "weak_at": "A kubeconfig with write rights lets the agent change the cluster; read-only mode must be turned on deliberately.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/kubernetes-mcp-server/",
+      "repo": "https://github.com/containers/kubernetes-mcp-server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "kubectl-mcp-server",
+     "org": "rohitg00 (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2026-01",
+     "status": "active",
+     "does": "A Kubernetes server that wraps kubectl and cluster APIs with a large set of tools, resources and prompts.",
+     "good_at": "Broad coverage of cluster operations for a local cluster in one package.",
+     "weak_at": "Large tool surface raises the chance of wrong calls for small models; depends on kubectl and a valid kubeconfig.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/kubectl-mcp-server/",
+      "repo": "https://github.com/rohitg00/kubectl-mcp-server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-kubernetes",
+     "org": "Flux159 (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "active",
+     "does": "A Node server that exposes kubectl operations to an MCP client, with an option to disable destructive actions.",
+     "good_at": "Simple wrapper that works with existing kubectl setups on kind or minikube.",
+     "weak_at": "Wraps the command-line tool, so output parsing and errors depend on kubectl's version.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/mcp-server-kubernetes",
+      "repo": "https://github.com/Flux159/mcp-server-kubernetes"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-docker",
+     "org": "ckreiling (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Manages local Docker containers, images, volumes and compose stacks from an MCP client through the Docker socket.",
+     "good_at": "Start, stop and inspect containers on a developer machine; runs through uvx or Docker.",
+     "weak_at": "Mounting the Docker socket gives the agent root-equivalent control of the host; copyleft licence.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-server-docker/",
+      "repo": "https://github.com/ckreiling/mcp-server-docker"
+     },
+     "community_links": []
+    },
+    {
+     "name": "podman-mcp-server",
+     "org": "containers (manusa)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "maintained",
+     "does": "An MCP server for container runtimes, working with Podman (and Docker) on a local machine.",
+     "good_at": "Rootless Podman workflows on Linux developer machines.",
+     "weak_at": "Smaller community than Docker-based servers; the latest release shown is from 2026-02, so check activity before relying on it.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/podman-mcp-server/",
+      "repo": "https://github.com/manusa/podman-mcp-server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-shell-server",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-12",
+     "status": "active",
+     "does": "Runs shell commands on the local machine on behalf of an MCP client and returns their output.",
+     "good_at": "Quick command execution for trusted tasks such as listing files or running a test suite.",
+     "weak_at": "Arbitrary command execution; needs an allowlist of commands and a sandbox to be safe. No semantic code features.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-shell-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "code-index-mcp",
+     "org": "johnhuang316 (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-04",
+     "status": "active",
+     "does": "Builds a local index of a project's files and symbols so an agent can search and navigate code without reading every file.",
+     "good_at": "Quick search and symbol lookup across a large local repository.",
+     "weak_at": "Index must be rebuilt or kept fresh; ranking quality varies by language.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/code-index-mcp/",
+      "repo": "https://github.com/johnhuang316/code-index-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-language-server (LSP bridge)",
+     "org": "isaacphi (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "A Go program that exposes an existing language server (gopls, pyright, rust-analyzer and others) through MCP tools such as definitions, references, rename and diagnostics.",
+     "good_at": "Gives an agent the same semantic answers an editor gets, for any language with a stdio language server.",
+     "weak_at": "Needs a separate language server per language; the latest release shown on pkg.go.dev is from May 2025, and upstream activity after that is unclear; several forks exist.",
+     "people_say": "",
+     "links": {
+      "home": "https://pkg.go.dev/github.com/isaacphi/mcp-language-server",
+      "repo": "https://github.com/isaacphi/mcp-language-server"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-tree-sitter",
+     "org": "wrale (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-03",
+     "status": "maintained",
+     "does": "Parses source files with tree-sitter and offers symbol extraction and code queries to an MCP client, without a running language server.",
+     "good_at": "Fast structural queries across many languages with no build step beyond pip.",
+     "weak_at": "Syntax only: no type resolution, so references across modules may be missed.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-server-tree-sitter/",
+      "repo": "https://github.com/wrale/mcp-server-tree-sitter"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tree-sitter-analyzer",
+     "org": "aimasteracc (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "A code-intelligence MCP server built on tree-sitter that describes itself as running fully local, with call-graph and structure analysis.",
+     "good_at": "Structural analysis and call graphs for agents on a local repository.",
+     "weak_at": "Project's own claims about accuracy are not independently checked; a large feature list means a large tool surface.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/tree-sitter-analyzer/",
+      "repo": "https://github.com/aimasteracc/tree-sitter-analyzer"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "why": "No category covers MCP servers for local files, git, shell, containers, clusters and code navigation; the catalog has only memory and retrieval MCP entries and agent sandboxing."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # E
 
-300 entries. [All letters](../INDEX.md) · [families](../README.md)
+305 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
@@ -263,8 +263,11 @@
 - [EVA-CLIP / EVA02-CLIP](../vision/zero-shot-image-classification-and-image-search-clip.md#eva-clip--eva02-clip) — Zero-shot image classification and image search (CLIP)
 - [Eval harnesses that accept a local judge (prometheus-eval, DeepEval, Ragas, Inspect AI)](../agents-safety/judges-and-reward-models.md#eval-harnesses-that-accept-a-local-judge-prometheus-eval-deepeval-ragas-inspect-ai) — Judges and reward models
 - [EvalML](../time-series-tabular-classic-ml/automl.md#evalml) — AutoML
+- [EvalScope](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evalscope) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [Everything Presence One (ESPHome configs)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#everything-presence-one-esphome-configs) — Radar gesture and presence sensing
+- [Everything server (MCP protocol test server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#everything-server-mcp-protocol-test-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Evidently](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#evidently) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
+- [Evidently](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evidently) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [EVIE-4.5B / OmniEVIE-4B](../retrieval-embeddings/visual-document-retrieval.md#evie-45b--omnievie-4b) — Visual document retrieval
 - [Evo (v1)](../science-bio-medical/dna-rna-and-genomic-language-models.md#evo-v1) — DNA, RNA and genomic language models
 - [Evo 2](../science-bio-medical/dna-rna-and-genomic-language-models.md#evo-2) — DNA, RNA and genomic language models
@@ -272,6 +275,7 @@
 - [EvoDiff](../science-bio-medical/protein-and-biomolecular-design.md#evodiff) — Protein and biomolecular design
 - [EvoJAX, scikit-optimize, GPyOpt and PySwarms](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evojax-scikit-optimize-gpyopt-and-pyswarms) — Evolutionary and black-box optimisation
 - [EVOLAND sentinel2_superresolution](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#evoland-sentinel2_superresolution) — Satellite super-resolution (SEN2SR, LDSR-S2)
+- [Evolutionary Model Merge (Sakana AI)](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#evolutionary-model-merge-sakana-ai) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [Evolutionary model merging (Sakana) and mergekit](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evolutionary-model-merging-sakana-and-mergekit) — Evolutionary and black-box optimisation
 - [evosax](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evosax) — Evolutionary and black-box optimisation
 - [EvoTorch](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#evotorch) — Evolutionary and black-box optimisation
@@ -291,6 +295,7 @@
 - [ExifTool](../security-ops/content-provenance-and-c2pa-credentials-for-audio-image-and-video-c2pa.md#exiftool) — Content provenance and C2PA credentials for audio, image and video (c2patool, c2pa-rs)
 - [ExifTool](../security-ops/file-type-identification.md#exiftool) — File type identification
 - [ExLlama cache quantisation](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#exllama-cache-quantisation) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [ExLlamaV3](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#exllamav3) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [ExLlamaV3 and the EXL3 format](../runtimes-tooling-serving/model-quantisation-formats-and-toolkits-gguf-awq-nncf-autoround-amd-qu.md#exllamav3-and-the-exl3-format) — Model quantisation formats and toolkits (GGUF, AWQ, NNCF, AutoRound, AMD Quark, llm-compressor, SVDQuant, REAP expert pruning)
 - [Experta and PyKnow](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#experta-and-pyknow) — Rule engines and expert systems
 - [ExpyKit](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#expykit) — Motion retargeting and skeleton mapping

@@ -1,6 +1,6 @@
 # Q
 
-267 entries. [All letters](../INDEX.md) · [families](../README.md)
+269 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Q-Align / OneAlign](../long-tail-domains/photo-quality-metrics.md#q-align--onealign) — Photo quality metrics
 - [Q-Align / OneAlign](../vision/aesthetic-scoring-and-photo-culling.md#q-align--onealign) — Aesthetic scoring and photo culling
@@ -12,6 +12,7 @@
 - [QDax and pyribs (quality-diversity)](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#qdax-and-pyribs-quality-diversity) — Evolutionary and black-box optimisation
 - [Qdrant](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#qdrant) — Vector indexes and local vector databases
 - [Qdrant hybrid queries (prefetch, RRF, weighted RRF, DBSF)](../retrieval-embeddings/hybrid-search-fusion.md#qdrant-hybrid-queries-prefetch-rrf-weighted-rrf-dbsf) — Hybrid search fusion
+- [Qdrant MCP server (mcp-server-qdrant)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#qdrant-mcp-server-mcp-server-qdrant) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Qdrant quantization (scalar, product, binary, 1.5/2-bit, TurboQuant)](../retrieval-embeddings/embedding-compression.md#qdrant-quantization-scalar-product-binary-152-bit-turboquant) — Embedding compression
 - [Qianfan-OCR](../documents-text/document-ocr-and-parsing-small-vlms.md#qianfan-ocr) — Document OCR and parsing (small VLMs)
 - [QKMRZScanner](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#qkmrzscanner) — Barcode, QR code and machine-readable-zone reading
@@ -48,6 +49,7 @@
 - [QuickSRNetSmall int8 for Arm Ethos-U (ExecuTorch)](../tiny-tinyml-on-device/tiny-super-resolution.md#quicksrnetsmall-int8-for-arm-ethos-u-executorch) — Tiny super-resolution
 - [Quickwit](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#quickwit) — Classic keyword search ranking (BM25)
 - [QuiltNet-B-32 (Quilt-1M)](../science-bio-medical/pathology-and-histology-foundation-models.md#quiltnet-b-32-quilt-1m) — Pathology and histology foundation models
+- [quivr](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#quivr) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [QuPath](../science-bio-medical/pathology-and-histology-foundation-models.md#qupath) — Pathology and histology foundation models
 - [QuRater-1.3B (QuRating)](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#qurater-13b-qurating) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
 - [Qwen Code](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#qwen-code) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)

@@ -1,6 +1,6 @@
 # Z
 
-54 entries. [All letters](../INDEX.md) · [families](../README.md)
+57 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Z-Ant](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#z-ant) — Microcontroller model compilers and quantisers
 - [Z-Image (base)](../generation-image-3d-animation/text-to-image-general.md#z-image-base) — Text-to-image (general)
@@ -22,6 +22,7 @@
 - [Zeek](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#zeek) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [Zeek](../security-ops/network-intrusion-detection-signatures-and-ml.md#zeek) — Network intrusion detection (signatures and ML)
 - [Zemberek-NLP](../documents-text/morphological-analysers-and-language-specific-tokenisers.md#zemberek-nlp) — Morphological analysers and language-specific tokenisers
+- [ZenML](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#zenml) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Zenodo](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#zenodo) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
 - [zEpid](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#zepid) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [zerank-1-small / zerank-2](../retrieval-embeddings/rerankers.md#zerank-1-small--zerank-2) — Rerankers
@@ -49,6 +50,8 @@
 - [Zonos v0.1](../speech-audio/voice-cloning-and-expressive-speech.md#zonos-v01) — Voice cloning and expressive speech
 - [ZONOS3-Mini](../speech-audio/voice-cloning-and-expressive-speech.md#zonos3-mini) — Voice cloning and expressive speech
 - [Zoobot](../science-bio-medical/galaxy-morphology.md#zoobot) — Galaxy morphology
+- [zotero-mcp (kujenga)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#zotero-mcp-kujenga) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [zotero-mcp-local](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#zotero-mcp-local) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [ZTC-Judge (4B, 9B, 27B probes on Qwen3.5)](../agents-safety/judges-and-reward-models.md#ztc-judge-4b-9b-27b-probes-on-qwen35) — Judges and reward models
 - [ZXing (Java)](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zxing-java) — Barcode, QR code and machine-readable-zone reading
 - [zxing-cpp](../documents-text/barcode-qr-code-and-machine-readable-zone-reading.md#zxing-cpp) — Barcode, QR code and machine-readable-zone reading

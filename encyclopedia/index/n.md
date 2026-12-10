@@ -1,6 +1,6 @@
 # N
 
-334 entries. [All letters](../INDEX.md) · [families](../README.md)
+339 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [NAFNet](../long-tail-domains/image-denoise-and-low-light-enhancement.md#nafnet) — Image denoise and low-light enhancement
@@ -10,6 +10,7 @@
 - [Namo Turn Detector v1](../speech-audio/end-of-turn-turn-taking-detection.md#namo-turn-detector-v1) — End-of-turn (turn-taking) detection
 - [NannyML](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#nannyml) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [nano-agent-core](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#nano-agent-core) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [nano-graphrag](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#nano-graphrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [nano-trm and other TRM re-implementations](../mid-size-single-job-llms/tiny-recursive-puzzle-solvers.md#nano-trm-and-other-trm-re-implementations) — Tiny recursive puzzle solvers
 - [nanochat](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#nanochat) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
 - [nanochat d32](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#nanochat-d32) — Tiny language models (100-600M)
@@ -37,6 +38,7 @@
 - [Nav2](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#nav2) — Pathfinding and classic game AI
 - [Nav2](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#nav2) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [NB-Whisper (Norwegian)](../speech-audio/low-resource-and-dialect-speech-recognition.md#nb-whisper-norwegian) — Low-resource and dialect speech recognition
+- [ncnn](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#ncnn) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [ncps (liquid and closed-form networks)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#ncps-liquid-and-closed-form-networks) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
 - [NCRF++](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#ncrf) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [NCSN++ / ScoreSDE (google)](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#ncsn--scoresde-google) — Unconditional / class-conditional image generation
@@ -182,6 +184,7 @@
 - [NGBoost](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#ngboost) — Gradient-boosted trees for tables
 - [NGC Catalog (NVIDIA GPU Cloud models and containers)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#ngc-catalog-nvidia-gpu-cloud-models-and-containers) — NVIDIA NGC (Riva, TAO)
 - [NiaPy](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#niapy) — Evolutionary and black-box optimisation
+- [NiceGUI](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#nicegui) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [nijigenerate / nijilive](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#nijigenerate--nijilive) — 2D puppet rigging (Live2D-style)
 - [NILM on a Raspberry Pi (goruck/nilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilm-on-a-raspberry-pi-gorucknilm) — Appliance disaggregation (NILM)
 - [NILMFormer](../geospatial-earth-observation/appliance-disaggregation-nilm.md#nilmformer) — Appliance disaggregation (NILM)
@@ -327,7 +330,9 @@
 - [NVIDIA quality-classifier-deberta](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#nvidia-quality-classifier-deberta) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
 - [NVIDIA Qwen3.5 small draft models (0.8B, 4B)](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#nvidia-qwen35-small-draft-models-08b-4b) — Model-free speculative decoding (n-gram drafting)
 - [NVIDIA Riva Skills (ASR, TTS, NMT server)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#nvidia-riva-skills-asr-tts-nmt-server) — NVIDIA NGC (Riva, TAO)
+- [NVIDIA TensorRT](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#nvidia-tensorrt) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [NVIDIA TitaNet (Large / Medium / Small)](../speech-audio/speaker-verification-voiceprint.md#nvidia-titanet-large--medium--small) — Speaker verification (voiceprint)
+- [NVIDIA Triton Inference Server](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#nvidia-triton-inference-server) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [NVIDIA-Nemotron-Nano-9B-v2](../mid-size-single-job-llms/long-context-specialists.md#nvidia-nemotron-nano-9b-v2) — Long-context specialists
 - [NVIDIA-Nemotron-Nano-9B-v2-Japanese](../mid-size-single-job-llms/multilingual-small-chat.md#nvidia-nemotron-nano-9b-v2-japanese) — Multilingual small chat
 - [NVILA-Lite 2B](../vision/small-vision-language-models-image-chat.md#nvila-lite-2b) — Small vision-language models (image chat)

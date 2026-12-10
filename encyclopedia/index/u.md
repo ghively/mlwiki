@@ -1,6 +1,6 @@
 # U
 
-152 entries. [All letters](../INDEX.md) · [families](../README.md)
+153 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [U-Net](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#u-net) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [U2-Net](../vision/saliency-prediction-and-smart-cropping.md#u2-net) — Saliency prediction and smart cropping
@@ -120,6 +120,7 @@
 - [Unlimited-SVG](../generation-image-3d-animation/image-to-vector-svg.md#unlimited-svg) — Image to vector (SVG)
 - [UNO](../generation-image-3d-animation/identity-preserving-portraits.md#uno) — Identity-preserving portraits
 - [UNO](../generation-image-3d-animation/subject-driven-and-multi-reference-image-generation-uno-uso-dreamo.md#uno) — Subject-driven and multi-reference image generation (UNO, USO, DreamO)
+- [Unsloth](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#unsloth) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [Unsloth](../tiny-tinyml-on-device/task-distilled-specialist-small-lms-teacher-to-student-single-task-270.md#unsloth) — Task-distilled specialist small LMs (teacher-to-student single-task 270M-4B models)
 - [Unsloth (on-device-class LoRA training)](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#unsloth-on-device-class-lora-training) — Federated and on-device training (Flower, on-device fine-tuning)
 - [Unsloth (Studio and GGUF publisher)](../ecosystems-hubs-catalogs/hugging-face-hub.md#unsloth-studio-and-gguf-publisher) — Hugging Face Hub

@@ -2,7 +2,7 @@
 
 Every kind of small AI model and classic machine-learning method you can run on your own machine: the core tier fits in **16 GB of memory**, and the **32 GB class** tier fits a 32 GB unified-memory computer (about 28 GB usable for models, e.g. Apple Silicon). What exists in each category, what each one does, and what people who use them say. No cloud models, no benchmark scores.
 
-**20 families · 641 categories · 9676 entries** · [What's new](NEW.md) · [A–Z index of every entry](INDEX.md)
+**21 families · 657 categories · 9922 entries** · [What's new](NEW.md) · [A–Z index of every entry](INDEX.md)
 
 | Family | Categories | Entries |
 |---|---|---|
@@ -16,9 +16,10 @@ Every kind of small AI model and classic machine-learning method you can run on 
 | [How people use them (app-level categories)](how-people-use-them-app-level-categories/README.md) | 13 | 217 |
 | [Long-tail domains](long-tail-domains/README.md) | 35 | 511 |
 | [Mid-size single-job LLMs](mid-size-single-job-llms/README.md) | 23 | 408 |
+| [Agent frameworks, MCP & local AI apps](agent-frameworks-mcp-local-ai-apps/README.md) | 8 | 126 |
 | [Speech & audio](speech-audio/README.md) | 54 | 708 |
 | [Time series, tabular & classic ML](time-series-tabular-classic-ml/README.md) | 47 | 828 |
-| [Runtimes, tooling & serving](runtimes-tooling-serving/README.md) | 18 | 198 |
+| [Runtimes, tooling & serving](runtimes-tooling-serving/README.md) | 26 | 318 |
 | [Neural networks and graph learning](neural-networks-and-graph-learning/README.md) | 6 | 67 |
 | [Vision](vision/README.md) | 70 | 1062 |
 | [Retrieval & embeddings](retrieval-embeddings/README.md) | 21 | 395 |

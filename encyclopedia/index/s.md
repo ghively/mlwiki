@@ -1,6 +1,6 @@
 # S
 
-982 entries. [All letters](../INDEX.md) · [families](../README.md)
+995 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [S-LoRA](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#s-lora) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [s-nlp roberta_toxicity_classifier and textdetox classifiers](../documents-text/toxicity-and-profanity-detection.md#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) — Toxicity and profanity detection
@@ -12,6 +12,7 @@
 - [Saaya (on-device scam-call warning for Android)](../speech-audio/voice-moderation-and-scam-call-detection.md#saaya-on-device-scam-call-warning-for-android) — Voice moderation and scam-call detection
 - [Sabaki](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#sabaki) — Game-tree search engines (chess, Go)
 - [SacreBLEU](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#sacrebleu) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
+- [Sacred](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#sacred) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [SadTalker](../generation-image-3d-animation/portrait-animation.md#sadtalker) — Portrait animation
 - [SadTalker](../generation-video-music-sound/talking-head-video.md#sadtalker) — Talking-head video
 - [SAFE (Self-Attentive Function Embeddings)](../security-ops/binary-code-similarity-and-function-matching.md#safe-self-attentive-function-embeddings) — Binary code similarity and function matching
@@ -262,6 +263,7 @@
 - [SelaVPR and CricaVPR](../vision/visual-place-recognition-and-loop-closure.md#selavpr-and-cricavpr) — Visual place recognition and loop closure
 - [SELDnet and DCASE SELD baselines](../speech-audio/microphone-array-beamforming-and-sound-source-localisation.md#seldnet-and-dcase-seld-baselines) — Microphone-array beamforming and sound source localisation
 - [Seldon and Seldon-mini](../time-series-tabular-classic-ml/tabular-foundation-models.md#seldon-and-seldon-mini) — Tabular foundation models
+- [Seldon Core](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#seldon-core) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [Selective Context](../documents-text/prompt-compression-and-context-pruning.md#selective-context) — Prompt compression and context pruning
 - [Selene-1-Mini-Llama-3.1-8B](../agents-safety/judges-and-reward-models.md#selene-1-mini-llama-31-8b) — Judges and reward models
 - [Self-consistency (majority voting over sampled answers)](../agents-safety/ensembles-voting-and-mixture-of-agents-with-small-models.md#self-consistency-majority-voting-over-sampled-answers) — Ensembles, voting and mixture-of-agents with small models
@@ -269,6 +271,7 @@
 - [Self-Forcing](../generation-video-music-sound/real-time-streaming-video-generation.md#self-forcing) — Real-time / streaming video generation
 - [Self-Forcing](../robotics-games-simulation/world-models-and-interactive-video.md#self-forcing) — World models and interactive video
 - [SelfCheckGPT](../agents-safety/hallucination-and-grounding-checks.md#selfcheckgpt) — Hallucination and grounding checks
+- [Semantic Kernel](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#semantic-kernel) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [semantic-highlight-bilingual-v1](../documents-text/prompt-compression-and-context-pruning.md#semantic-highlight-bilingual-v1) — Prompt compression and context pruning
 - [semantic-router](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#semantic-router) — Tool and skill retrieval for agents
 - [semantic-router (aurelio-labs)](../agents-safety/model-routers.md#semantic-router-aurelio-labs) — Model routers
@@ -306,6 +309,8 @@
 - [SepFormer (SpeechBrain)](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#sepformer-speechbrain) — Target-speaker extraction and multi-speaker speech separation
 - [seqlearn](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#seqlearn) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
 - [Sequence-to-point NILM (seq2point-nilm)](../geospatial-earth-observation/appliance-disaggregation-nilm.md#sequence-to-point-nilm-seq2point-nilm) — Appliance disaggregation (NILM)
+- [Sequential Thinking server (reference MCP server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#sequential-thinking-server-reference-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [Serena (semantic code retrieval and editing toolkit)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#serena-semantic-code-retrieval-and-editing-toolkit) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Sesame CSM-1B](../speech-audio/voice-cloning-and-expressive-speech.md#sesame-csm-1b) — Voice cloning and expressive speech
 - [Sesame CSM-1B](../tiny-tinyml-on-device/tiny-text-to-speech.md#sesame-csm-1b) — Tiny text-to-speech
 - [SESR-M5 (Qualcomm AI Hub)](../tiny-tinyml-on-device/tiny-super-resolution.md#sesr-m5-qualcomm-ai-hub) — Tiny super-resolution
@@ -318,6 +323,7 @@
 - [SevenNet](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#sevennet) — Machine-learned interatomic potentials and MD engines
 - [SFace (OpenCV Zoo)](../vision/face-recognition-and-clustering.md#sface-opencv-zoo) — Face recognition and clustering
 - [SFR-Embedding-Code (400M / 2B)](../retrieval-embeddings/code-embeddings-and-code-search.md#sfr-embedding-code-400m--2b) — Code embeddings and code search
+- [SGLang](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#sglang) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [SGLang multi-LoRA serving](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#sglang-multi-lora-serving) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [SGLang NGRAM speculative decoding](../how-people-use-them-app-level-categories/model-free-speculative-decoding-n-gram-drafting.md#sglang-ngram-speculative-decoding) — Model-free speculative decoding (n-gram drafting)
 - [SGMSE+ (score-based diffusion enhancement)](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#sgmse-score-based-diffusion-enhancement) — Speech enhancement, isolation and echo cancellation
@@ -363,6 +369,7 @@
 - [Shikra](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#shikra) — Visual grounding and pointing (referring expressions to boxes or points)
 - [ShinkaEvolve](../time-series-tabular-classic-ml/llm-driven-program-and-algorithm-evolution-openevolve-shinkaevolve-lla.md#shinkaevolve) — LLM-driven program and algorithm evolution (OpenEvolve, ShinkaEvolve, LLaMEA)
 - [ShinkaEvolve](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#shinkaevolve) — Evolutionary and black-box optimisation
+- [Shiny for Python](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#shiny-for-python) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Shogun](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#shogun) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [SHOP3](../classic-cv-audio-signal-search-engines-pre-deep-learning/classical-ai-planning-pddl-planners-fast-downward.md#shop3) — Classical AI planning (PDDL planners: Fast Downward)
 - [Shotdetect](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#shotdetect) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
@@ -509,6 +516,7 @@
 - [smina](../science-bio-medical/molecular-docking-and-virtual-screening.md#smina) — Molecular docking and virtual screening
 - [SMIRK / EMOCA (3D expression capture)](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#smirk--emoca-3d-expression-capture) — Facial landmarks, blendshapes, expression and blink detection
 - [smolagents](../agents-safety/pipelines-and-teams-of-small-specialist-models-orchestrator-and-worker.md#smolagents) — Pipelines and teams of small specialist models (orchestrator and workers, compound systems)
+- [smolagents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#smolagents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [SmolDocling-256M-preview](../documents-text/document-ocr-and-parsing-small-vlms.md#smoldocling-256m-preview) — Document OCR and parsing (small VLMs)
 - [SmolLM 135M / 360M (v1)](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#smollm-135m--360m-v1) — Tiny language models (100-600M)
 - [smollm2 (135M, 360M, 1.7B)](../ecosystems-hubs-catalogs/ollama-library.md#smollm2-135m-360m-17b) — Ollama library
@@ -545,6 +553,7 @@
 - [Snowball stemmers](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#snowball-stemmers) — Classic NLP pipelines
 - [snowflake-arctic-embed-l-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-l-v20) — Text embeddings
 - [snowflake-arctic-embed-xs / m-v2.0](../retrieval-embeddings/text-embeddings.md#snowflake-arctic-embed-xs--m-v20) — Text embeddings
+- [Snyk Agent Scan (formerly mcp-scan)](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#snyk-agent-scan-formerly-mcp-scan) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 - [SO-ARM100 / SO-101 low-cost arms](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#so-arm100--so-101-low-cost-arms) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
 - [so-vits-svc (original SoftVC VITS)](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-original-softvc-vits) — Voice and singing conversion
 - [so-vits-svc-fork](../speech-audio/voice-and-singing-conversion.md#so-vits-svc-fork) — Voice and singing conversion
@@ -553,6 +562,7 @@
 - [SOFA (Singing-Oriented Forced Aligner)](../speech-audio/lyrics-transcription-lyrics-to-audio-alignment-and-singing-note-transc.md#sofa-singing-oriented-forced-aligner) — Lyrics transcription, lyrics-to-audio alignment and singing note transcription
 - [SOFA and MakeDiffSinger (voicebank tools)](../speech-audio/singing-voice-synthesis.md#sofa-and-makediffsinger-voicebank-tools) — Singing voice synthesis
 - [Solar Forecast ML (SFML)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#solar-forecast-ml-sfml) — Solar PV and home-energy forecasting
+- [Solara](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#solara) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Solaris and SpaceNet challenge solutions](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#solaris-and-spacenet-challenge-solutions) — Aerial building and feature segmentation
 - [SolNet](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#solnet) — Solar PV and home-energy forecasting
 - [SOLOv2 / CondInst (AdelaiDet)](../vision/instance-segmentation-closed-set-real-time-yolo-seg-rtmdet-ins-mask-r-.md#solov2--condinst-adelaidet) — Instance segmentation (closed-set, real-time: YOLO-seg, RTMDet-Ins, Mask R-CNN class)
@@ -836,6 +846,7 @@
 - [Stone Soup](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#stone-soup) — Kalman filters and state estimation
 - [Stormphrax](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#stormphrax) — Game-tree search engines (chess, Go)
 - [Strand-Rust-Coder-14B-v1](../mid-size-single-job-llms/engine-verified-language-coders.md#strand-rust-coder-14b-v1) — Engine-verified language coders
+- [Strands Agents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#strands-agents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [strands-decider](../ecosystems-hubs-catalogs/ollama-library.md#strands-decider) — Ollama library
 - [StreamDiffusion](../generation-image-3d-animation/real-time-image-to-image-streamdiffusion-sd-turbo-lcm-live-canvas-and-.md#streamdiffusion) — Real-time image-to-image (StreamDiffusion, SD-Turbo, LCM live canvas and webcam)
 - [StreamDiffusion](../generation-video-music-sound/real-time-streaming-video-generation.md#streamdiffusion) — Real-time / streaming video generation
@@ -843,6 +854,7 @@
 - [Streaming Sortformer (diar_streaming_sortformer_4spk v2 / v2.1) and Sortformer v1](../speech-audio/speaker-diarization-who-spoke-when.md#streaming-sortformer-diar_streaming_sortformer_4spk-v2--v21-and-sortformer-v1) — Speaker diarization (who spoke when)
 - [Streaming Sortformer 4spk (v2 and v2.1)](../how-people-use-them-app-level-categories/meeting-transcription-and-notes-apps-diarization-plus-asr-plus-summary.md#streaming-sortformer-4spk-v2-and-v21) — Meeting transcription and notes apps (diarization plus ASR plus summary, including LFM2-Transcript-style models)
 - [StreamingLLM (attention sinks)](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#streamingllm-attention-sinks) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [Streamlit](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#streamlit) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [StreamSpeech](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#streamspeech) — Speech translation, speech-to-text and speech-to-speech
 - [StreamTalk](../generation-image-3d-animation/audio-driven-gesture-and-dance-generation.md#streamtalk) — Audio-driven gesture and dance generation
 - [StreamVGGT](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#streamvggt) — Photogrammetry (photos to 3D)
@@ -914,6 +926,7 @@
 - [Superwhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#superwhisper) — Desktop dictation apps
 - [SUPIR](../vision/image-upscaling-super-resolution.md#supir) — Image upscaling (super-resolution)
 - [SurfPerch](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#surfperch) — Underwater and marine passive acoustic monitoring
+- [SurfSense](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#surfsense) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [SURGE](../vision/multi-view-3d-reconstruction.md#surge) — Multi-view 3D reconstruction
 - [Suricata](../security-ops/network-intrusion-detection-signatures-and-ml.md#suricata) — Network intrusion detection (signatures and ML)
 - [Suricata](../security-ops/network-and-runtime-intrusion-detection.md#suricata) — Network and runtime intrusion detection

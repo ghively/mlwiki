@@ -1,6 +1,6 @@
 # O
 
-451 entries. [All letters](../INDEX.md) · [families](../README.md)
+466 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Oasis 500M (Open-Oasis)](../robotics-games-simulation/world-models-and-interactive-video.md#oasis-500m-open-oasis) — World models and interactive video
 - [OBBDetection](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#obbdetection) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
@@ -13,6 +13,8 @@
 - [Obsidian Auto Classifier](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#obsidian-auto-classifier) — Bookmark and note auto-tagging
 - [Obsidian Smart Connections](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#obsidian-smart-connections) — Bookmark and note auto-tagging
 - [Obsidian Web Clipper](../documents-text/html-to-markdown-conversion.md#obsidian-web-clipper) — HTML to Markdown conversion
+- [obsidian-mcp (StevenStavrakis)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#obsidian-mcp-stevenstavrakis) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [obsidian-mcp-server (bbdaniels)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#obsidian-mcp-server-bbdaniels) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [OC-SORT](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#oc-sort) — Kalman filters and state estimation
 - [OC-SORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#oc-sort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [OC-SORT / Deep OC-SORT](../vision/person-re-identification-and-tracking.md#oc-sort--deep-oc-sort) — Person re-identification and tracking
@@ -56,6 +58,7 @@
 - [Olaf (Overly Lightweight Acoustic Fingerprinting)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#olaf-overly-lightweight-acoustic-fingerprinting) — Audio fingerprinting
 - [Older open judges (JudgeLM, Skywork-Critic-Llama-3.1-8B, Patronus Lynx 8B)](../agents-safety/judges-and-reward-models.md#older-open-judges-judgelm-skywork-critic-llama-31-8b-patronus-lynx-8b) — Judges and reward models
 - [Olla](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#olla) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
+- [Ollama](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#ollama) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [Ollama](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#ollama) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Ollama](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#ollama) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
 - [Ollama (runtime and registry)](../ecosystems-hubs-catalogs/ollama-library.md#ollama-runtime-and-registry) — Ollama library
@@ -122,12 +125,15 @@
 - [OnlinefR](../vision/single-image-camera-calibration.md#onlinefr) — Single-image camera calibration
 - [ONNX Model Zoo](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#onnx-model-zoo) — Vendor model zoos and edge-device catalogs
 - [ONNX Model Zoo](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#onnx-model-zoo) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
+- [ONNX Runtime](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#onnx-runtime) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [ONNX Runtime Web](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#onnx-runtime-web) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
+- [ONNX Runtime Web (onnxruntime-web)](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#onnx-runtime-web-onnxruntime-web) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [onnx-wakeword](../speech-audio/wake-word-detection.md#onnx-wakeword) — Wake word detection
 - [onnx2c](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#onnx2c) — Microcontroller model compilers and quantisers
 - [onnxmodelzoo on Hugging Face](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#onnxmodelzoo-on-hugging-face) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
 - [OnnxTR](../documents-text/cpu-only-ocr.md#onnxtr) — CPU-only OCR
 - [Onsets and Frames (Magenta piano and drum transcription)](../speech-audio/audio-to-midi-transcription.md#onsets-and-frames-magenta-piano-and-drum-transcription) — Audio-to-MIDI transcription
+- [Onyx (formerly Danswer)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#onyx-formerly-danswer) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [ooredoo-stamp-detection](../documents-text/marks-signatures-stamps-and-checkbox-detection.md#ooredoo-stamp-detection) — Marks, signatures, stamps and checkbox detection
 - [OOTDiffusion](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#ootdiffusion) — Virtual try-on (CatVTON, IDM-VTON class)
 - [Opacus](../tiny-tinyml-on-device/federated-and-on-device-training-flower-on-device-fine-tuning.md#opacus) — Federated and on-device training (Flower, on-device fine-tuning)
@@ -151,6 +157,7 @@
 - [Open Quartz Solar Forecast](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#open-quartz-solar-forecast) — Solar PV and home-energy forecasting
 - [Open Reaction Database schema (ord-schema)](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#open-reaction-database-schema-ord-schema) — Retrosynthesis and reaction prediction
 - [Open Vision Banana](../generation-image-3d-animation/image-editing-and-inpainting.md#open-vision-banana) — Image editing and inpainting
+- [Open WebUI](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#open-webui) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Open WebUI](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#open-webui) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [Open WebUI task model](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#open-webui-task-model) — Background task models for chat apps
 - [Open WebUI task model (chat titles and tags)](../documents-text/tiny-title-generation.md#open-webui-task-model-chat-titles-and-tags) — Tiny title generation
@@ -174,6 +181,7 @@
 - [Open3D](../retrieval-embeddings/3d-point-cloud-encoders.md#open3d) — 3D point-cloud encoders
 - [Open3D (mesh tools)](../generation-image-3d-animation/mesh-repair-remeshing-and-retopology.md#open3d-mesh-tools) — Mesh repair, remeshing and retopology
 - [Open3D-ML](../vision/3d-lidar-object-detection.md#open3d-ml) — 3D lidar object detection
+- [OpenAI Agents SDK](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#openai-agents-sdk) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [OpenAI CLIP (ViT-B/32, B/16, L/14)](../vision/zero-shot-image-classification-and-image-search-clip.md#openai-clip-vit-b32-b16-l14) — Zero-shot image classification and image search (CLIP)
 - [OpenAI CLIP (ViT-B/32, B/16, L/14)](../vision/image-feature-backbones.md#openai-clip-vit-b32-b16-l14) — Image feature backbones
 - [OpenAI CLIP ViT-B/32](../tiny-tinyml-on-device/tiny-image-backbones-and-zero-shot.md#openai-clip-vit-b32) — Tiny image backbones and zero-shot
@@ -195,6 +203,7 @@
 - [OpenCodeReasoning-Nemotron (7B and 14B)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#opencodereasoning-nemotron-7b-and-14b) — Competitive-programming reasoners (14B and under, RL-trained)
 - [OpenCodeReasoning-Nemotron-1.1-32B (Q4_K_M)](../mid-size-single-job-llms/competitive-programming-reasoners-14b-and-under-rl-trained.md#opencodereasoning-nemotron-11-32b-q4_k_m) — Competitive-programming reasoners (14B and under, RL-trained)
 - [opencommit (oco)](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#opencommit-oco) — Commit message and PR review models
+- [OpenCompass](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#opencompass) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [OpenCUA-32B](../vision/screen-and-gui-parsing.md#opencua-32b) — Screen and GUI parsing
 - [OpenCUA-7B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#opencua-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [OpenCUA-7B](../vision/screen-and-gui-parsing.md#opencua-7b) — Screen and GUI parsing
@@ -207,6 +216,7 @@
 - [OpenCV camera calibration (checkerboard, ChArUco, fisheye)](../vision/single-image-camera-calibration.md#opencv-camera-calibration-checkerboard-charuco-fisheye) — Single-image camera calibration
 - [OpenCV classical flow (Farneback, DIS, Lucas-Kanade, TV-L1)](../vision/optical-flow-and-point-tracking.md#opencv-classical-flow-farneback-dis-lucas-kanade-tv-l1) — Optical flow and point tracking
 - [OpenCV cv::KalmanFilter](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#opencv-cvkalmanfilter) — Kalman filters and state estimation
+- [OpenCV DNN module](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#opencv-dnn-module) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [OpenCV dnn_superres (EDSR / ESPCN / FSRCNN / LapSRN)](../vision/image-upscaling-super-resolution.md#opencv-dnn_superres-edsr--espcn--fsrcnn--lapsrn) — Image upscaling (super-resolution)
 - [OpenCV dnn_superres (EDSR, ESPCN, FSRCNN, LapSRN)](../tiny-tinyml-on-device/tiny-super-resolution.md#opencv-dnn_superres-edsr-espcn-fsrcnn-lapsrn) — Tiny super-resolution
 - [OpenCV essential matrix + RANSAC (classical relative pose)](../vision/visual-relocalisation-and-relative-camera-pose.md#opencv-essential-matrix--ransac-classical-relative-pose) — Visual relocalisation and relative camera pose
@@ -295,6 +305,7 @@
 - [OpenProvence (xsmall, base, large)](../documents-text/prompt-compression-and-context-pruning.md#openprovence-xsmall-base-large) — Prompt compression and context pruning
 - [OpenRadar (PreSense)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#openradar-presense) — Radar gesture and presence sensing
 - [OpenReasoning-Nemotron (1.5B, 7B, 14B)](../mid-size-single-job-llms/small-math-reasoners.md#openreasoning-nemotron-15b-7b-14b) — Small math reasoners
+- [OpenRLHF](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#openrlhf) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [OpenRouteService](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#openrouteservice) — Geocoding and routing (non-ML infrastructure)
 - [OpenRubrics RubricRM / RubricARM / RubricARROW judges (4B, 8B)](../agents-safety/judges-and-reward-models.md#openrubrics-rubricrm--rubricarm--rubricarrow-judges-4b-8b) — Judges and reward models
 - [OpenSAR Insight vessel detection](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#opensar-insight-vessel-detection) — SAR imagery analysis and ship detection
@@ -346,6 +357,7 @@
 - [OpenUtau](../speech-audio/singing-voice-synthesis.md#openutau) — Singing voice synthesis
 - [OpenVector](../generation-image-3d-animation/image-to-vector-svg.md#openvector) — Image to vector (SVG)
 - [OpenViking](../agents-safety/memory-extraction-and-query-expansion.md#openviking) — Memory extraction and query expansion
+- [OpenVINO](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#openvino) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [OpenVINO GenAI](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-genai) — Intel Geti and OpenVINO Open Model Zoo
 - [OpenVINO model hub on Hugging Face (LLMs, Whisper, Kokoro, rerankers as -ov repos)](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-model-hub-on-hugging-face-llms-whisper-kokoro-rerankers-as--ov-repos) — Intel Geti and OpenVINO Open Model Zoo
 - [OpenVINO Model Server and Model API](../ecosystems-hubs-catalogs/intel-geti-and-openvino-open-model-zoo.md#openvino-model-server-and-model-api) — Intel Geti and OpenVINO Open Model Zoo
@@ -369,6 +381,7 @@
 - [OPERA RTC-S1 processor](../geospatial-earth-observation/sar-imagery-analysis-and-ship-detection.md#opera-rtc-s1-processor) — SAR imagery analysis and ship detection
 - [Operon (PyOperon)](../time-series-tabular-classic-ml/symbolic-regression-and-equation-discovery-pysr-gplearn-pysindy.md#operon-pyoperon) — Symbolic regression and equation discovery (PySR, gplearn, PySINDy)
 - [Opik](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#opik) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [OPRO (Large Language Models as Optimizers)](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#opro-large-language-models-as-optimizers) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [OProver 8B](../mid-size-single-job-llms/theorem-proving-lean-4.md#oprover-8b) — Theorem proving (Lean 4)
 - [Ops-ColQwen3-4B](../retrieval-embeddings/visual-document-retrieval.md#ops-colqwen3-4b) — Visual document retrieval
 - [OPSIN](../science-bio-medical/cheminformatics-toolkits.md#opsin) — Cheminformatics toolkits
@@ -430,9 +443,11 @@
 - [Ostris H3 Image VAE](../generation-image-3d-animation/fast-preview-decoders.md#ostris-h3-image-vae) — Fast preview decoders
 - [OSV-5M baseline](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#osv-5m-baseline) — Photo geolocation (GeoCLIP, StreetCLIP)
 - [Otaku TTI 1.1](../generation-image-3d-animation/tiny-trainable-text-to-image.md#otaku-tti-11) — Tiny / trainable text-to-image
+- [oterm](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#oterm) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [Other abliteration toolkits (abliterix, Orion-zhen/abliteration, FailSpy abliterator, ErisForge, phantom-kv)](../mid-size-single-job-llms/abliterated-uncensored-builds.md#other-abliteration-toolkits-abliterix-orion-zhenabliteration-failspy-abliterator-erisforge-phantom-kv) — Abliterated / uncensored builds
 - [Other Braindecode-hosted EEG foundation models (BrainBERT, DIVER, DuIN, Brant, BaRISTA, EEG-DINO, NeuroRVQ)](../science-bio-medical/eeg-and-brain-computer-interface-models.md#other-braindecode-hosted-eeg-foundation-models-brainbert-diver-duin-brant-barista-eeg-dino-neurorvq) — EEG and brain-computer-interface models
 - [Other OpenMMLab toolboxes (MMPretrain, MMSegmentation, MMOCR, MMRotate, MMAction2, MMDeploy)](../ecosystems-hubs-catalogs/legacy-model-zoos-onnx-pytorch-hub-paddlehub-openmmlab-wolfram.md#other-openmmlab-toolboxes-mmpretrain-mmsegmentation-mmocr-mmrotate-mmaction2-mmdeploy) — Legacy model zoos (ONNX, PyTorch Hub, PaddleHub, OpenMMLab, Wolfram)
+- [Oumi](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#oumi) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [OuteTTS 0.3 500M](../tiny-tinyml-on-device/tiny-text-to-speech.md#outetts-03-500m) — Tiny text-to-speech
 - [OuteTTS 1.0 1B](../speech-audio/voice-cloning-and-expressive-speech.md#outetts-10-1b) — Voice cloning and expressive speech
 - [Outlines](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#outlines) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)

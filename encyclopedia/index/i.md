@@ -1,9 +1,10 @@
 # I
 
-210 entries. [All letters](../INDEX.md) · [families](../README.md)
+214 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [i-vector and phonotactic LID (Kaldi recipes)](../speech-audio/spoken-language-identification.md#i-vector-and-phonotactic-lid-kaldi-recipes) — Spoken language identification
 - [IBM biomed.omics MAMMAL (458M)](../science-bio-medical/molecular-property-prediction.md#ibm-biomedomics-mammal-458m) — Molecular property prediction
+- [IBM ContextForge MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#ibm-contextforge-mcp-gateway) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 - [IBM Granite 3.2 8B aLoRA RAG query-rewrite](../documents-text/query-rewriting.md#ibm-granite-32-8b-alora-rag-query-rewrite) — Query rewriting
 - [IBM Granite Guardian 3.2 3B-A800M](../documents-text/toxicity-and-profanity-detection.md#ibm-granite-guardian-32-3b-a800m) — Toxicity and profanity detection
 - [IBM Granite TinyTimeMixer (TTM-R2)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#ibm-granite-tinytimemixer-ttm-r2) — Solar PV and home-energy forecasting
@@ -129,6 +130,7 @@
 - [InsightFace buffalo_l / antelopev2 (Immich face models)](../ecosystems-hubs-catalogs/self-hosted-suite-model-stores-immich-nextcloud-recognize-jellyfin-plu.md#insightface-buffalo_l--antelopev2-immich-face-models) — Self-hosted suite model stores (Immich, Nextcloud Recognize, Jellyfin plugins)
 - [InsightFace inswapper_128](../generation-image-3d-animation/face-swap-and-live-face-replacement-deep-live-cam-facefusion-reactor-c.md#insightface-inswapper_128) — Face swap and live face replacement (Deep-Live-Cam, FaceFusion, ReActor; consent and licence notes)
 - [Inspect AI](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#inspect-ai) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
+- [Inspect AI](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#inspect-ai) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [inspyred](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#inspyred) — Evolutionary and black-box optimisation
 - [InSPyReNet / transparent-background](../vision/background-removal-and-matting.md#inspyrenet--transparent-background) — Background removal and matting
 - [InstanceDiffusion](../generation-image-3d-animation/layout-controlled-and-structured-prompt-image-generation-json-captions.md#instancediffusion) — Layout-controlled and structured-prompt image generation (JSON captions, boxes, palettes: Bria FIBO, MOSS-Image)
@@ -145,6 +147,7 @@
 - [InstructABSA](../documents-text/aspect-based-sentiment-analysis.md#instructabsa) — Aspect-based sentiment analysis
 - [instruction-pretrain finance-Llama3-8B](../mid-size-single-job-llms/finance-llms.md#instruction-pretrain-finance-llama3-8b) — Finance LLMs
 - [Instructor](../documents-text/schema-driven-structured-information-extraction.md#instructor) — Schema-driven structured information extraction
+- [Instructor](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#instructor) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [Instructor and PydanticAI](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#instructor-and-pydanticai) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [Instrumenta-2](../generation-video-music-sound/instrumental-music-generation.md#instrumenta-2) — Instrumental music generation
 - [Integral](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#integral) — Game-tree search engines (chess, Go)
@@ -196,6 +199,7 @@
 - [IP-Adapter-FaceID (and Plus / PlusV2)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#ip-adapter-faceid-and-plus--plusv2) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [IP-Adapter-FaceID (Plus / PlusV2 / Portrait)](../generation-image-3d-animation/identity-preserving-portraits.md#ip-adapter-faceid-plus--plusv2--portrait) — Identity-preserving portraits
 - [IQFormer](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#iqformer) — Radio-frequency signal classification for SDR (modulation recognition)
+- [IREE](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#iree) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [IREE](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#iree) — Microcontroller model compilers and quantisers
 - [Iris-3B](../generation-image-3d-animation/text-to-image-general.md#iris-3b) — Text-to-image (general)
 - [IronJean ModernBERT WAF (v1 and v2)](../security-ops/web-attack-and-waf-request-classification-coraza-plus-owasp-crs-crowds.md#ironjean-modernbert-waf-v1-and-v2) — Web attack and WAF request classification (Coraza plus OWASP CRS, CrowdSec AppSec)

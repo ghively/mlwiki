@@ -1,9 +1,10 @@
 # R
 
-425 entries. [All letters](../INDEX.md) · [families](../README.md)
+432 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [R1-Distill-Qwen-14B Roblox Luau](../mid-size-single-job-llms/engine-verified-language-coders.md#r1-distill-qwen-14b-roblox-luau) — Engine-verified language coders
 - [R2ET (Residual Retargeting)](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#r2et-residual-retargeting) — Motion retargeting and skeleton mapping
+- [R2R (Reasoning With Retrieval)](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#r2r-reasoning-with-retrieval) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [RaBitQ and RaBitQ-Library](../retrieval-embeddings/embedding-compression.md#rabitq-and-rabitq-library) — Embedding compression
 - [RaCo](../vision/feature-matching.md#raco) — Feature matching
 - [RAD-DINO](../science-bio-medical/medical-imaging-zero-shot.md#rad-dino) — Medical imaging zero-shot
@@ -16,7 +17,9 @@
 - [RAFT and SEA-RAFT](../classic-cv-audio-signal-search-engines-pre-deep-learning/motion-and-background-subtraction-detection.md#raft-and-sea-raft) — Motion and background-subtraction detection
 - [RAFT-Stereo](../vision/stereo-matching-and-disparity.md#raft-stereo) — Stereo matching and disparity
 - [Ragas](../agents-safety/judges-and-reward-models.md#ragas) — Judges and reward models
+- [Ragas](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#ragas) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [RAGatouille](../retrieval-embeddings/late-interaction-retrieval-colbert.md#ragatouille) — Late-interaction retrieval (ColBERT)
+- [RAGFlow](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#ragflow) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [RainNet](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#rainnet) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [rainymotion](../geospatial-earth-observation/precipitation-nowcasting-and-downscaling-pysteps-dgmr-corrdiff.md#rainymotion) — Precipitation nowcasting and downscaling (pysteps, DGMR, CorrDiff)
 - [rake-nltk (RAKE)](../documents-text/keyword-and-keyphrase-extraction.md#rake-nltk-rake) — Keyword and keyphrase extraction
@@ -41,6 +44,7 @@
 - [RapidOCR](../documents-text/cpu-only-ocr.md#rapidocr) — CPU-only OCR
 - [RapidOCR](../how-people-use-them-app-level-categories/classic-ocr-engines.md#rapidocr) — Classic OCR engines
 - [RapidOCR](../vision/scene-text-detection-and-recognition.md#rapidocr) — Scene text detection and recognition
+- [RAPTOR](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#raptor) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Rasa Open Source](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#rasa-open-source) — Classic NLP pipelines
 - [Rasa Open Source (NLU)](../tiny-tinyml-on-device/intent-classification-voice-assistants.md#rasa-open-source-nlu) — Intent classification (voice assistants)
 - [Rasa Open Source NLU](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#rasa-open-source-nlu) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
@@ -61,6 +65,7 @@
 - [RawRefinery](../vision/raw-photo-denoise-and-neural-isp.md#rawrefinery) — Raw photo denoise and neural ISP
 - [Rax](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#rax) — Learning-to-rank and personalised reranking
 - [Ray RLlib](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#ray-rllib) — Reinforcement learning (agents that learn by trial and error)
+- [Ray Serve](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#ray-serve) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [Rbeast (BEAST)](../time-series-tabular-classic-ml/change-point-detection-ruptures-bocpd.md#rbeast-beast) — Change-point detection (ruptures, BOCPD)
 - [RC Infinite Pianos and Vocal Textures (Stable Audio Open fine-tunes)](../generation-video-music-sound/loops-and-samples.md#rc-infinite-pianos-and-vocal-textures-stable-audio-open-fine-tunes) — Loops and samples
 - [rcATT](../security-ops/threat-intel-extraction-security-ner-and-att-ck-mapping.md#rcatt) — Threat-intel extraction: security NER and ATT&CK mapping
@@ -135,6 +140,7 @@
 - [ReF-Decompile](../security-ops/neural-decompilation.md#ref-decompile) — Neural decompilation
 - [refextract (INSPIRE)](../documents-text/scholarly-pdf-and-reference-parsing.md#refextract-inspire) — Scholarly PDF and reference parsing
 - [ReFinED](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#refined) — Entity linking and knowledge-graph triple extraction
+- [Reflex](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#reflex) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [regex (Python module)](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#regex-python-module) — Fuzzy string matching and text clean-up utilities
 - [Regex and checksum recognisers](../documents-text/pii-detection-and-scrubbing.md#regex-and-checksum-recognisers) — PII detection and scrubbing
 - [Regex, gazetteers and CRF taggers (FlashText, pyahocorasick, sklearn-crfsuite)](../documents-text/named-entity-and-relation-extraction.md#regex-gazetteers-and-crf-taggers-flashtext-pyahocorasick-sklearn-crfsuite) — Named-entity and relation extraction
@@ -160,6 +166,7 @@
 - [remove-refusals-with-transformers](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#remove-refusals-with-transformers) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [Renesas RZ/V DRP-AI TVM (RUHMI)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#renesas-rzv-drp-ai-tvm-ruhmi) — Other hardware-vendor edge model zoos
 - [ReNim](../generation-image-3d-animation/motion-retargeting-and-skeleton-mapping.md#renim) — Motion retargeting and skeleton mapping
+- [Reor](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#reor) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [RepDetect (Android rep counter on MediaPipe)](../long-tail-domains/exercise-pose-and-rep-counting.md#repdetect-android-rep-counter-on-mediapipe) — Exercise pose and rep counting
 - [repeng](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#repeng) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [RePlay](../time-series-tabular-classic-ml/recommender-systems.md#replay) — Recommender systems

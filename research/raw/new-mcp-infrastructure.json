@@ -1,0 +1,823 @@
+{
+ "chunk": "new-mcp-infrastructure",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Libraries, servers and proxies that let an AI application expose tools to a model, move MCP traffic between transports, route it through one gateway, and inspect or scan MCP servers.",
+   "uses": [
+    "Write a small MCP server that exposes a Python function as a tool",
+    "Bridge a stdio-only MCP server so a remote HTTP client can reach it",
+    "Publish MCP tools as OpenAPI endpoints for a chat front end",
+    "Run several MCP servers behind one endpoint with access rules",
+    "Test a server's tools by hand before wiring it into an app",
+    "Scan MCP configs and tool descriptions for injected or poisoned instructions"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "The protocol has official SDKs in Python, TypeScript, Go, Rust, C#, Java and Kotlin, and the Python and TypeScript packages are published on PyPI and npm with MIT licences. FastMCP, a separate Python framework now maintained by Prefect, is the most common way to write Python servers because it builds schemas from type hints. Local users mostly run servers as stdio child processes and use a bridge such as mcp-proxy, mcpo or mcp-remote when a client only speaks one transport. Gateways (Docker MCP Gateway, ToolHive, MetaMCP, IBM ContextForge, LiteLLM) add container isolation, namespaces, auth and a single endpoint, and are heavier than a single process. Security scanning for tool poisoning is a newer layer, and Snyk's scanner is the most visible example. Major version jumps in FastMCP and changing transport defaults have caused breakage, so pin versions.",
+   "gap": "Gateways are mostly built for servers and teams rather than one laptop, and several need Docker or Kubernetes. Some projects are open source with the enterprise tier kept separate, and some licences are not clearly stated on the project pages. Tool-poisoning defences are heuristic; no scanner catches every injected instruction. Resource and prompt support differs between bridges, so check which MCP features each one forwards.",
+   "watch": [
+    "https://modelcontextprotocol.io/docs/2026-07-28/sdk",
+    "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector",
+    "https://pypi.org/project/fastmcp/",
+    "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/",
+    "https://pkg.go.dev/github.com/stacklok/toolhive",
+    "https://pypi.org/project/snyk-agent-scan/"
+   ],
+   "entries": [
+    {
+     "name": "MCP Python SDK (mcp)",
+     "org": "Model Context Protocol project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "The official Python SDK for writing MCP clients and servers, with the protocol types and the stdio, SSE and streamable HTTP transports from the specification.",
+     "good_at": "Closest to the reference protocol; the base that many other Python tools build on.",
+     "weak_at": "Lower level than FastMCP, so a simple server takes more code.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/python-sdk",
+      "home": "https://pypi.org/project/mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP TypeScript SDK (@modelcontextprotocol/sdk)",
+     "org": "Model Context Protocol project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "The official TypeScript and JavaScript SDK for MCP clients and servers on Node and other runtimes.",
+     "good_at": "Same protocol surface as the Python SDK; the usual choice for Node-based servers.",
+     "weak_at": "Requires writing schemas and wiring by hand compared with higher-level wrappers.",
+     "people_say": "",
+     "links": {
+      "home": "https://registry.npmjs.org/@modelcontextprotocol/sdk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Go SDK (go-sdk)",
+     "org": "Model Context Protocol project with Google",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "The official Go SDK for building MCP clients and servers as Go packages.",
+     "good_at": "Compiles to a single static binary, which suits small local servers.",
+     "weak_at": "Smaller ecosystem of examples than Python or TypeScript.",
+     "people_say": "",
+     "links": {
+      "home": "https://pkg.go.dev/github.com/modelcontextprotocol/go-sdk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Rust SDK (rmcp)",
+     "org": "Model Context Protocol project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "The official Rust SDK for MCP clients and servers, with async transports.",
+     "good_at": "Good fit for low-overhead local servers that need predictable memory use.",
+     "weak_at": "Fewer tutorials than the Python and TypeScript SDKs.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.rs/rmcp/latest/rmcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP C# SDK (ModelContextProtocol)",
+     "org": "Model Context Protocol project with Microsoft",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "The official .NET SDK for MCP servers and clients, distributed as a NuGet package.",
+     "good_at": "Attribute-based tool declarations for .NET developers.",
+     "weak_at": "Mostly used inside .NET tooling; Python or TypeScript are more common for quick local servers.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.nuget.org/packages/ModelContextProtocol"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Java SDK",
+     "org": "Model Context Protocol project with Spring AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "The official Java SDK for MCP clients and servers, aimed at JVM applications.",
+     "good_at": "Fits existing Java and Spring services that need to expose tools.",
+     "weak_at": "Tier and maturity labels differ between sources, so check the official SDK page.",
+     "people_say": "",
+     "links": {
+      "home": "https://central.sonatype.com/artifact/io.modelcontextprotocol.sdk/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Kotlin SDK",
+     "org": "Model Context Protocol project with JetBrains",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "The official Kotlin SDK for MCP on the JVM and Kotlin multiplatform targets.",
+     "good_at": "Natural choice for Kotlin apps and Android-side tooling.",
+     "weak_at": "Smaller community than the Python and TypeScript SDKs.",
+     "people_say": "",
+     "links": {
+      "home": "https://central.sonatype.com/artifact/io.modelcontextprotocol.kotlin/kotlin-sdk"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FastMCP",
+     "org": "Prefect (standalone project)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024",
+     "status": "active",
+     "does": "Python framework that turns decorated functions into MCP tools, resources and prompts, generating schemas from type hints, with client and testing helpers.",
+     "good_at": "Very short server code; widely used for quick local tool servers.",
+     "weak_at": "Major version changes have broken pinned code, so pin the version.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/PrefectHQ/fastmcp",
+      "home": "https://pypi.org/project/fastmcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MCP Inspector",
+     "org": "Model Context Protocol project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Browser UI and command-line tool that connects to an MCP server, lists its tools, prompts and resources, and calls them by hand.",
+     "good_at": "Quick manual testing of a server before it is used by a model.",
+     "weak_at": "Its local proxy can start processes, so it should not be exposed to untrusted networks.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelcontextprotocol/inspector",
+      "home": "https://registry.npmjs.org/@modelcontextprotocol/inspector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-proxy (sparfenyuk)",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Bridge that runs a stdio MCP server behind a streamable HTTP or SSE endpoint, and lets stdio clients reach remote MCP servers.",
+     "good_at": "Simple transport bridge that fits into existing client configs.",
+     "weak_at": "Only moves protocol traffic; it adds no auth or access control.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/sparfenyuk/mcp-proxy",
+      "home": "https://pypi.org/project/mcp-proxy/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcpo (MCP-to-OpenAPI proxy)",
+     "org": "Open WebUI project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Exposes MCP tools as REST endpoints with generated OpenAPI documentation, so tools that expect OpenAPI tool servers can call stdio MCP servers.",
+     "good_at": "Lets stdio MCP servers plug into Open WebUI and other OpenAPI-based clients.",
+     "weak_at": "Third-party FAQs report partial coverage of the MCP resources API; check the upstream docs for the feature you need.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/open-webui/mcpo",
+      "home": "https://pypi.org/project/mcpo/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-remote",
+     "org": "community (punkpeye)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Local proxy that lets clients which only support local stdio servers connect to remote MCP servers, including ones that require OAuth.",
+     "good_at": "Covers the OAuth flow for remote servers in clients that lack it.",
+     "weak_at": "Adds a local process per connection; credentials are handled by the proxy and its cache.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/punkpeye/mcp-remote",
+      "home": "https://registry.npmjs.org/mcp-remote"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Docker MCP Gateway",
+     "org": "Docker",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Docker CLI plugin and gateway that runs MCP servers as containers, centralises their configuration and credentials, and exposes them to clients through one endpoint.",
+     "good_at": "Container isolation per server with a catalog of ready-made servers.",
+     "weak_at": "Needs Docker; the enterprise governance layer is a separate invite-only offering.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/docker/mcp-gateway",
+      "home": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/mcp-gateway/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ToolHive",
+     "org": "Stacklok",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Manager that runs each MCP server in its own locked-down container, with a CLI (thv), a desktop app, a Kubernetes operator and a registry of curated servers.",
+     "good_at": "Per-server isolation and secret handling; can configure several desktop clients automatically.",
+     "weak_at": "Needs a container runtime; the Kubernetes and enterprise features are separate from the core CLI.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/stacklok/toolhive",
+      "home": "https://pkg.go.dev/github.com/stacklok/toolhive"
+     },
+     "community_links": []
+    },
+    {
+     "name": "IBM ContextForge MCP Gateway",
+     "org": "IBM (open source, no official IBM support per its README)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open source registry and proxy that federates MCP servers, A2A agents and REST or gRPC APIs under one gateway with governance, discovery and observability.",
+     "good_at": "Broadest scope of the gateways here; one place for several kinds of tool endpoints.",
+     "weak_at": "Heavy for a single machine; the README states it has no official IBM support.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/IBM/mcp-context-forge",
+      "home": "https://ibm.github.io/mcp-context-forge/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LiteLLM MCP gateway",
+     "org": "BerriAI (LiteLLM)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Part of the LiteLLM proxy that exposes MCP tools through one endpoint, with access controlled per virtual key and per team.",
+     "good_at": "Useful when the same proxy already routes model traffic.",
+     "weak_at": "Only worth it if you already run the LiteLLM proxy; the configuration surface is large.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/litellm/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Snyk Agent Scan (formerly mcp-scan)",
+     "org": "Snyk (Invariant Labs origin)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Scanner for MCP configs, agent skills and tool descriptions that checks for prompt injection, tool poisoning, tool shadowing and risky data flows between tools.",
+     "good_at": "Specifically targets tool-description attacks that do not appear in the server code.",
+     "weak_at": "Scanning starts the stdio servers named in a config, so scan only trusted configs; the README says tool names and descriptions are sent to Snyk.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/snyk/agent-scan",
+      "home": "https://pypi.org/project/snyk-agent-scan/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Chat applications and command-line clients that act as MCP hosts, letting a local or self-hosted model call tools from the MCP servers the user configures.",
+   "uses": [
+    "Chat with a local model that can read files through a filesystem MCP server",
+    "Use one chat UI for several MCP servers, with per-user settings",
+    "Run a terminal chat that calls MCP tools against a local Ollama model",
+    "Drive a coding agent in which every extension is an MCP server",
+    "Connect a desktop assistant to a remote MCP server that needs OAuth",
+    "Test a local model's tool calling before building a workflow on it"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most MCP hosts now support stdio servers, and several also accept streamable HTTP, which is the transport the current specification favours. Open WebUI added native Streamable HTTP support in its recent releases and points users to mcpo for stdio servers. Desktop apps such as LM Studio, Jan, Msty, Cherry Studio, 5ire and Witsy let a user edit a config file or settings page and run tools against a local model. Goose treats each extension as an MCP server and is the most agent-focused of the set. Terminal clients such as oterm and mcp-cli target Ollama users. Whether a local model actually calls a tool correctly depends more on the model than on the host: an independent evaluation published by Docker found wide differences between local models on tool selection and parameter accuracy.",
+   "gap": "Small models (roughly 8B parameters and below) are often unreliable at multi-step tool calls, and the hosts cannot fix that. Several popular hosts are closed source or source-available (LM Studio and Msty are proprietary freeware), and some open source ones have unclear or split licences (5ire, Cherry Studio's commercial licence). MCP support in several apps is marked experimental or documented inconsistently between versions. Context-window use grows with every tool schema, so many enabled tools can slow or confuse a local model.",
+   "watch": [
+    "https://www.docker.com/blog/local-llm-tool-calling-a-practical-evaluation/",
+    "https://openwebui.com/",
+    "https://www.librechat.ai/docs/features/mcp",
+    "https://goose-docs.ai/",
+    "https://lmstudio.ai/docs/app/mcp",
+    "https://docs.jan.ai/desktop",
+    "https://docs.anythingllm.com/mcp-compatibility/overview"
+   ],
+   "entries": [
+    {
+     "name": "Open WebUI",
+     "org": "Open WebUI project",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Open WebUI License (custom licence; read the licence text)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Self-hosted web chat front end for local and API models; since v0.6.31 it can connect directly to Streamable HTTP MCP servers, and stdio servers go through mcpo.",
+     "good_at": "Multi-user accounts, model management and a broad set of front-end features in one web app.",
+     "weak_at": "Native MCP support is Streamable HTTP only; stdio servers need a bridge.",
+     "people_say": "",
+     "links": {
+      "home": "https://openwebui.com/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LibreChat",
+     "org": "danny-avila (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Self-hosted multi-provider chat platform in which MCP servers are configured in librechat.yaml or the UI, including per-user connections and OAuth.",
+     "good_at": "Agents and MCP servers in one multi-user interface.",
+     "weak_at": "Built for server deployment rather than a single desktop install.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.librechat.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Cherry Studio",
+     "org": "CherryHQ",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0 (community edition; a commercial licence is sold separately)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop multi-provider chat client with MCP server support and connections to local model servers.",
+     "good_at": "Single desktop app covering many providers and MCP servers.",
+     "weak_at": "Commercial use needs the licence terms checked; much of the documentation is in Chinese.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/CherryHQ/cherry-studio",
+      "home": "https://cherryai.com.cn/docs/zh-cn/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Goose",
+     "org": "Block",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Local agent app and CLI that drives an LLM through tool calls; every extension, built-in ones included, is an MCP server, and a directory lists installable extensions.",
+     "good_at": "Coding and file tasks through MCP extensions, with a desktop app and a command line.",
+     "weak_at": "Its own docs advise keeping fewer than 25 tools enabled across all extensions for best results.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/block/goose",
+      "home": "https://goose-docs.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "5ire",
+     "org": "nanbingxyz (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unclear: sources conflict (GPL-3.0 or a modified Apache-2.0 with non-commercial terms)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Cross-platform desktop AI assistant and MCP client with a local knowledge base and support for several model providers.",
+     "good_at": "Simple desktop client with MCP tools and a knowledge base in one window.",
+     "weak_at": "Several forks exist with different feature sets; the licence needs checking in the main repository.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/nanbingxyz/5ire",
+      "home": "https://5ire.app/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcphost",
+     "org": "mark3labs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Go command-line host that connects Ollama and other providers to MCP servers, configured through a YAML or JSON file.",
+     "good_at": "Single binary that bridges a local Ollama model to MCP servers.",
+     "weak_at": "The repository was archived by its owner in April 2026, so it is read-only; tool calling depends on the chosen model.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/mark3labs/mcphost",
+      "home": "https://pkg.go.dev/github.com/mark3labs/mcphost"
+     },
+     "community_links": []
+    },
+    {
+     "name": "oterm",
+     "org": "ggozad (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Terminal chat client for Ollama and other pydantic-ai-supported providers, with MCP tool and prompt support.",
+     "good_at": "Keyboard-driven chat in a terminal with tools and prompts from MCP servers.",
+     "weak_at": "Terminal interface only; tool use still depends on the model's function-calling ability.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ggozad/oterm",
+      "home": "https://pypi.org/project/oterm/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jan",
+     "org": "janhq",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0 (per the official site; one fork lists AGPL-3.0)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Offline desktop chat app that runs local models, can also connect to hosted providers, runs a local OpenAI-compatible server, and acts as an MCP host.",
+     "good_at": "Local-first desktop app with a built-in model runner and a local API.",
+     "weak_at": "MCP support has been described as experimental and may need enabling in the settings.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/janhq/jan",
+      "home": "https://docs.jan.ai/desktop"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LM Studio",
+     "org": "LM Studio",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "proprietary freeware (closed source)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop app for running local models with a chat UI and a developer API; acts as an MCP host through an mcp.json file, and remote servers can be added by URL.",
+     "good_at": "Polished local model runner with a documented MCP host and per-request server options in its API.",
+     "weak_at": "Closed source; MCP servers run as local processes with access to files and the network, and the docs warn to install only trusted servers.",
+     "people_say": "",
+     "links": {
+      "home": "https://lmstudio.ai/docs/app/mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AnythingLLM",
+     "org": "Mintplex Labs",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Document chat and agent app that can be self-hosted; in Docker deployments MCP servers are defined in a config file or the UI and started on demand.",
+     "good_at": "Combines document chat with agents and MCP tools in one app.",
+     "weak_at": "Desktop MCP support is documented inconsistently between pages; check the release notes for the version you run.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/Mintplex-Labs/anything-llm",
+      "home": "https://docs.anythingllm.com/mcp-compatibility/overview"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Msty Studio",
+     "org": "Msty (msty.ai)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "proprietary freeware (closed source)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Desktop local-AI app with a Toolbox for MCP and live-context tools, and a sidecar that serves local models through an Ollama-compatible API.",
+     "good_at": "Local model management and MCP tools in one desktop app that is free to use.",
+     "weak_at": "Closed source; the public docs say little about tool calling for local models specifically.",
+     "people_say": "",
+     "links": {
+      "home": "https://msty.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Witsy",
+     "org": "nbonamy",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Cross-platform desktop AI assistant that acts as an MCP client, connecting several servers at once and running local models through Ollama.",
+     "good_at": "Multiple MCP servers and several providers in one desktop app.",
+     "weak_at": "Setup happens through the settings UI; no separately documented, hand-editable config file was confirmed.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/nbonamy/witsy",
+      "home": "https://registry.npmjs.org/witsy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fast-agent",
+     "org": "fast-agent project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python framework for defining and evaluating agents that use MCP servers, with a command-line workflow and agent-to-agent support.",
+     "good_at": "Scriptable agents with MCP tools and built-in evaluation helpers.",
+     "weak_at": "The MCP behaviour is only as reliable as the chosen model's tool calling.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/fast-agent-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-cli (chrishayuk)",
+     "org": "chrishayuk (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line MCP client with an interactive shell that defaults to a local Ollama model and can also use other providers.",
+     "good_at": "Quick tool testing from a terminal without a chat front end.",
+     "weak_at": "Terminal-only; its defaults favour one local model family.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-cli/"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

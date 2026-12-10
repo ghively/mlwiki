@@ -1,6 +1,6 @@
 # #
 
-16 entries. [All letters](../INDEX.md) · [families](../README.md)
+17 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [1-bit Bonsai (1.7B / 4B / 8B / 27B)](../tiny-tinyml-on-device/1-bit-ternary-llms.md#1-bit-bonsai-17b--4b--8b--27b) — 1-bit / ternary LLMs
 - [1D-CNN vibration predictive maintenance on ESP32](../tiny-tinyml-on-device/machine-sound-anomaly-on-microcontrollers.md#1d-cnn-vibration-predictive-maintenance-on-esp32) — Machine sound anomaly on microcontrollers
@@ -17,4 +17,5 @@
 - [3DTopia-XL](../generation-image-3d-animation/text-to-3d.md#3dtopia-xl) — Text-to-3D
 - [4D-Humans / HMR 2.0](../vision/3d-human-pose-mesh-recovery-and-markerless-motion-capture.md#4d-humans--hmr-20) — 3D human pose, mesh recovery and markerless motion capture
 - [4DAnything](../vision/multi-view-3d-reconstruction.md#4danything) — Multi-view 3D reconstruction
+- [5ire](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#5ire) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [6-DoF GraspNet](../robotics-games-simulation/robot-grasp-detection-graspnet-contact-graspnet.md#6-dof-graspnet) — Robot grasp detection (GraspNet, Contact-GraspNet)

@@ -1,6 +1,6 @@
 # L
 
-569 entries. [All letters](../INDEX.md) · [families](../README.md)
+591 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [L1BSR](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#l1bsr) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [L2CS-Gaze360 LiteRT (litert-community)](../long-tail-domains/gaze-tracking.md#l2cs-gaze360-litert-litert-community) — Gaze tracking
@@ -59,6 +59,7 @@
 - [LangExtract](../documents-text/claim-extraction.md#langextract) — Claim extraction
 - [LangExtract](../documents-text/schema-driven-structured-information-extraction.md#langextract) — Schema-driven structured information extraction
 - [Langfuse](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#langfuse) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [LangGraph](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#langgraph) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [langid.py](../documents-text/code-switching-and-token-level-language-identification.md#langidpy) — Code-switching and token-level language identification
 - [langid.py and py3langid](../documents-text/language-identification.md#langidpy-and-py3langid) — Language identification
 - [LangMem](../agents-safety/memory-extraction-and-query-expansion.md#langmem) — Memory extraction and query expansion
@@ -96,6 +97,7 @@
 - [LayoutLMv3 and LayoutXLM](../documents-text/layout-and-table-structure-detection.md#layoutlmv3-and-layoutxlm) — Layout and table structure detection
 - [LayoutLMv3 invoice and receipt token classifiers](../documents-text/receipt-and-invoice-extraction-to-json.md#layoutlmv3-invoice-and-receipt-token-classifiers) — Receipt and invoice extraction to JSON
 - [LayoutNet and LayoutNet v2](../vision/room-layout-estimation.md#layoutnet-and-layoutnet-v2) — Room layout estimation
+- [LazyMergekit](../runtimes-tooling-serving/model-merging-toolkits-mergekit-evolutionary-and-task-arithmetic-merge.md#lazymergekit) — Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)
 - [LBM relighting (Latent Bridge Matching)](../generation-image-3d-animation/image-relighting-ic-light-and-relighting-models.md#lbm-relighting-latent-bridge-matching) — Image relighting (IC-Light and relighting models)
 - [Lc0 (Leela Chess Zero)](../robotics-games-simulation/game-playing-and-npc-agents.md#lc0-leela-chess-zero) — Game-playing and NPC agents
 - [Lc0 networks (BT4, BT3, T-series)](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#lc0-networks-bt4-bt3-t-series) — Game-tree search engines (chess, Go)
@@ -153,6 +155,7 @@
 - [LeRobot](../robotics-games-simulation/imitation-learning-visuomotor-policies-act-diffusion-policy-lerobot.md#lerobot) — Imitation-learning visuomotor policies (ACT, Diffusion Policy, LeRobot)
 - [LeRobot](../robotics-games-simulation/robot-vision-language-action-policies.md#lerobot) — Robot vision-language-action policies
 - [Letta](../agents-safety/memory-extraction-and-query-expansion.md#letta) — Memory extraction and query expansion
+- [Letta](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#letta) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [LettuceDetect (ModernBERT base and large)](../agents-safety/judges-and-reward-models.md#lettucedetect-modernbert-base-and-large) — Judges and reward models
 - [LettuceDetect (ModernBERT, EuroBERT, mmBERT v2)](../agents-safety/hallucination-and-grounding-checks.md#lettucedetect-modernbert-eurobert-mmbert-v2) — Hallucination and grounding checks
 - [Levanti diacritics-to-transliteration and Yoruba diacritics models](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#levanti-diacritics-to-transliteration-and-yoruba-diacritics-models) — Transliteration, romanisation and diacritic restoration
@@ -225,6 +228,7 @@
 - [libpostal](../geospatial-earth-observation/geocoding-and-routing-non-ml-infrastructure.md#libpostal) — Geocoding and routing (non-ML infrastructure)
 - [libpostal](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#libpostal) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [libpostal](../time-series-tabular-classic-ml/classic-nlp-pipelines.md#libpostal) — Classic NLP pipelines
+- [LibreChat](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#librechat) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [LibreChat titleModel](../how-people-use-them-app-level-categories/background-task-models-for-chat-apps.md#librechat-titlemodel) — Background task models for chat apps
 - [LibRecommender](../time-series-tabular-classic-ml/recommender-systems.md#librecommender) — Recommender systems
 - [LibreFace](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#libreface) — Facial landmarks, blendshapes, expression and blink detection
@@ -251,10 +255,12 @@
 - [lifelines](../time-series-tabular-classic-ml/survival-analysis-and-time-to-event-models-lifelines-scikit-survival.md#lifelines) — Survival analysis and time-to-event models (lifelines, scikit-survival)
 - [LigandMPNN](../science-bio-medical/protein-and-biomolecular-design.md#ligandmpnn) — Protein and biomolecular design
 - [LigandMPNN](../science-bio-medical/protein-language-models.md#ligandmpnn) — Protein language models
+- [Liger Kernel](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#liger-kernel) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [light-curve (feature extraction package)](../science-bio-medical/astronomy-source-detection-and-light-curve-classification.md#light-curve-feature-extraction-package) — Astronomy source detection and light-curve classification
 - [Light-R1-14B-DS](../mid-size-single-job-llms/small-math-reasoners.md#light-r1-14b-ds) — Small math reasoners
 - [light-weight-face-anti-spoofing](../security-ops/face-liveness-anti-spoofing.md#light-weight-face-anti-spoofing) — Face liveness / anti-spoofing
 - [LightAutoML](../time-series-tabular-classic-ml/automl.md#lightautoml) — AutoML
+- [lighteval](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#lighteval) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [LightFM](../time-series-tabular-classic-ml/recommender-systems.md#lightfm) — Recommender systems
 - [LightGBM](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#lightgbm) — Gradient-boosted trees for tables
 - [LightGBM (lambdarank and rank_xendcg)](../retrieval-embeddings/learning-to-rank-and-personalised-reranking.md#lightgbm-lambdarank-and-rank_xendcg) — Learning-to-rank and personalised reranking
@@ -273,6 +279,7 @@
 - [LightOnOCR-2 1B](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#lightonocr-2-1b) — Document-management AI (paperless pipelines)
 - [LightOnOCR-2-1B](../documents-text/document-ocr-and-parsing-small-vlms.md#lightonocr-2-1b) — Document OCR and parsing (small VLMs)
 - [LightOnOCR-3](../documents-text/document-ocr-and-parsing-small-vlms.md#lightonocr-3) — Document OCR and parsing (small VLMs)
+- [LightRAG](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#lightrag) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [LightX2V Wan2.2 distill LoRAs and engine](../generation-video-music-sound/stylised-distilled-fast-animation.md#lightx2v-wan22-distill-loras-and-engine) — Stylised / distilled fast animation
 - [LightZero](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#lightzero) — Reinforcement learning (agents that learn by trial and error)
 - [LILAC](../security-ops/log-template-mining.md#lilac) — Log template mining
@@ -318,14 +325,18 @@
 - [LISA](../vision/reasoning-and-referring-segmentation-llm-driven-masks-lisa-style-model.md#lisa) — Reasoning and referring segmentation (LLM-driven masks: LISA-style models)
 - [LISA (reasoning segmentation)](../vision/promptable-segmentation-cut-out-by-click-or-text.md#lisa-reasoning-segmentation) — Promptable segmentation (cut out by click or text)
 - [Lite-Whisper](../speech-audio/speech-to-text-offline-transcription.md#lite-whisper) — Speech-to-text (offline transcription)
+- [LiteLLM MCP gateway](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#litellm-mcp-gateway) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 - [LiteLLM proxy](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#litellm-proxy) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
+- [LiteRT (formerly TensorFlow Lite)](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#litert-formerly-tensorflow-lite) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [LiteRT (TensorFlow Lite successor)](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#litert-tensorflow-lite-successor) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [LiteRT (TensorFlow Lite successor)](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#litert-tensorflow-lite-successor) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [LiteRT converter and quantisation tooling](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#litert-converter-and-quantisation-tooling) — Microcontroller model compilers and quantisers
 - [LiteRT-LM](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#litert-lm) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [LiteRT-LM](../runtimes-tooling-serving/mobile-and-edge-llm-runtimes-with-npu-delegates-litert-lm-executorch-m.md#litert-lm) — Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)
 - [LiteRT-LM](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#litert-lm) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
+- [LitGPT](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#litgpt) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [LitGPT](../tiny-tinyml-on-device/from-scratch-small-lm-training-recipes-nanochat-nanogpt-llama2-c-smoll.md#litgpt) — From-scratch small LM training recipes (nanochat, nanoGPT, llama2.c, SmolLM recipes)
+- [LitServe](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#litserve) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [LittleLamb 0.3B Tool-Calling](../agents-safety/tool-function-calling-small-llms.md#littlelamb-03b-tool-calling) — Tool / function calling small LLMs
 - [Live2D Cubism Editor and SDK](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#live2d-cubism-editor-and-sdk) — 2D puppet rigging (Live2D-style)
 - [LiveChess2FEN](../robotics-games-simulation/board-photo-to-position-fen.md#livechess2fen) — Board photo to position (FEN)
@@ -369,8 +380,10 @@
 - [Llama-3.1-Nemotron-Safety-Guard-8B v3 and NemoGuard 8B (content safety, topic control)](../agents-safety/safety-and-content-moderation-guards.md#llama-31-nemotron-safety-guard-8b-v3-and-nemoguard-8b-content-safety-topic-control) — Safety and content-moderation guards
 - [Llama-3.2-Taiwan-Legal-3B-Instruct](../mid-size-single-job-llms/legal-llms.md#llama-32-taiwan-legal-3b-instruct) — Legal LLMs
 - [Llama-AVSR](../speech-audio/lip-reading.md#llama-avsr) — Lip reading
+- [llama-cpp-python](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#llama-cpp-python) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [llama-cpp-python](../runtimes-tooling-serving/local-vlm-runtimes-and-image-token-budgeting-mmproj-ubatch-vision-flag.md#llama-cpp-python) — Local VLM runtimes and image-token budgeting (mmproj, ubatch, vision flags)
 - [llama-embed-nemotron-8b](../retrieval-embeddings/text-embeddings.md#llama-embed-nemotron-8b) — Text embeddings
+- [LLaMA-Factory](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#llama-factory) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [Llama-Guard-4-12B (bf16)](../agents-safety/safety-and-content-moderation-guards.md#llama-guard-4-12b-bf16) — Safety and content-moderation guards
 - [llama-guard3](../ecosystems-hubs-catalogs/ollama-library.md#llama-guard3) — Ollama library
 - [Llama-Karmx-Indic-Embedding-bge-m3](../retrieval-embeddings/language-specific-retrieval-models.md#llama-karmx-indic-embedding-bge-m3) — Language-specific retrieval models
@@ -384,6 +397,7 @@
 - [llama-swap](../runtimes-tooling-serving/model-swap-and-routing-proxies-for-local-servers-llama-swap-llama-cpp-.md#llama-swap) — Model-swap and routing proxies for local servers (llama-swap, llama.cpp router mode)
 - [Llama-Unreal (UELlama)](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#llama-unreal-uellama) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
 - [llama.cpp (libmtmd multimodal)](../vision/small-vision-language-models-image-chat.md#llamacpp-libmtmd-multimodal) — Small vision-language models (image chat)
+- [llama.cpp (llama-server)](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#llamacpp-llama-server) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [llama.cpp /v1/rerank endpoint](../retrieval-embeddings/rerankers.md#llamacpp-v1rerank-endpoint) — Rerankers
 - [llama.cpp and the GGUF format](../ecosystems-hubs-catalogs/hugging-face-hub.md#llamacpp-and-the-gguf-format) — Hugging Face Hub
 - [llama.cpp control vectors (cvector-generator and --control-vector)](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#llamacpp-control-vectors-cvector-generator-and---control-vector) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
@@ -417,6 +431,7 @@
 - [LlamaFirewall](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#llamafirewall) — Tiny jailbreak / guard classifiers
 - [LlamaFirewall AlignmentCheck](../agents-safety/agent-action-monitors-and-trajectory-critics-llamafirewall-alignmentch.md#llamafirewall-alignmentcheck) — Agent action monitors and trajectory critics (LlamaFirewall AlignmentCheck, OpenHands critic, AgentDoG)
 - [LlamaGen](../generation-image-3d-animation/unconditional-class-conditional-image-generation.md#llamagen) — Unconditional / class-conditional image generation
+- [LlamaIndex](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#llamaindex) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [LlamaIndex SemanticSplitterNodeParser](../documents-text/semantic-chunking-for-search.md#llamaindex-semanticsplitternodeparser) — Semantic chunking for search
 - [LLamaSharp](../robotics-games-simulation/game-engine-llm-plugins-nobodywho-llmunity-godot-llm.md#llamasharp) — Game-engine LLM plugins (NobodyWho, LLMUnity, godot-llm)
 - [LLAMATOR](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#llamator) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
@@ -462,11 +477,17 @@
 - [LLMLingua-2](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#llmlingua-2) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
 - [llmlingua-2-js](../documents-text/prompt-compression-and-context-pruning.md#llmlingua-2-js) — Prompt compression and context pruning
 - [LLMRouter](../agents-safety/model-routers.md#llmrouter) — Model routers
+- [LM Studio](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#lm-studio) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
+- [LM Studio](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#lm-studio) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [LM Studio](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#lm-studio) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [LM Studio (desktop app and llmster)](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lm-studio-desktop-app-and-llmster) — LM Studio catalog
 - [LM Studio mlx-engine](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lm-studio-mlx-engine) — LM Studio catalog
+- [lm-evaluation-harness](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#lm-evaluation-harness) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [lm-format-enforcer](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#lm-format-enforcer) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
 - [LMCache](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#lmcache) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
+- [LMDeploy](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#lmdeploy) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
+- [lmms-eval](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#lmms-eval) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
+- [LMQL](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#lmql) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [lms CLI and LM Studio SDKs](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lms-cli-and-lm-studio-sdks) — LM Studio catalog
 - [LMT-USV-Toolbox](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#lmt-usv-toolbox) — Laboratory ultrasonic vocalisation analysis
 - [Local Binary Patterns and texture features + SVM or random forest](../vision/image-classification.md#local-binary-patterns-and-texture-features--svm-or-random-forest) — Image classification
@@ -475,6 +496,7 @@
 - [local-wake](../speech-audio/wake-word-detection.md#local-wake) — Wake word detection
 - [local-wake](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#local-wake) — Keyword spotting on microcontrollers
 - [LocalAI](../ecosystems-hubs-catalogs/self-hosted-model-servers-with-built-in-galleries.md#localai) — Self-hosted model servers with built-in galleries
+- [LocalAI](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#localai) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [LocalAI](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#localai) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [LocalRetro](../science-bio-medical/retrosynthesis-and-reaction-prediction.md#localretro) — Retrosynthesis and reaction prediction
 - [LocalVQE](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#localvqe) — Speech enhancement, isolation and echo cancellation

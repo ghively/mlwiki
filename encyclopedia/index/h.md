@@ -1,17 +1,20 @@
 # H
 
-276 entries. [All letters](../INDEX.md) · [families](../README.md)
+284 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
 - [H2O (Heavy-Hitter Oracle)](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#h2o-heavy-hitter-oracle) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 - [H2O AutoML (H2O-3)](../time-series-tabular-classic-ml/automl.md#h2o-automl-h2o-3) — AutoML
+- [H2O LLM Studio](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#h2o-llm-studio) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [H2O-3 (GBM, DRF)](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#h2o-3-gbm-drf) — Gradient-boosted trees for tables
 - [h2o-danube3-500m-chat](../tiny-tinyml-on-device/tiny-language-models-100-600m.md#h2o-danube3-500m-chat) — Tiny language models (100-600M)
+- [h2oGPT](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#h2ogpt) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [HA Energy Forecast (LightGBM)](../geospatial-earth-observation/solar-pv-and-home-energy-forecasting.md#ha-energy-forecast-lightgbm) — Solar PV and home-energy forecasting
 - [HA WashData](../geospatial-earth-observation/appliance-disaggregation-nilm.md#ha-washdata) — Appliance disaggregation (NILM)
 - [ha-bambu-lab-p1-spaghetti-detection](../long-tail-domains/3d-print-failure-detection.md#ha-bambu-lab-p1-spaghetti-detection) — 3D-print failure detection
 - [ha-elegoo-spaghetti-detection](../long-tail-domains/3d-print-failure-detection.md#ha-elegoo-spaghetti-detection) — 3D-print failure detection
+- [ha-mcp (homeassistant-ai)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#ha-mcp-homeassistant-ai) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Haar and HOG classical face detectors (OpenCV, dlib)](../vision/visual-anonymisation-and-redaction.md#haar-and-hog-classical-face-detectors-opencv-dlib) — Visual anonymisation and redaction
 - [Haar cascades (OpenCV) and HOG + SVM detectors (dlib)](../vision/object-detection.md#haar-cascades-opencv-and-hog--svm-detectors-dlib) — Object detection
 - [Haar cascades (Viola-Jones, OpenCV)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#haar-cascades-viola-jones-opencv) — Face detection on microcontrollers
@@ -61,6 +64,7 @@
 - [HaVen](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#haven) — Hardware description (Verilog/RTL) coders
 - [HawkEars](../speech-audio/bioacoustics-birds-bats-wildlife.md#hawkears) — Bioacoustics (birds, bats, wildlife)
 - [Hayabusa](../security-ops/soc-alert-triage.md#hayabusa) — SOC alert triage
+- [Haystack](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#haystack) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [Haystack ExtractiveReader (and archived FARM)](../documents-text/extractive-question-answering-legacy.md#haystack-extractivereader-and-archived-farm) — Extractive question answering (legacy)
 - [HBOS, kNN and PCA reconstruction detectors](../time-series-tabular-classic-ml/classic-anomaly-detection-isolation-forest-lof.md#hbos-knn-and-pca-reconstruction-detectors) — Classic anomaly detection (isolation forest, LOF)
 - [hcaptcha-challenger](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#hcaptcha-challenger) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
@@ -79,6 +83,7 @@
 - [HeliBoard](../documents-text/keyboard-next-word-prediction-and-autocorrect-language-models.md#heliboard) — Keyboard next-word prediction and autocorrect language models
 - [HeliosLM HDL E4B](../mid-size-single-job-llms/hardware-description-verilog-rtl-coders.md#helioslm-hdl-e4b) — Hardware description (Verilog/RTL) coders
 - [Hello-SimpleAI chatgpt-detector-roberta (English and Chinese)](../documents-text/ai-text-slop-detection.md#hello-simpleai-chatgpt-detector-roberta-english-and-chinese) — AI-text ("slop") detection
+- [HELM (Holistic Evaluation of Language Models)](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#helm-holistic-evaluation-of-language-models) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [herald-cleanup-1.7B](../how-people-use-them-app-level-categories/dictation-transcript-clean-up-and-rewrite-models.md#herald-cleanup-17b) — Dictation transcript clean-up and rewrite models
 - [Herbie](../geospatial-earth-observation/ml-weather-prediction.md#herbie) — ML weather prediction
 - [HerdNet](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#herdnet) — Tree crowns and aerial wildlife counting
@@ -118,6 +123,7 @@
 - [Hikaku](../security-ops/image-and-video-deepfake-detection.md#hikaku) — Image and video deepfake detection
 - [Hindsight (agent memory system) and hs-decide-1-flash](../agents-safety/memory-extraction-and-query-expansion.md#hindsight-agent-memory-system-and-hs-decide-1-flash) — Memory extraction and query expansion
 - [Hindsight (agent memory system) and hs-decide-1-flash](../how-people-use-them-app-level-categories/helper-model-slots-for-local-agents-vision-compression-web-extract-app.md#hindsight-agent-memory-system-and-hs-decide-1-flash) — Helper model slots for local agents (vision, compression, web extract, approval, delegation, titles, MCP routing, goal judge, memory flush)
+- [HippoRAG 2](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#hipporag-2) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Hiro-Layout](../documents-text/layout-and-table-structure-detection.md#hiro-layout) — Layout and table structure detection
 - [hloc (Hierarchical Localization)](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#hloc-hierarchical-localization) — Photogrammetry (photos to 3D)
 - [hloc (Hierarchical-Localization)](../vision/visual-relocalisation-and-relative-camera-pose.md#hloc-hierarchical-localization) — Visual relocalisation and relative camera pose
@@ -151,6 +157,7 @@
 - [Home Assistant Filter sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-filter-sensor) — Home statistical sensors (Bayesian, filters)
 - [Home Assistant intents (rule-based sentence templates)](../agents-safety/tool-function-calling-small-llms.md#home-assistant-intents-rule-based-sentence-templates) — Tool / function calling small LLMs
 - [Home Assistant Intents (sentence and test data)](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#home-assistant-intents-sentence-and-test-data) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
+- [Home Assistant MCP Server (built-in integration)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#home-assistant-mcp-server-built-in-integration) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Home Assistant Statistics sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-statistics-sensor) — Home statistical sensors (Bayesian, filters)
 - [Home Assistant Threshold sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-threshold-sensor) — Home statistical sensors (Bayesian, filters)
 - [Home Assistant Trend binary sensor](../time-series-tabular-classic-ml/home-statistical-sensors-bayesian-filters.md#home-assistant-trend-binary-sensor) — Home statistical sensors (Bayesian, filters)
@@ -208,6 +215,7 @@
 - [Hugging Face Evaluate](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#hugging-face-evaluate) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
 - [Hugging Face Hub](../ecosystems-hubs-catalogs/hugging-face-hub.md#hugging-face-hub) — Hugging Face Hub
 - [Hugging Face Hub hardware compatibility panel and quant size list](../runtimes-tooling-serving/hardware-fit-and-memory-estimators-hf-mem-llmfit-hub-hardware-panel.md#hugging-face-hub-hardware-compatibility-panel-and-quant-size-list) — Hardware-fit and memory estimators (hf-mem, llmfit, Hub hardware panel)
+- [Hugging Face Optimum](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#hugging-face-optimum) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Hugging Face PEFT adapter switching and hotswap](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#hugging-face-peft-adapter-switching-and-hotswap) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [Hugging Face speech-to-speech](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#hugging-face-speech-to-speech) — Voice agent frameworks and pipeline orchestration
 - [Hugging Face speech-to-speech](../speech-audio/small-audio-llms-and-speech-to-speech.md#hugging-face-speech-to-speech) — Small audio LLMs and speech-to-speech

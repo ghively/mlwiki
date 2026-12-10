@@ -1,0 +1,231 @@
+# Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
+
+*Family: [Agent frameworks, MCP & local AI apps](README.md) · 18 entries · maturity: moving-fast · researched 2026-12-10*
+
+Python and TypeScript libraries that give a language model tools, memory, state and a control loop, so it can call functions, pass work between steps or agents, and keep going until a task is done.
+
+**Uses:** Route a request through a fixed graph of steps with branches, retries and a saved state that survives a restart.; Let a small model call typed Python functions with validated arguments and return structured results.; Run a small team of role-based agents that hand tasks to each other on one machine.; Build retrieval-augmented question answering over local documents with an indexed pipeline.; Write an agent whose actions are short generated code snippets instead of JSON tool calls.
+
+## State of play
+
+A few large frameworks are widely used for local work: LangGraph and LlamaIndex, plus Haystack for document pipelines. Newer, smaller ones such as PydanticAI, smolagents, Agno and AWS Strands are easier to read and start with. Most of them reach a local model either through a dedicated Ollama provider or through an OpenAI-compatible endpoint served by llama.cpp, vLLM or a similar server, so one agent definition can often run against a local server or a hosted API. Microsoft has placed AutoGen in maintenance mode and named Microsoft Agent Framework as its successor; the community AG2 project continues the original AutoGen line. Practitioner reports say small local models handle one or two tool calls reliably but lose track in long chains, especially when tool descriptions are vague, so shorter chains and a single tool per step are the common workaround. Release cadence is fast, so pin versions before copying examples.
+
+## What's still missing
+
+Few frameworks publish tool-call reliability figures for small local models, and their docs rarely say which local models were tested, so reliability has to be measured per project. Licence information was not confirmed for smolagents and CrewAI, and several package indexes leave the licence field blank; check the LICENSE file in each repository. Tracing, evaluation and deployment features are hosted products for some frameworks, and the open-source package does not include them. Multi-agent coordination with small models still depends heavily on prompt and tool-description quality, and no framework solves that automatically.
+
+## At a glance
+
+| Name | Kind | Memory (est.) | Tier | Runs on | Licence | Status |
+|---|---|---|---|---|---|---|
+| [AG2](#ag2) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Agno](#agno) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [BeeAI Framework](#beeai-framework) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [CAMEL](#camel) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [CrewAI](#crewai) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [Google Agent Development Kit (ADK)](#google-agent-development-kit-adk) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Haystack](#haystack) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [LangGraph](#langgraph) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [Letta](#letta) | tool-app | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [LlamaIndex](#llamaindex) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [Mastra](#mastra) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [Microsoft Agent Framework](#microsoft-agent-framework) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [OpenAI Agents SDK](#openai-agents-sdk) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [PydanticAI](#pydanticai) | library | ? | ? | cpu, nvidia, amd, apple | MIT | active |
+| [Semantic Kernel](#semantic-kernel) | library | ? | ? | cpu, nvidia, amd, apple | MIT | maintained |
+| [smolagents](#smolagents) | library | ? | ? | cpu, nvidia, amd, apple | unknown | active |
+| [Strands Agents](#strands-agents) | library | ? | ? | cpu, nvidia, amd, apple | Apache-2.0 | active |
+| [AutoGen (Microsoft)](#autogen-microsoft) | library | ? | ? | cpu, nvidia, amd, apple | MIT | superseded |
+
+## Entries
+
+### AG2
+
+**library** · by AG2 community project · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-11 · active
+
+- **What it does:** A community continuation of the original AutoGen line, offering conversable agents, group chat and code execution. Its docs describe connecting to local model servers through its LLM configuration.
+- **Good at:** Keeps the AutoGen conversation model alive as an open community project with an active release history.
+- **Weak at:** API changes across major versions mean older examples often need rewriting.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/ag2/json) · [Home](https://docs.ag2.ai)
+
+### Agno
+
+**library** · by Agno Inc. · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-12 · active
+
+- **What it does:** A Python framework for single agents and teams with built-in memory, knowledge bases and tool use. Its local-model options were not checked.
+- **Good at:** Agents with memory and knowledge in one package, under a permissive licence.
+- **Weak at:** Smaller set of third-party examples than the largest frameworks in the sources checked.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/agno/json) · [Home](https://docs.agno.com)
+
+### BeeAI Framework
+
+**library** · by i-am-bee (BeeAI project) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-02 · active
+
+- **What it does:** An agent framework in Python and TypeScript with a provider layer that its site says supports Ollama alongside hosted APIs.
+- **Good at:** Provider switching with a documented Ollama option.
+- **Weak at:** Pre-1.0 version number, so interfaces may still change.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/beeai-framework/json) · [Home](https://framework.beeai.dev/)
+
+### CAMEL
+
+**library** · by CAMEL-AI · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2023-12 · active
+
+- **What it does:** A research-oriented multi-agent framework with role-playing societies, data-generation pipelines and tool use. Its docs include cookbooks that use local models, which were not run.
+- **Good at:** Multi-agent experiments and synthetic data generation.
+- **Weak at:** Oriented toward research workflows; production hardening needs more work from the user.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/camel-ai/json) · [Home](https://docs.camel-ai.org)
+
+### CrewAI
+
+**library** · by CrewAI · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released 2023-11 · active
+
+- **What it does:** A role-based multi-agent framework in which agents with roles and goals run as a crew over a list of tasks, in sequence or under a manager agent. Its LLM connection docs list Ollama and a section on OpenAI-compatible local servers.
+- **Good at:** Quick setup for role-based teams, with many example crews in its documentation.
+- **Weak at:** Multi-agent runs make many model calls, which is slow on local hardware, and small models often need explicit task descriptions.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/crewai/json) · [Home](https://docs.crewai.com)
+
+### Google Agent Development Kit (ADK)
+
+**library** · by Google · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-03 · active
+
+- **What it does:** An agent toolkit with agents, workflows and tool use. Its documentation includes model pages for Ollama and vLLM alongside hosted Gemini.
+- **Good at:** Structured agent and workflow definitions with documented local model providers.
+- **Weak at:** Examples and deployment tooling lean toward Google services, so a local setup needs the Ollama or vLLM page.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/google-adk/json) · [Home](https://google.github.io/adk-docs/)
+
+### Haystack
+
+**library** · by deepset · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2023-11 · active
+
+- **What it does:** A pipeline framework in which components such as retrievers, generators and file converters are wired into graphs, and agents can be built on the same components. Its docs include an Ollama integration page.
+- **Good at:** Document conversion, retrieval and question-answering pipelines with explicit components.
+- **Weak at:** Pipeline abstractions add boilerplate for small single-purpose agents.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/haystack-ai/json) · [Home](https://haystack.deepset.ai/overview/intro)
+
+### LangGraph
+
+**library** · by LangChain · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2024-01 · active
+
+- **What it does:** A low-level framework that models an agent as a graph of nodes sharing a checkpointed state, so loops, branches and pauses for human input are explicit. Local models are reached through LangChain chat-model integrations such as langchain-ollama, which is published on PyPI.
+- **Good at:** Long-running, stateful workflows with explicit control flow and saved checkpoints.
+- **Weak at:** Steeper learning curve than higher-level agent helpers, and model wiring is delegated to LangChain integrations.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/langchain-ai/langgraph) · [Home](https://docs.langchain.com/oss/python/langgraph/overview)
+
+### Letta
+
+**tool-app** · by Letta · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2024-08 · active
+
+- **What it does:** Stateful agents with long-term memory, cross-listed from the memory category. Its PyPI package describes Letta Code, a terminal agent.
+- **Good at:** Agents that keep state across sessions.
+- **Weak at:** Memory behaviour depends on the model used for memory operations.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/letta/json) · [Home](https://docs.letta.com)
+
+### LlamaIndex
+
+**library** · by LlamaIndex (run-llama) · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023-02 · active
+
+- **What it does:** A data and retrieval framework that builds indexes over documents and exposes them as query engines and agent workflows. It works with local LLM and embedding providers through its integration packages.
+- **Good at:** Retrieval pipelines over local files, with many ready-made readers and vector store integrations.
+- **Weak at:** Broad surface area makes simple tasks verbose, and the split into many integration packages makes version pinning important.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/run-llama/llama_index) · [Home](https://docs.llamaindex.ai/en/stable/)
+- **Popularity:** 53,122 GitHub stars · licence on record: MIT
+
+### Mastra
+
+**library** · by Mastra · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released unknown · active
+
+- **What it does:** A TypeScript framework for agents, workflows and tools. Local-model support was not checked.
+- **Good at:** TypeScript-first agent and workflow code for Node applications.
+- **Weak at:** Local model setup not verified here; check its provider documentation before relying on it.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://mastra.ai)
+
+### Microsoft Agent Framework
+
+**library** · by Microsoft · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-10 · active
+
+- **What it does:** Microsoft's successor to Semantic Kernel and AutoGen, a Python and .NET SDK for single agents and multi-agent workflows. Local-model support depends on which provider connector is configured; did not check the full provider list.
+- **Good at:** Single SDK that brings together the Semantic Kernel and AutoGen lines, with governance features in its documentation.
+- **Weak at:** Newer and moving quickly, so APIs may change; check the provider list before assuming a local server is supported.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/agent-framework-core/json) · [Home](https://aka.ms/agent-framework)
+
+### OpenAI Agents SDK
+
+**library** · by OpenAI · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2025-03 · active
+
+- **What it does:** A lightweight agent SDK with handoffs, guardrails and tool use. Its model docs describe setting a default OpenAI-compatible client, so it can point at a local server such as one served by llama.cpp or vLLM.
+- **Good at:** Small surface and clear handoff model; works with any OpenAI-compatible endpoint the user configures.
+- **Weak at:** Tracing export is built around OpenAI's platform, and did not confirm the local-only tracing setting.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/openai-agents/json) · [Home](https://openai.github.io/openai-agents-python/)
+
+### PydanticAI
+
+**library** · by Pydantic · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2024-05 · active
+
+- **What it does:** An agent framework in which tool arguments and final outputs are validated against Pydantic models. Its model providers include Ollama and OpenAI-compatible endpoints, as listed in its docs.
+- **Good at:** Typed tool inputs and outputs, so malformed arguments from a small model are caught at the boundary.
+- **Weak at:** Less built-in orchestration than graph-based frameworks; multi-agent patterns are written by hand.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://github.com/pydantic/pydantic-ai) · [Home](https://ai.pydantic.dev/)
+- **Popularity:** 21,514 GitHub stars · licence on record: MIT
+
+### Semantic Kernel
+
+**library** · by Microsoft · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023-03 · maintained
+
+- **What it does:** Microsoft's SDK for adding plugins, planners and memory to model calls in C#, Python and Java. Press coverage says Microsoft will ship bug and security fixes but no new features, with Agent Framework as the path forward.
+- **Good at:** Mature plugin and connector model for applications that already use Microsoft tooling.
+- **Weak at:** No new feature work is planned, and its newer agent abstractions live in Microsoft Agent Framework.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/semantic-kernel/json) · [Home](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
+
+### smolagents
+
+**library** · by Hugging Face · memory need unknown · runs on cpu, nvidia, amd, apple · licence: unknown · released 2024-12 · active
+
+- **What it does:** A compact library where the agent writes and runs short Python code as its action instead of emitting JSON tool calls. Its docs show local models through Transformers and through Ollama.
+- **Good at:** Small, readable code base with direct documented support for local Transformers models and Ollama.
+- **Weak at:** Executing model-written code needs a sandbox, and the code-first style can be harder to debug in multi-agent pipelines.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/project/smolagents/) · [Home](https://huggingface.co/docs/smolagents/index)
+
+### Strands Agents
+
+**library** · by Amazon Web Services · memory need unknown · runs on cpu, nvidia, amd, apple · licence: Apache-2.0 · released 2025-05 · active
+
+- **What it does:** A model-driven SDK in which the model chooses tools and loops until it finishes, with provider integrations that include llama.cpp and Ollama according to its site.
+- **Good at:** Short code for a tool-using agent, with local providers documented.
+- **Weak at:** Some examples target AWS services, so a fully local setup needs the local provider pages.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Repo](https://pypi.org/pypi/strands-agents/json) · [Home](https://strandsagents.com)
+
+### AutoGen (Microsoft)
+
+**library** · by Microsoft · memory need unknown · runs on cpu, nvidia, amd, apple · licence: MIT · released 2023-08 · superseded
+
+- **What it does:** Microsoft's multi-agent conversation framework. Press coverage and the project's own notice say it is now in maintenance mode, with Microsoft Agent Framework as the successor.
+- **Good at:** Large body of earlier examples and a proven group-chat model.
+- **Weak at:** No new features are planned, so new projects should start from Microsoft Agent Framework or AG2.
+- **What people say:** No community discussion linked yet.
+- **Links:** [Home](https://pypi.org/pypi/autogen-agentchat/json)
+
+## Where to watch
+
+- <https://docs.langchain.com/oss/python/langgraph/overview>
+- <https://docs.llamaindex.ai/en/stable/>
+- <https://huggingface.co/docs/smolagents/index>
+- <https://ai.pydantic.dev/>
+- <https://openai.github.io/openai-agents-python/>
+- <https://aka.ms/agent-framework>

@@ -1,6 +1,6 @@
 # W
 
-194 entries. [All letters](../INDEX.md) · [families](../README.md)
+198 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [W1-4B-dLLM-Base](../mid-size-single-job-llms/diffusion-language-models.md#w1-4b-dllm-base) — Diffusion language models
 - [W2V2-AASIST (SSL anti-spoofing)](../speech-audio/audio-deepfake-and-ai-music-detection.md#w2v2-aasist-ssl-anti-spoofing) — Audio deepfake and AI-music detection
@@ -90,6 +90,7 @@
 - [WeDLM-8B-Instruct](../mid-size-single-job-llms/diffusion-language-models.md#wedlm-8b-instruct) — Diffusion language models
 - [weedblaster-vision-yolov8s](../long-tail-domains/precision-agriculture-vision-weeds-crop-disease-fruit-counting-livesto.md#weedblaster-vision-yolov8s) — Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)
 - [Weibull and Cox survival models (methods)](../time-series-tabular-classic-ml/predictive-maintenance-and-remaining-useful-life-estimation.md#weibull-and-cox-survival-models-methods) — Predictive maintenance and remaining-useful-life estimation
+- [Weights & Biases client (wandb)](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#weights--biases-client-wandb) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Weka](../time-series-tabular-classic-ml/general-purpose-classic-ml-libraries-scikit-learn-mlpack-weka-vowpal-w.md#weka) — General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)
 - [Weka Apriori and FP-Growth](../time-series-tabular-classic-ml/association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md#weka-apriori-and-fp-growth) — Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)
 - [WeKws (WeNet keyword spotting)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#wekws-wenet-keyword-spotting) — Keyword spotting on microcontrollers
@@ -166,6 +167,8 @@
 - [Windows App SDK Text Recognition (TextRecognizer)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#windows-app-sdk-text-recognition-textrecognizer) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [Windows Live Captions and voice typing](../how-people-use-them-app-level-categories/os-built-in-and-sdk-speech-recognition.md#windows-live-captions-and-voice-typing) — OS built-in and SDK speech recognition
 - [Windows ML (execution-provider catalog)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#windows-ml-execution-provider-catalog) — Other hardware-vendor edge model zoos
+- [Windows ML (ONNX Runtime on Windows)](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#windows-ml-onnx-runtime-on-windows) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
+- [Windows-MCP (CursorTouch)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#windows-mcp-cursortouch) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [Windows.Media.Ocr (OcrEngine)](../how-people-use-them-app-level-categories/classic-ocr-engines.md#windowsmediaocr-ocrengine) — Classic OCR engines
 - [Windows.Media.Ocr (OcrEngine)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#windowsmediaocr-ocrengine) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [WindowSeat reflection removal](../generation-image-3d-animation/image-editing-and-inpainting.md#windowseat-reflection-removal) — Image editing and inpainting
@@ -173,6 +176,7 @@
 - [WiroAI-Finance-Qwen-1.5B](../mid-size-single-job-llms/finance-llms.md#wiroai-finance-qwen-15b) — Finance LLMs
 - [WiSense (Wi-Fi CSI presence, falls, breathing)](../tiny-tinyml-on-device/fall-detection.md#wisense-wi-fi-csi-presence-falls-breathing) — Fall detection
 - [withoutBG open weights](../vision/background-removal-and-matting.md#withoutbg-open-weights) — Background removal and matting
+- [Witsy](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#witsy) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [wllama](../ecosystems-hubs-catalogs/browser-runtimes-webllm-transformers-js-litert-lm.md#wllama) — Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)
 - [WmForger](../security-ops/invisible-image-and-video-watermark-detection-trustmark-video-seal-sta.md#wmforger) — Invisible image and video watermark detection (TrustMark, Video Seal, Stable Signature)
 - [Wolf Defender (edge / small / base)](../agents-safety/prompt-injection-detection.md#wolf-defender-edge--small--base) — Prompt-injection detection

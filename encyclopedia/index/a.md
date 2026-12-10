@@ -1,6 +1,6 @@
 # A
 
-502 entries. [All letters](../INDEX.md) · [families](../README.md)
+516 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [A* Pathfinding Project](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#a-pathfinding-project) — Pathfinding and classic game AI
 - [A2M and Pianoscribe](../speech-audio/audio-to-midi-transcription.md#a2m-and-pianoscribe) — Audio-to-MIDI transcription
@@ -39,6 +39,7 @@
 - [Adafruit AMG88xx (Grid-EYE 8x8) library](../tiny-tinyml-on-device/time-of-flight-and-thermal-array-gesture-and-presence-sensing.md#adafruit-amg88xx-grid-eye-8x8-library) — Time-of-flight and thermal-array gesture and presence sensing
 - [Adafruit CircuitPython MLX90640](../tiny-tinyml-on-device/time-of-flight-and-thermal-array-gesture-and-presence-sensing.md#adafruit-circuitpython-mlx90640) — Time-of-flight and thermal-array gesture and presence sensing
 - [AdaIN (pytorch-AdaIN)](../generation-image-3d-animation/neural-style-transfer.md#adain-pytorch-adain) — Neural style transfer
+- [AdalFlow](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#adalflow) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [AdamCodd/vit-base-nsfw-detector](../vision/nsfw-image-detection.md#adamcoddvit-base-nsfw-detector) — NSFW image detection
 - [Adapt Intent Parser](../agents-safety/rule-and-template-intent-engines-for-voice-and-command-control-hassil-.md#adapt-intent-parser) — Rule and template intent engines for voice and command control (HassIL, Rhino grammars)
 - [adaptive-classifier document-type](../documents-text/document-and-page-type-classification.md#adaptive-classifier-document-type) — Document and page-type classification
@@ -81,6 +82,7 @@
 - [Aesthetic Predictor V2.5 (SigLIP)](../long-tail-domains/photo-quality-metrics.md#aesthetic-predictor-v25-siglip) — Photo quality metrics
 - [AfroXLMR (mini, small, base, large)](../documents-text/encoder-base-models.md#afroxlmr-mini-small-base-large) — Encoder base models
 - [AfterFrame](../long-tail-domains/photo-culling-bursts-blinks-best-shot.md#afterframe) — Photo culling (bursts, blinks, best shot)
+- [AG2](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#ag2) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [Agent-ModernColBERT](../retrieval-embeddings/late-interaction-retrieval-colbert.md#agent-moderncolbert) — Late-interaction retrieval (ColBERT)
 - [AgentCPM-GUI (8B)](../vision/screen-and-gui-parsing.md#agentcpm-gui-8b) — Screen and GUI parsing
 - [AgentDoG (Jev, Jev-FG: Qwen3.5 0.8B, 2B, 4B; Llama-3.1 8B)](../agents-safety/agent-defence-frameworks.md#agentdog-jev-jev-fg-qwen35-08b-2b-4b-llama-31-8b) — Agent defence frameworks
@@ -96,6 +98,7 @@
 - [AgentSpec](../agents-safety/agent-defence-frameworks.md#agentspec) — Agent defence frameworks
 - [Agisoft Metashape](../classic-cv-audio-signal-search-engines-pre-deep-learning/photogrammetry-photos-to-3d.md#agisoft-metashape) — Photogrammetry (photos to 3D)
 - [AgML](../long-tail-domains/precision-agriculture-vision-weeds-crop-disease-fruit-counting-livesto.md#agml) — Precision agriculture vision (weeds, crop disease, fruit counting, livestock monitoring)
+- [Agno](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#agno) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [ahocorasick-rs](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#ahocorasick-rs) — Fuzzy string matching and text clean-up utilities
 - [AHRS (Python)](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#ahrs-python) — Kalman filters and state estimation
 - [ahrs (Python)](../tiny-tinyml-on-device/imu-orientation-and-ahrs-filters-madgwick-mahony-complementary.md#ahrs-python) — IMU orientation and AHRS filters (Madgwick, Mahony, complementary)
@@ -130,6 +133,7 @@
 - [AIDE (aerial wildlife detection)](../geospatial-earth-observation/tree-crowns-and-aerial-wildlife-counting.md#aide-aerial-wildlife-detection) — Tree crowns and aerial wildlife counting
 - [aider](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#aider) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [aider](../mid-size-single-job-llms/small-coding-agents.md#aider) — Small coding agents
+- [Aim](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#aim) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [AIMNet2](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#aimnet2) — Machine-learned interatomic potentials and MD engines
 - [AIMNet2](../science-bio-medical/molecular-property-prediction.md#aimnet2) — Molecular property prediction
 - [AIMv2](../vision/image-feature-backbones.md#aimv2) — Image feature backbones
@@ -261,6 +265,7 @@
 - [Ankh / Ankh3](../science-bio-medical/protein-and-biomolecular-design.md#ankh--ankh3) — Protein and biomolecular design
 - [Ankh, Ankh2 and Ankh3](../science-bio-medical/protein-language-models.md#ankh-ankh2-and-ankh3) — Protein language models
 - [Anki](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#anki) — Spaced repetition and knowledge tracing (FSRS, pyKT)
+- [Anki MCP Server (ankimcp)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#anki-mcp-server-ankimcp) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
 - [anki-llm](../long-tail-domains/tutoring-and-question-generation.md#anki-llm) — Tutoring and question generation
 - [ann-benchmarks](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#ann-benchmarks) — Vector indexes and local vector databases
 - [Annif](../documents-text/keyword-and-keyphrase-extraction.md#annif) — Keyword and keyphrase extraction
@@ -294,6 +299,8 @@
 - [AnyStyle](../documents-text/scholarly-pdf-and-reference-parsing.md#anystyle) — Scholarly PDF and reference parsing
 - [AnyText](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#anytext) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
 - [AnyText2](../generation-image-3d-animation/typography-and-visual-text-rendering-in-images-anytext-glyph-byt5.md#anytext2) — Typography and visual text rendering in images (AnyText, Glyph-ByT5)
+- [AnythingLLM](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#anythingllm) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
+- [AnythingLLM](../agent-frameworks-mcp-local-ai-apps/open-source-mcp-clients-and-local-chat-apps-with-tool-support-open-web.md#anythingllm) — Open-source MCP clients and local chat apps with tool support (Open WebUI, LibreChat, Cherry Studio, Goose, 5ire, mcphost, oterm)
 - [AnythingLLM](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#anythingllm) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [AP-BWE](../speech-audio/audio-super-resolution-bandwidth-extension.md#ap-bwe) — Audio super-resolution (bandwidth extension)
 - [Apache Jena](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#apache-jena) — Rule engines and expert systems
@@ -304,10 +311,13 @@
 - [Apache SpamAssassin](../documents-text/phishing-and-spam-email-classification.md#apache-spamassassin) — Phishing and spam email classification
 - [Apache SpamAssassin](../security-ops/mail-spam-filtering-in-server.md#apache-spamassassin) — Mail spam filtering (in-server)
 - [Apache Tika](../security-ops/file-type-identification.md#apache-tika) — File type identification
+- [Apache TVM](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#apache-tvm) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Apache TVM (microTVM and ahead-of-time compilation)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#apache-tvm-microtvm-and-ahead-of-time-compilation) — Microcontroller model compilers and quantisers
+- [APE (Automatic Prompt Engineer)](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#ape-automatic-prompt-engineer) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [Apertium](../documents-text/machine-translation.md#apertium) — Machine translation
 - [Apertium](../tiny-tinyml-on-device/on-device-translation.md#apertium) — On-device translation
 - [Apertus-8B-Instruct-2509 (and v1.5)](../mid-size-single-job-llms/multilingual-small-chat.md#apertus-8b-instruct-2509-and-v15) — Multilingual small chat
+- [Aphrodite Engine (now Sonar)](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#aphrodite-engine-now-sonar) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [API-call n-gram or TF-IDF features with gradient boosting](../security-ops/dynamic-malware-analysis-and-sandbox-report-classification.md#api-call-n-gram-or-tf-idf-features-with-gradient-boosting) — Dynamic malware analysis and sandbox report classification
 - [APISR](../vision/image-upscaling-super-resolution.md#apisr) — Image upscaling (super-resolution)
 - [APKiD](../security-ops/android-app-malware-analysis.md#apkid) — Android app malware analysis
@@ -368,6 +378,7 @@
 - [Aria-AMT](../speech-audio/audio-to-midi-transcription.md#aria-amt) — Audio-to-MIDI transcription
 - [ARIMA / SARIMAX](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#arima--sarimax) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [Arize Phoenix](../runtimes-tooling-serving/llm-application-tracing-and-observability-langfuse-arize-phoenix-opik.md#arize-phoenix) — LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)
+- [Arize Phoenix](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#arize-phoenix) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [Arkime](../security-ops/flow-feature-extraction-and-deep-packet-inspection-nfstream-ndpi-zeek-.md#arkime) — Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)
 - [Arm Accuracy Super Resolution (ASR)](../generation-image-3d-animation/neural-rendering-for-games-on-mobile-arm-neural-super-sampling-neural-.md#arm-accuracy-super-resolution-asr) — Neural rendering for games on mobile (Arm Neural Super Sampling, neural frame-rate upscaling)
 - [Arm Ethos-U Vela compiler](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#arm-ethos-u-vela-compiler) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
@@ -465,6 +476,7 @@
 - [Autoencoded Vocal Analysis (AVA)](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#autoencoded-vocal-analysis-ava) — Laboratory ultrasonic vocalisation analysis
 - [Autoencoder](../neural-networks-and-graph-learning/core-neural-network-architectures-mlp-cnn-lstm-transformer-autoencoder.md#autoencoder) — Core neural network architectures (MLP, CNN, LSTM, transformer, autoencoder)
 - [autofeat](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#autofeat) — Automated feature engineering (featuretools, tsfresh)
+- [AutoGen (Microsoft)](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#autogen-microsoft) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
 - [AutoGluon (Tabular, TimeSeries, Multimodal)](../time-series-tabular-classic-ml/automl.md#autogluon-tabular-timeseries-multimodal) — AutoML
 - [AutoKeras](../time-series-tabular-classic-ml/automl.md#autokeras) — AutoML
 - [automap (R)](../geospatial-earth-observation/geostatistics-and-spatial-interpolation-kriging-pykrige-gstools.md#automap-r) — Geostatistics and spatial interpolation (kriging: PyKrige, gstools)
@@ -478,6 +490,7 @@
 - [AutoShot](../classic-cv-audio-signal-search-engines-pre-deep-learning/media-segment-markers-intros-credits-ads.md#autoshot) — Media segment markers (intros, credits, ads)
 - [AutoShot](../classic-cv-audio-signal-search-engines-pre-deep-learning/shot-boundary-and-scene-detection-pyscenedetect-transnet-v2-autoshot.md#autoshot) — Shot boundary and scene detection (PySceneDetect, TransNet V2, AutoShot)
 - [AutoTrace](../generation-image-3d-animation/image-to-vector-svg.md#autotrace) — Image to vector (SVG)
+- [AutoTrain Advanced](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#autotrain-advanced) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [AutoTrust Decider Mini 9B](../agents-safety/decision-pick-one-of-n-encoders.md#autotrust-decider-mini-9b) — Decision / pick-one-of-N encoders
 - [AutoTS](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#autots) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [AutoVLA](../robotics-games-simulation/autonomous-driving-vla-and-driving-world-models-alpamayo-cosmos-deriva.md#autovla) — Autonomous-driving VLA and driving world models (Alpamayo, Cosmos derivatives)
@@ -500,6 +513,7 @@
 - [Axelera Metis and Voyager SDK](../runtimes-tooling-serving/edge-accelerators-and-npu-compatibility-coral-hailo-rockchip-rknn-etho.md#axelera-metis-and-voyager-sdk) — Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)
 - [AXERA bird classifier (NPU build)](../science-bio-medical/bird-photo-classification.md#axera-bird-classifier-npu-build) — Bird photo classification
 - [AXERA-TECH model zoo (AXERA-TECH on Hugging Face)](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#axera-tech-model-zoo-axera-tech-on-hugging-face) — Other hardware-vendor edge model zoos
+- [Axolotl](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#axolotl) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [Aya Expanse 32B (Q4_K_M)](../documents-text/machine-translation.md#aya-expanse-32b-q4_k_m) — Machine translation
 - [Aya Expanse 32B (Q4_K_M)](../mid-size-single-job-llms/multilingual-small-chat.md#aya-expanse-32b-q4_k_m) — Multilingual small chat
 - [Aya Expanse 8B](../mid-size-single-job-llms/multilingual-small-chat.md#aya-expanse-8b) — Multilingual small chat

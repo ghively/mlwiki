@@ -1,0 +1,739 @@
+{
+ "chunk": "new-finetuning-frameworks",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Trains or adapts an open-weight language model on new data, through supervised tuning, adapter methods such as LoRA, preference optimisation or reinforcement learning, using a library, a config-driven CLI or a web UI.",
+   "uses": [
+    "Train a LoRA adapter that teaches a 7B to 14B chat model a house style on one consumer GPU",
+    "Run QLoRA on a single workstation GPU and export the result to a GGUF file for a local runtime",
+    "Run a preference-optimisation or GRPO job on a multi-GPU box with a reward function written in Python",
+    "Fine-tune a small model on a Mac with the MLX stack and keep the adapter in the same runtime",
+    "Launch a fine-tune from a browser form for a team that does not want to write training scripts",
+    "Stack a memory-saving kernel library under an existing Hugging Face training loop"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Local fine-tuning now has several mature frameworks, and most of them sit on top of Hugging Face Transformers and the PEFT adapter library. Single-GPU LoRA and QLoRA runs on consumer NVIDIA cards are routine, and Unsloth, Axolotl and LLaMA-Factory each cover that case with different trade-offs between speed, configuration style and interface. Reinforcement-learning and GRPO-style training has spread from TRL into frameworks such as OpenRLHF, verl and ms-swift, but these mostly assume several GPUs and a cluster-like setup. Several projects that were prominent in 2024 have slowed down: torchtune's README now says it is no longer actively maintained, and the newest release of AutoTrain Advanced on PyPI dates from early 2025. Apple-silicon users have a separate path through MLX-LM, which fine-tunes inside unified memory rather than on CUDA.",
+   "gap": "Most high-throughput paths still need NVIDIA GPUs, and AMD and Apple support varies by project and is often narrower than the headline docs suggest. Multi-GPU RL runs need a cluster-style setup that a single workstation cannot give. Some tools, such as Unsloth Studio and Kiln's fine-tune step, pair the local code with a separate licence or with hosted providers, so a local-only workflow must be checked feature by feature. Model weights carry their own licences that the framework licence does not cover.",
+   "watch": [
+    "https://pypi.org/project/unsloth/",
+    "https://docs.axolotl.ai/",
+    "https://huggingface.co/docs/trl/index",
+    "https://huggingface.co/docs/peft/index",
+    "https://swift.readthedocs.io/en/latest/",
+    "https://openrlhf.readthedocs.io/",
+    "https://verl.readthedocs.io/en/latest/",
+    "https://pypi.org/project/mlx-lm/"
+   ],
+   "entries": [
+    {
+     "name": "Unsloth",
+     "org": "Unsloth AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (core library); Studio UI reported as AGPL-3.0",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Fine-tuning library built around hand-written GPU kernels that aim to cut training memory and time for LoRA, QLoRA and reinforcement-learning runs on common open-weight models.",
+     "good_at": "Single-GPU LoRA and QLoRA runs on consumer NVIDIA cards, notebook-style examples, export of trained adapters to GGUF for local runtimes.",
+     "weak_at": "Its speed and memory gains are tied to its own kernels and supported model families; multi-node training and non-NVIDIA hardware are not its focus.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/unslothai/unsloth",
+      "home": "https://unsloth.ai/docs",
+      "paper": "https://arxiv.org/abs/2305.14314"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Axolotl",
+     "org": "Axolotl AI Cloud",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "amd"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "YAML-configured fine-tuning framework that wraps Hugging Face training code and covers full fine-tuning, LoRA, QLoRA, preference tuning and GRPO from one config format.",
+     "good_at": "Reproducible runs described in a single config file, multi-GPU training, sample packing, and a wide menu of preference-optimisation methods.",
+     "weak_at": "The configuration surface is large and needs reading the docs; it expects a working CUDA or ROCm Python environment.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/axolotl-ai-cloud/axolotl",
+      "home": "https://docs.axolotl.ai/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LLaMA-Factory",
+     "org": "hiyouga (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-05",
+     "status": "maintained",
+     "does": "Fine-tuning toolkit with a command-line interface and a browser web UI (LlamaBoard) that drives many open-weight model families through one set of training recipes.",
+     "good_at": "Users who prefer a point-and-click interface, wide model-family coverage, and LoRA or full-parameter runs with a single launcher.",
+     "weak_at": "Model weights carry their own licences that the code licence does not cover; the web UI is convenient but hides some lower-level options.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/hiyouga/LLaMA-Factory",
+      "home": "https://pypi.org/project/llamafactory/",
+      "paper": "https://arxiv.org/abs/2403.13372"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TRL (Transformer Reinforcement Learning)",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-03",
+     "status": "active",
+     "does": "Hugging Face library of trainers for supervised fine-tuning, preference optimisation (DPO and related methods), reward modelling and reinforcement learning with GRPO or PPO.",
+     "good_at": "Writing training scripts on top of Transformers and PEFT, and trying newer preference methods that the Hugging Face ecosystem implements.",
+     "weak_at": "Large RL runs need several GPUs and external inference servers; the API changes between releases, so pinning versions matters.",
+     "people_say": "",
+     "links": {
+      "home": "https://huggingface.co/docs/trl/index",
+      "paper": "https://arxiv.org/abs/2305.18290"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PEFT (Parameter-Efficient Fine-Tuning)",
+     "org": "Hugging Face",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Hugging Face library that attaches small trainable adapter modules, such as LoRA, to a frozen base model so that only a small share of weights is updated.",
+     "good_at": "Producing small adapter files for a base model, switching between adapters, and combining the library with quantised loading.",
+     "weak_at": "It does not change the base model's memory need for inference; adapter quality depends on the chosen rank and training data.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/huggingface/peft",
+      "home": "https://huggingface.co/docs/peft/index",
+      "paper": "https://arxiv.org/abs/2106.09685"
+     },
+     "community_links": []
+    },
+    {
+     "name": "torchtune",
+     "org": "Meta and PyTorch",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2024-03",
+     "status": "stale",
+     "does": "Native PyTorch library of recipes for fine-tuning and post-training open-weight LLMs, with configs written as plain Python and YAML.",
+     "good_at": "Readable reference recipes for LoRA and full fine-tuning in pure PyTorch, and as a teaching codebase for training internals.",
+     "weak_at": "Its README says it is no longer actively maintained, and the latest PyPI release is from 2025-04, so it is a poor base for new projects.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/meta-pytorch/torchtune",
+      "home": "https://pytorch.org/torchtune/main/index.html",
+      "paper": "https://arxiv.org/abs/2605.21442"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ms-swift (Scalable lightWeight Infrastructure for Fine-Tuning)",
+     "org": "ModelScope",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "active",
+     "does": "Training and deployment framework from ModelScope covering LoRA and full fine-tuning, preference and reinforcement-learning methods, and multimodal models.",
+     "good_at": "Broad model-family support in one toolchain, including vision-language and speech models, with built-in deployment helpers.",
+     "weak_at": "Documentation is split between English and Chinese pages, and many features assume the ModelScope model hub.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/modelscope/ms-swift",
+      "home": "https://swift.readthedocs.io/en/latest/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "OpenRLHF",
+     "org": "OpenRLHF project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-07",
+     "status": "active",
+     "does": "Ray-based framework for reinforcement learning from human feedback and verifier-based RL, placing actor, reward, reference and critic models on separate GPUs.",
+     "good_at": "Multi-GPU RLHF and GRPO-style runs on models that do not fit a single card, with vLLM generation during training.",
+     "weak_at": "It targets clusters rather than one workstation, and the Ray setup adds operational overhead.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/OpenRLHF/OpenRLHF",
+      "home": "https://openrlhf.readthedocs.io/",
+      "paper": "https://arxiv.org/abs/2405.11143"
+     },
+     "community_links": []
+    },
+    {
+     "name": "verl (Volcano Engine Reinforcement Learning for LLMs)",
+     "org": "ByteDance Seed and verl project",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-11",
+     "status": "active",
+     "does": "Reinforcement-learning training framework for LLMs built on the HybridFlow design, with pluggable rollout engines and FSDP or Megatron training backends.",
+     "good_at": "Research-style RL post-training runs, including verifiable-reward tasks, on multi-GPU machines.",
+     "weak_at": "It is built for multi-node clusters; a single-GPU workstation can run only small examples.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/verl-project/verl",
+      "home": "https://verl.readthedocs.io/en/latest/",
+      "paper": "https://arxiv.org/abs/2409.19256"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Oumi",
+     "org": "Oumi AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-01",
+     "status": "active",
+     "does": "Open-source platform for training, evaluating and running open models with one configuration system that covers supervised tuning, preference tuning and evaluation.",
+     "good_at": "Running one pipeline from data preparation through training to evaluation under the same config format.",
+     "weak_at": "The platform is broad, so a narrow fine-tune can be more setup than a single-purpose trainer needs.",
+     "people_say": "",
+     "links": {
+      "home": "https://oumi.ai/docs"
+     },
+     "community_links": []
+    },
+    {
+     "name": "MLX-LM (LoRA and fine-tuning module)",
+     "org": "Apple MLX community",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "2024-01",
+     "status": "active",
+     "does": "Apple-silicon library for running and fine-tuning language models with the MLX array framework, including LoRA and QLoRA training on the unified memory of a Mac.",
+     "good_at": "Fine-tuning a small or mid-sized model directly on a Mac and exporting the adapter for the same runtime.",
+     "weak_at": "It runs only on Apple silicon, and the largest models need a Mac with a large unified memory pool.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mlx-lm/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LitGPT",
+     "org": "Lightning AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Command-line and Python toolkit with readable implementations of many open LLM architectures, supporting pretraining, fine-tuning and inference.",
+     "good_at": "Inspecting and modifying model code, and running LoRA or full fine-tuning with a small set of CLI commands.",
+     "weak_at": "Its released model list is curated rather than broad, and the largest runs need multi-GPU hardware.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/Lightning-AI/litgpt",
+      "home": "https://pypi.org/project/litgpt/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "H2O LLM Studio",
+     "org": "H2O.ai",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-08",
+     "status": "maintained",
+     "does": "No-code web interface and framework for fine-tuning open LLMs with LoRA and related adapter methods, with experiment tracking in the browser.",
+     "good_at": "Teams that want a graphical workflow for dataset upload, hyperparameter sweeps and comparing runs without writing code.",
+     "weak_at": "Its release cadence is slower than the newer frameworks, and it is less used for the latest RL methods.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/h2oai/h2o-llmstudio",
+      "home": "https://docs.h2o.ai/h2o-llmstudio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Kiln",
+     "org": "Kiln AI",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT (Python library); desktop app is source-available",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Desktop app and Python library for building datasets, evaluations and synthetic data for LLM tasks, with a path to fine-tune models through hosted providers.",
+     "good_at": "Assembling a task-specific dataset and eval set, then exporting it for a fine-tune on a local or hosted runtime.",
+     "weak_at": "The fine-tune launch step calls third-party hosted providers, so the local-only path is dataset and eval work; the desktop app licence is not an open-source licence.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/Kiln-AI/Kiln",
+      "home": "https://kiln-ai.github.io/Kiln/kiln_core_docs/kiln_ai.html"
+     },
+     "community_links": []
+    },
+    {
+     "name": "AutoTrain Advanced",
+     "org": "Hugging Face",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia",
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2023-01",
+     "status": "stale",
+     "does": "Command-line and web tool from Hugging Face that runs fine-tuning jobs for text, image and tabular tasks with a few CLI arguments.",
+     "good_at": "Quick baseline fine-tunes of a Hub model on a local GPU without writing a training script.",
+     "weak_at": "Its latest PyPI release is from 2025-01, and the hosted AutoTrain service is a separate product outside this catalog's scope.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/huggingface/autotrain-advanced",
+      "home": "https://huggingface.co/docs/autotrain/index"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Liger Kernel",
+     "org": "LinkedIn",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "BSD-2-Clause",
+     "released": "2024-08",
+     "status": "active",
+     "does": "Collection of Triton GPU kernels that replace common transformer layers, such as fused cross-entropy and normalisation, to lower memory use during training.",
+     "good_at": "Drop-in speed and memory gains for existing Hugging Face or custom training loops on NVIDIA GPUs.",
+     "weak_at": "It helps only the kernels it covers, so the gain depends on the model family and batch size.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/linkedin/Liger-Kernel",
+      "home": "https://pypi.org/project/liger-kernel/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  {
+   "name": "Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Combines the weights of two or more models, usually fine-tunes of one base model, into a single checkpoint with no further gradient training, using averaging, sign-aware or sparse task-vector arithmetic, or evolutionary search over merge recipes.",
+   "uses": [
+    "Average two or three same-base chat fine-tunes into one checkpoint that runs on the same runtime",
+    "Apply a TIES or DARE merge that keeps the strongest deltas from several domain fine-tunes",
+    "Add or remove a single behaviour from a model with task-vector arithmetic",
+    "Search merge recipes with an evolutionary loop and check each candidate on a target task",
+    "Build a small mixture-of-experts model from dense checkpoints with the same architecture",
+    "Blend two models of different architecture by training a target model on their outputs (knowledge fusion)"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Weight-space merging is now a routine step in open-model work, and mergekit is the most used toolkit for it; it supports linear averaging, SLERP, TIES, DARE and task-arithmetic recipes from one YAML file. Merges run on a CPU or a single GPU, which makes them much cheaper than training, but the quality of a merge depends heavily on the recipe and on how close the source models are to one base. Evolutionary search, from Sakana AI's 2024 release and smaller packages such as Mergenetic, automates the recipe choice at the cost of many evaluation runs. Knowledge-fusion methods such as FuseLLM and FuseChat go further by training on the outputs of models with different architectures, which needs real compute. The licence of mergekit changed: it moved to a Business Source License for a period and returned to LGPL-3.0 in October 2025, so older tags and forks carry different terms.",
+   "gap": "There is no reliable way to predict from the recipe alone whether a merge will keep the abilities users need, so each merge needs a test on the target tasks. Evolutionary search is costly and its repositories are mostly research releases. Merging models from different base families is limited to methods that train, and the merged model inherits the restrictive licence of any source model. Several community packages are old or unmaintained, and the notebook wrappers depend on upstream code that moves quickly.",
+   "watch": [
+    "https://pypi.org/project/mergekit/",
+    "https://arxiv.org/abs/2403.13257",
+    "https://arxiv.org/abs/2403.13187",
+    "https://huggingface.co/blog/mlabonne/merge-models",
+    "https://pypi.org/project/mergenetic/"
+   ],
+   "entries": [
+    {
+     "name": "mergekit",
+     "org": "Arcee AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LGPL-3.0 (returned to LGPL-3.0 in October 2025 after a period under the Business Source License)",
+     "released": "2023-10",
+     "status": "active",
+     "does": "Toolkit that combines the weights of several same-architecture language models, with methods such as linear averaging, SLERP, TIES, DARE and task arithmetic, driven by a YAML recipe.",
+     "good_at": "Producing a merged model from a short recipe on a CPU or one GPU, and building mixture-of-experts merges from dense models.",
+     "weak_at": "Merges need the source models in full precision or large memory during the run, and results vary widely with the chosen recipe; the licence history means older tags carry different terms.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/arcee-ai/mergekit",
+      "home": "https://pypi.org/project/mergekit/",
+      "paper": "https://arxiv.org/abs/2403.13257"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Evolutionary Model Merge (Sakana AI)",
+     "org": "Sakana AI",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Repository licence not confirmed from the top-level file; included model licences vary",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Method and release that searches over merge recipes, such as layer mixes and blend weights, with an evolutionary algorithm and then scores candidate merges on target tasks.",
+     "good_at": "Finding a merge that does well on a chosen task without gradient training of the merged model.",
+     "weak_at": "The search needs repeated evaluation runs, so cost grows quickly; the repository is a research release tied to the 2024 paper.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/SakanaAI/evolutionary-model-merge",
+      "paper": "https://arxiv.org/abs/2403.13187"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Mergenetic",
+     "org": "Tommaso Mencattini (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-05",
+     "status": "stale",
+     "does": "Python library for evolutionary search over model merges, offering a simple way to run such searches on Hugging Face models.",
+     "good_at": "Trying evolutionary merge searches with a small Python API.",
+     "weak_at": "Latest PyPI release is from 2025-05, and the search cost is the same as for other evolutionary methods.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/tommasomncttn/mergenetic",
+      "home": "https://pypi.org/project/mergenetic/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mergoo",
+     "org": "Leeroo AI",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "LGPL (version not confirmed on the PyPI page)",
+     "released": "unknown",
+     "status": "stale",
+     "does": "Library that composes several fine-tuned experts into one mixture-of-experts model, with a routing layer trained or selected for the merged model.",
+     "good_at": "Building a small mixture-of-experts model from existing fine-tuned checkpoints.",
+     "weak_at": "The latest PyPI release is from 2024-06, and routing layers add training that a pure weight merge does not need.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/Leeroo-AI/mergoo",
+      "home": "https://pypi.org/project/mergoo/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mergekitty",
+     "org": "allura-org (community)",
+     "kind": "library",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "LGPL-3.0-or-later",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Community fork of mergekit created from the last LGPL-licensed commit before the Business Source License period, kept as an installable package.",
+     "good_at": "Users who want the LGPL-licensed mergekit codebase with a separate release history.",
+     "weak_at": "It is a fork, so features and fixes can drift from the upstream project.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/allura-org/mergekitty",
+      "home": "https://pypi.org/project/mergekitty/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "LazyMergekit",
+     "org": "Maxime Labonne (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia"
+     ],
+     "licence": "unknown (notebook; check the notebook's terms)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Notebook wrapper that runs mergekit merges and mixture-of-experts merges from a Colab or local Python session with a few form fields.",
+     "good_at": "Trying a merge without writing a recipe file by hand.",
+     "weak_at": "It depends on mergekit's behaviour, and notebook dependencies drift over time.",
+     "people_say": "",
+     "links": {
+      "home": "https://huggingface.co/blog/mlabonne/merge-models"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FuseLLM (knowledge fusion of LLMs)",
+     "org": "FuseAI",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (model cards; repository file not opened)",
+     "released": "2024-01",
+     "status": "maintained",
+     "does": "Knowledge-fusion method that trains a target model to absorb the output distributions of several source LLMs with different architectures.",
+     "good_at": "Combining the strengths of differently built source models into one target model.",
+     "weak_at": "Training is needed, so it costs far more than a weight average, and the result depends on the source models chosen.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/fanqiwan/FuseLLM",
+      "home": "https://huggingface.co/FuseAI",
+      "paper": "https://arxiv.org/abs/2401.10491"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FuseChat",
+     "org": "FuseAI",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "nvidia"
+     ],
+     "licence": "Apache-2.0 (model cards; repository file not opened)",
+     "released": "2024-02",
+     "status": "maintained",
+     "does": "Knowledge-fusion approach for chat models of different sizes, with later FuseChat releases using preference optimisation to fuse responses.",
+     "good_at": "Building a chat model from several chat sources of unequal size.",
+     "weak_at": "Like FuseLLM it needs a training pass, and the published models are tied to specific base families.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/fanqiwan/FuseAI",
+      "home": "https://huggingface.co/FuseAI",
+      "paper": "https://arxiv.org/abs/2402.16107"
+     },
+     "community_links": []
+    },
+    {
+     "name": "TIES-Merging",
+     "org": "Yadav et al. (academic)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "method (published); licence follows the implementation used",
+     "released": "2023-06",
+     "status": "maintained",
+     "does": "Merging method that trims small task-vector entries, resolves sign conflicts between fine-tunes and then averages the rest, to reduce interference between merged tasks.",
+     "good_at": "Combining several fine-tunes of one base model without retraining.",
+     "weak_at": "Gains depend on the task mix; it is a weight-space method with no guarantee that all skills survive.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2306.01708"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DARE (Drop And REscale)",
+     "org": "Yu et al. (academic)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "method (published); licence follows the implementation used",
+     "released": "2023-11",
+     "status": "maintained",
+     "does": "Merging step that randomly drops most delta parameters of a fine-tune and rescales the rest before adding them to the base, often used together with TIES.",
+     "good_at": "Adding a second fine-tune's abilities to a base model with a sparse delta.",
+     "weak_at": "Random dropping can remove needed detail, so results depend on the drop rate and on the models chosen.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2311.03099"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Task arithmetic",
+     "org": "Ilharco et al. (academic)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "method (published); licence follows the implementation used",
+     "released": "2022-12",
+     "status": "maintained",
+     "does": "Method that forms a task vector as the difference between a fine-tuned model and its base, then adds, subtracts or scales these vectors to edit model behaviour.",
+     "good_at": "Adding or removing a single skill from a model by weight arithmetic, and building multi-task models with simple sums.",
+     "weak_at": "Vectors from unrelated tasks can interfere, and negation edits can damage general ability.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2212.04089"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Model soups",
+     "org": "Wortsman et al. (academic)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "method (published); licence follows the implementation used",
+     "released": "2022-03",
+     "status": "maintained",
+     "does": "Averaging the weights of several fine-tunes that start from the same pretrained model, keeping inference cost equal to a single model.",
+     "good_at": "Combining runs that differ only in hyperparameters or data order into one checkpoint.",
+     "weak_at": "Averaging works best for fine-tunes from one starting point, and it does not combine different base models.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2203.05482"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Model Stock",
+     "org": "Jang et al. (academic)",
+     "kind": "classical-method",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "method (published); licence follows the implementation used",
+     "released": "2024-03",
+     "status": "maintained",
+     "does": "Weight-averaging method that uses the geometry of a few fine-tuned models to pick a merge that stays close to the pretrained weights.",
+     "good_at": "Producing a strong merged checkpoint from only a handful of fine-tunes.",
+     "weak_at": "It needs several fine-tunes from one base, and its benefit over simple averaging depends on the task mix.",
+     "people_say": "",
+     "links": {
+      "paper": "https://arxiv.org/abs/2403.19522"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": [
+  {
+   "name": "LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)",
+   "family": "Runtimes, tooling & serving",
+   "why": "No catalog category covers the training frameworks that run LoRA, QLoRA and reinforcement-learning jobs on local or small-cluster hardware."
+  },
+  {
+   "name": "Model merging toolkits (mergekit, evolutionary and task-arithmetic merges)",
+   "family": "Runtimes, tooling & serving",
+   "why": "Weight-space merging tools and merge methods are a distinct local workflow with no existing category."
+  }
+ ]
+}

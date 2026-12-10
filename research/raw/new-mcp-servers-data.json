@@ -1,0 +1,529 @@
+{
+ "chunk": "new-mcp-servers-data",
+ "family": "Agent frameworks, MCP & local AI apps",
+ "researched": "2026-12-10",
+ "categories": [
+  {
+   "name": "MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)",
+   "family": "Agent frameworks, MCP & local AI apps",
+   "does": "Model Context Protocol servers that let a local AI client drive a browser, query a database, read or write a notes vault or reference library, or operate a desktop application such as Blender, FreeCAD, KiCad or Anki.",
+   "uses": [
+    "Filling in and checking a web form in a local browser with Playwright MCP",
+    "Inspecting a running local web page's console, network and performance with Chrome DevTools MCP",
+    "Asking natural-language questions of a local DuckDB or SQLite file",
+    "Searching and editing an Obsidian vault kept on disk",
+    "Looking up references in a local Zotero library",
+    "Building a scene in Blender or a part in FreeCAD from text instructions",
+    "Creating Anki cards from notes while Anki runs on the same machine"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "Most of these servers are thin wrappers around an existing tool: a browser automation library, a database driver, a file system, or an add-on API that the application already exposes. The browser and database servers are the most mature, with official or widely used projects that have a stable tool surface, and the desktop-app servers are newer and change often. Many projects are published on PyPI or npm and launched with uvx or npx, so setup is usually one command plus a config entry. People mostly run them locally with read-only defaults, enabling writes deliberately. Several desktop-control servers need OS-level permissions such as macOS Accessibility, and several app servers need the application already running with a helper add-on. Name collisions and forks are common, so the publisher and package name should be checked before installing.",
+   "gap": "Typical memory use of the server processes was not measured or published in the sources checked, so footprint is left unknown for most entries. Desktop-control servers are fragile when UI layouts change, and some are Windows-only or macOS-only. Licence traps: AGPL-3.0 and GPL-3.0 apply to KiCad and some other entries, and some PyPI metadata conflicts with third-party listings. Writing to databases and vaults through an agent carries real risk, so the safer read-only modes are the default.",
+   "watch": [
+    "https://github.com/microsoft/playwright-mcp",
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "https://github.com/qdrant/mcp-server-qdrant",
+    "https://github.com/chroma-core/chroma-mcp",
+    "https://github.com/ahujasid/mcp-for-blender",
+    "https://github.com/neka-nat/freecad-mcp",
+    "https://github.com/homeassistant-ai/ha-mcp",
+    "https://www.home-assistant.io/integrations/mcp_server/",
+    "https://github.com/crystaldba/postgres-mcp"
+   ],
+   "entries": [
+    {
+     "name": "Playwright MCP",
+     "org": "Microsoft",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Lets an AI client drive a real browser through Playwright, using the page's accessibility tree as structured text instead of screenshots.",
+     "good_at": "Form filling, navigation, extracting text from pages, repeatable test-style browser steps; works without a vision model.",
+     "weak_at": "Heavy pages and canvas-only apps are harder to read than a DOM tree; the server can run arbitrary JavaScript in the browser context, so it should only be given to trusted clients.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/microsoft/playwright-mcp",
+      "home": "https://playwright.dev/mcp/introduction"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Chrome DevTools MCP",
+     "org": "Google (ChromeDevTools team)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-09",
+     "status": "active",
+     "does": "Gives a coding agent access to a Chrome instance through DevTools: performance traces, network and console inspection, DOM snapshots and page actions.",
+     "good_at": "Debugging a running web page, performance and network analysis, checking what a local dev server renders.",
+     "weak_at": "Built around Chrome specifically; it starts or attaches to a browser on the same machine, so remote or headless-server setups need extra configuration.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "home": "https://developer.chrome.com/blog/chrome-devtools-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-motherduck (local DuckDB mode)",
+     "org": "MotherDuck",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Runs SQL against local DuckDB files or in-memory databases through MCP, and also against MotherDuck when configured.",
+     "good_at": "Analytical queries over local Parquet and CSV-style data with DuckDB; list tables and columns for schema discovery.",
+     "weak_at": "Write access needs an explicit flag; the project says read-only mode alone is not enough when third parties can reach a self-hosted server.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/mcp-server-motherduck/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Postgres MCP Pro (crystaldba postgres-mcp)",
+     "org": "Crystal DBA",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Connects an AI client to a PostgreSQL server for query execution, EXPLAIN plans, health checks and index tuning suggestions.",
+     "good_at": "Diagnosing slow queries, testing hypothetical indexes before creating them, safe execution of SQL.",
+     "weak_at": "Full index-tuning features depend on extensions such as pg_stat_statements and hypopg being installed.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/crystaldba/postgres-mcp",
+      "home": "https://pypi.org/project/postgres-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-sqlite-tools",
+     "org": "spences10 (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "MCP server for local SQLite files that splits write, schema, transaction and destructive actions into separate tools so a client can ask for approval per action.",
+     "good_at": "Careful local SQLite work with backup and CSV export; approval gating for writes.",
+     "weak_at": "Small community project; the separate-tool design means more tool calls per task.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/spences10/mcp-sqlite-tools",
+      "home": "https://registry.npmjs.org/mcp-sqlite-tools"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Qdrant MCP server (mcp-server-qdrant)",
+     "org": "Qdrant",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Official MCP server that stores and semantically searches text in a Qdrant vector database, used as a memory layer for an agent.",
+     "good_at": "Storing notes and retrieving them by meaning; creates the collection if missing and generates embeddings with FastEmbed.",
+     "weak_at": "Needs a Qdrant server running locally; the basic server exposes only find and store style tools. The latest PyPI upload seen is from late 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/qdrant/mcp-server-qdrant",
+      "home": "https://qdrant.tech/documentation/qdrant-mcp/oss/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "chroma-mcp",
+     "org": "Chroma",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "apple"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Official MCP server for the Chroma embedding database with a persistent local client that stores data in a directory on disk.",
+     "good_at": "Local document collections with metadata; add and query with semantic search from an MCP client.",
+     "weak_at": "Several client modes (ephemeral, persistent, HTTP, cloud) need careful configuration; the last PyPI upload seen is from August 2025.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/chroma-core/chroma-mcp",
+      "home": "https://docs.trychroma.com/integrations/frameworks/anthropic-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "obsidian-mcp (StevenStavrakis)",
+     "org": "StevenStavrakis (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Reads and writes Markdown notes in an Obsidian vault directly on disk, so Obsidian itself does not need to be open.",
+     "good_at": "Vault search, note creation and editing with a path-safety focus; works headless.",
+     "weak_at": "Needs Node.js 22 or newer; does not use Obsidian's live UI state such as the active note.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/StevenStavrakis/obsidian-mcp",
+      "home": "https://registry.npmjs.org/obsidian-mcp"
+     },
+     "community_links": []
+    },
+    {
+     "name": "obsidian-mcp-server (bbdaniels)",
+     "org": "bbdaniels (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Python MCP server that gives an agent read and write access to one configured Obsidian vault directory, set up mainly for Claude Code.",
+     "good_at": "Quick setup with pip or pipx; access is limited to the configured vault directory.",
+     "weak_at": "Built with one client in mind; feature list is narrower than general vault tools.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/bbdaniels/obsidian-mcp",
+      "home": "https://pypi.org/project/obsidian-mcp-server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "markdown-vault-mcp",
+     "org": "pvliesdonk (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Generic Markdown vault server (not Obsidian-specific) with full-text search over SQLite FTS5 and optional semantic search.",
+     "good_at": "Searching large folders of Markdown notes; read-only by default, which suits a first trial.",
+     "weak_at": "Not aware of Obsidian-specific features such as links panels or plugins; semantic search adds model setup.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/pvliesdonk/markdown-vault-mcp",
+      "home": "https://pypi.org/project/markdown-vault-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "zotero-mcp (kujenga)",
+     "org": "Aaron Taylor (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "MCP server for a Zotero reference library, giving an agent search and item lookup over the user's bibliography.",
+     "good_at": "Finding references and metadata in a personal library from a chat or coding agent.",
+     "weak_at": "Which access path it uses (local Zotero API or web API) changes what works offline; check the README for the chosen mode.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/kujenga/zotero-mcp",
+      "home": "https://pypi.org/project/zotero-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "zotero-mcp-local",
+     "org": "community",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Zotero MCP server that reads the local zotero.sqlite database directly, with no account sync or internet connection needed.",
+     "good_at": "Fully offline library search on one machine.",
+     "weak_at": "Write support was not confirmed in the sources checked; reading the database file directly depends on its schema, which can change between Zotero releases.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/zotero-mcp-local/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-for-blender (formerly blender-mcp)",
+     "org": "Siddharth Ahuja (community, not affiliated with Blender Foundation)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Connects an AI client to a running Blender session through an add-on, so the agent can create and modify scenes with Blender's Python API.",
+     "good_at": "Scripted scene building, object creation and edits on a local Blender instance.",
+     "weak_at": "Blender must be open with the add-on running; the optional telemetry setting described in the project terms should be checked before use. The PyPI package was renamed, so older install commands still point to it.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ahujasid/mcp-for-blender",
+      "home": "https://pypi.org/project/mcp-for-blender/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "FreeCAD MCP (neka-nat)",
+     "org": "neka-nat (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Two-part setup: a FreeCAD add-on that runs a local RPC server, and an MCP server that lets an agent create documents and objects in FreeCAD.",
+     "good_at": "Parametric part modelling driven by text instructions inside FreeCAD.",
+     "weak_at": "RPC server listens on localhost by default; FreeCAD must be running with the add-on started. Not the same project as freecad-robust-mcp.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/neka-nat/freecad-mcp",
+      "home": "https://pypi.org/project/freecad-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "kicad-mcp-pro",
+     "org": "oaslananka (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "AGPL-3.0-only",
+     "released": "unknown",
+     "status": "active",
+     "does": "MCP server for KiCad schematic and PCB work, including checks and manufacturing exports, installed from PyPI and run with uvx.",
+     "good_at": "Schematic and PCB automation across several KiCad versions, with the project's own design-rule and export tooling.",
+     "weak_at": "AGPL-3.0 obligations apply if the server is offered over a network; a third-party listing describes it as MIT, but the PyPI metadata says AGPL-3.0-only, so the PyPI metadata was used here.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/oaslananka/kicad-mcp-pro",
+      "home": "https://pypi.org/project/kicad-mcp-pro/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mcp-server-kicad",
+     "org": "ProductOfAmerica (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "unknown",
+     "status": "active",
+     "does": "Set of MCP servers for KiCad split into schematic, PCB, symbol, footprint and project parts, with ERC, DRC and export functions.",
+     "good_at": "Byte-preserving edits to KiCad files and manufacturing exports from an agent.",
+     "weak_at": "GPL-3.0 licence applies to derived work; the tool count is split across several servers, so configuration is more involved.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ProductOfAmerica/mcp-server-kicad",
+      "home": "https://pypi.org/project/mcp-server-kicad/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Anki MCP Server (ankimcp)",
+     "org": "ankimcp (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "nvidia",
+      "amd",
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "MCP server for Anki flashcards that talks to the desktop app through the AnkiConnect add-on, covering decks, notes and some GUI actions.",
+     "good_at": "Creating and reviewing flashcards from an agent while Anki stays on the same machine.",
+     "weak_at": "Labelled beta by its authors; Anki must run in the background with AnkiConnect installed.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/ankimcp/anki-mcp-server",
+      "home": "https://ankimcp.ai"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Windows-MCP (CursorTouch)",
+     "org": "CursorTouch (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "MCP server that lets an agent operate the Windows desktop: mouse and keyboard input and capturing window and UI state.",
+     "good_at": "Driving native Windows applications that have no API.",
+     "weak_at": "Acts directly on the operating system; the project warns about this, so run it only under an account and session you control.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/CursorTouch/Windows-MCP",
+      "home": "https://pypi.org/project/windows-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "macOS-MCP (jeomon)",
+     "org": "jeomon (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "apple"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "MCP server for the macOS desktop: keyboard and mouse input, window management, accessibility-tree element extraction and AppleScript execution.",
+     "good_at": "Native app automation where the accessibility tree exposes controls.",
+     "weak_at": "Needs Accessibility and Screen Recording permissions granted to the launching app; GUI automation is fragile when layouts change.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/jeomon/MacOS-MCP",
+      "home": "https://pypi.org/project/macos-mcp/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Home Assistant MCP Server (built-in integration)",
+     "org": "Home Assistant (Open Home Foundation)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0 (Home Assistant core; licence not checked on the docs page)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Built-in Home Assistant integration that exposes the home's entities and LLM APIs to an external AI client over MCP.",
+     "good_at": "Reading device state and controlling entities through the existing Home Assistant setup, with no extra server to run.",
+     "weak_at": "Supports a subset of MCP features; by default it needs an administrator account, and tool exposure depends on the chosen LLM API.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.home-assistant.io/integrations/mcp_server/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "ha-mcp (homeassistant-ai)",
+     "org": "homeassistant-ai (community)",
+     "kind": "tool-app",
+     "params": "n/a",
+     "footprint_gb": null,
+     "runs_on": [
+      "cpu",
+      "apple"
+     ],
+     "licence": "unknown",
+     "released": "unknown",
+     "status": "active",
+     "does": "Community MCP server for Home Assistant that runs as a local process, an add-on or a custom integration, and exposes a broader set of home-control tools.",
+     "good_at": "Broader Home Assistant automation tooling than the built-in server, with setup guidance for many clients.",
+     "weak_at": "Project advises one install method per client to avoid connection hangs; licence was not confirmed from the sources checked.",
+     "people_say": "",
+     "links": {
+      "repo": "https://github.com/homeassistant-ai/ha-mcp",
+      "home": "https://pypi.org/project/ha-mcp/"
+     },
+     "community_links": [
+      "https://community.home-assistant.io/t/home-assistant-ai-helper-secure-mcp-server-lightweight-add-on-with-visual-dashboard-previews-auto-snapshots/1023403"
+     ]
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

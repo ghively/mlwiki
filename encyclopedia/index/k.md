@@ -1,10 +1,11 @@
 # K
 
-169 entries. [All letters](../INDEX.md) · [families](../README.md)
+180 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [k-means and Gaussian mixtures (methods)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#k-means-and-gaussian-mixtures-methods) — Clustering and dimensionality reduction
 - [K-means and GMM anomaly blocks](../ecosystems-hubs-catalogs/edge-impulse.md#k-means-and-gmm-anomaly-blocks) — Edge Impulse
 - [k3-agentic-skills (EmbeddingGemma skill indexer)](../retrieval-embeddings/tool-and-skill-retrieval-for-agents.md#k3-agentic-skills-embeddinggemma-skill-indexer) — Tool and skill retrieval for agents
+- [KAG (Knowledge Augmented Generation)](../agent-frameworks-mcp-local-ai-apps/graph-rag-and-rag-pipeline-libraries-lightrag-microsoft-graphrag-nano-.md#kag-knowledge-augmented-generation) — Graph RAG and RAG pipeline libraries (LightRAG, Microsoft GraphRAG, nano-graphrag, HippoRAG, txtai)
 - [Kaggle ASL Signs 1st-place model (TFLite)](../long-tail-domains/sign-language-recognition-and-translation.md#kaggle-asl-signs-1st-place-model-tflite) — Sign language recognition and translation
 - [Kaggle Datasets (with kagglehub client)](../ecosystems-hubs-catalogs/dataset-discovery-and-open-data-repositories-kaggle-datasets-openml-ze.md#kaggle-datasets-with-kagglehub-client) — Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)
 - [Kaggle Models hub (kaggle.com/models)](../ecosystems-hubs-catalogs/kaggle-models.md#kaggle-models-hub-kagglecommodels) — Kaggle Models
@@ -50,6 +51,7 @@
 - [KBIR keyphrase extraction (ml6team)](../how-people-use-them-app-level-categories/bookmark-and-note-auto-tagging.md#kbir-keyphrase-extraction-ml6team) — Bookmark and note auto-tagging
 - [KBLab swedish-ocr-correction](../documents-text/ocr-quality-estimation-and-post-correction.md#kblab-swedish-ocr-correction) — OCR quality estimation and post-correction
 - [KD-GAT (CAN intrusion detection)](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#kd-gat-can-intrusion-detection) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
+- [Kedro](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#kedro) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
 - [Keep it Simple (KiS)](../documents-text/text-simplification-and-generation-from-tables.md#keep-it-simple-kis) — Text simplification and generation-from-tables
 - [KenLM](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#kenlm) — Classic speech recognition (Kaldi-era)
 - [KenLM (n-gram language model)](../documents-text/multiple-choice-and-fill-mask-bert-era-tasks.md#kenlm-n-gram-language-model) — Multiple-choice and fill-mask (BERT-era tasks)
@@ -77,6 +79,9 @@
 - [KF-GINS](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#kf-gins) — Kalman filters and state estimation
 - [KFR](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-dsp-filtering-and-spectral-analysis-scipy-signal-wavelets-filt.md#kfr) — Classic DSP filtering and spectral analysis (SciPy signal, wavelets, filter design)
 - [KGW green-list watermark (lm-watermarking)](../documents-text/text-watermarking-for-llm-output-synthid-text-and-open-schemes.md#kgw-green-list-watermark-lm-watermarking) — Text watermarking for LLM output (SynthID-Text and open schemes)
+- [Khoj](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#khoj) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
+- [kicad-mcp-pro](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-browsers-databases-knowledge-bases-and-desktop-apps-pl.md#kicad-mcp-pro) — MCP servers for browsers, databases, knowledge bases and desktop apps (Playwright MCP, Chrome DevTools MCP, SQLite, Obsidian, Blender)
+- [Kiln](../runtimes-tooling-serving/llm-fine-tuning-and-alignment-frameworks-unsloth-axolotl-llama-factory.md#kiln) — LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)
 - [Kilo Code](../agents-safety/local-coding-agent-harnesses-and-chat-template-compatibility-openhands.md#kilo-code) — Local coding-agent harnesses and chat-template compatibility (OpenHands, aider, OpenCode, Qwen Code)
 - [Kimera-VIO](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#kimera-vio) — SLAM (live mapping and localisation)
 - [Kimi-Audio-7B-Instruct](../speech-audio/small-audio-llms-and-speech-to-speech.md#kimi-audio-7b-instruct) — Small audio LLMs and speech-to-speech
@@ -138,6 +143,7 @@
 - [Kosmos-2](../vision/visual-grounding-and-pointing-referring-expressions-to-boxes-or-points.md#kosmos-2) — Visual grounding and pointing (referring expressions to boxes or points)
 - [Kosmos-2](../vision/open-vocabulary-detection.md#kosmos-2) — Open-vocabulary detection
 - [Kosmos-2 (captions)](../vision/image-captioning.md#kosmos-2-captions) — Image captioning
+- [Kotaemon](../agent-frameworks-mcp-local-ai-apps/local-chat-with-your-documents-and-rag-apps-anythingllm-ragflow-kotaem.md#kotaemon) — Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)
 - [Kotoba-Whisper v2.x (Japanese)](../speech-audio/low-resource-and-dialect-speech-recognition.md#kotoba-whisper-v2x-japanese) — Low-resource and dialect speech recognition
 - [KPConv-PyTorch](../retrieval-embeddings/3d-point-cloud-encoders.md#kpconv-pytorch) — 3D point-cloud encoders
 - [Kraken](../documents-text/handwriting-recognition.md#kraken) — Handwriting recognition
@@ -157,6 +163,11 @@
 - [Kronos (mini / small / base)](../mid-size-single-job-llms/finance-llms.md#kronos-mini--small--base) — Finance LLMs
 - [Kronos (mini, small, base)](../time-series-tabular-classic-ml/financial-candlestick-models.md#kronos-mini-small-base) — Financial candlestick models
 - [Kronos tokenizer (base and 2k)](../time-series-tabular-classic-ml/financial-candlestick-models.md#kronos-tokenizer-base-and-2k) — Financial candlestick models
+- [KServe](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#kserve) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
+- [KTransformers](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#ktransformers) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
+- [kubectl-mcp-server](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#kubectl-mcp-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [Kubeflow Pipelines (single node via kind)](../runtimes-tooling-serving/experiment-tracking-model-registries-and-ml-pipelines-mlflow-aim-clear.md#kubeflow-pipelines-single-node-via-kind) — Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)
+- [kubernetes-mcp-server (Go, containers project)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#kubernetes-mcp-server-go-containers-project) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
 - [Kumo Tabular (tabular foundation model)](../ecosystems-hubs-catalogs/nvidia-ngc-riva-tao.md#kumo-tabular-tabular-foundation-model) — NVIDIA NGC (Riva, TAO)
 - [Kumo-Forecast (DARR)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#kumo-forecast-darr) — Time-series foundation models (zero-shot forecasting)
 - [KURE-Reranker (nano / base)](../retrieval-embeddings/language-specific-retrieval-models.md#kure-reranker-nano--base) — Language-specific retrieval models

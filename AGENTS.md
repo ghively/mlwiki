@@ -50,7 +50,7 @@ tools/validate.py           the gate a change must pass
 tools/publish.sh            the publish step of the workflows
 tools/excerpts.py           picks sentences to quote from project pages
 tools/links.py              reads declared model family links
-lookup/                     search index, MCP server and retrieval test
+lookup/                     search index, MCP server, retrieval test, and skills/ (workflow skills it serves)
 research/excerpts.json      sentences quoted word for word from projects' pages (tools/excerpts.py; released fields in agent/safety.py)
 research/family.json        model family links declared on Hugging Face (tools/links.py, free; rebuild pages after)
 research/buildout/          published part of the guides
@@ -160,3 +160,4 @@ results and cost record.
 3. Every footprint is ≤28 GB, or `null`.
 4. The privacy grep of the diff is clean: no personal names, hosts, IPs, local paths or secrets.
 5. The generated files are committed together with the source change.
+6. If you changed `lookup/skills/`, `python3 tools/check_skills.py --links` passes.

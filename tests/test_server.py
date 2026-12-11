@@ -27,16 +27,22 @@ def load_server():
         def __init__(self, *a, **kw):
             pass
 
-        def tool(self):
+        def tool(self, *a, **kw):
             return lambda fn: fn
 
-        prompt = tool
+        prompt = resource = completion = tool
+
+    class Record:
+        def __init__(self, **kw):
+            self.__dict__.update(kw)
 
     fake = {"mcp": types.ModuleType("mcp"), "mcp.server": types.ModuleType("mcp.server"),
             "mcp.server.mcpserver": types.ModuleType("mcp.server.mcpserver"),
-            "mcp.server.mcpserver.exceptions": types.ModuleType("mcp.server.mcpserver.exceptions")}
+            "mcp.server.mcpserver.exceptions": types.ModuleType("mcp.server.mcpserver.exceptions"),
+            "mcp.types": types.ModuleType("mcp.types")}
     fake["mcp.server.mcpserver"].MCPServer = MCPServer
     fake["mcp.server.mcpserver.exceptions"].ToolError = ToolError
+    fake["mcp.types"].Completion = fake["mcp.types"].ToolAnnotations = Record
     with mock.patch.dict(sys.modules, fake):
         sys.modules.pop("server", None)
         return importlib.import_module("server")

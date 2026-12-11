@@ -20,7 +20,7 @@ An agentic data pipeline that researches, fact-checks and publishes a catalog, a
 - **Least-privilege workflow.** The job that holds the API key and reads untrusted text cannot write to the repo; the job that writes never sees the key and copies back only plain data files ([daily-research.yml](.github/workflows/daily-research.yml)).
 - **Prompt-injection defences with tests.** Outside text is fenced as data, model output is stripped of links and markup, and summaries must cite a link the agent supplied ([agent/safety.py](agent/safety.py), [tests/test_pipeline_injection.py](tests/test_pipeline_injection.py)).
 - **Separate judge and a release gate.** A non-generative decision model scores each statement against its source; a sampled spot check decides whether the written guides ship ([docs/fact-checking.md](docs/fact-checking.md)).
-- **Graph plus hybrid retrieval behind an MCP server**, in one SQLite file, with a retrieval test that CI runs as a quality gate ([lookup/](lookup/README.md), [results](lookup/RESULTS.md)).
+- **Graph plus hybrid retrieval behind an MCP server**, in one SQLite file, with 19 read-only tools, 28 checked workflow skills for ML and AI engineering, and a retrieval test that CI runs as a quality gate ([lookup/](lookup/README.md), [results](lookup/RESULTS.md)).
 - **Quotes, not summaries.** A chain of small local models picks sentences from projects' own pages, code copies them word for word, and each field was spot-checked before release ([docs/fact-checking.md](docs/fact-checking.md#sentences-quoted-from-project-pages)).
 - **CI gates** for lint, unit tests (with a coverage report), generated-page drift, search quality, content safety and a dependency audit, with actions pinned to commit SHAs and the agent's Python packages pinned by hash ([docs/ci.md](docs/ci.md)).
 
@@ -160,7 +160,11 @@ You can use the catalog, not just read it. A small MCP server lets Claude or any
 claude mcp add mlwiki -- uv run "$PWD/lookup/server.py"   # then just ask your agent
 ```
 
-Behind it is a single SQLite file with keyword search, local embeddings and a graph linking models, categories, makers and hardware. In a small test the graph put a fitting model first 73% of the time against 57% for embeddings alone, but was a bit worse at getting any fit into the top five. Details and caveats: [lookup/](lookup/README.md).
+Behind it is a single SQLite file holding the catalog, the guides and the skills, with keyword search, local embeddings and a graph built from the data itself: models linked to their categories, makers, hardware, licence kinds, base models, fine-tunes, quantizations and successors. Besides search, it answers planning questions: will this fit in memory (`estimate_memory`), what stack fits my machine (`fit_stack`), which licences block shipping (`check_licences`), what came out recently (`whats_new`).
+
+It also serves 28 **workflow skills** ([lookup/skills/](lookup/skills/)): step-by-step procedures for choosing and sizing models, fine-tuning, distillation, building datasets, training vision, tabular and forecasting models, evaluating LLMs, RAG, agents and classic models, serving, local and graph RAG, agents, MCP servers, front ends, back ends, guardrails, MLOps, speech, documents, media, edge deployment and anomaly detection. Each links into the catalog, and the server resolves those links into the next tool call. Try `list_skills`, or the `use_skill` prompt.
+
+Retrieval quality is measured on 30 hand-written questions and 3,000 more taken from the catalog: results, and where the graph does worse, are in [RESULTS.md](lookup/RESULTS.md). Details and caveats: [lookup/](lookup/README.md).
 
 ## 9. CI and delivery
 
@@ -192,7 +196,7 @@ If something breaks, see the [runbook](docs/runbook.md). To change something, se
 | Folder | What's in it |
 |---|---|
 | [`agent/`](agent/) | The daily research agent, the build-out writer, the judge, input guards and spend ledger. |
-| [`lookup/`](lookup/) | Graph and search index, the MCP server and the retrieval test. |
+| [`lookup/`](lookup/) | Graph and search index, the MCP server, its workflow skills and the retrieval test. |
 | [`tools/`](tools/) | Page builder, validation gate, publish step and run summary. Standard library only. |
 | [`orchestration/`](orchestration/) | The multi-agent workflows that did the bulk research. |
 | [`research/factcheck/`](research/factcheck/) | Results of the fact-checking runs. |

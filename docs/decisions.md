@@ -33,3 +33,6 @@
 | Build the graph from fields, with no language model | The data is already structured; free and repeatable | No relationships beyond what the data records |
 | One SQLite file, built locally | Portable, no service to run, nothing large committed daily | First build with embeddings takes a few minutes |
 | Publish the retrieval test, including the loss | A claim about a graph should be measured | The test is small and written by the builder |
+| Serve the guides and workflow skills from the same index, and link skills to the catalog with `[[...]]` markers checked in code | An agent goes from a step to the right category or section in one call; a marker that points nowhere fails CI | Skills were drafted by AI agents: the checker guarantees links and format, not that the advice is right |
+| Test search on 3,000 "silver" questions taken from each category's unindexed `uses` field | 30 hand-written questions hid that the graph's category boost was too strong | The silver phrasing favours keyword search; neither test set is neutral |
+| Sort licences into six kinds by pattern, and keep lineage only from model-card base-model fields | Planning tools (`check_licences`, `fit_stack`, `model_lineage`) need a kind, not free text | A pattern can misread an unusual licence: every answer says to confirm on the official page |

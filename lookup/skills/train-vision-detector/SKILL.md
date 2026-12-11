@@ -64,7 +64,7 @@ For a single known job with no custom data, use [[skill:choose-local-model]] ins
 - Remove near-duplicates before splitting with
   [[category:Near-duplicate image detection and perceptual hashing]]. Check that no image appears in two splits.
 - Stratify by class so that every rare class has examples in validation and test, and write the counts per class per
-  split into the report.
+  split into the report. Count the labels per split with [[skill:explore-and-profile-data]] before training starts.
 - Keep one held-out set captured under deployment conditions (the real camera, the real lighting, the real hours).
   It is the most informative set and the one most often missing.
 - Lock the test set. Look at it only once, for the final report.
@@ -93,7 +93,9 @@ For a single known job with no custom data, use [[skill:choose-local-model]] ins
   options first, such as [[category:Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)]],
   [[category:Medical image segmentation]] and [[category:Microscopy cell segmentation and restoration]].
 - Record the seed, the pretrained checkpoint, the exact class list and a hash of the dataset snapshot for every run.
-  See [[skill:mlops-tracking-and-reproducibility]].
+  See [[skill:mlops-tracking-and-reproducibility]]. Experiment trackers such as those in
+  [[category:Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)]] keep
+  these settings for each run.
 
 ## 7. Augment to match the camera, not the imagination
 
@@ -121,6 +123,8 @@ For a single known job with no custom data, use [[skill:choose-local-model]] ins
   stated. The conventions are described in the official evaluation notes of the COCO project:
   https://cocodataset.org/#detection-eval
 - **Classification**: a confusion matrix, per-class precision and recall, and the calibration of the probabilities.
+  Draw the matrix and the curves with a library from
+  [[category:Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)]].
 - **Segmentation**: intersection over union per class, and a boundary-quality measure where edges matter.
 - Slice the results by condition: lighting, distance or object size, camera, scene, time of day. A model that is
   good on average and blind at night is not good.
@@ -146,13 +150,15 @@ For a single known job with no custom data, use [[skill:choose-local-model]] ins
 ## 11. Monitor and retrain
 
 - Log a sample of inputs with the predictions and confidences. Watch the rate of each class and the confidence
-  distribution over time; a shift in either is an early sign of drift. See
+  distribution over time; a shift in either is an early sign of drift. A dashboard from
+  [[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]] makes
+  the trend easy to see. See
   [[category:Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)]].
 - Send uncertain and missed cases to the labelling queue, and retrain on a schedule with a new dataset version.
 - Faces, plates and people in frames are personal data. Check the privacy and licence terms with
   [[skill:check-licences-for-deployment]] and [[category:Visual anonymisation and redaction]] before storing images.
 
-## Pitfalls
+## Common mistakes
 
 - A random frame split puts near-identical images in both training and test, and the score looks far better than the
   model is.
@@ -177,3 +183,6 @@ Report the following, and say which items were not done:
 - the export format, the quantisation calibration source, and the latency and memory measured on the target device, or a clear
   statement that they were not measured;
 - what was not checked, such as the deployment set being small, unseen cameras or lighting, and the licence review.
+
+The report layout is in [[skill:present-findings-and-reports]]. The checks to run before sign-off are in
+[references/checklist.md](references/checklist.md).

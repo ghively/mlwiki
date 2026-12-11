@@ -11,7 +11,9 @@ documents do not answer, and runs with every stage on one machine: parsing, embe
 generation. A retrieval system is only as good as its evaluation, so fix the questions and the measures before tuning
 anything. If the corpus is better described as linked entities and relations, read [[skill:build-graph-rag]] as well.
 For choosing the answer model and checking its memory, use [[skill:choose-local-model]] and
-[[skill:size-hardware-and-memory]]. For scoring the finished system in depth, use [[skill:evaluate-llm-and-rag]].
+[[skill:size-hardware-and-memory]]. For scoring the finished system in depth, use [[skill:evaluate-llm-and-rag]]. A ready-made local document chat app can be
+a faster start; test it against section 10 before building your own, see
+[[category:Local chat-with-your-documents and RAG apps (AnythingLLM, RAGFlow, Kotaemon, PrivateGPT, Khoj, Onyx)]].
 
 ## 1. Fix the corpus and the questions first
 
@@ -22,7 +24,8 @@ For choosing the answer model and checking its memory, use [[skill:choose-local-
 3. Add questions the corpus cannot answer. Without them, the refusal behaviour cannot be scored.
 4. Split the questions into a development set for tuning and a held-out set that is not opened during tuning. Looking
    at held-out failures and then changing the system is a leak, even when no code is copied.
-5. Record the corpus version, for example a hash of each file, so that any result can be reproduced.
+5. Record the corpus version, for example a hash of each file, so that any result can be reproduced. A versioning tool
+   from [[category:Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)]] can keep the manifest.
 
 ## 2. Parse to clean text that keeps its structure
 
@@ -33,6 +36,8 @@ For choosing the answer model and checking its memory, use [[skill:choose-local-
    [[category:Web main-content extraction and boilerplate removal]].
 4. Keep metadata with every piece of text: source file, page, heading path, date. Citations and filters depend on it.
 5. Remove exact and near-duplicate documents before indexing, so that one passage does not fill the results with copies.
+6. Where the page layout carries the meaning, such as slides, forms or posters, a visual retriever can index page images
+   directly. See [[category:Visual document retrieval]], and test it on the held-out set like any other retriever.
 
 ## 3. Chunk
 
@@ -49,7 +54,8 @@ For choosing the answer model and checking its memory, use [[skill:choose-local-
    For a single language or a specialist domain, look first at [[category:Language-specific retrieval models]].
 2. Embed queries with the same model. Some models expect a prefix on queries or on passages; take the exact prefix from
    the model's official page and do not guess it.
-3. Store the embedding model's name with the index. Changing the model means re-embedding the whole corpus.
+3. Store the embedding model's name with the index. Changing the model means re-embedding the whole corpus. Serve the embedder from a runtime in
+   [[category:Embedding and reranker serving runtimes (TEI, FastEmbed, llama.cpp rerank)]].
 4. When the index is large or memory is tight, consider the options in [[category:Embedding compression]].
 
 ## 5. Store the vectors next to the text
@@ -64,7 +70,8 @@ For choosing the answer model and checking its memory, use [[skill:choose-local-
 ## 6. Search with both a lexical and a vector ranking
 
 1. Run a lexical search as well as the vector search. Lexical search is the one that finds exact names, codes, product
-   identifiers and numbers, which embeddings blur. See [[category:Classic keyword search ranking (BM25)]].
+   identifiers and numbers, which embeddings blur. See [[category:Classic keyword search ranking (BM25)]]. Learned sparse models do the same job with learned weights:
+   [[category:Learned sparse and lexical retrieval]].
 2. Merge the two ranked lists. [[entry:Reciprocal Rank Fusion (RRF)]] needs no score calibration and is a common first
    choice; score-based alternatives are in [[category:Hybrid search fusion]].
 3. Retrieve more candidates than the final prompt will hold, for example several dozen, so that the reranker has a
@@ -106,7 +113,9 @@ For choosing the answer model and checking its memory, use [[skill:choose-local-
 
 1. Measure retrieval and generation separately. For retrieval, check whether the passage that answers each question is in
    the top results at the size shown to the model. For generation, check whether each answer is correct, cited and
-   grounded, and do this by hand on a first sample.
+   grounded, and do this by hand on a first sample. Harnesses that score retrieval and faithfulness are listed in
+   [[category:Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)]].
+   Use them as a second check, not as the only one.
 2. Report counts on the held-out set, for example 31 of 40 answerable questions retrieved the right passage, and the
    number of unanswerable questions that were refused.
 3. Sort every failure into one bucket: parsing, chunking, retrieval miss, rerank miss, generation, or citation. Fix the
@@ -119,11 +128,13 @@ For choosing the answer model and checking its memory, use [[skill:choose-local-
 ## 11. Operate the system
 
 1. Log the question, the retrieved identifiers and scores, the reranked order, and the final answer, so that any bad
-   answer can be traced to a stage.
+   answer can be traced to a stage. A tracing tool from
+   [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]] keeps these records per query.
+   When a bad answer must be traced through several services, see [[skill:troubleshoot-systems-and-logs]].
 2. Re-run the held-out set after every change to the corpus, parser, chunker, embedding model, index or prompt.
 3. Expect drift. New documents change what the search returns; re-run the held-out set on a schedule.
 
-## Pitfalls
+## Common mistakes
 
 - Tuning on the held-out questions. Once they are used for tuning, they no longer measure anything.
 - Mixing embeddings from two models in one index. Their scores are not comparable.
@@ -134,6 +145,7 @@ For choosing the answer model and checking its memory, use [[skill:choose-local-
 - Assuming the generator will refuse unprompted. Test it with unanswerable questions.
 - Licence surprises in rerankers and embedding models; confirm each licence on the official page.
 - Storing only extracted text. Without the source and page, a citation cannot be checked.
+- Changing the chunk size or the prompt and quoting the old held-out result as if it still held.
 
 ## Deliver
 
@@ -143,3 +155,6 @@ Give the held-out results as counts and the failure buckets. State what was chec
 estimate, and any run on the user's corpus. State what was not checked: the official pages, the hardware, and the
 quality of any model not run on the user's data. Say where the catalog does not cover the need, and give the cheapest
 next test: fifty real questions scored by hand against their passages.
+
+The report layout is in [[skill:present-findings-and-reports]]. Work through
+[references/checklist.md](references/checklist.md) before reporting.

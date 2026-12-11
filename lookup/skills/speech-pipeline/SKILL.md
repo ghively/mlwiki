@@ -19,10 +19,12 @@ Get these before choosing any part:
 - **Mode.** Batch (a file in, a transcript out, latency measured in minutes), live captions (seconds), or a
   conversation (first audible reply within about a second of the user stopping).
 - **Input.** Sample rate and channel count, microphone or telephone or room audio, background noise, how many speakers
-  overlap, and the languages and accents expected.
+  overlap, and the languages and accents expected. For accents or dialects outside the common languages, see
+  [[category:Low-resource and dialect speech recognition]].
 - **Output.** Plain text, timed subtitles, a transcript with speaker labels, translated text, or translated speech.
 - **Constraints.** Memory on the target machine, whether any stage may run in a browser or on a phone, and whether
-  audio may leave the machine. The catalog models here all run locally, but a hosted voice service may still be
+  audio may leave the machine. A phone or microcontroller target needs the small models in
+  [[category:Tiny speech recognition (CPU/phone)]]. The catalog models here all run locally, but a hosted voice service may still be
   requested, and that changes the privacy review.
 
 Ask for 10 to 20 real recordings that include the hard cases: noise, overlap, accents, short replies and the
@@ -55,6 +57,9 @@ that cover most stages are:
 - Cleaning noisy input: [[category:Speech enhancement, isolation and echo cancellation]]
 - Orchestration and transport: [[category:Voice agent frameworks and pipeline orchestration]]
 - Serving behind one interface: [[category:Local speech servers and OpenAI-compatible audio APIs (Speaches, Wyoming, Kokoro-FastAPI, whisper.cpp server)]]
+- Captions and subtitles: [[category:Subtitle generation]] and [[category:Subtitle translation and matching]].
+- Command-style assistants that map speech to fixed actions: [[category:Rule and template intent engines for voice and command control (HassIL, Rhino grammars)]]
+  and [[category:Intent classification (voice assistants)]].
 
 ## 3. Choose parts for each stage
 
@@ -78,6 +83,9 @@ Examples from the catalog, to be checked on the official page before use:
   languages and voices on the official page against the job.
 - [[entry:Pipecat]] is listed as a voice agent framework under BSD-2-Clause. Consider a framework when the turn timing
   and interruption logic is more work than the models themselves.
+
+A single audio model can replace stages 4 to 8 of the chain. Compare it with the chain on the same recordings before
+choosing it. Candidates are in [[category:Small audio LLMs and speech-to-speech]].
 
 ## 4. Assemble the chain with timing
 
@@ -115,7 +123,9 @@ and notes that they vary.
 - **Listen to speech output.** A listening test with a short script that covers numbers, names and dates shows
   pronunciation faults that text checks cannot.
 - **Measure latency on the target machine**, with the models already loaded and a warm-up run discarded. First-run
-  timings mostly measure loading.
+  timings mostly measure loading. When a stage is slow, profile it with
+  [[category:System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)]] rather than guess.
+  Once the chain runs live, trace the timestamps of a failed reply with [[skill:troubleshoot-systems-and-logs]].
 
 ## 6. Keep the chain safe and honest
 
@@ -129,7 +139,7 @@ and notes that they vary.
 - **Voice-based abuse.** Calls and chat audio can carry scams or harassment; a moderation step may be needed in
   front of the pipeline, see [[category:Voice moderation and scam-call detection]].
 
-## Pitfalls
+## Common mistakes
 
 - A low average word error rate can hide a failure on short replies such as "yes" or "no", which carry most of the
   meaning in a conversation.
@@ -141,6 +151,7 @@ and notes that they vary.
 - A model that streams well may not be the most accurate for batch work, and the reverse is also true. Choose per mode.
 - Translation of names, numbers and product terms often needs a glossary and a check, not only a stronger model.
 - Reply audio that plays after the user has already spoken again sounds like a bug even when the system worked.
+- Testing only on clean studio audio. Noise, overlap and distant microphones change which stage fails first.
 
 ## Deliver
 
@@ -155,3 +166,6 @@ Give the asker:
 - what was checked (catalog fields, the memory and licence checks) and what was not (nothing was run on the asker's
   recordings, and no latency has been measured);
 - what the library does not cover, for example language coverage for a given dialect, or hosting for a phone app.
+
+The report layout is in [[skill:present-findings-and-reports]]. Work through
+[references/checklist.md](references/checklist.md) before reporting.

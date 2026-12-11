@@ -91,8 +91,8 @@ It grows with context length and with batch, so it is the term that surprises pe
    the device's memory in gigabytes and `runs_on`. The tool returns candidates whose footprints fit together.
 2. If nothing fits together, the answer is to run the models one at a time, to swap them, or to pick smaller ones.
    Say which.
-3. Restrict `licence_kinds` when the product cannot ship certain licences; the next skill covers that in depth,
-   [[skill:check-licences-for-deployment]].
+3. Restrict `licence_kinds` when the product cannot ship certain licences. [[skill:check-licences-for-deployment]]
+   covers the licence side in depth.
 
 ## 8. Find tools that read real sizes
 
@@ -116,13 +116,19 @@ number. Start here:
 A calculation is a plan. Before the device is bought or the product is shipped:
 
 1. Load the chosen model and runtime on the target device, with the planned precision and context.
-2. Run the worst case: the longest input, the longest output and the planned number of concurrent sessions.
-3. Record peak memory during that run, not the idle figure after loading. Compare it with the budget from step 5.
-4. Repeat once with the context at the maximum and a few sessions over the plan, to see how the failure looks.
-5. Write down the runtime version, the quantization, the context, the batch and the concurrency, so the result can be
+2. Check the device first. A faulty memory module or a throttling device gives crashes and slow runs that look like a
+   sizing failure; test memory, storage and temperature with the tools in
+   [[category:Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)]].
+3. Run the worst case: the longest input, the longest output and the planned number of concurrent sessions.
+4. Record peak memory during that run, not the idle figure after loading, with a profiler from
+   [[category:System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)]]. Compare it with
+   the budget from step 5.
+5. Repeat once with the context at the maximum and a few sessions over the plan, to see how the failure looks. If a run
+   fails, read the logs with [[skill:troubleshoot-systems-and-logs]] before changing the budget.
+6. Write down the runtime version, the quantization, the context, the batch and the concurrency, so the result can be
    reproduced. See [[skill:mlops-tracking-and-reproducibility]].
 
-## Pitfalls
+## Common mistakes
 
 - Counting only the weights. The cache, the buffers and the system share are often larger than the weights at long context.
 - Using download size as running size. Some runtimes keep extra copies, and a conversion step can need both files at once.
@@ -138,7 +144,8 @@ A calculation is a plan. Before the device is bought or the product is shipped:
 
 Report one table for the device: weights, KV cache at the planned context and concurrency, activations or training
 extras, the total, the headroom and the budget. For each model give the precision, the runtime, and the official page
-where the file size and hardware support were confirmed.
+where the file size and hardware support were confirmed. Lay the table out with
+[[skill:present-findings-and-reports]].
 
 Then say:
 
@@ -147,3 +154,5 @@ Then say:
 - which per-app or unified-memory limits were assumed and where they were confirmed;
 - the first test to run on the device, with the worst-case context and concurrency, and the peak memory to expect;
 - what the catalog does not cover, for example a device family or runtime that is not listed.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

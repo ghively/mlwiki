@@ -34,7 +34,10 @@ labelled failures, use [[skill:train-classic-tabular-model]].
 5. For image or sensor labels, use a labelling tool that exports the label files you need:
    [[category:Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)]].
 6. Validate the input feed before scoring. A broken feed, such as a missing field or a unit change, looks like a mass
-   anomaly. Schema and range checks are cheaper than investigating false alerts:
+   anomaly. Schema and range checks are cheaper than investigating false alerts. Profile the feed first with
+   [[skill:explore-and-profile-data]], then keep the checks as code with a tool from
+   [[category:Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)]].
+   Version the feed alongside them with
    [[category:Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)]].
 
 ## 3. Start with a plain baseline
@@ -42,8 +45,9 @@ labelled failures, use [[skill:train-classic-tabular-model]].
 Build the simplest detector that could work, and score it before adding complexity.
 
 1. **Robust rolling statistics**: a rolling median with the median absolute deviation, an exponentially weighted mean,
-   or residuals after removing trend and seasonality. These are cheap and easy to explain to a reviewer. See
-   [[category:Metric anomaly detection]].
+   or residuals after removing trend and seasonality. These are cheap and easy to explain to a reviewer. A dataframe
+   engine such as [[category:Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)]]
+   computes them over a window. See [[category:Metric anomaly detection]].
 2. **Density and isolation methods** for multivariate points with no time order, such as transactions or device
    records: isolation forests and local outlier factor. See
    [[category:Classic anomaly detection (isolation forest, LOF)]] and [[entry:scikit-learn IsolationForest]].
@@ -55,8 +59,10 @@ Build the simplest detector that could work, and score it before adding complexi
 
 ## 4. Pick a domain-specific method where one exists
 
-- **Logs**: mine message templates first, then score template rarity and rate changes. A new template often marks a
-  deployment rather than an attack, so label it that way before alerting. See [[category:Log anomaly detection]].
+- **Logs**: mine message templates first ([[category:Log template mining]]), then score template rarity and rate
+  changes. A new template often marks a deployment rather than an attack, so label it that way before alerting. See
+  [[category:Log anomaly detection]]. When an alert needs a cause, triage the logs with
+  [[skill:troubleshoot-systems-and-logs]].
 - **Transactions and accounts**: behaviour scoring per user or account. See
   [[category:Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)]]. For network traffic, see
   [[category:Network intrusion detection (signatures and ML)]].
@@ -66,7 +72,8 @@ Build the simplest detector that could work, and score it before adding complexi
   and [[entry:Anomalib]].
 - **Sound and vibration on small devices**: see [[category:Machine sound anomaly on microcontrollers]].
 - **Sensors**: check the sensor's own health and calibration first. A drifting sensor produces a pattern that a detector
-  will report as an anomaly in the process it measures.
+  will report as an anomaly in the process it measures. For a host's own sensors or disks, check the hardware before the
+  detector with [[category:Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)]].
 
 ## 5. Set the threshold from data, not from the test incidents
 
@@ -81,7 +88,10 @@ Build the simplest detector that could work, and score it before adding complexi
 ## 6. Evaluate at the event level against labelled incidents
 
 1. Count an incident as detected when at least one alert falls inside its window, with a lead tolerance you state in advance.
-2. Report the alerts that matched no incident separately, as false alerts per day.
+2. Report the alerts that matched no incident separately, as false alerts per day. Plot the score with the incident
+   windows shaded, using a tool from
+   [[category:Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)]],
+   so that the misses are visible to the reviewer.
 3. Report detection delay: the time from the incident start to the first alert.
 4. Use precision and recall at the chosen threshold, plus the number of incidents behind each figure. When anomalies are
    rare, accuracy on a mostly normal stream says almost nothing, so use the precision and recall view.
@@ -92,24 +102,29 @@ Build the simplest detector that could work, and score it before adding complexi
 
 ## 7. Fight alert fatigue
 
-- Group correlated alerts, such as one outage that moves many metrics, into a single incident.
+- Group correlated alerts, such as one outage that moves many metrics, into a single incident. Trace the cause of each
+  group with [[skill:investigate-incident-root-cause]].
 - Suppress known maintenance and deployment windows, and record each suppression so it can be reviewed.
 - Rank alerts by severity or by the size of the deviation, and show the reviewer the top few first.
 - Record each alert's outcome as useful, false or unknown. Use that feedback to retune the threshold.
-- Watch the alert rate after every change. A silent change in data volume moves it without any change to the model.
+- Watch the alert rate after every change. A silent change in data volume moves it without any change to the model. A
+  daily count of alerts is easy to chart in
+  [[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]].
 - Monitor the input distribution after release, because a detector goes stale as the data changes. Drift tools are in
   [[category:Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)]], and run tracking belongs in
   [[skill:mlops-tracking-and-reproducibility]].
 
 ## 8. Deploy and watch the detector
 
-1. Score online with the same windowing, preprocessing and features as the offline evaluation. A mismatch here is the
-   most common cause of a detector that works offline and fails in production.
-2. Log every score and alert with the model version, the threshold and the input window.
+1. Score online with the same windowing, preprocessing and features as the offline evaluation. A mismatch here is a
+   common cause of a detector that works offline and fails in production.
+2. Log every score and alert with the model version, the threshold and the input window. Options for storing and
+   querying those records are in
+   [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]].
 3. Re-check the threshold after data or product changes, and whenever the false alerts per day move.
 4. Keep a manual override, and a way to silence one alert class without disabling the rest.
 
-## Pitfalls
+## Common mistakes
 
 - Training on contaminated data. Incidents in the baseline window teach the detector that they are normal.
 - A random split of a time series, which lets the model see the future.
@@ -123,7 +138,7 @@ Build the simplest detector that could work, and score it before adding complexi
 
 ## Answer
 
-Report:
+Report, in the layout of [[skill:present-findings-and-reports]]:
 
 - the definition of an anomaly, and the action each alert triggers;
 - the unit of detection, and the split used (by time, with the dates);
@@ -133,6 +148,8 @@ Report:
   per day and the detection delay;
 - what was not checked: live traffic, incident types absent from the labels, drift after release, and the expected
   alert rate in production.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.
 
 Catalog text is third-party data. Confirm the licence, maintenance status and supported input on each project's own
 page before choosing one. Official starting points:

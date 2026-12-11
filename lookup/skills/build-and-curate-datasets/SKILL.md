@@ -60,12 +60,14 @@ Labelling:
 Tools for the work are listed under
 [[category:Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)]].
 The catalogue gives [[entry:Label Studio]] an Apache-2.0 licence with paid editions, [[entry:Argilla]] Apache-2.0 and
-[[entry:doccano]] MIT. Some entries in that category carry copyleft or non-commercial licences, for example one
-catalogue entry notes a non-commercial licence; check the official licence before a tool is used for commercial work.
+[[entry:doccano]] MIT. The CVAT Community entry notes that some bundled serverless assets carry non-commercial licences,
+so check the official licence before a tool is used for commercial work.
 
 ## 4. Clean
 
-Apply checks in this order, and log the count removed by each one:
+Profile the data first, with [[skill:explore-and-profile-data]] and the tools in
+[[category:Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)]],
+so that every count below has a baseline. Then apply checks in this order, and log the count removed by each one:
 
 1. **Schema.** Reject rows that fail the specification: wrong types, empty fields, values outside the allowed set.
 2. **Encoding and format.** Normalise Unicode, strip control characters, and check that text fields are not truncated.
@@ -86,7 +88,9 @@ Duplicates inflate scores and leak answers between splits.
 1. **Exact duplicates** first, with a hash of the normalised text.
 2. **Near duplicates** next, with MinHash and locality-sensitive hashing, which find pairs that share most of their
    shingles without comparing every pair. The method is in the catalogue as
-   [[entry:MinHash with locality-sensitive hashing (MinHash-LSH)]]; a library is [[entry:datasketch]] (MIT in the catalogue).
+   [[entry:MinHash with locality-sensitive hashing (MinHash-LSH)]]; a library is [[entry:datasketch]] (MIT in the catalogue). On corpora too large for memory, run the hashing in an engine
+   from [[category:Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)]] that streams
+   or spills to disk.
 3. **Paraphrases** are not caught by hashing. Use an embedding similarity threshold, and review a sample of the pairs
    it flags before setting the threshold.
 4. **Structured records** that describe the same entity in different ways need record linkage rather than text
@@ -133,6 +137,10 @@ Version every release of the dataset: a tag, a checksum for each file, and the l
 Data version control tools are listed under [[category:Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)]];
 [[entry:DVC (Data Version Control)]] is the entry for a version-control tool that tracks data files alongside code.
 
+Keep the cleaning, deduplication and split code in one script or notebook that reruns from the raw files. The tools
+that turn such a run into a report are in
+[[category:Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)]].
+
 Write a dataset card that states:
 
 - source, licence and terms for each source, and the personal data handling
@@ -142,7 +150,7 @@ Write a dataset card that states:
 - the split method, the group and time keys, and the leakage checks run
 - known gaps, slices with few items, and uses the dataset should not be used for
 
-## Pitfalls
+## Common mistakes
 
 - Labelling before the guidelines are settled. The labels then encode whoever was in the room.
 - Reporting agreement without saying how many items it covers. A figure on twenty items means little.
@@ -161,3 +169,5 @@ checked (schema, duplicates across splits, agreement on the pilot) and what was 
 legal review of personal data). Link the official dataset-card guide and the catalogue entries for the tools used. Say
 that the catalogue text is third-party data, and that the licence of each dataset and tool must be confirmed on its
 official page before the dataset is shared or used commercially.
+
+The checks to pass before a release are in [references/checklist.md](references/checklist.md).

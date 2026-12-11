@@ -275,3 +275,102 @@ def stats(catalog):
                         | {"footprint_gb (neural models)": sum(blank(e, "footprint_gb") for e in neural)},
         "smallest_categories": sorted(((len(c.get("entries", [])), n) for cats in catalog.values() for n, c in cats.items()))[:10],
     }
+
+
+# ---------- playbooks: scenario stacks and report planning ----------
+
+PLAYBOOKS = ROOT / "lookup" / "playbooks.json"
+WORD = re.compile(r"[a-z0-9][a-z0-9/+-]*")
+
+
+def playbooks(path=None):
+    return json.loads(Path(path or PLAYBOOKS).read_text())
+
+
+def _has(text, phrase):
+    """A phrase as whole words, allowing common endings: "crash" matches "crashing", "spike" matches "spikes"."""
+    return re.search(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?:s|es|ing|ed|ly|y)?(?![a-z0-9])", text) is not None
+
+
+def match_playbooks(problem, book=None):
+    """Playbooks ranked by fit to a problem in plain words: trigger phrases count most, then shared words."""
+    book = book or playbooks()
+    text = problem.lower()
+    words = set(WORD.findall(text)) - {"the", "and", "for", "with", "why", "what", "how", "my", "our", "a", "is", "it", "to", "of", "in"}
+    ranked = []
+    for p in book["playbooks"]:
+        hits = [t for t in p["triggers"] if _has(text, t)]
+        overlap = words & set(WORD.findall((p["title"] + " " + p["when"]).lower()))
+        score = 3 * len(hits) + len(overlap)
+        if score:
+            ranked.append({"name": p["name"], "title": p["title"], "score": score, "matched": hits})
+    ranked.sort(key=lambda r: (-r["score"], r["name"]))
+    return ranked
+
+
+INTENT_WORDS = {
+    "anomaly": ["anomal", "outlier", "spike", "unusual", "abnormal", "suspicious", "glitch"],
+    "change-over-time": ["over time", "trend", "since", "daily", "weekly", "monthly", "history", "timeline", "when did",
+                         "this week", "this month", "last week", "last month", "per day", "per week", "grew",
+                         "slower", "faster", "rising", "falling", "increas", "decreas", "dropped", "got worse"],
+    "ranking": ["top ", "rank", "most", "least", "best", "worst", "biggest", "largest", "smallest",
+                "which ", "slowest", "fastest", "highest", "lowest"],
+    "distribution": ["distribution", "spread", "histogram", "range of values", "typical", "variance", "skew"],
+    "correlation": ["relationship", "correlat", " vs ", "versus", "affect", "related to", "depends on"],
+    "part-to-whole": ["share", "proportion", "breakdown", "composition", "percent of", "mix", "split by"],
+    "deviation": ["target", "expected", "budget", "above", "below", "deviation", "plan vs", "difference from"],
+    "flow": ["flow", "path", "journey", "funnel", "sankey", "route", "from one", "transitions"],
+    "spatial": ["map", "region", "country", "city", "where", "location", "geograph"],
+    "uncertainty": ["uncertain", "interval", "confidence", "forecast", "how sure", "error bars"],
+    "before-after": ["before", "after", "compare two", "change between", "then and now"],
+    "magnitude": ["how much", "how many", "total", "count", "amount", "compare"],
+}
+
+
+def infer_intents(question):
+    q = f" {question.lower()} "
+    found = [k for k, words in INTENT_WORDS.items() if any(w in q for w in words)]
+    return found or ["magnitude"]
+
+
+def plan_report(question, data_kind=None, audience="engineer", intents=None, book=None):
+    """Which charts, displays, outline and format suit a question, a kind of data and a reader."""
+    book = book or playbooks()
+    if audience not in book["audiences"]:
+        raise ValueError(f"audience must be one of {', '.join(book['audiences'])}")
+    if data_kind and data_kind not in book["data_kinds"]:
+        raise ValueError(f"data_kind must be one of {', '.join(book['data_kinds'])}")
+    bad = sorted(set(intents or []) - set(book["charts"]))
+    if bad:
+        raise ValueError(f"unknown intents {bad}; use any of {', '.join(book['charts'])}")
+    intents = intents or infer_intents(question)
+    present = next(p for p in book["playbooks"] if p["name"] == "present-findings")
+    return {"question": question, "intents": intents,
+            "charts": {i: book["charts"][i] for i in intents},
+            "displays_for_this_data": book["displays"].get(data_kind, []),
+            "outline": book["audiences"][audience], "audience": audience,
+            "formats": book["formats"], "pitfalls": present["pitfalls"],
+            "rules": ["Headline states the finding, not the topic.", "One chart per point; label it directly.",
+                      "Show uncertainty and the expected value next to anything flagged.",
+                      "Use colour-blind safe palettes and add alt text.", "Keep the code that made each figure with the report."],
+            "sources": book["chart_sources"]}
+
+
+def ordered_steps(playbook, data_kind=None, symptom=None):
+    """The steps that apply to this data kind; for a symptom the playbook lists, the most telling steps come first."""
+    steps = [s for s in playbook["steps"] if not data_kind or not s.get("data_kinds") or data_kind in s["data_kinds"]]
+    votes = {}
+    if symptom and playbook.get("symptoms"):
+        text = symptom.lower()
+        for key, ids in playbook["symptoms"].items():
+            if _has(text, key):            # every matching symptom votes; its own first step counts most
+                for rank, i in enumerate(ids):
+                    votes[i] = votes.get(i, 0) + 1 / (rank + 1)
+    first = sorted(votes, key=lambda i: -votes[i])
+    if not first:
+        return steps
+    head = steps[:1]   # the playbook's own first step (writing the symptom down) always leads
+    by_id = {s["id"]: s for s in steps}
+    lead = [by_id[i] for i in first if i in by_id and by_id[i] not in head]
+    rest = [s for s in steps if s not in head and s not in lead]
+    return head + lead + rest

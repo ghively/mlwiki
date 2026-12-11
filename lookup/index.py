@@ -36,7 +36,7 @@ VECTORS = ROOT / "lookup" / ".cache" / "vectors.db"   # embeddings kept by text,
 MODEL = "BAAI/bge-small-en-v1.5"
 BUILDING = threading.RLock()
 STALE = 3600   # seconds after which a temporary index is nobody's
-VERSION = "2"
+VERSION = "4"
 
 SCHEMA = """
 create table meta(k text primary key, v text);
@@ -75,8 +75,38 @@ MIN_MENTION = 6   # shorter entry names ("BERT", "SAM") are too often plain word
 
 
 def mention_index(names):
-    """name -> compiled pattern for exact, case-sensitive mentions with word edges."""
+    """name -> compiled pattern for a mention with word edges (names and text are both lower-cased)."""
     return {n: re.compile(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])") for n in names}
+
+
+# aliases too common in prose to mean a catalog item
+GENERIC = {"python", "models", "method", "methods", "library", "tools", "others", "similar", "agents", "server", "servers",
+           "memory", "search", "status", "testing", "classic", "official", "browser", "browsers", "plugins", "evaluation",
+           "general", "context", "prompts", "resources", "skills", "openai", "anthropic", "google", "microsoft", "routing",
+           "tracing", "logging", "guardrails", "workflows", "planning", "graphs", "summary", "default", "pattern", "patterns"}
+
+
+def mention_aliases(cats, by_name):
+    """lower-case alias -> category ids: the name, the name before its brackets, and each tool listed in the brackets."""
+    out = {}
+    for name, cid in cats.items():
+        short, _, rest = name.partition(" (")
+        names = {name} | ({short} if len(short.split()) >= 2 else set())
+        names |= {x.strip() for x in re.split(r"[,;/]| and ", rest.rstrip(")")) if proper(x.strip())}
+        for a in names:
+            a = a.strip().lower()
+            if len(a) >= MIN_MENTION and a not in GENERIC and not a.startswith(("e.g", "including", "plus ")):
+                out.setdefault(a, set()).add(cid)
+    return out
+
+
+def proper(name):
+    """Looks like a product or project name rather than a plain word: a capital or digit after the first letter, or
+    several words starting with capitals; not a shouted plain word such as ACCESS."""
+    if not name or (name.isupper() and name.isalpha()):
+        return False
+    words = name.split()
+    return bool(re.search(r"[A-Z0-9]", name[1:])) or (len(words) >= 2 and all(w[:1].isupper() for w in words))
 
 
 def graph_extras(db):
@@ -101,18 +131,23 @@ def graph_extras(db):
             for a in ids:
                 edges += [(f"entry:{a}", LINEAGE.get(rel, rel), f"entry:{b}") for b in repo_ids.get(other, []) if b != a]
     cats = {r["name"]: r["id"] for r in db.execute("select id, name from categories")}
-    cat_pat = mention_index(cats)
-    long_names = {n: ids[0] for n, ids in by_name.items() if len(n) >= MIN_MENTION and n not in cats}
-    ent_pat = mention_index(long_names)
+    category_aliases = mention_aliases(cats, by_name)
+    entry_aliases = {}
+    for n, ids in by_name.items():
+        for a in {n, n.split(" (")[0]}:
+            if len(a) >= MIN_MENTION and a.lower() not in GENERIC and proper(a):
+                entry_aliases.setdefault(a.lower(), ids[0])
+    patterns = mention_index(set(category_aliases) | set(entry_aliases))
     section_ids = {}
     for sid, s in enumerate(library.all_sections(), 1):
         db.execute("insert into sections values(?,?,?,?,?,?)", (sid, s["guide"], s["slug"], s["heading"], s["level"], s["text"]))
         db.execute("insert into section_text(rowid, heading, body) values(?,?,?)", (sid, s["heading"], s["text"]))
         section_ids[(s["guide"], s["slug"])] = sid
-        node, text = f"section:{sid}", s["heading"] + "\n" + s["text"]
+        node, text = f"section:{sid}", (s["heading"] + "\n" + s["text"]).lower()
         edges.append((node, "in_guide", f"guide:{s['guide']}"))
-        edges += [(node, "mentions", f"category:{c}") for n, c in cats.items() if n in text and cat_pat[n].search(text)]
-        edges += [(node, "mentions", f"entry:{i}") for n, i in long_names.items() if n in text and ent_pat[n].search(text)]
+        targets = {f"category:{c}" for a, cs in category_aliases.items() if a in text and patterns[a].search(text) for c in cs}
+        targets |= {f"entry:{i}" for a, i in entry_aliases.items() if a in text and patterns[a].search(text)}
+        edges += [(node, "mentions", dst) for dst in sorted(targets)]
     skill_ids = {}
     for kid, (name, sk) in enumerate(library.skills().items(), 1):
         db.execute("insert into skills values(?,?,?,?)", (kid, name, sk["description"], sk["body"]))

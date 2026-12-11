@@ -23,7 +23,7 @@ without asking each time.
 
 | Tool | What it answers |
 |---|---|
-| `find_models` | Which models or methods do this job, with memory, hardware and licence filters |
+| `find_models` | Which models or methods do this job, with memory, hardware, licence and kind filters (neural model, classic method, tool, ...) |
 | `search_library` | One question across entries, categories, guide sections and skills, the best few of each |
 | `related_models` | Everything on one entry, plus others in its category, from its maker, and its lineage |
 | `model_lineage` | Base model, fine-tunes, quantizations, adapters, merges and successor, from Hugging Face model cards |
@@ -44,6 +44,15 @@ without asking each time.
 | `fit_stack` | One pick per job so that the whole stack fits a memory budget, on chosen hardware and licence kinds |
 | `check_licences` | Each entry's licence sorted into permissive, copyleft, non-commercial, custom or gated, not applicable, unknown |
 
+**Diagnose, troubleshoot and present**
+
+| Tool | What it answers |
+|---|---|
+| `list_playbooks` | The playbooks for whole jobs (find anomalies, troubleshoot a computer, find a root cause, present findings, and more), best match first |
+| `recommend_stack` | A problem in plain words: the matching playbook's steps in order, each with why, how to check it, and the best catalog tools for it within your memory, hardware and licence limits |
+| `troubleshoot` | A computer or service symptom ("slow", "crashing", "no network"): the steps that tell most for that symptom first, with tools for each |
+| `plan_report` | What to show, for whom and in what form: chart types for each thing the question asks (change over time, ranking, anomaly...), what to avoid, an outline per audience and tools to build it |
+
 **Guides and skills**
 
 | Tool | What it answers |
@@ -52,15 +61,37 @@ without asking each time.
 | `read_skill_file` | A reference file inside a skill (paths cannot leave the skill's folder) |
 | `read_guide` | A guide's contents, or one chapter with its subsections |
 
-Resources: `skill://{name}`, `mlwiki://guide/{name}` and `mlwiki://category/{id}`, with completion of names and ids.
-Prompts: `design_pipeline(job)` and `use_skill(name, task)`.
+Resources: `skill://{name}`, `mlwiki://guide/{name}`, `mlwiki://category/{id}` and `mlwiki://playbook/{name}`, with
+completion of names, ids, data kinds and audiences.
+Prompts: `design_pipeline(job)`, `use_skill(name, task)`, `diagnose(problem, data_kind)` and `present_report(question, audience)`.
+
+## Playbooks: the right stack for the data and the question
+
+[playbooks.json](playbooks.json) holds twelve playbooks: find anomalies, diagnose data quality, troubleshoot a computer,
+investigate an incident's root cause, explain a metric change, monitor a model in production, debug a model, detect
+security threats, find patterns in events, present findings, audit an AI stack, and forecast and plan. Each is a list of
+steps, and each step names the catalog categories that do it, why it comes at that point, and how to check it worked.
+Steps can be limited to some kinds of data (tabular, time series, logs, traces, metrics, text, images, network, a whole
+system...), so the stack for a log file differs from the stack for a table. The troubleshooting playbook also maps
+symptoms to the steps that tell most (a crash starts with logs and hardware; slowness with resources and profiling).
+
+`recommend_stack` turns a playbook into tools: for each step it ranks that step's categories' entries by fit to the step,
+memory, hardware and licence, prefers the kind of tool the step needs (a packet capture tool, not a model, for reading
+traffic), and says which categories the library lacks. Nothing in a playbook comes from a benchmark: the order of steps
+follows common practice ([Google SRE monitoring](https://sre.google/sre-book/monitoring-distributed-systems/),
+[RED method](https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/),
+[blameless postmortems](https://sre.google/sre-book/postmortem-culture/)), and the chart advice follows
+[data-to-viz](https://www.data-to-viz.com/) and the [FT Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/).
+`tools/check_skills.py` checks that every category, skill and step a playbook names exists.
 
 ## Skills
 
-[skills/](skills/) holds 28 workflow skills in the Agent Skills format (a folder with a `SKILL.md`), covering choosing
+[skills/](skills/) holds 32 workflow skills in the Agent Skills format (a folder with a `SKILL.md`), covering choosing
 and sizing models, licences, fine-tuning, distillation, datasets, vision, tabular and time-series training, evaluation of
 LLMs, RAG, classic models and agents, serving, local and graph RAG, agents, MCP servers, front ends, back ends,
-guardrails, MLOps, speech, documents, media generation, edge deployment, anomaly detection and text mining.
+guardrails, MLOps, speech, documents, media generation, edge deployment, anomaly detection, text mining, data profiling,
+troubleshooting systems and logs, incident root cause, and presenting findings. Each has a `references/checklist.md`
+to tick off before calling the job done, served by `read_skill_file`.
 
 A skill links to the library with markers such as `[[category:Rerankers]]`, `[[entry:Silero VAD]]`,
 `[[guide:building-mcp-servers.md#...]]` and `[[skill:build-local-rag]]`. The server resolves them when it serves the
@@ -98,7 +129,7 @@ steps are offered as the `design_pipeline` prompt. This is an instruction to the
    | `licence_kind` | the licence text, sorted into six kinds | one per entry |
    | `finetune_of`, `quantized_of`, `adapter_of`, `merge_of`, `superseded_by` | base-model fields of Hugging Face model cards (`research/family.json`) | about 1,800 |
    | `also_in` | the same name listed in two categories | about 2,700 |
-   | `mentions` | a guide section naming a category or entry exactly | under 100 |
+   | `mentions` | a guide section naming a category or entry exactly (distinctive names only, so "static" or "legacy" do not count) | about 100 |
    | `uses` | a skill's `[[...]]` markers | a few hundred |
 
    `python3 lookup/index.py --no-vectors` prints the current counts.

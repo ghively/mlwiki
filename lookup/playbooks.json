@@ -1,0 +1,2000 @@
+{
+ "version": 1,
+ "data_kinds": {
+  "tabular": "rows and columns: spreadsheets, CSV, database tables",
+  "time-series": "values over time at a regular or irregular rate",
+  "metrics": "machine or service measurements: CPU, latency, request rates",
+  "logs": "lines of text written by programs and systems",
+  "traces": "timed spans of requests across services",
+  "events": "timestamped records of actions: clicks, orders, process steps",
+  "transactions": "payments, logins, account actions",
+  "text": "free text: tickets, reviews, messages",
+  "documents": "PDFs, scans and forms",
+  "images": "photos, scans, product or inspection images",
+  "audio": "recordings, machine sounds",
+  "network": "packets, flows, connection records",
+  "system": "a computer itself: processes, disks, memory, hardware",
+  "sensors": "device readings: temperature, vibration, telemetry",
+  "graph": "nodes and links: people, devices, dependencies",
+  "model-outputs": "predictions, scores and answers of an ML or LLM system"
+ },
+ "playbooks": [
+  {
+   "name": "find-anomalies",
+   "title": "Find anomalies or outliers in data",
+   "when": "Something looks unusual, or a stream must be watched for the unusual: odd rows, spikes, drops, strange log lines, defective items, suspicious transactions.",
+   "triggers": [
+    "anomaly",
+    "anomalies",
+    "outlier",
+    "outliers",
+    "unusual",
+    "weird",
+    "spike",
+    "drop",
+    "abnormal",
+    "strange",
+    "suspicious",
+    "defect",
+    "glitch",
+    "deviation"
+   ],
+   "skills": [
+    "anomaly-detection",
+    "explore-and-profile-data",
+    "present-findings-and-reports"
+   ],
+   "steps": [
+    {
+     "id": "load",
+     "do": "Load the data into a dataframe or embedded SQL engine and look at it.",
+     "why": "Most anomalies are found, or explained away, by sorting, grouping and counting before any model runs.",
+     "categories": [
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)"
+     ],
+     "query": "load query and aggregate a dataset locally",
+     "check": "Row counts, date ranges and units match what the owner expects.",
+     "prefer_kinds": [
+      "library"
+     ]
+    },
+    {
+     "id": "profile",
+     "do": "Profile every column: missing values, duplicates, ranges, category counts.",
+     "why": "Many 'anomalies' are data errors: a changed unit, a default value, a broken join.",
+     "categories": [
+      "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)",
+      "Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)"
+     ],
+     "query": "profile a dataset report missing values duplicates",
+     "check": "Every flagged issue is either fixed or written down as known.",
+     "prefer_kinds": [
+      "library",
+      "tool-app"
+     ],
+     "data_kinds": [
+      "tabular",
+      "events",
+      "transactions",
+      "sensors",
+      "time-series"
+     ]
+    },
+    {
+     "id": "baseline",
+     "do": "Set a simple statistical baseline: robust z-scores, percentiles or seasonal residuals.",
+     "why": "A baseline shows whether a model is needed at all, and gives the model something to beat.",
+     "categories": [
+      "Classic anomaly detection (isolation forest, LOF)",
+      "Classic statistical forecasting (ARIMA, ETS, Theta)"
+     ],
+     "query": "robust statistical outlier baseline z-score seasonal residual",
+     "check": "Baseline flags are reviewed by hand on a sample.",
+     "prefer_kinds": [
+      "classical-method",
+      "library"
+     ]
+    },
+    {
+     "id": "detect-tabular",
+     "do": "Score rows with an unsupervised detector, then rank by score.",
+     "why": "Isolation forests and local-density methods find rows unlike the rest without labels.",
+     "categories": [
+      "Classic anomaly detection (isolation forest, LOF)",
+      "Clustering and dimensionality reduction"
+     ],
+     "query": "isolation forest local outlier factor unsupervised tabular",
+     "check": "The top-ranked rows are read by a person who knows the data.",
+     "prefer_kinds": [
+      "library",
+      "classical-method"
+     ],
+     "data_kinds": [
+      "tabular",
+      "transactions",
+      "events"
+     ]
+    },
+    {
+     "id": "detect-time",
+     "do": "Detect spikes, dips and level shifts against seasonality; separate change points from one-off outliers.",
+     "why": "A time series has a rhythm: an anomaly is a break from the expected pattern, not just a large value.",
+     "categories": [
+      "Time-series anomaly, imputation and classification",
+      "Metric anomaly detection",
+      "Change-point detection (ruptures, BOCPD)"
+     ],
+     "query": "time series anomaly detection seasonality change point",
+     "check": "Flags line up with known events (deploys, holidays, outages).",
+     "prefer_kinds": [
+      "library",
+      "classical-method"
+     ],
+     "data_kinds": [
+      "time-series",
+      "metrics",
+      "sensors"
+     ]
+    },
+    {
+     "id": "detect-logs",
+     "do": "Group log lines into templates, then look for new templates and unusual template counts.",
+     "why": "Raw log lines are too varied to compare; templates turn them into countable events.",
+     "categories": [
+      "Log template mining",
+      "Log anomaly detection"
+     ],
+     "query": "log template mining parse log lines anomaly",
+     "check": "New or rare templates are read in full.",
+     "prefer_kinds": [
+      "library"
+     ],
+     "data_kinds": [
+      "logs"
+     ]
+    },
+    {
+     "id": "detect-images",
+     "do": "Train an anomaly model on normal images only, then score new images and show heat maps.",
+     "why": "Defects are rare and varied, so learning what normal looks like beats collecting every defect type.",
+     "categories": [
+      "Visual anomaly detection for industrial inspection (Anomalib: PatchCore, PaDiM, EfficientAD, WinCLIP)"
+     ],
+     "query": "visual anomaly detection normal images heat map",
+     "check": "Heat maps point at the actual defect, not the background.",
+     "prefer_kinds": [
+      "library",
+      "neural-model"
+     ],
+     "data_kinds": [
+      "images"
+     ]
+    },
+    {
+     "id": "detect-audio",
+     "do": "Learn the normal sound of a machine and score departures from it.",
+     "why": "Machine faults often change sound before they show in other readings.",
+     "categories": [
+      "Machine sound anomaly on microcontrollers"
+     ],
+     "query": "machine sound anomaly detection",
+     "check": "A recording of a known fault is flagged.",
+     "data_kinds": [
+      "audio"
+     ]
+    },
+    {
+     "id": "detect-sensors",
+     "do": "Filter noisy readings and compare them with the expected state; track degradation over time.",
+     "why": "Sensor noise hides small drifts; a filter or a degradation model separates them.",
+     "categories": [
+      "Kalman filters and state estimation",
+      "Predictive maintenance and remaining-useful-life estimation",
+      "Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)"
+     ],
+     "query": "sensor anomaly state estimation degradation",
+     "check": "Known sensor faults are flagged and normal noise is not.",
+     "data_kinds": [
+      "sensors"
+     ]
+    },
+    {
+     "id": "detect-transactions",
+     "do": "Score accounts and actions for abuse with behaviour features and rules.",
+     "why": "Fraud is adversarial: combine rules for known patterns with anomaly scores for new ones.",
+     "categories": [
+      "Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)",
+      "Classic anomaly detection (isolation forest, LOF)"
+     ],
+     "query": "fraud account abuse anomaly scoring rules",
+     "check": "Known fraud cases score high; a sample of high scores is reviewed.",
+     "data_kinds": [
+      "transactions"
+     ]
+    },
+    {
+     "id": "detect-network",
+     "do": "Turn traffic into flows and check them against signatures and anomaly models.",
+     "why": "Flows summarise packets into comparable records.",
+     "categories": [
+      "Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)",
+      "Network intrusion detection (signatures and ML)"
+     ],
+     "query": "network flow anomaly intrusion detection",
+     "check": "Known-good traffic is not flagged; a test scan is.",
+     "data_kinds": [
+      "network"
+     ]
+    },
+    {
+     "id": "detect-outputs",
+     "do": "Watch model inputs and outputs for drift and for answers that do not match their sources.",
+     "why": "A model can fail quietly when its inputs change.",
+     "categories": [
+      "Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)",
+      "Hallucination and grounding checks"
+     ],
+     "query": "model output drift monitoring grounding",
+     "check": "Drift alerts fire on a deliberately shifted sample.",
+     "data_kinds": [
+      "model-outputs"
+     ]
+    },
+    {
+     "id": "explain",
+     "do": "For each confirmed anomaly, find what is different: which columns, which segment, what changed just before.",
+     "why": "A flagged row is only useful once someone can say why it is unusual.",
+     "categories": [
+      "Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)",
+      "Change-point detection (ruptures, BOCPD)"
+     ],
+     "query": "explain anomaly feature attribution",
+     "check": "Each explanation is checked against the raw data."
+    },
+    {
+     "id": "tune",
+     "do": "Set the alert threshold from the cost of a miss and the cost of a false alarm; measure on labelled cases.",
+     "why": "Too many alerts get ignored; too few miss the problem.",
+     "categories": [
+      "Conformal prediction and calibrated uncertainty (MAPIE, crepes)"
+     ],
+     "query": "threshold calibration false alarm rate",
+     "check": "Precision on the top alerts and recall on known incidents are measured."
+    },
+    {
+     "id": "report",
+     "do": "Present the anomalies: series with flagged points and expected bands, a ranked table, and the explanation of each.",
+     "why": "People act on anomalies they can see in context.",
+     "categories": [
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)",
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)"
+     ],
+     "query": "plot anomalies time series flagged points",
+     "check": "A reader who did not do the analysis can find the biggest anomaly in under a minute.",
+     "prefer_kinds": [
+      "library",
+      "tool-app"
+     ]
+    }
+   ],
+   "pitfalls": [
+    "Calling a data error an anomaly: profile first.",
+    "One global threshold for data with daily or weekly cycles.",
+    "Tuning on the same incidents used to report success.",
+    "Alerting on every flag: rank, group and deduplicate first."
+   ],
+   "report": {
+    "intents": [
+     "anomaly",
+     "distribution",
+     "change-over-time"
+    ],
+    "audience": "engineer"
+   }
+  },
+  {
+   "name": "diagnose-data-quality",
+   "title": "Diagnose data quality problems",
+   "when": "Results look wrong, a model got worse, or a new dataset arrived: check whether the data itself is the problem.",
+   "triggers": [
+    "data quality",
+    "dirty",
+    "missing",
+    "duplicates",
+    "duplicate",
+    "messy",
+    "clean",
+    "validate",
+    "validation",
+    "schema",
+    "nulls",
+    "inconsistent",
+    "wrong data",
+    "label errors",
+    "mislabeled"
+   ],
+   "skills": [
+    "explore-and-profile-data",
+    "build-and-curate-datasets",
+    "evaluate-classic-ml"
+   ],
+   "steps": [
+    {
+     "id": "load",
+     "do": "Load the data with types declared, not guessed.",
+     "why": "Type guessing hides problems: numbers stored as text, dates in two formats.",
+     "categories": [
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)"
+     ],
+     "query": "load typed dataframe sql",
+     "check": "Every column has the intended type.",
+     "prefer_kinds": [
+      "library"
+     ]
+    },
+    {
+     "id": "profile",
+     "do": "Run a profiling report: distributions, missing values, duplicates, correlations, constant columns.",
+     "why": "One report surfaces most problems at once.",
+     "categories": [
+      "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)"
+     ],
+     "query": "data profiling report",
+     "check": "Each warning in the report has an owner and a decision.",
+     "prefer_kinds": [
+      "library",
+      "tool-app"
+     ]
+    },
+    {
+     "id": "rules",
+     "do": "Write the expectations as tests: allowed ranges, uniqueness, referential integrity, freshness.",
+     "why": "Rules that run on every new batch catch the same problem next time.",
+     "categories": [
+      "Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)",
+      "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)"
+     ],
+     "query": "data validation rules expectations schema tests",
+     "check": "The tests fail on a deliberately broken batch."
+    },
+    {
+     "id": "duplicates",
+     "do": "Find duplicate and near-duplicate records, including the same entity under different spellings.",
+     "why": "Duplicates inflate counts and leak between train and test sets.",
+     "categories": [
+      "Record linkage and entity resolution (Splink, dedupe, recordlinkage)",
+      "Fuzzy string matching and text clean-up utilities",
+      "Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)"
+     ],
+     "query": "deduplicate records entity resolution fuzzy matching",
+     "check": "A labelled sample of matched pairs is mostly correct."
+    },
+    {
+     "id": "labels",
+     "do": "Look for likely label errors and ambiguous examples in labelled data.",
+     "why": "Label noise caps what any model can learn.",
+     "categories": [
+      "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)",
+      "Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)"
+     ],
+     "query": "find label errors noisy labels",
+     "check": "A sample of flagged labels is re-labelled by a person.",
+     "data_kinds": [
+      "tabular",
+      "text",
+      "images",
+      "audio"
+     ]
+    },
+    {
+     "id": "shift",
+     "do": "Compare the new data with the old: distributions per column and per segment.",
+     "why": "Data that changed is the usual reason a working model stops working.",
+     "categories": [
+      "Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)"
+     ],
+     "query": "data drift comparison distributions",
+     "check": "Drift scores are read next to the business change that might explain them."
+    },
+    {
+     "id": "text",
+     "do": "For text and scanned documents, check encoding, language, OCR quality and personal data.",
+     "why": "Text problems are invisible in summary statistics.",
+     "categories": [
+      "OCR quality estimation and post-correction",
+      "PII detection and scrubbing",
+      "Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)"
+     ],
+     "query": "text quality ocr quality pii",
+     "check": "A sample is read in full.",
+     "data_kinds": [
+      "text",
+      "documents"
+     ]
+    },
+    {
+     "id": "report",
+     "do": "Write a data-quality report: each issue, how many rows, impact, fix, and the test that now guards it.",
+     "why": "A list of issues without impact does not get fixed.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "data quality report notebook",
+     "check": "The report states which issues are fixed and which are accepted."
+    }
+   ],
+   "pitfalls": [
+    "Dropping rows with missing values without checking whether they are missing for a reason.",
+    "Deduplicating after the train/test split.",
+    "Fixing data by hand with no record of the change."
+   ],
+   "report": {
+    "intents": [
+     "distribution",
+     "ranking",
+     "part-to-whole"
+    ],
+    "audience": "analyst"
+   }
+  },
+  {
+   "name": "troubleshoot-computer",
+   "title": "Troubleshoot a slow, crashing or misbehaving computer or service",
+   "when": "A machine or service is slow, out of memory, out of disk, crashing, overheating, or the network is flaky.",
+   "triggers": [
+    "slow",
+    "slowness",
+    "crash",
+    "crashing",
+    "freeze",
+    "hang",
+    "hangs",
+    "lag",
+    "computer",
+    "server",
+    "laptop",
+    "pc",
+    "cpu",
+    "memory",
+    "ram",
+    "disk",
+    "overheating",
+    "fan",
+    "boot",
+    "service down",
+    "outage",
+    "troubleshoot",
+    "troubleshooting",
+    "not responding",
+    "high load",
+    "gpu"
+   ],
+   "skills": [
+    "troubleshoot-systems-and-logs",
+    "investigate-incident-root-cause"
+   ],
+   "steps": [
+    {
+     "id": "symptom",
+     "do": "Write down the symptom precisely: what, since when, how often, what changed just before.",
+     "why": "Most problems follow a change: an update, a new workload, a full disk.",
+     "categories": [
+      "Config drift detection",
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)"
+     ],
+     "query": "what changed configuration drift",
+     "check": "There is a timeline with the first bad moment on it."
+    },
+    {
+     "id": "resources",
+     "do": "Check each resource for utilization, saturation and errors: CPU, memory, disk, network, GPU.",
+     "why": "Checking every resource the same way stops the search from following a hunch.",
+     "categories": [
+      "System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)",
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)"
+     ],
+     "query": "cpu memory disk utilization saturation errors",
+     "check": "Each resource has a reading, including the ones that look fine.",
+     "prefer_kinds": [
+      "tool-app"
+     ]
+    },
+    {
+     "id": "process",
+     "do": "Find which process uses the resource, then where inside it the time or memory goes.",
+     "why": "A profile of the busy process shows the hot function or the blocking call.",
+     "categories": [
+      "System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)"
+     ],
+     "query": "profile process cpu time system calls",
+     "check": "The finding is reproduced: the hot path appears again under load."
+    },
+    {
+     "id": "logs",
+     "do": "Read the system and application logs around the first bad moment; group them into templates.",
+     "why": "Errors often appear in logs well before the symptom.",
+     "categories": [
+      "Log template mining",
+      "Log anomaly detection",
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)"
+     ],
+     "query": "system logs errors around incident",
+     "check": "Every error template near the first bad moment is explained or dismissed."
+    },
+    {
+     "id": "network",
+     "do": "Check the path, latency, loss and throughput, and what is listening.",
+     "why": "A slow service is often a slow dependency or a lossy link.",
+     "categories": [
+      "Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)"
+     ],
+     "query": "network latency packet loss throughput",
+     "check": "The test is repeated from a second machine.",
+     "prefer_kinds": [
+      "tool-app"
+     ],
+     "data_kinds": [
+      "network",
+      "system"
+     ]
+    },
+    {
+     "id": "hardware",
+     "do": "Rule out hardware: disk health, memory errors, temperatures, power and stability under load.",
+     "why": "Intermittent crashes with no software pattern are often hardware.",
+     "categories": [
+      "Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)"
+     ],
+     "query": "disk health memory test temperature",
+     "check": "Hardware checks are run before replacing software.",
+     "prefer_kinds": [
+      "tool-app"
+     ],
+     "data_kinds": [
+      "system",
+      "sensors"
+     ]
+    },
+    {
+     "id": "anomaly",
+     "do": "If metrics are collected, let a detector point at what changed and when.",
+     "why": "On many signals at once, a detector finds the first one that moved.",
+     "categories": [
+      "Metric anomaly detection",
+      "Change-point detection (ruptures, BOCPD)",
+      "AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)"
+     ],
+     "query": "metric anomaly change point root cause",
+     "check": "The first signal that moved is consistent with the timeline.",
+     "data_kinds": [
+      "metrics",
+      "logs",
+      "traces",
+      "system"
+     ]
+    },
+    {
+     "id": "assist",
+     "do": "Optionally let an AI assistant gather evidence from logs and metrics with read-only access.",
+     "why": "An assistant can collect and summarise evidence fast; it must not change the system.",
+     "categories": [
+      "AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)",
+      "Shell-command risk classification"
+     ],
+     "query": "ai incident triage read-only",
+     "check": "Every claim in its summary is traced to a log line or metric."
+    },
+    {
+     "id": "fix",
+     "do": "Change one thing, measure again, and record what changed.",
+     "why": "Changing several things at once leaves the cause unknown.",
+     "categories": [
+      "Config drift detection"
+     ],
+     "query": "configuration change record",
+     "check": "The symptom is gone under the same load that caused it."
+    },
+    {
+     "id": "report",
+     "do": "Write the timeline, evidence, cause, fix and the alert that would catch it next time.",
+     "why": "The next person to see the symptom starts from the answer.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)",
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "incident report timeline",
+     "check": "Someone else can follow the evidence to the cause."
+    }
+   ],
+   "symptoms": {
+    "slow": [
+     "resources",
+     "process",
+     "network",
+     "logs"
+    ],
+    "high cpu": [
+     "resources",
+     "process"
+    ],
+    "out of memory": [
+     "resources",
+     "process",
+     "logs"
+    ],
+    "disk full": [
+     "resources",
+     "logs"
+    ],
+    "disk errors": [
+     "hardware",
+     "logs"
+    ],
+    "crash": [
+     "logs",
+     "hardware",
+     "process"
+    ],
+    "freeze": [
+     "hardware",
+     "logs",
+     "resources"
+    ],
+    "network": [
+     "network",
+     "logs"
+    ],
+    "overheating": [
+     "hardware",
+     "resources"
+    ],
+    "fan": [
+     "hardware",
+     "resources"
+    ],
+    "hot": [
+     "hardware",
+     "resources"
+    ],
+    "thermal": [
+     "hardware",
+     "resources"
+    ],
+    "lag": [
+     "resources",
+     "process",
+     "network",
+     "logs"
+    ],
+    "sluggish": [
+     "resources",
+     "process",
+     "logs"
+    ],
+    "hang": [
+     "hardware",
+     "logs",
+     "resources"
+    ],
+    "not responding": [
+     "resources",
+     "process",
+     "logs"
+    ],
+    "kernel panic": [
+     "logs",
+     "hardware"
+    ],
+    "blue screen": [
+     "logs",
+     "hardware"
+    ],
+    "reboot": [
+     "logs",
+     "hardware"
+    ],
+    "memory leak": [
+     "resources",
+     "process"
+    ],
+    "swap": [
+     "resources",
+     "process"
+    ],
+    "no space": [
+     "resources",
+     "logs"
+    ],
+    "wifi": [
+     "network",
+     "logs"
+    ],
+    "dns": [
+     "network",
+     "logs"
+    ],
+    "packet loss": [
+     "network",
+     "hardware"
+    ],
+    "boot": [
+     "logs",
+     "hardware"
+    ],
+    "gpu": [
+     "resources",
+     "hardware",
+     "logs"
+    ],
+    "service down": [
+     "logs",
+     "anomaly",
+     "network",
+     "resources"
+    ],
+    "after update": [
+     "symptom",
+     "logs",
+     "fix"
+    ]
+   },
+   "pitfalls": [
+    "Restarting before collecting evidence.",
+    "Reading only the logs of the service that failed, not its dependencies.",
+    "Giving an AI assistant write access to a broken system.",
+    "Treating a correlation in metrics as the cause."
+   ],
+   "report": {
+    "intents": [
+     "change-over-time",
+     "anomaly",
+     "ranking"
+    ],
+    "audience": "engineer"
+   },
+   "sources": [
+    "https://sre.google/sre-book/monitoring-distributed-systems/",
+    "https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/"
+   ]
+  },
+  {
+   "name": "investigate-incident-root-cause",
+   "title": "Find the root cause of an incident or a sudden change",
+   "when": "An outage, an error spike or a metric jump happened and the team needs to know why.",
+   "triggers": [
+    "root cause",
+    "rca",
+    "incident",
+    "outage",
+    "postmortem",
+    "post-mortem",
+    "why did",
+    "cause",
+    "broke",
+    "regression",
+    "alert",
+    "alerts",
+    "pager"
+   ],
+   "skills": [
+    "investigate-incident-root-cause",
+    "troubleshoot-systems-and-logs"
+   ],
+   "steps": [
+    {
+     "id": "timeline",
+     "do": "Build a timeline: first alert, first user report, deploys, config changes, traffic changes.",
+     "why": "The cause comes before the effect; a timeline rules most candidates out.",
+     "categories": [
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)",
+      "Config drift detection"
+     ],
+     "query": "incident timeline deploys config changes",
+     "check": "Every event on it has a source."
+    },
+    {
+     "id": "signals",
+     "do": "Collect the service's golden signals (latency, traffic, errors, saturation) and its dependencies'.",
+     "why": "A standard set of signals keeps the search from following only the loudest alert.",
+     "categories": [
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)"
+     ],
+     "query": "latency traffic errors saturation metrics",
+     "check": "Signals exist for every service on the request path."
+    },
+    {
+     "id": "first-change",
+     "do": "Find which signal changed first and when, with change-point and anomaly detection.",
+     "why": "The earliest change is the best lead.",
+     "categories": [
+      "Change-point detection (ruptures, BOCPD)",
+      "Metric anomaly detection",
+      "Time-series anomaly, imputation and classification"
+     ],
+     "query": "change point detection first signal",
+     "check": "The change point agrees with the raw plot."
+    },
+    {
+     "id": "logs-traces",
+     "do": "Group logs into templates and follow slow or failed traces to the span where time or errors start.",
+     "why": "Traces show where on the request path the problem enters.",
+     "categories": [
+      "Log template mining",
+      "Log anomaly detection",
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)"
+     ],
+     "query": "trace logs errors span",
+     "check": "The failing span is in a service whose signal changed first."
+    },
+    {
+     "id": "attribute",
+     "do": "Attribute the change to causes over a dependency graph or with statistical root-cause methods.",
+     "why": "With many services, attribution narrows the list faster than reading dashboards.",
+     "categories": [
+      "AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)",
+      "Causal discovery: learning cause-and-effect graphs from data",
+      "Causal inference and uplift modelling (EconML, DoWhy, CausalML)"
+     ],
+     "query": "root cause attribution causal graph",
+     "check": "The attributed cause is checked against the timeline and the code change."
+    },
+    {
+     "id": "assist",
+     "do": "Optionally use an AI triage agent, read-only, to gather and summarise evidence.",
+     "why": "Speeds evidence gathering; does not replace checking.",
+     "categories": [
+      "AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)",
+      "General-purpose small chat and reasoning LLMs (1-14B)"
+     ],
+     "query": "ai root cause analysis agent",
+     "check": "Each claim links to evidence."
+    },
+    {
+     "id": "confirm",
+     "do": "Confirm the cause: reproduce it, or show the fix removes it.",
+     "why": "An unconfirmed cause is a hypothesis.",
+     "categories": [
+      "Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)"
+     ],
+     "query": "confirm cause before after comparison",
+     "check": "The fix is measured against the same signals."
+    },
+    {
+     "id": "report",
+     "do": "Write a blameless postmortem: impact, timeline, cause, contributing factors, actions.",
+     "why": "A postmortem turns one incident into fewer future ones.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "postmortem report",
+     "check": "Every action has an owner and a date."
+    }
+   ],
+   "pitfalls": [
+    "Stopping at the first plausible cause.",
+    "Blaming a person instead of the process that let the change through.",
+    "Confusing the trigger with the root cause."
+   ],
+   "report": {
+    "intents": [
+     "change-over-time",
+     "flow",
+     "deviation"
+    ],
+    "audience": "engineer"
+   },
+   "sources": [
+    "https://sre.google/sre-book/postmortem-culture/",
+    "https://sre.google/sre-book/monitoring-distributed-systems/"
+   ]
+  },
+  {
+   "name": "explain-a-metric-change",
+   "title": "Explain why a business or product metric changed",
+   "when": "A KPI moved (sales, sign-ups, churn, conversion) and someone asks why, or whether a change caused it.",
+   "triggers": [
+    "kpi",
+    "metric changed",
+    "sales dropped",
+    "conversion",
+    "churn",
+    "signups",
+    "revenue",
+    "why did",
+    "impact",
+    "a/b",
+    "experiment",
+    "uplift",
+    "campaign"
+   ],
+   "skills": [
+    "explore-and-profile-data",
+    "present-findings-and-reports",
+    "time-series-forecasting"
+   ],
+   "steps": [
+    {
+     "id": "verify",
+     "do": "Check the metric is real: definition, data freshness, tracking changes, duplicates.",
+     "why": "Many metric changes are measurement changes.",
+     "categories": [
+      "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)",
+      "Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)",
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)"
+     ],
+     "query": "check metric definition tracking data",
+     "check": "The metric is recomputed from raw data."
+    },
+    {
+     "id": "when",
+     "do": "Find when it changed with change-point detection against seasonality.",
+     "why": "Pinning the date points at candidate causes.",
+     "categories": [
+      "Change-point detection (ruptures, BOCPD)",
+      "Classic statistical forecasting (ARIMA, ETS, Theta)"
+     ],
+     "query": "change point seasonality kpi",
+     "check": "The change date survives a different method."
+    },
+    {
+     "id": "where",
+     "do": "Break the change down by segment (region, channel, device, product) to see where it sits.",
+     "why": "A total that moves is usually one segment that moved.",
+     "categories": [
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)",
+      "Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)",
+      "Clustering and dimensionality reduction"
+     ],
+     "query": "segment drill down decomposition",
+     "check": "Segment changes add up to the total change."
+    },
+    {
+     "id": "expected",
+     "do": "Compare with what was expected: a forecast or a synthetic control built from unaffected series.",
+     "why": "A change is only surprising relative to an expectation.",
+     "categories": [
+      "Classic statistical forecasting (ARIMA, ETS, Theta)",
+      "Time-series foundation models (zero-shot forecasting)",
+      "Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)"
+     ],
+     "query": "forecast counterfactual synthetic control",
+     "check": "The counterfactual fits the period before the change."
+    },
+    {
+     "id": "cause",
+     "do": "Estimate the effect of the suspected cause with a quasi-experiment or causal model, stating assumptions.",
+     "why": "Correlation in a dashboard is not an effect.",
+     "categories": [
+      "Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)",
+      "Causal inference and uplift modelling (EconML, DoWhy, CausalML)",
+      "Causal discovery: learning cause-and-effect graphs from data"
+     ],
+     "query": "causal effect estimate quasi experiment",
+     "check": "A placebo test (a fake date or an unaffected segment) shows no effect."
+    },
+    {
+     "id": "report",
+     "do": "Show the change, where it sits, the expected line and the estimated effect with uncertainty.",
+     "why": "Decision makers need size and confidence.",
+     "categories": [
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)",
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)"
+     ],
+     "query": "report metric change chart",
+     "check": "The main chart answers the question without the text."
+    }
+   ],
+   "pitfalls": [
+    "Reading a weekly cycle as a trend.",
+    "Mix shift: every segment flat, total down.",
+    "Claiming cause from a before-and-after comparison alone."
+   ],
+   "report": {
+    "intents": [
+     "change-over-time",
+     "deviation",
+     "part-to-whole",
+     "uncertainty"
+    ],
+    "audience": "executive"
+   }
+  },
+  {
+   "name": "monitor-model-in-production",
+   "title": "Monitor an ML or LLM system in production",
+   "when": "A model is live and its owners need to know when it degrades, drifts or misbehaves.",
+   "triggers": [
+    "monitor",
+    "monitoring",
+    "production",
+    "drift",
+    "degrade",
+    "degraded",
+    "model got worse",
+    "observability",
+    "llm app",
+    "tracing"
+   ],
+   "skills": [
+    "mlops-tracking-and-reproducibility",
+    "evaluate-llm-and-rag",
+    "evaluate-classic-ml"
+   ],
+   "steps": [
+    {
+     "id": "log",
+     "do": "Log inputs, outputs, versions and latency for every request, with personal data removed.",
+     "why": "Nothing can be diagnosed that was not recorded.",
+     "categories": [
+      "LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)",
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)",
+      "PII detection and scrubbing"
+     ],
+     "query": "log model requests tracing",
+     "check": "A single bad answer can be traced to its inputs and versions."
+    },
+    {
+     "id": "data",
+     "do": "Check incoming data against the training data: schema, ranges, distributions.",
+     "why": "Input drift precedes accuracy loss.",
+     "categories": [
+      "Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)",
+      "Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)"
+     ],
+     "query": "input data drift schema checks",
+     "check": "A shifted test batch triggers the check."
+    },
+    {
+     "id": "quality",
+     "do": "Estimate quality without labels where possible, and with delayed labels where available.",
+     "why": "Labels often arrive late.",
+     "categories": [
+      "Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)",
+      "Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)",
+      "Hallucination and grounding checks"
+     ],
+     "query": "performance estimation without labels evaluation",
+     "check": "Estimated and actual quality are compared when labels arrive."
+    },
+    {
+     "id": "safety",
+     "do": "For LLM systems, screen inputs and outputs for injection, unsafe content and unsupported claims.",
+     "why": "LLM failures are often content failures.",
+     "categories": [
+      "Prompt-injection detection",
+      "Safety and content-moderation guards",
+      "Hallucination and grounding checks"
+     ],
+     "query": "llm guardrails monitoring",
+     "check": "Red-team prompts are caught.",
+     "data_kinds": [
+      "model-outputs",
+      "text"
+     ]
+    },
+    {
+     "id": "alert",
+     "do": "Alert on a few signals with thresholds tied to impact; send everything else to a dashboard.",
+     "why": "Alert fatigue kills monitoring.",
+     "categories": [
+      "Metric anomaly detection",
+      "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)",
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)"
+     ],
+     "query": "alerting dashboards model metrics",
+     "check": "Each alert has a runbook entry."
+    },
+    {
+     "id": "report",
+     "do": "Review weekly: drift, quality, incidents, retraining decisions.",
+     "why": "Trends show what single alerts miss.",
+     "categories": [
+      "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)",
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "model monitoring report dashboard",
+     "check": "Decisions are recorded with the evidence."
+    }
+   ],
+   "pitfalls": [
+    "Monitoring only latency and uptime.",
+    "Drift alerts on every feature with no impact estimate.",
+    "Logging personal data without need."
+   ],
+   "report": {
+    "intents": [
+     "change-over-time",
+     "distribution",
+     "deviation"
+    ],
+    "audience": "engineer"
+   }
+  },
+  {
+   "name": "debug-a-model",
+   "title": "Debug a model that performs badly",
+   "when": "A classifier, regressor, forecaster or LLM pipeline gives poor or uneven results and the cause is unknown.",
+   "triggers": [
+    "model is bad",
+    "poor accuracy",
+    "debug model",
+    "error analysis",
+    "underfitting",
+    "overfitting",
+    "why wrong",
+    "misclassified",
+    "bias",
+    "fairness"
+   ],
+   "skills": [
+    "evaluate-classic-ml",
+    "evaluate-llm-and-rag",
+    "train-classic-tabular-model"
+   ],
+   "steps": [
+    {
+     "id": "data",
+     "do": "Rule out data problems first: leakage, duplicates across splits, label noise, shifted test data.",
+     "why": "Most model bugs are data bugs.",
+     "categories": [
+      "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)",
+      "Record linkage and entity resolution (Splink, dedupe, recordlinkage)",
+      "Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)"
+     ],
+     "query": "data leakage duplicates label noise",
+     "check": "Train and test sets share no entities that they should not."
+    },
+    {
+     "id": "baseline",
+     "do": "Compare with a trivial baseline and a simple model.",
+     "why": "A complex model that barely beats a baseline is the finding.",
+     "categories": [
+      "General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)",
+      "Gradient-boosted trees for tables"
+     ],
+     "query": "simple baseline model comparison",
+     "check": "Baseline scores are on the same split and metric."
+    },
+    {
+     "id": "slices",
+     "do": "Break errors down by slice: segment, input length, class, time.",
+     "why": "Average scores hide where the model fails.",
+     "categories": [
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)",
+      "Clustering and dimensionality reduction"
+     ],
+     "query": "error analysis slices",
+     "check": "The worst slices are read example by example."
+    },
+    {
+     "id": "explain",
+     "do": "Explain predictions globally and for wrong cases.",
+     "why": "Explanations reveal shortcuts and leaked features.",
+     "categories": [
+      "Model explanation and interpretable models (SHAP, EBM, imodels, pyGAM)"
+     ],
+     "query": "feature importance explanation shap",
+     "check": "A suspicious feature is removed and the model retrained."
+    },
+    {
+     "id": "calibrate",
+     "do": "Check calibration and uncertainty: do scores mean what they say?",
+     "why": "Decisions use scores, not labels.",
+     "categories": [
+      "Conformal prediction and calibrated uncertainty (MAPIE, crepes)"
+     ],
+     "query": "calibration reliability uncertainty",
+     "check": "A reliability plot is close to the diagonal or corrected."
+    },
+    {
+     "id": "llm",
+     "do": "For LLM pipelines, trace each step and evaluate retrieval and generation separately.",
+     "why": "A wrong answer can come from search, prompt or model.",
+     "categories": [
+      "LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)",
+      "Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)",
+      "Hallucination and grounding checks"
+     ],
+     "query": "trace llm pipeline evaluate retrieval generation",
+     "check": "Each failure is assigned to one step.",
+     "data_kinds": [
+      "model-outputs",
+      "text"
+     ]
+    },
+    {
+     "id": "report",
+     "do": "Report: where it fails, why, what was tried, what changed the score.",
+     "why": "Debugging results guide the next training run.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "model error analysis report",
+     "check": "Each claim has a chart or a table behind it."
+    }
+   ],
+   "pitfalls": [
+    "Tuning hyperparameters before checking data.",
+    "Reading one global metric.",
+    "Explanations treated as causal truth."
+   ],
+   "report": {
+    "intents": [
+     "ranking",
+     "distribution",
+     "correlation"
+    ],
+    "audience": "analyst"
+   }
+  },
+  {
+   "name": "detect-security-threats",
+   "title": "Detect intrusions and suspicious activity on own systems",
+   "when": "Hosts, networks or logs must be checked for attacks, malware, leaked secrets or policy violations.",
+   "triggers": [
+    "intrusion",
+    "attack",
+    "hacked",
+    "breach",
+    "malware",
+    "suspicious login",
+    "security",
+    "threat",
+    "compromise",
+    "leaked",
+    "secret",
+    "phishing",
+    "scan"
+   ],
+   "skills": [
+    "add-guardrails-and-safety",
+    "troubleshoot-systems-and-logs",
+    "anomaly-detection"
+   ],
+   "steps": [
+    {
+     "id": "collect",
+     "do": "Collect host, network and application logs into one searchable place.",
+     "why": "Attacks cross layers.",
+     "categories": [
+      "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)",
+      "Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)",
+      "Flow feature extraction and deep packet inspection (NFStream, nDPI, Zeek, CICFlowMeter)"
+     ],
+     "query": "collect security logs host network",
+     "check": "Clocks are synchronised across sources."
+    },
+    {
+     "id": "known",
+     "do": "Match against known bad: signatures, rules, file integrity changes, leaked secrets.",
+     "why": "Known patterns are cheap and precise.",
+     "categories": [
+      "Network intrusion detection (signatures and ML)",
+      "Host intrusion detection and file integrity monitoring (Wazuh, OSSEC, fail2ban, OpenSnitch)",
+      "Secret detection in code and logs"
+     ],
+     "query": "signature rules intrusion detection secrets",
+     "check": "A test signature fires."
+    },
+    {
+     "id": "unknown",
+     "do": "Score unusual behaviour: rare log templates, odd flows, unusual logins.",
+     "why": "New attacks match no signature.",
+     "categories": [
+      "Log anomaly detection",
+      "Network and runtime intrusion detection",
+      "Fraud, account-abuse and user-behaviour (UEBA) scoring (tirreno and similar)"
+     ],
+     "query": "behaviour anomaly security",
+     "check": "Alerts are sampled and reviewed."
+    },
+    {
+     "id": "triage",
+     "do": "Triage alerts: group, enrich, rank by severity and confidence.",
+     "why": "Analysts cannot read every alert.",
+     "categories": [
+      "SOC alert triage"
+     ],
+     "query": "alert triage ranking",
+     "check": "The ranking puts confirmed incidents near the top."
+    },
+    {
+     "id": "report",
+     "do": "Report the incident: scope, timeline, indicators, actions.",
+     "why": "Response needs facts in order.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "security incident report",
+     "check": "Indicators are checked before sharing."
+    }
+   ],
+   "pitfalls": [
+    "Scanning systems one does not own or have permission to test.",
+    "Alerting without triage.",
+    "Sharing logs that contain secrets."
+   ],
+   "report": {
+    "intents": [
+     "change-over-time",
+     "flow",
+     "ranking"
+    ],
+    "audience": "engineer"
+   }
+  },
+  {
+   "name": "find-patterns-in-events",
+   "title": "Mine patterns in events, processes and records",
+   "when": "There is a log of events or transactions and the question is what usually happens, in what order, and what goes together.",
+   "triggers": [
+    "pattern",
+    "patterns",
+    "process",
+    "workflow",
+    "sequence",
+    "basket",
+    "co-occur",
+    "frequent",
+    "bottleneck",
+    "journey",
+    "segments",
+    "cluster",
+    "groups"
+   ],
+   "skills": [
+    "data-mining-and-text-analytics",
+    "explore-and-profile-data"
+   ],
+   "steps": [
+    {
+     "id": "load",
+     "do": "Load the events with a case id, an activity and a timestamp.",
+     "why": "Every pattern method needs these three.",
+     "categories": [
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)"
+     ],
+     "query": "event log case activity timestamp",
+     "check": "Each case has a start and an end."
+    },
+    {
+     "id": "process",
+     "do": "Discover the process map and find slow or unusual paths.",
+     "why": "Process mining shows how work really flows.",
+     "categories": [
+      "Process mining (pm4py)"
+     ],
+     "query": "process mining discover bottleneck",
+     "check": "The discovered map is recognised by the people who do the work.",
+     "data_kinds": [
+      "events",
+      "logs"
+     ]
+    },
+    {
+     "id": "cooccur",
+     "do": "Find items or events that go together.",
+     "why": "Association rules show co-occurrence, with support and confidence.",
+     "categories": [
+      "Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)"
+     ],
+     "query": "association rules frequent itemsets",
+     "check": "Rules are filtered by lift and checked for common-cause effects.",
+     "data_kinds": [
+      "events",
+      "transactions"
+     ]
+    },
+    {
+     "id": "groups",
+     "do": "Group similar cases or customers.",
+     "why": "Segments make patterns actionable.",
+     "categories": [
+      "Clustering and dimensionality reduction"
+     ],
+     "query": "clustering segmentation",
+     "check": "Clusters are stable across random seeds."
+    },
+    {
+     "id": "text",
+     "do": "For free text, find topics and entities.",
+     "why": "Text holds the reasons behind events.",
+     "categories": [
+      "Topic modelling",
+      "Classic NLP pipelines"
+     ],
+     "query": "topic modelling text",
+     "check": "Topics are named by reading examples.",
+     "data_kinds": [
+      "text"
+     ]
+    },
+    {
+     "id": "graph",
+     "do": "If entities are linked, find communities and central nodes.",
+     "why": "Links show structure counts cannot.",
+     "categories": [
+      "Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)"
+     ],
+     "query": "graph community detection centrality",
+     "check": "Communities are checked by examples.",
+     "data_kinds": [
+      "graph",
+      "network"
+     ]
+    },
+    {
+     "id": "time",
+     "do": "For time to an event (churn, failure), fit survival curves.",
+     "why": "Survival methods handle cases still in progress.",
+     "categories": [
+      "Survival analysis and time-to-event models (lifelines, scikit-survival)"
+     ],
+     "query": "survival analysis time to event",
+     "check": "Censored cases are handled, not dropped.",
+     "data_kinds": [
+      "events",
+      "transactions"
+     ]
+    },
+    {
+     "id": "report",
+     "do": "Show the main paths, the strongest rules, the segments and examples of each.",
+     "why": "Patterns need examples to be believed.",
+     "categories": [
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)",
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)"
+     ],
+     "query": "report patterns process map",
+     "check": "Each pattern has at least one real example."
+    }
+   ],
+   "pitfalls": [
+    "Treating co-occurrence as cause.",
+    "Too many rules: filter hard.",
+    "Clusters named before they are inspected."
+   ],
+   "report": {
+    "intents": [
+     "flow",
+     "ranking",
+     "part-to-whole"
+    ],
+    "audience": "analyst"
+   }
+  },
+  {
+   "name": "present-findings",
+   "title": "Present findings as a chart, report or dashboard",
+   "when": "An analysis is done and must be shown to people: choose the right chart, format and tool for the data and the audience.",
+   "triggers": [
+    "report",
+    "present",
+    "presentation",
+    "chart",
+    "graph",
+    "plot",
+    "visualize",
+    "visualise",
+    "dashboard",
+    "show",
+    "display",
+    "slides",
+    "summary",
+    "communicate"
+   ],
+   "skills": [
+    "present-findings-and-reports",
+    "build-ai-app-frontend"
+   ],
+   "steps": [
+    {
+     "id": "question",
+     "do": "Write the one question the reader needs answered, and the decision it feeds.",
+     "why": "A report without a question becomes a data dump.",
+     "categories": [
+      "Summarization"
+     ],
+     "query": "state the question summary",
+     "check": "The question fits in one sentence."
+    },
+    {
+     "id": "intent",
+     "do": "Name what the chart must show: change over time, ranking, distribution, relationship, part of a whole, deviation, flow, place, or anomaly.",
+     "why": "The relationship to show decides the chart, not the data type alone.",
+     "categories": [
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "choose chart type relationship",
+     "check": "plan_report gives a chart for the intent."
+    },
+    {
+     "id": "format",
+     "do": "Choose the format: a static chart for a document, a rerunnable notebook or report for analysis, a dashboard for something watched daily, an app for exploration.",
+     "why": "Format follows how often and by whom it will be read.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)",
+      "ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)",
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+     ],
+     "query": "report notebook dashboard app",
+     "check": "The format matches how often the reader returns."
+    },
+    {
+     "id": "build",
+     "do": "Build the chart with the data's own units, honest axes and labelled uncertainty.",
+     "why": "Misleading charts lose trust once spotted.",
+     "categories": [
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)",
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)"
+     ],
+     "query": "plotting library chart",
+     "check": "Axes start where they should and units are labelled."
+    },
+    {
+     "id": "text",
+     "do": "Write the headline as the finding, then the evidence, then the caveats.",
+     "why": "Readers read the headline and maybe one chart.",
+     "categories": [
+      "Summarization",
+      "General-purpose small chat and reasoning LLMs (1-14B)"
+     ],
+     "query": "write report headline summary",
+     "check": "A person who reads only the headline gets the answer."
+    },
+    {
+     "id": "check",
+     "do": "Check accessibility and reproducibility: colour-blind safe palettes, alt text, the code that made each figure.",
+     "why": "Anyone should be able to read and remake the report.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)"
+     ],
+     "query": "reproducible report",
+     "check": "The report rebuilds from raw data with one command."
+    }
+   ],
+   "pitfalls": [
+    "Pie charts with many slices.",
+    "Dual axes that imply a relationship.",
+    "Truncated bar axes.",
+    "Dashboards with no question behind them."
+   ],
+   "report": {
+    "intents": [],
+    "audience": "executive"
+   },
+   "sources": [
+    "https://www.data-to-viz.com/",
+    "https://ft-interactive.github.io/visual-vocabulary/"
+   ]
+  },
+  {
+   "name": "audit-ai-stack",
+   "title": "Audit an AI stack before shipping",
+   "when": "Before a product with models goes out: check licences, provenance, secrets, safety and evaluation coverage.",
+   "triggers": [
+    "audit",
+    "ship",
+    "shipping",
+    "launch",
+    "compliance",
+    "licence",
+    "license",
+    "supply chain",
+    "provenance",
+    "release"
+   ],
+   "skills": [
+    "check-licences-for-deployment",
+    "add-guardrails-and-safety",
+    "evaluate-agents"
+   ],
+   "steps": [
+    {
+     "id": "inventory",
+     "do": "List every model, dataset, library and tool in the product, with versions.",
+     "why": "What is not listed is not checked.",
+     "categories": [
+      "Model provenance, licence and supply-chain checks"
+     ],
+     "query": "model inventory provenance",
+     "check": "The list matches what is actually deployed."
+    },
+    {
+     "id": "licences",
+     "do": "Check licences of each part for the intended use.",
+     "why": "One non-commercial part limits the whole product.",
+     "categories": [
+      "Model provenance, licence and supply-chain checks"
+     ],
+     "query": "licence check models datasets",
+     "check": "check_licences flags nothing unresolved."
+    },
+    {
+     "id": "secrets",
+     "do": "Scan code, configs and logs for secrets.",
+     "why": "Leaked keys are the cheapest breach.",
+     "categories": [
+      "Secret detection in code and logs"
+     ],
+     "query": "secret scanning",
+     "check": "A planted test secret is found."
+    },
+    {
+     "id": "safety",
+     "do": "Test injection, unsafe content and grounding on adversarial inputs.",
+     "why": "Shipping is when attackers arrive.",
+     "categories": [
+      "Prompt-injection detection",
+      "Safety and content-moderation guards",
+      "Hallucination and grounding checks",
+      "Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)"
+     ],
+     "query": "red team guardrails tests",
+     "check": "Failures are fixed or accepted in writing."
+    },
+    {
+     "id": "eval",
+     "do": "Confirm evaluation covers the real use, with a regression suite.",
+     "why": "A model that passed once can fail after an update.",
+     "categories": [
+      "Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)",
+      "Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)"
+     ],
+     "query": "evaluation regression suite",
+     "check": "The suite runs in CI."
+    },
+    {
+     "id": "report",
+     "do": "Write the audit: findings, decisions, open risks.",
+     "why": "Owners sign off on known risks.",
+     "categories": [
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)"
+     ],
+     "query": "audit report",
+     "check": "Every open risk has an owner."
+    }
+   ],
+   "pitfalls": [
+    "Checking the model licence but not the dataset or the weights' derivative terms.",
+    "Testing only friendly inputs."
+   ],
+   "report": {
+    "intents": [
+     "ranking",
+     "part-to-whole"
+    ],
+    "audience": "executive"
+   }
+  },
+  {
+   "name": "forecast-and-plan",
+   "title": "Forecast a quantity and plan around it",
+   "when": "Future demand, load, sales or usage must be predicted with ranges, for capacity or stock planning.",
+   "triggers": [
+    "forecast",
+    "predict future",
+    "demand",
+    "capacity",
+    "planning",
+    "next month",
+    "projection",
+    "trend",
+    "seasonal"
+   ],
+   "skills": [
+    "time-series-forecasting",
+    "present-findings-and-reports"
+   ],
+   "steps": [
+    {
+     "id": "history",
+     "do": "Load and clean the history: gaps, outliers, calendar effects.",
+     "why": "Forecasts inherit every flaw of the history.",
+     "categories": [
+      "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)",
+      "Time-series anomaly, imputation and classification"
+     ],
+     "query": "clean time series gaps outliers",
+     "check": "Gaps and outliers are listed with how each was handled."
+    },
+    {
+     "id": "baseline",
+     "do": "Fit a seasonal naive baseline and a classic statistical model.",
+     "why": "Simple methods are hard to beat and easy to explain.",
+     "categories": [
+      "Classic statistical forecasting (ARIMA, ETS, Theta)"
+     ],
+     "query": "seasonal naive arima ets baseline",
+     "check": "Backtest scores are recorded."
+    },
+    {
+     "id": "models",
+     "do": "Try stronger candidates: gradient boosting with lags, a pretrained forecaster.",
+     "why": "Use them only where they beat the baseline in backtests.",
+     "categories": [
+      "Gradient-boosted trees for tables",
+      "Time-series foundation models (zero-shot forecasting)"
+     ],
+     "query": "gradient boosting lags foundation forecaster",
+     "check": "Rolling-origin backtests on the same windows."
+    },
+    {
+     "id": "ranges",
+     "do": "Produce intervals, not single numbers, and check their coverage.",
+     "why": "Plans need a range to set buffers.",
+     "categories": [
+      "Conformal prediction and calibrated uncertainty (MAPIE, crepes)"
+     ],
+     "query": "prediction intervals coverage",
+     "check": "Interval coverage is measured on backtests."
+    },
+    {
+     "id": "report",
+     "do": "Show history, forecast and interval as a fan chart, with the assumptions.",
+     "why": "Planners need to see the uncertainty.",
+     "categories": [
+      "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)",
+      "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+      "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)"
+     ],
+     "query": "fan chart forecast report",
+     "check": "The chart shows the interval, not only the line."
+    }
+   ],
+   "pitfalls": [
+    "Evaluating on one split.",
+    "No intervals.",
+    "Forecasting through a known structural change."
+   ],
+   "report": {
+    "intents": [
+     "change-over-time",
+     "uncertainty"
+    ],
+    "audience": "executive"
+   }
+  }
+ ],
+ "charts": {
+  "change-over-time": {
+   "use": [
+    "line chart",
+    "area chart (one or two series)",
+    "small multiples for many series",
+    "calendar heat map for daily data"
+   ],
+   "avoid": "Bars for long series; many overlapping lines.",
+   "check": "Time on the x-axis, evenly spaced; mark known events."
+  },
+  "ranking": {
+   "use": [
+    "sorted horizontal bar chart",
+    "dot plot",
+    "slope chart for two points in time"
+   ],
+   "avoid": "Unsorted bars; pie charts.",
+   "check": "Sort by value; label values directly."
+  },
+  "distribution": {
+   "use": [
+    "histogram",
+    "box plot",
+    "violin plot",
+    "ECDF plot for comparing groups"
+   ],
+   "avoid": "Averages alone; bar of means without spread.",
+   "check": "Bin width stated; outliers visible."
+  },
+  "correlation": {
+   "use": [
+    "scatter plot",
+    "scatter with trend line",
+    "correlation heat map for many variables"
+   ],
+   "avoid": "Dual-axis line charts.",
+   "check": "Say that correlation is not cause; show the number of points."
+  },
+  "magnitude": {
+   "use": [
+    "bar chart",
+    "grouped bar chart",
+    "lollipop chart"
+   ],
+   "avoid": "Truncated axes on bars; 3D bars.",
+   "check": "Bars start at zero."
+  },
+  "part-to-whole": {
+   "use": [
+    "stacked bar",
+    "100% stacked bar",
+    "treemap",
+    "pie or donut only for two to five parts"
+   ],
+   "avoid": "Pie with many slices; stacked areas with many layers.",
+   "check": "Parts add up to the whole shown."
+  },
+  "deviation": {
+   "use": [
+    "diverging bar chart",
+    "line against a target or expected band",
+    "surplus and deficit area"
+   ],
+   "avoid": "Colours that do not show the sign.",
+   "check": "The reference line is labelled."
+  },
+  "flow": {
+   "use": [
+    "Sankey diagram",
+    "process map",
+    "network diagram"
+   ],
+   "avoid": "Hairball graphs with every node.",
+   "check": "Filter to the main paths; give totals."
+  },
+  "spatial": {
+   "use": [
+    "choropleth map (rates, not counts)",
+    "symbol map",
+    "hex-bin map"
+   ],
+   "avoid": "Choropleths of raw counts.",
+   "check": "Normalise by area or population."
+  },
+  "uncertainty": {
+   "use": [
+    "error bars",
+    "interval bands",
+    "fan chart for forecasts"
+   ],
+   "avoid": "Single lines for forecasts.",
+   "check": "State what the interval means (for example 80% prediction interval)."
+  },
+  "anomaly": {
+   "use": [
+    "series with expected band and flagged points",
+    "control chart",
+    "ranked table of anomalies with scores",
+    "heat map overlay for image anomalies"
+   ],
+   "avoid": "Flagged points without context.",
+   "check": "Show the expected value next to each anomaly."
+  },
+  "before-after": {
+   "use": [
+    "slope chart",
+    "dumbbell chart",
+    "paired bars"
+   ],
+   "avoid": "Two separate charts with different scales.",
+   "check": "Same scale for both states."
+  }
+ },
+ "displays": {
+  "logs": [
+   "count of log templates over time (stacked area or heat map)",
+   "table of new or rare templates with an example line"
+  ],
+  "system": [
+   "flame graph of a CPU profile",
+   "per-resource utilization over time"
+  ],
+  "network": [
+   "throughput and latency over time",
+   "top talkers table",
+   "path diagram of hops"
+  ],
+  "model-outputs": [
+   "confusion matrix",
+   "reliability (calibration) diagram",
+   "error rate by slice bar chart"
+  ],
+  "tabular": [
+   "profile report",
+   "correlation heat map",
+   "missing-values matrix"
+  ],
+  "time-series": [
+   "series with seasonal decomposition",
+   "autocorrelation plot"
+  ],
+  "metrics": [
+   "golden-signal panels (latency, traffic, errors, saturation)"
+  ],
+  "traces": [
+   "trace waterfall"
+  ],
+  "events": [
+   "process map",
+   "funnel chart"
+  ],
+  "transactions": [
+   "score distribution with threshold",
+   "top flagged accounts table"
+  ],
+  "images": [
+   "grid of flagged images with heat maps"
+  ],
+  "graph": [
+   "network diagram filtered to communities",
+   "degree distribution"
+  ],
+  "text": [
+   "topic sizes bar chart with example documents"
+  ],
+  "documents": [
+   "page thumbnails with extracted fields highlighted"
+  ],
+  "audio": [
+   "spectrogram with flagged segments"
+  ],
+  "sensors": [
+   "readings with expected band and maintenance events"
+  ]
+ },
+ "audiences": {
+  "executive": [
+   "Headline: the answer and what to decide",
+   "Impact in money, users or time",
+   "One chart",
+   "Confidence and main risk",
+   "Next step and owner"
+  ],
+  "engineer": [
+   "Summary",
+   "Timeline or method",
+   "Evidence: charts, logs, traces",
+   "Cause and fix",
+   "How to reproduce",
+   "Follow-up actions"
+  ],
+  "analyst": [
+   "Question",
+   "Data and how it was checked",
+   "Method",
+   "Results with uncertainty",
+   "Limitations",
+   "Appendix: code and queries"
+  ]
+ },
+ "formats": {
+  "document or slide": {
+   "categories": [
+    "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)"
+   ],
+   "what": "a static chart exported as an image"
+  },
+  "rerunnable analysis": {
+   "categories": [
+    "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)"
+   ],
+   "what": "a notebook or rendered report that rebuilds from raw data"
+  },
+  "watched every day": {
+   "categories": [
+    "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)"
+   ],
+   "what": "a dashboard with alerts for the few signals that matter"
+  },
+  "explored by others": {
+   "categories": [
+    "ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)",
+    "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)"
+   ],
+   "what": "an interactive app or dashboard with filters"
+  }
+ },
+ "chart_sources": [
+  "https://www.data-to-viz.com/",
+  "https://ft-interactive.github.io/visual-vocabulary/"
+ ]
+}

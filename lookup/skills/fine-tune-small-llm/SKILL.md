@@ -28,8 +28,9 @@ and [[category:Tiny tool callers]] first.
 
 ## 2. Fix the goal and the baseline
 
-1. Write the target as one sentence and one metric on held-out real inputs (see [[skill:evaluate-llm-and-rag]]).
-2. Run the base model with the prompt you would otherwise ship, on that held-out set, and keep every output. This
+1. Write the target as one sentence and one metric on real inputs. Split those inputs into a validation set for choosing settings and a test set that is
+   used only for the final report (see [[skill:evaluate-llm-and-rag]] and section 7).
+2. Run the base model with the prompt you would otherwise ship, on both sets, and keep every output. This
    is the baseline. A fine-tune that does not beat it on the metric is not a result.
 3. Fix the decoding settings (temperature, maximum tokens, stop strings) and the chat template before the baseline,
    and reuse them afterwards. The agent guide notes that changing the template or quantisation can move results
@@ -42,7 +43,8 @@ and [[category:Tiny tool callers]] first.
 - **QLoRA.** The same adapters, trained on a base model stored at low bit width. Use it when the full-precision base
   does not fit the training machine. Expect slower steps and check the quantised base's quality before training.
 - **Full fine-tuning.** Updates every weight, so gradients and optimiser state grow with the whole model. Reserve it for
-  a large shift in behaviour on a small model, with enough data to avoid collapse.
+  a large shift in behaviour on a small model, with enough data to avoid collapse. Memory tools for this case are in
+  [[category:Distributed and memory-efficient training (DeepSpeed, FSDP, Accelerate, Liger Kernel, FlashAttention, bitsandbytes)]].
 
 Estimate the memory of the finished model with `estimate_memory(` in inference mode at the bit width you will deploy,
 and add the training overhead you measure on the actual machine. Use [[category:LLM fine-tuning and alignment frameworks (Unsloth, Axolotl, LLaMA-Factory, TRL, torchtune, PEFT, ms-swift)]]
@@ -66,10 +68,14 @@ If several specialists share one base model, see [[category:LoRA adapter multipl
    messages, so the model learns the full loop rather than only the first call.
 6. Check the token length of every example against the training sequence length. Silent truncation removes the end of
    the answer, which teaches the model to stop early.
+7. Check for duplicates and near-duplicates across the train, validation and test sets with a tool from
+   [[category:Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)]]. Profile
+   the label and length distributions with [[skill:explore-and-profile-data]]. Record the dataset version with
+   [[category:Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)]] or a hash manifest.
 
 ## 5. Set the hyperparameters that matter
 
-- **Learning rate.** Sweep a small logarithmic grid, and keep the best value by the held-out metric, not by training loss.
+- **Learning rate.** Sweep a small logarithmic grid, and keep the best value by the validation metric, not by training loss or the test set.
 - **Adapter rank and targets.** Start with a low rank and adapt the attention and the feed-forward projections. Raising
   the rank adds capacity and memory; it does not fix a data problem.
 - **Epochs.** Small datasets overfit within a few passes. Plan for early stopping on the validation metric.
@@ -89,12 +95,14 @@ If several specialists share one base model, see [[category:LoRA adapter multipl
 
 ## 7. Evaluate before and after
 
-1. Score the baseline and the fine-tune on the same held-out set, with the same template and decoding settings.
+1. Score the baseline and the fine-tune on the same test set, with the same template and decoding settings. The test
+   set takes no part in the choices made in section 5.
 2. Report the metric per slice (input length, language, category, rare cases), not only the average.
 3. Keep a list of failures. Read them; most fine-tuning problems show up in the failure list before they show up in the metric.
 4. If a model judges the outputs, calibrate it against human labels on a sample first, and randomise the order when
    comparing two answers. The agent guide's LLM-as-judge section has the details; see
-   [[guide:building-and-orchestrating-agents.md#llm-as-judge-pitfalls]].
+   [[guide:building-and-orchestrating-agents.md#llm-as-judge-pitfalls]]. Judge models are listed in
+   [[category:Judges and reward models]].
 5. For a tool-calling model, test on the real tool schema with negative cases, and check argument types and required
    fields, not only the tool name. [[guide:building-and-orchestrating-agents.md#chat-templates-and-tool-call-parsers]]
    explains why serving-layer mismatches look like model failures.
@@ -120,13 +128,16 @@ If several specialists share one base model, see [[category:LoRA adapter multipl
 ## 9. Record the run
 
 Log, for every run: base model and revision, method, rank, learning rate, batch size, sequence length, seed, template,
-data version and hash, hardware, wall-clock time and the evaluation numbers. Without these, a gain cannot be repeated.
+data version and hash, hardware, wall-clock time and the evaluation numbers. Without these, a gain cannot be repeated. A tracking tool from
+[[category:Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)]] can hold
+these fields.
 See [[skill:mlops-tracking-and-reproducibility]].
 
-## Pitfalls
+## Common mistakes
 
 - Fine-tuning to add facts that change. The model states the old fact fluently and the update never arrives.
-- Training on the same examples used to pick the checkpoint, so the reported gain is optimistic.
+- Choosing the checkpoint or the learning rate on the test set, so the reported gain is optimistic.
+- Training on examples that also appear in the validation or test set. Check with the tools in section 4.
 - Quantising a model after fine-tuning without re-measuring. Rare cases are the first to slip.
 - Comparing runs with different templates, decoding settings or sequence lengths.
 - Assuming a licence from the base model name. Some frameworks' catalogue entries note that an add-on component
@@ -135,9 +146,12 @@ See [[skill:mlops-tracking-and-reproducibility]].
 
 ## Deliver
 
-Report the baseline and the fine-tuned score on the same held-out set, with the per-slice table and the failure list.
+Report the baseline and the fine-tuned score on the same test set, with the per-slice table and the failure list.
 State what was checked (training curves, duplicate check, template check, a general-behaviour check) and what was not
 (other seeds, other hardware, long-running production traffic). Give the method, the hyperparameters, the data version,
 the export format and its quantisation, and the licence of each component. Link the official quickstart of the trainer
 you used and the catalogue entry for the base model. Say that the catalogue text is third-party data, and that the
 licence, the size and the supported hardware must be confirmed on the official page before deployment.
+
+The report layout is in [[skill:present-findings-and-reports]]. Work through
+[references/checklist.md](references/checklist.md) before reporting.

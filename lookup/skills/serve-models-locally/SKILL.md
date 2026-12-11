@@ -79,13 +79,15 @@ reads the quantization format of the chosen file, and that the version can be pi
 Engines that batch requests raise throughput by running several sequences together, but each one holds its own KV
 cache. More concurrency is not free.
 
-1. Find the runtime's settings for parallel sequences, queue length and per-request timeout. The guide notes that Ollama
-   runs one request per model by default on non-MLX backends; check the default on the runtime you chose. See
+1. Find the runtime's settings for parallel sequences, queue length and per-request timeout. Read the default for the
+   pinned version, because defaults have changed between releases. The trade-offs for parallel agents on one GPU are in
    [[guide:building-and-orchestrating-agents.md#concurrency-for-parallel-agents-on-one-gpu]].
 2. Run a load test at increasing concurrency: 1, 2, 4, 8, and so on, with realistic prompts and output lengths. Record
    throughput and the 95th percentile of latency at each step.
 3. Choose the concurrency cap just below the point where latency climbs steeply and throughput stops rising. Use the
-   queue, not the model, to absorb the excess, and reject requests once the queue is too long.
+   queue, not the model, to absorb the excess, and reject requests once the queue is too long. If latency climbs
+   before the queue explains it, profile the server process with
+   [[category:System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)]].
 4. Give interactive traffic and batch traffic separate queues, so a large batch job does not delay a chat user.
 5. Set a timeout on every request and on the whole queue wait. A caller that has given up should not hold a slot.
    Check whether the runtime frees a slot when a client disconnects during streaming.
@@ -105,7 +107,10 @@ Use three checks, not one:
   form. A fluent answer does not prove the model is healthy; a wrong or empty one can come from a bad quantization or a
   changed template.
 
-Also check queue length, memory headroom and the error rate on the same schedule.
+Also check queue length, memory headroom and the error rate on the same schedule. When a check fails for some callers
+and not others, the cause is often on the network path; the tools are in
+[[category:Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)]]. Work through the
+symptom in the order given by [[skill:troubleshoot-systems-and-logs]].
 
 ## 7. Monitor what happened, per request
 
@@ -118,7 +123,13 @@ Log, for every request, without the raw content unless the data policy allows it
 - the caller identity or client class, for rate limits and audits.
 
 Watch these, with alerts on sustained change rather than single spikes: error rate, 95th-percentile latency, queue
-wait, memory headroom, and output length (a sudden change often means a template or prompt change). For tracing
+wait, memory headroom, and output length (a sudden change often means a template or prompt change). Collect the metrics and logs in a stack such as
+[[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]],
+and show them on a dashboard from
+[[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]].
+The catalogue lists Grafana under AGPL-3.0, so read its licence before running it for other people. When a failure
+needs a look at heat, memory errors or disk health, use
+[[category:Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)]]. For tracing
 across an application, see
 [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]]. For classic models whose inputs
 change over time, watch the input distribution as well as the outputs:
@@ -141,7 +152,7 @@ change over time, watch the input distribution as well as the outputs:
 3. Roll out to a small share of traffic first, watch the monitors, then switch fully.
 4. Keep the previous model file and runtime until the new one has run through a full traffic cycle.
 
-## Pitfalls
+## Common mistakes
 
 - Treating the OpenAI-compatible surface as proof that behaviour matches the hosted service.
 - Setting no output limit, so one long generation holds memory for everyone.
@@ -165,4 +176,10 @@ Then say:
 - what was not checked (production traffic patterns, failure of the hardware under sustained heat or power limits,
   and any runtime feature not tested);
 - which numbers need repeating after any change, and when;
-- the owner of each alert and what to do when it fires.
+- the owner of each alert and what to do when it fires. When an alert grows into an incident, follow
+  [[skill:investigate-incident-root-cause]]. Tools that suggest likely causes are in
+  [[category:AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)]],
+  and their output still needs checking against the logs.
+
+The report layout is in [[skill:present-findings-and-reports]]. The checks to run before sign-off are in
+[references/checklist.md](references/checklist.md).

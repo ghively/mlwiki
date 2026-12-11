@@ -48,7 +48,8 @@ lucky test run. For language models and retrieval pipelines, use [[skill:evaluat
    feature selection, outlier removal and resampling. Resampling before the split is a common source of inflated
    scores.
 2. Remove features that are only known after the outcome: post-event status fields, totals computed over the
-   whole period, or identifiers that encode the label.
+   whole period, or identifiers that encode the label. Column profiles from [[skill:explore-and-profile-data]] show
+   these fields quickly.
 3. Look for duplicates and near-duplicates across splits, including the same record exported twice.
 4. Sanity-test the pipeline: shuffle the target and confirm the score falls to chance. Train on a single suspicious
    feature and see whether it alone explains the result.
@@ -80,7 +81,8 @@ families for tabular data are listed under [[category:General-purpose classic ML
 
 ## 6. Check calibration when probabilities are used
 
-A probability is only useful if it matches the observed frequency. Check it with a reliability diagram, the Brier
+A probability is only useful if it matches the observed frequency. Check it with a reliability diagram (drawn with a library from
+[[category:Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)]]), the Brier
 score and log loss. Expected calibration error depends on the binning, so state the bin count and treat it as a
 summary, not a verdict.
 
@@ -113,7 +115,9 @@ if the inputs are watched.
 3. When outcomes arrive late, track realised performance on the labelled recent window, and state the delay.
 4. Monitor the operational side too: missing values, new categories, latency and the alert rate.
 5. Tools that package these checks are listed under [[category:Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)]].
-   Confirm each one's licence and supported versions on its official page.
+   Confirm each one's licence and supported versions on its official page. A dashboard for the monitors can come from
+   [[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]];
+   the catalogue lists Grafana under AGPL-3.0, so read its licence first.
 6. Write the retraining rule before deployment: what triggers it, who approves it and how the new model is compared
    with the one in production on the same recent data.
 
@@ -125,10 +129,11 @@ see [[skill:time-series-forecasting]].
 
 Record the data snapshot and its hash, the split definition and seeds, the feature list, the preprocessing code
 version, the metric definitions with their code, and the library versions. Run the final evaluation at least three
-times with different seeds and report the spread. Store the run in an experiment tracker so the same comparison can
+times with different seeds and report the spread. Store the run in an experiment tracker, such as those in
+[[category:Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)]], so the same comparison can
 be repeated later ([[skill:mlops-tracking-and-reproducibility]]).
 
-## Pitfalls
+## Common mistakes
 
 - Accuracy reported on a rare-event dataset without the base rate.
 - Default thresholds (0.5) used for an operating decision that has a different cost ratio.
@@ -150,3 +155,6 @@ checked: the real deployment population, the cost ratio if it was assumed, and a
 catalog entries as third-party data, and confirm each library's licence and hardware needs on its official page
 with [[skill:check-licences-for-deployment]] before adopting it. For a full training pipeline, see
 [[skill:train-classic-tabular-model]].
+
+The report layout is in [[skill:present-findings-and-reports]]. The checks to run before sign-off are in
+[references/checklist.md](references/checklist.md).

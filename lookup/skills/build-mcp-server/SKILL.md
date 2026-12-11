@@ -72,7 +72,8 @@ output of any third-party content as untrusted.
 - **Local, one client, files or desktop access:** use stdio. The server runs with the client's privileges. See
   [[guide:building-mcp-servers.md#stdio]].
 - **Remote, many clients:** use Streamable HTTP, with stateless replicas where possible. See
-  [[guide:building-mcp-servers.md#streamable-http]] and [[guide:building-mcp-servers.md#stateless-scaling]].
+  [[guide:building-mcp-servers.md#streamable-http]] and [[guide:building-mcp-servers.md#stateless-scaling]]. The older HTTP with SSE transport has been replaced by
+  Streamable HTTP in the specification, so check the current specification before choosing a transport.
 - **Cross-call state:** mint an explicit handle with an expiry, and verify it on every call. See
   [[guide:building-mcp-servers.md#stateful-tools-and-handles]].
 - **Behind a gateway or proxy:** check that the header and the body match, and that idle timeouts are longer than the
@@ -101,7 +102,7 @@ output of any third-party content as untrusted.
 
 Test at four layers, because each one catches a different failure:
 
-1. **Protocol surface.** Use the inspector's command-line client to list and call the tools, and run its strict check
+1. **Protocol surface.** Use the inspector's command-line client to list and call the tools, and run its command-line checks
    in continuous integration. Run the same checks under each protocol era your clients use. See
    [[guide:building-mcp-servers.md#inspect-the-protocol-surface]] and the entry [[entry:MCP Inspector]].
 2. **Tool logic.** Use in-memory client tests for most cases. Keep a few subprocess tests for stdio, because only a real
@@ -135,6 +136,9 @@ Small local models are the clients most sensitive to the design of the tool surf
 - Count protocol errors and tool execution errors separately, because they mean different things for an error budget. See
   [[guide:building-mcp-servers.md#error-budgets]].
 - Propagate trace context through the request metadata. See [[guide:building-mcp-servers.md#tracing-with-opentelemetry]].
+  Send the counts and durations to the stack in
+  [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]].
+  For a server that fails in use, triage its logs with [[skill:troubleshoot-systems-and-logs]].
 
 ## 11. Serve skills when the server holds instructions
 
@@ -144,7 +148,7 @@ If the server hands out reusable instructions, follow
 client, and it should refuse any path that escapes the skill folder. The options are under
 [[category:Agent Skills and skill-serving MCP servers (SKILL.md packages, skill loaders, skills over MCP)]].
 
-## Pitfalls
+## Common mistakes
 
 - Writing anything other than protocol messages to stdout in a stdio server. One stray print breaks the stream.
 - Renaming a parameter. The model keeps sending the old name, and nothing in the protocol warns about it.
@@ -159,7 +163,8 @@ client, and it should refuse any path that escapes the skill folder. The options
 
 ## 12. Deliver
 
-Report the following, and tie each item to its evidence:
+Report in the layout of [[skill:present-findings-and-reports]], covering the following, and tie each item to its
+evidence:
 
 - the server's purpose, the primitives used, and the tool list with each schema and annotation;
 - the transport and the deployment, and the authorization model if the server is remote;
@@ -168,3 +173,5 @@ Report the following, and tie each item to its evidence:
 - what was not checked, such as other clients, a real identity provider, hostile input at scale, and load;
 - the official specification and SDK pages for each dependency, with licence and status confirmed on those pages, since
   the catalog rows are third-party data.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

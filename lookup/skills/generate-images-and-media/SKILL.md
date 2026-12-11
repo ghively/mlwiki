@@ -54,7 +54,7 @@ the task:
 Run `find_models(` with the job in plain words, then `category_entries(` for two or three categories. Use
 `related_models(` for a candidate's distilled or edit-specific variant, which often matters more than the base.
 
-## 3. Check memory before downloading
+## 3. Check memory and licence before downloading
 
 Diffusion and video models do not behave like a chat model. The same weights need different memory depending on the
 resolution, the number of frames, the batch size and the offloading method:
@@ -71,6 +71,9 @@ resolution, the number of frames, the batch size and the offloading method:
 5. Leave headroom for the operating system, the front end and the decoder. Use `fit_stack(` when one job runs
    several models in sequence, such as a generator, an upscaler and a face restorer, so the peak is checked rather
    than the sum.
+
+Before any download, read the weights licence of each candidate, as set out in section 5. For sizing
+beyond diffusion and video models, see [[skill:size-hardware-and-memory]].
 
 ## 4. Control the output, and keep it repeatable
 
@@ -134,7 +137,7 @@ with the project, and record the date the licence was read.
 - **Audio.** Generated voices and songs raise consent and imitation questions of their own. Keep the same record
   for audio as for images.
 
-## Pitfalls
+## Common mistakes
 
 - A model that fits in memory for one image may fail on a longer video, or on a batch of four. Test the real
   settings.
@@ -153,7 +156,7 @@ with the project, and record the date the licence was read.
 
 ## Deliver
 
-Give the asker:
+Report in the layout of [[skill:present-findings-and-reports]], giving the asker:
 
 - the model family chosen for the task, one alternative, the memory the chosen model needs on their machine, the
   control method, and the official link for each part named (the catalog text is third-party, so the licence, the
@@ -164,3 +167,5 @@ Give the asker:
   no output was produced, no licence was read on an official page unless the answer says so);
 - what the library does not cover, such as hosted generation services, legal advice on likeness rights, or
   per-jurisdiction rules for synthetic media.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

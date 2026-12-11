@@ -22,13 +22,15 @@ Write down, with numbers taken from the target device:
   helps on one runtime can do nothing on another, or fail to run at all.
 
 Use `estimate_memory(` for an LLM's running size at each candidate bit width before any work starts, so the target is
-reachable on paper. Keep about a fifth of the memory free for the operating system and the runtime.
+reachable on paper. Keep about a fifth of the memory free for the operating system and the runtime. The full sizing
+method is in [[skill:size-hardware-and-memory]].
 
 ## 2. Measure the starting point
 
 1. Score the original on the held-out set, with the same decoding settings you will use later.
 2. Measure latency and memory on the target device, not on a development machine: time to first token, tokens per
-   second, p50 and p95 per request, and peak resident memory.
+   second, p50 and p95 per request, and peak resident memory. Use a profiler from
+   [[category:System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)]] to read the peak.
 3. Save the outputs. Every later comparison uses the same inputs, so the difference is paired and easy to read.
 
 ## 3. Distill into a smaller student
@@ -57,7 +59,8 @@ Distillation toolkits are listed under
 Quantization stores weights (and sometimes activations) at fewer bits.
 
 - **Post-training weight quantization.** The quickest route. It needs a calibration set that resembles real inputs, or
-  the scales fit the wrong distribution. Use a few hundred to a few thousand real inputs, not random text.
+  the scales fit the wrong distribution. Use a few hundred to a few thousand real inputs, not random text. Profile that
+  set with [[skill:explore-and-profile-data]] first, so it covers the rare cases as well as the common ones.
 - **Quantization-aware training.** Trains with the rounding in place. Use it when post-training quantization loses too
   much and there is data and time to train.
 - **Mixed precision.** Keep sensitive parts at higher precision: the embeddings, the output head and sometimes the first
@@ -84,20 +87,21 @@ Pruning removes weights or whole structures.
 - Prune in small steps, measuring after each one, and stop at the floor. A single large cut is hard to recover from.
 
 The pruning and distillation toolkits above cover the common routes. For a large language model, the catalogue's
-[[entry:NVIDIA Model Optimizer (ModelOpt)]] entry describes the toolkit; its licence is listed as Apache-2.0 in the
-catalogue, to be confirmed on the official page.
+[[entry:NVIDIA Model Optimizer (ModelOpt)]] entry describes the toolkit; its licence must be confirmed on the official page.
 
 ## 6. Export to ONNX or a runtime format
 
-1. Export with fixed or clearly named dynamic input shapes. Record the opset version and the input names.
+1. Export with fixed or clearly named dynamic input shapes. Record the opset version and the input names. For an NPU
+   target, first check which operators the accelerator supports, listed under
+   [[category:Edge accelerators and NPU compatibility (Coral, Hailo, Rockchip RKNN, Ethos-U, Sony IMX500, open NPU drivers)]].
 2. Compare the exported model with the source on the same inputs. Check the largest output difference and the task
    metric. An export that differs by more than rounding has a bug, such as an unsupported operator or a changed default.
 3. Convert the ONNX file to the runtime's own format only after step 2 passes, then compare again.
    The general runtimes and compilers are listed under
    [[category:General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)]];
    the ONNX format and the runtime have official sites at https://onnx.ai/ and https://onnxruntime.ai/docs/.
-4. Mind the licence of the runtime. The catalogue lists [[entry:ONNX Runtime]] under MIT, and lists the NVIDIA TensorRT
-   SDK as proprietary with a free download; read each official licence before shipping.
+4. Mind the licence of the runtime. Licences differ between runtimes, for example between an open-source runtime such as
+   [[entry:ONNX Runtime]] and a vendor SDK such as TensorRT with its own terms; read each official licence before shipping.
 5. For phones, browsers and microcontrollers, use the runtime that matches the device:
    [[category:Mobile and edge LLM runtimes with NPU delegates (LiteRT-LM, ExecuTorch, MLC, Cactus)]],
    [[category:Browser runtimes (WebLLM, Transformers.js, LiteRT-LM)]] and
@@ -124,7 +128,7 @@ Apply the steps in this order, and re-measure after each: distil or prune first,
 next; export last, because the export and the runtime conversion can hide bugs in the earlier steps. Changing the order
 makes it impossible to say which step caused a loss.
 
-## Pitfalls
+## Common mistakes
 
 - Compressing without a floor. Without one, every variant looks acceptable.
 - Calibrating quantization on random text, so the scales fit the wrong inputs.
@@ -133,7 +137,8 @@ makes it impossible to say which step caused a loss.
 - Assuming sparsity makes the model faster. Without runtime support it may only make the file compress better.
 - Testing only the average. Rare cases, long inputs and minority languages lose most, and they are often the reason
   the product exists.
-- Forgetting to re-check after the runtime conversion. The source passing says little about the converted file.
+- Forgetting to re-check after the runtime conversion. The source passing says little about the converted file. If the
+  converted file fails on the device, read the logs with [[skill:troubleshoot-systems-and-logs]].
 
 ## Deliver
 
@@ -142,4 +147,5 @@ method and settings of each step (calibration set size and source, bit widths, p
 was checked (held-out score, latency on the device, export difference) and what was not (other devices, long-running
 load, other languages). Link the official pages of the runtime and format you used, and the catalogue entries. Say
 that the catalogue text is third-party data, and that the licence, the size and the supported hardware must be
-confirmed on the official page before the compressed model ships.
+confirmed on the official page before the compressed model ships. Lay out the table and the notes with
+[[skill:present-findings-and-reports]], and work through [references/checklist.md](references/checklist.md) before reporting.

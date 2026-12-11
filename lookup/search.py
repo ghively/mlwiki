@@ -40,8 +40,11 @@ def has_vectors(db):
 def vector(db, query, kind="entry", limit=POOL):
     if not has_vectors(db):
         return []
-    import numpy as np
-    from fastembed import TextEmbedding
+    try:
+        import numpy as np
+        from fastembed import TextEmbedding
+    except ImportError:   # vectors built elsewhere, but no embedder here: keyword and graph search still answer
+        return []
     from index import MODEL
     if "model" not in _cache:
         _cache["model"] = TextEmbedding(MODEL)
@@ -90,7 +93,7 @@ def record(db, i):
     return {**json.loads(r["data"]), "category": r["category"], "family": r["family"]}
 
 
-def search(db, query, mode="graph", k=8, max_gb=None, runs_on=None, licence=None):
+def search(db, query, mode="graph", k=8, max_gb=None, runs_on=None, licence=None, kinds=None):
     ranked = {"keyword": lambda: keyword(db, query, limit=500),
               "vector": lambda: vector(db, query, limit=500),
               "hybrid": lambda: ordered(fuse(keyword(db, query), vector(db, query))),
@@ -104,6 +107,8 @@ def search(db, query, mode="graph", k=8, max_gb=None, runs_on=None, licence=None
         if runs_on and runs_on.lower() not in [str(r).lower() for r in e.get("runs_on") or []]:
             continue
         if licence and licence.lower() not in str(e.get("licence", "")).lower():
+            continue
+        if kinds and e.get("kind") not in kinds:
             continue
         out.append(e)
         if len(out) == k:
@@ -173,7 +178,7 @@ def category_map(db):
     return {"total_categories": sum(map(len, families.values())), "families": families}
 
 
-BRIEF = (("name", 120), ("does", 170), ("footprint_gb", None), ("runs_on", None), ("licence", 60))
+BRIEF = (("name", 120), ("kind", None), ("does", 170), ("footprint_gb", None), ("runs_on", None), ("licence", 60))
 
 
 def category_brief(db, category_id):
@@ -314,3 +319,44 @@ def entries_for_licence(db, names, kind_of):
         found.append({"name": e["name"], "licence": e.get("licence") or "unknown", "kind": kind_of(e.get("licence")),
                       "links": e.get("links") or {}})
     return found, missing
+
+
+# ---------- v3: candidates for a step of a playbook ----------
+
+STATUS_BONUS = {"active": 2, "maintained": 1}
+
+
+def step_candidates(db, categories, query, k=3, prefer_kinds=None, max_gb=None, runs_on=None, licence_ok=None):
+    """The best entries for one step, from its categories only: relevance to the question first, then preferred kinds,
+    then entries that are still active."""
+    cat_ids = {r["id"]: r["name"] for name in categories
+               for r in db.execute("select id, name from categories where name=?", (name,))}
+    if not cat_ids:
+        return [], []
+    marks = ",".join("?" * len(cat_ids))
+    members = [r["id"] for r in db.execute(f"select id from entries where category_id in ({marks}) order by id", tuple(cat_ids))]
+    member_set = set(members)
+    relevance = fuse([i for i in keyword(db, query, limit=2000) if i in member_set],
+                     [i for i in vector(db, query, limit=2000) if i in member_set])
+    rows = []
+    for position, i in enumerate(members):
+        e = record(db, i)
+        fp = e.get("footprint_gb")
+        if max_gb is not None and isinstance(fp, (int, float)) and fp > max_gb:
+            continue
+        if runs_on and e.get("runs_on") and runs_on.lower() not in [str(r).lower() for r in e["runs_on"]]:
+            continue
+        if licence_ok and not licence_ok(e.get("licence")):
+            continue
+        score = relevance.get(i, 0) * 100 + (1 if prefer_kinds and e.get("kind") in prefer_kinds else 0) \
+            + 0.1 * STATUS_BONUS.get(e.get("status"), 0) - position * 1e-6
+        rows.append((score, e))
+    rows.sort(key=lambda x: -x[0])
+    found = [{k2: e.get(k2) for k2 in ("name", "category", "kind", "footprint_gb", "runs_on", "licence", "status", "does")
+              if e.get(k2) not in (None, "", [])} for _, e in rows[:k]]
+    return found, [{"id": i, "name": n} for i, n in cat_ids.items()]
+
+
+def by_kind(db, kinds):
+    return {r[0] for r in db.execute(f"select id from entries where json_extract(data, '$.kind') in ({','.join('?' * len(kinds))})",
+                                     tuple(kinds))}

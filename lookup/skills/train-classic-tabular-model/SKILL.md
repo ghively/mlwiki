@@ -24,7 +24,9 @@ instead; for a fixed-size model that must run on a microcontroller, see [[skill:
 
 ## 2. Check the table before modelling
 
-- Count rows and columns, the target's class balance, the missing rate per column, duplicate rows and constant columns.
+- Profile the table first with [[skill:explore-and-profile-data]], or with a tool from
+  [[category:Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)]].
+  Then count rows and columns, the target's class balance, the missing rate per column, duplicate rows and constant columns.
 - Look for identifier columns (row numbers, free-text keys, timestamps that encode the outcome) and drop them.
 - Look for target leakage: a column that is nearly a copy of the target, or whose values differ systematically between
   the two outcome classes only because they were recorded later.
@@ -52,7 +54,7 @@ Run each baseline with the same folds and report it next to the real model:
 
 Libraries for these are in [[category:General-purpose classic ML libraries (scikit-learn, mlpack, Weka, Vowpal Wabbit, LIBSVM/LIBLINEAR, Spark MLlib)]]
 (see [[entry:scikit-learn]]). If a model cannot clear the linear baseline by more than the spread across folds, the
-features are the problem, not the algorithm.
+features, the target definition or the data are the more likely limit, not the algorithm.
 
 ## 5. Engineer the features inside the folds
 
@@ -63,7 +65,9 @@ features are the problem, not the algorithm.
   tried against this.
 - Add missing-value indicators, because the fact that a value is missing often carries signal.
 - Derive domain features that a person would check: ratios, rates per unit time, days since the last event, rolling
-  counts over a window that ends before the prediction moment.
+  counts over a window that ends before the prediction moment. A dataframe engine from
+  [[category:Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)]] can compute the
+  joins and rolling counts, and the same code should run at training and at scoring time.
 - Generate features automatically only as a candidate pool: [[category:Automated feature engineering (featuretools, tsfresh)]].
   Keep the features that survive cross-validation, not the ones that look best on the test set.
 - Select features by permutation importance or regularisation on the training folds. Recheck the selection on a
@@ -89,7 +93,8 @@ features are the problem, not the algorithm.
 - Tabular deep learning and pretrained tabular foundation models exist, see
   [[category:Tabular deep learning trained per dataset (TabM, RealMLP, FT-Transformer, pytorch-frame)]] and
   [[category:Tabular foundation models]]. Compare them on the same folds, and expect a gain only if it is measured.
-  Several foundation models are limited to non-commercial use, so read the licence before any product use.
+  Several foundation models are limited to non-commercial use, so read the licence before any product use with
+  [[skill:check-licences-for-deployment]].
 - For a fast first pass over many candidates, an automated search can help. Use [[category:AutoML]] and
   [[entry:AutoGluon (Tabular, TimeSeries, Multimodal)]], then check the winner by hand: AutoML output must still pass the
   leakage checks of steps 2 and 5.
@@ -102,13 +107,14 @@ features are the problem, not the algorithm.
 - Synthetic rows from [[category:Synthetic tabular data generation (SDV, CTGAN)]] are for privacy testing or stress
   tests. Do not let them inflate the minority class in the evaluation set.
 - Report precision-recall curves and per-class recall. Accuracy on a 95-to-5 table can look excellent while the rare
-  class is never found.
+  class is never found. Plot the curves with a tool from
+  [[category:Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)]].
 - Choose the operating threshold on validation data, using the cost of each error from step 1, and report it.
 
 ## 9. Calibrate the probabilities
 
 - Check a reliability diagram and the Brier score on held-out data. Gradient-boosted models often rank well but give
-  poorly scaled probabilities.
+  poorly scaled probabilities. Draw the reliability diagram with the plotting tools above.
 - Fit a calibrator (Platt scaling for small data, isotonic regression for larger data) on a fold that the model was
   not trained on. Calibrating on the training rows reproduces the overfit.
 - For intervals with a guaranteed coverage level, use conformal prediction, see
@@ -141,9 +147,9 @@ features are the problem, not the algorithm.
 6. For rows that look unlike the training data, use [[skill:anomaly-detection]] and
    [[category:Classic anomaly detection (isolation forest, LOF)]] rather than trusting the score.
 
-## Pitfalls
+## Common mistakes
 
-- A feature computed over the whole table, including future rows, is the most common source of an impossibly good score.
+- A feature computed over the whole table, including future rows, is a common source of an impossibly good score.
 - Random splits on repeated-measure data, such as several rows per customer, put the same customer in train and test.
 - Target encoding fitted before the split, or with no smoothing for rare categories.
 - Reporting the best of many folds or many seeds without saying so.
@@ -158,4 +164,7 @@ Report the framing (target, row unit, prediction moment, group keys), the split 
 and the final model with the spread across folds, the features used and those dropped for leakage, the threshold and why
 it was chosen, the calibration check, the explanation method and its limits, the error analysis, and what was not
 checked: for example, whether the data reflects future conditions, whether the test set was ever read early, and
-whether the model was run on a real pipeline with live data.
+whether the model was run on a real pipeline with live data. Lay the report out as in
+[[skill:present-findings-and-reports]].
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

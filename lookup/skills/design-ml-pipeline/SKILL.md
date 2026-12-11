@@ -58,6 +58,8 @@ is checked. Then draw the flow as a short list or a text diagram, and state:
 For agentic designs, read [[guide:building-and-orchestrating-agents.md#1-agent-patterns-from-a-single-call-to-autonomous-loops]];
 for exposing the pipeline to other agents, see [[skill:build-mcp-server]].
 
+Before handing the design over, tick off [references/checklist.md](references/checklist.md).
+
 ## Exhaustive reviews
 
 Only if the asker explicitly asks for every option: read every page of `survey_library(`, give each category a

@@ -134,6 +134,62 @@ def check(path, cats, entries, anchors, skills, tools, links=False):
     return found
 
 
+PLAYBOOKS = ROOT / "lookup" / "playbooks.json"
+
+
+def check_references(path):
+    """Reference files inside a skill follow the same content rules as SKILL.md."""
+    found = []
+    for ref in sorted(path.parent.rglob("*")):
+        if ref.is_symlink():
+            found.append(f"{ref.relative_to(ROOT)}: symlinks are not served")
+            continue
+        if not ref.is_file() or ref.name == "SKILL.md" or ref.suffix not in (".md", ".txt"):
+            continue
+        text = ref.read_text()
+        prose = FENCE.sub("", text)
+        where = ref.relative_to(ROOT)
+        for rx, what in ((INSTALL, "install command"), (BENCH, "benchmark or ranking claim"), (FIRST_PERSON, "first person")):
+            if m := rx.search(text if rx is INSTALL else prose):
+                found.append(f"{where}: {what} {m.group(0)!r}")
+        if len(text.splitlines()) > MAX_LINES:
+            found.append(f"{where}: longer than {MAX_LINES} lines")
+    return found
+
+
+def check_playbooks(cats, skills):
+    """lookup/playbooks.json: every category and skill exists, step ids are unique and symptoms name real steps."""
+    if not PLAYBOOKS.exists():
+        return []
+    book = json.loads(PLAYBOOKS.read_text())
+    found, where = [], "lookup/playbooks.json"
+    kinds = set(book["data_kinds"])
+    for fmt, spec in book.get("formats", {}).items():
+        found += [f"{where}: format {fmt!r}: unknown category {c!r}" for c in spec["categories"] if c not in cats]
+    names = [p["name"] for p in book["playbooks"]]
+    found += [f"{where}: duplicate playbook {n!r}" for n in set(names) if names.count(n) > 1]
+    for p in book["playbooks"]:
+        ids = [s["id"] for s in p["steps"]]
+        found += [f"{where}: {p['name']}: duplicate step {i!r}" for i in set(ids) if ids.count(i) > 1]
+        found += [f"{where}: {p['name']}: unknown skill {s!r}" for s in p.get("skills", []) if s not in skills]
+        for s in p["steps"]:
+            found += [f"{where}: {p['name']}/{s['id']}: unknown category {c!r}" for c in s["categories"] if c not in cats]
+            found += [f"{where}: {p['name']}/{s['id']}: unknown data kind {k!r}" for k in s.get("data_kinds", []) if k not in kinds]
+            if not s["categories"]:
+                found.append(f"{where}: {p['name']}/{s['id']}: no categories")
+        for symptom, steps in p.get("symptoms", {}).items():
+            found += [f"{where}: {p['name']}: symptom {symptom!r} names unknown step {i!r}" for i in steps if i not in ids]
+        for i in p.get("report", {}).get("intents", []):
+            if i not in book["charts"]:
+                found.append(f"{where}: {p['name']}: unknown report intent {i!r}")
+        blob = json.dumps(p)
+        for rx, what in ((BENCH, "benchmark claim"), (FIRST_PERSON, "first person"), (INSTALL, "install command")):
+            if m := rx.search(blob):
+                found.append(f"{where}: {p['name']}: {what} {m.group(0)!r}")
+    found += [f"{where}: displays for unknown data kind {k!r}" for k in book.get("displays", {}) if k not in kinds]
+    return found
+
+
 def main(argv):
     cats, entries = catalog_names()
     anchors, tools = guide_anchors(), server_tools()
@@ -150,6 +206,9 @@ def main(argv):
             print(f"no skill folder for {', '.join(sorted(missing))}")
             return 1
     problems = [p for path in paths for p in check(path, cats, entries, anchors, skills, tools, "--links" in argv)]
+    problems += [p for path in paths for p in check_references(path)]
+    if not only:
+        problems += check_playbooks(cats, skills)
     for p in problems:
         print(p)
     print(f"{len(paths)} skills, {len(problems)} problems")

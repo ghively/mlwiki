@@ -19,7 +19,8 @@ For a labelled classifier, use [[skill:train-classic-tabular-model]]; for scorin
 3. Write the decision the result will feed. A pattern nobody will act on does not justify the work, and the decision
    sets how precise the pattern must be.
 4. Read a sample of 50 units before choosing any method. Note the languages, the lengths, and the noise: boilerplate,
-   signatures, markup, OCR errors and template text.
+   signatures, markup, OCR errors and template text. For rows and columns rather than text, profile the table first
+   with [[skill:explore-and-profile-data]].
 
 ## 2. Clean and record every rule
 
@@ -69,7 +70,9 @@ For a labelled classifier, use [[skill:train-classic-tabular-model]]; for scorin
 
 ## 6. Deduplicate
 
-1. Remove exact duplicates first by hashing the normalised text.
+1. Remove exact duplicates first by hashing the normalised text. On tables too large for memory, run the hashing in
+   [[category:Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)]], and choose an
+   engine that streams or spills to disk.
 2. For near duplicates in text, use shingling with MinHash and locality-sensitive hashing. The corpus tools in
    [[category:Text corpus deduplication and quality filtering pipelines (datatrove, text-dedup, Data-Juicer)]] implement this,
    and [[entry:datasketch]] provides the building blocks. For whole files, fuzzy and similarity hashes are listed under
@@ -91,8 +94,8 @@ For a labelled classifier, use [[skill:train-classic-tabular-model]]; for scorin
    common items.
 3. Many rules appear by chance when thousands are tested. Confirm the rules on a later period or on a held-out part of
    the data before reporting them.
-4. For ordered events, use process mining, listed under the time-series and classic ML categories in the catalog, when
-   the question is about the order of steps.
+4. For ordered events, when the question is about the order of steps, use process mining:
+   [[category:Process mining (pm4py)]].
 5. State in every report that an association is not a cause.
 
 ## 8. Validate every pattern type
@@ -112,8 +115,12 @@ For a labelled classifier, use [[skill:train-classic-tabular-model]]; for scorin
    versions, the seeds, every threshold and the output counts.
 2. Store each output next to the parameters that produced it.
 3. Pin the package versions in the project's lock file, since text tools change their defaults between releases.
+4. Keep the run in a notebook or script that reruns from the raw corpus. The tools for that are in
+   [[category:Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)]]. For many
+   parameter settings, log each run with
+   [[category:Experiment tracking, model registries and ML pipelines (MLflow, Aim, ClearML, ZenML, Metaflow, Kedro)]].
 
-## Pitfalls
+## Common mistakes
 
 - Reading a topic label into the data. Labels are a human summary of the top terms, not a property of the documents.
 - Boilerplate, signatures and template text that form their own topic or cluster. Remove them before modelling.
@@ -134,3 +141,8 @@ compared with. Give examples of the patterns themselves, with the source units t
 samples, the persistence split, the baseline) and what was not (the full corpus, other languages, the licence of each
 library). Say where the catalog does not cover the need, and give the cheapest next test: a hand-labelled sample of 100
 units from the real data, scored by the chosen method and by the baseline.
+
+Draw topic sizes, cluster sizes and duplicate counts with a library from
+[[category:Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)]],
+and check each chart against the table behind it. The report layout is in [[skill:present-findings-and-reports]], and
+the checks to run before sign-off are in [references/checklist.md](references/checklist.md).

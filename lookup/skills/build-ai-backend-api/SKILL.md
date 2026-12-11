@@ -10,7 +10,7 @@ The goal is a service where the model is one replaceable component behind a stab
 task, every response says which model and prompt produced it, expensive work is queued and bounded, outputs are
 validated before anyone relies on them, and every model call leaves a trace. The screen that calls this service is
 covered by [[skill:build-ai-app-frontend]]; checks on the output itself are covered by [[skill:evaluate-llm-and-rag]]
-and [[skill:add-guardrails-and-safety]].
+and [[skill:add-guardrails-and-safety]]. To pick the model behind an endpoint, use [[skill:choose-local-model]].
 
 ## 1. Design the contract around tasks, not around the model
 
@@ -39,13 +39,18 @@ and [[skill:add-guardrails-and-safety]].
 5. For a multi-model product, decide which calls go to which model in code, not in the prompt. A
    [[category:Small-model cascades and escalation (answer cheaply, escalate on low confidence)]] design sends easy
    requests to a small model and escalates on a measured failure, such as a schema violation, not a self-rated score.
+6. If a task is served by a classic or non-LLM model, use a serving framework from
+   [[category:Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)]]
+   and keep the same contract, versioning and tests as for a language model.
 
 ## 3. Queue, batch and bound the work
 
 1. Split traffic into at least two queues: interactive requests that a person is waiting for, and batch jobs such as
    re-indexing or bulk labelling. Give interactive work priority, and run batch work only in spare capacity.
 2. Cap concurrency per model instance and per GPU. Parallel requests share memory for weights and cache, so a cap
-   chosen from load tests beats an unbounded pool. The guide's section on
+   chosen from load tests beats an unbounded pool. Profile the hot path with a tool from
+   [[category:System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)]] before
+   choosing the cap. The guide's section on
    [[guide:building-and-orchestrating-agents.md#concurrency-for-parallel-agents-on-one-gpu]] covers the trade-off.
 3. Bound the queue. When it is full, reject early with a clear retry signal rather than letting requests wait until
    their callers time out.
@@ -69,8 +74,9 @@ and [[skill:add-guardrails-and-safety]].
 1. Ask the engine to constrain output to a schema where it supports that. The methods are listed under
    [[category:Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)]],
    with [[entry:Outlines]] and [[entry:XGrammar]] as common libraries.
-2. Still validate every output in your own code against the same schema. Constrained decoding guarantees a parse, not a
-   correct value or a correct tool choice. The guide explains this in
+2. Still validate every output in your own code against the same schema. Constrained decoding guarantees that the
+   output has the required shape. It does not guarantee that the values are correct or that the chosen tool is the
+   right one. The guide explains this in
    [[guide:building-and-orchestrating-agents.md#constrained-decoding-and-grammars-for-tool-calls]].
 3. On a validation failure, retry once with the validation error in the prompt, then return a typed error or escalate.
    Do not loop: cap retries and record each failure with its input hash.
@@ -100,7 +106,10 @@ and [[skill:add-guardrails-and-safety]].
 4. Run durable workflows where a job must survive a restart. Engines for this are listed under
    [[category:Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)]].
 5. Health checks should exercise the model, not only the web server. A process that answers HTTP while the model is
-   unloaded is not healthy.
+   unloaded is not healthy. When a host misbehaves, check its disks and memory with
+   [[category:Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)]] before
+   blaming the model, and when callers see timeouts, check the network path with
+   [[category:Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)]].
 
 ## 8. Retrieval and data services
 
@@ -113,14 +122,22 @@ and [[skill:add-guardrails-and-safety]].
 
 1. Trace every model call and every tool call: inputs (redacted where needed), outputs, token counts, latency, time to
    first token, finish reason and the error class. The guide's section on
-   [[guide:building-and-orchestrating-agents.md#tracing-and-observability]] lists what to capture.
+   [[guide:building-and-orchestrating-agents.md#tracing-and-observability]] lists what to capture. To read the error
+   classes in the logs when a call fails, use [[skill:troubleshoot-systems-and-logs]].
 2. Redact personal data before traces leave the process. Store prompt text only where the data policy allows it.
-3. Tools in the catalog for this are in [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]].
+3. Tools in the catalog for model traces are in [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]].
    Entries include [[entry:Langfuse]] and [[entry:Opik]]; check each one's hosting and licence on its official page.
+   For queue depth, latency percentiles and host metrics, use a stack from
+   [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]].
 4. Dashboards to build first: error rate by class, latency percentiles per task, queue depth and wait time, tokens per
-   request, cache hit rate, and validation-failure rate. A rising validation-failure rate often comes before
-   user complaints.
-5. Alert on sustained change over a window, not single spikes, and tie each alert to a runbook step.
+   request, cache hit rate, and validation-failure rate. A dashboard tool from
+   [[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]]
+   can show them. A rising validation-failure rate often comes before user complaints.
+5. Alert on sustained change over a window, not single spikes, and tie each alert to a runbook step. Tools that suggest
+   likely causes from an alert are in
+   [[category:AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)]];
+   a person confirms the cause before any fix. The method for the investigation is in
+   [[skill:investigate-incident-root-cause]].
 
 ## 10. Test the service at three levels
 
@@ -131,7 +148,8 @@ and [[skill:add-guardrails-and-safety]].
 3. **Golden-set evaluation.** Run the real model on a fixed, labelled set of inputs and compare with the last accepted
    run on the same set. Judge the difference against run-to-run variance before calling it a regression. For judge
    models, read [[guide:building-and-orchestrating-agents.md#llm-as-judge-pitfalls]].
-4. Add a load test that sends the expected peak, plus a bad-day burst, and records queue wait and timeouts.
+4. Add a load test that sends the expected peak, plus a bad-day burst, and records queue wait and timeouts. Profile
+   any bottleneck it shows before changing the caps.
 5. Add a fault test: kill the model process during a stream and check that the caller gets a clean error and that no
    partial result is stored as complete.
 
@@ -142,13 +160,14 @@ and [[skill:add-guardrails-and-safety]].
 3. Define the rollback trigger before the release, such as a validation-failure rate above an agreed level for a set
    window, and write it in the release notes.
 
-## Pitfalls
+## Common mistakes
 
 - A single generic endpoint that every caller prompts differently. Changes then break callers silently.
 - Caching generated text without the model and prompt version in the key.
 - Semantic caches enabled without measured wrong-hit rates.
 - Trusting a schema-constrained output without validating it in code.
 - Unbounded queues that turn overload into timeouts for everyone.
+- Concurrency caps set by guesswork rather than by a load test.
 - Rate limits on request counts alone, which do not stop large prompts.
 - Retrying writes that were not idempotent, so one request runs twice.
 - Logging full prompts and outputs to a shared system without a redaction step.
@@ -156,12 +175,14 @@ and [[skill:add-guardrails-and-safety]].
 
 ## Answer
 
-Report the design and what it was checked against:
+Report the design and what it was checked against, in the layout of [[skill:present-findings-and-reports]]:
 
 - the endpoints, their version fields and the idempotency rule;
 - the queues, concurrency caps and cache keys, with the load-test numbers that set them, if any were measured;
 - the tests that ran (unit, contract, golden set, load, fault) and their results;
 - what was not checked: real traffic, real GPU memory under load, and any tool or engine not run;
 - for each engine and model, the licence and the supported hardware, each confirmed on the official page, since catalog
-  text is third-party data;
+  text is third-party data; licence obligations are traced with [[skill:check-licences-for-deployment]];
 - what the catalog does not cover, so the reader knows where to look next.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

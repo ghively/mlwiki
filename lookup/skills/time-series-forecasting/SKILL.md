@@ -28,7 +28,8 @@ use [[skill:train-classic-tabular-model]].
 ## 2. Inspect the series before modelling
 
 - Check the timestamps: gaps, duplicates, time-zone changes, daylight-saving shifts, and irregular sampling. Resample to
-  the target frequency, and say which aggregation was used (sum, mean, last).
+  the target frequency, and say which aggregation was used (sum, mean, last). Profile the series first with
+  [[skill:explore-and-profile-data]].
 - Find the seasonal periods (daily, weekly, yearly) from the data and the domain. A wrong period breaks every model
   that uses it.
 - Look for level shifts, structural breaks and changes in variance. Methods for locating them are in
@@ -47,7 +48,7 @@ These are the bar. A model that does not beat them by a margin larger than the b
 - **Drift**: a straight line from the first to the last observation, extended.
 - **Moving average** of the last few seasons at the same phase.
 
-Compute each baseline with the same backtest in step 7, so that every model is judged on the same origins.
+Compute each baseline with the same backtest in section 7, so that every model is judged on the same origins.
 
 ## 4. Try classic statistical models
 
@@ -64,7 +65,8 @@ Compute each baseline with the same backtest in step 7, so that every model is j
 ## 5. Gradient boosting with lag features
 
 - Turn the series into a supervised table: lags of the target at useful offsets, rolling means and standard deviations
-  that end before the forecast origin, calendar fields, and known-in-advance covariates. Automatic feature sets are in
+  that end before the forecast origin, calendar fields, and known-in-advance covariates. Build the table with a dataframe engine, such as
+  [[category:Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)]]. Automatic feature sets are in
   [[category:Automated feature engineering (featuretools, tsfresh)]].
 - Each row must use only values available at its own forecast origin. A rolling window computed over the full series,
   then split, contains the future. Build the features per origin, or check each one for leakage by hand.
@@ -101,7 +103,9 @@ Compute each baseline with the same backtest in step 7, so that every model is j
 2. For each origin, fit every model on data up to that origin only, then forecast the full horizon.
 3. Slide the origin forward by a fixed step and repeat. Keep the refit schedule the same for all models: if the
    production system refits monthly, backtest with monthly refits.
-4. Score each horizon separately and each series separately, then average across origins. Report the spread.
+4. Score each horizon separately and each series separately, then average across origins. Report the spread. Plot each origin's forecast against the actuals with a tool from
+   [[category:Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)]],
+   so that a failing origin is visible.
 5. Keep a final window that no origin used for model choice, and report it once at the end.
 
 A random train-test split of a time series is not a backtest. It shuffles the future into the past.
@@ -140,11 +144,13 @@ detection and alerts, see [[skill:design-ml-pipeline]].
 
 - Store every forecast with its origin time, horizon and model version, so that actuals can be scored later.
 - Track the rolling error and interval coverage in production against the backtest values. A sustained gap is the
-  signal to refit or to revisit the features.
+  signal to refit or to revisit the features. Chart the rolling error in a dashboard from
+  [[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]], fed by
+  the metric stack in [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]].
 - Watch for drift in the inputs, with the tools in [[category:Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)]].
 - Record the data snapshot and library versions for each fit. See [[skill:mlops-tracking-and-reproducibility]].
 
-## Pitfalls
+## Common mistakes
 
 - A feature built from a value that was not yet known at the forecast origin, including a centred rolling mean.
 - Covariates that are known only after the event being forecast, used as if they were forecasts.
@@ -158,8 +164,10 @@ detection and alerts, see [[skill:design-ml-pipeline]].
 
 ## Deliver
 
-Report the horizon, frequency and granularity, the known-in-advance covariates, the loss used, the baselines and each
+Report in the layout of [[skill:present-findings-and-reports]] the horizon, frequency and granularity, the known-in-advance covariates, the loss used, the baselines and each
 model's scaled error by horizon with the spread across origins, the backtest design (origins, refit schedule, final
 window), the interval method and its measured coverage, the bias check, and what was not checked: for example, whether
 the model was run on live data, whether a foundation forecaster's training mix was checked, and how the forecast behaves
 during a disruption not present in the history.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

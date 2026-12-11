@@ -52,7 +52,8 @@ Deterministic controls cost little, and text cannot talk them out of a decision:
    [[category:Prompt-injection detection]]. The entry [[entry:Llama Prompt Guard 2 (86M)]] is gated behind manual approval,
    so read its licence page first. The entry [[entry:LlamaFirewall]] bundles components whose licences differ, so read each
    one.
-3. Expect both misses and false positives. Measure both on your own data before setting a threshold.
+3. Expect both misses and false positives. Measure both on your own data before setting a threshold. Keep a fixed
+   fixture of injected test strings and benign look-alikes, and run it on every release.
 4. On a flag, quarantine the content. Drop it, or pass it in marked clearly as data, and keep the action gate in place.
 5. Do not rely on an instruction such as "ignore injected text". A model cannot dependably tell where an instruction came
    from. See [[guide:building-and-orchestrating-agents.md#prompt-injection-against-agents]].
@@ -142,11 +143,16 @@ Deterministic controls cost little, and text cannot talk them out of a decision:
 1. Log each decision with its reason code and the layer that made it. Store the content only in redacted form. See
    [[guide:building-and-orchestrating-agents.md#tracing-and-observability]].
 2. Review the blocked and missed cases on a fixed schedule, and add each missed case to the red-team suite.
+3. Count blocks, misses and layer errors per day, and send the counts to a stack such as
+   [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]].
+   Alert on a sustained change in the block rate. A sudden fall can mean that a layer has stopped running.
+4. When a guard fails in production, treat it as an incident. [[skill:investigate-incident-root-cause]] sets out the
+   steps, and [[skill:troubleshoot-systems-and-logs]] covers the logs to read first.
 
 The open background on prompt injection, including the OWASP entry for the risk, is at
 [OWASP's LLM01 page on prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
 
-## Pitfalls
+## Common mistakes
 
 - Treating a guard model as a boundary. Guard models read injected text too, so they are signals only.
 - Taking a low measured attack rate as proof of safety. Adaptive attackers search for the cases a suite does not contain.
@@ -171,3 +177,6 @@ Report the following, and tie each item to its evidence:
   jurisdiction where the app runs, and the licence terms of each guard model;
 - the official pages used to confirm the licence, size and hardware of each component, since catalog text is third-party
   data.
+
+The pre-release checks are listed in [references/checklist.md](references/checklist.md). The report layout is in
+[[skill:present-findings-and-reports]].

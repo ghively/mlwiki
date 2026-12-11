@@ -27,7 +27,8 @@ Write these down before collecting any data:
 1. Collect questions from logs, support tickets, search queries or the people who will use the system. Invented
    questions drift toward what the author expects, not what users ask.
 2. Stratify the set by question type, document source, length, language and difficulty. Keep counts per stratum so
-   a result can be sliced later.
+   a result can be sliced later. Profile the question log with [[skill:explore-and-profile-data]] first, to get those
+   counts from the real traffic.
 3. Include unanswerable questions, ambiguous ones, questions with a false premise, and questions whose answer changed
    in a newer document. A set without them rewards a system that always answers.
 4. Label the gold evidence: which chunk or passage supports each answer. Retrieval metrics need these labels.
@@ -127,8 +128,12 @@ and re-measure. Label errors are common; fix them before blaming the system.
 ## 10. Monitor after release
 
 - Sample live questions for human review each week, and review the abstentions and the low-scoring answers first.
-- Track the no-answer rate, the citation-click rate, latency and cost per answer. A rise in the no-answer rate often
-  means retrieval has drifted.
+- Trace each answer's retrieval and generation steps with a tool from
+  [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]].
+- Track the no-answer rate, the citation-click rate, latency and cost per answer, and chart them in
+  [[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]].
+  A rise in the no-answer rate often means retrieval has drifted; for a sudden rise, check the service logs with
+  [[skill:troubleshoot-systems-and-logs]].
 - Treat thumbs-up and thumbs-down as weak, biased signals. Users rate answers they already trust more often.
 - Re-run the frozen set after every corpus update. New or edited documents change the correct answers.
 
@@ -136,7 +141,7 @@ For injected instructions in retrieved text, add test cases from [[category:Prom
 [[guide:building-and-orchestrating-agents.md#prompt-injection-against-agents]]. For building the system, see
 [[skill:build-local-rag]] and [[skill:build-graph-rag]].
 
-## Pitfalls
+## Common mistakes
 
 - Test questions written from the same passages the retriever is tuned on, so recall looks high by construction.
 - Few-shot examples in the prompt copied from the test set.
@@ -155,4 +160,5 @@ pinned version. State what was checked and what was not: live traffic, other lan
 and adversarial inputs if they were not in the set. Give the change in each metric with its interval, the largest
 error-analysis buckets, and the smoke-set gate that will guard future changes. Catalog entries are third-party data;
 confirm each tool's licence, size and hardware requirements on its official page with [[skill:check-licences-for-deployment]]
-before adopting it.
+before adopting it. Lay out the results with [[skill:present-findings-and-reports]], and work through
+[references/checklist.md](references/checklist.md) before reporting.

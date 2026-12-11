@@ -8,7 +8,7 @@ license: CC-BY-4.0
 
 The goal is that any model in use can be traced back to the exact code, data, configuration and environment that
 made it, that a new model is promoted only by a rule written before the comparison, and that a deployed model is
-watched for the failures that matter. Most ML projects fail this not in training but in the months afterwards, when
+watched for the failures that matter. Many ML projects fail this not in training but in the months afterwards, when
 nobody can say which run produced the model in production. For the building of the service that serves the model,
 see [[skill:build-ai-backend-api]]; for the evaluation design itself, see [[skill:evaluate-classic-ml]] and
 [[skill:evaluate-llm-and-rag]].
@@ -38,7 +38,10 @@ see [[skill:build-ai-backend-api]]; for the evaluation design itself, see [[skil
    training.
 4. Keep the raw data read-only and derive the cleaned data by a script that is itself versioned. Preprocessing
    changes are model changes.
-5. Validate each new data version against a schema and expected ranges before any run uses it. Tools for this are in
+5. Validate each new data version against a schema and expected ranges before any run uses it. Profile the version
+   first with [[skill:explore-and-profile-data]], and use a tool from
+   [[category:Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)]]
+   to turn the findings into checks. Tools for the checks and the versions are in
    [[category:Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)]]; the
    [[entry:DVC (Data Version Control)]] entry is one to compare. Confirm its features and licence on its official page,
    such as the [DVC start guide](https://dvc.org/doc/start).
@@ -53,10 +56,14 @@ see [[skill:build-ai-backend-api]]; for the evaluation design itself, see [[skil
    the spread with the difference you want to claim. Report the mean and the spread, not one lucky run.
 3. Expect GPU kernels to be non-deterministic unless you set the library's deterministic options and accept the slowdown.
    Record which setting you used. Fixing seeds alone does not guarantee identical floats.
-4. Pin dependencies with a lockfile and rebuild from it in a clean environment at least once per release. A result that
-   only reproduces on one workstation is a failure of this step.
+4. Pin dependencies with a lockfile. At least once per release, rebuild from the lockfile in a clean environment,
+   rerun the recipe and compare the headline metric with the stored record. Fail the release if the difference is
+   larger than the spread from step 2. A result that only reproduces on one workstation is a failure of this step.
 5. For a model file, store its checksum next to the run record. For a downloaded base model, store the source and the
    revision identifier, so a later re-download can be verified.
+6. When a report is generated from a notebook, run the notebook from top to bottom in the clean environment as part
+   of the recipe. Tools for this are in
+   [[category:Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)]].
 
 ## 4. Compare candidates fairly
 
@@ -76,7 +83,8 @@ see [[skill:build-ai-backend-api]]; for the evaluation design itself, see [[skil
 ## 5. Register and promote through gates
 
 1. Register each model that passes the baseline with its run identifier, data version, evaluation report and licence
-   kind. A model without its licence is not promotable, since it may not be allowed in the product.
+   kind. A model without its licence is not promotable, since it may not be allowed in the product. Check each licence
+   with [[skill:check-licences-for-deployment]].
 2. Define the stages you use, such as candidate, staging and production, and the rule that moves a model between
    them. Registries differ in what they call stages; the names and the rule are your convention.
 3. Promotion gates are written down before the run: the metric and slices that must pass, the latency and memory
@@ -95,12 +103,16 @@ see [[skill:build-ai-backend-api]]; for the evaluation design itself, see [[skil
 3. Watch performance when labels arrive. Labels often come late, so define the delay and compare the model on the
    labelled subset, not on the most recent traffic alone.
 4. Watch the system: latency percentiles, error rate, queue wait, memory and cost per request. A model that is accurate
-   but too slow in production has failed.
+   but too slow in production has failed. Collect these with a stack from
+   [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]]
+   and show them on a dashboard from
+   [[category:Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)]].
 5. Use drift tools from [[category:Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)]].
    [[entry:Evidently]] and [[entry:NannyML]] are two entries to compare; check which statistical tests each one uses and
    what it needs in terms of labels on its official page.
 6. Set alert thresholds from the reference period, and alert on a sustained change over a window. A single spike
-   trains people to ignore the alert.
+   trains people to ignore the alert. When an alert fires, investigate it with
+   [[skill:investigate-incident-root-cause]] before changing the model.
 7. Sample a fixed share of live outputs for human review, and record the reviewer's verdict against the model version,
    so review results feed the next evaluation set.
 8. Use calibrated uncertainty where the decision depends on it. For prediction sets with a coverage guarantee, see
@@ -114,7 +126,7 @@ see [[skill:build-ai-backend-api]]; for the evaluation design itself, see [[skil
    licence kind of its weights and its training data.
 4. Review the monitoring thresholds after each retrain. A threshold set for the old model can be wrong for the new one.
 
-## Pitfalls
+## Common mistakes
 
 - Logging metrics but not the commit, the data version and the configuration, so a result cannot be rebuilt.
 - Fixing a seed and calling the run reproducible without measuring the spread across seeds.
@@ -129,7 +141,7 @@ see [[skill:build-ai-backend-api]]; for the evaluation design itself, see [[skil
 
 ## Answer
 
-Report what was set up and what was tested:
+Report what was set up and what was tested, in the layout of [[skill:present-findings-and-reports]]:
 
 - the record kept for each run, and a sample run that was rebuilt from it, if it was actually done;
 - the data versions, split identifiers and leakage checks, with what was found;
@@ -140,3 +152,5 @@ Report what was set up and what was tested:
   claims for each tracker, registry and monitor are to be confirmed on the official page, since catalog text is
   third-party data;
 - what the catalog does not cover, so the reader knows where to look next.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

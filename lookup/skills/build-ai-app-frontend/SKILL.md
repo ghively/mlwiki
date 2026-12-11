@@ -39,7 +39,18 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
    wait for the first token is the slowest and least predictable state, so it needs its own message.
 6. Render model output as text or sanitised markdown. Never insert model output as raw HTML.
 
-## 3. Show sources
+## 3. Test with a fake stream before the model
+
+1. Build a fake stream that replays recorded tokens with fixed delays. Test the layout, stop, retry and error states
+   with no model running.
+2. Simulate a slow first token, a dropped connection mid-stream, a rate limit and a malformed final event. Each must
+   show the right state and keep the input.
+3. Run a keyboard-only pass and a screen-reader pass on every new state, not only on the happy path.
+4. Log the state transitions, the time to first token and the error class on the client, without logging the
+   user's text. Server-side traces of the same calls can be kept with
+   [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]], under the same rule.
+
+## 4. Show sources
 
 1. Number each citation and link it to the exact passage: document, section or page, and the chunk identifier the
    retriever returned. A link to the whole document is not enough for the user to check a claim.
@@ -50,7 +61,7 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
    [[category:Hallucination and grounding checks]]. Show unsupported sentences as unverified, not as false.
 5. Give citation links descriptive text, such as the document title and section, not a bare marker.
 
-## 4. Show uncertainty honestly
+## 5. Show uncertainty honestly
 
 1. Do not trust a model's self-rated confidence. Small models give it poorly. Prefer signals you can measure: retrieval
    scores, agreement across repeated runs, a grounding result, or the output of a calibrated classifier. For sets of
@@ -61,7 +72,7 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
    unsure", and each calls for a different user action.
 4. Offer a next step with every low-confidence answer: rephrase, open the sources, or send to a person.
 
-## 5. Accessibility
+## 6. Accessibility
 
 1. Announce streamed text politely. Announcing every token floods a screen reader; use a live region that updates when
    the answer completes or at paragraph breaks. The MDN notes on [ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)
@@ -74,7 +85,7 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
    dialogs you build.
 5. Test with the keyboard alone and with one screen reader, on the actual answer screen, not on a mock.
 
-## 6. Handle errors and slow responses
+## 7. Handle errors and slow responses
 
 1. Classify errors into distinct cases: network failure, timeout, rate limit, content refused, input too long,
    malformed output, and server fault. Each gets its own message and its own next action.
@@ -87,14 +98,14 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
 6. Retry automatically only requests that have no side effects. Do not resubmit a generation that triggers an action,
    such as sending a message or placing an order; ask first.
 
-## 7. Render structured output from validated data
+## 8. Render structured output from validated data
 
 1. When the model returns data for a form, card or table, render from the validated object, never from raw text.
 2. On validation failure, show a fallback view with the raw text labelled as unparsed, and offer a retry.
 3. Constrained decoding makes the output parse, but not necessarily right. See
    [[guide:building-and-orchestrating-agents.md#constrained-decoding-and-grammars-for-tool-calls]].
 
-## 8. Show agent progress without exposing reasoning
+## 9. Show agent progress without exposing reasoning
 
 1. For multi-step agents, show tool calls, step events and their status. Do not stream raw internal reasoning as
    interface text; show what the agent did and what it is waiting for.
@@ -108,7 +119,7 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
    [[category:ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)]]. Do not ship a demo builder as the
    production interface without the checks in this skill.
 
-## 9. Voice interfaces
+## 10. Voice interfaces
 
 1. For speech input, use a [[category:Streaming speech-to-text]] model so partial words appear while the user speaks.
 2. Define the turn-taking rules before styling the screen: when the user has finished, and how an interruption stops
@@ -117,17 +128,7 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
 4. Spoken output comes from [[category:Text-to-speech]]; keep the transcript and the audio in step when the user stops
    playback.
 
-## 10. Test the interface before the model
-
-1. Build a fake stream that replays recorded tokens with fixed delays. Test the layout, stop, retry and error states
-   with no model running.
-2. Simulate a slow first token, a dropped connection mid-stream, a rate limit and a malformed final event. Each must
-   show the right state and keep the input.
-3. Run a keyboard-only pass and a screen-reader pass on every new state, not only on the happy path.
-4. Log the state transitions, the time to first token and the error class on the client, without logging the
-   user's text.
-
-## Pitfalls
+## Common mistakes
 
 - Inserting model output as HTML. Sanitise or render as text.
 - Showing citation numbers the model made up. Only retrieved identifiers may be linked.
@@ -140,7 +141,7 @@ in plain words instead of hidden behind a spinner. The service that feeds this s
 
 ## Deliver
 
-Report, for the interface:
+Report in the layout of [[skill:present-findings-and-reports]], with the following for the interface:
 
 - what was built: the states, the citation behaviour, the uncertainty levels and the error classes;
 - what was checked: streaming, stop, retry, each error state, keyboard use and the fake-stream tests;
@@ -148,3 +149,5 @@ Report, for the interface:
 - for any in-browser or on-device model, the licence, the download size and the supported hardware, each confirmed on
   the runtime's or model's official page;
 - what the catalog does not cover, so the reader knows where to look next.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

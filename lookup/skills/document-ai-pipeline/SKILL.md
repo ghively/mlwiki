@@ -27,7 +27,7 @@ Before choosing tools, write down:
 - **Acceptance rule.** What must be right before a record is saved without review, and what the business does with a
   record that fails.
 
-Ask for 50 to 100 real documents across the families, including the bad scans. A set of clean PDFs will not show how
+Collect 50 to 100 real documents across the families, including the bad scans. A set of clean PDFs will not show how
 the pipeline behaves on the input it will actually receive.
 
 ## 2. Triage each page before any model runs
@@ -37,7 +37,8 @@ the pipeline behaves on the input it will actually receive.
 2. For image-only pages, decide whether the scan needs orientation, deskew, dewarping or binarisation. Look at the
    pages, not the averages: a few badly rotated pages cause most of the failures in a batch.
 3. Route pages by family and quality. A clean invoice and a faded carbon copy should not use the same path, and a
-   router that sends everything to the heaviest model wastes memory and time.
+   router that sends everything to the heaviest model wastes memory and time. If the family is not known from the file,
+   classify the page first with [[category:Document and page-type classification]].
 4. Keep the original file and a record of every transformation applied. A later error can then be traced to the
    pre-processing step that caused it.
 
@@ -58,9 +59,13 @@ Choose a reading method per route, and keep word boxes and confidences where the
 - **Handwriting and marks.** Handwriting needs its own test set and a separate recogniser; see
   [[category:Handwriting recognition]]. Signatures, stamps and checkboxes are a detection task, see
   [[category:Marks, signatures, stamps and checkbox detection]].
+- **Archives and papers.** Archive scans in old or non-Latin scripts need the models in
+  [[category:Historical, archival and non-Latin-script OCR/HTR]]. Scholarly papers with reference lists are covered by
+  [[category:Scholarly PDF and reference parsing]].
 
 Score OCR separately from extraction. A character error rate on a sample of lines tells you whether the reading step
-is good enough; field accuracy tells you whether the whole path is.
+is good enough; field accuracy tells you whether the whole path is. Estimates of OCR quality that need no ground truth are in
+[[category:OCR quality estimation and post-correction]].
 
 ## 4. Recover layout and tables
 
@@ -78,7 +83,8 @@ is good enough; field accuracy tells you whether the whole path is.
 
 1. Use a schema-driven extractor. The catalog's [[category:Schema-driven structured information extraction]] and
    [[category:Receipt and invoice extraction to JSON]] entries include models trained for this task, for example
-   [[entry:NuExtract 2.0 (2B, 4B, 8B)]] under MIT for some sizes and a research licence for others, so check each size.
+   [[entry:NuExtract 2.0 (2B, 4B, 8B)]], which is MIT for the 2B and 8B sizes and under a Qwen research licence for the 4B
+   size, so check the size you use.
 2. Constrain the output to the schema. Methods in [[category:Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)]]
    keep the output valid JSON and the right types; they do not make the values right.
 3. Require a source for every value: the page number and the box or the text span it came from. A value with no
@@ -102,21 +108,28 @@ Rules are cheap and catch errors a model cannot see. Write them per document fam
 - **Duplicates.** The same document in the batch or the archive, by content hash and by key fields.
 
 Keep every rule and its result in the record. A reviewer who sees "total mismatch by a small amount" can often fix
-the value in a second; a reviewer who sees a bare failure starts from zero.
+the value in a second; a reviewer who sees a bare failure starts from zero. Run the checks over whole batches with a tool from
+[[category:Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)]], and keep the rule set
+as versioned code, using [[category:Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)]]
+where a schema check fits.
 
 ## 7. Route uncertain records to a person
 
 - Send a record to review when a required field is missing, a rule fails, a confidence falls below a threshold set on
   a held-out set, or the document family is new.
 - Show the reviewer the page crop beside the extracted value, the source span, and the rule that failed. Reviewers
-  who check values against a text dump make the same mistakes as the model.
+  who check values against a text dump make the same mistakes as the model. Redact personal fields in the crop first, as section 9 describes.
 - Sample some records that passed all checks each week. A pipeline that never reviews its passing records cannot
   show that the rules miss nothing.
 - Store every correction with the original value and the reviewer's identity. Corrections are labelled data for the
-  next round, and the rate of correction per family is the main monitoring signal.
+  next round, and the rate of correction per family is the main monitoring signal. A labelling tool such as one in
+  [[category:Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)]] can keep the
+  queue and its history.
 
 ## 8. Evaluate on held-out documents
 
+- **Profile first.** Before scoring, profile the extracted records with [[skill:explore-and-profile-data]] to find fields
+  with unusual gaps, odd values or a sudden change within one batch.
 - **Gold set.** Two people annotate a set of pages, and a third settles disagreements. Record the agreement rate,
   because a field where people disagree cannot be scored sharply.
 - **Split by template or source.** Split by vendor, form template, scanner or batch, not by page. Pages from one
@@ -137,12 +150,13 @@ judging extracted answers that depend on context, and [[skill:evaluate-classic-m
 Documents hold names, addresses, bank details and health information. Before logging, indexing or sending a
 document to a reviewer, run detection and redaction over the text, see [[category:PII detection and scrubbing]].
 Keep the original files under the retention rules of the owner, and check that the redaction step does not remove
-the fields the schema needs.
+the fields the schema needs. For personal data inside images, such as signatures, photos or handwritten names, use
+[[category:Visual anonymisation and redaction]].
 
 Document text is also untrusted input. A contract or web page can contain instructions aimed at the extractor. Keep
 extraction separate from any tool that can act on the result, and apply the controls in [[skill:add-guardrails-and-safety]].
 
-## Pitfalls
+## Common mistakes
 
 - Reading a born-digital PDF through OCR loses exact characters such as minus signs and decimal points. Use the text
   layer when it exists and is clean.
@@ -157,6 +171,8 @@ extraction separate from any tool that can act on the result, and apply the cont
 - Scanned pages with a stamp over the total or a fold over a column need an image check, not only a text check.
 - Batch scores that look stable can hide a new scanner or a new template that arrived in the last week. Track the
   scores by batch.
+- Sending a whole page image to a model when a cropped region answers the question. The extra context costs memory and
+  adds errors.
 
 ## Deliver
 
@@ -171,3 +187,6 @@ Give the asker:
   measured, no licence was verified on an official page);
 - what the library does not cover, such as hosted document services, legal retention requirements or the reviewer
   tool itself.
+
+The report layout is in [[skill:present-findings-and-reports]]. Work through
+[references/checklist.md](references/checklist.md) before reporting.

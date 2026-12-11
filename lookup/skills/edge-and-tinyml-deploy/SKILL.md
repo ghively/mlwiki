@@ -18,7 +18,8 @@ Write these down before searching:
 - **Target class**: a phone (Android or Apple), a browser tab, a laptop or single-board computer with an NPU, or a
   microcontroller. These map to the catalog's runtime families `phone`, `browser`, `npu` and `mcu`.
 - **Memory left for the model**: the RAM the app can use after the operating system and the rest of the app, not the
-  device's total RAM. On a microcontroller, flash for the weights and SRAM for activations and the application both count.
+  device's total RAM. On a microcontroller, flash for the weights and SRAM for activations and the application both count. For the same budget method on a larger machine, see
+  [[skill:size-hardware-and-memory]].
 - **Latency per call and how often it runs**: a keyword spotter runs all the time, a summariser runs on demand.
   Continuous work sets a battery and heat budget.
 - **Download and package limits**: an app store or a browser download caps the model file size users will accept.
@@ -85,6 +86,9 @@ The guide's note on quantization applies here: measure on your own test suite af
 
 ## 5. Convert, then prove the converted model matches
 
+Many converters quantize during conversion. When they do, the steps of section 4 run inside this step, and the report
+and parity checks below apply to the quantized file.
+
 1. Convert with the runtime's own converter. Record the converter version and every option in a manifest next to the
    artifact; see [[skill:mlops-tracking-and-reproducibility]].
 2. Read the converter's report of unsupported operators. One unsupported operator can move part of the graph off the
@@ -104,9 +108,12 @@ The guide's note on quantization applies here: measure on your own test suite af
    and the 95th percentile, not only the mean.
 4. Measure the peak memory of the whole app during inference, not only the model.
 5. Run a sustained loop of several minutes and log latency over time. Heat and battery limits show up as latency that
-   climbs after the first minute.
+   climbs after the first minute. On a single-board computer, log the temperature and clock speed with the sensor tools in
+   [[category:Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)]].
 6. Check the runtime's official documentation for how to see which operators ran on the accelerator and which fell back
-   to the CPU, and log that split.
+   to the CPU, and log that split. A CPU profiler from
+   [[category:System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)]] shows where the
+   remaining time goes.
 7. Record the device model, OS version, power state (plugged in or not, low-power mode) and app build with every number.
    Without them the numbers cannot be compared.
 
@@ -120,7 +127,7 @@ The guide's note on quantization applies here: measure on your own test suite af
 4. If the product promises on-device privacy, verify it: no input or output should appear in network logs during inference.
 5. Keep the previous model available for a rollback during the first release window.
 
-## Pitfalls
+## Common mistakes
 
 - Desktop speed is not device speed. A model that is fast on a development GPU can be slow or memory-bound on a phone.
 - Calibrating or tuning quantization on the test set makes the reported quality too high.
@@ -136,7 +143,7 @@ The guide's note on quantization applies here: measure on your own test suite af
 
 ## Answer
 
-For each target device, report:
+Report in the layout of [[skill:present-findings-and-reports]], and for each target device give:
 
 - the device class, and the lowest device the build was checked against;
 - the chosen model, its runtime, its format and its precision, with its licence kind;
@@ -152,5 +159,7 @@ size and supported hardware on the official page before building on it.
 
 Official starting points, one per runtime family: [LiteRT](https://ai.google.dev/edge/litert),
 [TensorFlow Lite for Microcontrollers](https://www.tensorflow.org/lite/microcontrollers),
-[ExecuTorch](https://pytorch.org/executorch/), [ONNX Runtime](https://onnxruntime.ai/docs/),
+[ExecuTorch](https://pytorch.org/executorch/),
 [Core ML](https://developer.apple.com/documentation/coreml).
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

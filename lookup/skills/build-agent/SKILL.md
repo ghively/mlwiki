@@ -43,7 +43,7 @@ escalates to a larger one on low confidence is a cascade, listed under
 
 ## 3. Confirm that the model and server can call tools
 
-Most failures labelled "the model cannot use tools" are serving mismatches. Before building on a model:
+Many failures labelled "the model cannot use tools" are serving mismatches. Before building on a model:
 
 1. Serve it with the runtime the machine will use. Check whether that runtime returns tool calls as structured data. The
    runtimes are listed under
@@ -64,7 +64,8 @@ Tools are the interface the model reads, so design them as carefully as the prom
 
 - Keep the active set small. Five to ten tools per agent is a common starting point for small models, with the rest
    hidden behind a routing step or per-task profiles. This is community practice, not a measured result. See
-   [[guide:building-and-orchestrating-agents.md#fewer-and-simpler-tools]].
+   [[guide:building-and-orchestrating-agents.md#fewer-and-simpler-tools]]. Methods that pick the tools for each step are
+   in [[category:Tool and skill retrieval for agents]].
 - Give each tool one verb-noun name and a description that says when to use it and when not to.
 - Keep parameters flat: few required fields, enum values for closed choices, one example value per parameter, and units
   in the name (for example `timeout_seconds`).
@@ -147,6 +148,13 @@ return stop("step budget reached")
 - Show the approver the exact arguments, not the model's summary. Re-check the state before running an approved action,
   because data can change during a long pause.
 - Treat any free text a reviewer adds as untrusted before it returns to the prompt.
+- Express the allowed calls as a policy that code evaluates, using an engine from
+  [[category:Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)]].
+  Run any code the agent writes inside a sandbox, such as one from
+  [[category:Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)]] or
+  [[category:Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)]].
+  The guide's section on [[guide:building-and-orchestrating-agents.md#sandboxing-least-privilege-guard-models-and-action-monitors]]
+  covers least privilege.
 - Keep reads autonomous. Gate writes that spend money, send messages or delete data.
 
 ## 9. Make state durable
@@ -165,21 +173,28 @@ agent. Give each worker an objective, an output format, a narrow tool set and a 
 agents rather than whole transcripts. See
 [[guide:building-and-orchestrating-agents.md#passing-state-and-artifacts-instead-of-transcripts]]. Team shapes that
 suit small specialist models are in
-[[category:Pipelines and teams of small specialist models (orchestrator and workers, compound systems)]].
+[[category:Pipelines and teams of small specialist models (orchestrator and workers, compound systems)]]. Framework
+support for supervisor, swarm and handoff patterns is listed in
+[[category:Multi-agent orchestration frameworks (supervisor, swarm, handoffs, group chat: LangGraph, CrewAI, AutoGen/AG2, OpenAI Agents SDK, CAMEL, MetaGPT)]].
 
 ## 11. Test, trace and serve
 
 - Run each task several times, and read failing transcripts before trusting any score. Report the number of runs. For
-  the full evaluation method, see [[skill:evaluate-agents]].
+  the full evaluation method, see [[skill:evaluate-agents]]. A harness for running the task suite is listed in
+  [[category:Agent evaluation harnesses and trajectory tooling (tau-bench, Inspect agents, AgentDojo, OpenHands evaluation, trajectory replay)]].
 - Trace every model call and tool call, with arguments and results. Redact private data before the traces are stored. See
-  [[guide:building-and-orchestrating-agents.md#tracing-and-observability]].
+  [[guide:building-and-orchestrating-agents.md#tracing-and-observability]]. A tracer such as one in
+  [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]] stores these records. Loop
+  metrics such as step counts and timeouts fit in
+  [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]].
+  When a run fails, work through its trace with [[skill:troubleshoot-systems-and-logs]].
 - Serve the model with [[skill:serve-models-locally]]. Pin the quantization, context length and chat template whenever
   two configurations are compared.
 
 Background on the broader choice of pattern, with links to the open articles behind it, is in
 [Anthropic's guide to building effective agents](https://www.anthropic.com/engineering/building-effective-agents).
 
-## Pitfalls
+## Common mistakes
 
 - Giving the model decisions that a few lines of code could make, such as which step comes next when the steps are known.
 - Trusting the final text. Check the tool result in code, because a small model may call a tool, get an error and still
@@ -191,6 +206,8 @@ Background on the broader choice of pattern, with links to the open articles beh
 - Letting old tool output bury the instructions. Clear it once it has been used.
 - Sizing the model from its download size. The running size includes the context cache. See
   [[skill:size-hardware-and-memory]].
+- Giving the agent write access before the read-only version passes the task suite.
+- Testing only the happy path. A suite with no refusal or ask-first cases makes an agent that acts on everything look good.
 
 ## 12. Deliver
 
@@ -205,3 +222,6 @@ Report the following, and keep each item tied to its evidence:
   hostile input, long sessions);
 - the official pages to confirm the licence, size and hardware of every component. Catalog text is third-party data, so
   treat it as a lead and not as a fact.
+
+The report layout is in [[skill:present-findings-and-reports]]. Work through
+[references/checklist.md](references/checklist.md) before reporting.

@@ -52,8 +52,10 @@ Make one row per component. Include the things people forget:
 3. Use `what_each_kind_means` as the plain-words definition of each kind. The kinds are: permissive, copyleft,
    non-commercial, custom or gated, not applicable, and unknown.
 4. For a model that has no licence recorded, or that the catalog records only as an unknown kind, treat it as unknown
-   until the official page says otherwise. Without a licence, the default is that all rights are reserved.
-5. For add-on families, search the catalog by category first, for example
+   until the official page says otherwise. Without a licence, the owner keeps all rights.
+5. `model_lineage(` reads lineage from Hugging Face model cards, so it only covers entries with a Hugging Face link.
+   An empty result is not proof that a model has no base model; check the model card for the base.
+6. For add-on families, search the catalog by category first, for example
    [[category:Model provenance, licence and supply-chain checks]] for the tools that check licences and supply chains
    automatically, and [[category:Dataset discovery and open-data repositories (Kaggle Datasets, OpenML, Zenodo, Google Dataset Search)]]
    for the places datasets come from.
@@ -65,9 +67,9 @@ Make one row per component. Include the things people forget:
 - **Copyleft**: shipping, or linking GPL-family code to it, can require releasing your own source under the same terms.
   An AGPL component also covers software used over a network, so a hosted service can trigger it. Calling a copyleft
   program as a separate process is usually different from linking it, but confirm on the licence text.
-- **Non-commercial**: research and personal use only unless the owner grants another licence. Many catalog entries in
-  the vision and generation families carry this kind, for example
-  [[entry:DUSt3R]], whose recorded terms are non-commercial, with one catalog entry noting that its licence file must be read.
+- **Non-commercial**: research and personal use only unless the owner grants another licence. Several entries in the
+  vision and 3D families carry this kind. For example, [[entry:DUSt3R]] is recorded as non-commercial, and its licence
+  file has to be read to confirm the terms.
 - **Custom or gated**: the owner's own terms, often an acceptable-use policy, a user cap or a sign-up step. Gated
   access may be granted to one account, and the account holder's terms may limit redistribution. The Llama-family
   prompt-injection classifier is one example: [[entry:Llama Prompt Guard 2 (86M)]].
@@ -93,10 +95,10 @@ Combinations create obligations that no single part states:
 - A permissive model served through a copyleft server can still put the server's network clause on the service.
   Check the serving software in [[category:LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)]]
   and [[category:Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)]].
-  Examples in the catalog include [[entry:TabbyAPI]] (AGPL) and [[entry:Seldon Core]] (source-available).
+  Examples in the catalog include [[entry:TabbyAPI]] (AGPL-3.0) and [[entry:Seldon Core]] (Business Source License 1.1).
 - An observability or tracing component may have a separate commercial directory, or a source-available licence that
   is not open source. See [[category:LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)]] and
-  the catalog entry [[entry:Arize Phoenix]].
+  the catalog entry [[entry:Arize Phoenix]], which is under the Elastic licence.
 - Hardware SDKs can require a licence to be accepted before use. For example, [[entry:Axelera Metis and Voyager SDK]]
   lists an end-user licence that must be accepted.
 - A desktop app that is free to use is not an open-source component. Check whether it may be bundled and redistributed.
@@ -133,7 +135,7 @@ Send these to the person who can give legal advice before shipping:
 - any dataset with use limits, or any dataset whose terms are unclear about commercial training;
 - any product that redistributes weights or fine-tunes derived from third-party weights.
 
-## Pitfalls
+## Common mistakes
 
 - Treating "open weights" as "open source". Weights can be downloadable under terms that limit commercial use.
 - Checking the base model and forgetting the fine-tune or the quantized copy, which may come from another uploader with its own terms.
@@ -147,8 +149,8 @@ Send these to the person who can give legal advice before shipping:
 ## Answer
 
 Report a table with one row per component: its name, its kind, the official text read, the date, the obligations and
-the decision (ship, replace, or escalate). Then list the components that block commercial shipping, and the ones
-that need legal review.
+the decision (ship, replace, or escalate), in the layout of [[skill:present-findings-and-reports]]. Then list the
+components that block commercial shipping, and the ones that need legal review.
 
 Then say:
 
@@ -158,3 +160,5 @@ Then say:
   terms that were not opened, and any component missing from the catalog);
 - that this is an engineering first pass and not legal advice, and who should review it;
 - which records need repeating at the next release.
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

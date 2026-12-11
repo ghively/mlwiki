@@ -211,3 +211,134 @@ class BundledSkills(unittest.TestCase):
         root = Path(__file__).resolve().parent.parent
         got = subprocess.run([sys.executable, str(root / "tools" / "check_skills.py")], capture_output=True, text=True)
         self.assertEqual(got.returncode, 0, got.stdout + got.stderr)
+
+
+BOOK = {"version": 1,
+        "data_kinds": {"tabular": "rows", "system": "a computer", "logs": "lines"},
+        "playbooks": [
+            {"name": "find-anomalies", "title": "Find anomalies", "when": "odd rows", "triggers": ["outlier", "anomaly"],
+             "skills": ["pick-chat"], "pitfalls": ["p"], "report": {"intents": ["anomaly"], "audience": "engineer"},
+             "steps": [{"id": "load", "do": "load", "why": "w", "categories": ["Classifiers"], "query": "tags text", "check": "c"},
+                       {"id": "logs", "do": "logs", "why": "w", "categories": ["Classifiers"], "query": "x", "check": "c",
+                        "data_kinds": ["logs"]},
+                       {"id": "chat", "do": "chat", "why": "w", "categories": ["Small chat models", "Not in catalog"],
+                        "query": "chat model", "check": "c", "prefer_kinds": ["neural-model"]}]},
+            {"name": "troubleshoot-computer", "title": "Troubleshoot a computer", "when": "slow or crashing",
+             "triggers": ["slow", "crash"], "steps": [
+                 {"id": "symptom", "do": "write it down", "why": "w", "categories": ["Classifiers"], "query": "q", "check": "c"},
+                 {"id": "resources", "do": "r", "why": "w", "categories": ["Classifiers"], "query": "q", "check": "c"},
+                 {"id": "hardware", "do": "h", "why": "w", "categories": ["Classifiers"], "query": "q", "check": "c"}],
+             "symptoms": {"crash": ["hardware"]}},
+            {"name": "present-findings", "title": "Present findings", "when": "show results", "triggers": ["report"],
+             "pitfalls": ["pies"], "steps": [{"id": "q", "do": "q", "why": "w", "categories": ["Classifiers"], "query": "q", "check": "c"}]}],
+        "charts": {"anomaly": {"use": ["band"], "avoid": "a", "check": "c"}, "ranking": {"use": ["bar"], "avoid": "a", "check": "c"},
+                   "magnitude": {"use": ["bar"], "avoid": "a", "check": "c"}, "change-over-time": {"use": ["line"], "avoid": "a", "check": "c"}},
+        "displays": {"logs": ["template counts"]},
+        "audiences": {"engineer": ["Summary"], "executive": ["Headline"]},
+        "formats": {"document": {"categories": ["Small chat models"], "what": "a chart"}},
+        "chart_sources": ["https://www.data-to-viz.com/"]}
+
+
+class Playbooks(Library):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        (cls.root / "playbooks.json").write_text(json.dumps(BOOK))
+        p = mock.patch.object(library, "PLAYBOOKS", cls.root / "playbooks.json")
+        p.start()
+        cls.addClassCleanup(p.stop)
+
+    def test_problem_picks_a_playbook(self):
+        self.assertEqual(library.match_playbooks("find the outliers in my table")[0]["name"], "find-anomalies")
+        self.assertEqual(library.match_playbooks("laptop keeps crashing")[0]["name"], "troubleshoot-computer")
+        self.assertEqual(library.match_playbooks("zzz"), [])
+
+    def test_stack_filters_steps_and_candidates(self):
+        got = server.recommend_stack("outlier rows", data_kind="tabular")
+        self.assertEqual([s["step"] for s in got["steps"]], ["load", "chat"])     # the logs step is for logs only
+        chat = got["steps"][1]
+        self.assertEqual(chat["missing_categories"], ["Not in catalog"])
+        self.assertTrue(all(c["category"] == "Small chat models" for c in chat["candidates"]))
+        small = server.recommend_stack("outlier rows", data_kind="tabular", max_memory_gb=1)
+        self.assertEqual([c["name"] for c in small["steps"][1]["candidates"]], ["Chatty 1B GGUF"])
+        permissive = server.recommend_stack("outlier rows", data_kind="tabular", licence_kinds=["permissive"])
+        self.assertEqual([c["name"] for c in permissive["steps"][1]["candidates"]], ["Basemodel 1B"])
+        with self.assertRaises(ToolError):
+            server.recommend_stack("outlier rows", data_kind="weather")
+        with self.assertRaises(ToolError):
+            server.recommend_stack("zzz")
+
+    def test_troubleshoot_puts_telling_steps_first(self):
+        got = server.troubleshoot("it keeps crashing")
+        self.assertEqual([s["step"] for s in got["steps"]], ["symptom", "hardware", "resources"])
+
+    def test_plan_report(self):
+        got = server.plan_report("top anomalies over time", data_kind="logs")
+        self.assertEqual(set(got["intents"]), {"anomaly", "ranking", "change-over-time"})
+        self.assertEqual(got["displays_for_this_data"], ["template counts"])
+        self.assertIn("candidates", got["formats"]["document"])
+        self.assertEqual(server.plan_report("how many", intents=["ranking"])["intents"], ["ranking"])
+        for bad in ({"audience": "board"}, {"data_kind": "weather"}, {"intents": ["vibes"]}):
+            with self.assertRaises(ToolError):
+                server.plan_report("q", **bad)
+
+    def test_list_playbooks_ranks_by_query(self):
+        self.assertEqual(server.list_playbooks("slow laptop")["playbooks"][0]["name"], "troubleshoot-computer")
+
+    def test_kinds_filter(self):
+        self.assertTrue(all(e.get("kind") == "neural-model" for e in server.find_models("chat", kinds=["neural-model"])["results"]))
+        with self.assertRaises(ToolError):
+            server.find_models("chat", kinds=["robot"])
+
+
+class RealPlaybooks(unittest.TestCase):
+    def test_every_step_names_categories_and_every_symptom_a_step(self):
+        book = library.playbooks()
+        for p in book["playbooks"]:
+            ids = {s["id"] for s in p["steps"]}
+            for steps in p.get("symptoms", {}).values():
+                self.assertTrue(set(steps) <= ids, p["name"])
+            self.assertTrue(all(s["categories"] for s in p["steps"]), p["name"])
+
+
+class PlaybookChecker(unittest.TestCase):
+    def test_catches_broken_playbooks(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+        import check_skills
+        bad = json.loads(json.dumps(BOOK))
+        p = bad["playbooks"][1]
+        p["steps"].append(dict(p["steps"][0]))                       # duplicate step id
+        p["symptoms"]["freeze"] = ["nowhere"]
+        p["steps"][1]["data_kinds"] = ["weather"]
+        p["report"] = {"intents": ["vibes"]}
+        p["pitfalls"] = ["pip install something"]
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "playbooks.json"
+            f.write_text(json.dumps(bad))
+            with mock.patch.object(check_skills, "PLAYBOOKS", f):
+                found = "\n".join(check_skills.check_playbooks({"Classifiers", "Small chat models"}, {"pick-chat"}))
+        for what in ("duplicate step 'symptom'", "unknown step 'nowhere'", "unknown data kind 'weather'",
+                     "unknown report intent 'vibes'", "install command", "unknown category 'Not in catalog'"):
+            self.assertIn(what, found)
+
+
+class Mentions(unittest.TestCase):
+    def test_only_distinctive_names_count(self):
+        for name in ("DuckDB", "Great Expectations", "Qwen3", "PyRCA"):
+            self.assertTrue(index.proper(name), name)
+        for name in ("static", "legacy", "ACCESS", "Reliability"):
+            self.assertFalse(index.proper(name), name)
+
+
+class Intents(unittest.TestCase):
+    def test_reads_change_and_ranking_from_plain_words(self):
+        got = library.infer_intents("which services got slower this week")
+        self.assertIn("change-over-time", got)
+        self.assertIn("ranking", got)
+        self.assertEqual(library.infer_intents("hello"), ["magnitude"])
+
+    def test_several_symptoms_vote(self):
+        book = {"steps": [{"id": i} for i in ("symptom", "resources", "process", "hardware", "logs")],
+                "symptoms": {"slow": ["resources", "process", "logs"], "fan": ["hardware", "resources"]}}
+        got = [s["id"] for s in library.ordered_steps(book, symptom="slow, and the fan is loud")]
+        self.assertEqual(got, ["symptom", "resources", "hardware", "process", "logs"])

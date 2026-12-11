@@ -9,7 +9,8 @@ license: CC-BY-4.0
 The goal is to measure what the agent does across many runs, not what one answer looks like. An agent is a loop of
 model calls, tool calls and state changes, so the evaluation must grade the final state, read the path taken, cap
 the resources spent, and test whether the agent can be steered into doing harm. For a single model or a retrieval
-pipeline, use [[skill:evaluate-llm-and-rag]]; for the agent's architecture, see [[skill:build-agent]].
+pipeline, use [[skill:evaluate-llm-and-rag]]; for the agent's architecture, see [[skill:build-agent]]. Pin the
+configuration in section 8 before the first trial, so that every later comparison runs on the same harness.
 
 ## 1. Define success for each task
 
@@ -32,10 +33,11 @@ pipeline, use [[skill:evaluate-llm-and-rag]]; for the agent's architecture, see 
   [[guide:building-and-orchestrating-agents.md#task-suites-and-environments]] reports exactly this failure.
 - Replace external services with fixtures, or with recorded responses for read-only calls. A live web page or a
   changing API makes the same task produce different results on different days.
-- Run the agent in a sandbox with restricted network egress and no real credentials. Use
+- Run the agent in a sandbox with restricted network egress and no real credentials. Before any trial uses the
+  sandbox, check that a request to a host outside the allow-list is blocked. Candidate runtimes are in
   [[category:Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)]] and
-  [[category:Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)]]
-  as candidate runtimes; confirm each one's licence and supported platforms on its official page.
+  [[category:Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)]];
+  confirm each one's licence and supported platforms on its official page.
 - For a conversational agent, a simulated user can play the other side of the dialogue. Score it against a goal
   state, not against the wording of its replies.
 
@@ -118,11 +120,11 @@ Keep credentials out of the agent's context and the sandbox during tests, and us
 
 ## 8. Pin the harness and the configuration
 
-Every run record must state the model, its quantisation, the context length, the chat template, the sampling
-settings, the tool definitions (as a hash of the exact schema sent), the prompts and the harness version. For small
-local models, changing any of these can move the result more than changing the model itself. Test with the full tool
-catalogue and with a reduced one, because the guide's practitioner reports describe small models choosing the wrong
-tool more often as the list grows; see
+Fix this before the first trial, not after the first result. Every run record must state the model, its
+quantisation, the context length, the chat template, the sampling settings, the tool definitions (as a hash of the
+exact schema sent), the prompts and the harness version. For small local models, changing any of these can move the
+result more than changing the model itself. Test with the full tool catalogue and with a reduced one, because the
+guide's practitioner reports describe small models choosing the wrong tool more often as the list grows; see
 [[guide:building-and-orchestrating-agents.md#what-changes-below-about-32b]].
 
 Tool descriptions are text the model reads, so test them as well. For MCP servers, see
@@ -138,14 +140,18 @@ harnesses in the catalog, see [[category:MCP testing, debugging, evaluation and 
 2. Gate on the outcome success rate against a threshold set from its confidence interval. Treat a rise in cost,
    step count or injection success as a separate gate.
 3. Store each trace as an artefact, with the environment hash. A failed gate must be explainable from the stored
-   trace without rerunning.
+   trace without rerunning. When the cause is still unclear, read the trace with
+   [[skill:troubleshoot-systems-and-logs]].
 4. Watch in production as well: tool error rate, budget hits, the share of runs that end in a question to the user,
-   and any action that a policy check blocked. Feed each new real failure back into the suite.
+   and any action that a policy check blocked. Send these counts to a stack from
+   [[category:Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)]].
+   Feed each new real failure back into the suite, and investigate each production incident with
+   [[skill:investigate-incident-root-cause]].
 
 For the agent's architecture and stopping rules, see [[skill:build-agent]]. For guardrails in the running system,
 see [[skill:add-guardrails-and-safety]]. For tracking runs over time, see [[skill:mlops-tracking-and-reproducibility]].
 
-## Pitfalls
+## Common mistakes
 
 - Grading the text of the final answer and not the state the agent left behind.
 - Environments that persist between trials, so an earlier run supplies the answer.
@@ -162,6 +168,8 @@ see [[skill:add-guardrails-and-safety]]. For tracking runs over time, see [[skil
 Report the task suite (count, the split between should-act and should-not-act, and its version), the outcome success
 rate per task with its interval, the reliability figure at the stated k, the trajectory rule failures with counts,
 the cost and step distributions at the stated budget, and the injection results by channel with attack and
-over-refusal rates. State what was not checked: live services, real accounts, other models and configurations,
+over-refusal rates. Lay these out as in [[skill:present-findings-and-reports]]. State what was not checked: live services, real accounts, other models and configurations,
 and any channel that was not tested. Note that catalog entries are third-party data and that licences, hardware
 needs and supported platforms must be confirmed on each official page with [[skill:check-licences-for-deployment]].
+
+Work through [references/checklist.md](references/checklist.md) before reporting.

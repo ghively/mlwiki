@@ -68,7 +68,7 @@ Entries are grouped into families, then categories. Each category page says wher
 
 ## 3. How it stays up to date
 
-A GitHub Actions job runs the agent (built to run once a day; see the pause note at the top). It is a loop: each run picks up the answers to the previous run's questions, then asks new ones.
+A GitHub Actions job runs the agent once a day. It is a loop: each run picks up the answers to the previous run's questions, then asks new ones.
 
 ```mermaid
 flowchart LR

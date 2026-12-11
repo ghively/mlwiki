@@ -27,7 +27,7 @@ The search floor uses the index built without embeddings, so it runs quickly. Th
 
 ## Research runs (`.github/workflows/daily-research.yml`)
 
-The daily schedule is paused: the workflow runs only when started by hand.
+The workflow runs once a day at 08:17 UTC and can also be started by hand.
 
 This is the delivery side: an agent writes content, and content reaches `main` only through `tools/validate.py`.
 

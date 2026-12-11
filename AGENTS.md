@@ -6,8 +6,7 @@ This file is the operating manual for anyone, human or agent, who works in this 
 ## What this repo is
 
 **The Small Specialist Model Encyclopedia**: every kind of small AI model and classic ML method
-that runs locally. A GitHub Actions agent extends it. **Its daily schedule is paused**: it runs only when a
-maintainer starts it by hand.
+that runs locally. A GitHub Actions agent extends it once a day, and a maintainer can also start a run by hand.
 
 ### Scope rules (apply to every entry)
 
@@ -78,7 +77,7 @@ from the repo root. Commit the source and the generated output together.
 
 Publishing, validation and the job split are described in [docs/architecture.md](docs/architecture.md); threats in [SECURITY.md](SECURITY.md).
 
-It runs through `daily-research.yml` (built for 08:17 UTC each day; the schedule line to put back is in the workflow).
+It runs through `daily-research.yml` (08:17 UTC each day, or started by hand; to pause it, remove the schedule line in the workflow).
 Each run does four steps:
 
 1. **collect**: if `state.json.pending` holds a batch that has ended, it reads the results,

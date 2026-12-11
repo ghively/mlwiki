@@ -117,4 +117,23 @@ How many of the top 5 fit, with embeddings.
 | translate a web page into another language offline | 3/5 | 4/5 | 5/5 | 5/5 |
 | detect if someone has fallen using a wearable sensor | 2/5 | 5/5 | 5/5 | 5/5 |
 
+## Tried and not adopted: PageRank and a reranker
+
+Two common graph-RAG additions were tested against the current graph search with embeddings, on the 30 gold questions
+and 800 silver questions picked at random (December 2026; script not kept in the repository). Each cell is first hit /
+any in top 5 / share of top 5 in the right category.
+
+| Method | Gold | Silver |
+|---|---|---|
+| graph (current) | 70% / 77% / 57% | 28% / 43% / 22% |
+| Personalized PageRank from the search hits, over category, maker, lineage and cross-listing edges | 50% / 73% / 44% | 28% / 48% / 21% |
+| graph and PageRank fused | 63% / 77% / 51% | 29% / 46% / 22% |
+| cross-encoder reranker ([ms-marco-MiniLM-L-6-v2](https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2)) on the top 30, fused with graph | 63% / 77% / 52% | 30% / 48% / 22% |
+| reranker order only | 53% / 73% / 46% | 30% / 52% / 21% |
+
+Both find a relevant category in the top five more often on silver questions, but both put the right answer first
+less often on the gold questions, and the reranker adds seconds per query on a CPU. Neither was adopted. A larger
+reranker ([bge-reranker-base](https://huggingface.co/BAAI/bge-reranker-base)) was started and stopped unfinished
+because it was too slow on CPU to be worth serving.
+
 Reproduce with `uv run lookup/evaluate.py --write`.

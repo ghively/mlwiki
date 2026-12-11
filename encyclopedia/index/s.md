@@ -1,6 +1,6 @@
 # S
 
-1029 entries. [All letters](../INDEX.md) · [families](../README.md)
+1035 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [S-LoRA](../agents-safety/lora-adapter-multiplexing-one-small-base-model-many-specialist-adapter.md#s-lora) — LoRA adapter multiplexing (one small base model, many specialist adapters)
 - [s-nlp roberta_toxicity_classifier and textdetox classifiers](../documents-text/toxicity-and-profanity-detection.md#s-nlp-roberta_toxicity_classifier-and-textdetox-classifiers) — Toxicity and profanity detection
@@ -193,6 +193,7 @@
 - [SDXL-Turbo / SD-Turbo](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#sdxl-turbo--sd-turbo) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
 - [SDXS-512](../generation-image-3d-animation/tiny-trainable-text-to-image.md#sdxs-512) — Tiny / trainable text-to-image
 - [SEA-RAFT](../vision/optical-flow-and-point-tracking.md#sea-raft) — Optical flow and point tracking
+- [seaborn](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#seaborn) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [SeamlessM4T v2 (large and medium)](../speech-audio/speech-translation-speech-to-text-and-speech-to-speech.md#seamlessm4t-v2-large-and-medium) — Speech translation, speech-to-text and speech-to-speech
 - [SeamlessM4T v2 large](../documents-text/machine-translation.md#seamlessm4t-v2-large) — Machine translation
 - [SeamlessM4T v2 large](../long-tail-domains/subtitle-translation-and-matching.md#seamlessm4t-v2-large) — Subtitle translation and matching
@@ -526,6 +527,7 @@
 - [Smart Turn v2](../speech-audio/end-of-turn-turn-taking-detection.md#smart-turn-v2) — End-of-turn (turn-taking) detection
 - [Smart Turn v3.x](../speech-audio/end-of-turn-turn-taking-detection.md#smart-turn-v3x) — End-of-turn (turn-taking) detection
 - [smartcrop.js](../vision/saliency-prediction-and-smart-cropping.md#smartcropjs) — Saliency prediction and smart cropping
+- [smartmontools (smartctl)](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#smartmontools-smartctl) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [SmartNoise Synth](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#smartnoise-synth) — Synthetic tabular data generation (SDV, CTGAN)
 - [Smaug-AI-Image-Detector](../security-ops/image-and-video-deepfake-detection.md#smaug-ai-image-detector) — Image and video deepfake detection
 - [SMI-TED (materials.smi-ted)](../science-bio-medical/molecular-property-prediction.md#smi-ted-materialssmi-ted) — Molecular property prediction
@@ -871,6 +873,7 @@
 - [Stockfish strength limiting (UCI_LimitStrength, Skill Level)](../classic-cv-audio-signal-search-engines-pre-deep-learning/human-like-game-engines.md#stockfish-strength-limiting-uci_limitstrength-skill-level) — Human-like game engines
 - [Stone Soup](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#stone-soup) — Kalman filters and state estimation
 - [Stormphrax](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#stormphrax) — Game-tree search engines (chess, Go)
+- [strace](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#strace) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [Stract](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#stract) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [Strand-Rust-Coder-14B-v1](../mid-size-single-job-llms/engine-verified-language-coders.md#strand-rust-coder-14b-v1) — Engine-verified language coders
 - [Strands Agents](../agent-frameworks-mcp-local-ai-apps/agent-frameworks-and-sdks-that-work-with-local-models-langgraph-llamai.md#strands-agents) — Agent frameworks and SDKs that work with local models (LangGraph, LlamaIndex, smolagents, PydanticAI, CrewAI, AG2, Haystack, Agno)
@@ -889,6 +892,7 @@
 - [StreamVGGT](../vision/multi-view-3d-reconstruction.md#streamvggt) — Multi-view 3D reconstruction
 - [StreetCLIP](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#streetclip) — Photo geolocation (GeoCLIP, StreetCLIP)
 - [Strelka](../security-ops/malware-and-file-scanning-static.md#strelka) — Malware and file scanning (static)
+- [stress-ng](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#stress-ng) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [Stretchy Studio](../generation-image-3d-animation/2d-puppet-rigging-live2d-style.md#stretchy-studio) — 2D puppet rigging (Live2D-style)
 - [StrongSORT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#strongsort) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [StructLM (7B, 13B)](../documents-text/table-question-answering-legacy.md#structlm-7b-13b) — Table question answering (legacy)
@@ -986,6 +990,7 @@
 - [sweep-next-edit 0.5B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-05b) — Next-edit prediction
 - [sweep-next-edit 1.5B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-15b) — Next-edit prediction
 - [sweep-next-edit v2 7B](../mid-size-single-job-llms/next-edit-prediction.md#sweep-next-edit-v2-7b) — Next-edit prediction
+- [Sweetviz](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#sweetviz) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [SWI-Prolog](../time-series-tabular-classic-ml/logic-programming-and-datalog-swi-prolog-scryer-clingo-souffle-problog.md#swi-prolog) — Logic programming and Datalog (SWI-Prolog, Scryer, clingo, Souffle, ProbLog)
 - [SWI-Prolog](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#swi-prolog) — Rule engines and expert systems
 - [SWI-Prolog (CLP(FD))](../classic-cv-audio-signal-search-engines-pre-deep-learning/puzzle-solvers.md#swi-prolog-clpfd) — Puzzle solvers
@@ -1030,4 +1035,5 @@
 - [SynthPose (ViTPose-huge fine-tune)](../vision/keypoint-and-pose-estimation.md#synthpose-vitpose-huge-fine-tune) — Keypoint and pose estimation
 - [SynthTab](../long-tail-domains/guitar-tab-conversion-and-transcription.md#synthtab) — Guitar tab conversion and transcription
 - [syntok](../documents-text/sentence-boundary-detection-and-text-segmentation.md#syntok) — Sentence boundary detection and text segmentation
+- [sysstat (sar, iostat, mpstat, pidstat)](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#sysstat-sar-iostat-mpstat-pidstat) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [Syzygy endgame tablebases](../classic-cv-audio-signal-search-engines-pre-deep-learning/game-tree-search-engines-chess-go.md#syzygy-endgame-tablebases) — Game-tree search engines (chess, Go)

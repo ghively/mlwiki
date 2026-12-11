@@ -1,6 +1,6 @@
 # W
 
-217 entries. [All letters](../INDEX.md) · [families](../README.md)
+218 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [W1-4B-dLLM-Base](../mid-size-single-job-llms/diffusion-language-models.md#w1-4b-dllm-base) — Diffusion language models
 - [W2V2-AASIST (SSL anti-spoofing)](../speech-audio/audio-deepfake-and-ai-music-detection.md#w2v2-aasist-ssl-anti-spoofing) — Audio deepfake and AI-music detection
@@ -188,6 +188,7 @@
 - [Windows.Media.Ocr (OcrEngine)](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#windowsmediaocr-ocrengine) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
 - [WindowSeat reflection removal](../generation-image-3d-animation/image-editing-and-inpainting.md#windowseat-reflection-removal) — Image editing and inpainting
 - [winocr](../how-people-use-them-app-level-categories/os-built-in-and-sdk-ocr-apple-vision-windows-media-ocr-ml-kit.md#winocr) — OS built-in and SDK OCR (Apple Vision, Windows.Media.Ocr, ML Kit)
+- [Wireshark](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#wireshark) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [WiroAI-Finance-Qwen-1.5B](../mid-size-single-job-llms/finance-llms.md#wiroai-finance-qwen-15b) — Finance LLMs
 - [WiSense (Wi-Fi CSI presence, falls, breathing)](../tiny-tinyml-on-device/fall-detection.md#wisense-wi-fi-csi-presence-falls-breathing) — Fall detection
 - [withoutBG open weights](../vision/background-removal-and-matting.md#withoutbg-open-weights) — Background removal and matting

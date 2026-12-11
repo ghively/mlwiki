@@ -1,6 +1,6 @@
 # O
 
-497 entries. [All letters](../INDEX.md) · [families](../README.md)
+498 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Oasis 500M (Open-Oasis)](../robotics-games-simulation/world-models-and-interactive-video.md#oasis-500m-open-oasis) — World models and interactive video
 - [OBBDetection](../vision/small-object-tiled-and-oriented-box-detection-aerial-drone-sahi-tiling.md#obbdetection) — Small-object, tiled and oriented-box detection (aerial, drone, SAHI tiling, rotated DETRs)
@@ -372,6 +372,7 @@
 - [OpenSuperWhisper](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#opensuperwhisper) — Desktop dictation apps
 - [OpenSwipe (KDE Plasma)](../documents-text/swipe-keyboard-decoding.md#openswipe-kde-plasma) — Swipe-keyboard decoding
 - [OpenTapioca](../documents-text/entity-linking-and-knowledge-graph-triple-extraction.md#opentapioca) — Entity linking and knowledge-graph triple extraction
+- [OpenTelemetry Collector](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#opentelemetry-collector) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [OpenThai2.1 ASR Edge](../speech-audio/low-resource-and-dialect-speech-recognition.md#openthai21-asr-edge) — Low-resource and dialect speech recognition
 - [OpenThai2.2-OCR-Markdown](../documents-text/document-ocr-and-parsing-small-vlms.md#openthai22-ocr-markdown) — Document OCR and parsing (small VLMs)
 - [OpenTofu (plan and refresh-only)](../security-ops/config-drift-detection.md#opentofu-plan-and-refresh-only) — Config drift detection

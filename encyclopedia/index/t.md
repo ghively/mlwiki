@@ -1,6 +1,6 @@
 # T
 
-533 entries. [All letters](../INDEX.md) · [families](../README.md)
+535 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [t-SNE (method)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#t-sne-method) — Clustering and dimensionality reduction
 - [t0 (alpha, beta, gamma)](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#t0-alpha-beta-gamma) — Time-series foundation models (zero-shot forecasting)
@@ -96,6 +96,7 @@
 - [tblite](../science-bio-medical/machine-learned-interatomic-potentials-and-md-engines.md#tblite) — Machine-learned interatomic potentials and MD engines
 - [TCAndon-Router](../agents-safety/model-routers.md#tcandon-router) — Model routers
 - [TCD (Trajectory Consistency Distillation)](../generation-image-3d-animation/step-distillation-loras-and-few-step-samplers-lightning-hyper-sd-dmd2-.md#tcd-trajectory-consistency-distillation) — Step-distillation LoRAs and few-step samplers (Lightning, Hyper-SD, DMD2, turbo LoRAs)
+- [tcpdump](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#tcpdump) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [TD-MPC2](../robotics-games-simulation/world-models-and-interactive-video.md#td-mpc2) — World models and interactive video
 - [TD-MPC2](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#td-mpc2) — Reinforcement learning (agents that learn by trial and error)
 - [TD-SpeakerBeam and SpeakerBeam](../speech-audio/target-speaker-extraction-and-multi-speaker-speech-separation.md#td-speakerbeam-and-speakerbeam) — Target-speaker extraction and multi-speaker speech separation
@@ -489,6 +490,7 @@
 - [tsflex](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#tsflex) — Automated feature engineering (featuretools, tsfresh)
 - [tsfresh](../time-series-tabular-classic-ml/automated-feature-engineering-featuretools-tsfresh.md#tsfresh) — Automated feature engineering (featuretools, tsfresh)
 - [tsfresh](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tsfresh) — Time-series anomaly, imputation and classification
+- [tshark](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#tshark) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [tslearn](../time-series-tabular-classic-ml/time-series-anomaly-imputation-and-classification.md#tslearn) — Time-series anomaly, imputation and classification
 - [tslearn (DTW k-means)](../time-series-tabular-classic-ml/clustering-and-dimensionality-reduction.md#tslearn-dtw-k-means) — Clustering and dimensionality reduction
 - [TSM (Temporal Shift Module)](../vision/video-understanding-action-recognition.md#tsm-temporal-shift-module) — Video understanding (action recognition)

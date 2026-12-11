@@ -1,6 +1,6 @@
 # V
 
-234 entries. [All letters](../INDEX.md) · [families](../README.md)
+235 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [V-Express](../generation-image-3d-animation/portrait-animation.md#v-express) — Portrait animation
 - [V-JEPA 2](../robotics-games-simulation/world-models-and-interactive-video.md#v-jepa-2) — World models and interactive video
@@ -81,6 +81,7 @@
 - [VibeVoice-Realtime 0.5B](../tiny-tinyml-on-device/tiny-text-to-speech.md#vibevoice-realtime-05b) — Tiny text-to-speech
 - [VibeVoice-Realtime-0.5B](../speech-audio/text-to-speech.md#vibevoice-realtime-05b) — Text-to-speech
 - [ViCLIP](../vision/video-embeddings-and-video-text-retrieval.md#viclip) — Video embeddings and video-text retrieval
+- [VictoriaMetrics](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#victoriametrics) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [VictoriaMetrics vmanomaly](../security-ops/metric-anomaly-detection.md#victoriametrics-vmanomaly) — Metric anomaly detection
 - [viddexa nsfw-detection-2 (nano / mini)](../vision/nsfw-image-detection.md#viddexa-nsfw-detection-2-nano--mini) — NSFW image detection
 - [Video Depth Anything](../generation-video-music-sound/2d-to-stereo-3d-video.md#video-depth-anything) — 2D-to-stereo 3D video

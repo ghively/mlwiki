@@ -1,6 +1,6 @@
 # F
 
-460 entries. [All letters](../INDEX.md) · [families](../README.md)
+461 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [F1-VLA](../robotics-games-simulation/robot-vision-language-action-policies.md#f1-vla) — Robot vision-language-action policies
 - [F2LLM-v2 (80M to 4B)](../retrieval-embeddings/text-embeddings.md#f2llm-v2-80m-to-4b) — Text embeddings
@@ -200,6 +200,7 @@
 - [Fino1-8B](../mid-size-single-job-llms/finance-llms.md#fino1-8b) — Finance LLMs
 - [FinRL](../time-series-tabular-classic-ml/financial-candlestick-models.md#finrl) — Financial candlestick models
 - [FinText TimesFM finance variants (8M, 20M)](../time-series-tabular-classic-ml/financial-candlestick-models.md#fintext-timesfm-finance-variants-8m-20m) — Financial candlestick models
+- [fio](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#fio) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [FIORA](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#fiora) — Spectroscopy and mass-spec machine learning
 - [Fire-Detection-Siglip2 and vit-fire-detection](../vision/fire-and-smoke-detection.md#fire-detection-siglip2-and-vit-fire-detection) — Fire and smoke detection
 - [Firecracker](../agents-safety/agent-sandboxing-and-runtime-isolation-bubblewrap-firejail-landlock-sa.md#firecracker) — Agent sandboxing and runtime isolation (bubblewrap, Firejail, Landlock, sandbox-runtime)

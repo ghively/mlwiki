@@ -1,6 +1,6 @@
 # A
 
-546 entries. [All letters](../INDEX.md) · [families](../README.md)
+551 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [A* Pathfinding Project](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#a-pathfinding-project) — Pathfinding and classic game AI
 - [A-MEM](../agent-frameworks-mcp-local-ai-apps/agent-memory-and-context-engineering-frameworks-letta-mem0-zep-graphit.md#a-mem) — Agent memory and context-engineering frameworks (Letta, mem0, Zep Graphiti, Cognee, LangMem, A-MEM)
@@ -220,6 +220,7 @@
 - [ALPR Database](../vision/licence-plate-recognition.md#alpr-database) — Licence plate recognition
 - [alt-profanity-check](../long-tail-domains/kids-safe-text-filtering.md#alt-profanity-check) — Kids-safe text filtering
 - [alt-profanity-check and profanity-check](../documents-text/toxicity-and-profanity-detection.md#alt-profanity-check-and-profanity-check) — Toxicity and profanity detection
+- [Altair (Vega-Altair)](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#altair-vega-altair) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [ALTCHA](../security-ops/captcha-and-visual-challenge-solving-threat-model-beside-bot-defence.md#altcha) — CAPTCHA and visual-challenge solving (threat model beside bot defence)
 - [Altcha and Cap (proof-of-work captchas)](../security-ops/bot-and-scraper-defence.md#altcha-and-cap-proof-of-work-captchas) — Bot and scraper defence
 - [Amazon Ergo DSpark](../agents-safety/speculative-decoding-drafters.md#amazon-ergo-dspark) — Speculative-decoding drafters
@@ -325,6 +326,9 @@
 - [AnythingLLM](../runtimes-tooling-serving/local-llm-desktop-front-ends-and-launchers-lm-studio-jan-gpt4all-kobol.md#anythingllm) — Local LLM desktop front ends and launchers (LM Studio, Jan, GPT4All, KoboldCpp, llamafile, SillyTavern)
 - [AP-BWE](../speech-audio/audio-super-resolution-bandwidth-extension.md#ap-bwe) — Audio super-resolution (bandwidth extension)
 - [Apache Airflow](../agent-frameworks-mcp-local-ai-apps/durable-execution-and-workflow-engines-for-agents-temporal-restate-dbo.md#apache-airflow) — Durable execution and workflow engines for agents (Temporal, Restate, DBOS, Hatchet, Inngest, LangGraph checkpointers)
+- [Apache Arrow (pyarrow)](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#apache-arrow-pyarrow) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
+- [Apache DataFusion (Python bindings)](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#apache-datafusion-python-bindings) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
+- [Apache ECharts](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#apache-echarts) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [Apache Jena](../time-series-tabular-classic-ml/rule-engines-and-expert-systems.md#apache-jena) — Rule engines and expert systems
 - [Apache Lucene](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#apache-lucene) — Classic keyword search ranking (BM25)
 - [Apache MXNet](../neural-networks-and-graph-learning/deep-learning-frameworks-pytorch-tensorflow-jax-keras-mlx.md#apache-mxnet) — Deep learning frameworks (PyTorch, TensorFlow, JAX, Keras, MLX)
@@ -332,6 +336,7 @@
 - [Apache Solr](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#apache-solr) — Classic keyword search ranking (BM25)
 - [Apache SpamAssassin](../documents-text/phishing-and-spam-email-classification.md#apache-spamassassin) — Phishing and spam email classification
 - [Apache SpamAssassin](../security-ops/mail-spam-filtering-in-server.md#apache-spamassassin) — Mail spam filtering (in-server)
+- [Apache Superset](../runtimes-tooling-serving/self-hosted-dashboards-and-business-intelligence-grafana-apache-supers.md#apache-superset) — Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)
 - [Apache Tika](../security-ops/file-type-identification.md#apache-tika) — File type identification
 - [Apache TVM](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#apache-tvm) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [Apache TVM (microTVM and ahead-of-time compilation)](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#apache-tvm-microtvm-and-ahead-of-time-compilation) — Microcontroller model compilers and quantisers

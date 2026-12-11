@@ -1,6 +1,6 @@
 # P
 
-720 entries. [All letters](../INDEX.md) · [families](../README.md)
+729 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [P-JiT 21K (Linum)](../generation-image-3d-animation/tiny-trainable-text-to-image.md#p-jit-21k-linum) — Tiny / trainable text-to-image
 - [p0f](../security-ops/iot-device-fingerprinting.md#p0f) — IoT device fingerprinting
@@ -50,10 +50,12 @@
 - [Pan-sharpening and interpolation (Orfeo ToolBox, bicubic or Lanczos)](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#pan-sharpening-and-interpolation-orfeo-toolbox-bicubic-or-lanczos) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [Panako](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#panako) — Audio fingerprinting
 - [panda](../long-tail-domains/vehicle-can-bus-and-obd-ii-telemetry-decoding-intrusion-and-anomaly-de.md#panda) — Vehicle CAN-bus and OBD-II telemetry (decoding, intrusion and anomaly detection)
+- [pandas](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#pandas) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
 - [PandasAI](../documents-text/table-question-answering-legacy.md#pandasai) — Table question answering (legacy)
 - [Pandera](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#pandera) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
 - [PanDerm](../science-bio-medical/ophthalmology-and-dermatology-image-models.md#panderm) — Ophthalmology and dermatology image models
 - [pandoc](../documents-text/html-to-markdown-conversion.md#pandoc) — HTML to Markdown conversion
+- [Pandoc](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#pandoc) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [Pandrator](../long-tail-domains/ebook-to-audiobook.md#pandrator) — Ebook to audiobook
 - [Panel](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#panel) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Pangram EditLens (roberta-large and Llama-3.2-3B)](../documents-text/ai-text-slop-detection.md#pangram-editlens-roberta-large-and-llama-32-3b) — AI-text ("slop") detection
@@ -70,6 +72,7 @@
 - [paperless-gpt](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#paperless-gpt) — Document-management AI (paperless pipelines)
 - [Paperless-ngx](../documents-text/receipt-and-invoice-extraction-to-json.md#paperless-ngx) — Receipt and invoice extraction to JSON
 - [paperless-ngx (with built-in AI features)](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#paperless-ngx-with-built-in-ai-features) — Document-management AI (paperless pipelines)
+- [Papermill](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#papermill) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [Papra](../how-people-use-them-app-level-categories/document-management-ai-paperless-pipelines.md#papra) — Document-management AI (paperless pipelines)
 - [ParadeDB (pg_search)](../retrieval-embeddings/hybrid-search-fusion.md#paradedb-pg_search) — Hybrid search fusion
 - [ParadeDB pg_search](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#paradedb-pg_search) — Classic keyword search ranking (BM25)
@@ -158,6 +161,7 @@
 - [Perch 2.0](../tiny-tinyml-on-device/tiny-audio-event-tagging-and-denoise.md#perch-20) — Tiny audio event tagging and denoise
 - [Perch 2.0 (and Perch-Hoplite)](../speech-audio/bioacoustics-birds-bats-wildlife.md#perch-20-and-perch-hoplite) — Bioacoustics (birds, bats, wildlife)
 - [Perch-Hoplite](../speech-audio/underwater-and-marine-passive-acoustic-monitoring.md#perch-hoplite) — Underwater and marine passive acoustic monitoring
+- [perf (perf_events)](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#perf-perf_events) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [Permify](../agents-safety/policy-as-code-and-authorisation-engines-for-tool-calls-opa-rego-cedar.md#permify) — Policy-as-code and authorisation engines for tool calls (OPA/Rego, Cedar, Casbin, OpenFGA, SpiceDB, execpolicy)
 - [PERO-OCR](../documents-text/historical-archival-and-non-latin-script-ocr-htr.md#pero-ocr) — Historical, archival and non-Latin-script OCR/HTR
 - [Perpetual](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#perpetual) — Gradient-boosted trees for tables
@@ -349,6 +353,7 @@
 - [PLIP](../vision/domain-specific-clip-encoders-species-fashion-medical-remote-sensing-p.md#plip) — Domain-specific CLIP encoders (species, fashion, medical, remote sensing, pathology)
 - [PLIP and QuiltNet-B-32 (pathology CLIP models)](../science-bio-medical/medical-imaging-zero-shot.md#plip-and-quiltnet-b-32-pathology-clip-models) — Medical imaging zero-shot
 - [PLONK (Around the World in 80 Timesteps)](../geospatial-earth-observation/photo-geolocation-geoclip-streetclip.md#plonk-around-the-world-in-80-timesteps) — Photo geolocation (GeoCLIP, StreetCLIP)
+- [Plotly (plotly.py)](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#plotly-plotlypy) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [plpgsql_bm25](../retrieval-embeddings/hybrid-search-fusion.md#plpgsql_bm25) — Hybrid search fusion
 - [pm4py](../time-series-tabular-classic-ml/process-mining-pm4py.md#pm4py) — Process mining (pm4py)
 - [pmdarima](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#pmdarima) — Classic statistical forecasting (ARIMA, ETS, Theta)
@@ -383,6 +388,7 @@
 - [PokerKit](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#pokerkit) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [POLAR (1.8B, 7B)](../agents-safety/judges-and-reward-models.md#polar-18b-7b) — Judges and reward models
 - [Polaris-4B-Preview](../mid-size-single-job-llms/small-math-reasoners.md#polaris-4b-preview) — Small math reasoners
+- [Polars](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#polars) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
 - [polars-mcp (r-brink)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#polars-mcp-r-brink) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
 - [polish-reranker (roberta-v3, bge-v2 and others)](../retrieval-embeddings/language-specific-retrieval-models.md#polish-reranker-roberta-v3-bge-v2-and-others) — Language-specific retrieval models
 - [polish-splade and Bielik-SPLADE](../retrieval-embeddings/sparse-retrieval-encoders.md#polish-splade-and-bielik-splade) — Sparse retrieval encoders
@@ -480,6 +486,7 @@
 - [Progressive Transformers for End-to-End Sign Language Production](../long-tail-domains/sign-language-production-text-to-sign-pose-or-avatar.md#progressive-transformers-for-end-to-end-sign-language-production) — Sign language production (text to sign pose or avatar)
 - [Project Gameface](../how-people-use-them-app-level-categories/accessibility-input-voice-control-and-eye-gaze-aac-talon-optikey.md#project-gameface) — Accessibility input: voice control and eye-gaze AAC (Talon, OptiKey)
 - [ProM](../time-series-tabular-classic-ml/process-mining-pm4py.md#prom) — Process mining (pm4py)
+- [Prometheus](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#prometheus) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [Prometheus 2 (7B)](../long-tail-domains/automated-essay-and-short-answer-grading.md#prometheus-2-7b) — Automated essay and short-answer grading
 - [Prometheus 2 (7B) and M-Prometheus (3B, 7B, 14B)](../agents-safety/judges-and-reward-models.md#prometheus-2-7b-and-m-prometheus-3b-7b-14b) — Judges and reward models
 - [Prometheus-Eval (open judge models)](../documents-text/text-generation-evaluation-metrics-rouge-bertscore-sari-easse-textstat.md#prometheus-eval-open-judge-models) — Text-generation evaluation metrics (ROUGE, BERTScore, SARI, EASSE, textstat)
@@ -559,6 +566,7 @@
 - [Py-Feat](../vision/facial-landmarks-blendshapes-expression-and-blink-detection.md#py-feat) — Facial landmarks, blendshapes, expression and blink detection
 - [py-fsrs](../long-tail-domains/spaced-repetition-and-knowledge-tracing-fsrs-pykt.md#py-fsrs) — Spaced repetition and knowledge tracing (FSRS, pyKT)
 - [py-readability-metrics](../documents-text/readability-and-text-quality-scoring-readability-formulas-fineweb-edu-.md#py-readability-metrics) — Readability and text-quality scoring (readability formulas, FineWeb-Edu-style quality classifiers)
+- [py-spy](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#py-spy) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [py-tetrad](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#py-tetrad) — Causal discovery: learning cause-and-effect graphs from data
 - [py_entitymatching (Magellan)](../time-series-tabular-classic-ml/record-linkage-and-entity-resolution-splink-dedupe-recordlinkage.md#py_entitymatching-magellan) — Record linkage and entity resolution (Splink, dedupe, recordlinkage)
 - [py_trees](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#py_trees) — Pathfinding and classic game AI
@@ -642,6 +650,7 @@
 - [PyRadiomics](../science-bio-medical/medical-image-segmentation.md#pyradiomics) — Medical image segmentation
 - [Pyramid Flow (miniflux)](../generation-video-music-sound/text-and-image-to-video-generation.md#pyramid-flow-miniflux) — Text and image to video generation
 - [Pyramid Flow (SD3 and miniFLUX)](../generation-video-music-sound/text-to-video.md#pyramid-flow-sd3-and-miniflux) — Text-to-video
+- [PyRCA (sfr-pyrca)](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#pyrca-sfr-pyrca) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [PyRCN](../neural-networks-and-graph-learning/reservoir-computing-and-echo-state-networks-reservoirpy.md#pyrcn) — Reservoir computing and echo state networks (reservoirpy)
 - [pyreft and pyvene](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#pyreft-and-pyvene) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
 - [pyRiemann](../science-bio-medical/eeg-and-brain-computer-interface-models.md#pyriemann) — EEG and brain-computer-interface models

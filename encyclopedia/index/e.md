@@ -1,6 +1,6 @@
 # E
 
-315 entries. [All letters](../INDEX.md) · [families](../README.md)
+316 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [E prover](../time-series-tabular-classic-ml/automated-theorem-provers-and-classical-proof-assistants-vampire-e-isa.md#e-prover) — Automated theorem provers and classical proof assistants (Vampire, E, Isabelle, Rocq)
 - [E-commerce and domain query-rewriters (Hub community fine-tunes)](../documents-text/query-rewriting.md#e-commerce-and-domain-query-rewriters-hub-community-fine-tunes) — Query rewriting
@@ -274,6 +274,7 @@
 - [EvalScope](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evalscope) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [Everything Presence One (ESPHome configs)](../tiny-tinyml-on-device/radar-gesture-and-presence-sensing.md#everything-presence-one-esphome-configs) — Radar gesture and presence sensing
 - [Everything server (MCP protocol test server)](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-files-code-shell-and-developer-tools-filesystem-git-fe.md#everything-server-mcp-protocol-test-server) — MCP servers for files, code, shell and developer tools (filesystem, git, fetch, memory, Serena)
+- [Evidence](../runtimes-tooling-serving/self-hosted-dashboards-and-business-intelligence-grafana-apache-supers.md#evidence) — Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)
 - [Evidently](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#evidently) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [Evidently](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#evidently) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [EVIE-4.5B / OmniEVIE-4B](../retrieval-embeddings/visual-document-retrieval.md#evie-45b--omnievie-4b) — Visual document retrieval

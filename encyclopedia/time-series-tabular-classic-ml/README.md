@@ -1,6 +1,6 @@
 # Time series, tabular & classic ML
 
-47 categories · 826 entries · [all families](../README.md)
+50 categories · 844 entries · [all families](../README.md)
 
 | Category | Entries | Maturity | What it does |
 |---|---|---|---|
@@ -15,6 +15,9 @@
 | [Association rule mining and frequent patterns (Apriori, FP-Growth, mlxtend)](association-rule-mining-and-frequent-patterns-apriori-fp-growth-mlxten.md) | 12 | mature | Finds items, events or purchases that occur together frequently and turns them into if-then rules with support, confidence and lift. |
 | [Process mining (pm4py)](process-mining-pm4py.md) | 9 | moving-fast | Reads event logs (case ID, activity, timestamp) from business systems and discovers, checks and analyses the real process behind them, such as a process map or conformance against a model. |
 | [Predictive maintenance and remaining-useful-life estimation](predictive-maintenance-and-remaining-useful-life-estimation.md) | 12 | early | Uses sensor data from machines to predict failures or estimate how many hours or cycles of life a component has left, so maintenance can be scheduled before it breaks. |
+| [Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)](exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md) | 6 | mature | Tools that scan a dataset and report its shape, distributions, missing values, duplicate rows, correlations and rule violations. They output an interactive HTML report, an in-notebook view, JSON, or a set of pass or fail test results, so a person or a pipeline can see what is wrong with the data before training or analysis. |
+| [Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)](data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md) | 6 | mature | Open libraries that turn tables and arrays into charts. They run on a local machine, and they export figures as images or, for some libraries, as HTML pages. Static figures come from the Python plotting stack, while interactive views are drawn in a web browser. |
+| [Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)](dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md) | 6 | mature | Libraries and embedded engines that load, query, join and aggregate tabular data on one machine. They are the first step of most data investigations: reading files, checking columns and types, filtering, grouping and building summaries before any modelling. |
 | [Causal discovery: learning cause-and-effect graphs from data](causal-discovery-learning-cause-and-effect-graphs-from-data.md) | 10 | early | Methods and tools that propose which variables influence which, from observational or time-series data. |
 | [Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)](treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md) | 14 | mature | Tools that estimate how much a change caused, from experiments or from observational data with a suitable design. |
 | [Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)](scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md) | 12 | mature | Search for good plans when many jobs, vehicles, people or machines must be assigned and ordered under rules such as time windows, capacities and skills. |

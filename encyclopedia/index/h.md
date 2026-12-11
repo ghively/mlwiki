@@ -1,6 +1,6 @@
 # H
 
-299 entries. [All letters](../INDEX.md) · [families](../README.md)
+300 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/pathology-and-histology-foundation-models.md#h-optimus-0-and-h-optimus-1) — Pathology and histology foundation models
 - [H-optimus-0 and H-optimus-1](../science-bio-medical/medical-imaging-zero-shot.md#h-optimus-0-and-h-optimus-1) — Medical imaging zero-shot
@@ -148,6 +148,7 @@
 - [HOG2 and the Moving AI benchmarks](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#hog2-and-the-moving-ai-benchmarks) — Pathfinding and classic game AI
 - [HoHoNet](../vision/panoramic-360-depth-and-geometry.md#hohonet) — Panoramic (360) depth and geometry
 - [HoHoNet](../vision/room-layout-estimation.md#hohonet) — Room layout estimation
+- [HolmesGPT](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#holmesgpt) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [Holo1.5 (3B / 7B)](../vision/screen-and-gui-parsing.md#holo15-3b--7b) — Screen and GUI parsing
 - [Holo1.5 (3B, 7B)](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#holo15-3b-7b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)
 - [Holo2-4B](../agents-safety/gui-action-and-computer-use-agent-models-ui-tars-fara-holo-ui-venus-ma.md#holo2-4b) — GUI action and computer-use agent models (UI-TARS, Fara, Holo, UI-Venus, MAI-UI)

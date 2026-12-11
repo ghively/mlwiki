@@ -1,6 +1,6 @@
 # Q
 
-289 entries. [All letters](../INDEX.md) · [families](../README.md)
+290 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [Q-Align / OneAlign](../long-tail-domains/photo-quality-metrics.md#q-align--onealign) — Photo quality metrics
 - [Q-Align / OneAlign](../vision/aesthetic-scoring-and-photo-culling.md#q-align--onealign) — Aesthetic scoring and photo culling
@@ -43,6 +43,7 @@
 - [Qualcomm Lightweight-Face-Detection](../vision/face-recognition-and-clustering.md#qualcomm-lightweight-face-detection) — Face recognition and clustering
 - [QuantLib](../mid-size-single-job-llms/finance-llms.md#quantlib) — Finance LLMs
 - [Quark-Engine](../security-ops/android-app-malware-analysis.md#quark-engine) — Android app malware analysis
+- [Quarto](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#quarto) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [query-expansion Qwen2.5 and Llama-3.2 GGUFs (s-emanuilov)](../documents-text/query-rewriting.md#query-expansion-qwen25-and-llama-32-ggufs-s-emanuilov) — Query rewriting
 - [Query-expansion-Qwen2.5 (3B, 7B) GGUF](../agents-safety/memory-extraction-and-query-expansion.md#query-expansion-qwen25-3b-7b-gguf) — Memory extraction and query expansion
 - [QuickMT](../documents-text/machine-translation.md#quickmt) — Machine translation

@@ -1,12 +1,13 @@
 # D
 
-549 entries. [All letters](../INDEX.md) · [families](../README.md)
+554 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [D-FINE (N, S, M, L, X) and D-FINE-seg](../vision/object-detection.md#d-fine-n-s-m-l-x-and-d-fine-seg) — Object detection
 - [D-FINE (nano / small)](../tiny-tinyml-on-device/tiny-object-detection-cpu-npu.md#d-fine-nano--small) — Tiny object detection (CPU/NPU)
 - [D-Fire dataset and baseline detectors](../vision/fire-and-smoke-detection.md#d-fire-dataset-and-baseline-detectors) — Fire and smoke detection
 - [D-LinkNet](../geospatial-earth-observation/road-network-and-vector-map-extraction-sam-road-sat2graph.md#d-linknet) — Road network and vector map extraction (SAM-Road, Sat2Graph)
 - [D-LinkNet (DeepGlobe road extraction)](../geospatial-earth-observation/aerial-building-and-feature-segmentation.md#d-linknet-deepglobe-road-extraction) — Aerial building and feature segmentation
+- [D-Tale](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#d-tale) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [d1 and d1-omni (Liquid AI decision models)](../ecosystems-hubs-catalogs/ollama-library.md#d1-and-d1-omni-liquid-ai-decision-models) — Ollama library
 - [d1-3B CLI command risk (v1, v1.5)](../agents-safety/shell-command-risk-classification.md#d1-3b-cli-command-risk-v1-v15) — Shell-command risk classification
 - [d1-3B Code Review Decisions](../mid-size-single-job-llms/commit-message-and-pr-review-models.md#d1-3b-code-review-decisions) — Commit message and PR review models
@@ -40,6 +41,7 @@
 - [DartControl (DART)](../generation-image-3d-animation/text-to-motion-3d-character-animation.md#dartcontrol-dart) — Text-to-motion (3D character animation)
 - [Darts](../time-series-tabular-classic-ml/classic-statistical-forecasting-arima-ets-theta.md#darts) — Classic statistical forecasting (ARIMA, ETS, Theta)
 - [DAS (Deep Audio Segmenter)](../speech-audio/laboratory-ultrasonic-vocalisation-analysis.md#das-deep-audio-segmenter) — Laboratory ultrasonic vocalisation analysis
+- [Dash](../runtimes-tooling-serving/self-hosted-dashboards-and-business-intelligence-grafana-apache-supers.md#dash) — Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)
 - [Dash](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#dash) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
 - [Dashboard warning-light detectors](../long-tail-domains/car-damage-and-vehicle-diagnostics.md#dashboard-warning-light-detectors) — Car damage and vehicle diagnostics
 - [Dasheng (base / 0.6B / 1.2B)](../speech-audio/sound-event-tagging.md#dasheng-base--06b--12b) — Sound-event tagging
@@ -118,6 +120,7 @@
 - [DeepBump](../generation-image-3d-animation/pbr-texture-and-material-generation.md#deepbump) — PBR texture and material generation
 - [DeepCell and Mesmer](../science-bio-medical/microscopy-cell-segmentation-and-restoration.md#deepcell-and-mesmer) — Microscopy cell segmentation and restoration
 - [Deepchecks](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#deepchecks) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
+- [Deepchecks](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#deepchecks) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [Deepchecks](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#deepchecks) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [DeepChem](../science-bio-medical/cheminformatics-toolkits.md#deepchem) — Cheminformatics toolkits
 - [DeepChem](../science-bio-medical/molecular-property-prediction.md#deepchem) — Molecular property prediction
@@ -471,6 +474,7 @@
 - [DoubleML](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#doubleml) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
 - [DouZero](../classic-cv-audio-signal-search-engines-pre-deep-learning/imperfect-information-game-solvers-cfr-postflop-solver-openspiel-cfr.md#douzero) — Imperfect-information game solvers (CFR, postflop-solver, OpenSpiel CFR)
 - [DoWhy](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#dowhy) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [DoWhy graphical causal models: root-cause and anomaly attribution](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#dowhy-graphical-causal-models-root-cause-and-anomaly-attribution) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [DPDFNet](../speech-audio/speech-enhancement-isolation-and-echo-cancellation.md#dpdfnet) — Speech enhancement, isolation and echo cancellation
 - [DPIR (DRUNet)](../vision/photo-and-footage-restoration-and-colourisation.md#dpir-drunet) — Photo and footage restoration and colourisation
 - [DPT (Dense Prediction Transformer)](../vision/relative-depth-estimation.md#dpt-dense-prediction-transformer) — Relative depth estimation
@@ -525,6 +529,7 @@
 - [DSpark drafters (MiniCPM5-2B, MiniCPM-V-4.7-1B and DeepSpec)](../agents-safety/speculative-decoding-drafters.md#dspark-drafters-minicpm5-2b-minicpm-v-47-1b-and-deepspec) — Speculative-decoding drafters
 - [DSPy](../agent-frameworks-mcp-local-ai-apps/prompt-programming-and-automatic-prompt-optimisation-dspy-textgrad-ada.md#dspy) — Prompt programming and automatic prompt optimisation (DSPy, TextGrad, AdalFlow)
 - [DTW-based DNS exfiltration detection](../security-ops/dns-tunnelling-and-exfiltration-detection-rita-ndpi-dns-risk.md#dtw-based-dns-exfiltration-detection) — DNS tunnelling and exfiltration detection (RITA, nDPI DNS risk)
+- [DuckDB](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#duckdb) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
 - [DuckDB full-text search extension](../time-series-tabular-classic-ml/classic-keyword-search-ranking-bm25.md#duckdb-full-text-search-extension) — Classic keyword search ranking (BM25)
 - [DuckDB vss extension](../retrieval-embeddings/vector-indexes-and-local-vector-databases.md#duckdb-vss-extension) — Vector indexes and local vector databases
 - [DuckDB-NSQL-7B](../documents-text/table-question-answering-legacy.md#duckdb-nsql-7b) — Table question answering (legacy)

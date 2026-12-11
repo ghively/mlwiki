@@ -1,6 +1,6 @@
 # G
 
-534 entries. [All letters](../INDEX.md) · [families](../README.md)
+537 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [g2o](../classic-cv-audio-signal-search-engines-pre-deep-learning/slam-live-mapping-and-localisation.md#g2o) — SLAM (live mapping and localisation)
 - [g2o](../time-series-tabular-classic-ml/kalman-filters-and-state-estimation.md#g2o) — Kalman filters and state estimation
@@ -387,6 +387,8 @@
 - [Gradient-boosting and random-forest regression on GEDI footprints](../geospatial-earth-observation/canopy-height-and-above-ground-biomass-estimation.md#gradient-boosting-and-random-forest-regression-on-gedi-footprints) — Canopy height and above-ground biomass estimation
 - [Gradio](../runtimes-tooling-serving/model-serving-frameworks-for-classic-and-neural-models-bentoml-triton-.md#gradio) — Model serving frameworks for classic and neural models (BentoML, Triton Inference Server, Ray Serve, LitServe, KServe)
 - [Gradio](../runtimes-tooling-serving/ml-demo-and-app-builders-gradio-streamlit-panel-marimo-nicegui.md#gradio) — ML demo and app builders (Gradio, Streamlit, Panel, marimo, NiceGUI)
+- [Grafana](../runtimes-tooling-serving/self-hosted-dashboards-and-business-intelligence-grafana-apache-supers.md#grafana) — Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)
+- [Grafana Loki](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#grafana-loki) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [grafana/augurs](../security-ops/metric-anomaly-detection.md#grafanaaugurs) — Metric anomaly detection
 - [grafana/promql-anomaly-detection](../security-ops/metric-anomaly-detection.md#grafanapromql-anomaly-detection) — Metric anomaly detection
 - [GRAM / GRAM-R2 generative reward models](../agents-safety/judges-and-reward-models.md#gram--gram-r2-generative-reward-models) — Judges and reward models
@@ -472,6 +474,7 @@
 - [graspologic](../time-series-tabular-classic-ml/classic-graph-algorithms-and-community-detection-networkx-igraph-rustw.md#graspologic) — Classic graph algorithms and community detection (NetworkX, igraph, rustworkx, Leiden)
 - [gravitee bert-small-pii-detection](../documents-text/pii-detection-and-scrubbing.md#gravitee-bert-small-pii-detection) — PII detection and scrubbing
 - [GReaT (be_great)](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#great-be_great) — Synthetic tabular data generation (SDV, CTGAN)
+- [Great Expectations](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#great-expectations) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [Great Expectations (GX Core)](../runtimes-tooling-serving/dataset-versioning-and-data-validation-dvc-lakefs-great-expectations-p.md#great-expectations-gx-core) — Dataset versioning and data validation (DVC, lakeFS, Great Expectations, Pandera)
 - [gretel-synthetics](../time-series-tabular-classic-ml/synthetic-tabular-data-generation-sdv-ctgan.md#gretel-synthetics) — Synthetic tabular data generation (SDV, CTGAN)
 - [grex](../documents-text/text-to-regex-and-spreadsheet-formula-generation.md#grex) — Text-to-regex and spreadsheet formula generation

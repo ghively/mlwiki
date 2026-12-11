@@ -1,6 +1,6 @@
 # L
 
-628 entries. [All letters](../INDEX.md) · [families](../README.md)
+630 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [L1BSR](../geospatial-earth-observation/satellite-super-resolution-sen2sr-ldsr-s2.md#l1bsr) — Satellite super-resolution (SEN2SR, LDSR-S2)
 - [L2CS-Gaze360 LiteRT (litert-community)](../long-tail-domains/gaze-tracking.md#l2cs-gaze360-litert-litert-community) — Gaze tracking
@@ -278,6 +278,7 @@
 - [Light-R1-14B-DS](../mid-size-single-job-llms/small-math-reasoners.md#light-r1-14b-ds) — Small math reasoners
 - [light-weight-face-anti-spoofing](../security-ops/face-liveness-anti-spoofing.md#light-weight-face-anti-spoofing) — Face liveness / anti-spoofing
 - [LightAutoML](../time-series-tabular-classic-ml/automl.md#lightautoml) — AutoML
+- [Lightdash](../runtimes-tooling-serving/self-hosted-dashboards-and-business-intelligence-grafana-apache-supers.md#lightdash) — Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)
 - [lighteval](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#lighteval) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [LightFM](../time-series-tabular-classic-ml/recommender-systems.md#lightfm) — Recommender systems
 - [LightGBM](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#lightgbm) — Gradient-boosted trees for tables
@@ -517,6 +518,7 @@
 - [LM Studio mlx-engine](../ecosystems-hubs-catalogs/lm-studio-catalog.md#lm-studio-mlx-engine) — LM Studio catalog
 - [lm-evaluation-harness](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#lm-evaluation-harness) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)
 - [lm-format-enforcer](../agents-safety/structured-output-constrained-decoding-and-samplers-outlines-xgrammar-.md#lm-format-enforcer) — Structured output, constrained decoding and samplers (Outlines, XGrammar, llama.cpp GBNF, antislop sampler, DRY/XTC)
+- [lm-sensors](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#lm-sensors) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [LMCache](../runtimes-tooling-serving/kv-cache-compression-and-long-context-efficiency-kvpress-snapkv-stream.md#lmcache) — KV-cache compression and long-context efficiency (kvpress, SnapKV, StreamingLLM)
 - [LMDeploy](../runtimes-tooling-serving/llm-inference-engines-and-openai-compatible-local-servers-llama-cpp-ol.md#lmdeploy) — LLM inference engines and OpenAI-compatible local servers (llama.cpp, Ollama, vLLM, SGLang, MLX-LM, ExLlamaV3, mistral.rs)
 - [lmms-eval](../runtimes-tooling-serving/model-evaluation-harnesses-and-test-suites-lm-evaluation-harness-light.md#lmms-eval) — Model evaluation harnesses and test suites (lm-evaluation-harness, lighteval, Inspect AI, OpenCompass, Ragas, DeepEval)

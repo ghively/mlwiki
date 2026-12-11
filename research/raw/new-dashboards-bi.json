@@ -1,0 +1,145 @@
+{
+ "chunk": "new-dashboards-bi",
+ "family": "Runtimes, tooling & serving",
+ "researched": "2026-12-11",
+ "categories": [
+  {
+   "name": "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)",
+   "family": "Runtimes, tooling & serving",
+   "does": "Self-hostable tools that connect to databases or metric stores and present charts and dashboards to people. They run on a server or a developer machine, and most are viewed in a browser.",
+   "uses": [
+    "Operational dashboards over time-series metrics and logs for a team",
+    "Internal reporting dashboards that query a SQL data warehouse",
+    "Analyst-written data reports kept in Git and published as pages",
+    "A custom interactive data app for one team, written in Python",
+    "Self-service exploration of a database by people who do not write code"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Several tools in this group have long release histories. Apache Superset has PyPI releases from 2019, Grafana's core open source projects have been under AGPLv3 since 2021, and Dash has PyPI releases from 2017. Newer code-first entries such as Evidence and Lightdash build dashboards from SQL and dbt-style project files, which is a different workflow from point-and-click BI. Dash is a developer framework rather than a finished BI product, so it suits teams that write code.",
+   "gap": "Metabase and Redash were on the candidate list but their licence statements could not be read from the official pages reachable in this session, so they are left out. Grafana's first release date was not found on its official pages, so it is recorded as unknown. Query speed on large warehouses was not tested, and the licence and release fields come from the official pages and package registries named in the links.",
+   "watch": [
+    "https://grafana.com/docs/grafana/latest/whatsnew/",
+    "https://grafana.com/licensing/",
+    "https://superset.apache.org/docs/intro/",
+    "https://docs.evidence.dev/",
+    "https://dash.plotly.com/"
+   ],
+   "entries": [
+    {
+     "name": "Grafana",
+     "org": "Grafana Labs",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open source server and web interface that lets people query, visualize, alert on and explore metrics, logs and traces from the data sources it is connected to.",
+     "good_at": "Dashboards that pull from many kinds of data source at once through data source plugins, with alerting on the same queries.",
+     "weak_at": "The licence is AGPLv3, so a modified version offered over a network carries source obligations. Enterprise features are under a separate Enterprise licence, as the official pages describe.",
+     "people_say": "",
+     "links": {
+      "home": "https://grafana.com/docs/grafana/latest/",
+      "repo": "https://github.com/grafana/grafana"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache Superset",
+     "org": "The Apache Software Foundation",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-09",
+     "status": "maintained",
+     "does": "Open source data exploration and visualization platform that builds charts and dashboards on top of SQL databases.",
+     "good_at": "Building charts and dashboards on top of SQL databases, with a database connection section and a list of database drivers in its official docs.",
+     "weak_at": "Running it means operating a Python web service together with a metadata database. The official docs have separate installation, configuration and security sections for that setup.",
+     "people_say": "",
+     "links": {
+      "home": "https://superset.apache.org/",
+      "repo": "https://github.com/apache/superset",
+      "pypi": "https://pypi.org/project/apache-superset/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Evidence",
+     "org": "Evidence (company behind evidence.dev)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "maintained",
+     "does": "Open source framework for building data reports and dashboards from SQL queries and Markdown pages, with components for charts and tables.",
+     "good_at": "Keeping reports as Markdown and SQL files in Git, so changes can be reviewed and versioned like software. The official site describes Git integration.",
+     "weak_at": "Pages are written as code, so people who do not edit files get less from it. The open source framework is separate from the hosted platform that the official site also offers.",
+     "people_say": "",
+     "links": {
+      "home": "https://evidence.dev/",
+      "docs": "https://docs.evidence.dev/",
+      "npm": "https://registry.npmjs.org/@evidence-dev/evidence"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lightdash",
+     "org": "Lightdash",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-05",
+     "status": "active",
+     "does": "Business intelligence tool with interactive dashboards and a metrics catalogue. The official site offers it as open source self-hosted software and as a cloud service.",
+     "good_at": "Working from dbt project definitions, so metrics defined in dbt models can be used as dashboard fields. The API documentation lists dbt sources and dbt manifests.",
+     "weak_at": "Core features are open source, but the official pricing page lists paid cloud plans and enterprise features beyond that core.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.lightdash.com/",
+      "docs": "https://docs.lightdash.com/llms.txt",
+      "npm": "https://registry.npmjs.org/@lightdash/cli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dash",
+     "org": "Plotly",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-06",
+     "status": "active",
+     "does": "Python framework for building reactive web apps, developed by Plotly, used to put interactive charts and controls around data.",
+     "good_at": "Building custom interactive dashboards entirely in Python, with callbacks that link inputs to chart outputs. The official docs have sections on interactivity and callbacks.",
+     "weak_at": "Each dashboard is a Python application with its own server, so it is a developer tool rather than a point-and-click BI product.",
+     "people_say": "",
+     "links": {
+      "home": "https://dash.plotly.com/",
+      "pypi": "https://pypi.org/project/dash/"
+     },
+     "community_links": []
+    }
+   ]
+  }
+ ],
+ "new_categories": []
+}

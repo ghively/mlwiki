@@ -1,6 +1,6 @@
 # M
 
-898 entries. [All letters](../INDEX.md) · [families](../README.md)
+901 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [M-Prometheus (3B, 7B, 14B)](../long-tail-domains/automated-essay-and-short-answer-grading.md#m-prometheus-3b-7b-14b) — Automated essay and short-answer grading
 - [m2cgen](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#m2cgen) — Gradient-boosted trees for tables
@@ -169,6 +169,7 @@
 - [Math-Verify](../mid-size-single-job-llms/small-math-reasoners.md#math-verify) — Small math reasoners
 - [Mathics3](../time-series-tabular-classic-ml/computer-algebra-systems-sympy-maxima-pari-gp.md#mathics3) — Computer algebra systems (SymPy, Maxima, PARI/GP)
 - [Mathstral-7B and DeepSeekMath-7B](../mid-size-single-job-llms/small-math-reasoners.md#mathstral-7b-and-deepseekmath-7b) — Small math reasoners
+- [Matplotlib](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#matplotlib) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [Matrix-Game 2.0](../generation-video-music-sound/real-time-streaming-video-generation.md#matrix-game-20) — Real-time / streaming video generation
 - [Matrix-Game 2.0 and 3.0](../robotics-games-simulation/world-models-and-interactive-video.md#matrix-game-20-and-30) — World models and interactive video
 - [Matrix-Game 3.0 / 4.0](../generation-video-music-sound/real-time-streaming-video-generation.md#matrix-game-30--40) — Real-time / streaming video generation
@@ -359,6 +360,7 @@
 - [MemOS (PyPI package MemoryOS)](../agents-safety/memory-extraction-and-query-expansion.md#memos-pypi-package-memoryos) — Memory extraction and query expansion
 - [MemryX Model Explorer and developer hub](../ecosystems-hubs-catalogs/vendor-model-zoos-and-edge-device-catalogs.md#memryx-model-explorer-and-developer-hub) — Vendor model zoos and edge-device catalogs
 - [MemT-1.0 (Nano, Flash, Pro; and Strata GGUF)](../agents-safety/memory-extraction-and-query-expansion.md#memt-10-nano-flash-pro-and-strata-gguf) — Memory extraction and query expansion
+- [Memtest86+](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#memtest86) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [Menelaus](../time-series-tabular-classic-ml/data-and-model-drift-monitoring-evidently-nannyml-alibi-detect-frouros.md#menelaus) — Data and model drift monitoring (Evidently, NannyML, alibi-detect, frouros)
 - [Menge](../classic-cv-audio-signal-search-engines-pre-deep-learning/multi-agent-path-finding-and-crowd-avoidance-lacam-pibt-rvo2-orca.md#menge) — Multi-agent path finding and crowd avoidance (LaCAM, PIBT, RVO2/ORCA)
 - [mergekit](../mid-size-single-job-llms/model-editing-and-steering-control-vectors-abliteration-toolchains-wei.md#mergekit) — Model editing and steering (control vectors, abliteration toolchains, weight edits)
@@ -834,6 +836,7 @@
 - [mt5-base-romanian-diacritics](../documents-text/transliteration-romanisation-and-diacritic-restoration.md#mt5-base-romanian-diacritics) — Transliteration, romanisation and diacritic restoration
 - [MTCNN (ipazc/mtcnn)](../tiny-tinyml-on-device/face-detection-on-microcontrollers.md#mtcnn-ipazcmtcnn) — Face detection on microcontrollers
 - [MTEB (evaluation harness)](../retrieval-embeddings/embedding-fine-tuning-and-distillation-toolkits.md#mteb-evaluation-harness) — Embedding fine-tuning and distillation toolkits
+- [mtr](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#mtr) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [mu-Matting (alphaMatte4K)](../vision/video-matting.md#mu-matting-alphamatte4k) — Video matting
 - [Muesli](../how-people-use-them-app-level-categories/desktop-dictation-apps.md#muesli) — Desktop dictation apps
 - [MuJoCo](../robotics-games-simulation/physics-simulators-and-rl-environments-mujoco-brax-isaac-lab-maniskill.md#mujoco) — Physics simulators and RL environments (MuJoCo, Brax, Isaac Lab, ManiSkill, Gymnasium, Pgx, JaxMARL)

@@ -1,6 +1,6 @@
 # N
 
-353 entries. [All letters](../INDEX.md) · [families](../README.md)
+357 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [N-BEATS and N-HiTS](../time-series-tabular-classic-ml/deep-time-series-forecasters-trained-per-dataset-neuralforecast-pytorc.md#n-beats-and-n-hits) — Deep time-series forecasters trained per dataset (NeuralForecast, PyTorch Forecasting, Time-Series-Library)
 - [n8n](../agent-frameworks-mcp-local-ai-apps/low-code-llm-workflow-builders-and-automation-platforms-n8n-flowise-la.md#n8n) — Low-code LLM workflow builders and automation platforms (n8n, Flowise, Langflow, Dify, Node-RED)
@@ -41,6 +41,7 @@
 - [Nav2](../classic-cv-audio-signal-search-engines-pre-deep-learning/pathfinding-and-classic-game-ai.md#nav2) — Pathfinding and classic game AI
 - [Nav2](../robotics-games-simulation/robot-motion-planning-and-control-ompl-moveit-2-pinocchio-casadi-mpc.md#nav2) — Robot motion planning and control (OMPL, MoveIt 2, Pinocchio, CasADi MPC)
 - [NB-Whisper (Norwegian)](../speech-audio/low-resource-and-dialect-speech-recognition.md#nb-whisper-norwegian) — Low-resource and dialect speech recognition
+- [nbconvert](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#nbconvert) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [ncnn](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#ncnn) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [ncps (liquid and closed-form networks)](../neural-networks-and-graph-learning/alternative-architectures-continuous-time-spiking-state-space-and-liqu.md#ncps-liquid-and-closed-form-networks) — Alternative architectures: continuous-time, spiking, state-space and liquid networks
 - [NCRF++](../time-series-tabular-classic-ml/hidden-markov-models-and-conditional-random-fields-hmmlearn-crfsuite.md#ncrf) — Hidden Markov models and conditional random fields (hmmlearn, CRFsuite)
@@ -120,6 +121,7 @@
 - [Nes2Net anti-spoofing family](../speech-audio/audio-deepfake-and-ai-music-detection.md#nes2net-anti-spoofing-family) — Audio deepfake and AI-music detection
 - [NetAlertX](../security-ops/iot-device-fingerprinting.md#netalertx) — IoT device fingerprinting
 - [netcal](../time-series-tabular-classic-ml/conformal-prediction-and-calibrated-uncertainty-mapie-crepes.md#netcal) — Conformal prediction and calibrated uncertainty (MAPIE, crepes)
+- [Netdata Agent](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#netdata-agent) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [Netdata ML anomaly detection](../security-ops/metric-anomaly-detection.md#netdata-ml-anomaly-detection) — Metric anomaly detection
 - [netFound](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#netfound) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
 - [NetHack Learning Environment (NLE)](../robotics-games-simulation/game-playing-and-npc-agents.md#nethack-learning-environment-nle) — Game-playing and NPC agents
@@ -220,6 +222,7 @@
 - [NLTK (punkt sentence splitter, TextTiling)](../documents-text/semantic-chunking-for-search.md#nltk-punkt-sentence-splitter-texttiling) — Semantic chunking for search
 - [NLTK Punkt sentence tokenizer](../documents-text/sentence-boundary-detection-and-text-segmentation.md#nltk-punkt-sentence-tokenizer) — Sentence boundary detection and text segmentation
 - [NLWeb (Natural Language Web)](../agent-frameworks-mcp-local-ai-apps/agent-to-agent-and-agent-to-ui-protocols-a2a-ag-ui-agent-network-proto.md#nlweb-natural-language-web) — Agent-to-agent and agent-to-UI protocols (A2A, AG-UI, Agent Network Protocol, Agent Client Protocol)
+- [Nmap](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#nmap) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [Nmap OS and service detection (-O, -sV)](../security-ops/iot-device-fingerprinting.md#nmap-os-and-service-detection--o--sv) — IoT device fingerprinting
 - [NMFP (neural music fingerprinting)](../classic-cv-audio-signal-search-engines-pre-deep-learning/audio-fingerprinting.md#nmfp-neural-music-fingerprinting) — Audio fingerprinting
 - [nmrglue](../science-bio-medical/spectroscopy-and-mass-spec-machine-learning.md#nmrglue) — Spectroscopy and mass-spec machine learning
@@ -350,6 +353,7 @@
 - [NVIDIA-Nemotron-Nano-9B-v2](../mid-size-single-job-llms/long-context-specialists.md#nvidia-nemotron-nano-9b-v2) — Long-context specialists
 - [NVIDIA-Nemotron-Nano-9B-v2-Japanese](../mid-size-single-job-llms/multilingual-small-chat.md#nvidia-nemotron-nano-9b-v2-japanese) — Multilingual small chat
 - [NVILA-Lite 2B](../vision/small-vision-language-models-image-chat.md#nvila-lite-2b) — Small vision-language models (image chat)
+- [nvme-cli](../security-ops/hardware-and-storage-diagnostics-smartmontools-memtest86-lm-sensors-st.md#nvme-cli) — Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)
 - [NXP eIQ keyword spotting (DS-CNN and micro-speech LSTM)](../tiny-tinyml-on-device/keyword-spotting-on-microcontrollers.md#nxp-eiq-keyword-spotting-ds-cnn-and-micro-speech-lstm) — Keyword spotting on microcontrollers
 - [NXP eIQ Model Zoo + GenAI Flow](../ecosystems-hubs-catalogs/other-hardware-vendor-edge-model-zoos.md#nxp-eiq-model-zoo--genai-flow) — Other hardware-vendor edge model zoos
 - [NXP visual-wake-word (i.MX)](../tiny-tinyml-on-device/person-detection-visual-wake-word.md#nxp-visual-wake-word-imx) — Person detection / visual wake word

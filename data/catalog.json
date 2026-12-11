@@ -94870,6 +94870,644 @@
     }
    ]
   },
+  "Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)": {
+   "name": "Hardware and storage diagnostics (smartmontools, Memtest86+, lm-sensors, stress-ng, fio)",
+   "does": "Tools that test or read the health of disks, memory, temperatures and system stability on one machine, so that a hardware fault can be told apart from a software fault. Some read the health data a device reports about itself, some run a test pattern on memory outside the operating system, and some apply a controlled load to see whether the system stays stable.",
+   "uses": [
+    "Checking a hard drive or SSD for warning signs with its own S.M.A.R.T. health data and scheduled self-tests",
+    "Testing system RAM for errors from a stand-alone boot image, outside the installed operating system",
+    "Reading CPU, board and fan temperatures and voltages on a Linux machine to look for overheating",
+    "Applying a controlled CPU, memory, filesystem or kernel load to see whether a system crashes or reports errors",
+    "Reproducing a specific storage workload to check how a disk or filesystem behaves under it",
+    "Managing and checking NVMe drives from the Linux command line"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The category groups tools that read or test the health of disks, memory, temperatures and system load on a single machine. Each tool answers a different question: smartmontools and nvme-cli read the drive's own health and management data, Memtest86+ tests memory outside the running system, lm-sensors reads temperature, fan and voltage values exposed by the kernel, and stress-ng and fio apply controlled load to the CPU, memory and storage. All six are open-source and run on ordinary Linux and x86 machines. Their official pages show recent activity, such as a Memtest86+ 9.10 release dated 2026-12-03 and stress-ng and nvme-cli tags in late 2026, while the first-release dates of most projects were not shown on the pages read.",
+   "gap": "No single tool here tells a hardware fault from a software fault on its own. Diagnosis means reading several outputs together, such as S.M.A.R.T. data, memory test results, sensor readings and kernel logs. The pages reviewed did not describe an open combined dashboard that does this. Several first-release dates could not be confirmed from official pages, so those are marked unknown rather than estimated. Tools for other operating systems are not covered by these pages.",
+   "watch": [
+    "https://www.smartmontools.org/",
+    "https://memtest.org/",
+    "https://fio.readthedocs.io/en/latest/fio_doc.html",
+    "https://github.com/ColinIanKing/stress-ng",
+    "https://github.com/linux-nvme/nvme-cli/releases",
+    "https://github.com/lm-sensors/lm-sensors"
+   ],
+   "source": "new-hardware-diagnostics",
+   "entries": [
+    {
+     "name": "smartmontools (smartctl)",
+     "org": "smartmontools project",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A set of utility programs that read and control the S.M.A.R.T. health data built into most ATA and SCSI disks. The smartctl program reports and runs tests on one drive, and smartd runs scheduled tests and writes log messages or sends alert mails when a failure appears predictable.",
+     "good_at": "Reading a drive's own health attributes, error logs and self-test results, and scheduling regular checks so that a deteriorating disk is flagged early.",
+     "weak_at": "The official page describes support for ATA and SCSI disks. The results are only as informative as what each drive's firmware reports, and the tool does not test memory, CPU or power.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.smartmontools.org/",
+      "repo": "https://sourceforge.net/projects/smartmontools/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Memtest86+",
+     "org": "Memtest86+ project (memtest.org)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A free, open-source stand-alone memory tester that runs from its own boot image, outside the installed operating system, and loops its tests until stopped. The v9.10 release page lists SIMD-based pattern tests, a bus stress test aimed at DDR5 and server interfaces, an improved bit fade test, an optional Rowhammer test and SPD integrity checks.",
+     "good_at": "Testing system memory for errors without an operating system running, which keeps the operating system's own behaviour out of the result.",
+     "weak_at": "It has no interface to the running system, and the optional Rowhammer test must be enabled by hand. A memory error shows that memory misbehaved but does not by itself separate a memory fault from a power or CPU cause.",
+     "people_say": "",
+     "links": {
+      "home": "https://memtest.org/",
+      "repo": "https://github.com/memtest86plus/memtest86plus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "lm-sensors",
+     "org": "lm-sensors project",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.01,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 and LGPL-2.1 (library under LGPL-2.1, the rest under GPL-2.0)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A user-space toolkit for Linux hardware monitoring. It provides the sensors command for printing readings such as chip temperatures, fan speeds and voltages, sensors-detect to probe for supported chips, and the sensord logging daemon.",
+     "good_at": "Showing and logging the temperature, fan and voltage readings that the kernel hardware-monitoring drivers expose on a Linux machine.",
+     "weak_at": "It reports only the sensors that the installed kernel drivers support, so newer hardware may need a newer kernel. The package contains no chip-specific logic of its own.",
+     "people_say": "",
+     "links": {
+      "home": "https://github.com/lm-sensors/lm-sensors",
+      "docs": "https://www.kernel.org/doc/html/latest/hwmon/index.html",
+      "repo": "https://github.com/lm-sensors/lm-sensors"
+     },
+     "community_links": []
+    },
+    {
+     "name": "stress-ng",
+     "org": "stress-ng project",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A tool that stress-tests a computer in selectable ways. Its repository page describes it as designed to exercise the physical subsystems of a computer and the operating system kernel interfaces, and lists over 390 stress tests covering CPU, virtual memory, file system and cache.",
+     "good_at": "Loading a machine in chosen ways to see whether it crashes, hangs or reports errors under sustained load, including kernel interface paths.",
+     "weak_at": "A failing run shows that something broke under load but not which component caused it, so it is best read together with kernel logs and sensor or drive health data.",
+     "people_say": "",
+     "links": {
+      "home": "https://github.com/ColinIanKing/stress-ng",
+      "docs": "https://man.archlinux.org/man/stress-ng.1",
+      "repo": "https://github.com/ColinIanKing/stress-ng"
+     },
+     "community_links": []
+    },
+    {
+     "name": "fio",
+     "org": "fio project",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "A flexible I/O tester. It runs storage workloads defined in job files or on the command line, spawning threads or processes that issue the I/O pattern the user specifies, and is used for performance testing and for reproducing I/O bugs.",
+     "good_at": "Reproducing a specific storage workload, such as random reads from several threads, and reporting how a device or filesystem behaves under it.",
+     "weak_at": "Results depend on the job file and system settings. A workload run does not diagnose a failing disk on its own, and a write job pointed at the wrong device can destroy data.",
+     "people_say": "",
+     "links": {
+      "home": "https://fio.readthedocs.io/en/latest/fio_doc.html",
+      "repo": "https://github.com/axboe/fio"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nvme-cli",
+     "org": "linux-nvme project",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "A command-line tool for managing NVMe storage devices. It works with local NVMe drives and NVMe-oF fabrics over TCP, RDMA and FC, supports vendor-specific plugins, and runs on top of the libnvme library.",
+     "good_at": "Managing NVMe drives and fabric connections from the Linux command line, and reaching vendor-specific features through plugins.",
+     "weak_at": "It covers NVMe devices only. Vendor plugins depend on the hardware vendor's support for that drive.",
+     "people_say": "",
+     "links": {
+      "home": "https://github.com/linux-nvme/nvme-cli",
+      "docs": "https://man.archlinux.org/man/nvme.1",
+      "repo": "https://github.com/linux-nvme/nvme-cli"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)": {
+   "name": "AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)",
+   "does": "Tools that take an alert or an anomaly and try to name its likely cause. Some are LLM agents that read alerts, logs and cluster or cloud state through a model the user chooses. Others are statistical methods that rank upstream metrics or nodes in a causal graph by how much they explain an anomaly in a target metric.",
+   "uses": [
+    "Triaging a Kubernetes or cloud alert with an agent that reads logs, metrics and resource state",
+    "Ranking upstream metrics that explain a latency or error anomaly in a service graph",
+    "Attributing a change in a business or system KPI to the factors that moved",
+    "Building a causal graph from observational metrics before running root-cause attribution on it"
+   ],
+   "maturity": "moving-fast",
+   "state_of_play": "LLM incident agents are recent: HolmesGPT's first release on PyPI is from July 2025 and its latest release is from November 2026, and its provider list names several hosted model services alongside Ollama. Statistical root-cause tooling is older and mostly library code: DoWhy's graphical causal model module documents anomaly attribution, distribution-change attribution and feature relevance, while causal-learn supplies causal discovery for building the graph. PyRCA from Salesforce is a metric-based root-cause library, but its last PyPI release is from June 2023. CausalNex, a Bayesian-network toolkit, was declared end-of-life by its maintainer in June 2026.",
+   "gap": "None of the tools checked here was verified to run its LLM agent fully offline on a local model. The only local runtime named on HolmesGPT's provider list is Ollama, and how well small local models handle incident work is not documented by these projects. The statistical methods depend on a causal graph, which is often unknown or wrong for a real system. The pages reviewed describe the APIs but do not report accuracy on a common set of incidents.",
+   "watch": [
+    "https://holmesgpt.dev/latest/",
+    "https://pypi.org/project/holmesgpt/",
+    "https://opensource.salesforce.com/PyRCA/latest/index.html",
+    "https://pypi.org/project/sfr-pyrca/",
+    "https://www.pywhy.org/dowhy/main/user_guide/causal_tasks/root_causing_and_explaining/anomaly_attribution.html",
+    "https://pypi.org/project/causal-learn/"
+   ],
+   "source": "new-incident-triage",
+   "entries": [
+    {
+     "name": "HolmesGPT",
+     "org": "HolmesGPT project, a CNCF sandbox project (copyright held by HolmesGPT a Series of LF Projects, LLC)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2025-07",
+     "status": "active",
+     "does": "Open-source site reliability agent that investigates production incidents across Kubernetes, virtual machines, cloud services and databases. It connects to metrics, logs and cloud provider access as data sources, can run in the background as an operator that notifies a chat channel, and with a GitHub integration can open pull requests for the fixes it finds.",
+     "good_at": "Investigating an alert by pulling data from several sources in one run, with the model provider chosen from a list that includes Ollama for local models. The package description states that it has read-only access and respects role-based access control.",
+     "weak_at": "Its investigations depend on a language model, and most providers on its list are hosted services. The project's own docs name Ollama as the only local model runtime on that list. Output quality depends on the model chosen and was not measured here.",
+     "people_say": "",
+     "links": {
+      "home": "https://holmesgpt.dev/latest/",
+      "pypi": "https://pypi.org/project/holmesgpt/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "PyRCA (sfr-pyrca)",
+     "org": "Salesforce (documentation copyright salesforce.com, inc.; package author Salesforce Research Warden AIOps)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2023-04",
+     "status": "stale",
+     "does": "Python library for metric-based root cause analysis. It identifies metrics that are anomalous alongside an observed failure, using methods such as epsilon-diagnosis, and runs graph-based analyzers such as RCD and HT, plus Bayesian inference over a topology or causal graph. It also includes causal discovery with the PC algorithm, a simulation package, a benchmark module and a Dash-based dashboard for time-series analysis and graph editing.",
+     "good_at": "Packaging several metric root-cause methods and causal discovery in one library, with an end-to-end pipeline and a results object that can be exported.",
+     "weak_at": "The latest PyPI release is from June 2023, so compatibility with current Python and dependency versions is not confirmed. The PyPI package is named sfr-pyrca, because the name pyrca on PyPI belongs to an unrelated package. The documentation does not state a licence, so the licence above is taken from the PyPI metadata.",
+     "people_say": "",
+     "links": {
+      "home": "https://opensource.salesforce.com/PyRCA/latest/index.html",
+      "pypi": "https://pypi.org/project/sfr-pyrca/",
+      "repo": "https://github.com/salesforce/PyRCA"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DoWhy graphical causal models: root-cause and anomaly attribution",
+     "org": "PyWhy community (DoWhy project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-07",
+     "status": "maintained",
+     "does": "Feature of the DoWhy causal inference library. Given a causal graph and a fitted graphical causal model, its anomaly attribution estimates how much each upstream node contributes to an anomaly in a target node, using counterfactual reasoning and Shapley values. The same root-causing section covers attributing distributional changes and feature relevance.",
+     "good_at": "Explaining an anomaly in a target metric by contribution of each upstream node, with the attribution scores summing to the outlier score. The user guide documents the workflow and API for each method.",
+     "weak_at": "It needs a causal graph, either written by hand or learned from data, and non-root nodes must use invertible noise models such as additive noise. The example settings differ between documented versions, so the installed version has to be checked against its API reference.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.pywhy.org/dowhy/main/user_guide/causal_tasks/root_causing_and_explaining/anomaly_attribution.html",
+      "pypi": "https://pypi.org/project/dowhy/",
+      "repo": "https://github.com/py-why/dowhy"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "MIT",
+      "stars": 8426,
+      "updated": "2026-11-17"
+     }
+    },
+    {
+     "name": "causal-learn",
+     "org": "PyWhy community (causal-learn project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "active",
+     "does": "Python package for causal discovery from observational data. It implements constraint-based, score-based, constrained functional, permutation-based and Granger causality methods, plus utilities for independence tests, score functions and graph operations.",
+     "good_at": "Producing candidate causal graphs from metric or observational data, which can then be used as input for root-cause attribution.",
+     "weak_at": "Discovery rests on assumptions such as no hidden confounders, and the output is a graph rather than a root cause. Some of the discovery methods are slow on many variables.",
+     "people_say": "",
+     "links": {
+      "home": "https://causal-learn.readthedocs.io/en/latest/",
+      "pypi": "https://pypi.org/project/causal-learn/",
+      "repo": "https://github.com/py-why/causal-learn"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "MIT",
+      "stars": 1732,
+      "updated": "2026-11-27"
+     }
+    },
+    {
+     "name": "CausalNex",
+     "org": "McKinsey (QuantumBlack)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-01",
+     "status": "stale",
+     "does": "Python toolkit for causal reasoning with Bayesian networks. It covers learning network structure from data, adding expert knowledge to it, and running inference on the fitted network.",
+     "good_at": "Encoding domain knowledge as structure constraints on a Bayesian network and querying the fitted network for probabilities of related variables.",
+     "weak_at": "The repository states that the project reached end of life on 24 June 2026 and receives no further fixes or security patches, so it is kept here as a reference for the approach rather than a dependable dependency.",
+     "people_say": "",
+     "links": {
+      "home": "https://causalnex.readthedocs.io/en/latest/",
+      "pypi": "https://pypi.org/project/causalnex/",
+      "repo": "https://github.com/mckinsey/causalnex"
+     },
+     "community_links": [],
+     "popularity": {
+      "stars": 2492,
+      "updated": "2026-08-31"
+     }
+    }
+   ]
+  },
+  "Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)": {
+   "name": "Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)",
+   "does": "Classic command-line and desktop tools for finding why a network is slow, dropping packets or taking an odd path. They capture and decode packets, trace the route packets take and show loss per hop, measure the throughput a link can carry, and check which ports are open on hosts you run or are authorised to test.",
+   "uses": [
+    "Capturing and decoding packets to see whether a slow or failing connection is a protocol, DNS, TLS or retransmission problem",
+    "Tracing the path to a host and watching loss and latency per hop over time with mtr",
+    "Measuring maximum TCP or UDP throughput between two machines with iperf3 to check a link or a path after a change",
+    "Checking which ports and services are reachable on your own systems with Nmap before or after a firewall change",
+    "Saving a short packet capture on a server with tcpdump and opening it later in Wireshark on a desktop"
+   ],
+   "maturity": "mature",
+   "state_of_play": "These tools are long established and still released regularly. The official sites show tcpdump 4.99.7 dated September 2026, Nmap 7.993 dated October 2026, iperf3 3.22.1 dated November 2026, and a Wireshark 5.0.0 source package dated December 2026. Wireshark and tshark share one protocol decoder set, and tcpdump writes capture files that Wireshark can read. mtr is the least recently released of the five, with its latest source archive dated September 2025 on the official file listing. Together they cover capture, decoding, path tracing, throughput testing and port checks, which are the usual first steps in a network fault investigation.",
+   "gap": "None of these tools diagnoses a fault on its own: each shows measurements that a person must interpret. mtr and iperf3 measure only from the machine they run on, and a throughput test needs a cooperating second host. Captures of encrypted traffic show metadata but not payloads, and the official pages do not describe automated root-cause analysis. Nmap's licence does not allow use and redistribution inside commercial products without a separate OEM agreement.",
+   "watch": [
+    "https://www.wireshark.org/",
+    "https://www.wireshark.org/docs/relnotes/",
+    "https://www.tcpdump.org/",
+    "https://www.bitwizard.nl/mtr/",
+    "https://software.es.net/iperf/",
+    "https://nmap.org/changelog.html"
+   ],
+   "source": "new-network-troubleshooting",
+   "entries": [
+    {
+     "name": "Wireshark",
+     "org": "Wireshark Foundation",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-only",
+     "released": "unknown",
+     "status": "active",
+     "does": "Graphical network protocol analyser. It captures packets from a live network or opens saved capture files, decodes them across hundreds of protocols and lets the user filter and follow traffic with display filters.",
+     "good_at": "Interactive inspection of decoded packets across a very wide set of protocols, with powerful display filters and support for many capture file formats.",
+     "weak_at": "It is a desktop application, so unattended capture on a machine without a graphical session is usually done with its command-line companion tshark.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.wireshark.org/",
+      "repo": "https://gitlab.com/wireshark/wireshark/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tshark",
+     "org": "Wireshark Foundation",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-only",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line network protocol analyser from the Wireshark project. It captures packets from a live interface or reads a saved capture file and prints a decoded form of the packets, or writes them to a file.",
+     "good_at": "Printing decoded packets to standard output, which suits terminal sessions, scripts and remote machines without a desktop.",
+     "weak_at": "Output is text with no interactive graphical view, so large captures are narrowed with filters and summaries rather than explored visually.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.wireshark.org/docs/man-pages/tshark.html",
+      "repo": "https://gitlab.com/wireshark/wireshark/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "tcpdump",
+     "org": "The Tcpdump Group",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "Command-line tool that prints a description of packets on a network interface that match a Boolean filter expression. It can also save the packet data to a file for later analysis, and it is built on the libpcap capture library.",
+     "good_at": "Quick, lightweight capture and checks on a server, with saved files that other analysers can open later.",
+     "weak_at": "Filtering depends on writing a Boolean expression in the pcap filter syntax, and the decoded output is plain text.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.tcpdump.org/",
+      "repo": "https://git.tcpdump.org/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "mtr",
+     "org": "BitWizard B.V.",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL (version not stated on the official page)",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Network diagnostic tool that combines the functions of traceroute and ping. It investigates the connection between the host it runs on and a target, then prints running statistics for each machine on the path.",
+     "good_at": "Showing loss and latency per hop over time, which helps locate where packets are being lost or slowed along a route.",
+     "weak_at": "Results describe the path from the machine it runs on. The official page notes that a public web front end for running it from several locations had gone offline by 2020.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.bitwizard.nl/mtr/",
+      "repo": "https://github.com/traviscross/mtr"
+     },
+     "community_links": []
+    },
+    {
+     "name": "iperf3",
+     "org": "ESnet and Lawrence Berkeley National Laboratory",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "unknown",
+     "status": "active",
+     "does": "Active measurement tool for the maximum achievable bandwidth on IP networks. It runs as a client and a server, reports measured throughput and, for UDP tests, loss and related parameters, and can output JSON.",
+     "good_at": "Measuring TCP and UDP throughput between two hosts, with tuning of test parameters and machine-readable output for scripts.",
+     "weak_at": "Both ends must run iperf3, and it is not backwards compatible with the original iperf. The official project lists Ubuntu Linux, FreeBSD and macOS as its only officially supported platforms.",
+     "people_say": "",
+     "links": {
+      "home": "https://software.es.net/iperf/",
+      "repo": "https://github.com/esnet/iperf"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Nmap",
+     "org": "Nmap Software LLC (The Nmap Project)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Nmap Public Source License (NPSL)",
+     "released": "unknown",
+     "status": "active",
+     "does": "Free and open source utility for network discovery and security auditing. It finds hosts, checks which ports are open and identifies services and operating systems, and it has a scripting engine for further checks.",
+     "good_at": "Host discovery and port scanning using many techniques, with service and operating system detection on networks you administer.",
+     "weak_at": "The NPSL prohibits use and redistribution within commercial software or hardware products without an OEM licence. On Windows, the packet capture driver Npcap is a separate work with its own licence.",
+     "people_say": "",
+     "links": {
+      "home": "https://nmap.org/",
+      "repo": "https://github.com/nmap/"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)": {
+   "name": "Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)",
+   "does": "Self-hosted systems that collect, store and query machine and application telemetry: metrics, logs and traces. This is the data that anomaly detectors and troubleshooting start from. Each stack covers some of collection, storage, querying and dashboards.",
+   "uses": [
+    "Collecting metrics from a fleet of services with Prometheus scraping and alerting rules",
+    "Searching application logs by label, such as service and environment, with LogQL in Grafana",
+    "Following a slow request across services in Jaeger from OpenTelemetry spans",
+    "Routing traces, metrics and logs from many SDKs through one OpenTelemetry Collector before they reach a backend",
+    "Keeping long-term metric history in VictoriaMetrics with PromQL-compatible queries",
+    "Zero-configuration dashboards and anomaly alerts on a single host with the Netdata Agent"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Prometheus, Jaeger and OpenTelemetry are all Cloud Native Computing Foundation projects, and Jaeger has been a graduated project since 2019. The OpenTelemetry Collector is now a common path for sending telemetry into several backends. Metrics, logs and traces are still usually handled by separate tools, with Grafana, VictoriaMetrics and Netdata each covering more than one signal in different ways. Loki reuses Prometheus service discovery, and VictoriaMetrics implements PromQL, so the query models are close.",
+   "gap": "No open project in this list stores metrics, logs and traces together under one query language and one retention policy. Each one has its own storage and query model, so correlating signals is done in the dashboard layer. Several of these projects offer Enterprise or cloud editions with features that are not in the open-source build, so the free feature set has to be checked for each one. The OpenTelemetry Collector moves data but does not store it.",
+   "watch": [
+    "https://prometheus.io/download/",
+    "https://grafana.com/docs/loki/latest/release-notes/",
+    "https://opentelemetry.io/docs/collector/",
+    "https://docs.victoriametrics.com/victoriametrics/changelog/",
+    "https://www.jaegertracing.io/docs/",
+    "https://learn.netdata.cloud/docs/netdata-agent"
+   ],
+   "source": "new-observability-stacks",
+   "entries": [
+    {
+     "name": "Prometheus",
+     "org": "Prometheus Authors (open-source project originally built at SoundCloud)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source systems monitoring and alerting toolkit. It collects numeric time series from HTTP endpoints on a pull model, stores them in a local time series database, and answers queries written in PromQL. Each series is identified by a metric name and key/value labels.",
+     "good_at": "Collecting metrics from many services with service discovery, and querying them along any label dimension. Single server nodes are autonomous and do not depend on distributed storage.",
+     "weak_at": "It is a metrics system and does not store logs or traces. Collection is pull-based over HTTP, so pushing series needs an intermediary gateway.",
+     "people_say": "",
+     "links": {
+      "home": "https://prometheus.io/docs/introduction/overview/",
+      "repo": "https://github.com/prometheus"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Grafana Loki",
+     "org": "Grafana Labs",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "2019-06",
+     "status": "active",
+     "does": "Log aggregation system. It stores compressed chunks of log streams and indexes only a set of labels for each stream, not the full text of each line. Logs are queried with LogQL, which filters by labels and text and can turn log lines into metrics.",
+     "good_at": "Storing large log volumes cheaply, because only labels are indexed. It uses the same service discovery as Prometheus, and it works with Grafana dashboards.",
+     "weak_at": "Because only labels are indexed, text searches that are not narrowed by labels read more data. It stores logs only, so metrics and traces need other tools.",
+     "people_say": "",
+     "links": {
+      "home": "https://grafana.com/docs/loki/latest/",
+      "repo": "https://github.com/grafana/loki"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "AGPL-3.0",
+      "stars": 29326,
+      "updated": "2026-12-03"
+     }
+    },
+    {
+     "name": "OpenTelemetry Collector",
+     "org": "OpenTelemetry Authors (Cloud Native Computing Foundation project)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Vendor-neutral service that receives, processes and exports telemetry: metrics, logs and traces. Pipelines are built from receivers, processors, exporters, connectors and extensions, and it handles formats such as OTLP, Jaeger and Prometheus.",
+     "good_at": "Collecting telemetry from many language SDKs and sending it to one or more backends from a single place. The default OTLP exporters in the SDKs assume a local collector endpoint.",
+     "weak_at": "The collector moves and transforms data but does not store or query it, so it needs a backend such as Prometheus or Jaeger. The available components depend on the distribution chosen.",
+     "people_say": "",
+     "links": {
+      "home": "https://opentelemetry.io/docs/collector/",
+      "repo": "https://github.com/open-telemetry/opentelemetry-collector"
+     },
+     "community_links": []
+    },
+    {
+     "name": "VictoriaMetrics",
+     "org": "VictoriaMetrics (company and open-source project)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Time series database for Prometheus-style metrics. It accepts data from Prometheus remote write and other protocols, and answers PromQL and MetricsQL queries. Single-node and cluster versions are published under the Apache License 2.0.",
+     "good_at": "Replacing a Prometheus server for storage and queries with a single binary in single-node mode, and scaling out with the cluster version.",
+     "weak_at": "It stores metrics only; VictoriaLogs is a separate product. The docs mark some features, such as downsampling, as Enterprise features, and the single-node version does not support multitenancy.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.victoriametrics.com/",
+      "repo": "https://github.com/VictoriaMetrics/VictoriaMetrics"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Jaeger",
+     "org": "Jaeger Authors; released as open source by Uber Technologies and donated to the Cloud Native Computing Foundation, where it is a graduated project",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Distributed tracing platform for collecting, storing and searching traces that follow one request across services. It is OpenTelemetry compatible and has a web interface for trace search.",
+     "good_at": "Following one request across many services to find where time is spent or where an error started. Built-in storage options include Cassandra, Elasticsearch, OpenSearch and an in-memory store.",
+     "weak_at": "It stores traces only. Production storage relies on an external backend such as Cassandra, Elasticsearch or OpenSearch, and the in-memory option keeps nothing after a restart.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.jaegertracing.io/docs/",
+      "repo": "https://github.com/jaegertracing/jaeger"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Netdata Agent",
+     "org": "Netdata (company and open-source project)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-3.0-or-later",
+     "released": "unknown",
+     "status": "active",
+     "does": "Monitoring agent installed on each machine. It collects metrics through more than 2,000 integrations, stores them on the node, and builds dashboards and anomaly-based alerts without per-metric configuration.",
+     "good_at": "Zero-configuration monitoring of a single host, with dashboards and alerts that appear automatically. Each agent works independently.",
+     "weak_at": "Views across many nodes rely on the optional Netdata Cloud service, which is separate from the agent. The agent on its own keeps metrics for its own host.",
+     "people_say": "",
+     "links": {
+      "home": "https://learn.netdata.cloud/docs/netdata-agent",
+      "repo": "https://github.com/netdata/netdata"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "GPL-3.0",
+      "stars": 81754,
+      "updated": "2026-12-03"
+     }
+    }
+   ]
+  },
   "Dynamic malware analysis and sandbox report classification": {
    "name": "Dynamic malware analysis and sandbox report classification",
    "does": "Runs a suspicious file in an instrumented sandbox or emulator, records what it does (API calls, syscalls, files, network), and then labels the behaviour or malware family from that trace or report.",
@@ -103775,6 +104413,162 @@
       "stars": 20,
       "updated": "2022-12-30"
      }
+    }
+   ]
+  },
+  "System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)": {
+   "name": "System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)",
+   "does": "Command-line tools that show where a computer or a program spends CPU time, memory, disk I/O and system calls. They sample or trace running processes, the kernel and the Python interpreter, and summarise the results as reports, flame graphs or live views. Used to troubleshoot slowness, stalls and hangs without changing the program being observed.",
+   "uses": [
+    "Finding which functions or kernel paths use most of the CPU in a slow program (perf record and report, flame graphs)",
+    "Watching which system calls a hung process is blocked on (strace)",
+    "Sampling a running Python process to see which lines are hot, without restarting it or editing its code (py-spy)",
+    "Writing short tracing scripts that count or time kernel and user-space events on a live system (bpftrace, BCC)",
+    "Recording CPU, memory, disk and network statistics over time to compare a slow period with a normal one (sysstat sar, iostat, mpstat, pidstat)"
+   ],
+   "maturity": "mature",
+   "state_of_play": "The Linux tracing stack is built from long-standing parts: perf (perf_events) comes from the kernel tree, strace and sysstat have been packaged for many years, and the eBPF-based tools bpftrace and BCC use the in-kernel BPF virtual machine. Recent releases of sysstat and py-spy show continued maintenance, and bpftrace has a numbered release line that is still moving. The BCC project pages describe its tools as built on kernel features from the 4.x series onward. Together these tools cover kernel events, user-space code and Python-level stacks, so one ordinary machine can run them without extra hardware.",
+   "gap": "Official pages for several of these tools did not state a first-release date or a latest-release date, so the timeline here is incomplete. The BCC project site is older in style than its code, and its tool documentation is spread across man pages and example files. Tracing from inside containers or on hardened kernels depends on privileges that the official pages describe only in general terms. None of these tools gives a single view across kernel and Python frames at once, so the user usually combines two of them.",
+   "watch": [
+    "https://perfwiki.github.io/main/",
+    "https://bpftrace.org/",
+    "https://iovisor.github.io/bcc/",
+    "https://pypi.org/project/py-spy/",
+    "https://sysstat.github.io/",
+    "https://strace.io/"
+   ],
+   "source": "new-system-profiling",
+   "entries": [
+    {
+     "name": "perf (perf_events)",
+     "org": "Linux kernel developers (perf tool, shipped in the kernel source tree)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0 WITH Linux-syscall-note",
+     "released": "unknown",
+     "status": "active",
+     "does": "Linux command-line profiler built on the perf_events kernel interface. It can sample CPU performance counters and record tracepoints, kprobes and uprobes, then report results per process, per function and per source line. The wiki covers perf stat, record, report, annotate and top, with examples that produce flame graphs.",
+     "good_at": "Whole-system CPU profiling, including kernel code, and counting hardware events for a short run. It is installed with the kernel tooling on most Linux distributions.",
+     "weak_at": "Its output is raw samples and symbol tables, so reading flame graphs and annotated code takes practice. Available counters and features depend on the kernel and CPU, which the wiki describes only in general terms.",
+     "people_say": "",
+     "links": {
+      "home": "https://perfwiki.github.io/main/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "bpftrace",
+     "org": "bpftrace project contributors",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "High-level tracing language and command-line tool for Linux. Scripts are compiled to eBPF bytecode and attach to kernel dynamic tracing (kprobes), user-space dynamic tracing (uprobes) and tracepoints. The language is described as inspired by awk, C, DTrace and SystemTap.",
+     "good_at": "Quick one-line and short-script investigations of kernel or application behaviour, such as counting system calls or timing functions, without writing a kernel module.",
+     "weak_at": "Scripts go through an LLVM backend, so that toolchain must be present. The official site lists separate documentation for each release line, so examples written for one version may not match another.",
+     "people_say": "",
+     "links": {
+      "home": "https://bpftrace.org/",
+      "repo": "https://github.com/bpftrace/bpftrace"
+     },
+     "community_links": []
+    },
+    {
+     "name": "BCC (BPF Compiler Collection)",
+     "org": "IO Visor Project contributors",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.3,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Toolkit for writing BPF-based tracing programs, with Python and Lua front ends. It ships a set of ready-made performance tools with example files and man pages, and supports kprobes, uprobes, tracepoints and USDT probes.",
+     "good_at": "Ready-made tools for block I/O, TCP, file system and syscall tracing, plus a Python API for custom tools. No third-party kernel module is required.",
+     "weak_at": "It uses kernel features from the 4.x series onward, so older kernels are not a target. Many tools are shipped as separate scripts, so finding the right one takes some reading.",
+     "people_say": "",
+     "links": {
+      "home": "https://iovisor.github.io/bcc/",
+      "repo": "https://github.com/iovisor/bcc"
+     },
+     "community_links": []
+    },
+    {
+     "name": "py-spy",
+     "org": "py-spy project contributors",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2018-08",
+     "status": "active",
+     "does": "Sampling profiler for Python programs, written in Rust. It attaches to a running process by PID or launches a command, and has record, top and dump subcommands. Record can write flame graphs as SVG, speedscope profiles or raw data.",
+     "good_at": "Profiling a running Python process without restarting it or changing its code, and without running inside the profiled process. Useful for finding hot functions and for dumping the stacks of a hung process.",
+     "weak_at": "It samples Python-level stacks, so it does not show time spent inside native extensions or the kernel. It supports a range of CPython versions, and the PyPI page lists the exact ranges.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/py-spy/",
+      "repo": "https://github.com/benfred/py-spy"
+     },
+     "community_links": []
+    },
+    {
+     "name": "sysstat (sar, iostat, mpstat, pidstat)",
+     "org": "sysstat project maintainers",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Collection of Linux performance monitoring tools. sar, sadf, mpstat, iostat, tapestat, pidstat and cifsiostat report CPU, memory, disk, network and per-process statistics, and sar keeps daily data files so past periods can be replayed.",
+     "good_at": "Recording system activity over days and comparing a slow period with a normal one. Low overhead and present on most Linux servers.",
+     "weak_at": "It shows counters and averages rather than call stacks, so it points to a resource but not to the code that uses it. Its official page lists the current release as 12.8.1 from November 2026.",
+     "people_say": "",
+     "links": {
+      "home": "https://sysstat.github.io/",
+      "repo": "https://github.com/sysstat/sysstat"
+     },
+     "community_links": []
+    },
+    {
+     "name": "strace",
+     "org": "strace project contributors",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1-or-later",
+     "released": "unknown",
+     "status": "maintained",
+     "does": "Linux system call and signal tracer. It runs a command or attaches to a running process by PID and prints each system call with its arguments and return value, with options for timing, filtering and file output.",
+     "good_at": "Finding where a hung or failing program is blocked, such as a file open, a network call or a wait, and seeing which files it touches.",
+     "weak_at": "It shows the system call boundary only, not CPU use inside the program. Tracing a busy process adds overhead. The official site says development takes place on a mailing list and gives package sources rather than a release schedule.",
+     "people_say": "",
+     "links": {
+      "home": "https://strace.io/",
+      "repo": "https://github.com/strace/strace"
+     },
+     "community_links": []
     }
    ]
   },
@@ -145578,6 +146372,143 @@
     }
    ]
   },
+  "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)": {
+   "name": "Self-hosted dashboards and business intelligence (Grafana, Apache Superset, Evidence, Lightdash, Dash)",
+   "does": "Self-hostable tools that connect to databases or metric stores and present charts and dashboards to people. They run on a server or a developer machine, and most are viewed in a browser.",
+   "uses": [
+    "Operational dashboards over time-series metrics and logs for a team",
+    "Internal reporting dashboards that query a SQL data warehouse",
+    "Analyst-written data reports kept in Git and published as pages",
+    "A custom interactive data app for one team, written in Python",
+    "Self-service exploration of a database by people who do not write code"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Several tools in this group have long release histories. Apache Superset has PyPI releases from 2019, Grafana's core open source projects have been under AGPLv3 since 2021, and Dash has PyPI releases from 2017. Newer code-first entries such as Evidence and Lightdash build dashboards from SQL and dbt-style project files, which is a different workflow from point-and-click BI. Dash is a developer framework rather than a finished BI product, so it suits teams that write code.",
+   "gap": "Metabase and Redash were on the candidate list but their licence statements could not be read from the official pages reachable, so they are left out. Grafana's first release date was not found on its official pages, so it is recorded as unknown. Query speed on large warehouses was not tested, and the licence and release fields come from the official pages and package registries named in the links.",
+   "watch": [
+    "https://grafana.com/docs/grafana/latest/whatsnew/",
+    "https://grafana.com/licensing/",
+    "https://superset.apache.org/docs/intro/",
+    "https://docs.evidence.dev/",
+    "https://dash.plotly.com/"
+   ],
+   "source": "new-dashboards-bi",
+   "entries": [
+    {
+     "name": "Grafana",
+     "org": "Grafana Labs",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open source server and web interface that lets people query, visualize, alert on and explore metrics, logs and traces from the data sources it is connected to.",
+     "good_at": "Dashboards that pull from many kinds of data source at once through data source plugins, with alerting on the same queries.",
+     "weak_at": "The licence is AGPLv3, so a modified version offered over a network carries source obligations. Enterprise features are under a separate Enterprise licence, as the official pages describe.",
+     "people_say": "",
+     "links": {
+      "home": "https://grafana.com/docs/grafana/latest/",
+      "repo": "https://github.com/grafana/grafana"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache Superset",
+     "org": "The Apache Software Foundation",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2019-09",
+     "status": "maintained",
+     "does": "Open source data exploration and visualization platform that builds charts and dashboards on top of SQL databases.",
+     "good_at": "Building charts and dashboards on top of SQL databases, with a database connection section and a list of database drivers in its official docs.",
+     "weak_at": "Running it means operating a Python web service together with a metadata database. The official docs have separate installation, configuration and security sections for that setup.",
+     "people_say": "",
+     "links": {
+      "home": "https://superset.apache.org/",
+      "repo": "https://github.com/apache/superset",
+      "pypi": "https://pypi.org/project/apache-superset/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Evidence",
+     "org": "Evidence (company behind evidence.dev)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-11",
+     "status": "maintained",
+     "does": "Open source framework for building data reports and dashboards from SQL queries and Markdown pages, with components for charts and tables.",
+     "good_at": "Keeping reports as Markdown and SQL files in Git, so changes can be reviewed and versioned like software. The official site describes Git integration.",
+     "weak_at": "Pages are written as code, so people who do not edit files get less from it. The open source framework is separate from the hosted platform that the official site also offers.",
+     "people_say": "",
+     "links": {
+      "home": "https://evidence.dev/",
+      "docs": "https://docs.evidence.dev/",
+      "npm": "https://registry.npmjs.org/@evidence-dev/evidence"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Lightdash",
+     "org": "Lightdash",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2022-05",
+     "status": "active",
+     "does": "Business intelligence tool with interactive dashboards and a metrics catalogue. The official site offers it as open source self-hosted software and as a cloud service.",
+     "good_at": "Working from dbt project definitions, so metrics defined in dbt models can be used as dashboard fields. The API documentation lists dbt sources and dbt manifests.",
+     "weak_at": "Core features are open source, but the official pricing page lists paid cloud plans and enterprise features beyond that core.",
+     "people_say": "",
+     "links": {
+      "home": "https://www.lightdash.com/",
+      "docs": "https://docs.lightdash.com/llms.txt",
+      "npm": "https://registry.npmjs.org/@lightdash/cli"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Dash",
+     "org": "Plotly",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2017-06",
+     "status": "active",
+     "does": "Python framework for building reactive web apps, developed by Plotly, used to put interactive charts and controls around data.",
+     "good_at": "Building custom interactive dashboards entirely in Python, with callbacks that link inputs to chart outputs. The official docs have sections on interactivity and callbacks.",
+     "weak_at": "Each dashboard is a Python application with its own server, so it is a developer tool rather than a point-and-click BI product.",
+     "people_say": "",
+     "links": {
+      "home": "https://dash.plotly.com/",
+      "pypi": "https://pypi.org/project/dash/"
+     },
+     "community_links": []
+    }
+   ]
+  },
   "LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)": {
    "name": "LLM application tracing and observability (Langfuse, Arize Phoenix, Opik)",
    "does": "Records traces of LLM apps and agents (prompts, outputs, tool calls, latency, token use, cost, errors) on a server you run yourself, and adds dashboards, datasets and evaluation on top.",
@@ -149158,6 +150089,173 @@
       "https://news.ycombinator.com/item?id=19911149"
      ],
      "voices_checked": "2026-12-10"
+    }
+   ]
+  },
+  "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)": {
+   "name": "Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)",
+   "does": "Tools that combine code, its results, charts and prose in one document, then render that document as HTML, PDF, slides or other formats, or run the same document again with new parameters so the report can be regenerated on new data. The notebook is the usual unit of work, and the converters and runners turn it into a finished report or a batch job.",
+   "uses": [
+    "Exploring a dataset interactively in a notebook, then exporting the same code and charts as a static report",
+    "Running one notebook many times with different parameters, such as one report per region, and keeping each executed copy",
+    "Publishing an analysis as a website, article or slide deck from one source file that mixes code and Markdown",
+    "Converting notebooks to HTML, LaTeX, Markdown or other formats inside a build step or a scheduled job",
+    "Converting documents between Markdown, HTML, LaTeX and Word with one command, using templates and filters"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Notebook-based reporting is established practice. JupyterLab, nbconvert, Papermill and Jupyter Book are Python packages under open licences with releases in 2026, and Pandoc's release history starts in 2006. Quarto and Pandoc render to several output formats, and Jupyter Book has moved to a version 2 line whose official site says it is built on the MyST document engine. Each of these tools runs on an ordinary CPU and needs no neural model.",
+   "gap": "The official pages read for this entry do not show how to make a notebook run reproducible on another machine. Results depend on the kernel and the installed libraries, and none of these tools pins that environment by itself. Pandoc's PDF output needs a LaTeX engine or another supported intermediate format to be installed separately. Papermill and nbconvert both depend on a running kernel, so long batch jobs need their own process handling.",
+   "watch": [
+    "https://jupyterlab.readthedocs.io/en/stable/getting_started/changelog.html",
+    "https://quarto.org/docs/download/",
+    "https://pandoc.org/releases.html",
+    "https://nbconvert.readthedocs.io/en/latest/changelog.html",
+    "https://papermill.readthedocs.io/en/latest/",
+    "https://jupyterbook.org/"
+   ],
+   "source": "new-notebooks-reports",
+   "entries": [
+    {
+     "name": "JupyterLab",
+     "org": "Project Jupyter",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016-06",
+     "status": "active",
+     "does": "Web-based notebook authoring application and editing environment for notebooks, code and data. It is part of Project Jupyter and sits beside the classic Jupyter Notebook interface, and it is extensible through add-ons.",
+     "good_at": "Editing code, Markdown and rendered output together in one interface, with an extension system for adding tools to the same workspace.",
+     "weak_at": "Needs a Python environment and a browser to use. Extensions vary in how actively they are maintained. It produces notebooks rather than finished documents, so a separate step such as nbconvert or Quarto is needed for a report.",
+     "people_say": "",
+     "links": {
+      "home": "https://jupyterlab.readthedocs.io/en/stable/",
+      "repo": "https://github.com/jupyterlab/jupyterlab",
+      "pypi": "https://pypi.org/project/jupyterlab/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Quarto",
+     "org": "Posit Software, PBC (named as copyright holder in the PyPI licence text)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "unknown",
+     "status": "active",
+     "does": "Open-source scientific and technical publishing system. It renders documents written in Markdown or Jupyter notebooks, runs the code in them, and writes HTML, PDF, Word, ePub, websites, books and slides from one source.",
+     "good_at": "One source project that mixes prose, code and output and renders to several formats, including websites and presentations, from the same files.",
+     "weak_at": "Its PyPI summary describes it as built on Pandoc, so conversion behaviour follows Pandoc. The official download table read starts at version 1.0.38 from August 2022, which is not a first-release date.",
+     "people_say": "",
+     "links": {
+      "home": "https://quarto.org/",
+      "repo": "https://github.com/quarto-dev/quarto-cli",
+      "pypi": "https://pypi.org/project/quarto-cli/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Papermill",
+     "org": "nteract (named in the project LICENSE file as copyright holder)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2017-07",
+     "status": "maintained",
+     "does": "Python tool and library for parameterizing and executing Jupyter notebooks. One notebook can be run many times with different inputs, and each executed copy is saved.",
+     "good_at": "Running one notebook across many parameter sets, such as a batch of reports, from a command line or from Python code.",
+     "weak_at": "It executes notebooks rather than producing finished documents, so HTML or PDF output needs a separate conversion step. Its latest release is from February 2026, which is less recent than the other packages in this category.",
+     "people_say": "",
+     "links": {
+      "home": "https://papermill.readthedocs.io/en/latest/",
+      "repo": "https://github.com/nteract/papermill",
+      "pypi": "https://pypi.org/project/papermill/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "nbconvert",
+     "org": "Project Jupyter (the licence text credits the IPython Development Team)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2015-07",
+     "status": "active",
+     "does": "Python library and command line tool that converts Jupyter notebooks to other formats, such as HTML, LaTeX and Markdown, using templates. Its documentation also covers executing notebooks as part of a conversion.",
+     "good_at": "Converting notebooks in a build step, with customizable templates and optional execution during conversion.",
+     "weak_at": "Writing custom templates needs knowledge of its template system. It converts documents rather than managing parameters or building multi-page sites.",
+     "people_say": "",
+     "links": {
+      "home": "https://nbconvert.readthedocs.io/en/latest/",
+      "repo": "https://github.com/jupyter/nbconvert",
+      "pypi": "https://pypi.org/project/nbconvert/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Pandoc",
+     "org": "Pandoc project (copyright line on pandoc.org)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "GPL-2.0-or-later",
+     "released": "2006-08",
+     "status": "active",
+     "does": "Command line document converter that reads many markup formats and writes many output formats, including HTML, LaTeX, Word (docx) and Markdown flavours. Its site describes it as a universal document converter.",
+     "good_at": "Converting between document formats in one command, with templates, citation processing and Lua or other filters that transform the document in between.",
+     "weak_at": "PDF output needs a LaTeX engine or another supported intermediate format installed separately. It does not run notebooks, so code output must be produced by another tool first. The GPL licence can limit reuse in closed-source projects.",
+     "people_say": "",
+     "links": {
+      "home": "https://pandoc.org/",
+      "repo": "https://github.com/jgm/pandoc"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "GPL-2.0",
+      "stars": 47161,
+      "updated": "2026-12-02"
+     }
+    },
+    {
+     "name": "Jupyter Book",
+     "org": "Jupyter Book Project (copyright line in the licence text; Executable Books)",
+     "kind": "tool-app",
+     "params": "not applicable",
+     "footprint_gb": 0.5,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2019-02",
+     "status": "active",
+     "does": "Tool for building books, websites and articles from Jupyter notebooks and Markdown files. Its site describes the goal as computational narratives that are reusable, reproducible and interactive, with code execution and cross-referenced content.",
+     "good_at": "Turning many notebook and Markdown pages into one multi-page book or site from a single project folder.",
+     "weak_at": "The official site says version 2 is built on the MyST document engine and that the older version 1 documentation is no longer the latest, so older tutorials may describe a different build process.",
+     "people_say": "",
+     "links": {
+      "home": "https://jupyterbook.org/",
+      "repo": "https://github.com/executablebooks/jupyter-book",
+      "pypi": "https://pypi.org/project/jupyter-book/"
+     },
+     "community_links": []
     }
    ]
   },
@@ -327654,6 +328752,497 @@
       ],
       "url": "https://github.com/aicoe-aiops/disk-health-predictor"
      }
+    }
+   ]
+  },
+  "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)": {
+   "name": "Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)",
+   "does": "Tools that scan a dataset and report its shape, distributions, missing values, duplicate rows, correlations and rule violations. They output an interactive HTML report, an in-notebook view, JSON, or a set of pass or fail test results, so a person or a pipeline can see what is wrong with the data before training or analysis.",
+   "uses": [
+    "Profiling a new pandas table to check distributions, missing values and duplicate rows before modelling",
+    "Comparing a training set with a test set, or one subgroup with another, in a single HTML report",
+    "Writing data-quality rules as tests that fail a pipeline run when a column breaks its expectation",
+    "Checking an ML dataset for label errors, outliers and near-duplicates using a model that is already trained",
+    "Browsing a DataFrame interactively in a browser from a notebook or terminal session"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Profiling reports and automated data checks have been established tools for several years, and most of the packages here have releases from 2026. ydata-profiling and Sweetviz generate self-contained HTML reports from a pandas DataFrame, D-Tale gives an interactive browser view of pandas objects, and Great Expectations and Deepchecks are Python packages for checking data against rules and checks. cleanlab is different in kind: it estimates label errors and other dataset problems from a model's predicted probabilities, so it needs a trained model as well as the data. Deepchecks has had no release since December 2024, so its status is stale.",
+   "gap": "Most of the profiling tools here work on in-memory pandas DataFrames, so very large datasets need sampling or another engine. The reports describe problems but do not decide which fixes are right, and no single tool here covers profiling, rule testing and label auditing together.",
+   "watch": [
+    "https://docs.profiling.ydata.ai/latest/",
+    "https://pypi.org/project/sweetviz/",
+    "https://dtale.readthedocs.io/en/latest/",
+    "https://docs.greatexpectations.io",
+    "https://docs.deepchecks.com",
+    "https://docs.cleanlab.ai"
+   ],
+   "source": "new-data-profiling",
+   "entries": [
+    {
+     "name": "ydata-profiling",
+     "org": "YData Labs Inc (PyPI maintainer)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2023-01",
+     "status": "active",
+     "does": "Python package that builds a profile report for a pandas DataFrame. It covers univariate statistics and histograms, multivariate analysis including correlations, missing data and duplicate rows, and an automatic list of alerts for data-quality issues such as high correlation, skewness, constant values and zeros. The output can be an HTML report, JSON or a notebook widget.",
+     "good_at": "Producing one shareable HTML report for a table with a single call, with alerts that point to likely data problems.",
+     "weak_at": "Report generation slows down on wide or very large tables, and the package is built around pandas DataFrames rather than streaming data.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.profiling.ydata.ai/latest/",
+      "repo": "https://github.com/ydataai/ydata-profiling"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Sweetviz",
+     "org": "fbdesignpro (Sweetviz project; author listed on PyPI)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2020-05",
+     "status": "active",
+     "does": "Python library for exploratory data analysis of a pandas DataFrame. It focuses on the target variable and on comparing two datasets, such as training and test data, and it writes a self-contained HTML report or an in-notebook view. It reports missing values, duplicates, frequent values and associations between numeric, categorical and mixed features.",
+     "good_at": "Side-by-side comparison of two datasets or of a dataset with its target, shown in one HTML file that opens without a server.",
+     "weak_at": "The project describes its development as ongoing, and the report is fixed once generated, so it is not a monitoring or testing tool.",
+     "people_say": "",
+     "links": {
+      "home": "https://pypi.org/project/sweetviz/",
+      "repo": "https://github.com/fbdesignpro/sweetviz"
+     },
+     "community_links": []
+    },
+    {
+     "name": "D-Tale",
+     "org": "MAN Alpha Technology (Man Group)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "LGPL-2.1",
+     "released": "2019-09",
+     "status": "active",
+     "does": "Combines a Flask back-end with a React front-end to open pandas DataFrames, Series and index objects in a browser, so they can be viewed and analysed interactively. It runs from an IPython notebook or a Python or IPython terminal session.",
+     "good_at": "Interactive browsing and quick analysis of a DataFrame during exploration, without writing plotting code.",
+     "weak_at": "It works on pandas objects only, and it runs a local web server, so it is less suited to scripted, repeatable reports.",
+     "people_say": "",
+     "links": {
+      "home": "https://dtale.readthedocs.io/en/latest/",
+      "repo": "https://github.com/man-group/dtale"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Great Expectations",
+     "org": "Great Expectations project (repository under the fivetran GitHub organization)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-12",
+     "status": "active",
+     "does": "Python library for describing what a dataset should look like and checking data against those descriptions. Its PyPI summary reads 'Always know what to expect from your data', and its documentation covers the GX Core Python library.",
+     "good_at": "Turning data-quality rules into checks that can be run again later, for example in a pipeline.",
+     "weak_at": "Setup needs data sources and the expectations defined by the user, so it takes more work than a one-line profile report.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.greatexpectations.io",
+      "repo": "https://github.com/fivetran/great_expectations"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Deepchecks",
+     "org": "Deepchecks (PyPI author)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "AGPL-3.0-or-later",
+     "released": "2021-10",
+     "status": "stale",
+     "does": "Python package for validating machine learning models and their data. It provides checks for data integrity, distribution mismatches between training and test data, and model performance. Its documentation describes checks that run during development, before deployment and in production.",
+     "good_at": "Running checks for data integrity and for distribution mismatches between training and test data.",
+     "weak_at": "The latest PyPI release is from December 2024, so compatibility with current scikit-learn and pandas versions is not confirmed. The AGPL licence applies to network use as well as distribution, which limits some closed deployments.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.deepchecks.com",
+      "repo": "https://github.com/deepchecks/deepchecks"
+     },
+     "community_links": [],
+     "popularity": {
+      "stars": 4070,
+      "updated": "2025-12-28"
+     }
+    },
+    {
+     "name": "cleanlab",
+     "org": "Cleanlab Inc.",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2018-11",
+     "status": "active",
+     "does": "Open-source Python library for data-centric AI. Given a dataset and predicted probabilities or feature embeddings from an existing model, it flags likely label errors, outliers, near-duplicates and other data issues in text, image, audio and tabular data, and it reports the flagged items.",
+     "good_at": "Finding label errors and suspect examples in a labelled dataset when a model has already been trained on it.",
+     "weak_at": "It needs predicted probabilities or embeddings from a model, so it cannot run on the raw table alone. Its findings are estimates that a person still has to review.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.cleanlab.ai",
+      "repo": "https://github.com/cleanlab/cleanlab"
+     },
+     "community_links": [],
+     "popularity": {
+      "licence": "Apache-2.0",
+      "stars": 11766,
+      "updated": "2026-01-13"
+     }
+    }
+   ]
+  },
+  "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)": {
+   "name": "Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)",
+   "does": "Open libraries that turn tables and arrays into charts. They run on a local machine, and they export figures as images or, for some libraries, as HTML pages. Static figures come from the Python plotting stack, while interactive views are drawn in a web browser.",
+   "uses": [
+    "Plotting tables and arrays into publication-style static figures from a script",
+    "Exploring a dataframe with statistical plots such as distributions and regression fits",
+    "Interactive charts for notebooks and web pages, with hover and zoom",
+    "Declarative charts described as data and encodings in a few lines of code",
+    "Browser-based dashboards and reports produced from Python",
+    "Charts embedded in a JavaScript front end"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Matplotlib first appeared on PyPI in 2006 and has releases through September 2026, so it remains the base layer that seaborn builds on. Plotly and Bokeh cover interactive browser output, with latest PyPI releases in November and October 2026. Vega-Altair describes charts in the Vega-Lite grammar and has a latest PyPI release from December 2026. Apache ECharts is a JavaScript library with a latest npm release from May 2026, and it is used from the browser rather than from Python. seaborn's latest PyPI release is from January 2024, so it is the least recently updated library in this list.",
+   "gap": "Licence variants for Matplotlib, seaborn, Vega-Altair and Bokeh were not confirmed on official pages, so the licence field is left as unknown for them. Static export from Plotly depends on the separate Kaleido package and a Chrome or Chromium install. Each library has its own output model, so a single chart in one tool may need rewriting to appear in another.",
+   "watch": [
+    "https://matplotlib.org/",
+    "https://pypi.org/project/plotly/",
+    "https://plotly.com/python/static-image-export/",
+    "https://seaborn.pydata.org/",
+    "https://altair-viz.github.io/",
+    "https://bokeh.org/",
+    "https://echarts.apache.org/en/changelog.html"
+   ],
+   "source": "new-data-visualisation",
+   "entries": [
+    {
+     "name": "Matplotlib",
+     "org": "Matplotlib Development Team",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Matplotlib License (PSF-based, per PyPI classifier)",
+     "released": "2006-01",
+     "status": "active",
+     "does": "Comprehensive Python library for creating static, animated and interactive visualizations. Its official description says it makes easy things easy and hard things possible, and figures can be exported to many file formats through savefig.",
+     "good_at": "Publication-style static figures built from arrays and dataframes, with fine control over every element of a figure and export to many image formats.",
+     "weak_at": "Its main focus is figures for documents and analysis rather than web dashboards, so browser-based interactive apps usually need Bokeh, Plotly or another tool from this category.",
+     "people_say": "",
+     "links": {
+      "home": "https://matplotlib.org",
+      "repo": "https://github.com/matplotlib/matplotlib",
+      "pypi": "https://pypi.org/project/matplotlib/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "seaborn",
+     "org": "seaborn project",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD (per PyPI classifier)",
+     "released": "2013-10",
+     "status": "stale",
+     "does": "Python data visualization library based on matplotlib, providing a high-level interface for drawing attractive and informative statistical graphics from dataframes.",
+     "good_at": "Statistical plots such as distributions, categorical comparisons and regression fits, drawn with few lines of code and styled through matplotlib.",
+     "weak_at": "The latest PyPI release is from January 2024, so compatibility with recent matplotlib and Python releases should be checked before use. It is not aimed at interactive output, and it depends on matplotlib.",
+     "people_say": "",
+     "links": {
+      "home": "https://seaborn.pydata.org/",
+      "repo": "https://github.com/mwaskom/seaborn",
+      "pypi": "https://pypi.org/project/seaborn/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Plotly (plotly.py)",
+     "org": "Plotly",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "MIT",
+     "released": "2013-06",
+     "status": "active",
+     "does": "Plotly's Python graphing library, which its official page describes as making interactive, publication-quality graphs. Figures can be shown in notebooks and saved as static images, with an extra package for image export.",
+     "good_at": "Interactive charts that can be embedded in notebooks and web pages, and can be exported as static images once the export package is installed.",
+     "weak_at": "Static image export needs the separate Kaleido package, version 1.0.0 or greater, and a Chrome or Chromium install on the machine.",
+     "people_say": "",
+     "links": {
+      "home": "https://plotly.com/python/",
+      "repo": "https://github.com/plotly/plotly.py",
+      "pypi": "https://pypi.org/project/plotly/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Altair (Vega-Altair)",
+     "org": "Vega-Altair project (not affiliated with Altair Engineering, Inc.)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2016-07",
+     "status": "active",
+     "does": "Declarative visualization library for Python, built on the Vega-Lite grammar. A chart is described by its data and visual encodings rather than by drawing commands.",
+     "good_at": "Concise chart specifications from dataframes, with the data and the visual encodings kept separate.",
+     "weak_at": "Charts are expressed in the Vega-Lite grammar, so highly custom graphics that fall outside that grammar usually need a lower-level library.",
+     "people_say": "",
+     "links": {
+      "home": "https://altair-viz.github.io/",
+      "repo": "https://github.com/vega/altair",
+      "pypi": "https://pypi.org/project/altair/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Bokeh",
+     "org": "Bokeh project",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2013-10",
+     "status": "active",
+     "does": "Python library for interactive plots and data applications in modern web browsers, as its official site describes it.",
+     "good_at": "Interactive plots and data applications served as web pages, with the interactivity defined from Python.",
+     "weak_at": "Output is rendered in the browser, so very large datasets usually need to be downsampled or aggregated before plotting.",
+     "people_say": "",
+     "links": {
+      "home": "https://bokeh.org/",
+      "repo": "https://github.com/bokeh/bokeh",
+      "pypi": "https://pypi.org/project/bokeh/"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache ECharts",
+     "org": "Apache Software Foundation (ECharts project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.05,
+     "runs_on": [
+      "cpu",
+      "browser"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-07",
+     "status": "maintained",
+     "does": "Open source JavaScript visualization library, which its official site describes as a declarative framework for building web-based visualizations from configuration.",
+     "good_at": "Interactive charts in a web page, built from a declarative configuration object and rendered in the browser.",
+     "weak_at": "It is a JavaScript library rather than a Python package, so Python code needs a wrapper or a browser step to produce its charts.",
+     "people_say": "",
+     "links": {
+      "home": "https://echarts.apache.org/en/index.html",
+      "repo": "https://github.com/apache/echarts"
+     },
+     "community_links": []
+    }
+   ]
+  },
+  "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)": {
+   "name": "Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)",
+   "does": "Libraries and embedded engines that load, query, join and aggregate tabular data on one machine. They are the first step of most data investigations: reading files, checking columns and types, filtering, grouping and building summaries before any modelling.",
+   "uses": [
+    "Loading CSV, JSON and Parquet files and checking column types, nulls and row counts before analysis",
+    "Joining and aggregating tables of several gigabytes on a laptop or workstation",
+    "Running SQL over local files without starting a database server",
+    "Building one analysis that can move between a local engine and a warehouse backend",
+    "Passing tables between tools without copying them, as a shared columnar memory layer"
+   ],
+   "maturity": "mature",
+   "state_of_play": "Tabular analysis on one machine has several established options that share a columnar memory format. pandas, first released in 2009, is the long-standing dataframe library, and its 3.x line is the current major series. Polars, DuckDB and DataFusion were first released later, and their latest PyPI releases are dated between October and November 2026. Ibis is a portable layer over several of these engines and was last released in February 2026. Apache Arrow provides the columnar format that these engines can share.",
+   "gap": "The entries do not share one API or one set of semantics, so an operation written for one engine has to be checked on another. Out-of-core execution is documented for some entries but not as a feature of pandas. Cluster-scale execution across machines is outside this category.",
+   "watch": [
+    "https://pandas.pydata.org/docs/whatsnew/index.html",
+    "https://docs.pola.rs/releases/changelog/",
+    "https://duckdb.org/news/",
+    "https://datafusion.apache.org/python/",
+    "https://ibis-project.org/release_notes",
+    "https://arrow.apache.org/blog/"
+   ],
+   "source": "new-dataframe-engines",
+   "entries": [
+    {
+     "name": "pandas",
+     "org": "pandas development team (began at AQR Capital Management, NumFOCUS sponsored project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "BSD-3-Clause",
+     "released": "2009-12",
+     "status": "active",
+     "does": "Python library for labelled tabular data. Its two core structures are the Series (one dimension) and the DataFrame (two dimensions), used to load, reshape, clean, join, group and summarise tables and time series. The official overview says it is suited to tabular data with columns of mixed types, such as an SQL table or spreadsheet.",
+     "good_at": "Interactive exploration of tables that fit in memory, and wide compatibility with plotting, statistics and machine learning libraries that accept DataFrames. The official overview also covers ordered and unordered time series and labelled matrix data.",
+     "weak_at": "The official overview describes labelled in-memory data structures and does not list out-of-core processing among its features, so tables larger than memory need chunked reading or one of the other engines in this category.",
+     "people_say": "",
+     "links": {
+      "home": "https://pandas.pydata.org/docs/",
+      "repo": "https://github.com/pandas-dev/pandas"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Polars",
+     "org": "Polars project (pola-rs)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2021-03",
+     "status": "active",
+     "does": "DataFrame library with a Rust core and bindings for Python, R and NodeJS, with an SQL interface. It offers a lazy API that plans a whole query before running it, and a streaming API that processes data without requiring all of it in memory at the same time. The official site describes first-class I/O for local files, cloud storage and databases.",
+     "good_at": "Transforming large single-machine tables with a lazy query plan, and running the same query through the streaming API when the data does not fit in memory.",
+     "weak_at": "Its API is not the pandas API, and the user guide has a separate migration section for code that moves from pandas. The official site presents it as a compute engine for Python and SQL, not as a database.",
+     "people_say": "",
+     "links": {
+      "home": "https://docs.pola.rs/",
+      "repo": "https://github.com/pola-rs/polars"
+     },
+     "community_links": []
+    },
+    {
+     "name": "DuckDB",
+     "org": "DuckDB Foundation",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "MIT",
+     "released": "2019-05",
+     "status": "active",
+     "does": "Embedded analytical SQL database management system that runs inside the host process, with a PostgreSQL-inspired SQL dialect. It reads and writes CSV, JSON and Parquet, and lists Iceberg among supported formats, locally or in object storage. The official site lists official APIs for all major programming languages.",
+     "good_at": "Querying local files and tables with SQL on one machine without running a separate server, including joins and aggregations over Parquet and CSV. The official documentation says it is designed for analytical query workloads.",
+     "weak_at": "The official documentation positions it for analytical query workloads, not as a transactional row store for many small concurrent writes. Its Python API is one of several language clients, so SQL semantics are the common reference rather than a dataframe API.",
+     "people_say": "",
+     "links": {
+      "home": "https://duckdb.org/docs/stable/clients/python/overview",
+      "repo": "https://github.com/duckdb/duckdb"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache DataFusion (Python bindings)",
+     "org": "Apache Software Foundation (Apache DataFusion project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2020-11",
+     "status": "active",
+     "does": "Python bindings for Apache DataFusion, an extensible query engine written in Rust that uses Apache Arrow as its in-memory format. It builds query plans through SQL or a DataFrame API over in-memory data, Parquet or CSV files, runs them on multiple threads and returns the results to Python. It also supports user-defined functions and aggregates.",
+     "good_at": "Running SQL and DataFrame queries over Parquet and CSV files from Python on a Rust execution engine, with zero-copy exchange of data between Python and the engine, as the official page describes.",
+     "weak_at": "The official page says user-defined functions and aggregates lock Python's global interpreter lock while they run, which limits the multi-thread benefit for those operations. The Python package wraps a separate Rust project, so its features follow the core engine.",
+     "people_say": "",
+     "links": {
+      "home": "https://datafusion.apache.org/python/",
+      "repo": "https://github.com/apache/datafusion-python"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Ibis",
+     "org": "Ibis project (ibis-project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.1,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2015-07",
+     "status": "maintained",
+     "does": "Portable Python dataframe library: one dataframe API that compiles to many backends. The official site lists more than 20 backends, names embedded DuckDB as the default local engine, and also offers Polars and DataFusion for local dataframes. It can compose SQL and Python dataframe code in one workflow.",
+     "good_at": "Writing one analysis that runs locally on embedded DuckDB and can then run against another backend through the same expression API, with the official site describing a change of one line to switch.",
+     "weak_at": "Results and performance depend on the chosen backend, so an analysis needs checking on each engine it runs on. Its latest PyPI release, 12.0.0, is dated February 2026, which is older than the latest releases of the other entries in this category.",
+     "people_say": "",
+     "links": {
+      "home": "https://ibis-project.org/",
+      "repo": "https://github.com/ibis-project/ibis"
+     },
+     "community_links": []
+    },
+    {
+     "name": "Apache Arrow (pyarrow)",
+     "org": "Apache Software Foundation (Apache Arrow project)",
+     "kind": "library",
+     "params": "not applicable",
+     "footprint_gb": 0.2,
+     "runs_on": [
+      "cpu"
+     ],
+     "licence": "Apache-2.0",
+     "released": "2017-03",
+     "status": "active",
+     "does": "Python bindings for Apache Arrow, a language-independent columnar memory format with libraries in many languages. It provides in-memory columnar tables and arrays, supports zero-copy reads, and is used as the basis for many analytic engines. Arrow's libraries implement the format and provide building blocks for analytics.",
+     "good_at": "Moving columnar tables between Python and other Arrow-based tools without a serialisation step, and giving several engines in this category a shared in-memory layout.",
+     "weak_at": "The official site describes Arrow as a format and a set of libraries that analytic engines are built on, rather than a query tool with its own SQL or dataframe interface, so it is usually used through an engine.",
+     "people_say": "",
+     "links": {
+      "home": "https://arrow.apache.org/docs/python/",
+      "repo": "https://github.com/apache/arrow"
+     },
+     "community_links": []
     }
    ]
   },

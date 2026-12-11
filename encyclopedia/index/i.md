@@ -1,8 +1,9 @@
 # I
 
-225 entries. [All letters](../INDEX.md) · [families](../README.md)
+227 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [i-vector and phonotactic LID (Kaldi recipes)](../speech-audio/spoken-language-identification.md#i-vector-and-phonotactic-lid-kaldi-recipes) — Spoken language identification
+- [Ibis](../time-series-tabular-classic-ml/dataframe-and-local-analytics-engines-pandas-polars-duckdb-apache-data.md#ibis) — Dataframe and local analytics engines (pandas, Polars, DuckDB, Apache DataFusion, Ibis)
 - [IBM biomed.omics MAMMAL (458M)](../science-bio-medical/molecular-property-prediction.md#ibm-biomedomics-mammal-458m) — Molecular property prediction
 - [IBM ContextForge MCP Gateway](../agent-frameworks-mcp-local-ai-apps/mcp-sdks-gateways-proxies-and-inspectors-official-sdks-fastmcp-mcp-ins.md#ibm-contextforge-mcp-gateway) — MCP SDKs, gateways, proxies and inspectors (official SDKs, FastMCP, MCP Inspector, mcpo, Docker MCP Gateway, ToolHive)
 - [IBM Granite 3.2 8B aLoRA RAG query-rewrite](../documents-text/query-rewriting.md#ibm-granite-32-8b-alora-rag-query-rewrite) — Query rewriting
@@ -209,6 +210,7 @@
 - [IP-Adapter (style and image-prompt adapters)](../generation-image-3d-animation/neural-style-transfer.md#ip-adapter-style-and-image-prompt-adapters) — Neural style transfer
 - [IP-Adapter-FaceID (and Plus / PlusV2)](../generation-image-3d-animation/conditioning-adapters-controlnet-ip-adapter-t2i-adapter-pose-and-depth.md#ip-adapter-faceid-and-plus--plusv2) — Conditioning adapters (ControlNet, IP-Adapter, T2I-Adapter, pose and depth control)
 - [IP-Adapter-FaceID (Plus / PlusV2 / Portrait)](../generation-image-3d-animation/identity-preserving-portraits.md#ip-adapter-faceid-plus--plusv2--portrait) — Identity-preserving portraits
+- [iperf3](../security-ops/network-troubleshooting-and-packet-analysis-wireshark-tcpdump-mtr-iper.md#iperf3) — Network troubleshooting and packet analysis (Wireshark, tcpdump, mtr, iperf3, Nmap)
 - [IQFormer](../security-ops/radio-frequency-signal-classification-for-sdr-modulation-recognition.md#iqformer) — Radio-frequency signal classification for SDR (modulation recognition)
 - [IREE](../runtimes-tooling-serving/general-neural-network-inference-runtimes-and-compilers-onnx-runtime-o.md#iree) — General neural-network inference runtimes and compilers (ONNX Runtime, OpenVINO, TensorRT, TVM, IREE, ncnn, MNN)
 - [IREE](../tiny-tinyml-on-device/microcontroller-model-compilers-and-quantisers.md#iree) — Microcontroller model compilers and quantisers

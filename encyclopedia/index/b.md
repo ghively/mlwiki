@@ -1,6 +1,6 @@
 # B
 
-307 entries. [All letters](../INDEX.md) · [families](../README.md)
+310 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [B-SOiD](../science-bio-medical/lab-animal-pose-and-behaviour-tracking.md#b-soid) — Lab animal pose and behaviour tracking
 - [Baal (Bayesian active learning)](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#baal-bayesian-active-learning) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
@@ -60,6 +60,7 @@
 - [BayesianOptimization](../time-series-tabular-classic-ml/gaussian-processes-bayesian-and-hyperparameter-optimisation-gpytorch-b.md#bayesianoptimization) — Gaussian processes, Bayesian and hyperparameter optimisation (GPyTorch, BoTorch/Ax, SMAC3, Optuna, Hyperopt)
 - [BayesianOptimization](../time-series-tabular-classic-ml/evolutionary-and-black-box-optimisation.md#bayesianoptimization) — Evolutionary and black-box optimisation
 - [Bazarr (Whisper provider)](../long-tail-domains/subtitle-generation.md#bazarr-whisper-provider) — Subtitle generation
+- [BCC (BPF Compiler Collection)](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#bcc-bpf-compiler-collection) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [Beat This!](../speech-audio/beat-tempo-and-downbeat-tracking.md#beat-this) — Beat, tempo and downbeat tracking
 - [Beat This! ONNX and GGUF ports](../speech-audio/beat-tempo-and-downbeat-tracking.md#beat-this-onnx-and-gguf-ports) — Beat, tempo and downbeat tracking
 - [Beat-Transformer](../speech-audio/beat-tempo-and-downbeat-tracking.md#beat-transformer) — Beat, tempo and downbeat tracking
@@ -232,6 +233,7 @@
 - [BM42](../retrieval-embeddings/sparse-retrieval-encoders.md#bm42) — Sparse retrieval encoders
 - [Bogofilter](../security-ops/mail-spam-filtering-in-server.md#bogofilter) — Mail spam filtering (in-server)
 - [BoilerPy3](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#boilerpy3) — Web main-content extraction and boilerplate removal
+- [Bokeh](../time-series-tabular-classic-ml/data-visualisation-and-plotting-libraries-matplotlib-seaborn-plotly-ve.md#bokeh) — Data visualisation and plotting libraries (Matplotlib, seaborn, Plotly, Vega-Altair, Bokeh, Apache ECharts)
 - [Bolna](../speech-audio/voice-agent-frameworks-and-pipeline-orchestration.md#bolna) — Voice agent frameworks and pipeline orchestration
 - [Boltz-1](../science-bio-medical/protein-structure-and-complex-prediction.md#boltz-1) — Protein structure and complex prediction
 - [Boltz-1 and Boltz-2 (structure prediction)](../science-bio-medical/protein-language-models.md#boltz-1-and-boltz-2-structure-prediction) — Protein language models
@@ -258,6 +260,7 @@
 - [BoxMOT](../vision/multi-object-tracking-detector-agnostic-sort-family-bytetrack-boxmot-n.md#boxmot) — Multi-object tracking, detector-agnostic (SORT family, ByteTrack, BoxMOT, Norfair, Roboflow trackers)
 - [BoxMOT](../vision/person-re-identification-and-tracking.md#boxmot) — Person re-identification and tracking
 - [BoxMOT (OSNet and CLIP-ReID tracker weights)](../vision/vehicle-make-model-colour-and-vehicle-re-identification.md#boxmot-osnet-and-clip-reid-tracker-weights) — Vehicle make, model, colour and vehicle re-identification
+- [bpftrace](../security-ops/system-performance-profiling-and-tracing-perf-bpftrace-bcc-py-spy-syss.md#bpftrace) — System performance profiling and tracing (perf, bpftrace, BCC, py-spy, sysstat, strace)
 - [BPT (Blocked and Patchified Tokenization)](../generation-image-3d-animation/part-aware-and-artist-style-meshes.md#bpt-blocked-and-patchified-tokenization) — Part-aware and artist-style meshes
 - [braille-byt5-v3](../long-tail-domains/braille-translation-liblouis-louis-rs.md#braille-byt5-v3) — Braille translation (liblouis, louis-rs)
 - [BrailleQwen-2B](../long-tail-domains/braille-ocr.md#brailleqwen-2b) — Braille OCR

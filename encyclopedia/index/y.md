@@ -1,6 +1,6 @@
 # Y
 
-67 entries. [All letters](../INDEX.md) · [families](../README.md)
+68 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [YaCy](../agent-frameworks-mcp-local-ai-apps/self-hosted-web-search-backends-for-agents-searxng-perplexica-yacy.md#yacy) — Self-hosted web search backends for agents (SearXNG, Perplexica, YaCy)
 - [yahoo/open_nsfw](../vision/nsfw-image-detection.md#yahooopen_nsfw) — NSFW image detection
@@ -22,6 +22,7 @@
 - [YASA](../science-bio-medical/biosignals-sleep-ecg-ppg.md#yasa) — Biosignals: sleep, ECG, PPG
 - [YaTC (Yet Another Traffic Classifier)](../security-ops/encrypted-traffic-classification-et-bert-netmamba-flowpic.md#yatc-yet-another-traffic-classifier) — Encrypted traffic classification (ET-BERT, NetMamba, FlowPic)
 - [Yauaa (User-Agent Analyzer)](../documents-text/rule-based-entity-extraction-dates-quantities-and-regex-fst.md#yauaa-user-agent-analyzer) — Rule-based entity extraction: dates, quantities and regex/FST
+- [ydata-profiling](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#ydata-profiling) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [YDF / Yggdrasil Decision Forests](../time-series-tabular-classic-ml/gradient-boosted-trees-for-tables.md#ydf--yggdrasil-decision-forests) — Gradient-boosted trees for tables
 - [yfinance](../time-series-tabular-classic-ml/financial-candlestick-models.md#yfinance) — Financial candlestick models
 - [YingLong](../time-series-tabular-classic-ml/time-series-foundation-models-zero-shot-forecasting.md#yinglong) — Time-series foundation models (zero-shot forecasting)

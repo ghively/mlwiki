@@ -1,6 +1,6 @@
 # J
 
-85 entries. [All letters](../INDEX.md) · [families](../README.md)
+88 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [ja-address-ner-v1 and chinese-address-ner](../documents-text/address-parsing-and-toponym-normalisation.md#ja-address-ner-v1-and-chinese-address-ner) — Address parsing and toponym normalisation
 - [JA3](../security-ops/iot-device-fingerprinting.md#ja3) — IoT device fingerprinting
@@ -8,6 +8,7 @@
 - [JA4 and JA4+](../security-ops/network-protocol-and-tls-fingerprinting-ja3-ja4-p0f-dhcp-fingerprints.md#ja4-and-ja4) — Network protocol and TLS fingerprinting (JA3/JA4+, p0f, DHCP fingerprints)
 - [JA4+ (JA4, JA4S, JA4H, JA4T, JA4D and others)](../security-ops/iot-device-fingerprinting.md#ja4-ja4-ja4s-ja4h-ja4t-ja4d-and-others) — IoT device fingerprinting
 - [jadx](../security-ops/android-app-malware-analysis.md#jadx) — Android app malware analysis
+- [Jaeger](../security-ops/observability-stacks-for-metrics-logs-and-traces-prometheus-grafana-lo.md#jaeger) — Observability stacks for metrics, logs and traces (Prometheus, Grafana Loki, OpenTelemetry Collector, VictoriaMetrics, Jaeger)
 - [jailbreak-classifier and Jailbreak-Detector (older community models)](../tiny-tinyml-on-device/tiny-jailbreak-guard-classifiers.md#jailbreak-classifier-and-jailbreak-detector-older-community-models) — Tiny jailbreak / guard classifiers
 - [JailbreakBench](../agents-safety/llm-red-teaming-scanners-and-guard-evaluation-harnesses-garak-pyrit-pr.md#jailbreakbench) — LLM red-teaming scanners and guard evaluation harnesses (garak, PyRIT, promptfoo)
 - [JAM-0.5](../generation-video-music-sound/song-generation-with-vocals.md#jam-05) — Song generation (with vocals)
@@ -81,8 +82,10 @@
 - [jsprit](../time-series-tabular-classic-ml/scheduling-and-vehicle-routing-solvers-or-tools-routing-timefold-pyvrp.md#jsprit) — Scheduling and vehicle routing solvers (OR-Tools routing, Timefold, PyVRP, VROOM)
 - [jTrans](../security-ops/binary-code-similarity-and-function-matching.md#jtrans) — Binary code similarity and function matching
 - [Julius](../classic-cv-audio-signal-search-engines-pre-deep-learning/classic-speech-recognition-kaldi-era.md#julius) — Classic speech recognition (Kaldi-era)
+- [Jupyter Book](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#jupyter-book) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [Jupyter kernel gateway](../agent-frameworks-mcp-local-ai-apps/agent-code-execution-sandboxes-and-runtimes-e2b-self-host-daytona-micr.md#jupyter-kernel-gateway) — Agent code-execution sandboxes and runtimes (E2B self-host, Daytona, microsandbox, Docker sandboxes, Jupyter kernels)
 - [jupyter-mcp-server](../agent-frameworks-mcp-local-ai-apps/mcp-servers-for-local-models-and-ml-work-ollama-hugging-face-comfyui-v.md#jupyter-mcp-server) — MCP servers for local models and ML work (Ollama, Hugging Face, ComfyUI, vector search, model lookup)
+- [JupyterLab](../runtimes-tooling-serving/notebooks-and-reproducible-report-generation-jupyter-quarto-papermill-.md#jupyterlab) — Notebooks and reproducible report generation (Jupyter, Quarto, Papermill, nbconvert, Pandoc)
 - [Jura Trace](../security-ops/image-and-video-deepfake-detection.md#jura-trace) — Image and video deepfake detection
 - [jusText](../documents-text/html-to-markdown-conversion.md#justext) — HTML to Markdown conversion
 - [jusText](../documents-text/web-main-content-extraction-and-boilerplate-removal.md#justext) — Web main-content extraction and boilerplate removal

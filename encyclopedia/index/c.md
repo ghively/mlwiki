@@ -1,6 +1,6 @@
 # C
 
-664 entries. [All letters](../INDEX.md) · [families](../README.md)
+667 entries. [All letters](../INDEX.md) · [families](../README.md)
 
 - [C# SDK (ModelContextProtocol NuGet)](../agent-frameworks-mcp-local-ai-apps/mcp-server-frameworks-templates-and-api-to-mcp-generators-fastmcp-offi.md#c-sdk-modelcontextprotocol-nuget) — MCP server frameworks, templates and API-to-MCP generators (FastMCP, official SDKs, mcp-go, rmcp, OpenAPI converters)
 - [C-FoundationStereo (small, commercial-use checkpoint)](../vision/stereo-matching-and-disparity.md#c-foundationstereo-small-commercial-use-checkpoint) — Stereo matching and disparity
@@ -109,12 +109,14 @@
 - [CatVTON (and CatVTON-MaskFree)](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#catvton-and-catvton-maskfree) — Virtual try-on (CatVTON, IDM-VTON class)
 - [CatVTON-FLUX](../generation-image-3d-animation/virtual-try-on-catvton-idm-vton-class.md#catvton-flux) — Virtual try-on (CatVTON, IDM-VTON class)
 - [Causal Discovery Toolbox](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#causal-discovery-toolbox) — Causal discovery: learning cause-and-effect graphs from data
+- [causal-learn](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#causal-learn) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [causal-learn](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causal-learn) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
 - [causal-ts](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#causal-ts) — Causal discovery: learning cause-and-effect graphs from data
 - [CausalImpact](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#causalimpact) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [causality-lab](../time-series-tabular-classic-ml/causal-discovery-learning-cause-and-effect-graphs-from-data.md#causality-lab) — Causal discovery: learning cause-and-effect graphs from data
 - [causallib](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#causallib) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [CausalML](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causalml) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
+- [CausalNex](../security-ops/ai-assisted-incident-triage-and-root-cause-analysis-holmesgpt-pyrca-do.md#causalnex) — AI-assisted incident triage and root-cause analysis (HolmesGPT, PyRCA, DoWhy root-cause attribution)
 - [CausalNex](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causalnex) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
 - [CausalPFN](../time-series-tabular-classic-ml/treatment-effects-and-quasi-experiments-grf-matchit-causalimpact-synth.md#causalpfn) — Treatment effects and quasi-experiments (grf, MatchIt, CausalImpact, synthetic control)
 - [CausalPy](../time-series-tabular-classic-ml/causal-inference-and-uplift-modelling-econml-dowhy-causalml.md#causalpy) — Causal inference and uplift modelling (EconML, DoWhy, CausalML)
@@ -311,6 +313,7 @@
 - [CLD3](../documents-text/language-identification.md#cld3) — Language identification
 - [clean-text](../documents-text/fuzzy-string-matching-and-text-clean-up-utilities.md#clean-text) — Fuzzy string matching and text clean-up utilities
 - [cleanlab](../runtimes-tooling-serving/data-labelling-annotation-and-active-learning-tools-label-studio-cvat-.md#cleanlab) — Data labelling, annotation and active-learning tools (Label Studio, CVAT, Whombat, Audino)
+- [cleanlab](../time-series-tabular-classic-ml/exploratory-data-profiling-and-data-quality-reports-ydata-profiling-sw.md#cleanlab) — Exploratory data profiling and data-quality reports (ydata-profiling, Sweetviz, D-Tale, Great Expectations, Deepchecks, cleanlab)
 - [CleanRL](../time-series-tabular-classic-ml/reinforcement-learning-agents-that-learn-by-trial-and-error.md#cleanrl) — Reinforcement learning (agents that learn by trial and error)
 - [CLEAR (mask-free video subtitle removal)](../generation-video-music-sound/video-editing-inpainting-and-camera-re-direction.md#clear-mask-free-video-subtitle-removal) — Video editing, inpainting and camera re-direction
 - [ClearerVoice MossFormer2_SR_48K](../speech-audio/audio-super-resolution-bandwidth-extension.md#clearervoice-mossformer2_sr_48k) — Audio super-resolution (bandwidth extension)
